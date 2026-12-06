@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- earthsciencekit in the docs home's related toolkits.
+
 ### Removed
 
 - The "Scope and model boundaries" docs page and its links from the docs home and README.
