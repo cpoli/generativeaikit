@@ -125,7 +125,7 @@ two hidden layers of 32 units on each side and 2000 Adam steps.
  .. code-block:: none
 
     parameters: 2403
-    2.3 s, counts [104, 112, 98, 100, 89, 147, 93, 89], on a mode 83%
+    2.6 s, counts [104, 112, 98, 100, 89, 147, 93, 89], on a mode 83%
 
 
 
@@ -192,7 +192,7 @@ A worked solution is in :doc:`/exercises/adversarial`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.518 seconds)
+   **Total running time of the script:** (0 minutes 2.824 seconds)
 
 
 .. _sphx_glr_download_api_gallery_adversarial_foundations_plot_02_gan.py:

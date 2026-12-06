@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.327** total execution time for 4 files **from api/gallery/evaluation/text_metrics**:
+**00:00.377** total execution time for 4 files **from api/gallery/evaluation/text_metrics**:
 
 .. container::
 
@@ -32,15 +32,15 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
+   * - :ref:`sphx_glr_api_gallery_evaluation_text_metrics_plot_10_bertscore.py` (``plot_10_bertscore.py``)
+     - 00:00.128
+     - 0.0
    * - :ref:`sphx_glr_api_gallery_evaluation_text_metrics_plot_01_levenshtein_wer.py` (``plot_01_levenshtein_wer.py``)
-     - 00:00.106
+     - 00:00.105
      - 0.0
    * - :ref:`sphx_glr_api_gallery_evaluation_text_metrics_plot_05_rouge.py` (``plot_05_rouge.py``)
-     - 00:00.084
-     - 0.0
-   * - :ref:`sphx_glr_api_gallery_evaluation_text_metrics_plot_10_bertscore.py` (``plot_10_bertscore.py``)
-     - 00:00.082
+     - 00:00.079
      - 0.0
    * - :ref:`sphx_glr_api_gallery_evaluation_text_metrics_plot_04_bleu.py` (``plot_04_bleu.py``)
-     - 00:00.055
+     - 00:00.065
      - 0.0

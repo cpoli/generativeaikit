@@ -175,13 +175,6 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="scope.html">
-    Scope and model boundaries
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="api/index.html">
     API reference
   </a>
@@ -324,13 +317,6 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="scope.html">
-    Scope and model boundaries
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="api/index.html">
     API reference
   </a>
@@ -434,12 +420,7 @@ experiment that reproduce it.</p>
 <p class="admonition-title">Important</p>
 <p>This is teaching software, and <strong>everything runs offline</strong>: no API calls, no
 downloaded weights, no network access. Tiny models reproduce mechanisms and
-qualitative curves, not fluent output. <a class="reference internal" href="scope.html"><span class="doc">Scope and model boundaries</span></a> states every boundary.</p>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The package is being built. The subpackages below are empty skeletons until
-their domain sessions land; see <code class="docutils literal notranslate"><span class="pre">ROADMAP.md</span></code>.</p>
+qualitative curves, not fluent output.</p>
 </div>
 <section id="install">
 <h2>Install<a class="headerlink" href="#install" title="Link to this heading">#</a></h2>
@@ -447,8 +428,8 @@ their domain sessions land; see <code class="docutils literal notranslate"><span
 pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"generativeaikit[plot]"</span><span class="w">    </span><span class="c1"># adds Matplotlib for the visualizers</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">generativeaikit</span></code> loads NumPy and never Matplotlib. <a class="reference internal" href="scope.html"><span class="doc">Scope and model boundaries</span></a> states the
-model boundaries, and <a class="reference internal" href="contributing.html"><span class="doc">Developing generativeaikit</span></a> covers development.</p>
+<p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">generativeaikit</span></code> loads NumPy and never Matplotlib. <a class="reference internal" href="contributing.html"><span class="doc">Developing generativeaikit</span></a> covers
+development.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">generativeaikit</span>
 
 <span class="n">text</span> <span class="o">=</span> <span class="n">generativeaikit</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">shakespeare</span><span class="p">(</span><span class="s2">"train"</span><span class="p">)</span>
@@ -470,6 +451,7 @@ model boundaries, and <a class="reference internal" href="contributing.html"><sp
 <li><p><a class="reference external" href="https://cpoli.github.io/blockchainkit/">blockchainkit</a> – cryptography and blockchains</p></li>
 <li><p><a class="reference external" href="https://cpoli.github.io/chemistrykit/">chemistrykit</a> – computational chemistry</p></li>
 <li><p><a class="reference external" href="https://cpoli.github.io/cybersecuritykit/">cybersecuritykit</a> – cybersecurity</p></li>
+<li><p><a class="reference external" href="https://cpoli.github.io/earthsciencekit/">earthsciencekit</a> – Earth-system science</p></li>
 <li><p><a class="reference external" href="https://cpoli.github.io/engineeringkit/">engineeringkit</a> – computational engineering</p></li>
 <li><p><a class="reference external" href="https://cpoli.github.io/financialkit/">financialkit</a> – quantitative finance</p></li>
 <li><p><a class="reference external" href="https://cpoli.github.io/mathematicskit/">mathematicskit</a> – computational mathematics</p></li>

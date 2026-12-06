@@ -104,15 +104,15 @@ words visible, so without the image it can only guess.
 
     frozen ViT 8992 and LM 13984 parameters
     closed gates reproduce the frozen LM: max difference 0.0e+00
-    3777 trainable parameters, final loss 0.199
-    shape    text only 0.29  Flamingo 0.83
-    colour   text only 0.12  Flamingo 0.88
-    size     text only 0.45  Flamingo 0.94
-    position text only 0.23  Flamingo 0.79
-    exact    text only 0.00  Flamingo 0.57
+    3777 trainable parameters, final loss 0.208
+    shape    text only 0.29  Flamingo 0.84
+    colour   text only 0.12  Flamingo 0.86
+    size     text only 0.45  Flamingo 0.92
+    position text only 0.23  Flamingo 0.80
+    exact    text only 0.00  Flamingo 0.55
       a large red square in the top left
       a small cyan circle in the top left
-      a small blue bar in the top left
+      a large blue bar in the top left
       a large blue bar in the bottom left
 
 
@@ -128,7 +128,7 @@ See :doc:`/exercises/multimodal`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.755 seconds)
+   **Total running time of the script:** (0 minutes 5.797 seconds)
 
 
 .. _sphx_glr_download_api_gallery_multimodal_bridges_plot_13_flamingo.py:

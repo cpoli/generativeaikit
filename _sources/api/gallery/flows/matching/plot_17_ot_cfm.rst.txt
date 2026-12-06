@@ -129,8 +129,8 @@ Independent against OT pairs
 
  .. code-block:: none
 
-    independent   0.6 s  straightness 0.7806  errors [1.146 0.488 0.264 0.133 0.066]
-    minibatch OT 28.6 s  straightness 0.0042  errors [0.094 0.04  0.019 0.009 0.005]
+    independent   0.7 s  straightness 0.7806  errors [1.146 0.488 0.264 0.133 0.066]
+    minibatch OT 26.4 s  straightness 0.0042  errors [0.094 0.04  0.019 0.009 0.005]
     OT-CFM with 2 Euler steps: sliced W2 to data 0.105
 
 
@@ -149,7 +149,7 @@ A worked solution is in :doc:`/exercises/flows`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 29.570 seconds)
+   **Total running time of the script:** (0 minutes 27.650 seconds)
 
 
 .. _sphx_glr_download_api_gallery_flows_matching_plot_17_ot_cfm.py:

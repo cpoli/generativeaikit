@@ -148,8 +148,8 @@ real digits score about 4.6, a collapsed generator near 0.
 
  .. code-block:: none
 
-    minibatch std False: diversity 0.00, nearest real 3.61, 1 digit classes
-    minibatch std  True: diversity 4.61, nearest real 2.50, 7 digit classes
+    minibatch std False: diversity 0.00, nearest real 4.00, 1 digit classes
+    minibatch std  True: diversity 4.66, nearest real 1.72, 10 digit classes
 
 
 
@@ -217,7 +217,7 @@ their coarse parent than to their fine one: the 4x4 layer sets the layout.
 
  .. code-block:: none
 
-    pooled distance of mixes: to coarse parent 0.86, to fine parent 1.44
+    pooled distance of mixes: to coarse parent 0.86, to fine parent 1.28
 
 
 
@@ -235,7 +235,7 @@ A worked solution is in :doc:`/exercises/adversarial`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 27.894 seconds)
+   **Total running time of the script:** (0 minutes 30.187 seconds)
 
 
 .. _sphx_glr_download_api_gallery_adversarial_images_plot_16_stylegan.py:

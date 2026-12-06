@@ -177,13 +177,6 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../scope.html">
-    Scope and model boundaries
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../index.html">
     API reference
   </a>
@@ -319,13 +312,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../exercises/index.html">
     Exercises
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../scope.html">
-    Scope and model boundaries
   </a>
 </li>
 
@@ -646,7 +632,7 @@ so the same budget buys far more steps than the neural ODE example.</p>
 </span><a class="sphx-glr-backref-module-generativeaikit-flows sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../flows.html#generativeaikit.flows.core.base.MatchingResult" title="generativeaikit.flows.MatchingResult"><span class="n">fit</span></a> <span class="o">=</span> <span class="n">flows</span><span class="o">.</span><span class="n">fit_matching</span><span class="p">(</span><a class="sphx-glr-backref-module-generativeaikit-flows sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../flows.html#generativeaikit.flows.systems.networks.TanhMLP" title="generativeaikit.flows.TanhMLP"><span class="n">v</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">x</span></a><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">fm</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">1500</span><span class="p">,</span> <span class="n">batch</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">5e-3</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><a class="sphx-glr-backref-module-generativeaikit-neural sphx-glr-backref-type-py-method reference internal" href="../../../neural.html#generativeaikit.neural.systems.module.Module.num_parameters" title="generativeaikit.neural.Module.num_parameters"><span class="n">v</span><span class="o">.</span><span class="n">num_parameters</span></a><span class="p">(</span><span class="p">)</span><span class="si">}</span><span class="s2"> parameters, </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">fit</span><span class="o">.</span><span class="n">seconds</span></a><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s for </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">fit</span><span class="o">.</span><span class="n">losses</span></a><span class="p">)</span><span class="si">}</span><span class="s2"> steps</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>4546 parameters, 1.2 s for 1500 steps
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>4546 parameters, 1.4 s for 1500 steps
 </pre></div>
 </div>
 <section id="steps-needed-at-sampling-time">
@@ -708,7 +694,7 @@ flow: its density must integrate to one over a grid.</p>
 the time derivative of <span class="math notranslate nohighlight">\(x_t\)</span> above, and that <span class="math notranslate nohighlight">\(x_t\)</span> at <span class="math notranslate nohighlight">\(t = 1\)</span>
 is <span class="math notranslate nohighlight">\(\mathcal N(x_1, \sigma_{\min}^2 I)\)</span> when <span class="math notranslate nohighlight">\(x_0 \sim \mathcal N(0, I)\)</span>.</p>
 <p>A worked solution is in <a class="reference internal" href="../../../../exercises/flows.html"><span class="doc">Normalizing flows: exercises</span></a>.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.700 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.626 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-flows-matching-plot-14-flow-matching-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/e9a701288bbb4b0b987b97a3b4fca774/plot_14_flow_matching.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_14_flow_matching.ipynb</span></code></a></p>

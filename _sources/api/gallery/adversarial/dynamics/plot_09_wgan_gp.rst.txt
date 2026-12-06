@@ -148,8 +148,8 @@ the penalized GAN covers 6 to 8 modes at this budget; seed 1 is shown.
 
  .. code-block:: none
 
-     gradient penalty: 8 modes, 52% on a mode, 6.2 s
-      weight clipping: 0 modes, 3% on a mode, 4.3 s
+     gradient penalty: 8 modes, 52% on a mode, 7.1 s
+      weight clipping: 0 modes, 3% on a mode, 4.6 s
 
 
 
@@ -166,7 +166,7 @@ A worked solution is in :doc:`/exercises/adversarial`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 10.730 seconds)
+   **Total running time of the script:** (0 minutes 11.874 seconds)
 
 
 .. _sphx_glr_download_api_gallery_adversarial_dynamics_plot_09_wgan_gp.py:

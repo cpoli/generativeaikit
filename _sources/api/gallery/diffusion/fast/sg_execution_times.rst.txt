@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:47.657** total execution time for 3 files **from api/gallery/diffusion/fast**:
+**00:55.082** total execution time for 3 files **from api/gallery/diffusion/fast**:
 
 .. container::
 
@@ -32,12 +32,12 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_api_gallery_diffusion_fast_plot_17_consistency.py` (``plot_17_consistency.py``)
-     - 00:18.600
-     - 0.0
    * - :ref:`sphx_glr_api_gallery_diffusion_fast_plot_15_distillation.py` (``plot_15_distillation.py``)
-     - 00:16.148
+     - 00:23.362
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_fast_plot_17_consistency.py` (``plot_17_consistency.py``)
+     - 00:16.708
      - 0.0
    * - :ref:`sphx_glr_api_gallery_diffusion_fast_plot_14_edm.py` (``plot_14_edm.py``)
-     - 00:12.908
+     - 00:15.013
      - 0.0

@@ -140,10 +140,10 @@ are :math:`B_r = 16` query rows and :math:`B_c = 64` key rows.
 
     N=   64: traffic naive    20,544 flash     5,376 | seconds naive 0.0001 flash 0.0002
     N=  128: traffic naive    73,856 flash    17,408 | seconds naive 0.0001 flash 0.0005
-    N=  256: traffic naive   278,784 flash    61,440 | seconds naive 0.0003 flash 0.0020
-    N=  512: traffic naive 1,081,856 flash   229,376 | seconds naive 0.0010 flash 0.0077
-    N= 1024: traffic naive 4,260,864 flash   884,736 | seconds naive 0.0042 flash 0.0305
-    NumPy speedup of the tiled loop at N = 1024: 0.14x (below 1: no speedup)
+    N=  256: traffic naive   278,784 flash    61,440 | seconds naive 0.0004 flash 0.0021
+    N=  512: traffic naive 1,081,856 flash   229,376 | seconds naive 0.0018 flash 0.0079
+    N= 1024: traffic naive 4,260,864 flash   884,736 | seconds naive 0.0090 flash 0.0314
+    NumPy speedup of the tiled loop at N = 1024: 0.29x (below 1: no speedup)
 
 
 
@@ -205,7 +205,7 @@ A worked solution is in :doc:`/exercises/efficiency`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.318 seconds)
+   **Total running time of the script:** (0 minutes 0.305 seconds)
 
 
 .. _sphx_glr_download_api_gallery_efficiency_attention_plot_14_flash_attention.py:

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:08.725** total execution time for 4 files **from api/gallery/recurrent/simple_rnns**:
+**00:08.042** total execution time for 4 files **from api/gallery/recurrent/simple_rnns**:
 
 .. container::
 
@@ -32,15 +32,15 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_api_gallery_recurrent_simple_rnns_plot_05_vanishing_gradients.py` (``plot_05_vanishing_gradients.py``)
-     - 00:02.960
-     - 0.0
    * - :ref:`sphx_glr_api_gallery_recurrent_simple_rnns_plot_03_bptt.py` (``plot_03_bptt.py``)
-     - 00:02.462
+     - 00:02.594
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_simple_rnns_plot_05_vanishing_gradients.py` (``plot_05_vanishing_gradients.py``)
+     - 00:02.329
      - 0.0
    * - :ref:`sphx_glr_api_gallery_recurrent_simple_rnns_plot_07_rnnlm.py` (``plot_07_rnnlm.py``)
-     - 00:01.987
+     - 00:01.974
      - 0.0
    * - :ref:`sphx_glr_api_gallery_recurrent_simple_rnns_plot_02_elman.py` (``plot_02_elman.py``)
-     - 00:01.316
+     - 00:01.145
      - 0.0

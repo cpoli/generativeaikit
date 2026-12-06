@@ -177,13 +177,6 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../scope.html">
-    Scope and model boundaries
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../index.html">
     API reference
   </a>
@@ -319,13 +312,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../exercises/index.html">
     Exercises
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../scope.html">
-    Scope and model boundaries
   </a>
 </li>
 
@@ -706,10 +692,10 @@ are <span class="math notranslate nohighlight">\(B_r = 16\)</span> query rows an
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>N=   64: traffic naive    20,544 flash     5,376 | seconds naive 0.0001 flash 0.0002
 N=  128: traffic naive    73,856 flash    17,408 | seconds naive 0.0001 flash 0.0005
-N=  256: traffic naive   278,784 flash    61,440 | seconds naive 0.0003 flash 0.0020
-N=  512: traffic naive 1,081,856 flash   229,376 | seconds naive 0.0010 flash 0.0077
-N= 1024: traffic naive 4,260,864 flash   884,736 | seconds naive 0.0042 flash 0.0305
-NumPy speedup of the tiled loop at N = 1024: 0.14x (below 1: no speedup)
+N=  256: traffic naive   278,784 flash    61,440 | seconds naive 0.0004 flash 0.0021
+N=  512: traffic naive 1,081,856 flash   229,376 | seconds naive 0.0018 flash 0.0079
+N= 1024: traffic naive 4,260,864 flash   884,736 | seconds naive 0.0090 flash 0.0314
+NumPy speedup of the tiled loop at N = 1024: 0.29x (below 1: no speedup)
 </pre></div>
 </div>
 </section>
@@ -744,7 +730,7 @@ of the <span class="math notranslate nohighlight">\(T_c = N / B_c\)</span> key b
 <span class="math notranslate nohighlight">\(M \in \{1024, 4096, 16384, 65536\}\)</span>. Confirm that the FlashAttention
 traffic falls roughly as <span class="math notranslate nohighlight">\(1 / M\)</span> until a single tile holds all keys.</p>
 <p>A worked solution is in <a class="reference internal" href="../../../../exercises/efficiency.html"><span class="doc">Exercises: generativeaikit.efficiency</span></a>.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.318 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.305 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-efficiency-attention-plot-14-flash-attention-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/7209836199ab558397261881408a007c/plot_14_flash_attention.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_14_flash_attention.ipynb</span></code></a></p>

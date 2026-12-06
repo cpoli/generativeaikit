@@ -111,10 +111,10 @@ and 32 hidden units. We time both modes as :math:`n` grows.
 
  .. code-block:: none
 
-    n=   4: forward    4 passes    0.27 ms, reverse 1 sweep  0.16 ms
-    n=  16: forward   16 passes    0.59 ms, reverse 1 sweep  0.12 ms
-    n=  64: forward   64 passes    2.18 ms, reverse 1 sweep  0.11 ms
-    n= 256: forward  256 passes    9.04 ms, reverse 1 sweep  0.16 ms
+    n=   4: forward    4 passes    0.28 ms, reverse 1 sweep  0.14 ms
+    n=  16: forward   16 passes    0.52 ms, reverse 1 sweep  0.11 ms
+    n=  64: forward   64 passes    2.13 ms, reverse 1 sweep  0.12 ms
+    n= 256: forward  256 passes    9.74 ms, reverse 1 sweep  0.11 ms
 
 
 
@@ -129,7 +129,7 @@ time it. See :doc:`/exercises/neural`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.214 seconds)
+   **Total running time of the script:** (0 minutes 0.194 seconds)
 
 
 .. _sphx_glr_download_api_gallery_neural_foundations_plot_06_reverse_mode.py:

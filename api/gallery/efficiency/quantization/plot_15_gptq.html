@@ -177,13 +177,6 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../scope.html">
-    Scope and model boundaries
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../index.html">
     API reference
   </a>
@@ -319,13 +312,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../exercises/index.html">
     Exercises
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../scope.html">
-    Scope and model boundaries
   </a>
 </li>
 
@@ -665,10 +651,10 @@ layer, the same as round to nearest (RTN) on the same per-channel grid.</p>
 </span><span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><a class="sphx-glr-backref-module-generativeaikit-efficiency sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../efficiency.html#generativeaikit.efficiency.core.base.CompressedLayer" title="generativeaikit.efficiency.CompressedLayer"><span class="n">g</span></a> <span class="o">&lt;</span> <a class="sphx-glr-backref-module-generativeaikit-efficiency sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../efficiency.html#generativeaikit.efficiency.core.base.CompressedLayer" title="generativeaikit.efficiency.CompressedLayer"><span class="n">r</span></a> <span class="k">for</span> <a class="sphx-glr-backref-module-generativeaikit-efficiency sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../efficiency.html#generativeaikit.efficiency.core.base.CompressedLayer" title="generativeaikit.efficiency.CompressedLayer"><span class="n">g</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-generativeaikit-efficiency sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../efficiency.html#generativeaikit.efficiency.core.base.CompressedLayer" title="generativeaikit.efficiency.CompressedLayer"><span class="n">r</span></a> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">errors</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">GPTQ</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">errors</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">RTN</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="k">assert</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">curves</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">GPTQ</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1.25</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">base</span></a>  <span class="c1"># 3 bits within 25% of float</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>2 bits  RTN  28.35  GPTQ  18.39  (GPTQ pass 0.19 s)
-3 bits  RTN  10.06  GPTQ   9.24  (GPTQ pass 0.18 s)
-4 bits  RTN   8.29  GPTQ   8.08  (GPTQ pass 0.23 s)
-5 bits  RTN   8.01  GPTQ   7.92  (GPTQ pass 0.18 s)
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>2 bits  RTN  28.35  GPTQ  18.39  (GPTQ pass 0.21 s)
+3 bits  RTN  10.06  GPTQ   9.24  (GPTQ pass 0.19 s)
+4 bits  RTN   8.29  GPTQ   8.08  (GPTQ pass 0.22 s)
+5 bits  RTN   8.01  GPTQ   7.92  (GPTQ pass 0.21 s)
 float64 7.85
 </pre></div>
 </div>
@@ -705,7 +691,7 @@ With correlated features it must beat RTN on the layer objective.</p>
 <span class="math notranslate nohighlight">\(H_{ii}\)</span> first. Permute the rows of each layer by decreasing diagonal,
 quantize, and permute back. Does 2-bit perplexity improve?</p>
 <p>A worked solution is in <a class="reference internal" href="../../../../exercises/efficiency.html"><span class="doc">Exercises: generativeaikit.efficiency</span></a>.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.319 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.693 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-efficiency-quantization-plot-15-gptq-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/35a4d0aa34d212084796086aaaff7019/plot_15_gptq.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_15_gptq.ipynb</span></code></a></p>

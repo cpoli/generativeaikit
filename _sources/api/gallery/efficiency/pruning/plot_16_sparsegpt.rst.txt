@@ -95,7 +95,7 @@ Compare it with magnitude pruning and full OBS on the bundled TinyGPT.
     sparsity 0.5  magnitude  13.47  SparseGPT  11.44  OBS  10.04
     sparsity 0.6  magnitude  19.92  SparseGPT  18.03  OBS  12.31
     sparsity 0.7  magnitude  31.96  SparseGPT  34.22  OBS  17.57
-    seconds for the sweep: {'magnitude': 0.48, 'SparseGPT': 0.49, 'OBS': 1.39}
+    seconds for the sweep: {'magnitude': 0.52, 'SparseGPT': 0.62, 'OBS': 1.69}
 
 
 
@@ -195,7 +195,7 @@ A worked solution is in :doc:`/exercises/efficiency`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.405 seconds)
+   **Total running time of the script:** (0 minutes 4.043 seconds)
 
 
 .. _sphx_glr_download_api_gallery_efficiency_pruning_plot_16_sparsegpt.py:

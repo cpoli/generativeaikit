@@ -181,7 +181,7 @@ Copying through a sparse pattern
 
  .. code-block:: none
 
-    copy accuracy: {'dense': 1.0, 'strided': 1.0, 'fixed': 0.93, 'local': 0.128}
+    copy accuracy: {'dense': 1.0, 'strided': 1.0, 'fixed': 0.932, 'local': 0.128}
 
 
 
@@ -196,7 +196,7 @@ Count the pairs that the strided pattern keeps for a length :math:`n` and stride
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 22.522 seconds)
+   **Total running time of the script:** (0 minutes 25.879 seconds)
 
 
 .. _sphx_glr_download_api_gallery_attention_efficiency_plot_10_sparse_transformers.py:

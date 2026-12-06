@@ -162,7 +162,7 @@ with the pixel-space U-Net (``ddpm_shapes``) on the same number of images.
 
  .. code-block:: none
 
-    16 samples: latent 0.013 s, pixel space 0.882 s
+    16 samples: latent 0.015 s, pixel space 0.834 s
     foreground fraction: {'data': 0.314, 'LDM': 0.338}
 
 
@@ -181,7 +181,7 @@ A worked solution is in :doc:`/exercises/diffusion`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.128 seconds)
+   **Total running time of the script:** (0 minutes 1.090 seconds)
 
 
 .. _sphx_glr_download_api_gallery_diffusion_images_plot_12_ldm.py:

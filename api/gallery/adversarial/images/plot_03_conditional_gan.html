@@ -177,13 +177,6 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../scope.html">
-    Scope and model boundaries
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../index.html">
     API reference
   </a>
@@ -319,13 +312,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../exercises/index.html">
     Exercises
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../scope.html">
-    Scope and model boundaries
   </a>
 </li>
 
@@ -671,7 +657,7 @@ vector and as planes to an image.</p>
 </span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">asked</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange" title="numpy.arange"><span class="n">np</span><span class="o">.</span><span class="n">arange</span></a><span class="p">(</span><span class="mi">60</span><span class="p">)</span> <span class="o">%</span> <span class="mi">10</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">trained in </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">run</span><span class="o">.</span><span class="n">seconds</span></a><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>trained in 21.7 s
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>trained in 22.8 s
 </pre></div>
 </div>
 </section>
@@ -688,7 +674,7 @@ label it was asked for. Chance is 10%.</p>
 </span><span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">accuracy</span></a> <span class="o">&gt;</span> <span class="mf">0.3</span><span class="w">
 </span><span class="k">assert</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">d</span></a><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">2.0</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>nearest training image at 1.52; label accuracy 62%
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>nearest training image at 1.42; label accuracy 68%
 </pre></div>
 </div>
 <p>Each column was asked for one digit.</p>
@@ -710,7 +696,7 @@ label it was asked for. Chance is 10%.</p>
 <p>Remove the condition from the discriminator only (it sees images, the
 generator still gets labels). What happens to the label accuracy, and why?</p>
 <p>A worked solution is in <a class="reference internal" href="../../../../exercises/adversarial.html"><span class="doc">Exercises: generativeaikit.adversarial</span></a>.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 21.824 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 22.933 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-adversarial-images-plot-03-conditional-gan-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/c319678a2257217c9af6ec6a875c17bd/plot_03_conditional_gan.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_03_conditional_gan.ipynb</span></code></a></p>

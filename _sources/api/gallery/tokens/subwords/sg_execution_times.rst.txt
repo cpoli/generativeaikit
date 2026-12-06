@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:47.818** total execution time for 10 files **from api/gallery/tokens/subwords**:
+**00:45.969** total execution time for 10 files **from api/gallery/tokens/subwords**:
 
 .. container::
 
@@ -32,33 +32,33 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_02_wordpiece.py` (``plot_02_wordpiece.py``)
-     - 00:11.517
-     - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_05_sentencepiece.py` (``plot_05_sentencepiece.py``)
-     - 00:10.527
+     - 00:11.253
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_04_unigram_lm.py` (``plot_04_unigram_lm.py``)
-     - 00:10.262
+     - 00:10.953
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_02_wordpiece.py` (``plot_02_wordpiece.py``)
+     - 00:10.165
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_01_gage_compression.py` (``plot_01_gage_compression.py``)
-     - 00:04.478
-     - 0.0
-   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_03_sennrich_bpe.py` (``plot_03_sennrich_bpe.py``)
-     - 00:03.557
+     - 00:04.377
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_06_byte_level_bpe.py` (``plot_06_byte_level_bpe.py``)
-     - 00:03.159
+     - 00:02.467
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_03_sennrich_bpe.py` (``plot_03_sennrich_bpe.py``)
+     - 00:02.445
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_09_glitch_tokens.py` (``plot_09_glitch_tokens.py``)
-     - 00:01.597
+     - 00:01.991
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_07_bpe_dropout.py` (``plot_07_bpe_dropout.py``)
-     - 00:01.143
+     - 00:01.014
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_10_blt_patches.py` (``plot_10_blt_patches.py``)
-     - 00:00.854
+     - 00:00.714
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_08_byt5_bytes.py` (``plot_08_byt5_bytes.py``)
-     - 00:00.724
+     - 00:00.590
      - 0.0

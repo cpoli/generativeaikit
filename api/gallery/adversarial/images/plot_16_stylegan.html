@@ -177,13 +177,6 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../scope.html">
-    Scope and model boundaries
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../index.html">
     API reference
   </a>
@@ -319,13 +312,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../exercises/index.html">
     Exercises
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../scope.html">
-    Scope and model boundaries
   </a>
 </li>
 
@@ -700,8 +686,8 @@ real digits score about 4.6, a collapsed generator near 0.</p>
 </span><span class="k">assert</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">collapsed</span></a> <span class="o">&lt;</span> <span class="mf">0.3</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">real_div</span></a> <span class="o">&lt;</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">healthy</span></a><span class="w">
 </span><span class="k">assert</span> <span class="n">nearest</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">runs</span></a><span class="p">[</span><span class="kc">True</span><span class="p">]</span><span class="o">.</span><span class="n">final_samples</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">6</span> <span class="o">&gt;</span> <span class="n">nearest</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">runs</span></a><span class="p">[</span><span class="kc">False</span><span class="p">]</span><span class="o">.</span><span class="n">final_samples</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>minibatch std False: diversity 0.00, nearest real 3.61, 1 digit classes
-minibatch std  True: diversity 4.61, nearest real 2.50, 7 digit classes
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>minibatch std False: diversity 0.00, nearest real 4.00, 1 digit classes
+minibatch std  True: diversity 4.66, nearest real 1.72, 10 digit classes
 </pre></div>
 </div>
 <p>Mixing styles of the trained generator. The top row is <span class="math notranslate nohighlight">\(G(z_2)\)</span> for
@@ -746,7 +732,7 @@ their coarse parent than to their fine one: the 4x4 layer sets the layout.</p>
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../../../_images/sphx_glr_plot_16_stylegan_001.png" srcset="../../../../_images/sphx_glr_plot_16_stylegan_001.png" alt="without minibatch std, with minibatch std, style mixing: coarse from column 1, fine from row 1" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>pooled distance of mixes: to coarse parent 0.86, to fine parent 1.44
+<img src="../../../../_images/sphx_glr_plot_16_stylegan_001.png" srcset="../../../../_images/sphx_glr_plot_16_stylegan_001.png" alt="without minibatch std, with minibatch std, style mixing: coarse from column 1, fine from row 1" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>pooled distance of mixes: to coarse parent 0.86, to fine parent 1.28
 </pre></div>
 </div>
 </section>
@@ -756,7 +742,7 @@ their coarse parent than to their fine one: the 4x4 layer sets the layout.</p>
 the diversity and the number of digit classes with the two-layer mapping
 above. Then move the crossover to 2 and explain what the mixes show.</p>
 <p>A worked solution is in <a class="reference internal" href="../../../../exercises/adversarial.html"><span class="doc">Exercises: generativeaikit.adversarial</span></a>.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 27.894 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 30.187 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-adversarial-images-plot-16-stylegan-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/8278690fa67724aaaf6aaed4f2984615/plot_16_stylegan.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_16_stylegan.ipynb</span></code></a></p>

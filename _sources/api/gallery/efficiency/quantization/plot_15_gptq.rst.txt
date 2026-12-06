@@ -81,10 +81,10 @@ Compare them on the bundled TinyGPT.
 
  .. code-block:: none
 
-    2 bits  RTN  28.35  GPTQ  18.39  (GPTQ pass 0.19 s)
-    3 bits  RTN  10.06  GPTQ   9.24  (GPTQ pass 0.18 s)
-    4 bits  RTN   8.29  GPTQ   8.08  (GPTQ pass 0.23 s)
-    5 bits  RTN   8.01  GPTQ   7.92  (GPTQ pass 0.18 s)
+    2 bits  RTN  28.35  GPTQ  18.39  (GPTQ pass 0.21 s)
+    3 bits  RTN  10.06  GPTQ   9.24  (GPTQ pass 0.19 s)
+    4 bits  RTN   8.29  GPTQ   8.08  (GPTQ pass 0.22 s)
+    5 bits  RTN   8.01  GPTQ   7.92  (GPTQ pass 0.21 s)
     float64 7.85
 
 
@@ -152,7 +152,7 @@ A worked solution is in :doc:`/exercises/efficiency`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.319 seconds)
+   **Total running time of the script:** (0 minutes 2.693 seconds)
 
 
 .. _sphx_glr_download_api_gallery_efficiency_quantization_plot_15_gptq.py:

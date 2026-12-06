@@ -88,7 +88,7 @@ Training
  .. code-block:: none
 
     parameters: G 5425, D 2545
-    trained in 19.9 s
+    trained in 20.9 s
 
 
 
@@ -138,8 +138,8 @@ the samples spread over the classes or collapse onto a few.
 
     uniform noise: nearest training image at distance 4.12
       untrained G: nearest training image at distance 3.99
-        trained G: nearest training image at distance 1.59
-    nearest digits: [4, 18, 0, 7, 1, 8, 1, 9, 10, 6]
+        trained G: nearest training image at distance 1.61
+    nearest digits: [8, 7, 1, 13, 2, 5, 2, 16, 6, 4]
 
 
 
@@ -187,7 +187,7 @@ A worked solution is in :doc:`/exercises/adversarial`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 20.101 seconds)
+   **Total running time of the script:** (0 minutes 21.155 seconds)
 
 
 .. _sphx_glr_download_api_gallery_adversarial_images_plot_04_dcgan.py:

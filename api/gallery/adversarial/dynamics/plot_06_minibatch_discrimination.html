@@ -177,13 +177,6 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../scope.html">
-    Scope and model boundaries
-  </a>
-</li>
-
-
-<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../index.html">
     API reference
   </a>
@@ -319,13 +312,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../exercises/index.html">
     Exercises
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../scope.html">
-    Scope and model boundaries
   </a>
 </li>
 
@@ -668,9 +654,9 @@ discriminator ten times slower than the generator (learning rates 2e-4 and
 </span><span class="k">assert</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">coverage</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">plain</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">covered</span> <span class="o">&lt;</span><span class="o">=</span> <span class="mi">1</span><span class="w">
 </span><span class="k">assert</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">coverage</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">minibatch discrimination</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">covered</span> <span class="o">&gt;</span><span class="o">=</span> <span class="mi">6</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>                   plain: 0 modes, 0% on a mode, 1.5 s
-        feature matching: 0 modes, 2% on a mode, 1.6 s
-minibatch discrimination: 7 modes, 26% on a mode, 5.6 s
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>                   plain: 0 modes, 0% on a mode, 1.7 s
+        feature matching: 0 modes, 2% on a mode, 1.9 s
+minibatch discrimination: 7 modes, 26% on a mode, 5.9 s
 </pre></div>
 </div>
 <p>Feature matching does not help here: matching the <em>mean</em> feature of the
@@ -710,7 +696,7 @@ four rows are identical: those rows score close to 3 on every kernel.</p>
 <p>Repeat the minibatch-discrimination run with seeds 0 to 3 and with
 <code class="docutils literal notranslate"><span class="pre">kernels</span></code> 2 and 10. How reliable is the fix at this budget?</p>
 <p>A worked solution is in <a class="reference internal" href="../../../../exercises/adversarial.html"><span class="doc">Exercises: generativeaikit.adversarial</span></a>.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 9.253 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 9.931 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-adversarial-dynamics-plot-06-minibatch-discrimination-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/b32ba06af9909fe668b51ca56970710b/plot_06_minibatch_discrimination.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_06_minibatch_discrimination.ipynb</span></code></a></p>
