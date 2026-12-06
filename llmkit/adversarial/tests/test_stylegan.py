@@ -14,6 +14,7 @@ from llmkit.adversarial import (
     adain,
     pixel_norm,
     style_mix,
+    stylegan_digits,
     train_gan,
 )
 from llmkit.adversarial.systems import ConvDiscriminator
@@ -85,3 +86,12 @@ def test_style_generator_trains_with_train_gan() -> None:
         G, D, lambda rng, n: images[rng.integers(16, size=n)], 4, steps=10, batch=8, seed=0
     )
     assert r.d_losses.shape == (10,) and np.all(np.isfinite(r.g_losses))
+
+
+def test_stylegan_digits_checkpoint_loads_in_eval_mode():
+    G = stylegan_digits()
+    assert not G.training and G.num_styles == 2
+    assert all(p.data.dtype == np.float64 for p in G.parameters())
+    with nn.no_grad():
+        x = G(nn.Tensor(np.random.default_rng(0).normal(size=(3, 8)))).data
+    assert x.shape == (3, 1, 8, 8) and np.all((x >= 0) & (x <= 1))

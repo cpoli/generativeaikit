@@ -49,17 +49,15 @@ assert abs(adv.truncated_normal_variance(1.0) - (1 - 2 * math.exp(-0.5) / math.s
                                                  / math.erf(1 / math.sqrt(2)))) < 1e-12  # fmt: skip
 
 # %%
-# Train the StyleGAN
-# ------------------
-# The same 1000-step run as the StyleGAN example, with the minibatch
-# standard deviation channel in the discriminator.
+# Load the StyleGAN
+# -----------------
+# The same 1000-step run as the StyleGAN example, with the minibatch standard
+# deviation channel in the discriminator. It is loaded from a checkpoint
+# (``scripts/checkpoints/adversarial.py``): GAN training turns the last-bit
+# differences between machines' BLAS kernels into different generators.
 
 data = datasets.digits(1024, 8, seed=0)
 X = data.images[:, None]
-
-
-def sample_real(gen: np.random.Generator, n: int) -> np.ndarray:
-    return X[gen.integers(len(X), size=n)]
 
 
 def nearest(samples: np.ndarray) -> tuple[float, int]:
@@ -68,11 +66,7 @@ def nearest(samples: np.ndarray) -> tuple[float, int]:
     return float(d.min(axis=1).mean()), len(set(data.labels[d.argmin(axis=1)].tolist()))
 
 
-G = adv.StyleGenerator(8, 8, size=8, width=16, rng=0)
-D = adv.ConvDiscriminator(size=8, width=16, minibatch_std=True, rng=10)
-adv.train_gan(
-    G, D, sample_real, 8, steps=1000, batch=32, lr_g=2e-3, lr_d=2e-3, snapshot_size=64, seed=0
-)  # fmt: skip
+G = adv.stylegan_digits()
 
 # %%
 # Sweeping psi

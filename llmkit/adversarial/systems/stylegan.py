@@ -17,12 +17,19 @@ from __future__ import annotations
 
 import numpy as np
 
-from llmkit import _validation
+from llmkit import _checkpoints, _validation
 from llmkit import neural as nn
 from llmkit.adversarial.systems.losses import leaky_relu
 from llmkit.constants import DEFAULT_SEED
 
-__all__ = ["MappingNetwork", "StyleGenerator", "adain", "pixel_norm", "style_mix"]
+__all__ = [
+    "MappingNetwork",
+    "StyleGenerator",
+    "adain",
+    "pixel_norm",
+    "style_mix",
+    "stylegan_digits",
+]
 
 
 def pixel_norm(z: nn.Tensor, eps: float = 1e-8) -> nn.Tensor:
@@ -199,3 +206,28 @@ def style_mix(generator: StyleGenerator, z1: nn.Tensor, z2: nn.Tensor, crossover
     w1, w2 = generator.mapping(z1), generator.mapping(z2)
     per_layer = [w1 if i < crossover else w2 for i in range(generator.num_styles)]
     return generator.synthesize(nn.stack(per_layer, axis=1))
+
+
+def stylegan_digits() -> StyleGenerator:
+    """The bundled StyleGAN of the truncation example, in eval mode.
+
+    A ``StyleGenerator(8, 8, size=8, width=16)`` trained by :func:`train_gan` for 1000
+    steps on 1024 8x8 ``llmkit.datasets.digits`` against a
+    :class:`ConvDiscriminator` with the minibatch standard deviation channel;
+    ``scripts/checkpoints/adversarial.py`` regenerates it. A checkpoint keeps the
+    example's numbers the same on every machine: GAN training amplifies the last-bit
+    differences between BLAS kernels into different generators.
+
+    Examples
+    --------
+    >>> G = stylegan_digits()
+    >>> G.num_styles, G.training
+    (2, False)
+    """
+    data = _checkpoints.load("adversarial_stylegan_digits")
+    G = StyleGenerator(8, 8, size=8, width=16, rng=0)
+    G.load_state_dict(
+        {k: np.asarray(v, dtype=np.float64) for k, v in data.items() if not k.startswith("__")}
+    )
+    G.eval()
+    return G
