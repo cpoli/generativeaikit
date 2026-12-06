@@ -28,7 +28,7 @@ from collections.abc import Callable, Sequence
 
 import numpy as np
 
-from llmkit import _validation, datasets, neural
+from llmkit import _checkpoints, _validation, datasets, neural
 from llmkit.tools.core.base import FloatArray, IntArray, ToolCallFilter
 from llmkit.tools.systems.environments import Calculator
 from llmkit.tools.utils import as_rng
@@ -44,6 +44,7 @@ __all__ = [
     "insert_call",
     "strip_calls",
     "tool_tokenizer",
+    "toolformer_base",
     "with_random_calls",
 ]
 
@@ -56,6 +57,31 @@ _CALL = re.compile(r"\[[^\]]*\]")
 def tool_tokenizer() -> datasets.CharTokenizer:
     """The :class:`~llmkit.datasets.text.CharTokenizer` over :data:`TOOL_CHARS`."""
     return datasets.CharTokenizer(TOOL_CHARS)
+
+
+def toolformer_base() -> neural.TinyGPT:
+    """The bundled base model of the Toolformer example, in eval mode.
+
+    A :class:`~llmkit.neural.TinyGPT` (``d_model=32``, two layers, four heads, context 32)
+    trained by :func:`~llmkit.tools.train_masked_lm` for 2000 steps on 4000
+    :func:`addition_lines` of three digits, half of them with a random call
+    (:func:`with_random_calls`); ``scripts/checkpoints/tools.py`` regenerates it. A
+    checkpoint keeps the example's numbers the same on every machine: 2000 steps amplify
+    the last-bit differences between BLAS kernels.
+
+    Examples
+    --------
+    >>> model = toolformer_base()
+    >>> model.num_parameters(), model.training
+    (27008, False)
+    """
+    data = _checkpoints.load("tools_toolformer_base")
+    model = neural.TinyGPT(len(TOOL_CHARS), 32, 2, 4, 32, seed=0)
+    model.load_state_dict(
+        {k: np.asarray(v, dtype=np.float64) for k, v in data.items() if not k.startswith("__")}
+    )
+    model.eval()
+    return model
 
 
 def addition_lines(n: int, digits: int = 3, seed: int | np.random.Generator = 0) -> list[str]:

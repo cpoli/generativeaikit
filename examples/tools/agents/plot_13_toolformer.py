@@ -31,12 +31,14 @@ tl = llmkit.tools
 # %%
 # A base model that knows the syntax
 # ----------------------------------
-# Half of 4000 lines carry one call at a random position after the ``=`` sign.
+# The base model was trained for 2000 steps on 4000 lines, half of them carrying one
+# call at a random position after the ``=`` sign. It is loaded from a checkpoint
+# (``scripts/checkpoints/tools.py``), because that many steps magnify the last-bit
+# differences between machines' BLAS kernels.
 
 lines = tl.addition_lines(4000, digits=3, seed=0)
-x, y = tl.encode_lines(tl.with_random_calls(lines, fraction=0.5, seed=1), 32)
 V = len(tl.TOOL_CHARS)
-base = tl.train_masked_lm(x, y, V, 2000, d_model=32, n_layers=2, n_heads=4, batch=32, seed=0)
+base = tl.toolformer_base()
 print(base.num_parameters(), "parameters")
 
 # %%

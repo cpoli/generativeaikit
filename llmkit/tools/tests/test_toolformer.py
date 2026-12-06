@@ -14,6 +14,7 @@ from llmkit.tools import (
     insert_call,
     strip_calls,
     tool_tokenizer,
+    toolformer_base,
     with_random_calls,
 )
 
@@ -118,3 +119,11 @@ def test_generate_with_tool_fills_results_and_drops_errors():
     assert capped == ["17+25111"]
     unopened = generate_with_tool(_Scripted(p, ">=1."), [p])
     assert unopened == ["17+25>=1."]
+
+
+def test_toolformer_base_checkpoint_loads_in_eval_mode():
+    model = toolformer_base()
+    assert not model.training and model.num_parameters() == 27008
+    assert all(p.data.dtype == np.float64 for p in model.parameters())
+    out = generate_with_tool(model, ["123+456"])
+    assert out[0].startswith("123+456")

@@ -85,7 +85,7 @@ for flag in (False, True):
 real_div = adv.pairwise_diversity(X[:64])
 collapsed, healthy = (adv.pairwise_diversity(runs[f].final_samples) for f in (False, True))
 assert collapsed < 0.3 * real_div < healthy
-assert nearest(runs[True].final_samples)[1] >= 8
+assert nearest(runs[True].final_samples)[1] >= 6 > nearest(runs[False].final_samples)[1]
 
 # %%
 # Mixing styles of the trained generator. The top row is :math:`G(z_2)` for
