@@ -1,0 +1,470 @@
+Reasoning: breakthroughs
+========================
+
+.. include:: /_generated/nav/reasoning.rst
+
+.. epigraph::
+
+   "Let's think step by step."
+   -- the zero-shot trigger of Kojima et al., 2022
+
+A language model answers in one forward pass per token, so the computation behind
+an answer is bounded by the model's depth unless the model writes intermediate
+tokens and reads them back. Research on reasoning asks how to buy more computation
+at inference time and how to spend it well: by asking for steps (chain of thought,
+scratchpads, least-to-most), by sampling many chains and choosing among them
+(self-consistency, verifiers, process rewards), by searching over partial solutions
+(Monte Carlo tree search, tree of thoughts), by training on the model's own correct
+chains (STaR), by thinking in hidden states instead of tokens (Coconut), and by
+controlling how long the model thinks (budget forcing). Alongside these methods came
+questions about what the steps do: what a transformer computes in context, what
+intermediate tokens add to its expressive power, and whether a written chain is the
+reason for the answer at all.
+
+This chronology traces those ideas through :mod:`llmkit.reasoning`. The large models
+of the original papers are replaced by tiny transformers trained in seconds on
+problems whose every step is checkable: multi-digit addition with or without a
+``[7+5+0=12,...]`` scratchpad, bit-string parity, a subtraction game and the game of
+24. Bundled checkpoints stand in for anything that takes longer than an example's
+budget. The curves are small, but the mechanisms are the papers' own.
+
+.. contents:: Timeline
+   :local:
+   :depth: 1
+
+2006 -- Upper confidence bounds applied to trees (UCT)
+------------------------------------------------------
+
+Levente Kocsis and Csaba Szepesvári turned Monte Carlo planning into a bandit
+problem at every node of a growing tree. A simulation descends by picking the child
+with the highest upper confidence bound,
+
+.. math::
+
+   a^* = \arg\max_a \left( \frac{W_a}{N_a} + c \sqrt{\frac{\ln \sum_b N_b}{N_a}} \right),
+
+adds one new node, finishes the game with a random playout and backs the result up
+the path. Visits concentrate on good moves, the value estimates converge to minimax
+values, and the most-visited root move is played. UCT became the core of Go programs
+and, through AlphaGo, of search over reasoning steps.
+
+*Implementation:* :func:`llmkit.reasoning.systems.search.uct_search` on
+:class:`~llmkit.reasoning.systems.search.SubtractionGame` (take 1 to 3 stones; who
+takes the last wins), with statistics keyed by the path from the root so the search
+is a tree. :func:`~llmkit.reasoning.systems.search.search_curve` compares it with
+:func:`~llmkit.reasoning.systems.search.flat_monte_carlo`, which spreads the same
+playouts evenly over the root moves: with enough simulations UCT finds the winning
+move from every winning position, while flat sampling stays near chance.
+
+*References:* L. Kocsis and C. Szepesvári, "Bandit based Monte-Carlo planning",
+*ECML 2006*, LNCS 4212, 282–293 (2006),
+`DOI <https://doi.org/10.1007/11871842_29>`__.
+
+.. minigallery:: ../../examples/reasoning/search/plot_01_uct.py
+
+2020 -- Few-shot prompting
+--------------------------
+
+Brown et al. showed that GPT-3 could do a task from a few worked examples placed in
+its prompt, without any gradient update. The demonstrations condition the next-token
+distribution,
+
+.. math::
+
+   \hat{y} = \arg\max_y \; p_\theta(y \mid x_1, y_1, \dots, x_k, y_k, x),
+
+and accuracy rose with both the number of shots and the model size. Prompting became
+a way to program a model, and the format of the demonstrations became the lever
+that later reasoning methods pull.
+
+*Implementation:* :func:`llmkit.reasoning.systems.prompting.chain_prompting` on a
+model trained on :func:`~llmkit.reasoning.systems.prompting.cot_corpus`, a mixed
+corpus of single problems and ``|``-separated demonstrations, some with
+scratchpads. Demonstrations with bare answers help on one-digit sums but not on
+two-digit ones; the model copies the format it is shown, so the next entries change
+the format.
+
+*References:* T. B. Brown et al., "Language models are few-shot learners", *NeurIPS*
+33 (2020), `arXiv:2005.14165 <https://arxiv.org/abs/2005.14165>`__.
+
+.. minigallery:: ../../examples/reasoning/prompting/plot_02_few_shot.py
+
+2021 -- Scratchpads
+-------------------
+
+Nye et al. trained transformers to write the intermediate state of a computation
+(the digits and carries of an addition, the trace of a program) before the answer.
+A target that is a long function of the input becomes a sequence of short ones,
+
+.. math::
+
+   s_i = (a_i + b_i + c_{i-1}) \bmod 10, \qquad c_i = \lfloor (a_i + b_i + c_{i-1}) / 10 \rfloor,
+
+each a function of a few tokens already written, and models that failed at direct
+answers learned the task and generalised to longer inputs.
+
+*Implementation:* :func:`llmkit.reasoning.systems.formats.addition` writes the
+scratchpad ``[a_i+b_i+c=s,...]`` from the least significant digit, and
+:func:`~llmkit.reasoning.systems.prompting.train_lm` trains two identical models on
+the same three-digit sums, one answering directly and one with the scratchpad. After
+800 steps the direct model gets almost nothing right and the scratchpad model about
+a quarter; the bundled scratchpad model, trained longer, is exact.
+
+*References:* M. Nye et al., "Show your work: scratchpads for intermediate
+computation with language models", arXiv preprint (2021),
+`arXiv:2112.00114 <https://arxiv.org/abs/2112.00114>`__.
+
+.. minigallery:: ../../examples/reasoning/training/plot_03_scratchpads.py
+
+2021 -- Training verifiers
+--------------------------
+
+Cobbe et al. released GSM8K and sampled many solutions to each grade-school problem,
+labelled each by its final answer, and trained a verifier to predict the label. At
+test time the generator draws :math:`n` solutions and the verifier ranks them,
+
+.. math::
+
+   \hat{y} = y_{i^*}, \qquad i^* = \arg\max_{i \le n} v_\phi(x, y_i),
+
+which gained as much as a thirty-fold larger generator. With too many samples the
+verifier begins to pick wrong solutions it scores too highly.
+
+*Implementation:* :func:`llmkit.reasoning.systems.verifiers.sample_solutions`,
+:func:`~llmkit.reasoning.systems.verifiers.outcome_targets` and
+:func:`~llmkit.reasoning.systems.verifiers.train_scorer` fit a
+:class:`~llmkit.reasoning.systems.verifiers.ScoreModel` initialised from the
+generator; :func:`~llmkit.reasoning.systems.verifiers.best_of_n` compares it with a
+random pick, majority voting and the pass@n oracle. The verifier gains more than ten
+points at two samples and then declines, the large-:math:`n` effect of the paper,
+while the vote keeps improving.
+
+*References:* K. Cobbe et al., "Training verifiers to solve math word problems",
+arXiv preprint (2021), `arXiv:2110.14168 <https://arxiv.org/abs/2110.14168>`__.
+
+.. minigallery:: ../../examples/reasoning/verification/plot_04_verifiers.py
+
+2022 -- Chain-of-thought prompting
+----------------------------------
+
+Wei et al. replaced the answers in few-shot demonstrations by worked solutions. The
+model then writes a chain :math:`z` before its answer,
+
+.. math::
+
+   p(y \mid x) = \sum_z p(z \mid x)\, p(y \mid x, z) \approx p(y \mid x, \hat{z}),
+
+and on arithmetic, commonsense and symbolic benchmarks the gain was large and
+appeared only beyond about 100B parameters.
+
+*Implementation:* :func:`llmkit.reasoning.systems.prompting.chain_prompting`
+compares direct prompts, bare-answer demonstrations and worked demonstrations on the
+mixed-corpus model. One worked one-digit demonstration raises two-digit accuracy
+from about a quarter to almost every sum; the emergence with scale is not
+reproduced.
+
+*References:* J. Wei et al., "Chain-of-thought prompting elicits reasoning in large
+language models", *NeurIPS* 35 (2022),
+`arXiv:2201.11903 <https://arxiv.org/abs/2201.11903>`__.
+
+.. minigallery:: ../../examples/reasoning/prompting/plot_05_chain_of_thought.py
+
+2022 -- Zero-shot chain of thought
+----------------------------------
+
+Kojima et al. found that the demonstrations are not needed: appending "Let's think
+step by step" to a question makes a large model write its reasoning, and a second
+prompt extracts the answer. The trigger :math:`t` alone shifts the completions
+towards chains,
+
+.. math::
+
+   p(z \mid x, t) \gg p(z \mid x) \quad \text{for step-by-step } z,
+
+and raised MultiArith accuracy from 18% to 79% with one model.
+
+*Implementation:* the trigger is the single character
+``llmkit.reasoning.TRIGGER`` (``"?"``), which in the mixed corpus always precedes a
+scratchpad. :func:`llmkit.reasoning.systems.prompting.accuracy` with
+``suffix=TRIGGER`` takes two-digit accuracy from about a quarter to nearly every
+sum, and every triggered completion opens a scratchpad.
+
+*References:* T. Kojima, S. S. Gu, M. Reid, Y. Matsuo and Y. Iwasawa, "Large
+language models are zero-shot reasoners", *NeurIPS* 35 (2022),
+`arXiv:2205.11916 <https://arxiv.org/abs/2205.11916>`__.
+
+.. minigallery:: ../../examples/reasoning/prompting/plot_06_zero_shot_cot.py
+
+2022 -- Self-consistency
+------------------------
+
+Wang et al. sampled many chains of thought and took a majority vote over their final
+answers, marginalising over reasoning paths instead of trusting the greedy one:
+
+.. math::
+
+   \hat{y} = \arg\max_y \sum_{i=1}^{k} \mathbf{1}[\mathrm{ans}(z_i) = y].
+
+Wrong chains rarely agree, so the vote beat greedy decoding by up to 18 points on
+GSM8K.
+
+*Implementation:* :func:`llmkit.reasoning.systems.verifiers.self_consistency` with
+:func:`~llmkit.reasoning.systems.verifiers.majority_vote` on the bundled scratchpad
+model at temperature 1.5. A single sample is right about three times in four on
+three-digit sums and a vote of nine gets every sum; greedy decoding is already exact
+for this model, so the vote recovers it rather than beating it.
+
+*References:* X. Wang et al., "Self-consistency improves chain of thought reasoning
+in language models", *ICLR* (2023),
+`arXiv:2203.11171 <https://arxiv.org/abs/2203.11171>`__.
+
+.. minigallery:: ../../examples/reasoning/verification/plot_07_self_consistency.py
+
+2022 -- Least-to-most prompting
+-------------------------------
+
+Zhou et al. prompted a model first to break a problem into simpler subproblems and
+then to solve them in order, each answer feeding the next prompt. A sum of :math:`m`
+terms becomes the chain
+
+.. math::
+
+   s_1 = a_1 + a_2, \qquad s_j = s_{j-1} + a_{j+1}, \quad j = 2, \dots, m - 1,
+
+and on SCAN the method generalised to commands longer than any in its prompt, where
+chain of thought failed.
+
+*Implementation:* :func:`llmkit.reasoning.systems.prompting.least_to_most` sums
+:func:`~llmkit.reasoning.systems.prompting.sum_problems` of two to six terms with the
+two-operand scratchpad model; the decomposition is written by the function, not
+proposed by the model. The model cannot read a three-term sum at all, but decomposed
+it stays above 75% at six terms.
+
+*References:* D. Zhou et al., "Least-to-most prompting enables complex reasoning in
+large language models", *ICLR* (2023),
+`arXiv:2205.10625 <https://arxiv.org/abs/2205.10625>`__.
+
+.. minigallery:: ../../examples/reasoning/prompting/plot_08_least_to_most.py
+
+2022 -- STaR: the self-taught reasoner
+--------------------------------------
+
+Zelikman et al. bootstrapped rationales from a few examples. Each iteration the
+model writes a rationale for every training problem, keeps those that reach the
+right answer, and the original model is fine-tuned on the result,
+
+.. math::
+
+   \mathcal{D}_{t+1} = \mathcal{D}_0 \cup
+   \{(x, z, y) : (z, \hat{y}) \sim p_{\theta_t}(\cdot \mid x),\ \hat{y} = y\},
+
+with "rationalisation" (generating a rationale given the answer) for problems the
+model fails. Only the answer is ever checked.
+
+*Implementation:* :func:`llmkit.reasoning.systems.star.star`, without
+rationalisation. A model trained on 192 worked two-digit sums starts at 13%, and two
+rounds on 1000 problems without rationales take it to about 45% while the kept set
+triples.
+
+*References:* E. Zelikman, Y. Wu, J. Mu and N. D. Goodman, "STaR: bootstrapping
+reasoning with reasoning", *NeurIPS* 35 (2022),
+`arXiv:2203.14465 <https://arxiv.org/abs/2203.14465>`__.
+
+.. minigallery:: ../../examples/reasoning/training/plot_09_star.py
+
+2022 -- In-context learning as regression
+-----------------------------------------
+
+Garg et al. trained transformers from scratch on prompts
+:math:`(x_1, f(x_1), \dots, x_k, f(x_k), x_q)` of random linear functions and found
+that their predictions match least squares, so in-context learning can be studied as
+a learning algorithm. Von Oswald et al. then showed that one linear self-attention
+layer implements one step of gradient descent on the in-context loss:
+
+.. math::
+
+   \sum_{j=1}^{k} (\eta\, y_j)\, x_j^\top x_q = (w_0 - \eta \nabla_w L(w_0))^\top x_q,
+   \qquad L(w) = \tfrac12 \sum_j (w^\top x_j - y_j)^2, \quad w_0 = 0.
+
+*Implementation:* :func:`llmkit.reasoning.systems.icl.compare_icl` scores a bundled
+three-layer :class:`~llmkit.reasoning.systems.icl.ICLTransformer` on four-dimensional
+problems against :func:`~llmkit.reasoning.systems.icl.least_squares_predictions` and
+:func:`~llmkit.reasoning.systems.icl.gd_predictions` at the
+:func:`~llmkit.reasoning.systems.icl.optimal_gd_rate`; its error falls far below one
+GD step and towards least squares as points accumulate.
+:func:`~llmkit.reasoning.systems.icl.gd_attention_weights` builds the construction,
+and :func:`~llmkit.reasoning.systems.icl.linear_attention` with it matches one GD
+step to rounding error.
+
+*References:* S. Garg, D. Tsipras, P. Liang and G. Valiant, "What can transformers
+learn in-context? A case study of simple function classes", *NeurIPS* 35 (2022),
+`arXiv:2208.01066 <https://arxiv.org/abs/2208.01066>`__; J. von Oswald et al.,
+"Transformers learn in-context by gradient descent", *ICML*, PMLR 202 (2023),
+`arXiv:2212.07677 <https://arxiv.org/abs/2212.07677>`__.
+
+.. minigallery:: ../../examples/reasoning/analysis/plot_10_icl_regression.py
+
+2023 -- Tree of thoughts
+------------------------
+
+Yao et al. let a language model propose several next thoughts, rate the partial
+solutions and keep the best :math:`b` at each depth, a beam search over reasoning
+steps:
+
+.. math::
+
+   S_{t+1} = \operatorname{top}_b \{ s' \in \mathrm{children}(s) : s \in S_t \}
+   \ \text{by}\ V(s').
+
+On the game of 24 GPT-4 solved 74% of puzzles this way and 4% with chain-of-thought
+prompting.
+
+*Implementation:* :func:`llmkit.reasoning.systems.search.tree_of_thoughts` on 40
+solvable puzzles, with a simulated evaluator: the exact
+:func:`~llmkit.reasoning.systems.search.solvable` verdict flipped with probability
+0.2. With breadth 5 the tree solves 38% of the puzzles, against 23% for 50
+:func:`~llmkit.reasoning.systems.search.random_chains` of about the same cost and
+none for a single chain.
+
+*References:* S. Yao et al., "Tree of thoughts: deliberate problem solving with
+large language models", *NeurIPS* 36 (2023),
+`arXiv:2305.10601 <https://arxiv.org/abs/2305.10601>`__.
+
+.. minigallery:: ../../examples/reasoning/search/plot_11_tree_of_thoughts.py
+
+2023 -- Process reward models
+-----------------------------
+
+Lightman et al. had humans label every step of 800,000 sampled solutions to MATH
+problems and trained a process reward model to predict whether each step is right.
+A solution is scored by the probability that all its steps are,
+
+.. math::
+
+   \mathrm{score}(y) = \prod_{t} p_\phi(\text{step } t \text{ correct} \mid x, y_{\le t}),
+
+and best-of-1860 with the PRM solved 78% of a test subset, against 72% with an
+outcome reward model and 70% with majority voting.
+
+*Implementation:* :func:`llmkit.reasoning.systems.verifiers.process_targets` labels
+each scratchpad step by comparison with
+:func:`~llmkit.reasoning.systems.formats.true_steps`, so the labels are free. The
+bundled process verifier beats the outcome verifier at every :math:`n > 1`, though
+at this scale majority voting beats both by eight samples.
+
+*References:* H. Lightman et al., "Let's verify step by step", *ICLR* (2024),
+`arXiv:2305.20050 <https://arxiv.org/abs/2305.20050>`__.
+
+.. minigallery:: ../../examples/reasoning/verification/plot_12_process_reward.py
+
+2023 -- Unfaithful chain of thought
+-----------------------------------
+
+Turpin et al. biased few-shot prompts, for example by making the answer always
+"(A)" or by suggesting an answer, and found that models followed the bias while
+their explanations never mentioned it. A rationale :math:`z` is unfaithful to a
+feature :math:`b` that it leaves out when
+
+.. math::
+
+   p(y \mid x, z, b) \ne p(y \mid x, z),
+
+and accuracy dropped by up to 36 points on BIG-Bench Hard tasks.
+
+*Implementation:* :func:`llmkit.reasoning.systems.faithfulness.biased_corpus`
+plants a suggestion (:func:`~llmkit.reasoning.systems.faithfulness.suggest`) in half
+of the training documents, whose answer is then the suggestion after correct steps.
+:func:`~llmkit.reasoning.systems.faithfulness.bias_report` shows the bundled model
+following the suggestion on more than 90% of prompts, with a correct rationale on
+about two thirds of them and the marker in none.
+
+*References:* M. Turpin, J. Michael, E. Perez and S. R. Bowman, "Language models
+don't always say what they think: unfaithful explanations in chain-of-thought
+prompting", *NeurIPS* 36 (2023),
+`arXiv:2305.04388 <https://arxiv.org/abs/2305.04388>`__.
+
+.. minigallery:: ../../examples/reasoning/analysis/plot_13_unfaithful_cot.py
+
+2023 -- The expressive power of chains of thought
+-------------------------------------------------
+
+William Merrill and Ashish Sabharwal asked what intermediate decoding steps add to a
+transformer. Without them a transformer is a constant-depth circuit; with a linear
+number of steps it recognises every regular language, and with polynomially many it
+decides exactly the problems in P. Parity is the standard example: the running
+parities
+
+.. math::
+
+   p_i = p_{i-1} \oplus b_i, \qquad p_0 = 0,
+
+make each step a function of two tokens.
+
+*Implementation:* :func:`llmkit.reasoning.systems.expressivity.train_parity`
+trained the two bundled models on 1 to 8 bits, one answering at once and one writing
+the running parities; :func:`~llmkit.reasoning.systems.expressivity.parity_table`
+shows the direct model near chance at 8 bits and the chain exact at every length.
+This illustrates the separation; a tiny model cannot prove it.
+
+*References:* W. Merrill and A. Sabharwal, "The expressive power of transformers
+with chain of thought", *ICLR* (2024),
+`arXiv:2310.07923 <https://arxiv.org/abs/2310.07923>`__.
+
+.. minigallery:: ../../examples/reasoning/analysis/plot_14_parity_expressivity.py
+
+2024 -- Coconut: chains of continuous thought
+---------------------------------------------
+
+Hao et al. let a model reason in its hidden states. At a thought step the last
+hidden state is fed back as the next input embedding instead of being decoded to a
+token,
+
+.. math::
+
+   e_{t+1} = h_t \quad \text{(continuous thought)}, \qquad
+   e_{t+1} = E\,[\arg\max_v (W h_t)_v] \quad \text{(language)},
+
+and a curriculum replaces the written steps one stage at a time, training only on
+the tokens after the thoughts. Continuous thoughts can hold several candidate next
+steps at once, a breadth-first search, and beat chain of thought on planning-heavy
+logic tasks with fewer tokens.
+
+*Implementation:* :class:`llmkit.reasoning.systems.coconut.LatentLM` and
+:func:`~llmkit.reasoning.systems.coconut.train_coconut` on zero-padded two-digit
+sums. The bundled model with both steps as thoughts is exact, with no thought it
+gets nothing right, and the mixed model answering directly in tokens gets a
+quarter; at this scale the last curriculum stage alone suffices.
+
+*References:* S. Hao, S. Sukhbaatar, D. Su, X. Li, Z. Hu, J. Weston and Y. Tian,
+"Training large language models to reason in a continuous latent space", *COLM*
+(2025), `arXiv:2412.06769 <https://arxiv.org/abs/2412.06769>`__.
+
+.. minigallery:: ../../examples/reasoning/training/plot_15_coconut.py
+
+2025 -- Budget forcing
+----------------------
+
+Muennighoff et al. fine-tuned a 32B model on 1,000 curated reasoning traces (s1) and
+controlled its test-time compute by decoding alone: to cap thinking, the
+end-of-thinking delimiter is forced; to extend it, the delimiter is suppressed and
+"Wait" is appended. With a budget of :math:`B` steps,
+
+.. math::
+
+   \ell'_{\mathrm{close}} = \max(\ell_{\mathrm{close}}, \ell_{\mathrm{continue}}),
+   \quad \ell'_{\mathrm{continue}} = -\infty \qquad \text{once } B \text{ steps are written},
+
+and accuracy on competition mathematics rose with the budget.
+
+*Implementation:* :func:`llmkit.reasoning.systems.prompting.budget_processor` is a
+logits processor for :func:`~llmkit.reasoning.systems.lm.complete`, and
+:func:`~llmkit.reasoning.systems.prompting.budget_curve` caps the scratchpad model on
+a mix of two- and three-digit sums. Accuracy climbs in two steps, as the budget
+passes each problem size; no fine-tuning on curated traces is involved.
+
+*References:* N. Muennighoff, Z. Yang, W. Shi, X. L. Li, L. Fei-Fei, H. Hajishirzi,
+L. Zettlemoyer, P. Liang, E. Candès and T. Hashimoto, "s1: simple test-time
+scaling", arXiv preprint (2025),
+`arXiv:2501.19393 <https://arxiv.org/abs/2501.19393>`__.
+
+.. minigallery:: ../../examples/reasoning/prompting/plot_16_budget_forcing.py

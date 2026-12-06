@@ -1,0 +1,106 @@
+"""Models and algorithms for :mod:`llmkit.attention`."""
+
+from llmkit.attention.systems.classic import (
+    AdditiveAttention,
+    MultiplicativeAttention,
+    Seq2SeqAttention,
+)
+from llmkit.attention.systems.extrapolation import (
+    POSITION_SCHEMES,
+    TASK_VOCAB,
+    fit_task,
+    position_model,
+    task_batch,
+)
+from llmkit.attention.systems.kv import (
+    GroupedQueryAttention,
+    LatentCache,
+    MultiHeadLatentAttention,
+    MultiQueryAttention,
+    cache_bytes,
+    mha_to_gqa,
+)
+from llmkit.attention.systems.positions import (
+    ALiBiAttention,
+    RelativeAttention,
+    RotaryAttention,
+    alibi_slopes,
+    apply_rotary,
+    relative_buckets,
+    rotary_angles,
+)
+from llmkit.attention.systems.self_attention import SelfAttention, attention_probs
+from llmkit.attention.systems.sinks import (
+    SINK_MODEL,
+    SINK_STEPS,
+    sink_mass,
+    sink_model,
+    streaming_mask,
+    with_start,
+)
+from llmkit.attention.systems.sparse import (
+    MaskedAttention,
+    density,
+    fixed_mask,
+    reachable,
+    sliding_window_mask,
+    strided_mask,
+)
+from llmkit.attention.systems.transformer import (
+    Block,
+    GatedMLP,
+    TransformerLM,
+    layer_grad_norms,
+    loss_by_position,
+    softmax_saturation,
+    task_accuracy,
+    task_loss,
+    task_targets,
+)
+
+__all__ = [
+    "ALiBiAttention",
+    "AdditiveAttention",
+    "Block",
+    "GatedMLP",
+    "GroupedQueryAttention",
+    "LatentCache",
+    "MaskedAttention",
+    "MultiHeadLatentAttention",
+    "MultiQueryAttention",
+    "MultiplicativeAttention",
+    "POSITION_SCHEMES",
+    "RelativeAttention",
+    "SINK_MODEL",
+    "SINK_STEPS",
+    "RotaryAttention",
+    "SelfAttention",
+    "Seq2SeqAttention",
+    "TASK_VOCAB",
+    "TransformerLM",
+    "alibi_slopes",
+    "apply_rotary",
+    "attention_probs",
+    "cache_bytes",
+    "density",
+    "fit_task",
+    "fixed_mask",
+    "layer_grad_norms",
+    "loss_by_position",
+    "mha_to_gqa",
+    "position_model",
+    "reachable",
+    "relative_buckets",
+    "rotary_angles",
+    "sink_mass",
+    "sink_model",
+    "sliding_window_mask",
+    "softmax_saturation",
+    "streaming_mask",
+    "strided_mask",
+    "task_accuracy",
+    "task_batch",
+    "task_loss",
+    "task_targets",
+    "with_start",
+]

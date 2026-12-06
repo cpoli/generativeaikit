@@ -1,0 +1,232 @@
+"""Optimizers for pretraining: Muon, per-parameter learning rates and optimizer groups."""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Sequence
+
+import numpy as np
+
+from llmkit import _validation
+from llmkit import neural as nn
+from llmkit.pretraining.core.base import FloatArray
+
+__all__ = [
+    "NS_COEFFICIENTS",
+    "Muon",
+    "OptimizerGroup",
+    "ScaledAdam",
+    "muon_param_groups",
+    "newton_schulz",
+]
+
+NS_COEFFICIENTS = (3.4445, -4.7750, 2.0315)
+"""Jordan et al.'s quintic Newton-Schulz coefficients ``(a, b, c)``."""
+
+
+def newton_schulz(
+    G: FloatArray, steps: int = 5, coefficients: Sequence[float] = NS_COEFFICIENTS
+) -> FloatArray:
+    """Approximate the orthogonal factor :math:`UV^\\top` of ``G = U S V^T``.
+
+    After scaling ``X = G / ||G||_F`` (so every singular value is at most 1), iterate the
+    odd polynomial
+
+    .. math::
+
+       X \\leftarrow aX + b(XX^\\top)X + c(XX^\\top)^2 X,
+
+    which pushes each singular value towards 1 and leaves the singular vectors alone.
+    ``(1.5, -0.5, 0)`` is the classical cubic iteration, which converges to
+    :math:`UV^\\top`; the default quintic converges faster but only to singular values
+    in roughly ``[0.7, 1.2]``.
+
+    References
+    ----------
+    K. Jordan et al., "Muon: an optimizer for hidden layers in neural networks", 2024,
+    https://kellerjordan.github.io/posts/muon/; N. J. Higham, *Functions of matrices*,
+    SIAM, 2008, sec. 8.3.
+
+    Examples
+    --------
+    >>> G = np.random.default_rng(0).normal(size=(4, 3))
+    >>> s = np.linalg.svd(llmkit.pretraining.newton_schulz(G), compute_uv=False)
+    >>> bool(np.all((0.6 < s) & (s < 1.3)))
+    True
+    """
+    _validation.array(G, "G", ndim=2, kind="f")
+    _validation.integer(steps, "steps")
+    if len(coefficients) != 3:
+        raise ValueError("coefficients must be (a, b, c)")
+    a, b, c = coefficients
+    tall = G.shape[0] > G.shape[1]
+    X = G.T if tall else G
+    X = X / (np.linalg.norm(X) + 1e-7)
+    for _ in range(steps):
+        A = X @ X.T
+        X = a * X + (b * A + c * A @ A) @ X
+    return np.asarray(X.T if tall else X)
+
+
+class Muon(nn.Optimizer):
+    """Momentum, then orthogonalize the update of each weight matrix.
+
+    ``m <- mu m + g``; with Nesterov the update direction is ``g + mu m``; then
+    ``p <- p - lr * sqrt(max(1, rows / cols)) * newton_schulz(direction)``. Only for
+    2-D hidden weights: train embeddings, heads, gains and biases with AdamW (see
+    :func:`muon_param_groups` and :class:`OptimizerGroup`).
+
+    References
+    ----------
+    K. Jordan et al., "Muon: an optimizer for hidden layers in neural networks", 2024;
+    J. Liu et al., "Muon is scalable for LLM training", arXiv:2502.16982, 2025.
+
+    Raises
+    ------
+    ValueError
+        A parameter is not a matrix.
+
+    Examples
+    --------
+    >>> from llmkit import neural as nn
+    >>> p = nn.Tensor(np.eye(2), requires_grad=True)
+    >>> p.grad = np.array([[1.0, 0.0], [0.0, 1e-3]])
+    >>> llmkit.pretraining.Muon([p], lr=0.1, ns_steps=20, coefficients=(1.5, -0.5, 0)).step()
+    >>> np.round(np.eye(2) - p.data, 3).tolist()
+    [[0.1, 0.0], [0.0, 0.1]]
+    """
+
+    def __init__(
+        self,
+        params: Iterable[nn.Tensor],
+        lr: float = 0.02,
+        momentum: float = 0.95,
+        nesterov: bool = True,
+        ns_steps: int = 5,
+        coefficients: Sequence[float] = NS_COEFFICIENTS,
+    ) -> None:
+        super().__init__(params, lr)
+        for p in self.params:
+            if p.ndim != 2:
+                raise ValueError(f"Muon updates matrices only, got shape {p.shape}")
+        _validation.probability(momentum, "momentum")
+        _validation.integer(ns_steps, "ns_steps")
+        self.momentum, self.nesterov = float(momentum), nesterov
+        self.ns_steps, self.coefficients = ns_steps, tuple(coefficients)
+        self.buffers = [np.zeros_like(p.data) for p in self.params]
+
+    def _update(self, i: int, p: nn.Tensor, g: FloatArray) -> None:
+        m = self.buffers[i]
+        m *= self.momentum
+        m += g
+        d = g + self.momentum * m if self.nesterov else m
+        rows, cols = p.shape
+        step = newton_schulz(d, self.ns_steps, self.coefficients)
+        p.data -= self.lr * max(1.0, rows / cols) ** 0.5 * step
+
+
+class ScaledAdam(nn.AdamW):
+    """AdamW whose parameter ``i`` uses the learning rate ``lr * scales[i]``.
+
+    The hook μP needs: hidden matrices get ``lr / width_multiplier`` (Yang et al. 2022,
+    table 3).
+
+    Examples
+    --------
+    >>> from llmkit import neural as nn
+    >>> ps = [nn.Tensor(np.ones(1), requires_grad=True) for _ in range(2)]
+    >>> for p in ps:
+    ...     p.grad = np.ones(1)
+    >>> llmkit.pretraining.ScaledAdam(ps, [1.0, 0.5], lr=0.1, weight_decay=0).step()
+    >>> [round(float(p.data[0]), 6) for p in ps]
+    [0.9, 0.95]
+    """
+
+    def __init__(
+        self,
+        params: Iterable[nn.Tensor],
+        scales: Sequence[float],
+        lr: float = 1e-3,
+        betas: tuple[float, float] = (0.9, 0.999),
+        eps: float = 1e-8,
+        weight_decay: float = 0.0,
+    ) -> None:
+        super().__init__(params, lr, betas, eps, weight_decay)
+        if len(scales) != len(self.params):
+            raise ValueError(f"{len(scales)} scales for {len(self.params)} parameters")
+        for s in scales:
+            _validation.positive(s, "scale")
+        self.scales = [float(s) for s in scales]
+
+    def _update(self, i: int, p: nn.Tensor, g: FloatArray) -> None:
+        base = self.lr
+        self.lr = base * self.scales[i]
+        try:
+            super()._update(i, p, g)
+        finally:
+            self.lr = base
+
+
+class OptimizerGroup(nn.Optimizer):
+    """Several optimizers stepped together, with learning rates in fixed ratios.
+
+    Setting ``lr`` (as :func:`llmkit.neural.train` does each step from a schedule) sets
+    optimizer ``i`` to ``lr * ratios[i]``; ULMFiT's discriminative fine-tuning is
+    ``ratios = 2.6 ** -(depth)``.
+
+    Examples
+    --------
+    >>> from llmkit import neural as nn
+    >>> a, b = nn.Linear(2, 2, rng=0), nn.Linear(2, 1, rng=1)
+    >>> g = llmkit.pretraining.OptimizerGroup(
+    ...     [nn.SGD(a.parameters(), lr=1.0), nn.SGD(b.parameters(), lr=1.0)], [1.0, 0.25])
+    >>> g.lr = 0.4
+    >>> [o.lr for o in g.optimizers]
+    [0.4, 0.1]
+    """
+
+    def __init__(self, optimizers: Sequence[nn.Optimizer], ratios: Sequence[float]) -> None:
+        if not optimizers or len(optimizers) != len(ratios):
+            raise ValueError("need one ratio per optimizer, and at least one optimizer")
+        for r in ratios:
+            _validation.positive(r, "ratio")
+        self.optimizers, self.ratios = list(optimizers), [float(r) for r in ratios]
+        super().__init__([p for o in self.optimizers for p in o.params], optimizers[0].lr)
+        self.lr = self.optimizers[0].lr / self.ratios[0]
+
+    @property
+    def lr(self) -> float:
+        """The base learning rate; optimizer ``i`` runs at ``lr * ratios[i]``."""
+        return self._lr
+
+    @lr.setter
+    def lr(self, value: float) -> None:
+        self._lr = float(value)
+        for o, r in zip(getattr(self, "optimizers", []), getattr(self, "ratios", []), strict=True):
+            o.lr = self._lr * r
+
+    def step(self) -> None:
+        """Step every optimizer."""
+        self.t += 1
+        for o in self.optimizers:
+            o.step()
+
+
+def muon_param_groups(model: nn.Module) -> tuple[list[nn.Tensor], list[nn.Tensor]]:
+    """Split a model's parameters into Muon's hidden matrices and the rest.
+
+    Embeddings (``tok.``, ``pos.``) and output heads (``head``) stay with AdamW, as do
+    all vectors, following Jordan et al. (2024).
+
+    Examples
+    --------
+    >>> pt = llmkit.pretraining
+    >>> hidden, other = pt.muon_param_groups(pt.TinyTransformer(5, 8, 1, 2, 4, seed=0))
+    >>> len(hidden), len(other)
+    (4, 13)
+    """
+    hidden: list[nn.Tensor] = []
+    other: list[nn.Tensor] = []
+    for name, p in model.named_parameters():
+        matrix = p.ndim == 2 and not name.startswith(("tok.", "pos.", "head"))
+        (hidden if matrix else other).append(p)
+    return hidden, other

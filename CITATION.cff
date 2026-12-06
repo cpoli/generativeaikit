@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use llmkit in your research or teaching, please cite it as below."
+title: "llmkit: language models and generative AI, built from scratch in NumPy and explained through their history"
+type: software
+version: 0.1.0.dev0
+# Add this release's own Zenodo version DOI (never the concept DOI) once
+# Zenodo has archived the first GitHub Release, as `doi:` with `date-released:`.
+license: MIT
+repository-code: "https://github.com/cpoli/llmkit"
+url: "https://cpoli.github.io/llmkit/"
+authors:
+  - given-names: "Charles"
+    family-names: "Poli"
+    email: "cpoli374@gmail.com"
+keywords:
+  - language models
+  - transformers
+  - generative models
+  - autodiff
+  - education

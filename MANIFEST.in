@@ -1,0 +1,9 @@
+# The sdist carries the full test suite (each subpackage's tests/) for
+# downstream packagers; the wheel does not, via exclude-package-data in
+# pyproject.toml.
+graft llmkit
+include conftest.py
+include LICENSE README.md CONTRIBUTING.md CHANGELOG.md CITATION.cff CODE_OF_CONDUCT.md SECURITY.md ROADMAP.md
+recursive-include examples *.py *.rst
+recursive-include scripts *.py *.md
+global-exclude __pycache__ *.py[cod] .DS_Store

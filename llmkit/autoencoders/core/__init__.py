@@ -1,0 +1,41 @@
+"""Result types for :mod:`llmkit.autoencoders`."""
+
+from .base import (
+    DBN,
+    RBM,
+    AutoencoderTraining,
+    BarsDistribution,
+    BoltzmannMachine,
+    BoltzmannTraining,
+    DBNTraining,
+    HelmholtzMachine,
+    HelmholtzTraining,
+    MAETraining,
+    PriorTraining,
+    RBMGradient,
+    RBMTraining,
+    SpriteImages,
+    TopicSentences,
+    VAETraining,
+    VQTraining,
+)
+
+__all__ = [
+    "AutoencoderTraining",
+    "BarsDistribution",
+    "BoltzmannMachine",
+    "BoltzmannTraining",
+    "DBN",
+    "DBNTraining",
+    "HelmholtzMachine",
+    "HelmholtzTraining",
+    "MAETraining",
+    "PriorTraining",
+    "RBM",
+    "RBMGradient",
+    "RBMTraining",
+    "SpriteImages",
+    "TopicSentences",
+    "VAETraining",
+    "VQTraining",
+]

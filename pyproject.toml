@@ -1,0 +1,141 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmkit"
+dynamic = ["version"]
+description = "An educational toolkit for language models and generative AI, built from scratch in NumPy: history, mathematics, tiny models and gallery experiments."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Charles Poli", email = "cpoli374@gmail.com" }]
+maintainers = [{ name = "Charles Poli", email = "cpoli374@gmail.com" }]
+keywords = [
+    "language models",
+    "transformers",
+    "generative models",
+    "diffusion",
+    "autodiff",
+    "education",
+    "history of science",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Education",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6"]
+test = ["llmkit[plot]", "pytest>=7", "pytest-cov>=4", "hypothesis>=6"]
+docs = [
+    "llmkit[plot]",
+    "sphinx>=7",
+    "pydata-sphinx-theme>=0.15",
+    "sphinx-gallery>=0.17",
+    "joblib>=1.3",
+    "sphinx-design>=0.6",
+    "sphinx-sitemap>=2.6",
+    "sphinxext-opengraph>=0.9",
+    "myst-parser>=2",
+    "pillow>=9",
+]
+dev = [
+    "llmkit[test,docs]",
+    "ruff==0.16.6",
+    "mypy>=1.10",
+    "pre-commit>=3.7",
+    "build>=1",
+    "twine>=5",
+]
+
+[project.urls]
+Homepage = "https://github.com/cpoli/llmkit"
+Documentation = "https://cpoli.github.io/llmkit/"
+Repository = "https://github.com/cpoli/llmkit"
+Issues = "https://github.com/cpoli/llmkit/issues"
+Changelog = "https://github.com/cpoli/llmkit/blob/main/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "llmkit.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["llmkit*"]
+exclude = ["llmkit.tests", "llmkit.*.tests"]
+
+[tool.setuptools.package-data]
+llmkit = ["py.typed", "datasets/data/*.txt", "datasets/data/README.md", "_checkpoints/*.npz"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["tests/*", "tests/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "llmkit/tests",
+    "llmkit/datasets/tests",
+    "llmkit/neural/tests",
+    "llmkit/ngrams/tests",
+    "llmkit/tokens/tests",
+    "llmkit/attention/tests",
+    "llmkit/recurrent/tests",
+    "llmkit/autoencoders/tests",
+    "llmkit/adversarial/tests",
+    "llmkit/flows/tests",
+    "llmkit/diffusion/tests",
+    "llmkit/multimodal/tests",
+    "llmkit/pretraining/tests",
+    "llmkit/scaling/tests",
+    "llmkit/alignment/tests",
+    "llmkit/decoding/tests",
+    "llmkit/efficiency/tests",
+    "llmkit/reasoning/tests",
+    "llmkit/tools/tests",
+    "llmkit/interpretability/tests",
+    "llmkit/evaluation/tests",
+]
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["docs/source/api/gallery", "docs/build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = [
+    "E741", # math single-letter names (l, I) are intentional
+    "SIM108", # explicit if/else often reads better in teaching code
+]
+
+[tool.ruff.lint.per-file-ignores]
+# sphinx-gallery examples put every import in the first cell after the docstring
+"examples/**/*.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["llmkit"]
+exclude = ["/tests/"]
+
+[tool.coverage.run]
+branch = true
+source = ["llmkit"]
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 100

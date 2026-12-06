@@ -1,0 +1,625 @@
+"""The differentiable operations of :mod:`llmkit.neural`, each with its VJP.
+
+Each op computes its forward result in NumPy and records a closure that maps the output
+gradient ``g`` to one gradient per input: a row of the vector-Jacobian product in
+reverse-mode differentiation (Linnainmaa 1970; Griewank & Walther 2008, ch. 3). Operands
+may be :class:`~llmkit.neural.Tensor` objects, arrays or Python scalars; only tensors that
+require a gradient get one. Binary ops broadcast like NumPy and sum the gradient back to
+each operand's shape.
+
+The set is deliberately small: everything in the kit (layers, attention, optimizers) is
+composed from these, and new primitives use :meth:`Tensor.from_op`.
+"""
+
+from __future__ import annotations
+
+import builtins
+from typing import Any
+
+import numpy as np
+import numpy.typing as npt
+
+from llmkit import _validation
+from llmkit.neural.core.tensor import FLOAT_DTYPES, Array, Tensor
+from llmkit.neural.utils import threaded_slices
+
+__all__ = [
+    "add",
+    "astype",
+    "concat",
+    "cross_entropy",
+    "div",
+    "dropout",
+    "exp",
+    "gelu",
+    "getitem",
+    "log",
+    "log_softmax",
+    "logsumexp",
+    "masked_fill",
+    "matmul",
+    "max",
+    "mean",
+    "mul",
+    "neg",
+    "pow",
+    "relu",
+    "reshape",
+    "sigmoid",
+    "silu",
+    "softmax",
+    "stack",
+    "sub",
+    "sum",
+    "tanh",
+    "transpose",
+    "where",
+]
+
+Axis = int | tuple[int, ...] | None
+
+
+def _split(x: object) -> tuple[Tensor | None, Any]:
+    """(the tensor or None, the raw value) of an operand."""
+    if isinstance(x, Tensor):
+        return x, x.data
+    return None, x
+
+
+def _needs(t: Tensor | None) -> bool:
+    return t is not None and t.requires_grad
+
+
+def _unbroadcast(g: Array, shape: tuple[int, ...]) -> Array:
+    """Sum ``g`` over the axes that broadcasting added or stretched, back to ``shape``."""
+    if g.shape == shape:
+        return g
+    lead = g.ndim - len(shape)
+    axes = tuple(range(lead)) + tuple(
+        i + lead for i, n in enumerate(shape) if n == 1 and g.shape[i + lead] != 1
+    )
+    return g.sum(axis=axes, keepdims=True).reshape(shape)
+
+
+def _keepdims(g: Array, ndim: int, axis: Axis, keepdims: bool) -> Array:
+    """Reinsert the reduced axes of ``g`` as length-1 axes."""
+    if keepdims:
+        return g
+    axes = tuple(range(ndim)) if axis is None else axis
+    return np.expand_dims(g, axes)
+
+
+# --- arithmetic -------------------------------------------------------------------------
+
+
+def add(a: object, b: object) -> Tensor:
+    """Elementwise ``a + b`` with broadcasting.
+
+    Examples
+    --------
+    >>> from llmkit import neural as nn
+    >>> nn.add(nn.Tensor([1.0, 2.0]), 1.0)
+    Tensor([2., 3.])
+    """
+    ta, x = _split(a)
+    tb, y = _split(b)
+    sa, sb, na, nb = np.shape(x), np.shape(y), _needs(ta), _needs(tb)
+
+    def vjp(g: Array) -> tuple[Array | None, Array | None]:
+        return (_unbroadcast(g, sa) if na else None, _unbroadcast(g, sb) if nb else None)
+
+    return Tensor.from_op(x + y, (ta, tb), vjp)
+
+
+def sub(a: object, b: object) -> Tensor:
+    """Elementwise ``a - b`` with broadcasting."""
+    ta, x = _split(a)
+    tb, y = _split(b)
+    sa, sb, na, nb = np.shape(x), np.shape(y), _needs(ta), _needs(tb)
+
+    def vjp(g: Array) -> tuple[Array | None, Array | None]:
+        return (_unbroadcast(g, sa) if na else None, _unbroadcast(-g, sb) if nb else None)
+
+    return Tensor.from_op(x - y, (ta, tb), vjp)
+
+
+def mul(a: object, b: object) -> Tensor:
+    """Elementwise ``a * b`` with broadcasting."""
+    ta, x = _split(a)
+    tb, y = _split(b)
+    sa, sb, na, nb = np.shape(x), np.shape(y), _needs(ta), _needs(tb)
+
+    def vjp(g: Array) -> tuple[Array | None, Array | None]:
+        return (
+            _unbroadcast(g * y, sa) if na else None,
+            _unbroadcast(g * x, sb) if nb else None,
+        )
+
+    return Tensor.from_op(x * y, (ta, tb), vjp)
+
+
+def div(a: object, b: object) -> Tensor:
+    """Elementwise ``a / b`` with broadcasting."""
+    ta, x = _split(a)
+    tb, y = _split(b)
+    sa, sb, na, nb = np.shape(x), np.shape(y), _needs(ta), _needs(tb)
+    out = x / y
+
+    def vjp(g: Array) -> tuple[Array | None, Array | None]:
+        gx = g / y
+        return (_unbroadcast(gx, sa) if na else None, _unbroadcast(-gx * out, sb) if nb else None)
+
+    return Tensor.from_op(out, (ta, tb), vjp)
+
+
+def neg(a: Tensor) -> Tensor:
+    """Elementwise ``-a``."""
+    return Tensor.from_op(-a.data, (a,), lambda g: (-g,))
+
+
+def pow(a: object, b: object) -> Tensor:
+    """Elementwise ``a ** b``; a tensor exponent needs a positive base.
+
+    Notes
+    -----
+    ``d/da = b a^(b-1)`` and ``d/db = a^b log a``; the log term is only computed when
+    the exponent requires a gradient.
+    """
+    ta, x = _split(a)
+    tb, y = _split(b)
+    sa, sb, na, nb = np.shape(x), np.shape(y), _needs(ta), _needs(tb)
+    out = x**y
+
+    def vjp(g: Array) -> tuple[Array | None, Array | None]:
+        return (
+            _unbroadcast(g * y * x ** (y - 1), sa) if na else None,
+            _unbroadcast(g * out * np.log(x), sb) if nb else None,
+        )
+
+    return Tensor.from_op(out, (ta, tb), vjp)
+
+
+def matmul(a: object, b: object) -> Tensor:
+    """Batched matrix product ``a @ b`` with broadcast batch axes.
+
+    Both operands need at least 2 dimensions. When ``b`` is a 2-D weight shared across
+    the batch, its gradient is one ``(k, n)`` product instead of a batched one.
+
+    Raises
+    ------
+    ValueError
+        An operand has fewer than 2 dimensions.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from llmkit import neural as nn
+    >>> nn.matmul(nn.Tensor(np.ones((2, 3))), nn.Tensor(np.ones((3, 1)))).shape
+    (2, 1)
+    """
+    ta, x = _split(a)
+    tb, y = _split(b)
+    if np.ndim(x) < 2 or np.ndim(y) < 2:
+        raise ValueError("matmul needs operands with at least 2 dimensions")
+    sa, sb, na, nb = np.shape(x), np.shape(y), _needs(ta), _needs(tb)
+
+    def grad_b(g: Array) -> Array:
+        if len(sb) == 2:
+            shared: Array = np.reshape(x, (-1, sa[-1])).T @ g.reshape(-1, sb[-1])
+            return shared
+        return _unbroadcast(np.swapaxes(x, -1, -2) @ g, sb)
+
+    def vjp(g: Array) -> tuple[Array | None, Array | None]:
+        return (
+            _unbroadcast(g @ np.swapaxes(y, -1, -2), sa) if na else None,
+            grad_b(g) if nb else None,
+        )
+
+    return Tensor.from_op(x @ y, (ta, tb), vjp)
+
+
+# --- reductions -------------------------------------------------------------------------
+
+
+def sum(x: Tensor, axis: Axis = None, keepdims: bool = False) -> Tensor:
+    """Sum over ``axis`` (all axes by default)."""
+    shape = x.shape
+
+    def vjp(g: Array) -> tuple[Array]:
+        return (np.broadcast_to(_keepdims(g, len(shape), axis, keepdims), shape),)
+
+    out = np.sum(x.data, axis=axis, keepdims=keepdims)  # type: ignore[call-overload]
+    return Tensor.from_op(out, (x,), vjp)
+
+
+def mean(x: Tensor, axis: Axis = None, keepdims: bool = False) -> Tensor:
+    """Mean over ``axis`` (all axes by default)."""
+    shape = x.shape
+    out = np.mean(x.data, axis=axis, keepdims=keepdims)  # type: ignore[call-overload]
+    count = x.size // builtins.max(np.size(out), 1)
+
+    def vjp(g: Array) -> tuple[Array]:
+        return (np.broadcast_to(_keepdims(g / count, len(shape), axis, keepdims), shape),)
+
+    return Tensor.from_op(out, (x,), vjp)
+
+
+def max(x: Tensor, axis: Axis = None, keepdims: bool = False) -> Tensor:
+    """Maximum over ``axis``; tied maxima share the gradient equally."""
+    top = x.data.max(axis=axis, keepdims=True)
+
+    def vjp(g: Array) -> tuple[Array]:
+        mask = x.data == top
+        share = _keepdims(g, x.ndim, axis, keepdims) / mask.sum(axis=axis, keepdims=True)
+        return (mask * share,)
+
+    out = top if keepdims else np.squeeze(top, axis=axis)
+    return Tensor.from_op(out, (x,), vjp)
+
+
+# --- shape ------------------------------------------------------------------------------
+
+
+def reshape(x: Tensor, shape: tuple[int, ...]) -> Tensor:
+    """``x`` with a new shape (one ``-1`` is inferred)."""
+    old = x.shape
+    return Tensor.from_op(x.data.reshape(shape), (x,), lambda g: (g.reshape(old),))
+
+
+def transpose(x: Tensor, axes: tuple[int, ...] | None = None) -> Tensor:
+    """Permute the axes of ``x`` (reverse them by default)."""
+    inverse = None if axes is None else tuple(np.argsort(axes))
+    return Tensor.from_op(x.data.transpose(axes), (x,), lambda g: (g.transpose(inverse),))
+
+
+def getitem(x: Tensor, index: Any) -> Tensor:
+    """``x[index]`` for basic, integer-array and boolean indices.
+
+    Notes
+    -----
+    The gradient scatters ``g`` back into zeros; integer-array indices may repeat a
+    position, so they accumulate with :func:`numpy.add.at`.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from llmkit import neural as nn
+    >>> E = nn.Tensor(np.zeros((3, 2)), requires_grad=True)
+    >>> E[np.array([0, 0, 2])].sum().backward()
+    >>> E.grad[:, 0]
+    array([2., 0., 1.])
+    """
+    parts = index if isinstance(index, tuple) else (index,)
+    advanced = any(isinstance(i, (np.ndarray, list)) for i in parts)
+
+    def vjp(g: Array) -> tuple[Array]:
+        out = np.zeros_like(x.data)
+        if advanced:
+            np.add.at(out, index, g)
+        else:
+            out[index] = g
+        return (out,)
+
+    return Tensor.from_op(x.data[index], (x,), vjp)
+
+
+def concat(xs: list[Tensor], axis: int = 0) -> Tensor:
+    """Join tensors along an existing axis."""
+    cuts = np.cumsum([x.shape[axis] for x in xs])[:-1]
+    needs = [_needs(x) for x in xs]
+
+    def vjp(g: Array) -> list[Array | None]:
+        parts = np.split(g, cuts, axis=axis)
+        return [p if n else None for p, n in zip(parts, needs, strict=True)]
+
+    return Tensor.from_op(np.concatenate([x.data for x in xs], axis=axis), xs, vjp)
+
+
+def stack(xs: list[Tensor], axis: int = 0) -> Tensor:
+    """Join tensors along a new axis."""
+    needs = [_needs(x) for x in xs]
+
+    def vjp(g: Array) -> list[Array | None]:
+        parts = np.moveaxis(g, axis, 0)
+        return [p if n else None for p, n in zip(parts, needs, strict=True)]
+
+    return Tensor.from_op(np.stack([x.data for x in xs], axis=axis), xs, vjp)
+
+
+# --- elementwise ------------------------------------------------------------------------
+
+
+def exp(x: Tensor) -> Tensor:
+    """Elementwise ``e ** x``."""
+    out = np.exp(x.data)
+    return Tensor.from_op(out, (x,), lambda g: (g * out,))
+
+
+def log(x: Tensor) -> Tensor:
+    """Elementwise natural logarithm."""
+    return Tensor.from_op(np.log(x.data), (x,), lambda g: (g / x.data,))
+
+
+def tanh(x: Tensor) -> Tensor:
+    """Elementwise hyperbolic tangent."""
+    out = np.tanh(x.data)
+    return Tensor.from_op(out, (x,), lambda g: (g * (1 - out * out),))
+
+
+def _sigmoid(z: Array) -> Array:
+    """``1 / (1 + e^-z)`` without overflow: only ``e^-|z|`` is ever evaluated."""
+    e = np.exp(-np.abs(z))
+    return np.where(z >= 0, 1 / (1 + e), e / (1 + e))
+
+
+def sigmoid(x: Tensor) -> Tensor:
+    """Elementwise logistic function, stable for large ``|x|``."""
+    s = _sigmoid(x.data)
+    return Tensor.from_op(s, (x,), lambda g: (g * s * (1 - s),))
+
+
+def relu(x: Tensor) -> Tensor:
+    """Elementwise ``max(x, 0)``; the gradient at 0 is taken to be 0."""
+    return Tensor.from_op(np.maximum(x.data, 0), (x,), lambda g: (g * (x.data > 0),))
+
+
+_GELU_C = float(np.sqrt(2 / np.pi))
+_GELU_K = 0.044715
+
+
+def gelu(x: Tensor) -> Tensor:
+    """Gaussian error linear unit, tanh approximation (as in GPT-2).
+
+    .. math:: \\mathrm{GELU}(x) \\approx \\tfrac12 x\\left(1 + \\tanh\\left[\\sqrt{2/\\pi}
+              \\,(x + 0.044715\\,x^3)\\right]\\right)
+
+    References
+    ----------
+    D. Hendrycks and K. Gimpel, "Gaussian Error Linear Units (GELUs)", arXiv:1606.08415,
+    2016.
+    """
+    z = np.ascontiguousarray(x.data).reshape(-1)
+    t, out = np.empty_like(z), np.empty_like(z)
+
+    def forward(r: slice) -> None:
+        zr, tr, outr = z[r], t[r], out[r]
+        np.multiply(zr, zr, out=tr)  # z**3 takes NumPy's slow power loop
+        tr *= _GELU_K
+        tr += 1
+        tr *= zr
+        tr *= _GELU_C
+        np.tanh(tr, out=tr)
+        np.add(tr, 1, out=outr)
+        outr *= zr
+        outr *= 0.5
+
+    threaded_slices(forward, z.size, z.size)
+
+    def vjp(g: Array) -> tuple[Array]:
+        # d/dz = 0.5 (1 + t) + out (1 - t) C (1 + 3 K z^2), since 0.5 z (1 - t^2) = out (1 - t)
+        gf = np.ascontiguousarray(g).reshape(-1)
+        d = np.empty_like(z)
+
+        def backward(r: slice) -> None:
+            zr, tr, dr = z[r], t[r], d[r]
+            s = np.subtract(1, tr)
+            np.multiply(zr, zr, out=dr)
+            dr *= 3 * _GELU_K * _GELU_C
+            dr += _GELU_C
+            dr *= out[r]
+            dr *= s
+            np.multiply(tr, 0.5, out=s)
+            dr += s
+            dr += 0.5
+            dr *= gf[r]
+
+        threaded_slices(backward, z.size, z.size)
+        return (d.reshape(x.shape),)
+
+    return Tensor.from_op(out.reshape(x.shape), (x,), vjp)
+
+
+def silu(x: Tensor) -> Tensor:
+    """Sigmoid linear unit ``x * sigmoid(x)`` (also called swish).
+
+    References
+    ----------
+    S. Elfwing, E. Uchibe and K. Doya, "Sigmoid-weighted linear units for neural network
+    function approximation in reinforcement learning", *Neural Networks* 107:3-11, 2018.
+    P. Ramachandran, B. Zoph and Q. V. Le, "Searching for activation functions",
+    arXiv:1710.05941, 2017.
+    """
+    z = x.data
+    s = _sigmoid(z)
+    return Tensor.from_op(z * s, (x,), lambda g: (g * s * (1 + z * (1 - s)),))
+
+
+# --- softmax family ---------------------------------------------------------------------
+
+
+def softmax(x: Tensor, axis: int = -1) -> Tensor:
+    """``exp(x) / sum(exp(x))`` along ``axis``, shifted by the maximum for stability.
+
+    Examples
+    --------
+    >>> from llmkit import neural as nn
+    >>> nn.softmax(nn.Tensor([1000.0, 1000.0]))
+    Tensor([0.5, 0.5])
+    """
+    e = np.exp(x.data - x.data.max(axis=axis, keepdims=True))
+    s = e / e.sum(axis=axis, keepdims=True)
+
+    def vjp(g: Array) -> tuple[Array]:
+        gs = g * s
+        return (gs - s * gs.sum(axis=axis, keepdims=True),)
+
+    return Tensor.from_op(s, (x,), vjp)
+
+
+def log_softmax(x: Tensor, axis: int = -1) -> Tensor:
+    """``x - logsumexp(x)`` along ``axis``, computed without overflow."""
+    shifted = x.data - x.data.max(axis=axis, keepdims=True)
+    out = shifted - np.log(np.exp(shifted).sum(axis=axis, keepdims=True))
+
+    def vjp(g: Array) -> tuple[Array]:
+        return (g - np.exp(out) * g.sum(axis=axis, keepdims=True),)
+
+    return Tensor.from_op(out, (x,), vjp)
+
+
+def logsumexp(x: Tensor, axis: Axis = None, keepdims: bool = False) -> Tensor:
+    """``log(sum(exp(x)))`` over ``axis``, shifted by the maximum for stability."""
+    top = x.data.max(axis=axis, keepdims=True)
+    lse = top + np.log(np.exp(x.data - top).sum(axis=axis, keepdims=True))
+
+    def vjp(g: Array) -> tuple[Array]:
+        return (_keepdims(g, x.ndim, axis, keepdims) * np.exp(x.data - lse),)
+
+    out = lse if keepdims else np.squeeze(lse, axis=axis)
+    return Tensor.from_op(out, (x,), vjp)
+
+
+# --- selection, masking and dropout -----------------------------------------------------
+
+
+def where(condition: npt.ArrayLike, a: object, b: object) -> Tensor:
+    """``a`` where ``condition`` holds, else ``b``; all three broadcast together."""
+    cond = np.asarray(condition, dtype=bool)
+    ta, x = _split(a)
+    tb, y = _split(b)
+    sa, sb, na, nb = np.shape(x), np.shape(y), _needs(ta), _needs(tb)
+
+    def vjp(g: Array) -> tuple[Array | None, Array | None]:
+        return (
+            _unbroadcast(np.where(cond, g, 0), sa) if na else None,
+            _unbroadcast(np.where(cond, 0, g), sb) if nb else None,
+        )
+
+    return Tensor.from_op(np.where(cond, x, y), (ta, tb), vjp)
+
+
+def masked_fill(x: Tensor, mask: npt.ArrayLike, value: float) -> Tensor:
+    """``x`` with ``value`` wherever ``mask`` is true, such as ``-inf`` for causal attention.
+
+    Raises
+    ------
+    ValueError
+        ``mask`` does not broadcast to the shape of ``x``.
+    """
+    m = np.asarray(mask, dtype=bool)
+    if np.broadcast_shapes(m.shape, x.shape) != x.shape:
+        raise ValueError(f"mask of shape {m.shape} must broadcast to the input's {x.shape}")
+    out = np.where(m, x.dtype.type(value), x.data)
+    return Tensor.from_op(out, (x,), lambda g: (np.where(m, 0, g),))
+
+
+def dropout(x: Tensor, p: float, rng: np.random.Generator) -> Tensor:
+    """Zero each entry with probability ``p`` and scale the rest by ``1 / (1 - p)``.
+
+    Inverted dropout keeps the expected activation unchanged, so evaluation simply skips
+    the call. ``p = 0`` returns ``x`` itself.
+
+    Raises
+    ------
+    TypeError
+        ``rng`` is not a :class:`numpy.random.Generator`.
+    ValueError
+        ``p`` is outside ``[0, 1)``.
+
+    References
+    ----------
+    N. Srivastava, G. Hinton, A. Krizhevsky, I. Sutskever and R. Salakhutdinov,
+    "Dropout: a simple way to prevent neural networks from overfitting", *JMLR*
+    15:1929-1958, 2014.
+    """
+    _validation.probability(p, "p")
+    if p == 1:
+        raise ValueError("dropout probability must be below 1")
+    if not isinstance(rng, np.random.Generator):
+        raise TypeError("rng must be a numpy.random.Generator")
+    if p == 0:
+        return x
+    scale = (rng.random(x.shape) >= p) * x.dtype.type(1 / (1 - p))
+    scale = scale.astype(x.dtype, copy=False)
+    return Tensor.from_op(x.data * scale, (x,), lambda g: (g * scale,))
+
+
+# --- loss -------------------------------------------------------------------------------
+
+
+def cross_entropy(logits: Tensor, targets: Array, ignore_index: int | None = None) -> Tensor:
+    """Mean negative log-likelihood of integer ``targets`` under ``softmax(logits)``.
+
+    Fused: the gradient is ``(softmax(logits) - onehot(targets)) / n`` directly, without
+    building the log-softmax graph.
+
+    Parameters
+    ----------
+    logits : Tensor
+        Shape ``(..., C)``.
+    targets : numpy.ndarray of int
+        Shape ``(...)``, values in ``[0, C)`` or ``ignore_index``.
+    ignore_index : int, optional
+        Targets equal to this contribute neither loss nor gradient, and are left out of
+        the mean (for padding).
+
+    Raises
+    ------
+    TypeError
+        ``targets`` is not an integer array.
+    ValueError
+        Wrong shape, a target out of range, or every target ignored.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from llmkit import neural as nn
+    >>> loss = nn.cross_entropy(nn.Tensor(np.zeros((2, 4))), np.array([1, 3]))
+    >>> bool(abs(loss.item() - np.log(4)) < 1e-12)
+    True
+    """
+    _validation.array(targets, "targets", shape=logits.shape[:-1], kind="iu")
+    classes = logits.shape[-1]
+    valid = np.ones(targets.shape, dtype=bool) if ignore_index is None else targets != ignore_index
+    count = int(valid.sum())
+    if count == 0:
+        raise ValueError("every target is ignored")
+    kept = targets[valid]
+    if (kept < 0).any() or (kept >= classes).any():
+        raise ValueError(f"targets must be in range [0, {classes})")
+    safe = np.where(valid, targets, 0)
+    shifted = logits.data - logits.data.max(axis=-1, keepdims=True)
+    e = np.exp(shifted)
+    total = e.sum(axis=-1, keepdims=True)
+    picked = np.take_along_axis(shifted, safe[..., None], axis=-1)[..., 0]
+    nll = np.log(total[..., 0]) - picked
+    loss = np.where(valid, nll, 0).sum() / count
+
+    def vjp(g: Array) -> tuple[Array]:
+        grad = e / total
+        flat = grad.reshape(-1, classes)
+        flat[np.arange(flat.shape[0]), safe.reshape(-1)] -= 1
+        grad *= (valid * (g / count))[..., None]
+        return (grad,)
+
+    return Tensor.from_op(loss, (logits,), vjp)
+
+
+# --- casting ----------------------------------------------------------------------------
+
+
+def astype(x: Tensor, dtype: npt.DTypeLike) -> Tensor:
+    """Cast to another float dtype; the gradient is cast back to the input's dtype.
+
+    Raises
+    ------
+    TypeError
+        ``dtype`` is not float16, float32 or float64.
+    """
+    wanted = np.dtype(dtype)
+    if wanted not in FLOAT_DTYPES:
+        raise TypeError(f"astype needs float16, float32 or float64, not dtype {wanted}")
+    if wanted == x.dtype:
+        return x
+    source = x.dtype
+    return Tensor.from_op(x.data.astype(wanted), (x,), lambda g: (g.astype(source),))
