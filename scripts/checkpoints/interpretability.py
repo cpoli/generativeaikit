@@ -1,7 +1,8 @@
-"""Checkpoints for :mod:`llmkit.interpretability`: the small trained models it dissects.
+"""Checkpoints for :mod:`generativeaikit.interpretability`: the small trained models it dissects.
 
-Every model is stored with :func:`llmkit.interpretability.utils.checkpoints.pack` and rebuilt with
-:func:`~llmkit.interpretability.utils.checkpoints.unpack`. A few minutes on an M4.
+Every model is stored with :func:`generativeaikit.interpretability.utils.checkpoints.pack` and
+rebuilt with
+:func:`~generativeaikit.interpretability.utils.checkpoints.unpack`. A few minutes on an M4.
 
 Slugs
 -----
@@ -15,7 +16,7 @@ Slugs
     A 3-layer transformer trained on next legal moves of Othello-like games (Li 2023),
     under ``model``: probes, the logit and tuned lens, SAEs.
 ``grokking``
-    A :class:`~llmkit.interpretability.ModularMLP` on addition mod 31 under ``model``,
+    A :class:`~generativeaikit.interpretability.ModularMLP` on addition mod 31 under ``model``,
     with the logged curves and progress measures of its run (Nanda 2023).
 ``superposition``
     Toy models ``s0 .. s4`` of 5 features in 2 dimensions at the sparsities in
@@ -36,8 +37,8 @@ from typing import Any
 
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.interpretability import (
+from generativeaikit import neural as nn
+from generativeaikit.interpretability import (
     HookedTransformer,
     facts,
     ioi_prompts,
@@ -48,7 +49,7 @@ from llmkit.interpretability import (
     train_grokking,
     train_toy_model,
 )
-from llmkit.interpretability.utils.checkpoints import pack
+from generativeaikit.interpretability.utils.checkpoints import pack
 
 Arrays = dict[str, np.ndarray]
 SPARSITIES = (0.0, 0.7, 0.9, 0.97, 0.99)

@@ -23,10 +23,10 @@ Watch the surprise spike when the associations change, then fit a nonlinear map.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.recurrent.visualizers import plots
+import generativeaikit
+from generativeaikit.recurrent.visualizers import plots
 
-rc = llmkit.recurrent
+rc = generativeaikit.recurrent
 
 # %%
 # The linear memory, by hand

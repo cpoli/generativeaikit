@@ -1,5 +1,5 @@
-llmkit.interpretability
-=======================
+generativeaikit.interpretability
+================================
 
-Gallery examples for :mod:`llmkit.interpretability`, one per breakthrough on
+Gallery examples for :mod:`generativeaikit.interpretability`, one per breakthrough on
 :doc:`/history/interpretability_breakthroughs`.

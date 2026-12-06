@@ -20,10 +20,10 @@ this model. On GSM8K the vote also beat greedy decoding.
 # %%
 import matplotlib.pyplot as plt
 
-import llmkit
-from llmkit.reasoning.visualizers import plots
+import generativeaikit
+from generativeaikit.reasoning.visualizers import plots
 
-R = llmkit.reasoning
+R = generativeaikit.reasoning
 model = R.load_model("scratch")
 problems = R.addition(200, 3, seed=40)[0]
 

@@ -1,0 +1,360 @@
+"""Pretraining objectives: each is a data collator plus a loss on a shared Transformer.
+
+A collator turns windows of token ids ``(B, L)`` into an :class:`ObjectiveBatch` of model
+inputs and per-position targets; :func:`objective_loss` is the cross-entropy over the
+targets that are not :data:`~generativeaikit.pretraining.core.base.IGNORE`. ELECTRA and
+multi-token prediction need their own losses, :func:`electra_loss` and :func:`multi_token_loss`.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+
+from generativeaikit import _validation
+from generativeaikit import neural as nn
+from generativeaikit.pretraining.core.base import (
+    IGNORE,
+    IntArray,
+    ObjectiveBatch,
+    SpecialTokens,
+)
+from generativeaikit.pretraining.systems.model import TinyTransformer
+
+__all__ = [
+    "ElectraLoss",
+    "causal_lm",
+    "electra_loss",
+    "fill_in_the_middle",
+    "mask_tokens",
+    "multi_token_loss",
+    "multi_token_targets",
+    "objective_loss",
+    "random_spans",
+    "span_corruption",
+]
+
+
+def _windows(ids: IntArray, minimum: int = 2) -> IntArray:
+    _validation.array(ids, "ids", ndim=2, kind="iu")
+    if ids.shape[1] < minimum:
+        raise ValueError(f"windows need at least {minimum} tokens, not {ids.shape[1]}")
+    return ids
+
+
+def causal_lm(ids: IntArray) -> ObjectiveBatch:
+    """Next-token prediction: inputs ``ids[:, :-1]``, targets ``ids[:, 1:]``.
+
+    References
+    ----------
+    A. Radford, K. Narasimhan, T. Salimans and I. Sutskever, "Improving language
+    understanding by generative pre-training", OpenAI, 2018, eq. 1.
+
+    Examples
+    --------
+    >>> b = generativeaikit.pretraining.causal_lm(np.array([[1, 2, 3]]))
+    >>> b.inputs.tolist(), b.targets.tolist()
+    ([[1, 2]], [[2, 3]])
+    """
+    _windows(ids)
+    return ObjectiveBatch(ids[:, :-1].copy(), ids[:, 1:].copy())
+
+
+def mask_tokens(
+    ids: IntArray,
+    specials: SpecialTokens,
+    rate: float = 0.15,
+    seed: int | np.random.Generator = 0,
+) -> ObjectiveBatch:
+    """BERT's masked language model: choose ``rate`` of the positions to predict.
+
+    Of the chosen positions 80% become ``[MASK]``, 10% a random base token and 10% stay
+    unchanged; only chosen positions carry a target. At least one position per row is
+    chosen.
+
+    References
+    ----------
+    J. Devlin, M.-W. Chang, K. Lee and K. Toutanova, "BERT: pre-training of deep
+    bidirectional transformers for language understanding", *NAACL*, 2019, sec. 3.1.
+
+    Examples
+    --------
+    >>> pt = generativeaikit.pretraining
+    >>> b = pt.mask_tokens(np.arange(40).reshape(2, 20), pt.special_tokens(40), seed=0)
+    >>> int((b.targets != pt.IGNORE).sum()), b.inputs.shape
+    (6, (2, 20))
+    """
+    _windows(ids, 1)
+    _validation.probability(rate, "rate")
+    rng = np.random.default_rng(seed)
+    B, L = ids.shape
+    k = max(1, round(rate * L))
+    order = np.argsort(rng.random((B, L)), axis=1)
+    chosen = np.zeros((B, L), dtype=bool)
+    np.put_along_axis(chosen, order[:, :k], True, axis=1)
+    u = rng.random((B, L))
+    inputs = ids.copy()
+    inputs[chosen & (u < 0.8)] = specials.mask
+    swap = chosen & (u >= 0.8) & (u < 0.9)
+    inputs[swap] = rng.integers(0, specials.base, size=int(swap.sum()))
+    targets = np.where(chosen, ids, IGNORE)
+    return ObjectiveBatch(inputs, targets)
+
+
+def random_spans(length: int, noise: int, n_spans: int, rng: np.random.Generator) -> IntArray:
+    """T5's span layout: ``n_spans`` alternating clean and noise runs over ``length``.
+
+    Returns a boolean-valued 0/1 array with exactly ``noise`` ones in ``n_spans``
+    contiguous runs, each preceded by a clean run of at least one token; run lengths
+    are uniform random compositions (Raffel et al. 2020, ``random_spans_noise_mask``).
+
+    Examples
+    --------
+    >>> m = generativeaikit.pretraining.random_spans(20, 6, 2, np.random.default_rng(0))
+    >>> int(m.sum()), int((np.diff(m) == 1).sum())
+    (6, 2)
+    """
+    for value, name in [(length, "length"), (noise, "noise"), (n_spans, "n_spans")]:
+        _validation.integer(value, name, minimum=1)
+    if noise < n_spans or length - noise < n_spans:
+        raise ValueError("need at least one noise and one clean token per span")
+
+    def compose(total: int) -> IntArray:
+        cuts = np.sort(rng.choice(np.arange(1, total), n_spans - 1, replace=False))
+        return np.diff(np.concatenate([[0], cuts, [total]]))
+
+    mask = np.zeros(length, dtype=np.int64)
+    at = 0
+    for clean, noisy in zip(compose(length - noise), compose(noise), strict=True):
+        at += int(clean)
+        mask[at : at + int(noisy)] = 1
+        at += int(noisy)
+    return mask
+
+
+def span_corruption(
+    ids: IntArray,
+    specials: SpecialTokens,
+    rate: float = 0.15,
+    mean_span: int = 3,
+    seed: int | np.random.Generator = 0,
+) -> ObjectiveBatch:
+    """T5's span corruption, written for a decoder-only model as a prefix LM.
+
+    About ``rate`` of each window is cut into spans of mean length ``mean_span``. Each
+    span is replaced in the input by one sentinel; the target lists each sentinel with
+    the span it hides. The model reads ``corrupted + target`` causally and is scored
+    only on the target part, so every row has length ``L + 2 n_spans - 1``.
+
+    References
+    ----------
+    C. Raffel et al., "Exploring the limits of transfer learning with a unified
+    text-to-text transformer", *JMLR* 21, 2020, sec. 3.1.4 and 3.3.4.
+
+    Examples
+    --------
+    >>> pt = generativeaikit.pretraining
+    >>> s = pt.special_tokens(10, 4)
+    >>> b = pt.span_corruption(np.arange(10).reshape(1, 10) % 10, s, 0.3, 3, seed=1)
+    >>> b.inputs.shape, int((b.targets != pt.IGNORE).sum())
+    ((1, 11), 4)
+    """
+    _windows(ids)
+    _validation.probability(rate, "rate")
+    _validation.integer(mean_span, "mean_span", minimum=1)
+    rng = np.random.default_rng(seed)
+    B, L = ids.shape
+    noise = max(1, round(rate * L))
+    n_spans = max(1, round(noise / mean_span))
+    if n_spans > len(specials.sentinels):
+        raise ValueError(f"{n_spans} spans need more than {len(specials.sentinels)} sentinels")
+    rows, prefix_len = [], L - noise + n_spans
+    for row in ids:
+        mask = random_spans(L, noise, n_spans, rng).astype(bool)
+        starts = np.flatnonzero(mask & ~np.concatenate([[False], mask[:-1]]))
+        corrupted, target = [], []
+        span = -1
+        for t in range(L):
+            if t in starts:
+                span += 1
+                corrupted.append(specials.sentinels[span])
+                target.append(specials.sentinels[span])
+            (target if mask[t] else corrupted).append(int(row[t]))
+        rows.append(corrupted + target)
+    seq = np.array(rows, dtype=np.int64)
+    targets = seq[:, 1:].copy()
+    targets[:, : prefix_len - 1] = IGNORE
+    return ObjectiveBatch(seq[:, :-1], targets)
+
+
+def fill_in_the_middle(
+    ids: IntArray,
+    specials: SpecialTokens,
+    rate: float = 0.5,
+    seed: int | np.random.Generator = 0,
+) -> ObjectiveBatch:
+    """Fill-in-the-middle: rearrange a ``rate`` of the rows as prefix, suffix, middle.
+
+    A transformed row takes the document ``d = ids[:L-3]``, cuts it at two uniform
+    points into ``(p, m, s)`` and becomes ``[PRE] p [SUF] s [MID] m`` (the PSM order);
+    the other rows stay ordinary left-to-right text. Both are then trained as a causal
+    LM on every token.
+
+    References
+    ----------
+    M. Bavarian et al., "Efficient training of language models to fill in the middle",
+    arXiv:2207.14255, 2022, sec. 3.
+
+    Examples
+    --------
+    >>> pt = generativeaikit.pretraining
+    >>> s = pt.special_tokens(10)
+    >>> b = pt.fill_in_the_middle(np.arange(8).reshape(1, 8), s, rate=1.0, seed=0)
+    >>> b.inputs.shape, bool(s.prefix == b.inputs[0, 0])
+    ((1, 7), True)
+    """
+    _windows(ids, 5)
+    _validation.probability(rate, "rate")
+    rng = np.random.default_rng(seed)
+    seq = ids.copy()
+    L = ids.shape[1]
+    for i in np.flatnonzero(rng.random(len(ids)) < rate):
+        doc = ids[i, : L - 3]
+        a, b = np.sort(rng.integers(0, len(doc) + 1, size=2))
+        seq[i] = np.concatenate(
+            [[specials.prefix], doc[:a], [specials.suffix], doc[b:], [specials.middle], doc[a:b]]
+        )
+    return causal_lm(seq)
+
+
+def multi_token_targets(ids: IntArray, k: int) -> ObjectiveBatch:
+    """Targets ``(B, T, k)`` for ``k``-token prediction; column ``j`` is ``j+1`` ahead.
+
+    Inputs are ``ids[:, :-k]`` so every target exists.
+
+    References
+    ----------
+    F. Gloeckle, B. Youbi Idrissi, B. Rozière, D. Lopez-Paz and G. Synnaeve, "Better &
+    faster large language models via multi-token prediction", *ICML*, 2024, eq. 2.
+
+    Examples
+    --------
+    >>> b = generativeaikit.pretraining.multi_token_targets(np.array([[1, 2, 3, 4]]), 2)
+    >>> b.inputs.tolist(), b.targets.tolist()
+    ([[1, 2]], [[[2, 3], [3, 4]]])
+    """
+    _validation.integer(k, "k", minimum=1)
+    _windows(ids, k + 1)
+    T = ids.shape[1] - k
+    targets = np.stack([ids[:, j + 1 : j + 1 + T] for j in range(k)], axis=-1)
+    return ObjectiveBatch(ids[:, :T].copy(), targets)
+
+
+def objective_loss(model: nn.Module, batch: ObjectiveBatch) -> nn.Tensor:
+    """Mean cross-entropy of ``model(batch.inputs)`` over the targets not ``IGNORE``.
+
+    Examples
+    --------
+    >>> pt = generativeaikit.pretraining
+    >>> m = pt.TinyTransformer(5, 8, 1, 2, 4, seed=0)
+    >>> loss = pt.objective_loss(m, pt.causal_lm(np.array([[1, 2, 3, 4]])))
+    >>> bool(abs(loss.item() - np.log(5)) < 0.05)
+    True
+    """
+    logits = model(batch.inputs)
+    return nn.cross_entropy(
+        logits.reshape(-1, logits.shape[-1]), batch.targets.reshape(-1), ignore_index=IGNORE
+    )
+
+
+def multi_token_loss(model: TinyTransformer, batch: ObjectiveBatch) -> list[nn.Tensor]:
+    """The cross-entropy of each head against its column of ``batch.targets``.
+
+    Train on their sum; the first is the ordinary next-token loss.
+
+    Raises
+    ------
+    ValueError
+        The model has fewer heads than the targets have columns.
+    """
+    k = batch.targets.shape[-1]
+    if len(model.heads) < k:
+        raise ValueError(f"the model has {len(model.heads)} heads, the targets {k}")
+    out = []
+    for j, logits in enumerate(model.all_heads(batch.inputs)[:k]):
+        out.append(
+            nn.cross_entropy(logits.reshape(-1, logits.shape[-1]), batch.targets[..., j].ravel())
+        )
+    return out
+
+
+@dataclass(frozen=True)
+class ElectraLoss:
+    """ELECTRA's ``total = mlm + weight * detection`` and its parts.
+
+    ``replaced`` is the fraction of positions the generator's samples changed, and
+    ``detection_accuracy`` the discriminator's accuracy over all positions.
+    """
+
+    total: nn.Tensor
+    mlm: float
+    detection: float
+    replaced: float
+    detection_accuracy: float
+
+
+def electra_loss(
+    generator: TinyTransformer,
+    discriminator: TinyTransformer,
+    ids: IntArray,
+    specials: SpecialTokens,
+    rate: float = 0.15,
+    weight: float = 50.0,
+    seed: int | np.random.Generator = 0,
+) -> ElectraLoss:
+    """Replaced-token detection: a small MLM generator fills the masks, and a
+    discriminator says, at every position, whether the token is the original.
+
+    The sampled tokens are constants, so no gradient flows from the discriminator into
+    the generator (as in the paper). A sample equal to the original counts as original.
+
+    .. math::
+
+       \\mathcal{L} = \\mathcal{L}_{\\text{MLM}}(\\theta_G)
+       + \\lambda \\sum_t \\mathrm{BCE}\\bigl(D(\\tilde x)_t,\\ [\\tilde x_t \\neq x_t]\\bigr)
+
+    References
+    ----------
+    K. Clark, M.-T. Luong, Q. V. Le and C. D. Manning, "ELECTRA: pre-training text
+    encoders as discriminators rather than generators", *ICLR*, 2020, eq. 1.
+
+    Raises
+    ------
+    ValueError
+        The discriminator does not have one output.
+    """
+    if discriminator.out != 1:
+        raise ValueError("the discriminator needs out=1")
+    _validation.positive(weight, "weight")
+    rng = np.random.default_rng(seed)
+    batch = mask_tokens(ids, specials, rate, rng)
+    chosen = batch.targets != IGNORE
+    logits = generator(batch.inputs)
+    mlm = nn.cross_entropy(
+        logits.reshape(-1, logits.shape[-1]), batch.targets.reshape(-1), ignore_index=IGNORE
+    )
+    probs = np.exp(
+        logits.data[..., : specials.base] - logits.data[..., : specials.base].max(-1, keepdims=True)
+    )
+    probs /= probs.sum(-1, keepdims=True)
+    cum = probs[chosen].cumsum(-1)
+    samples = (cum < rng.random((len(cum), 1))).sum(-1).clip(0, specials.base - 1)
+    corrupted = ids.copy()
+    corrupted[chosen] = samples
+    replaced = (corrupted != ids).astype(np.float64)
+    d = discriminator(corrupted).reshape(ids.shape)
+    detection = -(nn.log(nn.sigmoid(d)) * replaced + nn.log(nn.sigmoid(-d)) * (1 - replaced)).mean()
+    total = mlm + weight * detection
+    accuracy = float(np.mean((d.data > 0) == (replaced > 0)))
+    return ElectraLoss(total, mlm.item(), detection.item(), float(replaced.mean()), accuracy)

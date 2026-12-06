@@ -21,9 +21,9 @@ log-likelihood can be tracked during training.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import autoencoders as ae
-from llmkit.autoencoders.utils.data import all_binary_states
-from llmkit.autoencoders.visualizers import plot_curves, plot_image_grid
+from generativeaikit import autoencoders as ae
+from generativeaikit.autoencoders.utils.data import all_binary_states
+from generativeaikit.autoencoders.visualizers import plot_curves, plot_image_grid
 
 # %%
 # Bars and stripes

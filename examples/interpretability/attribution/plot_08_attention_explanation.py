@@ -25,8 +25,8 @@ tokens richer in tokens 0-3 than in tokens 4-7?
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.interpretability import (
+from generativeaikit import neural as nn
+from generativeaikit.interpretability import (
     adversarial_attention,
     attention_task,
     attention_weights,
@@ -35,7 +35,7 @@ from llmkit.interpretability import (
     permutation_change,
     train_attention_classifier,
 )
-from llmkit.interpretability.visualizers import plot_bars
+from generativeaikit.interpretability.visualizers import plot_bars
 
 ids, labels = attention_task(2000, seed=0)
 model = train_attention_classifier(ids[:1500], labels[:1500], vocab=20, steps=300, seed=0)

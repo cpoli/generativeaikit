@@ -21,9 +21,9 @@ rate, with the scaled rate, and with the scaled rate after a warmup.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit import pretraining as pt
-from llmkit.pretraining.utils import shakespeare_ids, windows
+from generativeaikit import neural as nn
+from generativeaikit import pretraining as pt
+from generativeaikit.pretraining.utils import shakespeare_ids, windows
 
 T, BASE_BATCH, BASE_LR, EXAMPLES = 32, 8, 0.1, 6400
 

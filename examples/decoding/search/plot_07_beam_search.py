@@ -22,10 +22,10 @@ Compare beam widths against exhaustive search on a random Markov language model.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.decoding.visualizers import plots
+import generativeaikit
+from generativeaikit.decoding.visualizers import plots
 
-dec = llmkit.decoding
+dec = generativeaikit.decoding
 length = 6
 prompt = np.array([0])
 

@@ -1,5 +1,5 @@
-Exercises: llmkit.diffusion
-===========================
+Exercises: generativeaikit.diffusion
+====================================
 
 .. include:: /_generated/nav/diffusion.rst
 
@@ -12,9 +12,9 @@ second; the exercises that need training are left to the notebooks.
 
 .. testsetup:: *
 
-   from llmkit import neural as nn
+   from generativeaikit import neural as nn
 
-   df = llmkit.diffusion
+   df = generativeaikit.diffusion
    a = 2 * np.pi * np.arange(8) / 8
    ring = df.GaussianMixture(2 * np.stack([np.cos(a), np.sin(a)], 1), np.ones(8) / 8, 0.2)
 
@@ -146,7 +146,7 @@ samples go for large scales?
 
 From :doc:`/api/gallery/diffusion/text/plot_11_d3pm`. Count how many of the
 balanced D3PM samples appear verbatim in the training strings,
-``llmkit.datasets.dyck(4096, 2, 12, seed=0)``.
+``generativeaikit.datasets.dyck(4096, 2, 12, seed=0)``.
 
 .. dropdown:: Solution
 
@@ -156,7 +156,7 @@ balanced D3PM samples appear verbatim in the training strings,
       >>> net.load_state_dict(df.checkpoint_state("d3pm"))
       >>> process, rng = df.absorbing_process(4, 20), np.random.default_rng(0)
       >>> samples = df.d3pm_sample(df.model_x0_probs(net, 20), process, (500, 12), rng)
-      >>> train = {tuple(r) for r in llmkit.datasets.dyck(4096, 2, 12, seed=0).tokens}
+      >>> train = {tuple(r) for r in generativeaikit.datasets.dyck(4096, 2, 12, seed=0).tokens}
       >>> valid = samples[df.dyck_valid(samples)]
       >>> len(valid), sum(tuple(r) in train for r in valid), len({tuple(r) for r in valid})
       (217, 71, 210)
@@ -245,7 +245,7 @@ many intermediate strings are balanced?
       >>> state = df.checkpoint_state("cola")
       >>> vae = df.TextVAE(4, 12, latent=16, hidden=128, rng=0)
       >>> vae.load_state_dict({k[4:]: v for k, v in state.items() if k.startswith("vae.")})
-      >>> held = llmkit.datasets.dyck(2, 2, 12, seed=7).tokens
+      >>> held = generativeaikit.datasets.dyck(2, 2, 12, seed=7).tokens
       >>> za, zb = df.encode_latents(vae, held)
       >>> lam = np.linspace(0, 1, 11)[:, None]
       >>> decoded = df.decode_latents(vae, (1 - lam) * za + lam * zb)

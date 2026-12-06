@@ -16,13 +16,13 @@ with a Kneser-Ney 6-gram that ranks every letter.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.ngrams.utils import text
-from llmkit.ngrams.visualizers import plots
+import generativeaikit
+from generativeaikit.ngrams.utils import text
+from generativeaikit.ngrams.visualizers import plots
 
-ng = llmkit.ngrams
-train = text.encode_letters(text.letters(llmkit.datasets.shakespeare("train")))
-val = text.encode_letters(text.letters(llmkit.datasets.shakespeare("val")))[:20_000]
+ng = generativeaikit.ngrams
+train = text.encode_letters(text.letters(generativeaikit.datasets.shakespeare("train")))
+val = text.encode_letters(text.letters(generativeaikit.datasets.shakespeare("val")))[:20_000]
 
 # %%
 # N-gram entropies

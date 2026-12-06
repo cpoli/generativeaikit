@@ -21,8 +21,8 @@ associative operation: the trick FlashAttention is built on.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import efficiency as ef
-from llmkit.efficiency.visualizers import plots
+from generativeaikit import efficiency as ef
+from generativeaikit.efficiency.visualizers import plots
 
 rng = np.random.default_rng(0)
 x = rng.normal(scale=30.0, size=(4, 200))  # large logits: the naive exp overflows

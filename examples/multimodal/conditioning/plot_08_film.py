@@ -19,7 +19,7 @@ features only at the end, and with a question-blind network.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.multimodal import (
+from generativeaikit.multimodal import (
     CONDITIONINGS,
     FiLMNet,
     image_text,
@@ -27,7 +27,7 @@ from llmkit.multimodal import (
     train_vqa,
     vqa_accuracy,
 )
-from llmkit.multimodal.visualizers.plots import plot_curves
+from generativeaikit.multimodal.visualizers.plots import plot_curves
 
 data, test = image_text(1500, seed=0), image_text(300, seed=1)
 qs, qt = make_questions(data, per_image=2, seed=0), make_questions(test, per_image=2, seed=1)

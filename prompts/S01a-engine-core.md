@@ -6,7 +6,7 @@ on your work. Correctness and a clean API matter more than breadth.
 Read `CLAUDE.md`, then `grep -E '^\| D(2|4|6|10) ' PLAN.md`, then the Baseline section
 of `PLAN.md`. Do not read the candidate lists.
 
-## Build in `llmkit/neural/` (test first)
+## Build in `generativeaikit/neural/` (test first)
 
 - **`Tensor`**: a tape-based reverse-mode autodiff tensor wrapping an `np.ndarray`.
   It records `requires_grad`, `grad` and a parent closure list, and exposes
@@ -40,6 +40,6 @@ Linnainmaa 1970, Wengert 1964, and Griewank & Walther for the reverse-mode desig
 
 ## Done means
 
-Coverage of `llmkit/neural` is 100% under the commands in `_domain.md`'s "Done means",
+Coverage of `generativeaikit/neural` is 100% under the commands in `_domain.md`'s "Done means",
 except the docs build: S01c writes the docs. Add a progress note with the benchmark
 numbers. Reply in at most 5 lines.

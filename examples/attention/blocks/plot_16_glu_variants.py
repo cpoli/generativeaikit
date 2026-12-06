@@ -23,10 +23,10 @@ The gated layers have slightly fewer parameters, yet reach a lower held-out loss
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit.attention import TransformerLM
-from llmkit.attention.visualizers import plot_bars, plot_curves
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit.attention import TransformerLM
+from generativeaikit.attention.visualizers import plot_bars, plot_curves
 
 # %%
 # Equal parameters

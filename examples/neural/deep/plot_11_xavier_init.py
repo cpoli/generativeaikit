@@ -19,9 +19,9 @@ the variance when :math:`n_\text{in} \operatorname{Var}(W) = 1`. The backward pa
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit.neural.systems.history import activation_scales
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit.neural.systems.history import activation_scales
 
 # %%
 # Signal propagation through 20 tanh layers of width 64

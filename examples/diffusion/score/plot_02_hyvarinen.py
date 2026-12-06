@@ -22,10 +22,10 @@ up to a given degree.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.diffusion.visualizers import plots
+import generativeaikit
+from generativeaikit.diffusion.visualizers import plots
 
-df = llmkit.diffusion
+df = generativeaikit.diffusion
 rng = np.random.default_rng(0)
 
 # %%
@@ -78,7 +78,7 @@ plt.show()
 # --------
 # The objective needs the Laplacian of every statistic, so its cost grows with the
 # dimension. Fit degree 4 to the eight-mode ring of
-# ``llmkit.datasets.gaussian_mixture(20000, k=8, radius=2.0, scale=0.2)``. Is the fitted
+# ``generativeaikit.datasets.gaussian_mixture(20000, k=8, radius=2.0, scale=0.2)``. Is the fitted
 # score close to the exact one?
 #
 # A worked solution is in :doc:`/exercises/diffusion`.

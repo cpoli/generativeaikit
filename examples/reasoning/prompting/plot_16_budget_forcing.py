@@ -23,10 +23,10 @@ kind of problem is solved shows up in the curve.
 # %%
 import matplotlib.pyplot as plt
 
-import llmkit
-from llmkit.reasoning.visualizers import plots
+import generativeaikit
+from generativeaikit.reasoning.visualizers import plots
 
-R = llmkit.reasoning
+R = generativeaikit.reasoning
 model = R.load_model("scratch")
 problems = R.addition(100, 2, seed=60)[0] + R.addition(100, 3, seed=61)[0]
 

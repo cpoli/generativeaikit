@@ -1,4 +1,4 @@
-"""Checkpoints for ``llmkit.diffusion``: the image and token models of the gallery.
+"""Checkpoints for ``generativeaikit.diffusion``: the image and token models of the gallery.
 
 Slugs (each a ``state_dict`` stored as float32):
 
@@ -18,9 +18,9 @@ import sys
 
 import numpy as np
 
-from llmkit import datasets
-from llmkit import diffusion as df
-from llmkit import neural as nn
+from generativeaikit import datasets
+from generativeaikit import diffusion as df
+from generativeaikit import neural as nn
 
 T = 200
 IMAGES = 2048

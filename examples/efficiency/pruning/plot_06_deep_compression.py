@@ -20,8 +20,8 @@ left out here (the paper codes relative positions in 4 or 5 bits).
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import efficiency as ef
-from llmkit.efficiency.visualizers import plots
+from generativeaikit import efficiency as ef
+from generativeaikit.efficiency.visualizers import plots
 
 gpt = ef.load_gpt()
 val = ef.corpus("val")

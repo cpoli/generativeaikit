@@ -20,11 +20,11 @@ then the 16-character prompt, and predicts the next 16 characters.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tools.utils import shakespeare_ids
-from llmkit.tools.visualizers import plots
+import generativeaikit
+from generativeaikit.tools.utils import shakespeare_ids
+from generativeaikit.tools.visualizers import plots
 
-tl = llmkit.tools
+tl = generativeaikit.tools
 
 # %%
 # Training the generator to read

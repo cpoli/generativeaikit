@@ -12,17 +12,17 @@ learned reward by a verifier:
    \pi_{\text{ref}}).
 
 A verifier cannot be fooled the way a reward model can. Here the same PPO run optimizes
-either the bundled reward model or ``llmkit.datasets.verify``, and the hidden reward
+either the bundled reward model or ``generativeaikit.datasets.verify``, and the hidden reward
 of the simulated human tells which one helps.
 """
 
 # %%
 import matplotlib.pyplot as plt
 
-import llmkit
-from llmkit.alignment.visualizers import plots
+import generativeaikit
+from generativeaikit.alignment.visualizers import plots
 
-al = llmkit.alignment
+al = generativeaikit.alignment
 
 rm = al.load_reward_model()
 prompts = al.addition_prompts(512, seed=11)

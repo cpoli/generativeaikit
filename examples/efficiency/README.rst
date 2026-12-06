@@ -1,5 +1,5 @@
-llmkit.efficiency
-=================
+generativeaikit.efficiency
+==========================
 
-Gallery examples for :mod:`llmkit.efficiency`, one per breakthrough on
+Gallery examples for :mod:`generativeaikit.efficiency`, one per breakthrough on
 :doc:`/history/efficiency_breakthroughs`.

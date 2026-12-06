@@ -21,8 +21,8 @@ so both the bias and its effect on training can be measured.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import autoencoders as ae
-from llmkit.autoencoders.visualizers import plot_curves
+from generativeaikit import autoencoders as ae
+from generativeaikit.autoencoders.visualizers import plot_curves
 
 # %%
 # The bias of a short chain

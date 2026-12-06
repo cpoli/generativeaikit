@@ -23,10 +23,10 @@ import itertools
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.decoding.visualizers import plots
+import generativeaikit
+from generativeaikit.decoding.visualizers import plots
 
-dec = llmkit.decoding
+dec = generativeaikit.decoding
 hmm = dec.casino_hmm()
 sample = dec.sample_hmm(hmm, 300, seed=0)
 

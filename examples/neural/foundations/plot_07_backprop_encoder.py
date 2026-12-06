@@ -20,7 +20,7 @@ nobody programmed.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
+from generativeaikit import neural as nn
 
 # %%
 # The 8-3-8 encoder

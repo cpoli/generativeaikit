@@ -23,8 +23,8 @@ any difference in quality comes from sharing the key-value head.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.attention import (
+from generativeaikit import neural as nn
+from generativeaikit.attention import (
     MultiQueryAttention,
     TransformerLM,
     cache_bytes,
@@ -33,7 +33,7 @@ from llmkit.attention import (
     task_batch,
     task_loss,
 )
-from llmkit.attention.visualizers import plot_bars, plot_curves
+from generativeaikit.attention.visualizers import plot_bars, plot_curves
 
 # %%
 # Equal parameters

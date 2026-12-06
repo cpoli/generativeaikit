@@ -1,22 +1,23 @@
-"""Checkpoints for :mod:`llmkit.attention`: a character model that grows an attention sink.
+"""Checkpoints for :mod:`generativeaikit.attention`: a character model that grows an attention sink.
 
 Slugs
 -----
 ``sinks``
-    A :class:`~llmkit.attention.TransformerLM` of :data:`~llmkit.attention.SINK_MODEL`
-    (85k parameters) trained for :data:`~llmkit.attention.SINK_STEPS` steps of Adam
-    (batch 32, learning rate 3e-3) on Shakespeare windows that start with a fixed start
-    token, id ``vocab - 1``. Stored as float32 (PLAN.md D7) and loaded as float64 by
-    :func:`~llmkit.attention.sink_model`.
+    A :class:`~generativeaikit.attention.TransformerLM` of
+    :data:`~generativeaikit.attention.SINK_MODEL` (85k parameters) trained for
+    :data:`~generativeaikit.attention.SINK_STEPS` steps of Adam (batch 32, learning rate 3e-3) on
+    Shakespeare windows that start with a fixed start token, id ``vocab - 1``. Stored as float32
+    (PLAN.md D7) and loaded as float64 by
+    :func:`~generativeaikit.attention.sink_model`.
 """
 
 from __future__ import annotations
 
 import numpy as np
 
-from llmkit import attention as at
-from llmkit import datasets
-from llmkit import neural as nn
+from generativeaikit import attention as at
+from generativeaikit import datasets
+from generativeaikit import neural as nn
 
 
 def build(seed: int) -> dict[str, dict[str, np.ndarray]]:

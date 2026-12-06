@@ -1,5 +1,5 @@
-llmkit.decoding
-===============
+generativeaikit.decoding
+========================
 
-Gallery examples for :mod:`llmkit.decoding`, one per breakthrough on
+Gallery examples for :mod:`generativeaikit.decoding`, one per breakthrough on
 :doc:`/history/decoding_breakthroughs`.

@@ -23,12 +23,12 @@ Train fastText with hashed 3-6-grams and query words it never saw.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tokens.utils.text import word_tokens
-from llmkit.tokens.visualizers import plots
+import generativeaikit
+from generativeaikit.tokens.utils.text import word_tokens
+from generativeaikit.tokens.visualizers import plots
 
-tk = llmkit.tokens
-tokens = word_tokens(llmkit.datasets.shakespeare())
+tk = generativeaikit.tokens
+tokens = word_tokens(generativeaikit.datasets.shakespeare())
 vocab = tk.build_vocab(tokens, min_count=5, max_size=3000)
 
 # %%

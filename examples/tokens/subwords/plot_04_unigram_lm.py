@@ -24,12 +24,12 @@ from collections import Counter
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tokens.visualizers import plots
+import generativeaikit
+from generativeaikit.tokens.visualizers import plots
 
-tk = llmkit.tokens
+tk = generativeaikit.tokens
 rng = np.random.default_rng(0)
-train = llmkit.datasets.shakespeare()[:100_000]
+train = generativeaikit.datasets.shakespeare()[:100_000]
 
 # %%
 # The most likely segmentation
@@ -76,7 +76,7 @@ plt.show()
 # %%
 # Exercise
 # --------
-# Check :meth:`~llmkit.tokens.systems.unigram.UnigramTokenizer.sample` against brute force:
+# Check :meth:`~generativeaikit.tokens.systems.unigram.UnigramTokenizer.sample` against brute force:
 # enumerate every segmentation of ``"thee"`` into vocabulary pieces, compute
 # :math:`P(\mathbf{x})^\alpha` normalised, and compare with sample
 # frequencies.

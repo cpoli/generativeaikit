@@ -24,11 +24,11 @@ bidirectional transformer from the ``d3pm`` checkpoint.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.diffusion.visualizers import plots
+import generativeaikit
+from generativeaikit.diffusion.visualizers import plots
 
-df, nn = llmkit.diffusion, llmkit.neural
-data = llmkit.datasets.dyck(2000, 2, 12, seed=1).tokens
+df, nn = generativeaikit.diffusion, generativeaikit.neural
+data = generativeaikit.datasets.dyck(2000, 2, 12, seed=1).tokens
 absorbing, uniform = df.absorbing_process(4, 20), df.uniform_process(4, 20)
 
 # %%
@@ -83,7 +83,7 @@ plt.show()
 # Exercise
 # --------
 # Count how many of the D3PM samples appear verbatim in the training strings
-# (``llmkit.datasets.dyck(4096, 2, 12, seed=0)``). Is the model copying, or generating
+# (``generativeaikit.datasets.dyck(4096, 2, 12, seed=0)``). Is the model copying, or generating
 # new balanced strings?
 #
 # A worked solution is in :doc:`/exercises/diffusion`.

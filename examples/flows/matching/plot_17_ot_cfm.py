@@ -13,7 +13,7 @@ the assignment problem
 and regress on :math:`x_1^{(\pi(i))} - x_0^{(i)}`. As the batch grows the
 coupling approaches the optimal-transport plan, whose straight lines do not
 cross, so the learned field is nearly straight from the first round, with no
-reflow. :func:`~llmkit.flows.ot_pairing` uses the Hungarian method.
+reflow. :func:`~generativeaikit.flows.ot_pairing` uses the Hungarian method.
 """
 
 # %%
@@ -22,8 +22,8 @@ import itertools
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets, flows
-from llmkit.flows.visualizers import plots
+from generativeaikit import datasets, flows
+from generativeaikit.flows.visualizers import plots
 
 # %%
 # An independent check

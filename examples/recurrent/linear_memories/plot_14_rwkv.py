@@ -21,10 +21,10 @@ Check the RNN against the formula, and see how the decay sets the memory span.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.recurrent.visualizers import plots
+import generativeaikit
+from generativeaikit.recurrent.visualizers import plots
 
-rc = llmkit.recurrent
+rc = generativeaikit.recurrent
 
 # %%
 # Recurrent equals parallel equals the formula

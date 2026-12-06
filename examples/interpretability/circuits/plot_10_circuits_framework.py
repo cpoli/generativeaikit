@@ -30,8 +30,8 @@ baseline for every score.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.interpretability import (
+from generativeaikit import neural as nn
+from generativeaikit.interpretability import (
     HookedTransformer,
     composition_scores,
     copying_score,
@@ -39,8 +39,8 @@ from llmkit.interpretability import (
     path_logits,
     repeated_tokens,
 )
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.visualizers import plot_bars, plot_heatmap
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.visualizers import plot_bars, plot_heatmap
 
 model = unpack(checkpoint("induction"), "model")
 baseline = HookedTransformer(16, 32, 2, 4, 24, seed=1, mlp=False, norm=False)
@@ -111,7 +111,7 @@ plt.show()
 # Exercise
 # --------
 # Compute the QK circuit of each layer-1 head with
-# :func:`~llmkit.interpretability.qk_circuit` and its copying score. Is a token most
+# :func:`~generativeaikit.interpretability.qk_circuit` and its copying score. Is a token most
 # attracted to itself?
 #
 # A worked solution is in :doc:`/exercises/interpretability`.

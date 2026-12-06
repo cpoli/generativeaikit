@@ -24,10 +24,10 @@ LoRA at ranks 1 to 8 on every linear layer.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import efficiency as ef
-from llmkit import neural as nn
-from llmkit.efficiency.visualizers import plots
+from generativeaikit import datasets
+from generativeaikit import efficiency as ef
+from generativeaikit import neural as nn
+from generativeaikit.efficiency.visualizers import plots
 
 tok = ef.tokenizer()
 known = set(tok.chars)

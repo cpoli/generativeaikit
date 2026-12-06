@@ -17,11 +17,11 @@ Compress 30 kB of Shakespeare and watch which pairs are merged first.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tokens.visualizers import plots
+import generativeaikit
+from generativeaikit.tokens.visualizers import plots
 
-tk = llmkit.tokens
-text = llmkit.datasets.shakespeare()[:30_000].encode()
+tk = generativeaikit.tokens
+text = generativeaikit.datasets.shakespeare()[:30_000].encode()
 
 # %%
 # Compress and decompress

@@ -28,8 +28,8 @@ R1 on a ring of eight Gaussians.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit.adversarial.visualizers import plots
+from generativeaikit import adversarial as adv
+from generativeaikit.adversarial.visualizers import plots
 
 # %%
 # Eigenvalues in closed form
@@ -99,6 +99,6 @@ plt.show()
 # --------
 # For the Dirac-GAN with R1 and simultaneous steps of size :math:`h`, find the
 # :math:`\gamma` that makes convergence fastest, first from the eigenvalues
-# of :math:`I + hJ` and then by running :func:`~llmkit.adversarial.dirac_gan`.
+# of :math:`I + hJ` and then by running :func:`~generativeaikit.adversarial.dirac_gan`.
 #
 # A worked solution is in :doc:`/exercises/adversarial`.

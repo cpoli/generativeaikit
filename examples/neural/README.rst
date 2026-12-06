@@ -1,5 +1,5 @@
-llmkit.neural
-=============
+generativeaikit.neural
+======================
 
-Gallery examples for :mod:`llmkit.neural`, one per breakthrough on
+Gallery examples for :mod:`generativeaikit.neural`, one per breakthrough on
 :doc:`/history/neural_breakthroughs`.

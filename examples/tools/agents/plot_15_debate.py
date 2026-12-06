@@ -19,10 +19,10 @@ learn from each other.
 # %%
 import matplotlib.pyplot as plt
 
-import llmkit
-from llmkit.tools.visualizers import plots
+import generativeaikit
+from generativeaikit.tools.visualizers import plots
 
-tl = llmkit.tools
+tl = generativeaikit.tools
 
 # %%
 # Independent against correlated agents

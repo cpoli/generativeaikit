@@ -24,11 +24,11 @@ n-gram draft.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.decoding.utils import shakespeare_ids, train_char_gpt
-from llmkit.decoding.visualizers import plots
+import generativeaikit
+from generativeaikit.decoding.utils import shakespeare_ids, train_char_gpt
+from generativeaikit.decoding.visualizers import plots
 
-dec = llmkit.decoding
+dec = generativeaikit.decoding
 
 # %%
 # Exactly the target distribution

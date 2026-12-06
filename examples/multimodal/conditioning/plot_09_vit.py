@@ -20,8 +20,8 @@ import dataclasses
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.multimodal import ViT, image_text, patches, train_vit, vit_scores
-from llmkit.multimodal.visualizers.plots import plot_attribute_scores, plot_image_grid
+from generativeaikit.multimodal import ViT, image_text, patches, train_vit, vit_scores
+from generativeaikit.multimodal.visualizers.plots import plot_attribute_scores, plot_image_grid
 
 
 def shuffle_patches(images, p, seed=0):

@@ -19,10 +19,10 @@ guidance behind most text-to-image systems.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.diffusion.visualizers import plots
+import generativeaikit
+from generativeaikit.diffusion.visualizers import plots
 
-df, nn = llmkit.diffusion, llmkit.neural
+df, nn = generativeaikit.diffusion, generativeaikit.neural
 a = 2 * np.pi * np.arange(8) / 8
 ring = df.GaussianMixture(2 * np.stack([np.cos(a), np.sin(a)], 1), np.ones(8) / 8, 0.2)
 x, labels = ring.sample(20000, 0)

@@ -24,8 +24,8 @@ Find the two hidden binary factors behind four 6-dimensional patterns.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit.adversarial.visualizers import plots
+from generativeaikit import adversarial as adv
+from generativeaikit.adversarial.visualizers import plots
 
 x = adv.factor_patterns(2, 6, seed=0)
 print(np.round(x, 2))

@@ -12,10 +12,10 @@ words it did see. A softmax classifier can only name the classes it was trained 
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets as ds
-from llmkit import neural as nn
-from llmkit.multimodal import HELD_OUT, DeViSE, devise_loss, image_text, label_vectors
-from llmkit.multimodal.visualizers.plots import plot_curves
+from generativeaikit import datasets as ds
+from generativeaikit import neural as nn
+from generativeaikit.multimodal import HELD_OUT, DeViSE, devise_loss, image_text, label_vectors
+from generativeaikit.multimodal.visualizers.plots import plot_curves
 
 data = image_text(1500, seed=0)
 test = image_text(500, seed=1)

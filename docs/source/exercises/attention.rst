@@ -1,5 +1,5 @@
-Exercises: llmkit.attention
-===========================
+Exercises: generativeaikit.attention
+====================================
 
 .. include:: /_generated/nav/attention.rst
 
@@ -11,7 +11,7 @@ The solutions share this setup:
 
 .. doctest::
 
-   >>> at, nn = llmkit.attention, llmkit.neural
+   >>> at, nn = generativeaikit.attention, generativeaikit.neural
    >>> rng = np.random.default_rng(0)
 
 1. Scaled dot product: the variance of q · k

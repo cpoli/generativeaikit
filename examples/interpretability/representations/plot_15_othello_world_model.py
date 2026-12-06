@@ -22,15 +22,15 @@ reveal which squares were played, so only the gap over the control counts.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.interpretability import (
+from generativeaikit.interpretability import (
     HookedTransformer,
     othello_task,
     probe_accuracy,
     residual_streams,
     train_probe,
 )
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.visualizers import plot_bars
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.visualizers import plot_bars
 
 model = unpack(checkpoint("othello"), "model")
 task = othello_task(200, seed=5)

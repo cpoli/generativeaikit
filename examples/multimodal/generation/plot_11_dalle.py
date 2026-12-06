@@ -7,21 +7,21 @@ into a grid of codebook indices, then trains one autoregressive transformer on t
 caption tokens followed by the image tokens,
 :math:`p(t, z) = \prod_i p(s_i \mid s_{<i})` over :math:`s = (t_1, \dots, t_m, z_1,
 \dots, z_n)`. Drawing an image is continuing a caption. Here a VQ-VAE gives four tokens
-per 8x8 image and a two-layer :class:`~llmkit.neural.TinyGPT` models the sequence.
+per 8x8 image and a two-layer :class:`~generativeaikit.neural.TinyGPT` models the sequence.
 """
 
 # %%
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.multimodal import (
+from generativeaikit.multimodal import (
     MixedModal,
     fit_image_tokenizer,
     image_attributes,
     image_text,
     train_mixed_modal,
 )
-from llmkit.multimodal.visualizers.plots import plot_curves, plot_image_grid
+from generativeaikit.multimodal.visualizers.plots import plot_curves, plot_image_grid
 
 data, test = image_text(1000, seed=0), image_text(300, seed=1)
 tokenizer = fit_image_tokenizer(data, codebook_size=32, n_codes=4, hidden=64, steps=2000, seed=0)

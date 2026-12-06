@@ -24,9 +24,9 @@ Chameleon). Between them sit the bridges of 2022-2023 (Flamingo, BLIP-2, LLaVA),
 leave a pretrained vision encoder and language model frozen and train only the
 connection, and the vision transformer that most of them use as the encoder.
 
-Every image is a synthetic 8x8 coloured shape from ``llmkit.datasets.shapes``, with
+Every image is a synthetic 8x8 coloured shape from ``generativeaikit.datasets.shapes``, with
 a caption of the fixed grammar "a {size} {colour} {shape} in the {position}"; every
-sound is a synthetic tone from ``llmkit.datasets.tones``. Because the grammar is
+sound is a synthetic tone from ``generativeaikit.datasets.tones``. Because the grammar is
 fixed, a generated caption is scored attribute by attribute, a generated image is read
 back by its colour and position, and four (colour, shape) combinations are held out of
 training so that every alignment model is tested on pairs it has never seen. The
@@ -49,11 +49,11 @@ learned with IBM Model 1 by EM, as if an image were a sentence in a visual langu
 
    p(w \mid \text{image}) = \frac{1}{|B| + 1} \sum_{b \in B \cup \{\varnothing\}} t(w \mid b).
 
-*Implementation:* :func:`~llmkit.multimodal.systems.translation.segment_blobs` clusters
+*Implementation:* :func:`~generativeaikit.multimodal.systems.translation.segment_blobs` clusters
 foreground patches with k-means (fitted on all images, training and test), and
-:func:`~llmkit.multimodal.systems.translation.ibm_model1` learns the
-:class:`~llmkit.multimodal.core.base.Lexicon`; the log-likelihood rises at every EM step
-and :func:`~llmkit.multimodal.systems.translation.annotate` names the colour of nearly every
+:func:`~generativeaikit.multimodal.systems.translation.ibm_model1` learns the
+:class:`~generativeaikit.multimodal.core.base.Lexicon`; the log-likelihood rises at every EM step
+and :func:`~generativeaikit.multimodal.systems.translation.annotate` names the colour of nearly every
 test image. Patch-level blobs replace the paper's Normalized-Cuts regions.
 
 *References:* K. Barnard, P. Duygulu, D. Forsyth, N. de Freitas, D. M. Blei and M. I.
@@ -75,10 +75,10 @@ instead of a one-hot class, with a hinge rank loss against the other labels' vec
 so that an image of a class never seen in training can still land near that class's
 word vector: zero-shot classification.
 
-*Implementation:* :class:`~llmkit.multimodal.systems.contrastive.DeViSE` and
-:func:`~llmkit.multimodal.systems.contrastive.devise_loss`. A label's vector is the sum
+*Implementation:* :class:`~generativeaikit.multimodal.systems.contrastive.DeViSE` and
+:func:`~generativeaikit.multimodal.systems.contrastive.devise_loss`. A label's vector is the sum
 of fixed random vectors of its colour and shape words
-(:func:`~llmkit.multimodal.systems.contrastive.label_vectors`), standing in for
+(:func:`~generativeaikit.multimodal.systems.contrastive.label_vectors`), standing in for
 word2vec; that is what lets a held-out "red circle" be reached from "red square" and
 "blue circle". As in the paper, zero-shot accuracy is measured among the unseen labels.
 
@@ -99,9 +99,9 @@ the pair end to end on the caption likelihood,
 
 turning captioning into translation from an image into a sentence.
 
-*Implementation:* :class:`~llmkit.multimodal.systems.captioning.ShowAndTell` and
-:func:`~llmkit.multimodal.systems.captioning.train_captioner`, scored on held-out images
-by :func:`~llmkit.multimodal.systems.pairs.attribute_scores`. A linear image encoder
+*Implementation:* :class:`~generativeaikit.multimodal.systems.captioning.ShowAndTell` and
+:func:`~generativeaikit.multimodal.systems.captioning.train_captioner`, scored on held-out images
+by :func:`~generativeaikit.multimodal.systems.pairs.attribute_scores`. A linear image encoder
 stands in for the pretrained CNN and decoding is greedy, not beam search.
 
 *References:* O. Vinyals, A. Toshev, S. Bengio and D. Erhan, "Show and tell: a neural
@@ -120,8 +120,8 @@ word, so each word reads a weighted mix of image locations,
    \alpha_{t,i} = \operatorname{softmax}_i\bigl(f_\text{att}(a_i, h_{t-1})\bigr), \qquad
    z_t = \sum_i \alpha_{t,i}\, a_i .
 
-*Implementation:* :class:`~llmkit.multimodal.systems.captioning.ShowAttendTell` with
-:func:`~llmkit.multimodal.systems.captioning.soft_attention` over 2x2 patches. The
+*Implementation:* :class:`~generativeaikit.multimodal.systems.captioning.ShowAttendTell` with
+:func:`~generativeaikit.multimodal.systems.captioning.soft_attention` over 2x2 patches. The
 example checks where the attention goes (on the shape's patches before the colour word,
 far above uniform) rather than claiming a better caption score: on 8x8 images a single
 image vector already carries most of what the captions need.
@@ -145,10 +145,10 @@ convolutions, whose receptive field doubles with every layer, over 256 mu-law le
 
 and conditioned the stack on a global label such as the speaker.
 
-*Implementation:* :class:`~llmkit.multimodal.systems.wavenet.WaveNet`,
-:func:`~llmkit.multimodal.systems.wavenet.mu_law_encode` and
-:func:`~llmkit.multimodal.systems.wavenet.receptive_field`, on four tones from
-``llmkit.datasets.tones`` with 32 levels instead of 256. Started from the same
+*Implementation:* :class:`~generativeaikit.multimodal.systems.wavenet.WaveNet`,
+:func:`~generativeaikit.multimodal.systems.wavenet.mu_law_encode` and
+:func:`~generativeaikit.multimodal.systems.wavenet.receptive_field`, on four tones from
+``generativeaikit.datasets.tones`` with 32 levels instead of 256. Started from the same
 prompt, each class label generates its own frequency, checked by the FFT peak.
 
 *References:* A. van den Oord, S. Dieleman, H. Zen, K. Simonyan, O. Vinyals, A. Graves,
@@ -167,10 +167,10 @@ only earlier pixels, and added a conditioning vector :math:`h` to every layer,
 
    p(x \mid h) = \prod_{i=1}^{n^2} p(x_i \mid x_1, \dots, x_{i-1}, h).
 
-*Implementation:* :class:`~llmkit.multimodal.systems.pixelcnn.PixelCNN` with type A and
-B masks (:func:`~llmkit.multimodal.systems.pixelcnn.mask_offsets`) on binary
+*Implementation:* :class:`~generativeaikit.multimodal.systems.pixelcnn.PixelCNN` with type A and
+B masks (:func:`~generativeaikit.multimodal.systems.pixelcnn.mask_offsets`) on binary
 silhouettes, not colour images, compared with independent pixels
-(:func:`~llmkit.multimodal.systems.pixelcnn.independent_bits`): the unconditional model
+(:func:`~generativeaikit.multimodal.systems.pixelcnn.independent_bits`): the unconditional model
 lowers the bits per pixel, the caption-conditioned one lowers them again, and its
 samples match their captions. There is no gated activation or two-stack blind-spot fix.
 
@@ -190,11 +190,11 @@ with the wrong caption, labelled fake,
 
    L_D = -\log D(x, t) - \tfrac12\bigl[\log(1 - D(x, \hat t)) + \log(1 - D(G(z, t), t))\bigr].
 
-*Implementation:* :class:`~llmkit.multimodal.systems.gan_cls.TextGAN`,
-:func:`~llmkit.multimodal.systems.gan_cls.gan_cls_loss` and
-:func:`~llmkit.multimodal.systems.gan_cls.train_text_gan`, built on the losses of
-:mod:`llmkit.adversarial`. MLPs replace the DCGAN networks and a bag of words the
-char-CNN-RNN text encoder; :func:`~llmkit.multimodal.systems.gan_cls.image_attributes`
+*Implementation:* :class:`~generativeaikit.multimodal.systems.gan_cls.TextGAN`,
+:func:`~generativeaikit.multimodal.systems.gan_cls.gan_cls_loss` and
+:func:`~generativeaikit.multimodal.systems.gan_cls.train_text_gan`, built on the losses of
+:mod:`generativeaikit.adversarial`. MLPs replace the DCGAN networks and a bag of words the
+char-CNN-RNN text encoder; :func:`~generativeaikit.multimodal.systems.gan_cls.image_attributes`
 reads the colour back off each image, and only the matching-aware discriminator makes
 the generator follow it.
 
@@ -213,11 +213,11 @@ shift for every channel of every CNN layer,
 
    \mathrm{FiLM}(F_c \mid q) = \gamma_c(q)\, F_c + \beta_c(q).
 
-*Implementation:* :class:`~llmkit.multimodal.systems.film.FiLMNet` and
-:func:`~llmkit.multimodal.systems.film.film`, on yes/no questions from
-:func:`~llmkit.multimodal.systems.film.make_questions` ("is it red?", "is it in the top
+*Implementation:* :class:`~generativeaikit.multimodal.systems.film.FiLMNet` and
+:func:`~generativeaikit.multimodal.systems.film.film`, on yes/no questions from
+:func:`~generativeaikit.multimodal.systems.film.make_questions` ("is it red?", "is it in the top
 left?"), compared with concatenating the question and with ignoring it
-(:data:`~llmkit.multimodal.systems.film.CONDITIONINGS`). The questions are one or two
+(:data:`~generativeaikit.multimodal.systems.film.CONDITIONINGS`). The questions are one or two
 words, not CLEVR's programs, and there is no GRU question encoder.
 
 *References:* E. Perez, F. Strub, H. de Vries, V. Dumoulin and A. Courville, "FiLM:
@@ -236,9 +236,9 @@ Dosovitskiy et al. cut an image into patches, embedded each linearly, prepended 
 
    z_0 = [x_\text{cls};\, x_p^1 E;\, \dots;\, x_p^N E] + E_\text{pos}.
 
-*Implementation:* :class:`~llmkit.multimodal.systems.vit.ViT`,
-:func:`~llmkit.multimodal.systems.vit.patches` and
-:func:`~llmkit.multimodal.systems.vit.train_vit`, classifying all four caption
+*Implementation:* :class:`~generativeaikit.multimodal.systems.vit.ViT`,
+:func:`~generativeaikit.multimodal.systems.vit.patches` and
+:func:`~generativeaikit.multimodal.systems.vit.train_vit`, classifying all four caption
 attributes from ``[CLS]``. Without :math:`E_\text{pos}` the model cannot read position,
 and shuffling the patches leaves its answers unchanged. The paper's point, that ViT
 beats CNNs only with very large pretraining data, cannot be shown at this size.
@@ -263,9 +263,9 @@ of :math:`N` pairs, each image picks out its own caption and each caption its ow
 
 then classified zero-shot by embedding a caption for each class.
 
-*Implementation:* :class:`~llmkit.multimodal.systems.contrastive.DualEncoder`,
-:func:`~llmkit.multimodal.systems.contrastive.clip_loss` and
-:func:`~llmkit.multimodal.systems.contrastive.retrieval_accuracy`, with an MLP image
+*Implementation:* :class:`~generativeaikit.multimodal.systems.contrastive.DualEncoder`,
+:func:`~generativeaikit.multimodal.systems.contrastive.clip_loss` and
+:func:`~generativeaikit.multimodal.systems.contrastive.retrieval_accuracy`, with an MLP image
 encoder and a bag-of-words text encoder; images of the held-out (colour, shape)
 combinations retrieve their caption among all candidates far above chance.
 
@@ -286,9 +286,9 @@ tokens,
 
    p(t, z) = \prod_i p(t_i \mid t_{<i}) \prod_j p(z_j \mid t, z_{<j}).
 
-*Implementation:* :func:`~llmkit.multimodal.systems.tokenized.fit_image_tokenizer`
-trains a VQ-VAE from :mod:`llmkit.autoencoders` with 4 codes per image, and
-:class:`~llmkit.multimodal.systems.tokenized.MixedModal` is a ``TinyGPT`` over the
+*Implementation:* :func:`~generativeaikit.multimodal.systems.tokenized.fit_image_tokenizer`
+trains a VQ-VAE from :mod:`generativeaikit.autoencoders` with 4 codes per image, and
+:class:`~generativeaikit.multimodal.systems.tokenized.MixedModal` is a ``TinyGPT`` over the
 caption words followed by the codes. Generated images have the caption's colour, also
 for held-out combinations. There is no CLIP reranking of samples.
 
@@ -311,9 +311,9 @@ quantizer: each stage quantizes what the earlier stages left over,
 so dropping stages trades quality for bitrate in one model. Its codes later became the
 audio tokens of language models.
 
-*Implementation:* :func:`~llmkit.multimodal.systems.rvq.fit_rvq`,
-:func:`~llmkit.multimodal.systems.rvq.rvq_encode` and
-:func:`~llmkit.multimodal.systems.rvq.snr_db`, with k-means codebooks on raw frames of
+*Implementation:* :func:`~generativeaikit.multimodal.systems.rvq.fit_rvq`,
+:func:`~generativeaikit.multimodal.systems.rvq.rvq_encode` and
+:func:`~generativeaikit.multimodal.systems.rvq.snr_db`, with k-means codebooks on raw frames of
 tones: there is no learned convolutional encoder, decoder or adversarial loss. Each
 stage adds :math:`\log_2 K` bits per frame and raises the SNR.
 
@@ -336,11 +336,11 @@ zero,
 
 so training starts from exactly the frozen LM.
 
-*Implementation:* :class:`~llmkit.multimodal.systems.bridges.Flamingo` and
-:func:`~llmkit.multimodal.systems.bridges.train_bridge` over a frozen
-:class:`~llmkit.multimodal.systems.vit.ViT` and a frozen caption LM from
-:func:`~llmkit.multimodal.systems.bridges.caption_lm`. The LM is pretrained on captions
-with only some words kept (:func:`~llmkit.multimodal.systems.bridges.keywords`), so it
+*Implementation:* :class:`~generativeaikit.multimodal.systems.bridges.Flamingo` and
+:func:`~generativeaikit.multimodal.systems.bridges.train_bridge` over a frozen
+:class:`~generativeaikit.multimodal.systems.vit.ViT` and a frozen caption LM from
+:func:`~generativeaikit.multimodal.systems.bridges.caption_lm`. The LM is pretrained on captions
+with only some words kept (:func:`~generativeaikit.multimodal.systems.bridges.keywords`), so it
 knows the grammar but must guess the attributes; the example checks that closed gates
 reproduce it exactly and that the trained bridge beats it. There is no Perceiver
 resampler or interleaved few-shot prompting.
@@ -360,7 +360,7 @@ queries cross-attend to the image features and become a short soft prompt,
 
    P = W\, \mathrm{FFN}\bigl(Q + \mathrm{XAttn}(Q, V)\bigr) \in \mathbb{R}^{m \times d}.
 
-*Implementation:* :class:`~llmkit.multimodal.systems.bridges.BLIP2` with two queries in
+*Implementation:* :class:`~generativeaikit.multimodal.systems.bridges.BLIP2` with two queries in
 one layer, trained only on the captioning loss: the paper's first stage of contrastive,
 matching and grounded-generation objectives is skipped. The same frozen ViT and LM as
 Flamingo.
@@ -381,7 +381,7 @@ into the LM's word-embedding space, and the projected tokens are prepended to th
 
    [W v_1, \dots, W v_N, e(w_1), \dots, e(w_T)] \to \mathrm{LM}.
 
-*Implementation:* :class:`~llmkit.multimodal.systems.bridges.LLaVA`, the first stage
+*Implementation:* :class:`~generativeaikit.multimodal.systems.bridges.LLaVA`, the first stage
 only (the projection trained with both models frozen); the second stage, instruction
 tuning on generated conversations, has no counterpart here. With under 1k trainable
 parameters it is the weakest of the three bridges but still beats the text-only LM on
@@ -405,9 +405,9 @@ image-caption pair, with a learned temperature :math:`t` and bias :math:`b`,
 
 which needs no normalization over the batch and works with small batches.
 
-*Implementation:* :func:`~llmkit.multimodal.systems.contrastive.siglip_loss` with the
-same :class:`~llmkit.multimodal.systems.contrastive.DualEncoder` as CLIP, compared with
-:func:`~llmkit.multimodal.systems.contrastive.clip_loss` at several batch sizes on the
+*Implementation:* :func:`~generativeaikit.multimodal.systems.contrastive.siglip_loss` with the
+same :class:`~generativeaikit.multimodal.systems.contrastive.DualEncoder` as CLIP, compared with
+:func:`~generativeaikit.multimodal.systems.contrastive.clip_loss` at several batch sizes on the
 held-out combinations.
 
 *References:* X. Zhai, B. Mustafa, A. Kolesnikov and L. Beyer, "Sigmoid loss for
@@ -427,9 +427,9 @@ either modality in any order,
    p(x_1, \dots, x_T) = \prod_t p(x_t \mid x_{<t}), \qquad
    x_t \in V_\text{text} \cup V_\text{image}.
 
-*Implementation:* :class:`~llmkit.multimodal.systems.tokenized.MixedModal` and
-:func:`~llmkit.multimodal.systems.tokenized.train_mixed_modal`, trained on both
-:data:`~llmkit.multimodal.systems.tokenized.ORDERS` (caption then image, image then
+*Implementation:* :class:`~generativeaikit.multimodal.systems.tokenized.MixedModal` and
+:func:`~generativeaikit.multimodal.systems.tokenized.train_mixed_modal`, trained on both
+:data:`~generativeaikit.multimodal.systems.tokenized.ORDERS` (caption then image, image then
 caption) at once: one model both draws from captions and captions images. Images are 4
 VQ tokens; the paper's QK-norm and other stability changes are not needed at this size.
 

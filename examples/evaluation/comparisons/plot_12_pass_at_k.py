@@ -23,10 +23,10 @@ import itertools
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
+ev = generativeaikit.evaluation
 rates = np.random.default_rng(0).beta(0.3, 1.5, size=200)
 ks = [1, 2, 5, 10, 20, 50]
 study = ev.simulate_pass_at_k(rates, 100, ks, seed=1)

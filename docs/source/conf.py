@@ -1,4 +1,4 @@
-"""Sphinx configuration for llmkit."""
+"""Sphinx configuration for generativeaikit."""
 
 import os
 import re
@@ -11,19 +11,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 
 def _release():
-    """Installed distribution version, falling back to llmkit/__init__.py.
+    """Installed distribution version, falling back to generativeaikit/__init__.py.
 
-    The metadata lookup only succeeds when llmkit is installed, so a docs
+    The metadata lookup only succeeds when generativeaikit is installed, so a docs
     build from a fresh clone would otherwise die with PackageNotFoundError.
     """
     try:
-        return _dist_version("llmkit")
+        return _dist_version("generativeaikit")
     except PackageNotFoundError:
-        init = Path(__file__).resolve().parents[2] / "llmkit" / "__init__.py"
+        init = Path(__file__).resolve().parents[2] / "generativeaikit" / "__init__.py"
         return re.search(r'^__version__\s*=\s*"([^"]+)"', init.read_text(), re.M).group(1)
 
 
-project = "llmkit"
+project = "generativeaikit"
 author = "Charles Poli"
 copyright = "2026, Charles Poli"
 release = _release()
@@ -60,6 +60,8 @@ napoleon_type_aliases = {
     "hashable": "collections.abc.Hashable",
     "ndarray": "numpy.ndarray",
     "array_like": ":term:`numpy:array_like`",
+    "UnigramTokenizer": "generativeaikit.tokens.systems.unigram.UnigramTokenizer",
+    "BPETokenizer": "generativeaikit.tokens.systems.bpe.BPETokenizer",
 }
 
 autodoc_default_options = {
@@ -90,24 +92,33 @@ nitpick_ignore: list[tuple[str, str]] = [
     ("py:class", "Array"),
     ("py:class", "Rng"),
     ("py:class", "k"),
-    ("py:class", "llmkit.neural.core.tensor._GradMode"),
+    ("py:class", "generativeaikit.neural.core.tensor._GradMode"),
     ("py:class", "numpy._typing._array_like.ArrayLike"),
     ("py:class", "numpy._typing._array_like.NDArray"),
     ("py:class", "numpy._typing._dtype_like.DTypeLike"),
     ("py:class", "numpy.complex128"),  # adversarial: GameTrajectory.eigenvalues
     ("py:class", "numpy.float64"),
     ("py:class", "numpy.int64"),
-    ("py:data", "llmkit.constants.DEFAULT_DTYPE"),
+    ("py:data", "generativeaikit.constants.DEFAULT_DTYPE"),
     ("py:func", "numpy.add.at"),
-    ("py:class", "llmkit.multimodal.systems.captioning._Captioner"),  # multimodal: private base
-    ("py:class", "llmkit.multimodal.utils.lm.M"),  # multimodal: freeze TypeVar
-    ("py:class", "llmkit.efficiency.utils.lm.M"),  # efficiency: copy_model TypeVar
+    (
+        "py:class",
+        "generativeaikit.multimodal.systems.captioning._Captioner",
+    ),  # multimodal: private base
+    ("py:class", "generativeaikit.multimodal.utils.lm.M"),  # multimodal: freeze TypeVar
+    ("py:class", "generativeaikit.efficiency.utils.lm.M"),  # efficiency: copy_model TypeVar
     ("py:class", "Parametrization"),  # pretraining: mup Literal alias
-    ("py:class", "llmkit.datasets.text.CharTokenizer"),  # pretraining: not in the datasets API
+    (
+        "py:class",
+        "generativeaikit.datasets.text.CharTokenizer",
+    ),  # pretraining: not in the datasets API
     ("py:class", "FloatArray"),  # interpretability: core.base array alias
-    ("py:class", "llmkit.datasets.recall.RecallTask"),  # tools: not in the datasets API
-    ("py:class", "llmkit.flows.systems.coupling._Coupling"),  # flows: private base
-    ("py:class", "llmkit.flows.systems.autoregressive._Autoregressive"),  # flows: private base
+    ("py:class", "generativeaikit.datasets.recall.RecallTask"),  # tools: not in the datasets API
+    ("py:class", "generativeaikit.flows.systems.coupling._Coupling"),  # flows: private base
+    (
+        "py:class",
+        "generativeaikit.flows.systems.autoregressive._Autoregressive",
+    ),  # flows: private base
 ]
 
 source_suffix = {
@@ -289,10 +300,10 @@ _CATEGORY_ORDER = [
     "Understanding",
 ]
 _GALLERY_SUBPACKAGES = [s["name"] for s in SUBPACKAGES]
-# LLMKIT_GALLERY=<name> executes only that domain's examples; the others are
+# GENERATIVEAIKIT_GALLERY=<name> executes only that domain's examples; the others are
 # still rendered (so every page and cross-reference resolves) but not run.
 # Unset, every example runs (cached results are reused, see docs.yml).
-_GALLERY_ONLY = os.environ.get("LLMKIT_GALLERY", "")
+_GALLERY_ONLY = os.environ.get("GENERATIVEAIKIT_GALLERY", "")
 _GALLERY_PATTERN = rf"examples/{re.escape(_GALLERY_ONLY)}/.*plot_" if _GALLERY_ONLY else r"/plot_"
 
 sphinx_gallery_conf = {
@@ -307,13 +318,13 @@ sphinx_gallery_conf = {
     "capture_repr": (),
     # Lets ".. minigallery::" (used throughout docs/source/history/) resolve.
     "backreferences_dir": "gen_modules/backreferences",
-    "doc_module": ("llmkit",),
-    # Run the examples in one worker process per core; LLMKIT_GALLERY_JOBS=1
+    "doc_module": ("generativeaikit",),
+    # Run the examples in one worker process per core; GENERATIVEAIKIT_GALLERY_JOBS=1
     # runs them one at a time in the Sphinx process instead.
-    "parallel": int(os.environ.get("LLMKIT_GALLERY_JOBS", os.cpu_count() or 1)),
+    "parallel": int(os.environ.get("GENERATIVEAIKIT_GALLERY_JOBS", os.cpu_count() or 1)),
 }
 
-doctest_global_setup = "import numpy as np\nimport llmkit"
+doctest_global_setup = "import numpy as np\nimport generativeaikit"
 # Docstring examples use their module's namespace and are tested by
 # `pytest --doctest-modules`; `make doctest` runs only `.. doctest::` blocks.
 doctest_test_doctest_blocks = ""
@@ -324,7 +335,7 @@ html_theme = "pydata_sphinx_theme"
 # URLs from html_baseurl, and sphinxext-opengraph adds a <meta
 # name="description"> plus og:* link-preview tags from each page's text.
 # html_baseurl also gives every page a <link rel="canonical">.
-html_baseurl = "https://cpoli.github.io/llmkit/"
+html_baseurl = "https://cpoli.github.io/generativeaikit/"
 sitemap_url_scheme = "{link}"
 sitemap_excludes = [
     "search.html",
@@ -350,9 +361,9 @@ html_js_files = [
         {"async": "async", "data-goatcounter": "https://cpoli.goatcounter.com/count"},
     ),
 ]
-html_title = "llmkit"
+html_title = "generativeaikit"
 html_theme_options = {
-    "github_url": "https://github.com/cpoli/llmkit",
+    "github_url": "https://github.com/cpoli/generativeaikit",
     "icon_links": [
         {
             "name": "Charles Poli",
@@ -417,7 +428,7 @@ def _generate_subpackage_docs(app):
 
     for s in SUBPACKAGES:
         name = s["name"]
-        title = f"llmkit.{name}: {s['title']}"
+        title = f"generativeaikit.{name}: {s['title']}"
         hero = f".. image:: /{s['hero']}\n   :align: center\n\n" if s["hero"] else ""
         cards = _grid(
             [
@@ -437,7 +448,7 @@ def _generate_subpackage_docs(app):
         )
 
         links = [
-            f":doc:`llmkit.{name} hub </_generated/subpackages/{name}>`",
+            f":doc:`generativeaikit.{name} hub </_generated/subpackages/{name}>`",
             f":doc:`History </history/{s['history_doc']}>`",
             f":doc:`Examples </{s['examples_doc']}>`",
             f":doc:`Exercises </exercises/{name}>`",
@@ -449,10 +460,10 @@ def _generate_subpackage_docs(app):
 
 
 def _resolve_reexport(app, env, node, contnode):
-    """Resolve a py ref to a re-exported or unqualified llmkit name at its documented path.
+    """Resolve a py ref to a re-exported or unqualified generativeaikit name at its documented path.
 
-    Objects are documented where they are defined (``llmkit.neural.core.tensor.Tensor``),
-    but docstrings refer to them as ``llmkit.neural.Tensor`` or bare ``Tensor``. Bare
+    Objects are documented where they are defined (``generativeaikit.neural.core.tensor.Tensor``),
+    but docstrings refer to them as ``generativeaikit.neural.Tensor`` or bare ``Tensor``. Bare
     names are looked up in the current module and then each parent package.
     """
     import importlib
@@ -462,7 +473,7 @@ def _resolve_reexport(app, env, node, contnode):
     target = node["reftarget"]
     module = node.get("py:module") or ""
     parts = module.split(".") if module else []
-    candidates = [target] if target.startswith("llmkit.") else []
+    candidates = [target] if target.startswith("generativeaikit.") else []
     candidates += [".".join(parts[:i] + [target]) for i in range(len(parts), 0, -1)]
     for cand in candidates:
         path = cand.split(".")
@@ -478,7 +489,7 @@ def _resolve_reexport(app, env, node, contnode):
                 break
             mod = getattr(obj, "__module__", None)
             qual = getattr(obj, "__qualname__", None)
-            if isinstance(mod, str) and isinstance(qual, str) and mod.startswith("llmkit"):
+            if isinstance(mod, str) and isinstance(qual, str) and mod.startswith("generativeaikit"):
                 full = f"{mod}.{qual}"
                 if full != target:
                     py = env.get_domain("py")

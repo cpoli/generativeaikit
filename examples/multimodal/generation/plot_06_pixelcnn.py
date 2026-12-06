@@ -14,8 +14,14 @@ binary silhouettes, so the likelihood is in bits per pixel.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.multimodal import PixelCNN, binarize, image_text, independent_bits, train_pixelcnn
-from llmkit.multimodal.visualizers.plots import plot_image_grid
+from generativeaikit.multimodal import (
+    PixelCNN,
+    binarize,
+    image_text,
+    independent_bits,
+    train_pixelcnn,
+)
+from generativeaikit.multimodal.visualizers.plots import plot_image_grid
 
 
 def condition(d):

@@ -27,8 +27,8 @@ IOI prompts over 8 names.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.interpretability import (
+from generativeaikit import neural as nn
+from generativeaikit.interpretability import (
     ioi_prompts,
     logit_difference,
     patch_heads,
@@ -36,8 +36,8 @@ from llmkit.interpretability import (
     residual_names,
     run_with_cache,
 )
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.visualizers import plot_heatmap, plot_patching
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.visualizers import plot_heatmap, plot_patching
 
 model = unpack(checkpoint("ioi"), "model")
 prompts = ioi_prompts(200, seed=7)

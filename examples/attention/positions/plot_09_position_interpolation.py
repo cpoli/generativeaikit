@@ -28,8 +28,8 @@ far outside anything seen in training.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.attention import fit_task, position_model, task_batch, task_loss
-from llmkit.attention.visualizers import plot_bars, plot_curves
+from generativeaikit.attention import fit_task, position_model, task_batch, task_loss
+from generativeaikit.attention.visualizers import plot_bars, plot_curves
 
 # %%
 # Interpolated positions stay in range

@@ -27,9 +27,9 @@ reverse KL divergence.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import flows
-from llmkit import neural as nn
-from llmkit.flows.visualizers import plots
+from generativeaikit import flows
+from generativeaikit import neural as nn
+from generativeaikit.flows.visualizers import plots
 
 curves, models = {}, {}
 for k in (2, 16):

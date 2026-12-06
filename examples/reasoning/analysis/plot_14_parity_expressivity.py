@@ -20,10 +20,10 @@ the running parities, are compared by length.
 # %%
 import matplotlib.pyplot as plt
 
-import llmkit
-from llmkit.reasoning.visualizers import plots
+import generativeaikit
+from generativeaikit.reasoning.visualizers import plots
 
-R = llmkit.reasoning
+R = generativeaikit.reasoning
 models = {"direct": R.load_model("parity_direct"), "chain": R.load_model("parity_cot")}
 
 # %%

@@ -23,11 +23,11 @@ patterns, sliding windows, shared key-value heads, low-rank latents and attentio
 sinks trade a little quality for memory. Pre-LN and gated feed-forward layers changed
 the block around attention.
 
-This chronology traces those ideas through :mod:`llmkit.attention`. Every variant is a
-drop-in replacement for :class:`~llmkit.neural.CausalSelfAttention` inside one
-configurable :class:`~llmkit.attention.systems.transformer.TransformerLM`, trained on
-:mod:`llmkit.neural` with the copy, recall and Shakespeare data of
-:mod:`llmkit.datasets`. Each entry gives the key equation and links the code and a
+This chronology traces those ideas through :mod:`generativeaikit.attention`. Every variant is a
+drop-in replacement for :class:`~generativeaikit.neural.CausalSelfAttention` inside one
+configurable :class:`~generativeaikit.attention.systems.transformer.TransformerLM`, trained on
+:mod:`generativeaikit.neural` with the copy, recall and Shakespeare data of
+:mod:`generativeaikit.datasets`. Each entry gives the key equation and links the code and a
 gallery example that reproduces the effect at tiny scale.
 
 .. contents:: Timeline
@@ -49,8 +49,8 @@ learned with the translation:
    a_{ij} = \frac{\exp e_{ij}}{\sum_k \exp e_{ik}}, \qquad
    c_i = \sum_j a_{ij} h_j .
 
-*Implementation:* :class:`llmkit.attention.systems.classic.AdditiveAttention` inside the GRU
-encoder-decoder :class:`~llmkit.attention.systems.classic.Seq2SeqAttention`, on sequence reversal instead
+*Implementation:* :class:`generativeaikit.attention.systems.classic.AdditiveAttention` inside the GRU
+encoder-decoder :class:`~generativeaikit.attention.systems.classic.Seq2SeqAttention`, on sequence reversal instead
 of English-French translation; the learned alignment is the anti-diagonal.
 
 *References:* D. Bahdanau, K. Cho and Y. Bengio, "Neural machine translation by jointly
@@ -73,7 +73,7 @@ transformer kept:
    h_t^\top W_a \bar h_s \quad\text{or}\quad (W_a h_t)_s, \qquad
    \tilde h_t = \tanh\left(W_c [c_t; h_t]\right).
 
-*Implementation:* :class:`llmkit.attention.systems.classic.MultiplicativeAttention` with the
+*Implementation:* :class:`generativeaikit.attention.systems.classic.MultiplicativeAttention` with the
 ``"dot"``, ``"general"`` and ``"location"`` scores, in the same GRU model and reversal
 task as the previous entry.
 
@@ -95,9 +95,9 @@ gradients, vanishes:
 
    \mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V .
 
-*Implementation:* :class:`llmkit.attention.systems.self_attention.SelfAttention`, a drop-in
-replacement for :class:`~llmkit.neural.CausalSelfAttention`, and
-:func:`~llmkit.attention.systems.transformer.softmax_saturation`, which measures the softmax collapse on
+*Implementation:* :class:`generativeaikit.attention.systems.self_attention.SelfAttention`, a drop-in
+replacement for :class:`~generativeaikit.neural.CausalSelfAttention`, and
+:func:`~generativeaikit.attention.systems.transformer.softmax_saturation`, which measures the softmax collapse on
 random inputs rather than in a trained translation model.
 
 *References:* A. Vaswani et al., "Attention is all you need", *NeurIPS* (2017),
@@ -117,9 +117,9 @@ and the heads divide the work between them:
    \mathrm{MultiHead}(X) = [\mathrm{head}_1; \dots; \mathrm{head}_h] W^O, \qquad
    \mathrm{head}_i = \mathrm{Attention}(X W_i^Q, X W_i^K, X W_i^V).
 
-*Implementation:* :class:`llmkit.attention.systems.transformer.TransformerLM` with 1, 2, 4 and 8
+*Implementation:* :class:`generativeaikit.attention.systems.transformer.TransformerLM` with 1, 2, 4 and 8
 heads on an 8-symbol copy task, and
-:meth:`~llmkit.attention.systems.transformer.TransformerLM.attention_maps` to find the head that does the
+:meth:`~generativeaikit.attention.systems.transformer.TransformerLM.attention_maps` to find the head that does the
 lookup.
 
 *References:* A. Vaswani et al., "Attention is all you need", *NeurIPS* (2017),
@@ -140,9 +140,9 @@ lengths:
    PE_{p, 2i} = \sin\!\left(p / 10000^{2i/d}\right), \qquad
    PE_{p, 2i+1} = \cos\!\left(p / 10000^{2i/d}\right).
 
-*Implementation:* :func:`llmkit.attention.systems.extrapolation.position_model` with
+*Implementation:* :func:`generativeaikit.attention.systems.extrapolation.position_model` with
 ``"sinusoidal"`` and ``"learned"`` positions, trained short and tested at twice the
-length on copy and recall with :func:`~llmkit.attention.systems.transformer.loss_by_position`. The
+length on copy and recall with :func:`~generativeaikit.attention.systems.transformer.loss_by_position`. The
 sinusoids are scaled by :math:`1/\sqrt{d}` so that they do not drown embeddings of
 standard deviation 0.02.
 
@@ -162,8 +162,8 @@ unseen embedding. A lookup farther than the clip distance becomes invisible:
 
    e_{ij} = \frac{q_i \cdot \left(k_j + a_{\mathrm{clip}(j - i, -K, K)}\right)}{\sqrt{d_k}} .
 
-*Implementation:* :class:`llmkit.attention.systems.positions.RelativeAttention` with key offsets
-only (no value offsets) and :func:`~llmkit.attention.systems.positions.relative_buckets`, on copy and
+*Implementation:* :class:`generativeaikit.attention.systems.positions.RelativeAttention` with key offsets
+only (no value offsets) and :func:`~generativeaikit.attention.systems.positions.relative_buckets`, on copy and
 recall rather than translation.
 
 *References:* P. Shaw, J. Uszkoreit and A. Vaswani, "Self-attention with relative position
@@ -185,10 +185,10 @@ layer costs :math:`O(n\sqrt{n})` and two layers still connect every pair:
    A^{(1)}_i = \{ j : 0 \le i - j < \ell \}, \qquad
    A^{(2)}_i = \{ j : (i - j) \bmod \ell = 0 \}.
 
-*Implementation:* :func:`llmkit.attention.systems.sparse.strided_mask`,
-:func:`~llmkit.attention.systems.sparse.fixed_mask` and :class:`~llmkit.attention.systems.sparse.MaskedAttention`, with the
+*Implementation:* :func:`generativeaikit.attention.systems.sparse.strided_mask`,
+:func:`~generativeaikit.attention.systems.sparse.fixed_mask` and :class:`~generativeaikit.attention.systems.sparse.MaskedAttention`, with the
 union of both heads' sets in every layer and dense masks rather than block-sparse
-kernels; :func:`~llmkit.attention.systems.sparse.reachable` checks the two-hop connectivity.
+kernels; :func:`~generativeaikit.attention.systems.sparse.reachable` checks the two-hop connectivity.
 
 *References:* R. Child, S. Gray, A. Radford and I. Sutskever, "Generating long sequences with
 sparse transformers", `arXiv:1904.10509 <https://arxiv.org/abs/1904.10509>`__
@@ -208,8 +208,8 @@ value head among all of them, dividing the cache by the number of heads:
    \text{head}_h = \operatorname{softmax}\!\left(\frac{Q_h K^\top}{\sqrt{d_k}}\right) V,
    \qquad K = X W_K, \; V = X W_V \text{ shared by every } h .
 
-*Implementation:* :class:`llmkit.attention.systems.kv.MultiQueryAttention` and
-:func:`~llmkit.attention.systems.kv.cache_bytes`, compared on associative recall with the MLP widened to
+*Implementation:* :class:`generativeaikit.attention.systems.kv.MultiQueryAttention` and
+:func:`~generativeaikit.attention.systems.kv.cache_bytes`, compared on associative recall with the MLP widened to
 equal parameter counts.
 
 *References:* N. Shazeer, "Fast transformer decoding: one write-head is all you need",
@@ -230,8 +230,8 @@ trains without warmup:
    x_{l+1} = x_l + F\!\left(\operatorname{LN}(x_l)\right)
    \quad\text{instead of}\quad x_{l+1} = \operatorname{LN}(x_l + F(x_l)).
 
-*Implementation:* :class:`llmkit.attention.systems.transformer.TransformerLM` with
-``placement="pre"`` and ``"post"`` and :func:`~llmkit.attention.systems.transformer.layer_grad_norms`, a
+*Implementation:* :class:`generativeaikit.attention.systems.transformer.TransformerLM` with
+``placement="pre"`` and ``"post"`` and :func:`~generativeaikit.attention.systems.transformer.layer_grad_norms`, a
 6-layer model on a copy task rather than translation and BERT.
 
 *References:* R. Xiong et al., "On layer normalization in the transformer architecture",
@@ -251,8 +251,8 @@ perplexity:
 
    \operatorname{FFN}_{\mathrm{GLU}}(x) = \bigl(\sigma(xW) \odot xV\bigr)W_2 .
 
-*Implementation:* :class:`llmkit.attention.systems.transformer.GatedMLP` through the ``mlp``
-argument of :class:`~llmkit.attention.systems.transformer.TransformerLM`, in 2-layer character models of
+*Implementation:* :class:`generativeaikit.attention.systems.transformer.GatedMLP` through the ``mlp``
+argument of :class:`~generativeaikit.attention.systems.transformer.TransformerLM`, in 2-layer character models of
 about 25k parameters trained on Shakespeare for 800 steps rather than T5 on C4.
 
 *References:* N. Shazeer, "GLU variants improve transformer",
@@ -272,7 +272,7 @@ attended to by every position, so any two tokens are two hops apart:
    A_i = \{ j : |i - j| < w \} \cup G \cup
    \begin{cases} \{0, \dots, n - 1\} & i \in G \\ \varnothing & \text{otherwise.} \end{cases}
 
-*Implementation:* :func:`llmkit.attention.systems.sparse.sliding_window_mask` with its global
+*Implementation:* :func:`generativeaikit.attention.systems.sparse.sliding_window_mask` with its global
 tokens in a causal model, on a task whose first symbol must be repeated 15 positions
 later, instead of long-document question answering.
 
@@ -293,8 +293,8 @@ table:
    \langle R_m q, R_n k \rangle = \langle q, R_{n - m} k \rangle, \qquad
    \theta_i = 10000^{-2i/d}.
 
-*Implementation:* :class:`llmkit.attention.systems.positions.RotaryAttention`,
-:func:`~llmkit.attention.systems.positions.rotary_angles` and :func:`~llmkit.attention.systems.positions.apply_rotary`, trained
+*Implementation:* :class:`generativeaikit.attention.systems.positions.RotaryAttention`,
+:func:`~generativeaikit.attention.systems.positions.rotary_angles` and :func:`~generativeaikit.attention.systems.positions.apply_rotary`, trained
 short and tested long on copy and recall.
 
 *References:* J. Su et al., "RoFormer: enhanced transformer with rotary position embedding",
@@ -314,8 +314,8 @@ only adds keys with larger penalties, so the models extrapolate:
 
    e_{ij} = \frac{q_i \cdot k_j}{\sqrt{d_k}} - m_h (i - j), \qquad m_h = 2^{-8h/H}.
 
-*Implementation:* :class:`llmkit.attention.systems.positions.ALiBiAttention` and
-:func:`~llmkit.attention.systems.positions.alibi_slopes`, on recall trained with 4 pairs and tested up to 8
+*Implementation:* :class:`generativeaikit.attention.systems.positions.ALiBiAttention` and
+:func:`~generativeaikit.attention.systems.positions.alibi_slopes`, on recall trained with 4 pairs and tested up to 8
 rather than on WikiText-103.
 
 *References:* O. Press, N. A. Smith and M. Lewis, "Train short, test long: attention with
@@ -338,8 +338,8 @@ uptrained:
    \frac{Q_h K_{g(h)}^\top}{\sqrt{d_k}}\right) V_{g(h)}, \qquad
    g(h) = \left\lfloor \frac{h G}{H} \right\rfloor .
 
-*Implementation:* :class:`llmkit.attention.systems.kv.GroupedQueryAttention` and
-:func:`~llmkit.attention.systems.kv.mha_to_gqa`, converting a 4-head recall model to 4, 2 and 1 groups and
+*Implementation:* :class:`generativeaikit.attention.systems.kv.GroupedQueryAttention` and
+:func:`~generativeaikit.attention.systems.kv.mha_to_gqa`, converting a 4-head recall model to 4, 2 and 1 groups and
 uptraining for 10% of its steps rather than 5% of T5's.
 
 *References:* J. Ainslie et al., "GQA: training generalized multi-query transformer models
@@ -360,7 +360,7 @@ ones stay bounded:
 
    f'(x, m) = f\!\left(x, \frac{m}{s}\right), \qquad s = L'/L .
 
-*Implementation:* the ``scale`` of :class:`llmkit.attention.systems.positions.RotaryAttention`,
+*Implementation:* the ``scale`` of :class:`generativeaikit.attention.systems.positions.RotaryAttention`,
 extending recall models from 10 to 18 tokens. At 1.8 times the trained length the
 result is mixed, as the example reports; the paper's gain is at 16 times.
 
@@ -382,8 +382,8 @@ the model:
 
    \text{visible}(i) = \{\, j \le i : i - j < w \ \text{or}\ j < s \,\}.
 
-*Implementation:* :func:`llmkit.attention.systems.sinks.sink_mass`,
-:func:`~llmkit.attention.systems.sinks.streaming_mask` and :func:`~llmkit.attention.systems.sinks.sink_model`, an 85k-parameter
+*Implementation:* :func:`generativeaikit.attention.systems.sinks.sink_mass`,
+:func:`~generativeaikit.attention.systems.sinks.streaming_mask` and :func:`~generativeaikit.attention.systems.sinks.sink_model`, an 85k-parameter
 character model trained with a start token and loaded from a checkpoint. Its sink is
 weak, so keeping it recovers only part of the windowed loss.
 
@@ -408,8 +408,8 @@ DeepSeek 67B:
    c_t = W^{DKV} x_t \in \mathbb{R}^{d_c}, \qquad
    k_t = W^{UK} c_t, \quad v_t = W^{UV} c_t .
 
-*Implementation:* :class:`llmkit.attention.systems.kv.MultiHeadLatentAttention` and
-:class:`~llmkit.attention.systems.kv.LatentCache`, without the decoupled rotary key (so with learned
+*Implementation:* :class:`generativeaikit.attention.systems.kv.MultiHeadLatentAttention` and
+:class:`~generativeaikit.attention.systems.kv.LatentCache`, without the decoupled rotary key (so with learned
 positions), compared with MHA, GQA and MQA at equal parameters on recall. At this
 tiny scale sharing heads keeps more quality per cache byte than the latent.
 

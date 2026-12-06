@@ -1,5 +1,5 @@
-Exercises: llmkit.neural
-========================
+Exercises: generativeaikit.neural
+=================================
 
 .. include:: /_generated/nav/neural.rst
 
@@ -11,8 +11,8 @@ The solutions share this setup:
 
 .. doctest::
 
-   >>> nn = llmkit.neural
-   >>> from llmkit.neural.systems import history
+   >>> nn = generativeaikit.neural
+   >>> from generativeaikit.neural.systems import history
 
 1. Threshold logic: a majority gate
 -----------------------------------

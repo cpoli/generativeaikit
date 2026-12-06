@@ -21,12 +21,12 @@ Train both SentencePiece models on raw Shakespeare.
 # %%
 import matplotlib.pyplot as plt
 
-import llmkit
-from llmkit.tokens.visualizers import plots
+import generativeaikit
+from generativeaikit.tokens.visualizers import plots
 
-tk = llmkit.tokens
-train = llmkit.datasets.shakespeare()[:100_000]
-val = llmkit.datasets.shakespeare("val")[:10_000]
+tk = generativeaikit.tokens
+train = generativeaikit.datasets.shakespeare()[:100_000]
+val = generativeaikit.datasets.shakespeare("val")[:10_000]
 line = "  Now is the winter of our discontent\n"
 
 # %%

@@ -1,5 +1,5 @@
-llmkit.reasoning
-================
+generativeaikit.reasoning
+=========================
 
-Gallery examples for :mod:`llmkit.reasoning`, one per breakthrough on
+Gallery examples for :mod:`generativeaikit.reasoning`, one per breakthrough on
 :doc:`/history/reasoning_breakthroughs`.

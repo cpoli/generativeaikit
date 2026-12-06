@@ -24,9 +24,9 @@ accepts when decoding greedily.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit import pretraining as pt
-from llmkit.pretraining.utils import shakespeare_ids, windows
+from generativeaikit import neural as nn
+from generativeaikit import pretraining as pt
+from generativeaikit.pretraining.utils import shakespeare_ids, windows
 
 T, N_FUTURE, STEPS = 32, 4, 800
 

@@ -25,14 +25,14 @@ The model is the bundled 2-layer attention-only transformer of the previous exam
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.interpretability import (
+from generativeaikit.interpretability import (
     induction_scores,
     previous_token_scores,
     repeated_tokens,
     run_with_cache,
 )
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.visualizers import plot_attention, plot_bars
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.visualizers import plot_attention, plot_bars
 
 model = unpack(checkpoint("induction"), "model")
 half = 12

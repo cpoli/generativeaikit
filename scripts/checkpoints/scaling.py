@@ -1,4 +1,4 @@
-"""Checkpoints for :mod:`llmkit.scaling`: loss tables of the sweeps, never weights.
+"""Checkpoints for :mod:`generativeaikit.scaling`: loss tables of the sweeps, never weights.
 
 Every sweep here trains many tiny models once; the gallery examples fit and plot the
 tables. Roughly 15 minutes on an M4.
@@ -7,7 +7,7 @@ Slugs
 -----
 ``isoflop``
     Shakespeare, 2-layer models, ``d_model`` in 4..64, four compute budgets: a
-    :class:`~llmkit.scaling.Sweep` (Kaplan 2020, Chinchilla 2022, Porian 2024,
+    :class:`~generativeaikit.scaling.Sweep` (Kaplan 2020, Chinchilla 2022, Porian 2024,
     Sardana 2023).
 ``data``
     A ``d_model = 32`` model on prefixes of ``U`` unique Shakespeare tokens for several
@@ -30,8 +30,8 @@ import time
 
 import numpy as np
 
-from llmkit import datasets
-from llmkit.scaling import (
+from generativeaikit import datasets
+from generativeaikit.scaling import (
     LMRun,
     image_corpus,
     isoflop_plan,

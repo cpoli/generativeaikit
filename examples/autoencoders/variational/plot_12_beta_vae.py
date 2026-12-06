@@ -26,8 +26,8 @@ disentanglement in general.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import autoencoders as ae
-from llmkit.autoencoders.visualizers import plot_image_grid
+from generativeaikit import autoencoders as ae
+from generativeaikit.autoencoders.visualizers import plot_image_grid
 
 # %%
 # Rate against distortion

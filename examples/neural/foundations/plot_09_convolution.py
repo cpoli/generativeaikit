@@ -21,8 +21,8 @@ network of the same size learn seven-segment digits placed at random offsets, wi
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
+from generativeaikit import datasets
+from generativeaikit import neural as nn
 
 # %%
 # Data and models

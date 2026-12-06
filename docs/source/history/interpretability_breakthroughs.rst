@@ -51,8 +51,8 @@ pixels by how much a small change would move the score:
 One backward pass gives the map. The paper also maximized :math:`S_c(x) - \lambda
 \lVert x \rVert^2` over the input to visualise what a class looks like to the network.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.attribution.saliency` and
-:func:`~llmkit.interpretability.systems.attribution.input_gradient` on a ReLU MLP
+*Implementation:* :func:`~generativeaikit.interpretability.systems.attribution.saliency` and
+:func:`~generativeaikit.interpretability.systems.attribution.input_gradient` on a ReLU MLP
 :math:`192 \to 32 \to 4` that classifies the shape of 8x8 coloured images, not an
 ImageNet ConvNet. The gradient is checked against finite differences.
 
@@ -76,8 +76,8 @@ where :math:`m_{ij}` is the patch at :math:`(i, j)`. The *deconvnet* maps a unit
 activation back to pixel space with the same weights, but passes the signal through a
 ReLU on the way back instead of masking it by the forward pass.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.attribution.occlusion` and
-:func:`~llmkit.interpretability.systems.attribution.deconvnet` on the same shape
+*Implementation:* :func:`~generativeaikit.interpretability.systems.attribution.occlusion` and
+:func:`~generativeaikit.interpretability.systems.attribution.deconvnet` on the same shape
 classifier, with 16 patches per 8x8 image. Hiding the most salient patches lowers the
 logit more than twice as much as hiding random ones.
 
@@ -99,7 +99,7 @@ weighted linear model that is simple and locally faithful:
     + \Omega(g),
     \qquad \pi_x(z) = \exp\!\bigl(-D(\mathbf 1, z)^2 / \sigma^2\bigr).
 
-*Implementation:* :func:`~llmkit.interpretability.systems.surrogates.lime` with the
+*Implementation:* :func:`~generativeaikit.interpretability.systems.surrogates.lime` with the
 four quadrants of an 8x8 image as superpixels and a ridge surrogate. With only 16
 coalitions the surrogate can be compared with the exact Shapley values of the same
 game.
@@ -124,8 +124,8 @@ A property that a linear probe can read is linearly available to the next layer.
 probe's accuracy across layers shows where it becomes available. A probe can also read
 what the network never uses, so accuracy shows presence, not use.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.probes.train_probe` and
-:func:`~llmkit.interpretability.systems.probes.probe_accuracy` on the shape classifier's
+*Implementation:* :func:`~generativeaikit.interpretability.systems.probes.train_probe` and
+:func:`~generativeaikit.interpretability.systems.probes.probe_accuracy` on the shape classifier's
 pixels and hidden layer, probing the shape it was trained on and the colour it was not,
 instead of the paper's Inception and MNIST models.
 
@@ -150,7 +150,7 @@ Integrated gradients average the gradient along the straight path from a baselin
 It is the unique path method that satisfies the paper's axioms of sensitivity,
 implementation invariance, completeness and symmetry.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.attribution.integrated_gradients`
+*Implementation:* :func:`~generativeaikit.interpretability.systems.attribution.integrated_gradients`
 with a midpoint rule on the shape classifier and a black baseline. The completeness
 error shrinks as the number of steps grows, and the example measures that.
 
@@ -175,8 +175,8 @@ They showed that a weighted linear regression with the *Shapley kernel*
 :math:`\pi(S) = (n-1) / \bigl(\binom{n}{|S|} |S| (n - |S|)\bigr)` recovers the
 :math:`\phi_i` (Kernel SHAP).
 
-*Implementation:* :func:`~llmkit.interpretability.systems.surrogates.exact_shapley` and
-:func:`~llmkit.interpretability.systems.surrogates.kernel_shap` with four image
+*Implementation:* :func:`~generativeaikit.interpretability.systems.surrogates.exact_shapley` and
+:func:`~generativeaikit.interpretability.systems.surrogates.kernel_shap` with four image
 quadrants as players. :math:`v(S)` is the class logit with the other quadrants blacked
 out. Kernel SHAP on all 16 coalitions equals the exact values, and both satisfy
 efficiency, :math:`\sum_i \phi_i = v(N) - v(\varnothing)`.
@@ -202,8 +202,8 @@ fraction of class inputs whose logit increases along it:
 
 The test is repeated against many random sets and compared with random-vs-random CAVs.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.concepts.concept_activation_vector`
-and :func:`~llmkit.interpretability.systems.concepts.tcav` on the shape classifier's
+*Implementation:* :func:`~generativeaikit.interpretability.systems.concepts.concept_activation_vector`
+and :func:`~generativeaikit.interpretability.systems.concepts.tcav` on the shape classifier's
 hidden layer, with concepts built from shape images rather than photographs of
 stripes. The spread of random-vs-random scores stands in for the paper's t-test.
 
@@ -226,10 +226,10 @@ attention distributions, far from the original, left the output almost unchanged
     \max_{\tilde\alpha}\; \mathrm{JSD}(\alpha, \tilde\alpha)
     \quad \text{s.t.} \quad |\hat y(\tilde\alpha) - \hat y(\alpha)| \le \epsilon .
 
-*Implementation:* :func:`~llmkit.interpretability.systems.attention.train_attention_classifier`,
-:func:`~llmkit.interpretability.systems.attention.kendall_tau`,
-:func:`~llmkit.interpretability.systems.attention.permutation_change` and
-:func:`~llmkit.interpretability.systems.attention.adversarial_attention` on a one-layer
+*Implementation:* :func:`~generativeaikit.interpretability.systems.attention.train_attention_classifier`,
+:func:`~generativeaikit.interpretability.systems.attention.kendall_tau`,
+:func:`~generativeaikit.interpretability.systems.attention.permutation_change` and
+:func:`~generativeaikit.interpretability.systems.attention.adversarial_attention` on a one-layer
 additive-attention classifier of 12-token synthetic sequences instead of a BiLSTM on
 text classification datasets.
 
@@ -254,9 +254,9 @@ The logit lens is often biased in early layers. Belrose et al. (2023) trained on
 affine *translator* per layer to minimise the KL divergence to the final output
 (the tuned lens). Its predictions are smoother and more faithful.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.probes.logit_lens`,
-:func:`~llmkit.interpretability.systems.probes.fit_tuned_lens` and
-:func:`~llmkit.interpretability.systems.probes.tuned_lens` on the bundled 3-layer
+*Implementation:* :func:`~generativeaikit.interpretability.systems.probes.logit_lens`,
+:func:`~generativeaikit.interpretability.systems.probes.fit_tuned_lens` and
+:func:`~generativeaikit.interpretability.systems.probes.tuned_lens` on the bundled 3-layer
 Othello transformer, scored by whether the top move is legal, instead of GPT-2.
 
 *References:* nostalgebraist, "interpreting GPT: the logit lens", LessWrong, 2020;
@@ -282,10 +282,10 @@ Heads in later layers *compose* with earlier ones through their queries, keys or
 values, and the Frobenius-norm composition score measures how much. A head that
 copies has an OV circuit with positive eigenvalues.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.circuits.qk_circuit`,
-:func:`~llmkit.interpretability.systems.circuits.ov_circuit`,
-:func:`~llmkit.interpretability.systems.circuits.copying_score` and
-:func:`~llmkit.interpretability.systems.circuits.composition_scores` on the bundled
+*Implementation:* :func:`~generativeaikit.interpretability.systems.circuits.qk_circuit`,
+:func:`~generativeaikit.interpretability.systems.circuits.ov_circuit`,
+:func:`~generativeaikit.interpretability.systems.circuits.copying_score` and
+:func:`~generativeaikit.interpretability.systems.circuits.composition_scores` on the bundled
 2-layer, 4-head attention-only transformer, with a randomly initialised copy as the
 baseline for every score.
 
@@ -309,9 +309,9 @@ follows:
 where :math:`L` is the length of the repeated block. Olsson et al. tied the heads'
 formation to a sudden drop in loss and to in-context learning.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.circuits.induction_scores`,
-:func:`~llmkit.interpretability.systems.circuits.previous_token_scores` on the same
-2-layer model trained on :func:`~llmkit.interpretability.systems.tasks.repeated_tokens`.
+*Implementation:* :func:`~generativeaikit.interpretability.systems.circuits.induction_scores`,
+:func:`~generativeaikit.interpretability.systems.circuits.previous_token_scores` on the same
+2-layer model trained on :func:`~generativeaikit.interpretability.systems.tasks.repeated_tokens`.
 One layer-0 previous-token head feeds three layer-1 induction heads, and the second
 copy of a repeated block is predicted with over 75% accuracy against 1/16 by chance.
 
@@ -334,10 +334,10 @@ a key-value memory and inserts a new fact with a rank-one update:
 
 In GPT-J the trace pointed to mid-layer MLPs at the subject's last token.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.patching.causal_trace`,
-:func:`~llmkit.interpretability.systems.editing.mlp_keys` and
-:func:`~llmkit.interpretability.systems.editing.rome_edit` on a 2-layer transformer
-trained on 48 synthetic facts (:func:`~llmkit.interpretability.systems.tasks.facts`).
+*Implementation:* :func:`~generativeaikit.interpretability.systems.patching.causal_trace`,
+:func:`~generativeaikit.interpretability.systems.editing.mlp_keys` and
+:func:`~generativeaikit.interpretability.systems.editing.rome_edit` on a 2-layer transformer
+trained on 48 synthetic facts (:func:`~generativeaikit.interpretability.systems.tasks.facts`).
 The tiny model recalls at the last token, after attention has moved the subject
 there, so the edit works best at that site: 12 of 12 edits take there, against 7 of
 12 at the subject.
@@ -362,8 +362,8 @@ has dimensions, arranged in regular geometries:
 The feature dimensionality :math:`D_i` jumps between discrete values as the sparsity
 grows: 1/2 for antipodal pairs, 2/5 for a pentagon.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.superposition.train_toy_model`
-and :func:`~llmkit.interpretability.systems.superposition.feature_dimensionality`.
+*Implementation:* :func:`~generativeaikit.interpretability.systems.superposition.train_toy_model`
+and :func:`~generativeaikit.interpretability.systems.superposition.feature_dimensionality`.
 Five features in two dimensions go from dense sharing, through antipodal pairs at
 sparsity 0.7, to a regular pentagon from 0.9. A 20-feature, 5-dimensional model keeps
 13 features.
@@ -390,11 +390,11 @@ difference comes back:
 They found 26 heads in seven classes, among them duplicate-token, S-inhibition and
 name-mover heads.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.patching.patch_scan`,
-:func:`~llmkit.interpretability.systems.patching.patch_heads` and
-:func:`~llmkit.interpretability.systems.patching.logit_difference` on a 2-layer, 4-head
+*Implementation:* :func:`~generativeaikit.interpretability.systems.patching.patch_scan`,
+:func:`~generativeaikit.interpretability.systems.patching.patch_heads` and
+:func:`~generativeaikit.interpretability.systems.patching.logit_difference` on a 2-layer, 4-head
 transformer trained on 14-token prompts over 8 names
-(:func:`~llmkit.interpretability.systems.tasks.ioi_prompts`). The tiny model's circuit
+(:func:`~generativeaikit.interpretability.systems.tasks.ioi_prompts`). The tiny model's circuit
 is spread over several heads, and the patching scan finds where the information
 moves rather than a set of named head classes.
 
@@ -418,10 +418,10 @@ move:
     \hat b_{s} = \mathrm{softmax}(W_s h_\ell + c_s), \qquad
     b_s \in \{\text{empty}, \text{mine}, \text{theirs}\}.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.probes.train_probe` on the
-residual streams (:func:`~llmkit.interpretability.systems.probes.residual_streams`) of
+*Implementation:* :func:`~generativeaikit.interpretability.systems.probes.train_probe` on the
+residual streams (:func:`~generativeaikit.interpretability.systems.probes.residual_streams`) of
 a 3-layer, width-32 transformer trained on 6x6 games
-(:func:`~llmkit.interpretability.systems.tasks.othello_task`), not 8-layer Othello-GPT.
+(:func:`~generativeaikit.interpretability.systems.tasks.othello_task`), not 8-layer Othello-GPT.
 A randomly initialised copy is the control, since the embeddings already show which
 squares were played. The trained model's world model is partial: occupancy decodes
 with over 90% accuracy, but mine-versus-theirs barely beats the majority class.
@@ -451,11 +451,11 @@ The *restricted loss* (only the key frequencies kept) and the *excluded loss* (k
 frequencies removed) are progress measures. They change smoothly long before test
 accuracy jumps.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.grokking.train_grokking`,
-:func:`~llmkit.interpretability.systems.grokking.fourier_norms`,
-:func:`~llmkit.interpretability.systems.grokking.key_frequencies`,
-:func:`~llmkit.interpretability.systems.grokking.restricted_logits` and
-:func:`~llmkit.interpretability.systems.grokking.excluded_logits` on a 7k-parameter
+*Implementation:* :func:`~generativeaikit.interpretability.systems.grokking.train_grokking`,
+:func:`~generativeaikit.interpretability.systems.grokking.fourier_norms`,
+:func:`~generativeaikit.interpretability.systems.grokking.key_frequencies`,
+:func:`~generativeaikit.interpretability.systems.grokking.restricted_logits` and
+:func:`~generativeaikit.interpretability.systems.grokking.excluded_logits` on a 7k-parameter
 MLP with :math:`p = 31`, instead of the paper's one-layer transformer with
 :math:`p = 113`.
 
@@ -480,9 +480,9 @@ pull them apart. A sparse autoencoder trained on activations :math:`h` minimises
 with unit-norm decoder rows. Its latents were far more monosemantic than neurons in a
 one-layer transformer (Bricken et al.) and in Pythia (Cunningham et al.).
 
-*Implementation:* :func:`~llmkit.interpretability.systems.dictionaries.train_dictionary`,
-:func:`~llmkit.interpretability.systems.dictionaries.dictionary_stats` and
-:func:`~llmkit.interpretability.systems.dictionaries.max_cosine` on the hidden states of
+*Implementation:* :func:`~generativeaikit.interpretability.systems.dictionaries.train_dictionary`,
+:func:`~generativeaikit.interpretability.systems.dictionaries.dictionary_stats` and
+:func:`~generativeaikit.interpretability.systems.dictionaries.max_cosine` on the hidden states of
 the 20-feature superposition model, whose true features are known. A 16-latent SAE
 recovers all 13 represented features with cosine above 0.99. With a weak penalty it
 reconstructs better but recovers only one.
@@ -508,9 +508,9 @@ engineering), which also *reads* the concept:
     h_\ell \leftarrow h_\ell + \alpha v, \qquad
     \text{read}(x) = h_\ell(x) \cdot \hat v .
 
-*Implementation:* :func:`~llmkit.interpretability.systems.editing.steering_vector`,
-:func:`~llmkit.interpretability.systems.editing.reading_vector` and
-:func:`~llmkit.interpretability.systems.editing.add_vector_hook` on the IOI
+*Implementation:* :func:`~generativeaikit.interpretability.systems.editing.steering_vector`,
+:func:`~generativeaikit.interpretability.systems.editing.reading_vector` and
+:func:`~generativeaikit.interpretability.systems.editing.add_vector_hook` on the IOI
 transformer, with the indirect object's name as the concept, instead of sentiment or
 honesty in a large chat model.
 
@@ -540,8 +540,8 @@ value then splits into edges, and influence sums over paths:
 Pruned by influence, the graph is a readable picture of the computation on that
 prompt.
 
-*Implementation:* :func:`~llmkit.interpretability.systems.dictionaries.attribution_graph`
-and :func:`~llmkit.interpretability.systems.dictionaries.graph_influence` with two
+*Implementation:* :func:`~generativeaikit.interpretability.systems.dictionaries.attribution_graph`
+and :func:`~generativeaikit.interpretability.systems.dictionaries.graph_influence` with two
 64-latent per-layer transcoders on the facts transformer. The paper uses
 cross-layer transcoders on Claude 3.5 Haiku. The graph's logit equals the model's to
 1e-8, and a fact's subject features are shared with the same subject's other fact.

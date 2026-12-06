@@ -19,10 +19,10 @@ Scratchpad steps are checkable, so here the step labels come for free: each
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.reasoning.visualizers import plots
+import generativeaikit
+from generativeaikit.reasoning.visualizers import plots
 
-R = llmkit.reasoning
+R = generativeaikit.reasoning
 generator = R.load_model("scratch")
 
 # %%

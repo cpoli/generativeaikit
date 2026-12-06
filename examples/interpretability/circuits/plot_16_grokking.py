@@ -20,7 +20,7 @@ steadily through the plateau. The excluded loss rises because memorization is be
 replaced by the Fourier circuit, so the late jump in test accuracy is the end of a
 gradual process, not a sudden one.
 
-The run is the bundled one: a :class:`~llmkit.interpretability.ModularMLP` with 7k
+The run is the bundled one: a :class:`~generativeaikit.interpretability.ModularMLP` with 7k
 parameters, :math:`p = 31`, 3000 full-batch AdamW steps with weight decay 0.5.
 """
 
@@ -28,7 +28,7 @@ parameters, :math:`p = 31`, 3000 full-batch AdamW steps with weight decay 0.5.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.interpretability import (
+from generativeaikit.interpretability import (
     GrokRun,
     fourier_norms,
     key_frequencies,
@@ -36,8 +36,8 @@ from llmkit.interpretability import (
     restricted_logits,
     table_loss,
 )
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.visualizers import plot_fourier_norms, plot_grokking
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.visualizers import plot_fourier_norms, plot_grokking
 
 arrays = checkpoint("grokking")
 model = unpack(arrays, "model")

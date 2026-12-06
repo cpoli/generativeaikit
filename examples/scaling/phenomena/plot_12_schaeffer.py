@@ -21,10 +21,10 @@ checkpoint.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.scaling.visualizers import plots
+import generativeaikit
+from generativeaikit.scaling.visualizers import plots
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 t = sc.checkpoint_table("emergence")
 N = t["params"]
 scores = [

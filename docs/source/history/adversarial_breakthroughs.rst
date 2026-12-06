@@ -24,13 +24,13 @@ growing, style-based generators, truncation to trade diversity for quality,
 and finally VQGAN, where the adversarial loss became the sharpening term of
 a tokenizer for transformers rather than a generator in its own right.
 
-This chronology traces the ideas behind :mod:`llmkit.adversarial`. Most
+This chronology traces the ideas behind :mod:`generativeaikit.adversarial`. Most
 training dynamics are shown on a ring of eight 2D Gaussians, where a run
 takes seconds and *mode coverage* (how many modes have their share of
 samples) can be counted exactly; the image models use 8x8 synthetic digits
 and shapes. Quality is judged here by sample grids, mode counts and the
 distance to the nearest real image; the Fréchet inception distance belongs
-to :mod:`llmkit.evaluation`. The optimization background (saddle points,
+to :mod:`generativeaikit.evaluation`. The optimization background (saddle points,
 game dynamics) is taught in mathematicskit.
 
 .. contents:: Timeline
@@ -55,10 +55,10 @@ the only stable outcome is a code whose units carry no information about
 each other. The two-player structure, one network learning against another,
 is the one GANs later used for generation.
 
-*Implementation:* :func:`llmkit.adversarial.systems.predictability.predictability_minimization`
+*Implementation:* :func:`generativeaikit.adversarial.systems.predictability.predictability_minimization`
 trains a sigmoid encoder against linear predictors on inputs built from
 independent binary factors, and the example measures the multi-information
-of the code with :func:`llmkit.adversarial.utils.multi_information`. The
+of the code with :func:`generativeaikit.adversarial.utils.multi_information`. The
 paper's variance terms and its several objective variants are reduced to one
 reconstruction weight. Whether PM is "the first GAN" is disputed: it learns
 a code, not a sampler, and there is no generator of new data.
@@ -87,13 +87,13 @@ Jensen-Shannon divergence. Because :math:`\log(1 - D)` has a vanishing
 gradient when the discriminator wins, the paper trains the generator on the
 *non-saturating* loss :math:`-\log D(G(z))` instead.
 
-*Implementation:* :func:`llmkit.adversarial.systems.gan.optimal_discriminator`,
-:func:`~llmkit.adversarial.systems.gan.gan_value` and
-:func:`~llmkit.adversarial.systems.gan.jensen_shannon` check the identity on
-discrete distributions; :func:`~llmkit.adversarial.systems.gan.train_gan`
+*Implementation:* :func:`generativeaikit.adversarial.systems.gan.optimal_discriminator`,
+:func:`~generativeaikit.adversarial.systems.gan.gan_value` and
+:func:`~generativeaikit.adversarial.systems.gan.jensen_shannon` check the identity on
+discrete distributions; :func:`~generativeaikit.adversarial.systems.gan.train_gan`
 trains small MLPs on the ring with one discriminator step per generator step
 and Adam, as most later work did, instead of the paper's SGD with momentum.
-:func:`llmkit.adversarial.utils.mode_coverage` counts modes.
+:func:`generativeaikit.adversarial.utils.mode_coverage` counts modes.
 
 *References:* I. Goodfellow et al., "Generative adversarial nets", *NeurIPS*
 (2014), `arXiv:1406.2661 <https://arxiv.org/abs/1406.2661>`__.
@@ -114,9 +114,9 @@ class label, to both players:
 The generator can then be asked for a particular class, and the
 discriminator rejects samples that are realistic but of the wrong class.
 
-*Implementation:* :func:`llmkit.adversarial.systems.gan.condition` appends a
+*Implementation:* :func:`generativeaikit.adversarial.systems.gan.condition` appends a
 one-hot label to the latent (for the generator) and as constant image planes
-(for the discriminator); :func:`~llmkit.adversarial.systems.gan.train_gan`
+(for the discriminator); :func:`~generativeaikit.adversarial.systems.gan.train_gan`
 with ``num_classes`` trains convolutional networks on 8x8 digits, and the
 example checks the requested label with a nearest-neighbour classifier. The
 paper used MLPs on MNIST.
@@ -143,11 +143,11 @@ over the batch,
 which keeps the generator's activations from drifting while the target
 moves.
 
-*Implementation:* :class:`llmkit.adversarial.systems.networks.ConvGenerator`
-and :class:`~llmkit.adversarial.systems.networks.ConvDiscriminator` follow
+*Implementation:* :class:`generativeaikit.adversarial.systems.networks.ConvGenerator`
+and :class:`~generativeaikit.adversarial.systems.networks.ConvDiscriminator` follow
 the recipe at 8x8, with nearest-neighbour upsampling plus a convolution in
 place of transposed convolutions (the engine has none) and the domain's own
-:class:`~llmkit.adversarial.systems.networks.BatchNorm`.
+:class:`~generativeaikit.adversarial.systems.networks.BatchNorm`.
 
 *References:* A. Radford, L. Metz and S. Chintala, "Unsupervised
 representation learning with deep convolutional generative adversarial
@@ -170,12 +170,12 @@ with equality at :math:`T = f'(p/q)`. A discriminator that outputs
 :math:`T` and a generator that minimizes the bound give a GAN for the KL,
 reverse KL, Pearson :math:`\chi^2`, Hellinger or Jensen-Shannon divergence.
 
-*Implementation:* :func:`llmkit.adversarial.systems.divergences.conjugate`,
-:func:`~llmkit.adversarial.systems.divergences.output_activation` and
-:func:`~llmkit.adversarial.systems.divergences.variational_bound` implement
-the paper's table; :func:`~llmkit.adversarial.systems.divergences.estimate_divergence`
+*Implementation:* :func:`generativeaikit.adversarial.systems.divergences.conjugate`,
+:func:`~generativeaikit.adversarial.systems.divergences.output_activation` and
+:func:`~generativeaikit.adversarial.systems.divergences.variational_bound` implement
+the paper's table; :func:`~generativeaikit.adversarial.systems.divergences.estimate_divergence`
 fits the critic between two 1D Gaussians and compares with the closed-form
-:func:`~llmkit.adversarial.systems.divergences.f_divergence`.
+:func:`~generativeaikit.adversarial.systems.divergences.f_divergence`.
 
 *References:* S. Nowozin, B. Cseke and R. Tomioka, "f-GAN: training
 generative neural samplers using variational divergence minimization",
@@ -199,9 +199,9 @@ and minibatch discrimination gives the discriminator, for each sample, its
 similarities :math:`o(x_i)_b = \sum_j \exp(-\|M_{i,b} - M_{j,b}\|_1)` to the
 rest of the batch, so that a batch of near-copies is easy to reject.
 
-*Implementation:* :func:`llmkit.adversarial.systems.feature_matching.feature_matching_loss`
-and :class:`~llmkit.adversarial.systems.feature_matching.MinibatchDiscrimination`
-inside :class:`~llmkit.adversarial.systems.feature_matching.MinibatchCritic`.
+*Implementation:* :func:`generativeaikit.adversarial.systems.feature_matching.feature_matching_loss`
+and :class:`~generativeaikit.adversarial.systems.feature_matching.MinibatchDiscrimination`
+inside :class:`~generativeaikit.adversarial.systems.feature_matching.MinibatchCritic`.
 On the ring, feature matching alone does not cover the modes (matching one
 mean leaves the spread free), and minibatch discrimination helps on some
 seeds and not others; the example reports both.
@@ -227,9 +227,9 @@ so a move onto a single mode, which the discriminator would punish next,
 already looks bad. The full method differentiates through the :math:`K`
 steps.
 
-*Implementation:* :func:`llmkit.adversarial.systems.unrolled.unrolled_surrogate`
-and :func:`~llmkit.adversarial.systems.unrolled.unrolled_gradient`, with
-``unroll`` in :func:`~llmkit.adversarial.systems.gan.train_gan`, use the
+*Implementation:* :func:`generativeaikit.adversarial.systems.unrolled.unrolled_surrogate`
+and :func:`~generativeaikit.adversarial.systems.unrolled.unrolled_gradient`, with
+``unroll`` in :func:`~generativeaikit.adversarial.systems.gan.train_gan`, use the
 first-order version that holds :math:`\theta_D^K` fixed when taking the
 generator gradient (the engine has no second derivatives through optimizer
 steps). At this scale it gave no reliable gain in coverage over plain
@@ -257,11 +257,11 @@ Kantorovich-Rubinstein duality
 so a *critic* :math:`f` kept 1-Lipschitz, here by clipping its weights to
 :math:`[-c, c]`, estimates it.
 
-*Implementation:* :func:`llmkit.adversarial.systems.divergences.parallel_lines`
+*Implementation:* :func:`generativeaikit.adversarial.systems.divergences.parallel_lines`
 reproduces the paper's two parallel segments in closed form;
-:func:`~llmkit.adversarial.systems.divergences.estimate_wasserstein` checks a
-clipped critic against :func:`~llmkit.adversarial.systems.divergences.wasserstein_1d`,
-and :func:`~llmkit.adversarial.systems.gan.train_gan` with
+:func:`~generativeaikit.adversarial.systems.divergences.estimate_wasserstein` checks a
+clipped critic against :func:`~generativeaikit.adversarial.systems.divergences.wasserstein_1d`,
+and :func:`~generativeaikit.adversarial.systems.gan.train_gan` with
 ``loss="wasserstein"``, ``n_critic=5``, ``weight_clip`` and RMSProp trains on
 the ring.
 
@@ -287,10 +287,10 @@ along lines between real and fake points:
 The optimal critic has gradient norm 1 almost everywhere on those lines,
 so the penalty does not bias it.
 
-*Implementation:* :func:`llmkit.adversarial.systems.networks.gradient_penalty`
+*Implementation:* :func:`generativeaikit.adversarial.systems.networks.gradient_penalty`
 needs the gradient of an input gradient; the engine has no double backward,
 so the penalty's gradient is written out for the leaky-ReLU
-:class:`~llmkit.adversarial.systems.networks.Critic` and checked against
+:class:`~generativeaikit.adversarial.systems.networks.Critic` and checked against
 finite differences. On the ring, :math:`\lambda = 0.1` works and the paper's
 :math:`\lambda = 10` over-constrains these tiny critics.
 
@@ -318,9 +318,9 @@ generator. In practice this became a fixed discriminator rate a few times
 larger than the generator's. The same paper introduced the FID.
 
 *Implementation:* ``lr_g`` and ``lr_d`` in
-:func:`llmkit.adversarial.systems.gan.train_gan`; the example sweeps their
+:func:`generativeaikit.adversarial.systems.gan.train_gan`; the example sweeps their
 ratio on the ring and on the two-parameter
-:func:`~llmkit.adversarial.systems.games.quadratic_game`. Constant rates
+:func:`~generativeaikit.adversarial.systems.games.quadratic_game`. Constant rates
 replace the decaying schedules of the proof.
 
 *References:* M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler and S.
@@ -346,11 +346,11 @@ U-Net generator and a *PatchGAN* discriminator that classifies every
 The L1 term gets the low frequencies right; the patch discriminator only
 has to judge local texture, and has few parameters.
 
-*Implementation:* :class:`llmkit.adversarial.systems.translation.UNet`,
-:class:`~llmkit.adversarial.systems.translation.PatchDiscriminator` and
-:func:`~llmkit.adversarial.systems.translation.train_pix2pix` map shape
-outlines (:func:`llmkit.adversarial.utils.outlines`) to filled masks at 8x8;
-:func:`~llmkit.adversarial.systems.translation.receptive_field` gives the
+*Implementation:* :class:`generativeaikit.adversarial.systems.translation.UNet`,
+:class:`~generativeaikit.adversarial.systems.translation.PatchDiscriminator` and
+:func:`~generativeaikit.adversarial.systems.translation.train_pix2pix` map shape
+outlines (:func:`generativeaikit.adversarial.utils.outlines`) to filled masks at 8x8;
+:func:`~generativeaikit.adversarial.systems.translation.receptive_field` gives the
 patch size, checked by back-propagating one logit. The U-Net has two levels
 and no dropout noise.
 
@@ -374,7 +374,7 @@ with its own discriminator, are tied by a *cycle-consistency* loss,
 
 so a translation must keep enough of its input to be undone.
 
-*Implementation:* :func:`llmkit.adversarial.systems.translation.train_cyclegan`
+*Implementation:* :func:`generativeaikit.adversarial.systems.translation.train_cyclegan`
 translates 8x8 digits to inverted digits from unpaired sets, with small
 U-Nets and patch discriminators and the least-squares loss replaced by the
 non-saturating one. Cycle consistency does not pin down *which* invertible
@@ -403,9 +403,9 @@ The paper also added a *minibatch standard deviation* channel to the
 discriminator, the mean over features of the batch's standard deviation, so
 that a batch with too little variety is easy to spot.
 
-*Implementation:* :func:`llmkit.adversarial.systems.progressive.train_progressive`,
-:func:`~llmkit.adversarial.systems.progressive.fade_in` and
-:func:`~llmkit.adversarial.systems.progressive.minibatch_stddev` grow from 4x4
+*Implementation:* :func:`generativeaikit.adversarial.systems.progressive.train_progressive`,
+:func:`~generativeaikit.adversarial.systems.progressive.fade_in` and
+:func:`~generativeaikit.adversarial.systems.progressive.minibatch_stddev` grow from 4x4
 to 8x8 in three phases, without the equalized learning rate and pixel norm
 of the paper. At 8x8 the gain over training directly is not visible; the
 method pays off at resolutions this domain cannot reach.
@@ -433,9 +433,9 @@ iteration per training step,
 so that with 1-Lipschitz activations the whole network is at most
 1-Lipschitz. The cost is one matrix-vector product per layer.
 
-*Implementation:* :class:`llmkit.adversarial.systems.networks.Critic` with
-``spectral_norm=True`` and :func:`~llmkit.adversarial.systems.networks.power_iteration`,
-whose estimate is recorded in :class:`~llmkit.adversarial.core.base.SpectralNorm`
+*Implementation:* :class:`generativeaikit.adversarial.systems.networks.Critic` with
+``spectral_norm=True`` and :func:`~generativeaikit.adversarial.systems.networks.power_iteration`,
+whose estimate is recorded in :class:`~generativeaikit.adversarial.core.base.SpectralNorm`
 and checked against :func:`numpy.linalg.svd`. On the ring it helps the
 Wasserstein loss and makes little difference with the hinge loss.
 
@@ -463,11 +463,11 @@ the discriminator's gradient on real data,
 moves both eigenvalues into the left half-plane and makes the equilibrium
 locally convergent.
 
-*Implementation:* :func:`llmkit.adversarial.systems.games.dirac_gan`,
-:func:`~llmkit.adversarial.systems.games.dirac_field` and
-:func:`~llmkit.adversarial.systems.games.dirac_jacobian` (eigenvalues tested
-against the closed form) and :func:`~llmkit.adversarial.systems.networks.r1_penalty`
-in :func:`~llmkit.adversarial.systems.gan.train_gan`. On the ring the
+*Implementation:* :func:`generativeaikit.adversarial.systems.games.dirac_gan`,
+:func:`~generativeaikit.adversarial.systems.games.dirac_field` and
+:func:`~generativeaikit.adversarial.systems.games.dirac_jacobian` (eigenvalues tested
+against the closed form) and :func:`~generativeaikit.adversarial.systems.networks.r1_penalty`
+in :func:`~generativeaikit.adversarial.systems.gan.train_gan`. On the ring the
 unregularized GAN already covers every mode, so the ring run only shows that
 the penalized GAN trains.
 
@@ -493,13 +493,13 @@ re-styles each feature map before every convolution:
 Mixing codes across layers separates coarse attributes from fine ones, and
 the learned :math:`w`-space is less entangled than :math:`z`-space.
 
-*Implementation:* :class:`llmkit.adversarial.systems.stylegan.StyleGenerator`,
-:class:`~llmkit.adversarial.systems.stylegan.MappingNetwork`,
-:func:`~llmkit.adversarial.systems.stylegan.adain` and
-:func:`~llmkit.adversarial.systems.stylegan.style_mix`, with two styled
+*Implementation:* :class:`generativeaikit.adversarial.systems.stylegan.StyleGenerator`,
+:class:`~generativeaikit.adversarial.systems.stylegan.MappingNetwork`,
+:func:`~generativeaikit.adversarial.systems.stylegan.adain` and
+:func:`~generativeaikit.adversarial.systems.stylegan.style_mix`, with two styled
 layers at 8x8 and no noise inputs. Against a plain discriminator this small
 generator collapses to one digit; with ``minibatch_std=True`` in
-:class:`~llmkit.adversarial.systems.networks.ConvDiscriminator` (the
+:class:`~generativeaikit.adversarial.systems.networks.ConvDiscriminator` (the
 statistic of progressive growing, which StyleGAN also used) it covers all
 ten.
 
@@ -526,10 +526,10 @@ sample the latent from a *truncated* normal, resampling any entry with
 Smaller :math:`a` or :math:`\psi` gives more typical, less varied samples;
 at :math:`\psi = 0` every sample is the same image.
 
-*Implementation:* :func:`llmkit.adversarial.systems.truncation.truncated_normal`,
-:func:`~llmkit.adversarial.systems.truncation.truncated_normal_variance`,
-:func:`~llmkit.adversarial.systems.truncation.truncate_w` and
-:func:`~llmkit.adversarial.systems.truncation.pairwise_diversity`, applied to
+*Implementation:* :func:`generativeaikit.adversarial.systems.truncation.truncated_normal`,
+:func:`~generativeaikit.adversarial.systems.truncation.truncated_normal_variance`,
+:func:`~generativeaikit.adversarial.systems.truncation.truncate_w` and
+:func:`~generativeaikit.adversarial.systems.truncation.pairwise_diversity`, applied to
 the StyleGAN of the previous entry. The diversity side of the trade-off is
 reproduced; the quality side is not, because this small generator has no
 poorly trained tails for truncation to remove.
@@ -557,12 +557,12 @@ A transformer then models the code sequence autoregressively. The
 adversarial loss had become a component of a tokenizer rather than the
 generative model itself.
 
-*Implementation:* :class:`llmkit.adversarial.systems.vqgan.VQAutoencoder`,
-:func:`~llmkit.adversarial.systems.vqgan.vector_quantize` (straight-through
-gradients, tested), :func:`~llmkit.adversarial.systems.vqgan.nearest_codes`
-and :func:`~llmkit.adversarial.systems.vqgan.train_vqgan`, with a fixed GAN
+*Implementation:* :class:`generativeaikit.adversarial.systems.vqgan.VQAutoencoder`,
+:func:`~generativeaikit.adversarial.systems.vqgan.vector_quantize` (straight-through
+gradients, tested), :func:`~generativeaikit.adversarial.systems.vqgan.nearest_codes`
+and :func:`~generativeaikit.adversarial.systems.vqgan.train_vqgan`, with a fixed GAN
 weight instead of the adaptive one, no perceptual loss, and no transformer
-stage (which belongs to :mod:`llmkit.multimodal`).
+stage (which belongs to :mod:`generativeaikit.multimodal`).
 
 *References:* P. Esser, R. Rombach and B. Ommer, "Taming transformers for
 high-resolution image synthesis", *CVPR* (2021),

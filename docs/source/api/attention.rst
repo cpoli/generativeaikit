@@ -1,9 +1,9 @@
-llmkit.attention
-================
+generativeaikit.attention
+=========================
 
 .. include:: /_generated/nav/attention.rst
 
-.. automodule:: llmkit.attention
+.. automodule:: generativeaikit.attention
    :no-members:
 
 Attention from the RNN translators of 2014 to the decoders of today: additive and
@@ -13,75 +13,75 @@ position schemes (learned, sinusoidal, relative, rotary, ALiBi, interpolation) c
 by training short and testing long, sparse and windowed patterns, multi-query,
 grouped-query and multi-head latent attention with their cache sizes, and attention
 sinks for streaming. Every attention layer is a drop-in replacement for
-:class:`llmkit.neural.CausalSelfAttention`. Every name below except the head helpers
-and plots is also available directly from ``llmkit.attention``. Plotting helpers live
-in :mod:`llmkit.attention.visualizers`, which ``import llmkit`` does not load.
+:class:`generativeaikit.neural.CausalSelfAttention`. Every name below except the head helpers
+and plots is also available directly from ``generativeaikit.attention``. Plotting helpers live
+in :mod:`generativeaikit.attention.visualizers`, which ``import generativeaikit`` does not load.
 
 Results
 -------
 
-.. automodule:: llmkit.attention.core.base
+.. automodule:: generativeaikit.attention.core.base
    :members:
 
 Attention before transformers
 -----------------------------
 
-.. automodule:: llmkit.attention.systems.classic
+.. automodule:: generativeaikit.attention.systems.classic
    :members:
 
 Self-attention
 --------------
 
-.. automodule:: llmkit.attention.systems.self_attention
+.. automodule:: generativeaikit.attention.systems.self_attention
    :members:
 
 The transformer
 ---------------
 
-.. automodule:: llmkit.attention.systems.transformer
+.. automodule:: generativeaikit.attention.systems.transformer
    :members:
 
 Position schemes
 ----------------
 
-.. automodule:: llmkit.attention.systems.positions
+.. automodule:: generativeaikit.attention.systems.positions
    :members:
 
 Train short, test long
 ----------------------
 
-.. automodule:: llmkit.attention.systems.extrapolation
+.. automodule:: generativeaikit.attention.systems.extrapolation
    :members:
 
 Sparse and windowed attention
 -----------------------------
 
-.. automodule:: llmkit.attention.systems.sparse
+.. automodule:: generativeaikit.attention.systems.sparse
    :members:
 
 Smaller key-value caches
 ------------------------
 
-.. automodule:: llmkit.attention.systems.kv
+.. automodule:: generativeaikit.attention.systems.kv
    :members:
 
 Attention sinks and streaming
 -----------------------------
 
-.. automodule:: llmkit.attention.systems.sinks
+.. automodule:: generativeaikit.attention.systems.sinks
    :members:
 
 Heads, masks and the softmax core
 ---------------------------------
 
-.. automodule:: llmkit.attention.utils.heads
+.. automodule:: generativeaikit.attention.utils.heads
    :members:
 
 Plots
 -----
 
-.. automodule:: llmkit.attention.visualizers
+.. automodule:: generativeaikit.attention.visualizers
    :no-members:
 
-.. automodule:: llmkit.attention.visualizers.plots
+.. automodule:: generativeaikit.attention.visualizers.plots
    :members:

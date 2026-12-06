@@ -20,10 +20,10 @@ reward, so it is known exactly.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.alignment.visualizers import plots
+import generativeaikit
+from generativeaikit.alignment.visualizers import plots
 
-al = llmkit.alignment
+al = generativeaikit.alignment
 
 sft, rm = al.load_policy("sft"), al.load_reward_model()
 

@@ -20,10 +20,10 @@ which stops rewarding a token once its probability has moved by more than
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.alignment.visualizers import plots
+import generativeaikit
+from generativeaikit.alignment.visualizers import plots
 
-al = llmkit.alignment
+al = generativeaikit.alignment
 
 prompts = al.addition_prompts(512, seed=11)
 

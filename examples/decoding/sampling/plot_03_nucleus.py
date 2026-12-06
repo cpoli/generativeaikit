@@ -20,11 +20,11 @@ TinyGPT, then check that sampling follows the renormalised nucleus exactly.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.decoding.utils import shakespeare_ids, softmax, train_char_gpt
-from llmkit.decoding.visualizers import plots
+import generativeaikit
+from generativeaikit.decoding.utils import shakespeare_ids, softmax, train_char_gpt
+from generativeaikit.decoding.visualizers import plots
 
-dec = llmkit.decoding
+dec = generativeaikit.decoding
 tok, train, val = shakespeare_ids()
 lm = dec.GPTLM(train_char_gpt(train, tok.vocab_size, 600, seed=0))
 

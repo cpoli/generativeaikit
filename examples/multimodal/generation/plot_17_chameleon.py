@@ -14,7 +14,7 @@ or bridge, only tokens.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.multimodal import (
+from generativeaikit.multimodal import (
     ORDERS,
     MixedModal,
     attribute_scores,
@@ -23,7 +23,7 @@ from llmkit.multimodal import (
     image_text,
     train_mixed_modal,
 )
-from llmkit.multimodal.visualizers.plots import plot_attribute_scores, plot_image_grid
+from generativeaikit.multimodal.visualizers.plots import plot_attribute_scores, plot_image_grid
 
 data, test = image_text(1000, seed=0), image_text(300, seed=1)
 tokenizer = fit_image_tokenizer(data, codebook_size=32, n_codes=4, hidden=64, steps=2000, seed=0)

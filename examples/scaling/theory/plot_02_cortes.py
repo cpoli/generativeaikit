@@ -22,10 +22,10 @@ whose large-data error is exactly the noise variance, :math:`a = 1`. The fit see
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.scaling.visualizers import plots
+import generativeaikit
+from generativeaikit.scaling.visualizers import plots
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 sizes = np.array([40, 56, 80, 120, 160, 320, 640, 1280])
 curve = sc.least_squares_curve(sizes, dim=10, noise=1.0, trials=1000, seed=0)
 small = sizes <= 160

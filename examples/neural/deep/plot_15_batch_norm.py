@@ -20,9 +20,9 @@ running averages of :math:`\mu_B` and :math:`\sigma_B^2` replace the batch stati
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit.neural.systems.history import BatchNorm1d
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit.neural.systems.history import BatchNorm1d
 
 # %%
 # Eight sigmoid layers, with and without batch norm

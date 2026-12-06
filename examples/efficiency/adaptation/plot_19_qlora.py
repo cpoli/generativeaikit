@@ -23,9 +23,9 @@ the upper-case task of the LoRA example.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import efficiency as ef
-from llmkit.efficiency.visualizers import plots
+from generativeaikit import datasets
+from generativeaikit import efficiency as ef
+from generativeaikit.efficiency.visualizers import plots
 
 nf4 = ef.nf4_levels()
 int4 = np.linspace(-1.0, 1.0, 15)  # symmetric absmax int4: codes -7..7

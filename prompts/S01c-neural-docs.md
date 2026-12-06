@@ -4,7 +4,7 @@ Domain: `neural`, using `prompts/_domain.md`, except that the engine code is alr
 done and frozen. Do not change any `neural` code. If an example needs a breakthrough's
 mechanism that the engine lacks (for example the perceptron rule, ADALINE, Glorot or He
 init comparisons, batch norm, or gradient checkpointing), implement it in
-`llmkit/neural/systems/history/` as small standalone modules with tests. That folder
+`generativeaikit/neural/systems/history/` as small standalone modules with tests. That folder
 is yours. Do not change the frozen API names.
 
 Notes:

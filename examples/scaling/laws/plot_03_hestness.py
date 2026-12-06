@@ -21,10 +21,10 @@ Shakespeare, as many times as each run needs, and we keep the best of five run l
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.scaling.visualizers import plots
+import generativeaikit
+from generativeaikit.scaling.visualizers import plots
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 t = sc.checkpoint_table("data")
 unique = np.unique(t["unique"])
 best = np.array([np.min(t["loss"][t["unique"] == u]) for u in unique])

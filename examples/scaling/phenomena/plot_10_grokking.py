@@ -16,17 +16,17 @@ it the jump often never came. The curve is a scaling phenomenon in *steps*:
 Here :math:`a + b \bmod 31` with 40 % of the 961 pairs for training, with
 :math:`\lambda = 1` and :math:`\lambda = 0`; both 6000-step runs are in the
 ``grokking`` checkpoint. Why the network generalizes (it learns Fourier features of
-the residues) belongs to :mod:`llmkit.interpretability`.
+the residues) belongs to :mod:`generativeaikit.interpretability`.
 """
 
 # %%
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.scaling.visualizers import plots
+import generativeaikit
+from generativeaikit.scaling.visualizers import plots
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 decay, plain = sc.checkpoint_grokking("wd1"), sc.checkpoint_grokking("wd0")
 
 # %%

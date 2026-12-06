@@ -18,11 +18,11 @@ instead of one more term in an average.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tools.utils import shakespeare_passages
-from llmkit.tools.visualizers import plots
+import generativeaikit
+from generativeaikit.tools.utils import shakespeare_passages
+from generativeaikit.tools.visualizers import plots
 
-tl = llmkit.tools
+tl = generativeaikit.tools
 
 
 def split(p, lo, hi):
@@ -66,7 +66,7 @@ assert rates["DPR\nreplace 1"] > rates["ColBERT\nreplace 1"]
 # up one cell; a synonym lights up the word it stands for.
 
 q, p = half.queries[:1], half.passages[:1]
-with llmkit.neural.no_grad():
+with generativeaikit.neural.no_grad():
     sim = (colbert.encode(q).data[0] @ colbert.encode(p).data[0].T)[:, p[0] > 0]
 print("best column per query token:", sim.argmax(1).tolist())
 

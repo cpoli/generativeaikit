@@ -27,11 +27,11 @@ import itertools
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.utils import words
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.utils import words
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
+ev = generativeaikit.evaluation
 ref = words("friends romans countrymen lend me your ears")
 hyp = words("friends romans and countrymen lend your tears")
 

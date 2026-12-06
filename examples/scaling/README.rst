@@ -1,5 +1,5 @@
-llmkit.scaling
-==============
+generativeaikit.scaling
+=======================
 
-Gallery examples for :mod:`llmkit.scaling`, one per breakthrough on
+Gallery examples for :mod:`generativeaikit.scaling`, one per breakthrough on
 :doc:`/history/scaling_breakthroughs`.

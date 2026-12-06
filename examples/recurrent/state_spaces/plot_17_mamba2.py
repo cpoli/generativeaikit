@@ -23,10 +23,10 @@ Check the three forms and the duality with retention.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.recurrent.visualizers import plots
+import generativeaikit
+from generativeaikit.recurrent.visualizers import plots
 
-rc = llmkit.recurrent
+rc = generativeaikit.recurrent
 
 # %%
 # Three forms of one layer
@@ -71,7 +71,7 @@ plt.show()
 # %%
 # Exercise
 # --------
-# Show that the final state of :func:`~llmkit.recurrent.ssd_recurrent` equals
+# Show that the final state of :func:`~generativeaikit.recurrent.ssd_recurrent` equals
 # :math:`\sum_s L_{T-1,s} B_s^\top x_s`.
 #
 # A worked solution is in :doc:`/exercises/recurrent`.

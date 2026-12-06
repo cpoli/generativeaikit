@@ -55,10 +55,10 @@ Both terms are local correlations, so the rule needs no backward pass. The paper
 showcase was the *encoder problem*: two groups of visible units joined only through a
 few hidden ones, which must invent a binary code to pass each pattern across.
 
-*Implementation:* :func:`~llmkit.autoencoders.systems.boltzmann.boltzmann_machine`,
-:func:`~llmkit.autoencoders.systems.boltzmann.train_boltzmann` and
-:func:`~llmkit.autoencoders.systems.boltzmann.conditional_marginals`, with the 4-2-4
-connectivity of :func:`~llmkit.autoencoders.systems.boltzmann.encoder_mask`. With 10
+*Implementation:* :func:`~generativeaikit.autoencoders.systems.boltzmann.boltzmann_machine`,
+:func:`~generativeaikit.autoencoders.systems.boltzmann.train_boltzmann` and
+:func:`~generativeaikit.autoencoders.systems.boltzmann.conditional_marginals`, with the 4-2-4
+connectivity of :func:`~generativeaikit.autoencoders.systems.boltzmann.encoder_mask`. With 10
 units both expectations are exact sums over :math:`2^{10}` states rather than the
 paper's simulated annealing, so the log-likelihood can be checked against its optimum
 :math:`\log \tfrac14`.
@@ -84,10 +84,10 @@ with :math:`p(v) = e^{-F(v)} / Z`. Gibbs sampling alternates whole layers, and t
 data term of the gradient needs no sampling at all. Smolensky called it the harmonium;
 the name restricted Boltzmann machine came later.
 
-*Implementation:* :class:`~llmkit.autoencoders.core.base.RBM`,
-:func:`~llmkit.autoencoders.systems.rbm.rbm_free_energy`,
-:func:`~llmkit.autoencoders.systems.rbm.rbm_log_partition` and
-:func:`~llmkit.autoencoders.systems.rbm.train_rbm` with the exact gradient, on the 30
+*Implementation:* :class:`~generativeaikit.autoencoders.core.base.RBM`,
+:func:`~generativeaikit.autoencoders.systems.rbm.rbm_free_energy`,
+:func:`~generativeaikit.autoencoders.systems.rbm.rbm_log_partition` and
+:func:`~generativeaikit.autoencoders.systems.rbm.train_rbm` with the exact gradient, on the 30
 4x4 bars-and-stripes images. :math:`Z` is a sum over the smaller layer, so the
 probabilities of all :math:`2^{16}` images are checked to sum to one.
 
@@ -114,9 +114,9 @@ Baldi and Hornik showed in 1989 that every other critical point is a saddle, so
 gradient descent finds this subspace. It finds the subspace, not the components: any
 invertible :math:`k \times k` mixing of the code is just as good.
 
-*Implementation:* :class:`~llmkit.autoencoders.systems.autoencoder.Autoencoder` and
-:func:`~llmkit.autoencoders.systems.autoencoder.train_autoencoder`, compared with an
-SVD through the principal angles of :func:`~llmkit.autoencoders.utils.linalg.principal_angles`.
+*Implementation:* :class:`~generativeaikit.autoencoders.systems.autoencoder.Autoencoder` and
+:func:`~generativeaikit.autoencoders.systems.autoencoder.train_autoencoder`, compared with an
+SVD through the principal angles of :func:`~generativeaikit.autoencoders.utils.linalg.principal_angles`.
 The paper also allowed nonlinear hidden units and showed they do not help; here only
 the linear case is trained.
 
@@ -143,7 +143,7 @@ to the data:
 Without the mapping layers a nonlinear bottleneck alone adds nothing; with them, a
 one-unit code can follow a curved one-dimensional manifold.
 
-*Implementation:* :class:`~llmkit.autoencoders.systems.autoencoder.Autoencoder` with
+*Implementation:* :class:`~generativeaikit.autoencoders.systems.autoencoder.Autoencoder` with
 sizes ``(2, 16, 1)`` on points along an arc, against a ``(2, 1)`` linear model. Kramer
 used process-engineering data and a five-layer network trained with conjugate
 gradients; here one hidden layer of ``tanh`` units and Adam.
@@ -170,9 +170,9 @@ recognition net learns to invert them. Both updates are local delta rules:
 The wake phase climbs the free-energy bound on :math:`\log p(v)`; the sleep phase
 minimizes the KL divergence in the wrong direction, so the pair has no single objective.
 
-*Implementation:* :func:`~llmkit.autoencoders.systems.helmholtz.init_helmholtz`,
-:func:`~llmkit.autoencoders.systems.helmholtz.wake_sleep` and
-:func:`~llmkit.autoencoders.systems.helmholtz.helmholtz_log_likelihood` on the 3x3
+*Implementation:* :func:`~generativeaikit.autoencoders.systems.helmholtz.init_helmholtz`,
+:func:`~generativeaikit.autoencoders.systems.helmholtz.wake_sleep` and
+:func:`~generativeaikit.autoencoders.systems.helmholtz.helmholtz_log_likelihood` on the 3x3
 bars of the paper. With 7 latent units the exact KL from the data distribution is
 tracked in bits, which the paper reported only for small cases.
 
@@ -200,9 +200,9 @@ The update is biased and follows no objective exactly, yet CD-1 trains RBMs well
 Persistent CD (Tieleman, 2008) keeps one set of chains running across updates instead
 of restarting them at the data.
 
-*Implementation:* :func:`~llmkit.autoencoders.systems.rbm.rbm_cd_gradient` against
-:func:`~llmkit.autoencoders.systems.rbm.rbm_exact_gradient`, and
-:func:`~llmkit.autoencoders.systems.rbm.train_rbm` with ``method="exact"``, ``"cd"``
+*Implementation:* :func:`~generativeaikit.autoencoders.systems.rbm.rbm_cd_gradient` against
+:func:`~generativeaikit.autoencoders.systems.rbm.rbm_exact_gradient`, and
+:func:`~generativeaikit.autoencoders.systems.rbm.train_rbm` with ``method="exact"``, ``"cd"``
 and ``"pcd"``. The bias is measured exactly on a strongly coupled RBM, which the paper
 could only argue for.
 
@@ -228,11 +228,11 @@ any improvement in it raises a variational lower bound on the data log-likelihoo
 Stacking layers this way pretrained the deep autoencoders of Hinton and Salakhutdinov,
 which were then fine-tuned by backpropagation and revived interest in deep networks.
 
-*Implementation:* :class:`~llmkit.autoencoders.core.base.DBN`,
-:func:`~llmkit.autoencoders.systems.dbn.transpose_rbm`,
-:func:`~llmkit.autoencoders.systems.dbn.greedy_pretrain`,
-:func:`~llmkit.autoencoders.systems.dbn.dbn_variational_bound` and
-:func:`~llmkit.autoencoders.systems.dbn.dbn_log_likelihood`, two layers on 3x3 bars and
+*Implementation:* :class:`~generativeaikit.autoencoders.core.base.DBN`,
+:func:`~generativeaikit.autoencoders.systems.dbn.transpose_rbm`,
+:func:`~generativeaikit.autoencoders.systems.dbn.greedy_pretrain`,
+:func:`~generativeaikit.autoencoders.systems.dbn.dbn_variational_bound` and
+:func:`~generativeaikit.autoencoders.systems.dbn.dbn_log_likelihood`, two layers on 3x3 bars and
 stripes, small enough that the bound and the exact likelihood are both computed. The
 paper's MNIST network and up-down fine-tuning are not reproduced.
 
@@ -259,10 +259,10 @@ along the score of the smoothed density:
 This link between denoising and score matching is the root of score-based diffusion
 models.
 
-*Implementation:* :func:`~llmkit.autoencoders.systems.autoencoder.corrupt`,
-:func:`~llmkit.autoencoders.systems.autoencoder.optimal_linear_denoiser` (the Wiener
+*Implementation:* :func:`~generativeaikit.autoencoders.systems.autoencoder.corrupt`,
+:func:`~generativeaikit.autoencoders.systems.autoencoder.optimal_linear_denoiser` (the Wiener
 filter a linear denoiser must learn) and
-:func:`~llmkit.autoencoders.systems.autoencoder.denoising_score`, checked against the
+:func:`~generativeaikit.autoencoders.systems.autoencoder.denoising_score`, checked against the
 exact score of a Gaussian mixture. The paper used masking noise on images and stacked
 the layers; here Gaussian noise on 2-d and 3-d points.
 
@@ -290,10 +290,10 @@ together on the evidence lower bound. Writing the Gaussian sample as
 The gap is :math:`\mathrm{KL}(q_\phi(z \mid x) \,\|\, p(z \mid x))`. Rezende, Mohamed
 and Wierstra published the same idea independently a few months later.
 
-*Implementation:* :class:`~llmkit.autoencoders.systems.vae.VAE`,
-:func:`~llmkit.autoencoders.systems.vae.reparameterize`,
-:func:`~llmkit.autoencoders.systems.vae.elbo` and
-:func:`~llmkit.autoencoders.systems.vae.train_vae`. The bound is tested against the
+*Implementation:* :class:`~generativeaikit.autoencoders.systems.vae.VAE`,
+:func:`~generativeaikit.autoencoders.systems.vae.reparameterize`,
+:func:`~generativeaikit.autoencoders.systems.vae.elbo` and
+:func:`~generativeaikit.autoencoders.systems.vae.train_vae`. The bound is tested against the
 exact log-likelihood of a linear-Gaussian model and of a Bernoulli model with a 1-d
 latent integrated by quadrature; the paper's MNIST and Frey faces are replaced by
 seven-segment digits.
@@ -320,8 +320,8 @@ Training on :math:`\mathcal L_k` rather than the ELBO lets the encoder spread it
 more widely, since a sample that explains the data badly is outvoted rather than
 penalized. The model improves; the ELBO, measured afterwards, often gets worse.
 
-*Implementation:* :func:`~llmkit.autoencoders.systems.vae.iwae_bound` and
-:func:`~llmkit.autoencoders.systems.vae.train_vae` with ``k``. The monotone bounds are
+*Implementation:* :func:`~generativeaikit.autoencoders.systems.vae.iwae_bound` and
+:func:`~generativeaikit.autoencoders.systems.vae.train_vae` with ``k``. The monotone bounds are
 checked against an exact log-likelihood; the paper's two-stochastic-layer models are
 replaced by a one-layer VAE.
 
@@ -348,10 +348,10 @@ hiding some of its previous words:
 The KL term at the end of training is the number of nats the code carries about the
 sentence; a collapsed model has close to none.
 
-*Implementation:* :class:`~llmkit.autoencoders.systems.text_vae.TextVAE`,
-:func:`~llmkit.autoencoders.systems.text_vae.train_text_vae` and
-:func:`~llmkit.autoencoders.systems.vae.kl_annealing`, on the four-topic synthetic
-language of :func:`~llmkit.autoencoders.utils.data.topic_sentences`. The topic gives a
+*Implementation:* :class:`~generativeaikit.autoencoders.systems.text_vae.TextVAE`,
+:func:`~generativeaikit.autoencoders.systems.text_vae.train_text_vae` and
+:func:`~generativeaikit.autoencoders.systems.vae.kl_annealing`, on the four-topic synthetic
+language of :func:`~generativeaikit.autoencoders.utils.data.topic_sentences`. The topic gives a
 known :math:`\log 4` nats to carry, and whether greedy decoding recovers it measures
 collapse directly. GRU encoder and decoder instead of LSTMs.
 
@@ -378,10 +378,10 @@ point on a rate-distortion curve. Locatello et al. showed in 2019 that disentang
 cannot be identified without inductive biases, and that random seeds matter about as
 much as :math:`\beta`.
 
-*Implementation:* :func:`~llmkit.autoencoders.systems.vae.train_vae` with ``beta``,
-:func:`~llmkit.autoencoders.systems.vae.active_units`,
-:func:`~llmkit.autoencoders.systems.beta_vae.latent_traversal` and the paper's
-classifier metric :func:`~llmkit.autoencoders.systems.beta_vae.disentanglement_score`
+*Implementation:* :func:`~generativeaikit.autoencoders.systems.vae.train_vae` with ``beta``,
+:func:`~generativeaikit.autoencoders.systems.vae.active_units`,
+:func:`~generativeaikit.autoencoders.systems.beta_vae.latent_traversal` and the paper's
+classifier metric :func:`~generativeaikit.autoencoders.systems.beta_vae.disentanglement_score`
 on synthetic sprites with four known factors. At this scale :math:`\beta` shows the
 rate-distortion trade-off cleanly, but its effect on the disentanglement score is
 smaller than the spread across seeds, in line with Locatello et al. rather than the
@@ -411,11 +411,11 @@ to it:
 where :math:`\mathrm{sg}` stops the gradient. A discrete code avoids posterior collapse
 by construction and gives a sequence of tokens that an autoregressive model can learn.
 
-*Implementation:* :class:`~llmkit.autoencoders.systems.vq.VectorQuantizer`,
-:func:`~llmkit.autoencoders.systems.vq.straight_through`,
-:class:`~llmkit.autoencoders.systems.vq.VQVAE`,
-:func:`~llmkit.autoencoders.systems.vq.train_vqvae` and
-:func:`~llmkit.autoencoders.systems.vq.codebook_perplexity`. An MLP encoder emits four
+*Implementation:* :class:`~generativeaikit.autoencoders.systems.vq.VectorQuantizer`,
+:func:`~generativeaikit.autoencoders.systems.vq.straight_through`,
+:class:`~generativeaikit.autoencoders.systems.vq.VQVAE`,
+:func:`~generativeaikit.autoencoders.systems.vq.train_vqvae` and
+:func:`~generativeaikit.autoencoders.systems.vq.codebook_perplexity`. An MLP encoder emits four
 code vectors per digit; the paper's convolutional encoders, PixelCNN prior and audio
 experiments are out of scope.
 
@@ -439,12 +439,12 @@ autoregressive priors and decoding them:
 A prior's negative log-likelihood per code is at least the entropy of the code
 distribution it models, and at most :math:`\log K` for a uniform guess.
 
-*Implementation:* :class:`~llmkit.autoencoders.systems.vq.HierarchicalVQVAE`,
-:func:`~llmkit.autoencoders.systems.prior.code_prior` (a small
-:class:`~llmkit.neural.TinyGPT` over the codes),
-:func:`~llmkit.autoencoders.systems.prior.train_code_prior`,
-:func:`~llmkit.autoencoders.systems.prior.code_log_likelihood` and
-:func:`~llmkit.autoencoders.systems.prior.sample_codes`. One prior models the top and
+*Implementation:* :class:`~generativeaikit.autoencoders.systems.vq.HierarchicalVQVAE`,
+:func:`~generativeaikit.autoencoders.systems.prior.code_prior` (a small
+:class:`~generativeaikit.neural.TinyGPT` over the codes),
+:func:`~generativeaikit.autoencoders.systems.prior.train_code_prior`,
+:func:`~generativeaikit.autoencoders.systems.prior.code_log_likelihood` and
+:func:`~generativeaikit.autoencoders.systems.prior.sample_codes`. One prior models the top and
 bottom codes as one sequence, in place of the paper's PixelCNN priors. At 8x8 the
 hierarchy brings no measurable gain over a flat code; it is shown as a mechanism.
 
@@ -470,10 +470,10 @@ Encoding a quarter of the patches makes pretraining about three times cheaper, a
 high ratio makes the task hard enough that the encoder learns features useful after
 fine-tuning.
 
-*Implementation:* :class:`~llmkit.autoencoders.systems.mae.MAE`,
-:func:`~llmkit.autoencoders.systems.mae.patchify`,
-:func:`~llmkit.autoencoders.systems.mae.random_masking` and
-:func:`~llmkit.autoencoders.systems.mae.train_mae`, on 8x8 digits cut into 16 patches
+*Implementation:* :class:`~generativeaikit.autoencoders.systems.mae.MAE`,
+:func:`~generativeaikit.autoencoders.systems.mae.patchify`,
+:func:`~generativeaikit.autoencoders.systems.mae.random_masking` and
+:func:`~generativeaikit.autoencoders.systems.mae.train_mae`, on 8x8 digits cut into 16 patches
 with one-layer encoder and decoder. Fine-tuning and linear probing on ImageNet are not
 reproduced; the example compares models trained at different mask ratios instead.
 

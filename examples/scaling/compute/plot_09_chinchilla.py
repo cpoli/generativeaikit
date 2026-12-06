@@ -22,10 +22,10 @@ over runs for the uncertainty in :math:`a`.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.scaling.visualizers import plots
+import generativeaikit
+from generativeaikit.scaling.visualizers import plots
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 sweep = sc.checkpoint_sweep()
 N, D, L = sweep.params, sweep.tokens, sweep.loss
 

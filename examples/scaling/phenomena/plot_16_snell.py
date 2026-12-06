@@ -14,7 +14,7 @@ FLOPs for :math:`T` generated tokens. Their finding: on problems the base model 
 partly solve, sampling and verifying beats a larger model at matched compute; on
 problems it cannot, nothing replaces scale. Here every addition model of the
 ``emergence`` checkpoint drew 16 answers per problem at temperature 1, checked by
-``llmkit.datasets.verify``. Three selection rules: majority vote, best-of-:math:`k`
+``generativeaikit.datasets.verify``. Three selection rules: majority vote, best-of-:math:`k`
 by the model's own log-probability, and pass@:math:`k` (an oracle verifier, an upper
 bound).
 """
@@ -23,9 +23,9 @@ bound).
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
+import generativeaikit
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 t = sc.checkpoint_table("emergence")
 N, answers, solved, logp = t["params"], t["answers"], t["solved"], t["logp"]
 ks = [1, 2, 4, 8, 16]

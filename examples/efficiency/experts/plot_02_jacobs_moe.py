@@ -23,8 +23,8 @@ learning from it, so each expert ends up owning a region of the input space.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import efficiency as ef
-from llmkit import neural as nn
+from generativeaikit import efficiency as ef
+from generativeaikit import neural as nn
 
 rng = np.random.default_rng(0)
 x = rng.uniform(-1.0, 1.0, size=(256, 1))

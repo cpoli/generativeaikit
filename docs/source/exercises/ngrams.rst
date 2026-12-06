@@ -1,5 +1,5 @@
-Exercises: llmkit.ngrams
-========================
+Exercises: generativeaikit.ngrams
+=================================
 
 .. include:: /_generated/nav/ngrams.rst
 
@@ -11,13 +11,13 @@ The solutions share this setup, the same one the word-level examples use:
 
 .. doctest::
 
-   >>> from llmkit.ngrams.utils import text
-   >>> ng = llmkit.ngrams
-   >>> corpus = llmkit.datasets.shakespeare("train")
+   >>> from generativeaikit.ngrams.utils import text
+   >>> ng = generativeaikit.ngrams
+   >>> corpus = generativeaikit.datasets.shakespeare("train")
    >>> words = text.words(corpus)
    >>> vocab = text.build_vocabulary(words, min_count=2)
    >>> train = vocab.encode(words)
-   >>> val_words = text.words(llmkit.datasets.shakespeare("val"))
+   >>> val_words = text.words(generativeaikit.datasets.shakespeare("val"))
    >>> val = vocab.encode(val_words)
    >>> V = len(vocab)
    >>> V, len(train)
@@ -106,7 +106,7 @@ Recompute the bounds from a letter bigram model's ranks.
    .. doctest::
 
       >>> letters = text.encode_letters(text.letters(corpus))
-      >>> held = text.encode_letters(text.letters(llmkit.datasets.shakespeare("val")))[:20_000]
+      >>> held = text.encode_letters(text.letters(generativeaikit.datasets.shakespeare("val")))[:20_000]
       >>> for order in (2, 6):
       ...     model = ng.kneser_ney(letters, 27, order)
       ...     b = ng.shannon_bounds(ng.prediction_ranks(model, held), 27)
@@ -240,7 +240,7 @@ pairs involving "king" for windows 2 and 10.
 
    .. doctest::
 
-      >>> every = text.words(llmkit.datasets.shakespeare())
+      >>> every = text.words(generativeaikit.datasets.shakespeare())
       >>> v_all = text.build_vocabulary(every, min_count=2)
       >>> ids, king = v_all.encode(every), v_all.encode(["king"])[0]
       >>> for window in (2, 10):

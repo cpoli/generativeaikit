@@ -26,8 +26,8 @@ import functools
 
 import matplotlib.pyplot as plt
 
-from llmkit import neural as nn
-from llmkit.attention import (
+from generativeaikit import neural as nn
+from generativeaikit.attention import (
     GroupedQueryAttention,
     MultiHeadLatentAttention,
     MultiQueryAttention,
@@ -38,7 +38,7 @@ from llmkit.attention import (
     task_batch,
     task_loss,
 )
-from llmkit.attention.visualizers import plot_curves, plot_tradeoff
+from generativeaikit.attention.visualizers import plot_curves, plot_tradeoff
 
 # %%
 # Five variants at equal parameters

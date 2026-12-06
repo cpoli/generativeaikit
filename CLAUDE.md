@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-An educational, typed Python toolkit for language models and generative AI: nineteen domain subpackages in six categories (PLAN.md D9), each following an idea from its history and mathematics to a small API, a gallery experiment and an exercise page. Every model is written from scratch in NumPy and trained on `llmkit.neural`, the package's own autodiff engine. It is deliberately *not* a production ML library: tiny models reproduce mechanisms and qualitative curves, not fluent output.
+An educational, typed Python toolkit for language models and generative AI: nineteen domain subpackages in six categories (PLAN.md D9), each following an idea from its history and mathematics to a small API, a gallery experiment and an exercise page. Every model is written from scratch in NumPy and trained on `generativeaikit.neural`, the package's own autodiff engine. It is deliberately *not* a production ML library: tiny models reproduce mechanisms and qualitative curves, not fluent output.
 
-llmkit is a sibling of `../mathematicskit`, `../cybersecuritykit` and the other kits and follows their architecture. When a convention seems underspecified, check how cybersecuritykit handles it rather than inventing one. `PLAN.md` holds the decisions, the parallel work plan and the candidate breakthroughs; `ROADMAP.md` holds the session checklist.
+generativeaikit is a sibling of `../mathematicskit`, `../cybersecuritykit` and the other kits and follows their architecture. When a convention seems underspecified, check how cybersecuritykit handles it rather than inventing one. `PLAN.md` holds the decisions, the parallel work plan and the candidate breakthroughs; `ROADMAP.md` holds the session checklist.
 
 ## Scope rule D3 (non-negotiable)
 
-Offline and simulated only. No model API calls, no downloaded weights or data, no network access, at build time or run time. Tools that agents call are simulated in-process (calculator, key-value store, toy database, gridworld); model output is never executed. Synthetic images contain no faces or personal data. Text data is the bundled public-domain Shakespeare corpus or a seeded synthetic generator in `llmkit.datasets`. A breakthrough that cannot be taught under this rule is replaced, not approximated. See `SECURITY.md` and `docs/source/scope.rst`.
+Offline and simulated only. No model API calls, no downloaded weights or data, no network access, at build time or run time. Tools that agents call are simulated in-process (calculator, key-value store, toy database, gridworld); model output is never executed. Synthetic images contain no faces or personal data. Text data is the bundled public-domain Shakespeare corpus or a seeded synthetic generator in `generativeaikit.datasets`. A breakthrough that cannot be taught under this rule is replaced, not approximated. See `SECURITY.md` and `docs/source/scope.rst`.
 
 **D2:** NumPy only, from scratch. No torch, jax or sklearn, not even as test oracles; check gradients against finite differences with `neural.gradcheck`.
 
@@ -25,15 +25,15 @@ pre-commit install
 
 ruff check . && ruff format --check .        # line length 100
 mypy                                         # strict, blocking in CI
-pytest -q --cov=llmkit --cov-branch          # must stay at 100% statements and branches
-pytest llmkit/ngrams/tests
-pytest --doctest-modules llmkit --ignore-glob="*/tests/*"
+pytest -q --cov=generativeaikit --cov-branch          # must stay at 100% statements and branches
+pytest generativeaikit/ngrams/tests
+pytest --doctest-modules generativeaikit --ignore-glob="*/tests/*"
 
 # docs: warnings are errors (nitpicky = True). Run only one domain's examples;
-# the others render unexecuted. LLMKIT_GALLERY_JOBS=1 runs them serially.
-cd docs && LLMKIT_GALLERY=ngrams MPLBACKEND=Agg make html
+# the others render unexecuted. GENERATIVEAIKIT_GALLERY_JOBS=1 runs them serially.
+cd docs && GENERATIVEAIKIT_GALLERY=ngrams MPLBACKEND=Agg make html
 
-python scripts/make_checkpoints.py <domain>  # regenerate llmkit/_checkpoints/<domain>_*.npz
+python scripts/make_checkpoints.py <domain>  # regenerate generativeaikit/_checkpoints/<domain>_*.npz
 python -m build && twine check dist/*
 ```
 
@@ -41,9 +41,9 @@ CI: `ci.yml` runs lint, tests on Python 3.10-3.15 on Linux and macOS, mypy, the 
 
 ## Architecture
 
-**One subpackage per domain** at `llmkit/<name>/`: `core/base.py` (frozen result dataclasses, never bare tuples), `systems/` (one module per breakthrough family), `utils/` (helpers), `visualizers/plots.py` (matplotlib; functions take `ax=None` and return the `Axes`), `tests/`. Each `__init__.py` re-exports the `__all__` of `core`, `core.base` and `systems`, and never imports `visualizers`.
+**One subpackage per domain** at `generativeaikit/<name>/`: `core/base.py` (frozen result dataclasses, never bare tuples), `systems/` (one module per breakthrough family), `utils/` (helpers), `visualizers/plots.py` (matplotlib; functions take `ax=None` and return the `Axes`), `tests/`. Each `__init__.py` re-exports the `__all__` of `core`, `core.base` and `systems`, and never imports `visualizers`.
 
-**NumPy is a core import; matplotlib appears only in `visualizers/`.** `import llmkit` must not load matplotlib; `llmkit/tests/test_package.py` checks that, the re-exports and every shared registry below.
+**NumPy is a core import; matplotlib appears only in `visualizers/`.** `import generativeaikit` must not load matplotlib; `generativeaikit/tests/test_package.py` checks that, the re-exports and every shared registry below.
 
 Shared across all subpackages:
 - `_validation.py`: `integer()`, `seed()`, `probability()`, `positive()`, `array()` (ndarray with optional `ndim`, `shape` with `None` wildcards, dtype `kind`, finiteness).
@@ -51,13 +51,13 @@ Shared across all subpackages:
 - `_checkpoints/`: `load(name)` and `save(name, arrays, seed=, version=)` for `<domain>_<slug>.npz` files, `allow_pickle=False`. Produced by `scripts/checkpoints/<domain>.py` defining `build(seed)`; see `scripts/checkpoints/README.md`.
 - `datasets/`: shared corpora and generators (see "Datasets API").
 
-**Already registered for every domain** (do not re-add): the import and `__all__` entry in `llmkit/__init__.py`, `testpaths` in `pyproject.toml`, the `SUBPACKAGES` row in `docs/source/conf.py` (generates every grid; a session may fill its own `summary` and `hero`), the api/history/examples/exercises/subpackages index toctrees, and the stub pages `docs/source/api/<name>.rst`, `history/<name>_breakthroughs.rst`, `exercises/<name>.rst`, `examples/<name>/README.rst`.
+**Already registered for every domain** (do not re-add): the import and `__all__` entry in `generativeaikit/__init__.py`, `testpaths` in `pyproject.toml`, the `SUBPACKAGES` row in `docs/source/conf.py` (generates every grid; a session may fill its own `summary` and `hero`), the api/history/examples/exercises/subpackages index toctrees, and the stub pages `docs/source/api/<name>.rst`, `history/<name>_breakthroughs.rst`, `exercises/<name>.rst`, `examples/<name>/README.rst`.
 
 **Determinism:** randomness comes from `np.random.default_rng(seed)` with an explicit seed argument, never `np.random.seed` or global state.
 
 ## Parallel sessions
 
-Domains are built one per session in waves (PLAN.md "Parallel work plan"; `prompts/`). A session edits only its own `llmkit/<name>/`, `examples/<name>/`, its own doc pages, its own `scripts/checkpoints/<name>.py` and checkpoints. Before editing any shared file (`conf.py` aliases or its own row, `constants.py`, `_validation.py`, `CHANGELOG.md`, `ROADMAP.md`, `PLAN.md` progress notes, this file's cross-domain list), re-read it immediately before the edit and keep the change minimal. `neural` is frozen after S01b (D4): wave-2 sessions write engine requests as PLAN.md progress notes, and S20 applies them.
+Domains are built one per session in waves (PLAN.md "Parallel work plan"; `prompts/`). A session edits only its own `generativeaikit/<name>/`, `examples/<name>/`, its own doc pages, its own `scripts/checkpoints/<name>.py` and checkpoints. Before editing any shared file (`conf.py` aliases or its own row, `constants.py`, `_validation.py`, `CHANGELOG.md`, `ROADMAP.md`, `PLAN.md` progress notes, this file's cross-domain list), re-read it immediately before the edit and keep the change minimal. `neural` is frozen after S01b (D4): wave-2 sessions write engine requests as PLAN.md progress notes, and S20 applies them.
 
 ## Runtime budget D6
 
@@ -77,7 +77,7 @@ Unit tests: at most 25k parameters, under 1 s each. Gallery examples: at most ab
 
 ## Engine API (frozen)
 
-Frozen after S01b (D4). Wave-2 sessions never edit `llmkit/neural`; they request changes as a PLAN.md progress note, and S20 applies them. float64 by default; `rng` accepts a seed or a `Generator`.
+Frozen after S01b (D4). Wave-2 sessions never edit `generativeaikit/neural`; they request changes as a PLAN.md progress note, and S20 applies them. float64 by default; `rng` accepts a seed or a `Generator`.
 
 - `Tensor(data, requires_grad=False, dtype=None)`: `.data`, `.grad`, `.backward(grad=None)` (iterative tape), `.item()`, `.shape`, `.ndim`, operators `+ - * / @ ** []`, `.sum/.mean/.reshape/.transpose`
 - `no_grad()` context manager, `is_grad_enabled()`
@@ -122,11 +122,11 @@ NumPy only; each generator is a pure function of `(..., seed)` returning a froze
 - `caption(attributes) -> str`: `"a {size} {colour} {shape} in the {position}"`
 - `digits(n, size=8|16, seed=0) -> DigitImages`: seven-segment font digits at random offsets
 - `tones(freqs, sr=8000, seconds=1.0, noise=0.0, seed=DEFAULT_SEED) -> Audio`; `chords(n, sr=8000, seconds=0.5, seed=0) -> Chords`
-- `datasets.shakespeare(split="train" | "val") -> str`: ~1 MB of Project Gutenberg #100 (Julius Caesar through A Midsummer Night's Dream), last ~10% at a line boundary is `val`. Source and cut points in `llmkit/datasets/data/README.md`.
+- `datasets.shakespeare(split="train" | "val") -> str`: ~1 MB of Project Gutenberg #100 (Julius Caesar through A Midsummer Night's Dream), last ~10% at a line boundary is `val`. Source and cut points in `generativeaikit/datasets/data/README.md`.
 
 ## Cross-domain imports
 
 One way only (wave 2 may import wave 1 and `neural`; wave 3 may import waves 1-2). Record each one here as `<importer>` imports `<names>` from `<module>`:
 
-- `multimodal` imports `discriminator_loss`, `generator_loss` from `llmkit.adversarial`
-- `multimodal` imports `VQVAE`, `train_vqvae` from `llmkit.autoencoders`
+- `multimodal` imports `discriminator_loss`, `generator_loss` from `generativeaikit.adversarial`
+- `multimodal` imports `VQVAE`, `train_vqvae` from `generativeaikit.autoencoders`

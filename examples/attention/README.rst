@@ -1,5 +1,5 @@
-llmkit.attention
-================
+generativeaikit.attention
+=========================
 
-Gallery examples for :mod:`llmkit.attention`, one per breakthrough on
+Gallery examples for :mod:`generativeaikit.attention`, one per breakthrough on
 :doc:`/history/attention_breakthroughs`.

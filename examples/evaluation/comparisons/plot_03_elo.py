@@ -19,10 +19,10 @@ between six "models" whose skills are known and watch Elo find them.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
+ev = generativeaikit.evaluation
 skills = np.array([-1.5, -0.8, -0.2, 0.3, 0.9, 1.4])  # natural-log Bradley–Terry units
 votes = ev.simulate_votes(skills, 6000, seed=0)
 

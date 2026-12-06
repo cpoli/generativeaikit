@@ -19,8 +19,8 @@ recomputed activations are the same numbers.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.neural.systems.history import checkpointed_backward
+from generativeaikit import neural as nn
+from generativeaikit.neural.systems.history import checkpointed_backward
 
 # %%
 # A 64-layer tanh network

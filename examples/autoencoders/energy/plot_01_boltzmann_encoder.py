@@ -22,9 +22,9 @@ be summed exactly over the :math:`2^{10}` states.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import autoencoders as ae
-from llmkit.autoencoders.utils.data import encoder_patterns
-from llmkit.autoencoders.visualizers import plot_curves, plot_weights
+from generativeaikit import autoencoders as ae
+from generativeaikit.autoencoders.utils.data import encoder_patterns
+from generativeaikit.autoencoders.visualizers import plot_curves, plot_weights
 
 # %%
 # Training with the exact Boltzmann rule

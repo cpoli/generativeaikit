@@ -1,120 +1,120 @@
-llmkit.alignment
-================
+generativeaikit.alignment
+=========================
 
 .. include:: /_generated/nav/alignment.rst
 
-.. automodule:: llmkit.alignment
+.. automodule:: generativeaikit.alignment
    :no-members:
 
 Every public name in ``core.base``, ``systems`` and ``utils`` is re-exported as
-``llmkit.alignment.<name>``; for example ``llmkit.alignment.dpo_loss`` is
-:func:`llmkit.alignment.systems.direct.dpo_loss`. Everything works on three-digit addition
-through one fixed pipeline: :func:`~llmkit.alignment.systems.pipeline.load_policy` gives the
-bundled base and SFT models, :func:`~llmkit.alignment.systems.reward_model.load_reward_model`
+``generativeaikit.alignment.<name>``; for example ``generativeaikit.alignment.dpo_loss`` is
+:func:`generativeaikit.alignment.systems.direct.dpo_loss`. Everything works on three-digit addition
+through one fixed pipeline: :func:`~generativeaikit.alignment.systems.pipeline.load_policy` gives the
+bundled base and SFT models, :func:`~generativeaikit.alignment.systems.reward_model.load_reward_model`
 the reward model, and the simulated human prefers by Bradley-Terry on the hidden
-:func:`~llmkit.alignment.systems.rewards.gold_reward`, so overoptimization is measured
-exactly. Every policy update samples with :func:`~llmkit.alignment.systems.rollout.sample`
-and differentiates through :func:`~llmkit.alignment.systems.rollout.token_logprobs`: online
-methods run in :func:`~llmkit.alignment.systems.rl.optimize_policy`, offline ones in
-:func:`~llmkit.alignment.systems.offline.optimize_preferences`. Plots live in
-:mod:`llmkit.alignment.visualizers.plots`, which ``import llmkit`` does not load. The
+:func:`~generativeaikit.alignment.systems.rewards.gold_reward`, so overoptimization is measured
+exactly. Every policy update samples with :func:`~generativeaikit.alignment.systems.rollout.sample`
+and differentiates through :func:`~generativeaikit.alignment.systems.rollout.token_logprobs`: online
+methods run in :func:`~generativeaikit.alignment.systems.rl.optimize_policy`, offline ones in
+:func:`~generativeaikit.alignment.systems.offline.optimize_preferences`. Plots live in
+:mod:`generativeaikit.alignment.visualizers.plots`, which ``import generativeaikit`` does not load. The
 history behind each module is in :doc:`/history/alignment_breakthroughs`.
 
 Core types
 ----------
 
-.. automodule:: llmkit.alignment.core.base
+.. automodule:: generativeaikit.alignment.core.base
    :members:
 
 The addition pipeline
 ---------------------
 
-.. automodule:: llmkit.alignment.systems.pipeline
+.. automodule:: generativeaikit.alignment.systems.pipeline
    :members:
 
 Rollouts and log-probabilities
 ------------------------------
 
-.. automodule:: llmkit.alignment.systems.rollout
+.. automodule:: generativeaikit.alignment.systems.rollout
    :members:
 
 Rewards
 -------
 
-.. automodule:: llmkit.alignment.systems.rewards
+.. automodule:: generativeaikit.alignment.systems.rewards
    :members:
 
 Preferences and Bradley-Terry
 -----------------------------
 
-.. automodule:: llmkit.alignment.systems.preferences
+.. automodule:: generativeaikit.alignment.systems.preferences
    :members:
 
 Reward models
 -------------
 
-.. automodule:: llmkit.alignment.systems.reward_model
+.. automodule:: generativeaikit.alignment.systems.reward_model
    :members:
 
 Policy-gradient losses
 ----------------------
 
-.. automodule:: llmkit.alignment.systems.policy_gradient
+.. automodule:: generativeaikit.alignment.systems.policy_gradient
    :members:
 
 The policy-optimization loop
 ----------------------------
 
-.. automodule:: llmkit.alignment.systems.rl
+.. automodule:: generativeaikit.alignment.systems.rl
    :members:
 
 Direct preference losses
 ------------------------
 
-.. automodule:: llmkit.alignment.systems.direct
+.. automodule:: generativeaikit.alignment.systems.direct
    :members:
 
 Offline preference optimization
 -------------------------------
 
-.. automodule:: llmkit.alignment.systems.offline
+.. automodule:: generativeaikit.alignment.systems.offline
    :members:
 
 Overoptimization
 ----------------
 
-.. automodule:: llmkit.alignment.systems.overoptimization
+.. automodule:: generativeaikit.alignment.systems.overoptimization
    :members:
 
 Instruction tuning
 ------------------
 
-.. automodule:: llmkit.alignment.systems.instruction
+.. automodule:: generativeaikit.alignment.systems.instruction
    :members:
 
 Constitutional AI
 -----------------
 
-.. automodule:: llmkit.alignment.systems.constitutional
+.. automodule:: generativeaikit.alignment.systems.constitutional
    :members:
 
 Sycophancy
 ----------
 
-.. automodule:: llmkit.alignment.systems.sycophancy
+.. automodule:: generativeaikit.alignment.systems.sycophancy
    :members:
 
 Text and checkpoints
 --------------------
 
-.. automodule:: llmkit.alignment.utils.text
+.. automodule:: generativeaikit.alignment.utils.text
    :members:
 
-.. automodule:: llmkit.alignment.utils.checkpoints
+.. automodule:: generativeaikit.alignment.utils.checkpoints
    :members:
 
 Plots
 -----
 
-.. automodule:: llmkit.alignment.visualizers.plots
+.. automodule:: generativeaikit.alignment.visualizers.plots
    :members:

@@ -23,10 +23,10 @@ at the hidden layer: the shape it was trained on and the colour it was not.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.interpretability import probe_accuracy, shape_images, train_probe
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.utils.models import mlp_hidden
-from llmkit.interpretability.visualizers import plot_bars
+from generativeaikit.interpretability import probe_accuracy, shape_images, train_probe
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.utils.models import mlp_hidden
+from generativeaikit.interpretability.visualizers import plot_bars
 
 model = unpack(checkpoint("image"), "model")
 x, shape, colour = shape_images(1200, seed=11)

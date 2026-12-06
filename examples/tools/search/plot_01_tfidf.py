@@ -19,11 +19,11 @@ is a few words drawn from one passage, its only relevant document.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tools.utils import known_item_queries, shakespeare_passages
-from llmkit.tools.visualizers import plots
+import generativeaikit
+from generativeaikit.tools.utils import known_item_queries, shakespeare_passages
+from generativeaikit.tools.visualizers import plots
 
-tl = llmkit.tools
+tl = generativeaikit.tools
 
 # %%
 # Rare words carry the information

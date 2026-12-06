@@ -1,6 +1,6 @@
 # S00: scaffold (Phase 1)
 
-Create the llmkit repository skeleton at `/Users/cpoli/Code/llmkit`. `PLAN.md` is already
+Create the generativeaikit repository skeleton at `/Users/cpoli/Code/generativeaikit`. `PLAN.md` is already
 there. Read its Goal, Decisions and Parallel work plan sections
 (`sed -n '1,/^## Candidate breakthroughs/p' PLAN.md`), and the prompt index
 `prompts/README.md`. Do not read the candidate lists.
@@ -20,24 +20,24 @@ each template file once, just before you adapt it.
    numpydoc or napoleon (whichever the template uses), sphinx-design and
    pre-commit. Set coverage `fail_under = 100` with branch coverage. Enable
    strict mypy. Set ruff line length to 100. Put all 19 subpackages and
-   `llmkit/tests` in `testpaths`.
-2. **Package.** Create `llmkit/__init__.py` with `__version__ = "0.1.0.dev0"` and
+   `generativeaikit/tests` in `testpaths`.
+2. **Package.** Create `generativeaikit/__init__.py` with `__version__ = "0.1.0.dev0"` and
    all 19 subpackages imported, in D9's order. Add:
    - `_validation.py`: the template's validators, minus `byte_string`, plus
      `array()`, which checks ndim, shape, dtype kind and finiteness.
    - `constants.py`: `DEFAULT_SEED` and `DEFAULT_DTYPE = numpy.float64`.
-   - `llmkit/_checkpoints/__init__.py`: `load(name) -> dict[str, np.ndarray]`,
+   - `generativeaikit/_checkpoints/__init__.py`: `load(name) -> dict[str, np.ndarray]`,
      which reads `<name>.npz` from the package directory and raises a clear error
      naming the regeneration script, plus `save(...)`, which is used only by the
      scripts.
-   - `llmkit/tests/test_package.py`: checks that each subpackage re-exports
-     `__all__`, that `import llmkit` pulls in no matplotlib, and that every
+   - `generativeaikit/tests/test_package.py`: checks that each subpackage re-exports
+     `__all__`, that `import generativeaikit` pulls in no matplotlib, and that every
      subpackage is listed in every shared registry.
 3. **Nineteen skeletons**, one per domain in D9: `core/base.py`, `systems/`,
    `utils/`, `visualizers/plots.py`, `tests/`. Use the template's empty-skeleton
    form, so the package imports cleanly and coverage is 100% before any domain
    work begins.
-4. **`llmkit/datasets/`** (shared, owned by session SD from here on).
+4. **`generativeaikit/datasets/`** (shared, owned by session SD from here on).
    - Write `datasets/shakespeare.py` with `shakespeare(split="train"|"val") -> str`,
      backed by `datasets/data/shakespeare.txt`. Build that file now from Project
      Gutenberg's public-domain *Complete Works* (ebook #100): download it once with
@@ -50,7 +50,7 @@ each template file once, just before you adapt it.
 5. **Docs skeleton.**
    - `conf.py` has the `SUBPACKAGES` table (19 rows: name, category, one-line
      summary, an empty hero) and generates the grids.
-   - The gallery switch reads `LLMKIT_GALLERY=<name>` and runs only that
+   - The gallery switch reads `GENERATIVEAIKIT_GALLERY=<name>` and runs only that
      domain's examples, mirroring the template's `CYBERSECURITYKIT_GALLERY`.
    - Stub pages `api/<name>.rst`, `history/<name>_breakthroughs.rst`,
      `exercises/<name>.rst` and `examples/<name>/README.rst` for all 19 domains,
@@ -64,7 +64,7 @@ each template file once, just before you adapt it.
    The docs job sets a sphinx-gallery cache.
 8. **`CLAUDE.md`**, adapted from `../cybersecuritykit/CLAUDE.md`. Keep it under
    about 120 lines; every session reads it in full.
-   - Scope rule: D3. Boundaries: D8. Commands with `LLMKIT_GALLERY`.
+   - Scope rule: D3. Boundaries: D8. Commands with `GENERATIVEAIKIT_GALLERY`.
    - Architecture: NumPy is allowed in core, matplotlib only in `visualizers/`.
      Seeds use `np.random.default_rng(seed)`, never the global state.
    - The shared-file and parallel-session rules, and the runtime budget (D6).
@@ -83,7 +83,7 @@ each template file once, just before you adapt it.
 ```bash
 python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"
 ruff check . && ruff format --check . && mypy
-pytest -q --cov=llmkit --cov-branch    # 100%
+pytest -q --cov=generativeaikit --cov-branch    # 100%
 cd docs && MPLBACKEND=Agg make html    # no warnings, all stubs render
 python -m build && twine check dist/*
 ```

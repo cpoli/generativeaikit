@@ -20,12 +20,12 @@ Find Shakespeare's strongest collocations.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.ngrams.utils import text
-from llmkit.ngrams.visualizers import plots
+import generativeaikit
+from generativeaikit.ngrams.utils import text
+from generativeaikit.ngrams.visualizers import plots
 
-ng = llmkit.ngrams
-words = text.words(llmkit.datasets.shakespeare())
+ng = generativeaikit.ngrams
+words = text.words(generativeaikit.datasets.shakespeare())
 vocab = text.build_vocabulary(words, min_count=2)
 ids = vocab.encode(words)
 V = len(vocab)

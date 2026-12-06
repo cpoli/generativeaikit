@@ -12,8 +12,8 @@ labels, and annotating a new image means summing the table rows of its blobs.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets as ds
-from llmkit.multimodal import (
+from generativeaikit import datasets as ds
+from generativeaikit.multimodal import (
     CAPTION_WORDS,
     annotate,
     content_words,
@@ -22,7 +22,7 @@ from llmkit.multimodal import (
     segment_blobs,
     word_counts,
 )
-from llmkit.multimodal.visualizers.plots import plot_curves, plot_similarity
+from generativeaikit.multimodal.visualizers.plots import plot_curves, plot_similarity
 
 train, test = image_text(600, seed=0), image_text(300, seed=1)
 # Blobs are clustered without captions, over every image; EM sees only training captions.

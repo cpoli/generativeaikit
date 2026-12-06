@@ -1,5 +1,5 @@
-Exercises: llmkit.decoding
-==========================
+Exercises: generativeaikit.decoding
+===================================
 
 .. include:: /_generated/nav/decoding.rst
 
@@ -10,7 +10,7 @@ follow the order of :doc:`the history page </history/decoding_breakthroughs>`.
 
 .. testsetup:: *
 
-   dec = llmkit.decoding
+   dec = generativeaikit.decoding
    softmax = lambda x: np.exp(x - np.logaddexp.reduce(x))
 
 1. Gumbel-max: the distribution of the maximum
@@ -46,7 +46,7 @@ Show that :math:`\max_i (\ell_i + G_i)` is itself Gumbel with location
 
 From :doc:`/api/gallery/decoding/sampling/plot_02_top_k`.
 Sample 2000 tokens from ``top_k_filter(logits, 3)`` and use
-:func:`~llmkit.decoding.chi_square_test` to show the kept tokens follow the
+:func:`~generativeaikit.decoding.chi_square_test` to show the kept tokens follow the
 renormalised distribution.
 
 .. dropdown:: Solution

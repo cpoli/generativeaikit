@@ -1,5 +1,5 @@
-Exercises: llmkit.interpretability
-==================================
+Exercises: generativeaikit.interpretability
+===========================================
 
 .. include:: /_generated/nav/interpretability.rst
 
@@ -11,7 +11,7 @@ loads the bundled checkpoint that its example uses and runs in about a second.
 
 From :doc:`/api/gallery/interpretability/circuits/plot_10_circuits_framework`.
 Compute the QK circuit of each layer-1 head with
-:func:`~llmkit.interpretability.qk_circuit` and its copying score. Is a token most
+:func:`~generativeaikit.interpretability.qk_circuit` and its copying score. Is a token most
 attracted to itself?
 
 .. dropdown:: Solution
@@ -26,8 +26,8 @@ attracted to itself?
    .. doctest::
 
       >>> import numpy as np
-      >>> from llmkit.interpretability import copying_score, qk_circuit
-      >>> from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
+      >>> from generativeaikit.interpretability import copying_score, qk_circuit
+      >>> from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
       >>> model = unpack(checkpoint("induction"), "model")
       >>> circuits = [qk_circuit(model, 1, h) for h in range(4)]
       >>> [round(copying_score(qk), 2) for qk in circuits]
@@ -52,9 +52,9 @@ recompute the second-copy accuracy and the layer-1 induction scores.
    .. doctest::
 
       >>> import numpy as np
-      >>> from llmkit.interpretability import (
+      >>> from generativeaikit.interpretability import (
       ...     induction_scores, patch_hook, repeated_tokens, run_with_cache)
-      >>> from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
+      >>> from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
       >>> model = unpack(checkpoint("induction"), "model")
       >>> ids = repeated_tokens(64, 12, 16, seed=99)
       >>> l0, l1 = "blocks.0.attn.hook_pattern", "blocks.1.attn.hook_pattern"
@@ -86,9 +86,9 @@ each edit take?
    .. doctest::
 
       >>> import numpy as np
-      >>> from llmkit import neural as nn
-      >>> from llmkit.interpretability import facts, rome_edit
-      >>> from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
+      >>> from generativeaikit import neural as nn
+      >>> from generativeaikit.interpretability import facts, rome_edit
+      >>> from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
       >>> model, task = unpack(checkpoint("facts"), "model"), facts()
       >>> def predictions(m):
       ...     with nn.no_grad():
@@ -124,8 +124,8 @@ most of its effect, and what does that say about where it works?
 
    .. doctest::
 
-      >>> from llmkit.interpretability import ioi_prompts, logit_difference, patch_heads
-      >>> from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
+      >>> from generativeaikit.interpretability import ioi_prompts, logit_difference, patch_heads
+      >>> from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
       >>> model, prompts = unpack(checkpoint("ioi"), "model"), ioi_prompts(200, seed=7)
       >>> def metric(logits):
       ...     return logit_difference(logits, prompts.io, prompts.s)
@@ -156,9 +156,9 @@ frequency, and with the five strongest. How many frequencies does the algorithm 
 
    .. doctest::
 
-      >>> from llmkit.interpretability import (
+      >>> from generativeaikit.interpretability import (
       ...     key_frequencies, logit_table, restricted_logits, table_loss)
-      >>> from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
+      >>> from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
       >>> model = unpack(checkpoint("grokking"), "model")
       >>> table, embedding = logit_table(model), model.embed.weight.data
       >>> for n in (1, 3, 5):
@@ -172,7 +172,7 @@ frequency, and with the five strongest. How many frequencies does the algorithm 
 -------------------------------------
 
 From :doc:`/api/gallery/interpretability/features/plot_13_superposition`.
-Train a fresh :func:`~llmkit.interpretability.train_toy_model` of 5 features in
+Train a fresh :func:`~generativeaikit.interpretability.train_toy_model` of 5 features in
 2 dimensions at sparsity 0.9 for 1000 steps. Does it already find the pentagon?
 
 .. dropdown:: Solution
@@ -183,7 +183,7 @@ Train a fresh :func:`~llmkit.interpretability.train_toy_model` of 5 features in
    .. doctest::
 
       >>> import numpy as np
-      >>> from llmkit.interpretability import feature_dimensionality, train_toy_model
+      >>> from generativeaikit.interpretability import feature_dimensionality, train_toy_model
       >>> toy = train_toy_model(5, 2, 0.9, importance_decay=1.0, steps=1000)
       >>> D = feature_dimensionality(toy.W.data)
       >>> bool(np.allclose(D, 0.4, atol=0.015))
@@ -206,8 +206,8 @@ does each recover with cosine above 0.95?
    .. doctest::
 
       >>> import numpy as np
-      >>> from llmkit.interpretability import max_cosine, sparse_features, train_dictionary
-      >>> from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
+      >>> from generativeaikit.interpretability import max_cosine, sparse_features, train_dictionary
+      >>> from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
       >>> W = unpack(checkpoint("superposition"), "wide").W.data
       >>> true = W[np.linalg.norm(W, axis=1) > 0.5]
       >>> h = sparse_features(4000, 20, 0.9, seed=1) @ W
@@ -233,8 +233,8 @@ of the total, and count them. How many of the graph's nodes does the explanation
    .. doctest::
 
       >>> import numpy as np
-      >>> from llmkit.interpretability import attribution_graph, facts, graph_influence
-      >>> from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
+      >>> from generativeaikit.interpretability import attribution_graph, facts, graph_influence
+      >>> from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
       >>> arrays, task = checkpoint("facts"), facts()
       >>> model = unpack(arrays, "model")
       >>> transcoders = [unpack(arrays, f"tc{i}") for i in range(2)]

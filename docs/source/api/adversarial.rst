@@ -1,113 +1,113 @@
-llmkit.adversarial
-==================
+generativeaikit.adversarial
+===========================
 
 .. include:: /_generated/nav/adversarial.rst
 
-.. automodule:: llmkit.adversarial
+.. automodule:: generativeaikit.adversarial
    :no-members:
 
 Every public name in ``core.base``, ``systems`` and ``utils`` is re-exported as
-``llmkit.adversarial.<name>``; for example ``llmkit.adversarial.train_gan`` is
-:func:`llmkit.adversarial.systems.gan.train_gan`, the training loop that every
+``generativeaikit.adversarial.<name>``; for example ``generativeaikit.adversarial.train_gan`` is
+:func:`generativeaikit.adversarial.systems.gan.train_gan`, the training loop that every
 2D and image GAN in the gallery shares. Runs return frozen results such as
-:class:`~llmkit.adversarial.core.base.GANResult`, and mode coverage on the 2D
-mixtures is a :class:`~llmkit.adversarial.core.base.ModeCoverage`. Plots live in
-:mod:`llmkit.adversarial.visualizers.plots`, which ``import llmkit`` does not
+:class:`~generativeaikit.adversarial.core.base.GANResult`, and mode coverage on the 2D
+mixtures is a :class:`~generativeaikit.adversarial.core.base.ModeCoverage`. Plots live in
+:mod:`generativeaikit.adversarial.visualizers.plots`, which ``import generativeaikit`` does not
 load. The history behind each module is in
 :doc:`/history/adversarial_breakthroughs`.
 
 Core types
 ----------
 
-.. automodule:: llmkit.adversarial.core.base
+.. automodule:: generativeaikit.adversarial.core.base
    :members:
 
 Predictability minimization
 ---------------------------
 
-.. automodule:: llmkit.adversarial.systems.predictability
+.. automodule:: generativeaikit.adversarial.systems.predictability
    :members:
 
 The GAN game, conditioning and training
 ---------------------------------------
 
-.. automodule:: llmkit.adversarial.systems.gan
+.. automodule:: generativeaikit.adversarial.systems.gan
    :members:
 
 Adversarial losses
 ------------------
 
-.. automodule:: llmkit.adversarial.systems.losses
+.. automodule:: generativeaikit.adversarial.systems.losses
    :members:
 
 f-divergences and the Wasserstein distance
 ------------------------------------------
 
-.. automodule:: llmkit.adversarial.systems.divergences
+.. automodule:: generativeaikit.adversarial.systems.divergences
    :members:
 
 Generators, critics, penalties and spectral normalization
 ---------------------------------------------------------
 
-.. automodule:: llmkit.adversarial.systems.networks
+.. automodule:: generativeaikit.adversarial.systems.networks
    :members:
 
 Feature matching and minibatch discrimination
 ---------------------------------------------
 
-.. automodule:: llmkit.adversarial.systems.feature_matching
+.. automodule:: generativeaikit.adversarial.systems.feature_matching
    :members:
 
 Unrolled GANs
 -------------
 
-.. automodule:: llmkit.adversarial.systems.unrolled
+.. automodule:: generativeaikit.adversarial.systems.unrolled
    :members:
 
 Two-player games: Dirac-GAN and TTUR
 ------------------------------------
 
-.. automodule:: llmkit.adversarial.systems.games
+.. automodule:: generativeaikit.adversarial.systems.games
    :members:
 
 pix2pix and CycleGAN
 --------------------
 
-.. automodule:: llmkit.adversarial.systems.translation
+.. automodule:: generativeaikit.adversarial.systems.translation
    :members:
 
 Progressive growing
 -------------------
 
-.. automodule:: llmkit.adversarial.systems.progressive
+.. automodule:: generativeaikit.adversarial.systems.progressive
    :members:
 
 Style-based generators
 ----------------------
 
-.. automodule:: llmkit.adversarial.systems.stylegan
+.. automodule:: generativeaikit.adversarial.systems.stylegan
    :members:
 
 Truncation
 ----------
 
-.. automodule:: llmkit.adversarial.systems.truncation
+.. automodule:: generativeaikit.adversarial.systems.truncation
    :members:
 
 VQGAN
 -----
 
-.. automodule:: llmkit.adversarial.systems.vqgan
+.. automodule:: generativeaikit.adversarial.systems.vqgan
    :members:
 
 Utilities: mixtures, mode coverage and synthetic codes
 ------------------------------------------------------
 
-.. automodule:: llmkit.adversarial.utils
+.. automodule:: generativeaikit.adversarial.utils
    :members:
 
 Visualizers
 -----------
 
-.. automodule:: llmkit.adversarial.visualizers.plots
+.. automodule:: generativeaikit.adversarial.visualizers.plots
    :members:

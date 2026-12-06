@@ -24,13 +24,13 @@ reports that rather than claiming the result for images.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets, flows
-from llmkit.flows.visualizers import plots
+from generativeaikit import datasets, flows
+from generativeaikit.flows.visualizers import plots
 
 # %%
 # An independent check
 # --------------------
-# The histogram of :func:`~llmkit.flows.sample_times` against the density above.
+# The histogram of :func:`~generativeaikit.flows.sample_times` against the density above.
 
 t = flows.sample_times(200_000, "logit_normal", seed=0)
 hist, edges = np.histogram(t, bins=20, range=(0.0, 1.0), density=True)

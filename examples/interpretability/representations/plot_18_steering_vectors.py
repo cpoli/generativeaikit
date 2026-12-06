@@ -25,8 +25,8 @@ the indirect object's name: name 0 against name 1.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.interpretability import (
+from generativeaikit import neural as nn
+from generativeaikit.interpretability import (
     add_vector_hook,
     hooks,
     ioi_prompts,
@@ -35,8 +35,8 @@ from llmkit.interpretability import (
     run_with_cache,
     steering_vector,
 )
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.visualizers import plot_curves
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.visualizers import plot_curves
 
 model = unpack(checkpoint("ioi"), "model")
 p = ioi_prompts(400, seed=3)

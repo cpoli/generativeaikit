@@ -25,11 +25,11 @@ secret is random, so its second half can only come from memory:
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit import pretraining as pt
-from llmkit.pretraining.utils import shakespeare_ids, windows
-from llmkit.pretraining.visualizers import plot_extraction
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit import pretraining as pt
+from generativeaikit.pretraining.utils import shakespeare_ids, windows
+from generativeaikit.pretraining.visualizers import plot_extraction
 
 T, STEPS, PER = 32, 1000, 4
 COPIES = (1, 2, 4, 8, 16, 32, 64)

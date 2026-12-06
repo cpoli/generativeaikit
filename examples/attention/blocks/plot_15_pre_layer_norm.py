@@ -25,9 +25,15 @@ import functools
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.attention import TransformerLM, layer_grad_norms, task_accuracy, task_batch, task_loss
-from llmkit.attention.visualizers import plot_bars, plot_curves
+from generativeaikit import neural as nn
+from generativeaikit.attention import (
+    TransformerLM,
+    layer_grad_norms,
+    task_accuracy,
+    task_batch,
+    task_loss,
+)
+from generativeaikit.attention.visualizers import plot_bars, plot_curves
 
 # %%
 # Gradients at initialization

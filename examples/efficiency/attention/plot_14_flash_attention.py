@@ -31,8 +31,8 @@ import time
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import efficiency as ef
-from llmkit.efficiency.visualizers import plots
+from generativeaikit import efficiency as ef
+from generativeaikit.efficiency.visualizers import plots
 
 rng = np.random.default_rng(0)
 q, k, v = rng.normal(size=(3, 4, 256, 16))  # 4 heads, N = 256, d = 16

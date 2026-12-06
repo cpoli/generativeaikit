@@ -1,15 +1,15 @@
 name: Release
 
 # Push a tag vX.Y.Z to release. The tag must match
-# `llmkit.__version__` (the version is dynamic, read from
-# llmkit/__init__.py), CITATION.cff's `version`, and a
+# `generativeaikit.__version__` (the version is dynamic, read from
+# generativeaikit/__init__.py), CITATION.cff's `version`, and a
 # "## [X.Y.Z] - date" section in CHANGELOG.md. The workflow then publishes
 # to PyPI, creates the GitHub Release with that CHANGELOG section as its
 # notes, and deploys the docs to gh-pages.
 #
 # One-time setup on the services:
-# - PyPI: project llmkit -> Publishing -> add a GitHub trusted
-#   publisher (owner cpoli, repository llmkit, workflow release.yml,
+# - PyPI: project generativeaikit -> Publishing -> add a GitHub trusted
+#   publisher (owner cpoli, repository generativeaikit, workflow release.yml,
 #   environment pypi). No API token is stored in the repository.
 # - GitHub: the environment "pypi" in the repository settings.
 # - Zenodo: enable the repository at zenodo.org/account/settings/github;
@@ -32,12 +32,12 @@ jobs:
       - run: python -m build
       - run: twine check --strict dist/*
       # The built file names carry the version setuptools read from
-      # llmkit.__version__.
+      # generativeaikit.__version__.
       - name: Tag matches package version
         run: |
           version=${GITHUB_REF_NAME#v}
-          test -f "dist/llmkit-$version.tar.gz"
-          test -f "dist/llmkit-$version-py3-none-any.whl"
+          test -f "dist/generativeaikit-$version.tar.gz"
+          test -f "dist/generativeaikit-$version-py3-none-any.whl"
       - name: Tag matches CITATION.cff
         run: |
           grep -qx "version: ${GITHUB_REF_NAME#v}" CITATION.cff
@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/llmkit/
+      url: https://pypi.org/project/generativeaikit/
     permissions:
       id-token: write
     steps:
@@ -92,7 +92,7 @@ jobs:
       - run: >-
           gh release create "$GITHUB_REF_NAME" dist/*
           --repo "$GITHUB_REPOSITORY"
-          --title "llmkit ${GITHUB_REF_NAME#v}"
+          --title "generativeaikit ${GITHUB_REF_NAME#v}"
           --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}

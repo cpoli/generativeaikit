@@ -19,11 +19,11 @@ long. :math:`k_1 \approx 1.2` and :math:`b = 0.75` are the usual defaults.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tools.utils import known_item_queries, shakespeare_passages
-from llmkit.tools.visualizers import plots
+import generativeaikit
+from generativeaikit.tools.utils import known_item_queries, shakespeare_passages
+from generativeaikit.tools.visualizers import plots
 
-tl = llmkit.tools
+tl = generativeaikit.tools
 
 # %%
 # BM25 against the TF-IDF family

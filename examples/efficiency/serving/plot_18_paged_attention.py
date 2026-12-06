@@ -24,8 +24,8 @@ request trace; nothing is served.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import efficiency as ef
-from llmkit.efficiency.visualizers import plots
+from generativeaikit import efficiency as ef
+from generativeaikit.efficiency.visualizers import plots
 
 # Two arrivals per step: more than the pool can hold, so memory sets the batch.
 trace = ef.request_trace(200, seed=0, rate=2.0, prompt=(8, 64), output=(8, 128))
@@ -64,7 +64,7 @@ assert all(a < b for a, b in zip(waste[:-1], waste[1:], strict=True))
 # An independent check
 # --------------------
 # Interleave five sequences of random lengths in one pool, writing each token's
-# key and value where :class:`~llmkit.efficiency.BlockAllocator` says, and fork
+# key and value where :class:`~generativeaikit.efficiency.BlockAllocator` says, and fork
 # one sequence (parallel sampling shares its prompt blocks, copy-on-write).
 # Attention through the block tables equals attention over the contiguous keys,
 # and the fork costs no new block until the child writes.

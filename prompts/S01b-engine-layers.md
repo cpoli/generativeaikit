@@ -1,7 +1,7 @@
 # S01b: engine layers, training and `TinyGPT` (`neural`, part 2 of 3)
 
 You need S01a to be finished. Read `CLAUDE.md`, then
-`grep -E '^\| D(4|6) ' PLAN.md`, the S01a progress note, and `llmkit/neural/__init__.py`
+`grep -E '^\| D(4|6) ' PLAN.md`, the S01a progress note, and `generativeaikit/neural/__init__.py`
 plus the docstrings of `Tensor` and `gradcheck`. Do not re-read S01a's tests.
 
 ## Build (test first, gradcheck everything that has parameters)
@@ -37,5 +37,5 @@ opening the source.
 
 ## Done means
 
-100% coverage, plus ruff, mypy and doctests on `llmkit/neural` (see `_domain.md`). Add a
+100% coverage, plus ruff, mypy and doctests on `generativeaikit/neural` (see `_domain.md`). Add a
 progress note. Reply in at most 5 lines.

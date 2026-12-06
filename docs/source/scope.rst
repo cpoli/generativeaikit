@@ -1,7 +1,7 @@
 Scope and model boundaries
 ==========================
 
-llmkit teaches how language models and generative models work by building
+generativeaikit teaches how language models and generative models work by building
 **tiny** ones from scratch. These boundaries hold for every subpackage, and a
 change that would cross one is out of scope.
 

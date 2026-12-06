@@ -13,7 +13,7 @@ images are decoded from sampled codes:
     p_\theta(c) = \prod_{i=1}^{L} p_\theta(c_i \mid c_{<i}),
 
 with the top code first in the sequence. Here the prior is a two-layer
-:class:`~llmkit.neural.TinyGPT` over five codes per digit (one top, four bottom), and its
+:class:`~generativeaikit.neural.TinyGPT` over five codes per digit (one top, four bottom), and its
 cross-entropy is compared with the entropy of the code sequences it was fitted to.
 """
 
@@ -21,9 +21,9 @@ cross-entropy is compared with the entropy of the code sequences it was fitted t
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import autoencoders as ae
-from llmkit.autoencoders.visualizers import plot_codebook_usage, plot_image_grid
-from llmkit.datasets import digits
+from generativeaikit import autoencoders as ae
+from generativeaikit.autoencoders.visualizers import plot_codebook_usage, plot_image_grid
+from generativeaikit.datasets import digits
 
 # %%
 # Two levels of codes

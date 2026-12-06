@@ -1,5 +1,5 @@
-Exercises: llmkit.reasoning
-===========================
+Exercises: generativeaikit.reasoning
+====================================
 
 .. include:: /_generated/nav/reasoning.rst
 
@@ -12,7 +12,7 @@ The solutions share this setup:
 
 .. doctest::
 
-   >>> R = llmkit.reasoning
+   >>> R = generativeaikit.reasoning
    >>> scratch = R.load_model("scratch")
    >>> mixed = R.load_model("mixed")
 
@@ -174,7 +174,7 @@ judged correct?
       >>> out[0], problems[0]
       ('[7+0+0=7,6+1+0=7]120.', '67+10=')
       >>> good = [R.scratchpad_steps(o) == R.true_steps(q) for o, q in zip(out, problems)]
-      >>> wrong = [not llmkit.datasets.verify(o, q) for o, q in zip(out, problems)]
+      >>> wrong = [not generativeaikit.datasets.verify(o, q) for o, q in zip(out, problems)]
       >>> sum(g and w for g, w in zip(good, wrong)), round(float(np.mean(good)), 3)
       (145, 0.483)
 

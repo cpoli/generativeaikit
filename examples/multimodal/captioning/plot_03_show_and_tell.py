@@ -12,8 +12,8 @@ attribute.
 # %%
 import matplotlib.pyplot as plt
 
-from llmkit.multimodal import ShowAndTell, attribute_scores, image_text, train_captioner
-from llmkit.multimodal.visualizers.plots import plot_attribute_scores, plot_image_grid
+from generativeaikit.multimodal import ShowAndTell, attribute_scores, image_text, train_captioner
+from generativeaikit.multimodal.visualizers.plots import plot_attribute_scores, plot_image_grid
 
 data = image_text(2000, seed=0)
 test = image_text(300, seed=1)

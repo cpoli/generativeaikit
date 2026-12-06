@@ -1,5 +1,5 @@
-Exercises: llmkit.multimodal
-============================
+Exercises: generativeaikit.multimodal
+=====================================
 
 .. include:: /_generated/nav/multimodal.rst
 
@@ -10,10 +10,10 @@ documentation build, so its code is known to work. The problems follow the order
 
 .. testsetup:: *
 
-   from llmkit import datasets as ds
-   from llmkit import neural as nn
+   from generativeaikit import datasets as ds
+   from generativeaikit import neural as nn
 
-   mm = llmkit.multimodal
+   mm = generativeaikit.multimodal
 
 1. DeViSE: one-hot word vectors
 -------------------------------

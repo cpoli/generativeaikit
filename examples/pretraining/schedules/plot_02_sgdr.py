@@ -25,10 +25,10 @@ and compare held-out loss at the end of each cycle.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit import pretraining as pt
-from llmkit.pretraining.utils import shakespeare_ids, windows
-from llmkit.pretraining.visualizers import plot_curves
+from generativeaikit import neural as nn
+from generativeaikit import pretraining as pt
+from generativeaikit.pretraining.utils import shakespeare_ids, windows
+from generativeaikit.pretraining.visualizers import plot_curves
 
 T, LR, STEPS, BATCH = 32, 1e-2, 700, 4
 ends = [99, 299, 699]  # the last step of each cycle

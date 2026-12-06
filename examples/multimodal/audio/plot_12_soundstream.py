@@ -14,9 +14,9 @@ the audio tokens that later audio language models predict.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets as ds
-from llmkit.multimodal import fit_rvq, frames, rvq_decode, rvq_encode, snr_db
-from llmkit.multimodal.visualizers.plots import plot_waveforms
+from generativeaikit import datasets as ds
+from generativeaikit.multimodal import fit_rvq, frames, rvq_decode, rvq_encode, snr_db
+from generativeaikit.multimodal.visualizers.plots import plot_waveforms
 
 sr, size = 8000, 16
 rng = np.random.default_rng(0)

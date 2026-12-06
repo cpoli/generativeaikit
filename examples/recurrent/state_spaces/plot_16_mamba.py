@@ -22,10 +22,10 @@ Check the scan, then build a selective latch that ignores noise.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.recurrent.visualizers import plots
+import generativeaikit
+from generativeaikit.recurrent.visualizers import plots
 
-rc = llmkit.recurrent
+rc = generativeaikit.recurrent
 
 # %%
 # The parallel scan
@@ -92,7 +92,7 @@ plt.show()
 # Exercise
 # --------
 # Show that a selective scan whose :math:`\Delta, B, C` do not depend on the step is
-# a convolution: compare it with :func:`~llmkit.recurrent.ssm_convolution` and the
+# a convolution: compare it with :func:`~generativeaikit.recurrent.ssm_convolution` and the
 # kernel :math:`C \bar A^j \bar B`.
 #
 # A worked solution is in :doc:`/exercises/recurrent`.

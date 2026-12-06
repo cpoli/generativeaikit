@@ -25,7 +25,7 @@ training length.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.attention import (
+from generativeaikit.attention import (
     alibi_slopes,
     fit_task,
     loss_by_position,
@@ -33,7 +33,7 @@ from llmkit.attention import (
     task_accuracy,
     task_batch,
 )
-from llmkit.attention.visualizers import plot_curves, plot_position_loss
+from generativeaikit.attention.visualizers import plot_curves, plot_position_loss
 
 # %%
 # The slopes

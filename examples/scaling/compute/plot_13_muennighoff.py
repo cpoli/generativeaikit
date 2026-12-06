@@ -22,10 +22,10 @@ that :math:`L(D')` matches the repeated runs. The ``data`` checkpoint holds a
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.scaling.visualizers import plots
+import generativeaikit
+from generativeaikit.scaling.visualizers import plots
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 t = sc.checkpoint_table("data")
 unique, D, L = t["unique"], t["tokens"], t["loss"]
 U = unique

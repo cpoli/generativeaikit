@@ -1,116 +1,116 @@
-llmkit.recurrent
-================
+generativeaikit.recurrent
+=========================
 
 .. include:: /_generated/nav/recurrent.rst
 
-.. automodule:: llmkit.recurrent
+.. automodule:: generativeaikit.recurrent
    :no-members:
 
 Recurrent networks and the linear-time sequence models that followed them: Hopfield
 memories classical and modern, Elman networks with hand-written backpropagation
 through time, gradient-flow diagnostics, LSTM, GRU and encoder-decoder models built on
-:mod:`llmkit.neural`, and NumPy linear memories (linear attention, the delta rule and
+:mod:`generativeaikit.neural`, and NumPy linear memories (linear attention, the delta rule and
 DeltaNet, RWKV, retention, S4, Mamba, Mamba-2, Titans and exact flow linear
 attention), each with a recurrent form and a parallel or chunked form that give the
 same numbers. Every name below except the tasks and plots is also available directly
-from ``llmkit.recurrent``. Plotting helpers live in
-:mod:`llmkit.recurrent.visualizers`, which ``import llmkit`` does not load.
+from ``generativeaikit.recurrent``. Plotting helpers live in
+:mod:`generativeaikit.recurrent.visualizers`, which ``import generativeaikit`` does not load.
 
 Results
 -------
 
-.. automodule:: llmkit.recurrent.core.base
+.. automodule:: generativeaikit.recurrent.core.base
    :members:
 
 Hopfield memories
 -----------------
 
-.. automodule:: llmkit.recurrent.systems.hopfield
+.. automodule:: generativeaikit.recurrent.systems.hopfield
    :members:
 
 Recurrent networks
 ------------------
 
-.. automodule:: llmkit.recurrent.systems.rnn
+.. automodule:: generativeaikit.recurrent.systems.rnn
    :members:
 
 Backpropagation through time
 ----------------------------
 
-.. automodule:: llmkit.recurrent.systems.through_time
+.. automodule:: generativeaikit.recurrent.systems.through_time
    :members:
 
 Gradient flow
 -------------
 
-.. automodule:: llmkit.recurrent.systems.gradient_flow
+.. automodule:: generativeaikit.recurrent.systems.gradient_flow
    :members:
 
 Linear attention and fast weights
 ---------------------------------
 
-.. automodule:: llmkit.recurrent.systems.linear_attention
+.. automodule:: generativeaikit.recurrent.systems.linear_attention
    :members:
 
 Delta rule, DeltaNet and EFLA
 -----------------------------
 
-.. automodule:: llmkit.recurrent.systems.delta
+.. automodule:: generativeaikit.recurrent.systems.delta
    :members:
 
 RWKV
 ----
 
-.. automodule:: llmkit.recurrent.systems.rwkv
+.. automodule:: generativeaikit.recurrent.systems.rwkv
    :members:
 
 Retention
 ---------
 
-.. automodule:: llmkit.recurrent.systems.retention
+.. automodule:: generativeaikit.recurrent.systems.retention
    :members:
 
 Structured state spaces
 -----------------------
 
-.. automodule:: llmkit.recurrent.systems.ssm
+.. automodule:: generativeaikit.recurrent.systems.ssm
    :members:
 
 Selective scan
 --------------
 
-.. automodule:: llmkit.recurrent.systems.mamba
+.. automodule:: generativeaikit.recurrent.systems.mamba
    :members:
 
 State space duality
 -------------------
 
-.. automodule:: llmkit.recurrent.systems.ssd
+.. automodule:: generativeaikit.recurrent.systems.ssd
    :members:
 
 Titans
 ------
 
-.. automodule:: llmkit.recurrent.systems.titans
+.. automodule:: generativeaikit.recurrent.systems.titans
    :members:
 
 Associative recall and induction
 --------------------------------
 
-.. automodule:: llmkit.recurrent.systems.recall
+.. automodule:: generativeaikit.recurrent.systems.recall
    :members:
 
 Tasks
 -----
 
-.. automodule:: llmkit.recurrent.utils.tasks
+.. automodule:: generativeaikit.recurrent.utils.tasks
    :members:
 
 Plots
 -----
 
-.. automodule:: llmkit.recurrent.visualizers
+.. automodule:: generativeaikit.recurrent.visualizers
    :no-members:
 
-.. automodule:: llmkit.recurrent.visualizers.plots
+.. automodule:: generativeaikit.recurrent.visualizers.plots
    :members:

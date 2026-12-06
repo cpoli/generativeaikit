@@ -21,12 +21,12 @@ and measure perplexity on the held-out plays.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
-train = llmkit.datasets.shakespeare("train")
-val = llmkit.datasets.shakespeare("val")[:20000]
+ev = generativeaikit.evaluation
+train = generativeaikit.datasets.shakespeare("train")
+val = generativeaikit.datasets.shakespeare("val")[:20000]
 vocab = "".join(sorted(set(train + val)))
 
 # %%

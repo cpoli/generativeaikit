@@ -13,14 +13,14 @@ that were never paired in training.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.multimodal import (
+from generativeaikit.multimodal import (
     DualEncoder,
     image_text,
     normalize,
     retrieval_accuracy,
     train_dual_encoder,
 )
-from llmkit.multimodal.visualizers.plots import plot_curves, plot_similarity
+from generativeaikit.multimodal.visualizers.plots import plot_curves, plot_similarity
 
 data = image_text(1500, seed=0)
 test = image_text(600, seed=1)

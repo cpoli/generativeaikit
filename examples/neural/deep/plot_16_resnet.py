@@ -19,9 +19,9 @@ networks of hundreds of layers train where plain stacks of a few dozen fail.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit.neural.systems.history import layer_gradient_norms
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit.neural.systems.history import layer_gradient_norms
 
 # %%
 # The depth sweep with and without skip connections

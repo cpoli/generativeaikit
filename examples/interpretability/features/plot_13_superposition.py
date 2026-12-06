@@ -26,9 +26,9 @@ sparsities 0 to 0.99, plus one of 20 features of decaying importance in 5 dimens
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.interpretability import feature_dimensionality
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.visualizers import plot_bars, plot_feature_geometry
+from generativeaikit.interpretability import feature_dimensionality
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.visualizers import plot_bars, plot_feature_geometry
 
 arrays = checkpoint("superposition")
 sparsity = arrays["sparsity"]
@@ -92,7 +92,7 @@ plt.show()
 # %%
 # Exercise
 # --------
-# Train a fresh :func:`~llmkit.interpretability.train_toy_model` of 5 features in
+# Train a fresh :func:`~generativeaikit.interpretability.train_toy_model` of 5 features in
 # 2 dimensions at sparsity 0.9 for 1000 steps. Does it already find the pentagon?
 #
 # A worked solution is in :doc:`/exercises/interpretability`.

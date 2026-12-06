@@ -1,9 +1,9 @@
-llmkit: Learn How Language Models Work in NumPy
-===============================================
+generativeaikit: Learn How Language Models Work in NumPy
+========================================================
 
 .. include:: /_generated/vars.rst
 
-**llmkit** is a teaching toolkit for language models and generative AI,
+**generativeaikit** is a teaching toolkit for language models and generative AI,
 spanning |num_subpackages| subpackages -- from n-grams and tokenizers to
 attention, diffusion, scaling laws, alignment, reasoning and interpretability --
 under one small, typed API. Every model is written from scratch in NumPy, on a
@@ -30,17 +30,17 @@ Install
 
 .. code-block:: bash
 
-   pip install llmkit            # NumPy only
-   pip install "llmkit[plot]"    # adds Matplotlib for the visualizers
+   pip install generativeaikit            # NumPy only
+   pip install "generativeaikit[plot]"    # adds Matplotlib for the visualizers
 
-``import llmkit`` loads NumPy and never Matplotlib. :doc:`/scope` states the
+``import generativeaikit`` loads NumPy and never Matplotlib. :doc:`/scope` states the
 model boundaries, and :doc:`/contributing` covers development.
 
 .. code-block:: python
 
-   import llmkit
+   import generativeaikit
 
-   text = llmkit.datasets.shakespeare("train")
+   text = generativeaikit.datasets.shakespeare("train")
 
 .. toctree::
    :maxdepth: 2

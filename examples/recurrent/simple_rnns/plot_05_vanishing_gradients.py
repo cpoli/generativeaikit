@@ -23,12 +23,12 @@ Jacobian products directly.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit import neural as nn
-from llmkit.recurrent.utils.tasks import latch_task
-from llmkit.recurrent.visualizers import plots
+import generativeaikit
+from generativeaikit import neural as nn
+from generativeaikit.recurrent.utils.tasks import latch_task
+from generativeaikit.recurrent.visualizers import plots
 
-rc = llmkit.recurrent
+rc = generativeaikit.recurrent
 
 # %%
 # The latch task

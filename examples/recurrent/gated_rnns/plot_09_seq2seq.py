@@ -21,12 +21,12 @@ Train an LSTM encoder-decoder to copy a sequence, with and without source revers
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit import datasets as ds
-from llmkit import neural as nn
-from llmkit.recurrent.visualizers import plots
+import generativeaikit
+from generativeaikit import datasets as ds
+from generativeaikit import neural as nn
+from generativeaikit.recurrent.visualizers import plots
 
-rc = llmkit.recurrent
+rc = generativeaikit.recurrent
 
 L, V = 8, 8
 tokens = ds.sequence_task("copy", 4, L, V, seed=0).tokens

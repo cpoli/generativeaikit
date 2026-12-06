@@ -15,7 +15,7 @@ define a velocity instead of a map. A sample moves along
    \frac{\partial f_\theta}{\partial x}\, dt .
 
 Any field gives an invertible flow (run the ODE backwards), so the network needs
-no coupling or masking. :class:`~llmkit.flows.CNF` integrates both equations with
+no coupling or masking. :class:`~generativeaikit.flows.CNF` integrates both equations with
 fixed-step RK4 and trains by **direct backpropagation through the solver**, not
 the adjoint method: eight steps on 2D data keep the tape small, and the
 gradients are exact for the discretized flow. The trace here is exact, one
@@ -26,9 +26,9 @@ Jacobian column per dimension.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets, flows
-from llmkit import neural as nn
-from llmkit.flows.visualizers import plots
+from generativeaikit import datasets, flows
+from generativeaikit import neural as nn
+from generativeaikit.flows.visualizers import plots
 
 x = datasets.moons(1000, seed=0).x
 x = (x - x.mean(0)) / x.std(0)

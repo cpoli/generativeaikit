@@ -42,7 +42,7 @@ jobs:
           cache: pip
       - run: pip install -e ".[test]"
       # 100% statement and branch coverage is enforced by pyproject.toml.
-      - run: MPLBACKEND=Agg pytest -q --cov=llmkit --cov-branch --cov-report=term-missing --cov-report=xml
+      - run: MPLBACKEND=Agg pytest -q --cov=generativeaikit --cov-branch --cov-report=term-missing --cov-report=xml
       - name: Upload coverage to Codecov
         if: always() && (matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12')
         uses: codecov/codecov-action@v7
@@ -50,7 +50,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage.xml
           fail_ci_if_error: false
-      - run: MPLBACKEND=Agg pytest --doctest-modules llmkit --ignore-glob="*/tests/*" -q
+      - run: MPLBACKEND=Agg pytest --doctest-modules generativeaikit --ignore-glob="*/tests/*" -q
 
   package:
     name: Build and check distributions
@@ -70,7 +70,7 @@ jobs:
           python -m venv /tmp/wheel-test
           /tmp/wheel-test/bin/python -m pip install dist/*.whl
           cd /tmp
-          /tmp/wheel-test/bin/python -c "import sys, llmkit; assert len(llmkit.datasets.shakespeare('val')) > 50_000; assert 'matplotlib' not in sys.modules"
+          /tmp/wheel-test/bin/python -c "import sys, generativeaikit; assert len(generativeaikit.datasets.shakespeare('val')) > 50_000; assert 'matplotlib' not in sys.modules"
 
   typecheck:
     name: Type check (mypy)

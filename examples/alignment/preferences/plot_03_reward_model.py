@@ -13,7 +13,7 @@ differences into the probability of each label:
    \log \sigma\big(r_\phi(x, y_w) - r_\phi(x, y_l)\big).
 
 Here the behaviours are the SFT policy's answers to three-digit sums, the person is the
-simulated human of :func:`~llmkit.alignment.simulated_human`, and the reward model is the
+simulated human of :func:`~generativeaikit.alignment.simulated_human`, and the reward model is the
 SFT transformer with a scalar head on its last response token.
 """
 
@@ -21,9 +21,9 @@ SFT transformer with a scalar head on its last response token.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
+import generativeaikit
 
-al = llmkit.alignment
+al = generativeaikit.alignment
 
 sft = al.load_policy("sft")
 held = al.collect_preferences(sft, al.addition_prompts(512, seed=99), seed=3)

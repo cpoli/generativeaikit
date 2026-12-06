@@ -21,10 +21,10 @@ alone.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.scaling.visualizers import plots
+import generativeaikit
+from generativeaikit.scaling.visualizers import plots
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 cells = np.array([16, 32, 64, 128, 256, 512])
 runs = {d: sc.piecewise_linear_scaling(d, cells, n_train=20000, seed=0) for d in (2, 3, 4)}
 estimated = {d: sc.two_nn_dimension(sc.manifold_data(3000, d, seed=1)[1]) for d in runs}

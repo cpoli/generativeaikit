@@ -18,11 +18,11 @@ in every row and can only guess which map is wanted.
 # %%
 import matplotlib.pyplot as plt
 
-import llmkit
-from llmkit import neural as nn
-from llmkit.alignment.visualizers import plots
+import generativeaikit
+from generativeaikit import neural as nn
+from generativeaikit.alignment.visualizers import plots
 
-al = llmkit.alignment
+al = generativeaikit.alignment
 
 # %%
 # Instructed and uninstructed training

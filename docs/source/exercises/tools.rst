@@ -1,5 +1,5 @@
-Exercises: llmkit.tools
-=======================
+Exercises: generativeaikit.tools
+================================
 
 .. include:: /_generated/nav/tools.rst
 
@@ -10,7 +10,7 @@ follow the order of :doc:`the history page </history/tools_breakthroughs>`.
 
 .. testsetup:: *
 
-   tl = llmkit.tools
+   tl = generativeaikit.tools
 
 1. TF-IDF: a one-word query ignores its IDF
 -------------------------------------------
@@ -211,7 +211,7 @@ reaches perplexity 1 at :math:`\lambda = 1`. Why do causal keys make this exact?
 
    .. doctest::
 
-      >>> gpt = llmkit.neural.TinyGPT(12, 8, 1, 2, 8, seed=0)
+      >>> gpt = generativeaikit.neural.TinyGPT(12, 8, 1, 2, 8, seed=0)
       >>> ids = np.random.default_rng(1).integers(12, size=41)
       >>> ids[:40:8] = np.arange(5)  # every window opens with its own token
       >>> store = tl.build_datastore(gpt, ids, 8)
@@ -239,7 +239,7 @@ difference in terms of the loss.
 
    .. doctest::
 
-      >>> from llmkit.tools.utils import shakespeare_passages
+      >>> from generativeaikit.tools.utils import shakespeare_passages
       >>> pairs = tl.lexical_gap_pairs(
       ...     shakespeare_passages(), 1200, replace=1.0, max_vocab=200, seed=0
       ... )
@@ -326,7 +326,7 @@ neighbour, and bin the per-chunk perplexity gain by that overlap, as the paper d
 
    .. doctest::
 
-      >>> from llmkit.tools.utils import shakespeare_ids
+      >>> from generativeaikit.tools.utils import shakespeare_ids
       >>> _, train_ids, val_ids = shakespeare_ids()
       >>> index = tl.build_chunk_index(train_ids[:200_000], 16)
       >>> chunks = val_ids[:4800].reshape(-1, 16)

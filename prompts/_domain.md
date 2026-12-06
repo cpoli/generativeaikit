@@ -1,6 +1,6 @@
 # Shared instructions for domain sessions
 
-You are building one domain subpackage of llmkit. The brief that sent you here names
+You are building one domain subpackage of generativeaikit. The brief that sent you here names
 the domain `<name>`, its session id, and anything specific to it.
 
 ## Read only this
@@ -27,7 +27,7 @@ Work one breakthrough family at a time, test first:
 1. Choose at least 15 entries from your candidate list. Swap any candidate that cannot
    be done faithfully within D6, and say why in the progress note.
 2. For each `systems/` module: write the tests, then the code, then run
-   `pytest llmkit/<name>/tests -q`. Each test needs an independent check: a closed
+   `pytest generativeaikit/<name>/tests -q`. Each test needs an independent check: a closed
    form, a finite-difference gradient (`neural.gradcheck`), a published toy result,
    an invariant (for example: probabilities sum to 1, a sampler matches its target
    distribution, the KV cache output equals the full recompute, an inverse round-trips),
@@ -40,8 +40,8 @@ Work one breakthrough family at a time, test first:
    assertions, run in under 30 s, and stay at or below about 100k parameters and
    2k steps. Time every example with `time python <file>`. If one cannot fit the
    budget, write `scripts/checkpoints/<name>.py` to produce
-   `llmkit/_checkpoints/<name>_<slug>.npz` (at most 1 MB each), and have the example
-   load it with `llmkit._checkpoints.load`.
+   `generativeaikit/_checkpoints/<name>_<slug>.npz` (at most 1 MB each), and have the example
+   load it with `generativeaikit._checkpoints.load`.
 5. Write the history page, then the API page, then the exercise page (at least 6
    exercises with solutions in dropdowns).
 6. Verify the [check] entries: one targeted web search each, against the primary
@@ -53,11 +53,11 @@ Work one breakthrough family at a time, test first:
 All of these pass:
 
 ```bash
-ruff check llmkit/<name> examples/<name> && ruff format --check llmkit/<name> examples/<name>
-mypy llmkit/<name>
-pytest llmkit/<name> -q --cov=llmkit/<name> --cov-branch --cov-report=term-missing   # 100%
-pytest --doctest-modules llmkit/<name> --ignore-glob="*/tests/*"
-cd docs && LLMKIT_GALLERY=<name> MPLBACKEND=Agg make html   # your gallery only, no warnings
+ruff check generativeaikit/<name> examples/<name> && ruff format --check generativeaikit/<name> examples/<name>
+mypy generativeaikit/<name>
+pytest generativeaikit/<name> -q --cov=generativeaikit/<name> --cov-branch --cov-report=term-missing   # 100%
+pytest --doctest-modules generativeaikit/<name> --ignore-glob="*/tests/*"
+cd docs && GENERATIVEAIKIT_GALLERY=<name> MPLBACKEND=Agg make html   # your gallery only, no warnings
 ```
 
 Run the docs build once at the end, plus once more after you fix any warnings. Do not
@@ -66,8 +66,8 @@ parallel. Follow the TDD loop for code only, not for docs.
 
 ## Boundaries
 
-- Edit only `llmkit/<name>/`, `examples/<name>/`, `scripts/checkpoints/<name>.py`,
-  `llmkit/_checkpoints/<name>_*.npz`, and your three pages under `docs/source/`.
+- Edit only `generativeaikit/<name>/`, `examples/<name>/`, `scripts/checkpoints/<name>.py`,
+  `generativeaikit/_checkpoints/<name>_*.npz`, and your three pages under `docs/source/`.
 - If you must change a shared file (`docs/source/conf.py` aliases, `constants.py`,
   `_validation.py`), re-read it immediately before the edit and keep the edit to a few
   lines.

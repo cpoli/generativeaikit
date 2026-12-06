@@ -21,10 +21,10 @@ laws and compare exponents.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.scaling.visualizers import plots
+import generativeaikit
+from generativeaikit.scaling.visualizers import plots
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 t = sc.checkpoint_table("modalities")
 names = ("text", "image", "math")
 fits = {m: sc.fit_power_law(t[f"{m}_params"], t[f"{m}_loss"], irreducible=False) for m in names}

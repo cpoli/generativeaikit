@@ -25,9 +25,9 @@ held-out text afterwards: how much of the pretraining survived.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit import pretraining as pt
-from llmkit.pretraining.utils import shakespeare_ids, windows
+from generativeaikit import neural as nn
+from generativeaikit import pretraining as pt
+from generativeaikit.pretraining.utils import shakespeare_ids, windows
 
 T, D, LAYERS, HEADS, STEPS = 32, 32, 2, 4, 200
 
@@ -62,8 +62,8 @@ print(f"held-out LM loss after pretraining: {before:.3f}")
 # %%
 # The schedule and the per-layer rates
 # ------------------------------------
-# :func:`~llmkit.pretraining.systems.finetune.discriminative_optimizer` groups the head (with the
-# final norm), each block from the top down, and the embeddings.
+# :func:`~generativeaikit.pretraining.systems.finetune.discriminative_optimizer` groups the head
+# (with the final norm), each block from the top down, and the embeddings.
 
 probe = pt.discriminative_optimizer(pt.Classifier(lm, seed=0), 1e-2)
 print("per-group learning rates:", [f"{o.lr:.2e}" for o in probe.optimizers])

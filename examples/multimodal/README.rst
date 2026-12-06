@@ -1,5 +1,5 @@
-llmkit.multimodal
-=================
+generativeaikit.multimodal
+==========================
 
-Gallery examples for :mod:`llmkit.multimodal`, one per breakthrough on
+Gallery examples for :mod:`generativeaikit.multimodal`, one per breakthrough on
 :doc:`/history/multimodal_breakthroughs`.

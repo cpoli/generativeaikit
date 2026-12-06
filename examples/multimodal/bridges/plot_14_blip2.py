@@ -17,7 +17,7 @@ However many patches the image has, only :math:`m` tokens reach the LM. Here
 # %%
 import matplotlib.pyplot as plt
 
-from llmkit.multimodal import (
+from generativeaikit.multimodal import (
     BLIP2,
     ViT,
     attribute_scores,
@@ -27,8 +27,8 @@ from llmkit.multimodal import (
     train_bridge,
     train_vit,
 )
-from llmkit.multimodal.utils.lm import trainable
-from llmkit.multimodal.visualizers.plots import plot_attribute_scores, plot_image_grid
+from generativeaikit.multimodal.utils.lm import trainable
+from generativeaikit.multimodal.visualizers.plots import plot_attribute_scores, plot_image_grid
 
 data, test = image_text(1500, seed=0), image_text(300, seed=1)
 vit = ViT(patch=4, d_model=24, n_layers=1, n_heads=2, seed=0)

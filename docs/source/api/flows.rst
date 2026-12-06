@@ -1,112 +1,112 @@
-llmkit.flows
-============
+generativeaikit.flows
+=====================
 
 .. include:: /_generated/nav/flows.rst
 
-.. automodule:: llmkit.flows
+.. automodule:: generativeaikit.flows
    :no-members:
 
 Every public name in ``core.base``, ``systems`` and ``utils`` is re-exported as
-``llmkit.flows.<name>``; for example ``llmkit.flows.CNF`` is
-:class:`llmkit.flows.systems.continuous.CNF`. Every flow is a
-:class:`~llmkit.flows.core.base.Flow` with ``forward`` (data to base), ``inverse`` and
+``generativeaikit.flows.<name>``; for example ``generativeaikit.flows.CNF`` is
+:class:`generativeaikit.flows.systems.continuous.CNF`. Every flow is a
+:class:`~generativeaikit.flows.core.base.Flow` with ``forward`` (data to base), ``inverse`` and
 ``log_det``, and the tests compare each log-determinant with
-:func:`~llmkit.flows.utils.brute_force_log_det`. Continuous flows integrate with
+:func:`~generativeaikit.flows.utils.brute_force_log_det`. Continuous flows integrate with
 fixed-step RK4 and backpropagate directly through the solver; matching methods train a
-velocity field (usually a :class:`~llmkit.flows.systems.networks.TanhMLP`) by regression
-and sample it with :func:`~llmkit.flows.systems.matching.integrate`. Plots live in
-:mod:`llmkit.flows.visualizers.plots`, which ``import llmkit`` does not load. The history
+velocity field (usually a :class:`~generativeaikit.flows.systems.networks.TanhMLP`) by regression
+and sample it with :func:`~generativeaikit.flows.systems.matching.integrate`. Plots live in
+:mod:`generativeaikit.flows.visualizers.plots`, which ``import generativeaikit`` does not load. The history
 behind each module is in :doc:`/history/flows_breakthroughs`.
 
 Core types
 ----------
 
-.. automodule:: llmkit.flows.core.base
+.. automodule:: generativeaikit.flows.core.base
    :members:
 
 Gaussianization
 ---------------
 
-.. automodule:: llmkit.flows.systems.gaussianization
+.. automodule:: generativeaikit.flows.systems.gaussianization
    :members:
 
 Coupling layers
 ---------------
 
-.. automodule:: llmkit.flows.systems.coupling
+.. automodule:: generativeaikit.flows.systems.coupling
    :members:
 
 Glow layers
 -----------
 
-.. automodule:: llmkit.flows.systems.glow
+.. automodule:: generativeaikit.flows.systems.glow
    :members:
 
 Autoregressive flows
 --------------------
 
-.. automodule:: llmkit.flows.systems.autoregressive
+.. automodule:: generativeaikit.flows.systems.autoregressive
    :members:
 
 Spline flows
 ------------
 
-.. automodule:: llmkit.flows.systems.splines
+.. automodule:: generativeaikit.flows.systems.splines
    :members:
 
 Planar flows
 ------------
 
-.. automodule:: llmkit.flows.systems.planar
+.. automodule:: generativeaikit.flows.systems.planar
    :members:
 
 Continuous normalizing flows
 ----------------------------
 
-.. automodule:: llmkit.flows.systems.continuous
+.. automodule:: generativeaikit.flows.systems.continuous
    :members:
 
 Invertible residual networks
 ----------------------------
 
-.. automodule:: llmkit.flows.systems.iresnet
+.. automodule:: generativeaikit.flows.systems.iresnet
    :members:
 
 Flow matching
 -------------
 
-.. automodule:: llmkit.flows.systems.matching
+.. automodule:: generativeaikit.flows.systems.matching
    :members:
 
 Networks
 --------
 
-.. automodule:: llmkit.flows.systems.networks
+.. automodule:: generativeaikit.flows.systems.networks
    :members:
 
 Training
 --------
 
-.. automodule:: llmkit.flows.systems.training
+.. automodule:: generativeaikit.flows.systems.training
    :members:
 
 Energies and Boltzmann generators
 ---------------------------------
 
-.. automodule:: llmkit.flows.systems.energies
+.. automodule:: generativeaikit.flows.systems.energies
    :members:
 
-.. automodule:: llmkit.flows.systems.boltzmann
+.. automodule:: generativeaikit.flows.systems.boltzmann
    :members:
 
 Utilities
 ---------
 
-.. automodule:: llmkit.flows.utils
+.. automodule:: generativeaikit.flows.utils
    :members:
 
 Plots
 -----
 
-.. automodule:: llmkit.flows.visualizers.plots
+.. automodule:: generativeaikit.flows.visualizers.plots
    :members:

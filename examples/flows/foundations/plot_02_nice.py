@@ -26,8 +26,8 @@ Fit four additive couplings to two moons.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets, flows
-from llmkit.flows.visualizers import plots
+from generativeaikit import datasets, flows
+from generativeaikit.flows.visualizers import plots
 
 x = datasets.moons(1000, seed=0).x
 x = (x - x.mean(0)) / x.std(0)
@@ -66,7 +66,7 @@ plt.show()
 # %%
 # Exercise
 # --------
-# Remove the final :class:`~llmkit.flows.Scaling`. What NLL can a flow of
+# Remove the final :class:`~generativeaikit.flows.Scaling`. What NLL can a flow of
 # volume-preserving layers reach on data whose spread differs from the base?
 #
 # A worked solution is in :doc:`/exercises/flows`.

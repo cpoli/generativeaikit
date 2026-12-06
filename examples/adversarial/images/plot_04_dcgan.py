@@ -26,9 +26,9 @@ are to the training set.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit import datasets
-from llmkit.adversarial.visualizers import plots
+from generativeaikit import adversarial as adv
+from generativeaikit import datasets
+from generativeaikit.adversarial.visualizers import plots
 
 # %%
 # Training

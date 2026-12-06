@@ -25,9 +25,9 @@ gradient against finite differences.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit import neural as nn
-from llmkit.adversarial.visualizers import plots
+from generativeaikit import adversarial as adv
+from generativeaikit import neural as nn
+from generativeaikit.adversarial.visualizers import plots
 
 means = adv.mixture_means(8, 2.0)
 sample_real = adv.mixture_sampler(8, 2.0, scale=0.05)
@@ -57,7 +57,7 @@ assert hops >= 3 and final.covered <= 2
 # %%
 # The unrolled gradient, checked by finite differences
 # ----------------------------------------------------
-# :func:`~llmkit.adversarial.unrolled_gradient` back-propagates through
+# :func:`~generativeaikit.adversarial.unrolled_gradient` back-propagates through
 # :math:`K = 3` discriminator steps. Central differences of the surrogate
 # :math:`f_K`, computed by re-running the unrolled steps, must agree; and the
 # gradient must differ from the ordinary one, :math:`K = 0`.

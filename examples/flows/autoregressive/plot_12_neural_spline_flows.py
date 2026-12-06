@@ -25,8 +25,8 @@ affine flow can draw.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets, flows
-from llmkit.flows.visualizers import plots
+from generativeaikit import datasets, flows
+from generativeaikit.flows.visualizers import plots
 
 x = datasets.checkerboard(2000, cells=4, seed=0).x
 models = {

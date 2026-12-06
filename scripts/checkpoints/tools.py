@@ -1,21 +1,21 @@
-"""Checkpoints for :mod:`llmkit.tools`: the base model of the Toolformer example.
+"""Checkpoints for :mod:`generativeaikit.tools`: the base model of the Toolformer example.
 
-Loaded by :func:`llmkit.tools.toolformer_base`. Weights are stored as float32 (PLAN.md
+Loaded by :func:`generativeaikit.tools.toolformer_base`. Weights are stored as float32 (PLAN.md
 D7); training takes about 15 seconds on an M4.
 
 Slugs
 -----
 ``toolformer_base``
-    A :class:`~llmkit.neural.TinyGPT` trained by :func:`~llmkit.tools.train_masked_lm`
-    for 2000 steps on 4000 three-digit :func:`~llmkit.tools.addition_lines`, half with
-    a random inline call.
+    A :class:`~generativeaikit.neural.TinyGPT` trained by
+    :func:`~generativeaikit.tools.train_masked_lm` for 2000 steps on 4000 three-digit
+    :func:`~generativeaikit.tools.addition_lines`, half with a random inline call.
 """
 
 from __future__ import annotations
 
 import numpy as np
 
-from llmkit import tools as tl
+from generativeaikit import tools as tl
 
 
 def build(seed: int) -> dict[str, dict[str, np.ndarray]]:

@@ -17,8 +17,8 @@ ignore the words. Images are scored by reading their colour and position back of
 # %%
 import matplotlib.pyplot as plt
 
-from llmkit.multimodal import TextGAN, image_attributes, image_text, train_text_gan
-from llmkit.multimodal.visualizers.plots import plot_curves, plot_image_grid
+from generativeaikit.multimodal import TextGAN, image_attributes, image_text, train_text_gan
+from generativeaikit.multimodal.visualizers.plots import plot_curves, plot_image_grid
 
 data, test = image_text(2000, seed=0), image_text(300, seed=1)
 held = ~test.train

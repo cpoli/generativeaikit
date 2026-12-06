@@ -32,14 +32,14 @@ deduplicate it, and the mixture of domains can be learned rather than set by han
 
 Every objective here is a *collator* (a function from a window of text to inputs and
 targets) plus a loss, applied to one small Transformer,
-:class:`~llmkit.pretraining.systems.model.TinyTransformer`, so they can be compared at
+:class:`~generativeaikit.pretraining.systems.model.TinyTransformer`, so they can be compared at
 equal compute (:doc:`the last example </api/gallery/pretraining/objectives/plot_17_objectives_at_equal_compute>`).
 The examples train models of about 30k parameters for a few hundred to two thousand
 steps on the bundled Shakespeare, so they show mechanisms and the shape of curves, not
 benchmark scores.
 
 ELMo (Peters et al., 2018) is not on this page. Its contribution was contextual
-features from a deep bidirectional LSTM, and :mod:`llmkit.recurrent` covers the LSTM.
+features from a deep bidirectional LSTM, and :mod:`generativeaikit.recurrent` covers the LSTM.
 The objectives comparison takes its place.
 
 .. contents:: Timeline
@@ -61,11 +61,11 @@ weights to start a classifier:
 Starting from pretrained weights made training more stable and improved accuracy on
 sentiment and topic classification, most of all when labels were few.
 
-*Implementation:* :func:`~llmkit.pretraining.systems.objectives.causal_lm` pretraining
-of a :class:`~llmkit.pretraining.systems.model.TinyTransformer` (not an LSTM), then a
-:class:`~llmkit.pretraining.systems.finetune.Classifier` fine-tuned on 64 labelled
+*Implementation:* :func:`~generativeaikit.pretraining.systems.objectives.causal_lm` pretraining
+of a :class:`~generativeaikit.pretraining.systems.model.TinyTransformer` (not an LSTM), then a
+:class:`~generativeaikit.pretraining.systems.finetune.Classifier` fine-tuned on 64 labelled
 windows of the synthetic task from
-:func:`~llmkit.pretraining.systems.finetune.corruption_task`: is this window real
+:func:`~generativeaikit.pretraining.systems.finetune.corruption_task`: is this window real
 Shakespeare, or are a quarter of its characters random?
 
 *References:* A. M. Dai and Q. V. Le, "Semi-supervised sequence learning", *NeurIPS*,
@@ -88,7 +88,7 @@ Each restart leaves a good model just before it (a *snapshot*), so one run gives
 usable models at several budgets. The single cosine decay, without restarts, became
 the standard pretraining schedule.
 
-*Implementation:* :func:`~llmkit.pretraining.systems.schedules.sgdr`, a pure function of
+*Implementation:* :func:`~generativeaikit.pretraining.systems.schedules.sgdr`, a pure function of
 the step, compared with a constant rate on Shakespeare.
 
 *References:* I. Loshchilov and F. Hutter, "SGDR: stochastic gradient descent with warm
@@ -112,10 +112,10 @@ divided by :math:`S` again before the update:
    \qquad S \leftarrow \begin{cases} S/2 & \text{if } g \text{ overflowed (skip the step)}, \\
    2S & \text{after } N \text{ clean steps}. \end{cases}
 
-*Implementation:* :func:`~llmkit.pretraining.systems.precision.to_float16` rounds the
+*Implementation:* :func:`~generativeaikit.pretraining.systems.precision.to_float16` rounds the
 activations and gradients through NumPy's float16, and
-:func:`~llmkit.pretraining.systems.precision.mixed_precision_train` with a
-:class:`~llmkit.pretraining.systems.precision.LossScaler` keeps the float64 master
+:func:`~generativeaikit.pretraining.systems.precision.mixed_precision_train` with a
+:class:`~generativeaikit.pretraining.systems.precision.LossScaler` keeps the float64 master
 weights. The example shows gradients underflowing without scaling, then the dynamic
 scaler's skipped steps and recovery. There is no speed-up here, only the numerics.
 
@@ -138,8 +138,8 @@ first steps, while the network changes fastest:
 
 Warmup is now in almost every Transformer schedule.
 
-*Implementation:* :func:`~llmkit.pretraining.systems.schedules.linear_scaling` and
-:func:`~llmkit.pretraining.systems.schedules.goyal_warmup` with SGD on the Shakespeare
+*Implementation:* :func:`~generativeaikit.pretraining.systems.schedules.linear_scaling` and
+:func:`~generativeaikit.pretraining.systems.schedules.goyal_warmup` with SGD on the Shakespeare
 Transformer, where the scaled rate without warmup diverges and the same rate with
 warmup trains.
 
@@ -164,9 +164,9 @@ decays slowly:
 with :math:`c = \kappa T` the cut and :math:`r` the ratio of the peak to the lowest
 rate.
 
-*Implementation:* :func:`~llmkit.pretraining.systems.finetune.discriminative_optimizer`
-(an :class:`~llmkit.pretraining.systems.optim.OptimizerGroup` with one AdamW per layer)
-and :func:`~llmkit.pretraining.systems.schedules.slanted_triangular`. The example
+*Implementation:* :func:`~generativeaikit.pretraining.systems.finetune.discriminative_optimizer`
+(an :class:`~generativeaikit.pretraining.systems.optim.OptimizerGroup` with one AdamW per layer)
+and :func:`~generativeaikit.pretraining.systems.schedules.slanted_triangular`. The example
 measures the classifier's accuracy and the language-model loss after fine-tuning. It
 leaves out gradual unfreezing and the AWD-LSTM.
 
@@ -191,7 +191,7 @@ The same pretrained network improved the state of the art on nine of twelve task
 The paper also measured *zero-shot* behaviour: how well the pretrained model did on a
 task before any fine-tuning, which grew steadily during pretraining.
 
-*Implementation:* :func:`~llmkit.pretraining.systems.finetune.classification_loss` with
+*Implementation:* :func:`~generativeaikit.pretraining.systems.finetune.classification_loss` with
 ``lm_weight`` for the auxiliary term. The zero-shot measurement is the language model's
 own likelihood ranking of real against corrupted windows, tracked during pretraining.
 
@@ -212,9 +212,9 @@ tokens and trained a bidirectional encoder to restore them. Of the chosen positi
    \mathcal{L}_\text{MLM} = -\sum_{i \in M} \log p_\theta\bigl(x_i \mid \tilde x\bigr),
    \qquad |M| \approx 0.15\, T.
 
-*Implementation:* :func:`~llmkit.pretraining.systems.objectives.mask_tokens` with the
-special tokens of :func:`~llmkit.pretraining.systems.model.special_tokens`, on a
-non-causal :class:`~llmkit.pretraining.systems.model.TinyTransformer`. The example
+*Implementation:* :func:`~generativeaikit.pretraining.systems.objectives.mask_tokens` with the
+special tokens of :func:`~generativeaikit.pretraining.systems.model.special_tokens`, on a
+non-causal :class:`~generativeaikit.pretraining.systems.model.TinyTransformer`. The example
 compares the held-out masked-token loss of a bidirectional and a left-to-right model.
 It leaves out next-sentence prediction.
 
@@ -239,8 +239,8 @@ model to output the sentinels followed by the text they hid,
 
 Longer spans make inputs and targets shorter, so each step is cheaper.
 
-*Implementation:* :func:`~llmkit.pretraining.systems.objectives.span_corruption`
-(spans from :func:`~llmkit.pretraining.systems.objectives.random_spans`) on one
+*Implementation:* :func:`~generativeaikit.pretraining.systems.objectives.span_corruption`
+(spans from :func:`~generativeaikit.pretraining.systems.objectives.random_spans`) on one
 decoder-only network that reads the corrupted input and then predicts the target,
 rather than T5's encoder-decoder. The equal-compute comparison of six objectives
 follows T5's study on a small scale.
@@ -268,9 +268,9 @@ replaced:
 The generator works best at a quarter to a half of the discriminator's width: a
 generator that is too good leaves little to detect.
 
-*Implementation:* :func:`~llmkit.pretraining.systems.objectives.electra_loss`, returning
-an :class:`~llmkit.pretraining.systems.objectives.ElectraLoss`. Features are compared
-with a linear probe (:func:`~llmkit.pretraining.systems.finetune.linear_probe`) on the
+*Implementation:* :func:`~generativeaikit.pretraining.systems.objectives.electra_loss`, returning
+an :class:`~generativeaikit.pretraining.systems.objectives.ElectraLoss`. Features are compared
+with a linear probe (:func:`~generativeaikit.pretraining.systems.finetune.linear_probe`) on the
 corruption task, which happens to resemble the discriminator's own job; the paper's
 evidence is on GLUE.
 
@@ -294,10 +294,10 @@ number of copies:
    \text{extraction rate}(c) = \Pr\bigl[\operatorname{greedy}(x_{1:k}) = x_{k+1:2k}
    \;\big|\; x \text{ appears } c \text{ times}\bigr].
 
-*Implementation:* :func:`~llmkit.pretraining.systems.memorization.insert_copies` plants
+*Implementation:* :func:`~generativeaikit.pretraining.systems.memorization.insert_copies` plants
 random 24-letter secrets 1 to 64 times in Shakespeare,
-:func:`~llmkit.pretraining.systems.memorization.extraction` measures greedy extraction,
-and :func:`~llmkit.pretraining.systems.memorization.dedup_exact` removes repeats with a
+:func:`~generativeaikit.pretraining.systems.memorization.extraction` measures greedy extraction,
+and :func:`~generativeaikit.pretraining.systems.memorization.dedup_exact` removes repeats with a
 hash of every window rather than a suffix array. Differential privacy, the principled
 defence, is in cybersecuritykit's ``privacy``.
 
@@ -327,10 +327,10 @@ The best rate found at a small width is then the best at every width (*μTransfe
 The paper tuned a 40M-parameter proxy and transferred its hyperparameters to GPT-3
 6.7B.
 
-*Implementation:* :class:`~llmkit.pretraining.systems.mup.CharMLP` (a character MLP,
+*Implementation:* :class:`~generativeaikit.pretraining.systems.mup.CharMLP` (a character MLP,
 not a Transformer) under ``"sp"`` and ``"mup"``, with
-:class:`~llmkit.pretraining.systems.optim.ScaledAdam` for the per-layer rates and
-:func:`~llmkit.pretraining.systems.mup.mup_sweep` for the width and learning-rate grid.
+:class:`~generativeaikit.pretraining.systems.optim.ScaledAdam` for the per-layer rates and
+:func:`~generativeaikit.pretraining.systems.mup.mup_sweep` for the width and learning-rate grid.
 
 *References:* G. Yang et al., "Tensor programs V: tuning large neural networks via
 zero-shot hyperparameter transfer", arXiv 2203.03466, 2022.
@@ -352,7 +352,7 @@ prefix, a middle and a suffix, then move the middle to the end behind sentinel t
 for half of the training documents. The model learned to infill and lost almost
 nothing at ordinary left-to-right prediction (*FIM-for-free*).
 
-*Implementation:* :func:`~llmkit.pretraining.systems.objectives.fill_in_the_middle` on
+*Implementation:* :func:`~generativeaikit.pretraining.systems.objectives.fill_in_the_middle` on
 character windows, with character-level split points. At this size the FIM model
 learns the format at a small left-to-right cost, but the suffix does not yet beat the
 prefix alone; the paper's gains came at hundreds of millions of parameters.
@@ -378,11 +378,11 @@ lags the reference most:
 The average :math:`\alpha` over the run became the mixture for an 8B model, which
 reached the baseline's downstream accuracy 2.6 times faster.
 
-*Implementation:* :func:`~llmkit.pretraining.systems.doremi.doremi` and
-:func:`~llmkit.pretraining.systems.doremi.doremi_update` on four domains from
-:func:`~llmkit.pretraining.utils.data.domain_texts` (Shakespeare, Dyck brackets,
+*Implementation:* :func:`~generativeaikit.pretraining.systems.doremi.doremi` and
+:func:`~generativeaikit.pretraining.systems.doremi.doremi_update` on four domains from
+:func:`~generativeaikit.pretraining.utils.data.domain_texts` (Shakespeare, Dyck brackets,
 addition and copying), returning a
-:class:`~llmkit.pretraining.core.base.DoReMiResult`. The main model is the same size as
+:class:`~generativeaikit.pretraining.core.base.DoReMiResult`. The main model is the same size as
 the proxy.
 
 *References:* S. M. Xie et al., "DoReMi: optimizing data mixtures speeds up language
@@ -404,8 +404,8 @@ At several billion parameters, four-token prediction improved code models on
 generative benchmarks. The extra heads also give a draft for *self-speculative
 decoding*, which made inference up to three times faster.
 
-*Implementation:* :func:`~llmkit.pretraining.systems.objectives.multi_token_targets` and
-:func:`~llmkit.pretraining.systems.objectives.multi_token_loss` with ``n_future`` linear
+*Implementation:* :func:`~generativeaikit.pretraining.systems.objectives.multi_token_targets` and
+:func:`~generativeaikit.pretraining.systems.objectives.multi_token_loss` with ``n_future`` linear
 heads, not the paper's extra Transformer layers. At this size the extra heads cost the
 first head a little, and self-speculative decoding still accepts more than one token
 per pass with output identical to greedy decoding.
@@ -432,7 +432,7 @@ with :math:`f` decreasing over about the last 10% of steps. Any checkpoint of th
 stable phase can be cooled down into a finished model, so one run serves many budgets,
 and the run can be continued later.
 
-*Implementation:* :func:`~llmkit.pretraining.systems.schedules.wsd` with a linear
+*Implementation:* :func:`~generativeaikit.pretraining.systems.schedules.wsd` with a linear
 cooldown, against the cosine on Shakespeare: a cooldown from each of several stable
 checkpoints matches a cosine run of that length.
 
@@ -458,9 +458,9 @@ Muon set speed records for small GPT training runs (the NanoGPT speedrun). Liu e
 (2025) added weight decay and matched the update size to AdamW's, and trained a 16B
 mixture-of-experts model with about half the compute AdamW needed.
 
-*Implementation:* :func:`~llmkit.pretraining.systems.optim.newton_schulz` and
-:class:`~llmkit.pretraining.systems.optim.Muon` on the hidden matrices from
-:func:`~llmkit.pretraining.systems.optim.muon_param_groups`, with AdamW for the
+*Implementation:* :func:`~generativeaikit.pretraining.systems.optim.newton_schulz` and
+:class:`~generativeaikit.pretraining.systems.optim.Muon` on the hidden matrices from
+:func:`~generativeaikit.pretraining.systems.optim.muon_param_groups`, with AdamW for the
 embeddings, the head and the vectors.
 
 *References:* K. Jordan et al., "Muon: an optimizer for hidden layers in neural

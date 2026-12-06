@@ -22,11 +22,11 @@ coloured images (circle, square, triangle, bar), loaded from a checkpoint.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit.interpretability import input_gradient, saliency, shape_images
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.visualizers import plot_image_attribution
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit.interpretability import input_gradient, saliency, shape_images
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.visualizers import plot_image_attribution
 
 model = unpack(checkpoint("image"), "model")
 x, shape, colour = shape_images(200, seed=7)

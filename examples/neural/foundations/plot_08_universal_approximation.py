@@ -18,8 +18,8 @@ directly. For a Lipschitz target the error falls like :math:`1/N`.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.neural.systems.history import staircase, sup_error
+from generativeaikit import neural as nn
+from generativeaikit.neural.systems.history import staircase, sup_error
 
 # %%
 # A staircase of sigmoids

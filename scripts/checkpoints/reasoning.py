@@ -1,28 +1,28 @@
-"""Checkpoints for :mod:`llmkit.reasoning`: the trained models of the gallery.
+"""Checkpoints for :mod:`generativeaikit.reasoning`: the trained models of the gallery.
 
 Each slug is a ``state_dict`` stored as float32 (PLAN.md D7) and rebuilt by
-:func:`llmkit.reasoning.load_model`, which records the architectures.
+:func:`generativeaikit.reasoning.load_model`, which records the architectures.
 
 Slugs
 -----
 ``scratch``
     3-digit addition with a scratchpad, 3000 steps on 8000 problems (Nye et al. 2021).
 ``mixed``
-    :func:`~llmkit.reasoning.cot_corpus` of 2-digit sums, 3000 steps (Wei et al. 2022;
+    :func:`~generativeaikit.reasoning.cot_corpus` of 2-digit sums, 3000 steps (Wei et al. 2022;
     Kojima et al. 2022).
 ``bias``
-    :func:`~llmkit.reasoning.biased_corpus` of 2-digit sums, half of them biased,
+    :func:`~generativeaikit.reasoning.biased_corpus` of 2-digit sums, half of them biased,
     3000 steps (Turpin et al. 2023).
 ``parity_direct``, ``parity_cot``
-    :func:`~llmkit.reasoning.train_parity` up to 8 bits, 2000 steps each.
+    :func:`~generativeaikit.reasoning.train_parity` up to 8 bits, 2000 steps each.
 ``icl``
-    :class:`~llmkit.reasoning.ICLTransformer` on 4-dimensional linear regression,
+    :class:`~generativeaikit.reasoning.ICLTransformer` on 4-dimensional linear regression,
     3000 steps (Garg et al. 2022).
 ``coconut``
-    :class:`~llmkit.reasoning.LatentLM` through the curriculum 0, 1, 2 on 2-digit sums,
+    :class:`~generativeaikit.reasoning.LatentLM` through the curriculum 0, 1, 2 on 2-digit sums,
     800 steps per stage (Hao et al. 2024).
 ``verifier_outcome``, ``verifier_process``
-    :class:`~llmkit.reasoning.ScoreModel` started from ``scratch`` and fitted for 1500
+    :class:`~generativeaikit.reasoning.ScoreModel` started from ``scratch`` and fitted for 1500
     steps to outcome or step labels of 4 samples (temperature 1.5) of each of 2000
     2-digit sums (Cobbe et al. 2021; Lightman et al. 2023).
 """
@@ -31,8 +31,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from llmkit import neural
-from llmkit.reasoning import (
+from generativeaikit import neural
+from generativeaikit.reasoning import (
     ScoreModel,
     addition,
     biased_corpus,

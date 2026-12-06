@@ -20,9 +20,9 @@ subspace as the top singular vectors, though they need not be orthogonal.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import autoencoders as ae
-from llmkit.autoencoders.utils.linalg import pca, principal_angles
-from llmkit.autoencoders.visualizers import plot_curves, plot_directions
+from generativeaikit import autoencoders as ae
+from generativeaikit.autoencoders.utils.linalg import pca, principal_angles
+from generativeaikit.autoencoders.visualizers import plot_curves, plot_directions
 
 # %%
 # Six dimensions, two dominant directions

@@ -15,12 +15,12 @@ letter chain.
 # %%
 import matplotlib.pyplot as plt
 
-import llmkit
-from llmkit.ngrams.utils import text
-from llmkit.ngrams.visualizers import plots
+import generativeaikit
+from generativeaikit.ngrams.utils import text
+from generativeaikit.ngrams.visualizers import plots
 
-ng = llmkit.ngrams
-corpus = llmkit.datasets.shakespeare()
+ng = generativeaikit.ngrams
+corpus = generativeaikit.datasets.shakespeare()
 
 # %%
 # Vowels and consonants

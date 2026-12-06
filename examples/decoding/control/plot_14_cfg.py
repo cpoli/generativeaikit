@@ -22,10 +22,10 @@ token picks the topic and the posterior over topics is exact.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.decoding.visualizers import plots
+import generativeaikit
+from generativeaikit.decoding.visualizers import plots
 
-dec = llmkit.decoding
+dec = generativeaikit.decoding
 lm = dec.random_topic_lm(4, 12, seed=0, concentration=1.0)
 prompt = np.array([lm.n_words])  # the marker of topic 0
 

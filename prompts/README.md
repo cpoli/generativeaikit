@@ -1,7 +1,7 @@
 # Session prompts
 
 Each session starts in a fresh Claude Code session with the working directory set to
-`/Users/cpoli/Code/llmkit`. Paste one line per session:
+`/Users/cpoli/Code/generativeaikit`. Paste one line per session:
 
 ```
 Run prompts/<file>.md

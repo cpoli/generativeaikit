@@ -22,10 +22,10 @@ the exact Bayes posterior over the six mixture components.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
+ev = generativeaikit.evaluation
 means = 4.0 * np.eye(6)
 scale = 0.6
 

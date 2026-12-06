@@ -15,12 +15,12 @@ Fit the law to the words of Shakespeare.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.ngrams.utils import text
-from llmkit.ngrams.visualizers import plots
+import generativeaikit
+from generativeaikit.ngrams.utils import text
+from generativeaikit.ngrams.visualizers import plots
 
-ng = llmkit.ngrams
-tokens = text.words(llmkit.datasets.shakespeare())
+ng = generativeaikit.ngrams
+tokens = text.words(generativeaikit.datasets.shakespeare())
 vocab = text.build_vocabulary(tokens)
 ids = vocab.encode(tokens)
 

@@ -1,9 +1,9 @@
-llmkit.interpretability
-=======================
+generativeaikit.interpretability
+================================
 
 .. include:: /_generated/nav/interpretability.rst
 
-.. automodule:: llmkit.interpretability
+.. automodule:: generativeaikit.interpretability
    :no-members:
 
 Tools for opening up the models of the other domains, at a size where every claim can be
@@ -17,112 +17,112 @@ induction heads, activation patching, causal tracing and ROME. The feature tools
 models of superposition, sparse autoencoders and transcoders, and attribution graphs
 built from transcoders. Grokking comes with its Fourier progress measures.
 
-Every name below is also available directly from ``llmkit.interpretability``. The
-bundled models load with :func:`llmkit.interpretability.utils.checkpoints.checkpoint`.
-Plotting helpers live in :mod:`llmkit.interpretability.visualizers.plots`, which
-``import llmkit`` does not load.
+Every name below is also available directly from ``generativeaikit.interpretability``. The
+bundled models load with :func:`generativeaikit.interpretability.utils.checkpoints.checkpoint`.
+Plotting helpers live in :mod:`generativeaikit.interpretability.visualizers.plots`, which
+``import generativeaikit`` does not load.
 
 Results
 -------
 
-.. automodule:: llmkit.interpretability.core.base
+.. automodule:: generativeaikit.interpretability.core.base
    :members:
 
 Hooks
 -----
 
-.. automodule:: llmkit.interpretability.systems.hooks
+.. automodule:: generativeaikit.interpretability.systems.hooks
    :members:
 
 A hooked transformer
 --------------------
 
-.. automodule:: llmkit.interpretability.systems.transformer
+.. automodule:: generativeaikit.interpretability.systems.transformer
    :members:
 
 Tasks
 -----
 
-.. automodule:: llmkit.interpretability.systems.tasks
+.. automodule:: generativeaikit.interpretability.systems.tasks
    :members:
 
 Gradient and perturbation attribution
 -------------------------------------
 
-.. automodule:: llmkit.interpretability.systems.attribution
+.. automodule:: generativeaikit.interpretability.systems.attribution
    :members:
 
 Surrogates and Shapley values
 -----------------------------
 
-.. automodule:: llmkit.interpretability.systems.surrogates
+.. automodule:: generativeaikit.interpretability.systems.surrogates
    :members:
 
 Concept activation vectors
 --------------------------
 
-.. automodule:: llmkit.interpretability.systems.concepts
+.. automodule:: generativeaikit.interpretability.systems.concepts
    :members:
 
 Attention as explanation
 ------------------------
 
-.. automodule:: llmkit.interpretability.systems.attention
+.. automodule:: generativeaikit.interpretability.systems.attention
    :members:
 
 Probes and lenses
 -----------------
 
-.. automodule:: llmkit.interpretability.systems.probes
+.. automodule:: generativeaikit.interpretability.systems.probes
    :members:
 
 Circuits
 --------
 
-.. automodule:: llmkit.interpretability.systems.circuits
+.. automodule:: generativeaikit.interpretability.systems.circuits
    :members:
 
 Activation patching and causal tracing
 --------------------------------------
 
-.. automodule:: llmkit.interpretability.systems.patching
+.. automodule:: generativeaikit.interpretability.systems.patching
    :members:
 
 Model editing and steering
 --------------------------
 
-.. automodule:: llmkit.interpretability.systems.editing
+.. automodule:: generativeaikit.interpretability.systems.editing
    :members:
 
 Superposition
 -------------
 
-.. automodule:: llmkit.interpretability.systems.superposition
+.. automodule:: generativeaikit.interpretability.systems.superposition
    :members:
 
 Sparse dictionaries and attribution graphs
 ------------------------------------------
 
-.. automodule:: llmkit.interpretability.systems.dictionaries
+.. automodule:: generativeaikit.interpretability.systems.dictionaries
    :members:
 
 Grokking
 --------
 
-.. automodule:: llmkit.interpretability.systems.grokking
+.. automodule:: generativeaikit.interpretability.systems.grokking
    :members:
 
 Checkpoints and models
 ----------------------
 
-.. automodule:: llmkit.interpretability.utils.checkpoints
+.. automodule:: generativeaikit.interpretability.utils.checkpoints
    :members:
 
-.. automodule:: llmkit.interpretability.utils.models
+.. automodule:: generativeaikit.interpretability.utils.models
    :members:
 
 Visualizers
 -----------
 
-.. automodule:: llmkit.interpretability.visualizers.plots
+.. automodule:: generativeaikit.interpretability.visualizers.plots
    :members:

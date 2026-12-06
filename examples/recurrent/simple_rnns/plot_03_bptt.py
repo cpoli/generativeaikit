@@ -23,10 +23,10 @@ Check BPTT against finite differences, then train with full and truncated gradie
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.recurrent.visualizers import plots
+import generativeaikit
+from generativeaikit.recurrent.visualizers import plots
 
-rc = llmkit.recurrent
+rc = generativeaikit.recurrent
 
 # %%
 # Gradient check

@@ -26,10 +26,10 @@ degenerates by putting a growing share of its samples on one repetitive mode.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
+ev = generativeaikit.evaluation
 means = 3.0 * np.eye(5)
 net = ev.random_projection(5, 16, seed=0)
 human = ev.extract(net, ev.gaussian_mixture_features(2000, means, 0.5, seed=1).x)

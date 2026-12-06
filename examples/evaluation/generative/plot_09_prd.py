@@ -24,10 +24,10 @@ through a fixed random projection and ``tanh``, not Inception embeddings.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
+ev = generativeaikit.evaluation
 means = 3.0 * np.eye(6)
 net = ev.random_projection(6, 16, seed=0)
 

@@ -21,10 +21,10 @@ instantaneous change of variables, :math:`\log p_0(x_0) = \log p_1(x_1) + \int_0
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.diffusion.visualizers import plots
+import generativeaikit
+from generativeaikit.diffusion.visualizers import plots
 
-df = llmkit.diffusion
+df = generativeaikit.diffusion
 rng = np.random.default_rng(0)
 a = 2 * np.pi * np.arange(8) / 8
 ring = df.GaussianMixture(2 * np.stack([np.cos(a), np.sin(a)], 1), np.ones(8) / 8, 0.2)

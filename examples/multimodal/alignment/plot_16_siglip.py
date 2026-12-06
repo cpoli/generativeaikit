@@ -11,8 +11,13 @@ bias :math:`b` starts strongly negative because almost every pair is a mismatch.
 # %%
 import matplotlib.pyplot as plt
 
-from llmkit.multimodal import DualEncoder, image_text, retrieval_accuracy, train_dual_encoder
-from llmkit.multimodal.visualizers.plots import plot_curves
+from generativeaikit.multimodal import (
+    DualEncoder,
+    image_text,
+    retrieval_accuracy,
+    train_dual_encoder,
+)
+from generativeaikit.multimodal.visualizers.plots import plot_curves
 
 data = image_text(1500, seed=0)
 test = image_text(600, seed=1)

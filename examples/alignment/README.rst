@@ -1,5 +1,5 @@
-llmkit.alignment
-================
+generativeaikit.alignment
+=========================
 
-Gallery examples for :mod:`llmkit.alignment`, one per breakthrough on
+Gallery examples for :mod:`generativeaikit.alignment`, one per breakthrough on
 :doc:`/history/alignment_breakthroughs`.

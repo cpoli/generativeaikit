@@ -29,9 +29,9 @@ Fit an IAF to Rezende and Mohamed's ring energy without any data.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import flows
-from llmkit import neural as nn
-from llmkit.flows.visualizers import plots
+from generativeaikit import flows
+from generativeaikit import neural as nn
+from generativeaikit.flows.visualizers import plots
 
 flow = flows.FlowSequence(
     [
@@ -82,7 +82,7 @@ plt.show()
 # %%
 # Exercise
 # --------
-# Replace the IAF layers with :class:`~llmkit.flows.MAF` layers and train the
+# Replace the IAF layers with :class:`~generativeaikit.flows.MAF` layers and train the
 # same way. Both reach a similar KL; time 100 training steps of each and explain
 # the difference.
 #

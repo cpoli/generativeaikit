@@ -1,5 +1,5 @@
-Exercises: llmkit.recurrent
-===========================
+Exercises: generativeaikit.recurrent
+====================================
 
 .. include:: /_generated/nav/recurrent.rst
 
@@ -11,7 +11,7 @@ The solutions share this setup:
 
 .. doctest::
 
-   >>> rc = llmkit.recurrent
+   >>> rc = generativeaikit.recurrent
    >>> rng = np.random.default_rng(0)
    >>> q, k = rng.normal(size=(6, 3)), rng.normal(size=(6, 3))
    >>> v = rng.normal(size=(6, 2))

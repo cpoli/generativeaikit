@@ -28,8 +28,8 @@ import functools
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.attention import (
+from generativeaikit import neural as nn
+from generativeaikit.attention import (
     MaskedAttention,
     TransformerLM,
     reachable,
@@ -37,7 +37,7 @@ from llmkit.attention import (
     task_accuracy,
     task_loss,
 )
-from llmkit.attention.visualizers import plot_bars, plot_curves, plot_mask
+from generativeaikit.attention.visualizers import plot_bars, plot_curves, plot_mask
 
 # %%
 # Linear cost

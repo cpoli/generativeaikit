@@ -1,7 +1,7 @@
 # SD: shared synthetic datasets
 
-You own `llmkit/datasets/`. Read `CLAUDE.md`, then `grep -E '^\| D(3|5|6) ' PLAN.md`
-and the existing `llmkit/datasets/` stubs. NumPy only; do not import the engine.
+You own `generativeaikit/datasets/`. Read `CLAUDE.md`, then `grep -E '^\| D(3|5|6) ' PLAN.md`
+and the existing `generativeaikit/datasets/` stubs. NumPy only; do not import the engine.
 
 Write each generator test first. Each one is a pure function of `(..., seed)` that
 returns a frozen dataclass of arrays plus the vocabulary or metadata:
@@ -29,4 +29,4 @@ All generators must be fast: under 50 ms for typical sizes. No faces, no real pe
 
 Finally, fill in the "Datasets API" section of `CLAUDE.md` (at most 25 lines; one line
 per name, with its signature). Run the coverage, mypy and ruff checks from
-`_domain.md` on `llmkit/datasets`. Add a progress note. Reply in at most 5 lines.
+`_domain.md` on `generativeaikit/datasets`. Add a progress note. Reply in at most 5 lines.

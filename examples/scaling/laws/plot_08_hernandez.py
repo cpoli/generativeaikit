@@ -22,10 +22,10 @@ Three sizes are each trained from scratch and fine-tuned from a pretrained model
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.scaling.visualizers import plots
+import generativeaikit
+from generativeaikit.scaling.visualizers import plots
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 t = sc.checkpoint_table("transfer")
 sizes, data = t["params"], t["data"]
 scratch, tuned = t["scratch"], t["tuned"]

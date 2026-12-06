@@ -23,11 +23,11 @@ The benchmark here is simulated from the 2PL model itself: 60 "models" and
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.utils import central_difference
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.utils import central_difference
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
+ev = generativeaikit.evaluation
 data = ev.simulate_responses(60, 300, seed=0)
 train, test = data.responses[:40], data.responses[40:]
 fit = ev.fit_irt(train)

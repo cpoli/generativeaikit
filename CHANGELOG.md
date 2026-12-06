@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Renamed the project from `llmkit` to `generativeaikit`, since the old name was too close
+  to an existing project. The import, the PyPI name, the repository and the
+  `GENERATIVEAIKIT_GALLERY` variables all changed; nothing was released under the old name.
+
 ### Added
 
 - Package scaffold: nineteen empty subpackages in six categories (`neural`,

@@ -21,8 +21,8 @@ known, so the fit is measured as :math:`\mathrm{KL}(\text{data} \,\|\, p)` in bi
 # %%
 import matplotlib.pyplot as plt
 
-from llmkit import autoencoders as ae
-from llmkit.autoencoders.visualizers import plot_curves, plot_image_grid
+from generativeaikit import autoencoders as ae
+from generativeaikit.autoencoders.visualizers import plot_curves, plot_image_grid
 
 # %%
 # Wake-sleep on the bars

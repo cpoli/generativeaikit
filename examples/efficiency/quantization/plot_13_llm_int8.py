@@ -25,9 +25,9 @@ weight by :math:`c`. The float model is unchanged; its int8 version is not.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import efficiency as ef
-from llmkit import neural as nn
-from llmkit.efficiency.visualizers import plots
+from generativeaikit import efficiency as ef
+from generativeaikit import neural as nn
+from generativeaikit.efficiency.visualizers import plots
 
 gpt = ef.load_gpt()
 val = ef.corpus("val")

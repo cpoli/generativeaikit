@@ -27,8 +27,8 @@ and QLoRA (2023) train only a low-rank update, the online softmax (2018) and Fla
 (2022) compute attention without materializing it, H2O (2023) evicts cache entries, and
 PagedAttention (2023) allocates the KV cache in pages.
 
-This chronology traces the ideas behind :mod:`llmkit.efficiency`. Everything runs on tiny
-models: a character-level :class:`~llmkit.neural.TinyGPT` on the bundled Shakespeare corpus
+This chronology traces the ideas behind :mod:`generativeaikit.efficiency`. Everything runs on tiny
+models: a character-level :class:`~generativeaikit.neural.TinyGPT` on the bundled Shakespeare corpus
 (with a checkpoint), small MLPs on synthetic points and seven-segment digits, and simulated
 memory hierarchies and request traces. Each example measures the method against a baseline
 (perplexity, layer error, accuracy, memory traffic or throughput) and checks the mechanism
@@ -54,9 +54,9 @@ Weights with the smallest saliency :math:`s_i` are deleted. At a minimum the gra
 vanishes, and the diagonal approximation ignores how removing one weight changes the cost of
 removing another.
 
-*Implementation:* :func:`llmkit.efficiency.systems.pruning.obd_prune` computes the diagonal
+*Implementation:* :func:`generativeaikit.efficiency.systems.pruning.obd_prune` computes the diagonal
 from a layer's calibration inputs (the Gauss-Newton Hessian of the layer's squared error) and
-:func:`~llmkit.efficiency.systems.pruning.magnitude_prune` is the baseline. The example prunes
+:func:`~generativeaikit.efficiency.systems.pruning.magnitude_prune` is the baseline. The example prunes
 every linear layer of the TinyGPT checkpoint and checks that with orthogonal inputs, where
 the diagonal Hessian is exact, the layer error equals the summed saliencies. The paper
 retrains after pruning; that is left as the exercise.
@@ -82,7 +82,7 @@ Gaussians, so each expert is pulled towards the cases it already explains best:
 The posterior responsibility :math:`h_i` replaces the gate in the expert's gradient, which is
 what makes the experts specialize rather than cooperate.
 
-*Implementation:* :class:`llmkit.efficiency.systems.moe.MixtureOfExperts` has linear experts
+*Implementation:* :class:`generativeaikit.efficiency.systems.moe.MixtureOfExperts` has linear experts
 and a linear softmax gate. The example fits a piecewise-linear target with a jump, where each
 region ends up owned by one expert, and checks the bias gradients against
 :math:`h_i (o_i - d)/N`.
@@ -107,9 +107,9 @@ minimization whose solution also updates every other weight to compensate:
 After each removal the inverse Hessian is updated by a rank-one downdate, so a sequence of
 removals costs one inverse.
 
-*Implementation:* :func:`llmkit.efficiency.systems.pruning.obs_prune` applies OBS to each
+*Implementation:* :func:`generativeaikit.efficiency.systems.pruning.obs_prune` applies OBS to each
 output row of a linear layer, with the layer Hessian :math:`X^\top X` from
-:func:`~llmkit.efficiency.utils.modules.record_inputs`. The example compares layer error and
+:func:`~generativeaikit.efficiency.utils.modules.record_inputs`. The example compares layer error and
 perplexity with OBD and magnitude pruning, and checks one step against a brute-force
 least-squares refit.
 
@@ -134,7 +134,7 @@ example :math:`e` and its nearest neighbour :math:`e'`, each attribute is, with 
 
 The pseudo-data stays near the data manifold, where the student needs to match the teacher.
 
-*Implementation:* :func:`llmkit.efficiency.systems.distillation.munge` handles continuous
+*Implementation:* :func:`generativeaikit.efficiency.systems.distillation.munge` handles continuous
 attributes only. The example distils a five-MLP ensemble on moons lifted to ten dimensions
 into a 210-parameter MLP and compares fidelity with training on the hard labels and on
 uniform pseudo-data.
@@ -160,8 +160,8 @@ knowledge", carry information:
 At high temperature distillation becomes logit matching; the loss is multiplied by
 :math:`T^2` to keep the gradient scale.
 
-*Implementation:* :func:`llmkit.efficiency.systems.distillation.distillation_loss` with
-:func:`~llmkit.efficiency.systems.distillation.soft_targets`. The example repeats the
+*Implementation:* :func:`generativeaikit.efficiency.systems.distillation.distillation_loss` with
+:func:`~generativeaikit.efficiency.systems.distillation.soft_targets`. The example repeats the
 paper's omitted-digit experiment on seven-segment digits: a student that never sees a 3 still
 ranks 3 highly on test 3s when distilled at high temperature.
 
@@ -184,9 +184,9 @@ surviving weights, and Huffman coding of the cluster indices. The storage of a l
 
 with :math:`\ell_c` the Huffman code lengths and :math:`b` the bits of a centroid.
 
-*Implementation:* :func:`llmkit.efficiency.systems.pruning.kmeans_share` and
-:func:`~llmkit.efficiency.systems.pruning.huffman_lengths`, combined over the model by
-:func:`~llmkit.efficiency.systems.model.compress_model`. The example measures the bits per
+*Implementation:* :func:`generativeaikit.efficiency.systems.pruning.kmeans_share` and
+:func:`~generativeaikit.efficiency.systems.pruning.huffman_lengths`, combined over the model by
+:func:`~generativeaikit.efficiency.systems.model.compress_model`. The example measures the bits per
 weight and perplexity of each stage on the TinyGPT checkpoint and checks the Huffman lengths
 against the entropy bound.
 
@@ -209,8 +209,8 @@ token. An importance loss keeps the experts in use:
    \operatorname{softplus}(x W_n),\ k)\big), \qquad
    L_{\text{imp}} = \operatorname{CV}\Big(\sum_x G(x)\Big)^2 .
 
-*Implementation:* :class:`llmkit.efficiency.systems.moe.MoELayer` with ``noise=True`` and
-:func:`~llmkit.efficiency.systems.moe.importance_loss`. The example trains on clustered
+*Implementation:* :class:`generativeaikit.efficiency.systems.moe.MoELayer` with ``noise=True`` and
+:func:`~generativeaikit.efficiency.systems.moe.importance_loss`. The example trains on clustered
 inputs with and without balancing, counts dead experts, and checks the sparse dispatch
 against the dense top-2 mixture.
 
@@ -234,9 +234,9 @@ fixed-point rescale:
 
 The real multiplier :math:`M` is stored as an integer :math:`M_0` and a shift.
 
-*Implementation:* :func:`llmkit.efficiency.systems.quantization.zeropoint_quantize`,
-:func:`~llmkit.efficiency.systems.quantization.quantize_multiplier` and
-:func:`~llmkit.efficiency.systems.quantization.integer_matmul`. The example quantizes the
+*Implementation:* :func:`generativeaikit.efficiency.systems.quantization.zeropoint_quantize`,
+:func:`~generativeaikit.efficiency.systems.quantization.quantize_multiplier` and
+:func:`~generativeaikit.efficiency.systems.quantization.integer_matmul`. The example quantizes the
 TinyGPT weights per tensor and per channel and checks the integer product against the float
 product of the dequantized operands. Activation quantization is the exercise.
 
@@ -259,8 +259,8 @@ rescaling the running sum whenever the maximum grows:
 The same rule merges the statistics of two chunks, an associative operation that lets the
 softmax be computed blockwise.
 
-*Implementation:* :func:`llmkit.efficiency.systems.flash.online_softmax` and
-:func:`~llmkit.efficiency.systems.flash.merge_softmax_stats`. The example counts memory
+*Implementation:* :func:`generativeaikit.efficiency.systems.flash.online_softmax` and
+:func:`~generativeaikit.efficiency.systems.flash.merge_softmax_stats`. The example counts memory
 accesses per element and checks that merging random chunks in random orders reproduces the
 one-pass result.
 
@@ -284,9 +284,9 @@ the dense network. A winning ticket is the mask together with the initialization
 
 The same mask with a fresh random initialization does not train as well.
 
-*Implementation:* :func:`llmkit.efficiency.systems.lottery.find_ticket` with
-:func:`~llmkit.efficiency.systems.lottery.magnitude_masks` and
-:class:`~llmkit.efficiency.systems.lottery.MaskedOptimizer`. The example runs iterative
+*Implementation:* :func:`generativeaikit.efficiency.systems.lottery.find_ticket` with
+:func:`~generativeaikit.efficiency.systems.lottery.magnitude_masks` and
+:class:`~generativeaikit.efficiency.systems.lottery.MaskedOptimizer`. The example runs iterative
 pruning on a small MLP and compares the ticket with a random reinitialization and a random
 mask at each density.
 
@@ -308,9 +308,9 @@ hypothesis that fine-tuning changes have low intrinsic rank:
 
 The update can be merged into :math:`W_0` after training, so inference costs nothing extra.
 
-*Implementation:* :class:`llmkit.efficiency.systems.lora.LoRALinear`,
-:func:`~llmkit.efficiency.systems.lora.apply_lora` and
-:func:`~llmkit.efficiency.systems.lora.merge_lora`. The example adapts the TinyGPT checkpoint
+*Implementation:* :class:`generativeaikit.efficiency.systems.lora.LoRALinear`,
+:func:`~generativeaikit.efficiency.systems.lora.apply_lora` and
+:func:`~generativeaikit.efficiency.systems.lora.merge_lora`. The example adapts the TinyGPT checkpoint
 to upper-case Shakespeare at ranks 1 to 8, compares with full fine-tuning, and checks that the
 merged model has the same outputs and each update has rank :math:`r`.
 
@@ -334,8 +334,8 @@ loss:
 with :math:`f_i` the fraction of tokens dispatched to expert :math:`i` and :math:`P_i` its
 mean router probability. Tokens beyond capacity are dropped and pass through the residual.
 
-*Implementation:* :class:`llmkit.efficiency.systems.moe.MoELayer` with ``k=1`` and
-``capacity_factor``, and :func:`~llmkit.efficiency.systems.moe.load_balancing_loss`. The
+*Implementation:* :class:`generativeaikit.efficiency.systems.moe.MoELayer` with ``k=1`` and
+``capacity_factor``, and :func:`~generativeaikit.efficiency.systems.moe.load_balancing_loss`. The
 example sweeps the capacity factor with and without the auxiliary loss and checks routing,
 drops and the loss against a hand-built first-come-first-served dispatch.
 
@@ -358,8 +358,8 @@ columns run in floating point, the rest in int8 with vector-wise scales:
    + s_X s_W^\top \odot \sum_{j \notin O} \hat X_{:,j} \hat W_{j,:}, \qquad
    O = \{ j : \max_i |X_{ij}| \ge c \} .
 
-*Implementation:* :func:`llmkit.efficiency.systems.quantization.llm_int8_matmul` and
-:func:`~llmkit.efficiency.systems.quantization.absmax_quantize`. The example plants
+*Implementation:* :func:`generativeaikit.efficiency.systems.quantization.llm_int8_matmul` and
+:func:`~generativeaikit.efficiency.systems.quantization.absmax_quantize`. The example plants
 outlier features of growing size in the TinyGPT (rescaling the weights so the function is
 unchanged) and compares perplexity under vector-wise int8 and the decomposition.
 
@@ -381,9 +381,9 @@ the :math:`N \times N` score matrix to slow memory. The traffic drops from
 
    \Theta\!\Big(\frac{N^2 d^2}{M}\Big) \quad\text{for SRAM size}\ d \le M \le N d .
 
-*Implementation:* :func:`llmkit.efficiency.systems.flash.flash_attention` with
-:func:`~llmkit.efficiency.systems.flash.block_sizes`, compared with
-:func:`~llmkit.efficiency.systems.flash.naive_attention`; both count simulated reads and
+*Implementation:* :func:`generativeaikit.efficiency.systems.flash.flash_attention` with
+:func:`~generativeaikit.efficiency.systems.flash.block_sizes`, compared with
+:func:`~generativeaikit.efficiency.systems.flash.naive_attention`; both count simulated reads and
 writes of the slow memory. The example checks exact equality of the outputs and the traffic
 scaling in :math:`N`.
 
@@ -405,9 +405,9 @@ by updating the not-yet-quantized weights in lazy blocks:
    \delta_F = -\frac{w_q - \operatorname{quant}(w_q)}{[H_F^{-1}]_{qq}}\,
    (H_F^{-1})_{:,q}, \qquad H = 2 X^\top X .
 
-*Implementation:* :func:`llmkit.efficiency.systems.gptq.gptq_quantize` against
-:func:`~llmkit.efficiency.systems.gptq.rtn_quantize`, scored by
-:func:`~llmkit.efficiency.systems.gptq.layer_error`. The example quantizes the TinyGPT
+*Implementation:* :func:`generativeaikit.efficiency.systems.gptq.gptq_quantize` against
+:func:`~generativeaikit.efficiency.systems.gptq.rtn_quantize`, scored by
+:func:`~generativeaikit.efficiency.systems.gptq.layer_error`. The example quantizes the TinyGPT
 checkpoint at 2 to 5 bits and checks that with a diagonal Hessian GPTQ reduces to RTN. The
 inverse Hessian is formed explicitly before its Cholesky factor, which is fine at this size.
 
@@ -428,10 +428,10 @@ of columns choose the mask by the OBS saliency, then compensate the remaining we
    \varepsilon_{ij} = \frac{w_{ij}^2}{[H^{-1}]_{jj}^2}, \qquad
    W_{:,j+1:} \leftarrow W_{:,j+1:} - \frac{W_{:,j}}{[H^{-1}]_{jj}}\, H^{-1}_{j,j+1:} .
 
-*Implementation:* :func:`llmkit.efficiency.systems.pruning.sparsegpt_prune`. The example
+*Implementation:* :func:`generativeaikit.efficiency.systems.pruning.sparsegpt_prune`. The example
 compares it with magnitude pruning on the TinyGPT checkpoint, unstructured and in the
 2:4 pattern, and checks that every group of four weights keeps exactly two. Like the paper,
-:func:`~llmkit.efficiency.systems.model.compress_model` compresses the layers sequentially,
+:func:`~generativeaikit.efficiency.systems.model.compress_model` compresses the layers sequentially,
 each on the inputs of the already pruned layers before it.
 
 *References:* E. Frantar and D. Alistarh, "SparseGPT: massive language models can be
@@ -452,7 +452,7 @@ largest accumulated attention, and evicts the rest:
    \mathcal S_t = \operatorname{Recent}_r(t) \cup
    \operatorname{top}_{B - r}\Big\{ j : \sum_{s \le t} a_{s j} \Big\} .
 
-*Implementation:* :func:`llmkit.efficiency.systems.serving.evict_attention` with the
+*Implementation:* :func:`generativeaikit.efficiency.systems.serving.evict_attention` with the
 ``"h2o"``, ``"recent"`` and ``"random"`` policies. On simulated heads with heavy hitters
 H2O wins clearly; the TinyGPT heads attend locally and the premise fails, so the recent window
 beats it. The check recomputes every bounded step from the reported cache contents.
@@ -475,10 +475,10 @@ every request; paging wastes at most one partly filled block:
    \text{waste}_{\text{paged}} < B \ \text{slots per request}, \qquad
    \text{waste}_{\text{contig}} = L_{\max} - L .
 
-*Implementation:* :class:`llmkit.efficiency.systems.serving.BlockAllocator`,
-:func:`~llmkit.efficiency.systems.serving.paged_attention` and
-:func:`~llmkit.efficiency.systems.serving.simulate_serving` on a synthetic
-:func:`~llmkit.efficiency.systems.serving.request_trace`. The example checks that attention
+*Implementation:* :class:`generativeaikit.efficiency.systems.serving.BlockAllocator`,
+:func:`~generativeaikit.efficiency.systems.serving.paged_attention` and
+:func:`~generativeaikit.efficiency.systems.serving.simulate_serving` on a synthetic
+:func:`~generativeaikit.efficiency.systems.serving.request_trace`. The example checks that attention
 through a block table equals contiguous attention and compares batch size and throughput of
 the two allocators.
 
@@ -499,9 +499,9 @@ Gaussian weights use every level equally:
    q_i = \tfrac12\Big(\Phi^{-1}\big(\tfrac{i}{17}\big) + \Phi^{-1}\big(\tfrac{i+1}{17}\big)\Big),
    \qquad \hat w = s_b\, q_{c(w)},\ s_b = \max_{w \in b} |w| .
 
-*Implementation:* :func:`llmkit.efficiency.systems.quantization.nf4_levels`,
-:func:`~llmkit.efficiency.systems.quantization.nf4_quantize` and
-:func:`~llmkit.efficiency.systems.lora.apply_lora` with ``quantize="nf4"``. The level
+*Implementation:* :func:`generativeaikit.efficiency.systems.quantization.nf4_levels`,
+:func:`~generativeaikit.efficiency.systems.quantization.nf4_quantize` and
+:func:`~generativeaikit.efficiency.systems.lora.apply_lora` with ``quantize="nf4"``. The level
 construction is simplified to symmetric halves with an exact zero; double quantization of the
 scales and paged optimizers are omitted.
 
@@ -524,7 +524,7 @@ protects them without mixed precision:
    s = \bar{|x|}^{\alpha},\ \alpha^\star = \arg\min_\alpha
    \lVert Q(W \operatorname{diag}(s))\operatorname{diag}(s)^{-1} X - W X \rVert .
 
-*Implementation:* :func:`llmkit.efficiency.systems.gptq.awq_quantize` searches
+*Implementation:* :func:`generativeaikit.efficiency.systems.gptq.awq_quantize` searches
 :math:`\alpha` on a grid per layer. The example compares RTN, AWQ and GPTQ at 2 to 5 bits on
 the TinyGPT checkpoint and checks that the :math:`\alpha = 0` candidate reproduces RTN.
 
@@ -549,9 +549,9 @@ latent full-precision copy:
 
 Matrix products then need only additions and subtractions.
 
-*Implementation:* :class:`llmkit.efficiency.systems.bitnet.BitLinear`,
-:func:`~llmkit.efficiency.systems.bitnet.ternary_quantize` and
-:func:`~llmkit.efficiency.systems.bitnet.bitnet`, which swaps every linear layer of a
+*Implementation:* :class:`generativeaikit.efficiency.systems.bitnet.BitLinear`,
+:func:`~generativeaikit.efficiency.systems.bitnet.ternary_quantize` and
+:func:`~generativeaikit.efficiency.systems.bitnet.bitnet`, which swaps every linear layer of a
 TinyGPT. The example compares post-training ternarization with ternary-aware training, then
 trains ternary and float models from scratch, and checks the straight-through gradient; the claim that ternary matches float holds in the
 paper only from about 3B parameters, so the tiny model shows a gap.

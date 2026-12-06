@@ -22,11 +22,11 @@ Fitting this logistic model to the verdicts recovers :math:`b`.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.utils import central_difference
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.utils import central_difference
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
+ev = generativeaikit.evaluation
 quality = np.random.default_rng(0).normal(size=(3000, 2))
 biases = np.array([0.0, 0.5, 1.0, 1.5, 2.0])
 studies = [ev.judge_pairs(quality, float(b), seed=1) for b in biases]

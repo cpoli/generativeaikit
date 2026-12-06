@@ -22,11 +22,11 @@ Score paraphrases of Shakespeare lines.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.utils import words
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.utils import words
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
+ev = generativeaikit.evaluation
 refs = [
     [
         words("the quality of mercy is not strained"),

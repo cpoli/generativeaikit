@@ -1,14 +1,14 @@
-"""Checkpoints for :mod:`llmkit.adversarial`: the StyleGAN of the truncation example.
+"""Checkpoints for :mod:`generativeaikit.adversarial`: the StyleGAN of the truncation example.
 
-Loaded by :func:`llmkit.adversarial.stylegan_digits`. Weights are stored as float32
+Loaded by :func:`generativeaikit.adversarial.stylegan_digits`. Weights are stored as float32
 (PLAN.md D7); training takes about 20 seconds on an M4.
 
 Slugs
 -----
 ``stylegan_digits``
-    A :class:`~llmkit.adversarial.StyleGenerator` trained by
-    :func:`~llmkit.adversarial.train_gan` for 1000 steps on 1024 8x8
-    ``llmkit.datasets.digits``, against a discriminator with the minibatch
+    A :class:`~generativeaikit.adversarial.StyleGenerator` trained by
+    :func:`~generativeaikit.adversarial.train_gan` for 1000 steps on 1024 8x8
+    ``generativeaikit.datasets.digits``, against a discriminator with the minibatch
     standard deviation channel.
 """
 
@@ -16,8 +16,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit import datasets
+from generativeaikit import adversarial as adv
+from generativeaikit import datasets
 
 
 def build(seed: int) -> dict[str, dict[str, np.ndarray]]:

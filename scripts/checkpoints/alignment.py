@@ -1,21 +1,21 @@
-"""Checkpoints for :mod:`llmkit.alignment`: the three frozen stages of the pipeline.
+"""Checkpoints for :mod:`generativeaikit.alignment`: the three frozen stages of the pipeline.
 
 Every example starts from these weights instead of retraining them; together they take
 about two minutes on an M4. Weights are stored as float32 (PLAN.md D7) and loaded as
-float64 by :func:`llmkit.alignment.load_policy` and
-:func:`llmkit.alignment.load_reward_model`.
+float64 by :func:`generativeaikit.alignment.load_policy` and
+:func:`generativeaikit.alignment.load_reward_model`.
 
 Slugs
 -----
 ``base``
-    :data:`~llmkit.alignment.ALIGNMENT_GPT` pretrained for 4000 steps on 20,000 rows
-    of :func:`~llmkit.alignment.addition_corpus` (40% hinted): mostly direct answers,
+    :data:`~generativeaikit.alignment.ALIGNMENT_GPT` pretrained for 4000 steps on 20,000 rows
+    of :func:`~generativeaikit.alignment.addition_corpus` (40% hinted): mostly direct answers,
     some wrong, a quarter scratchpads.
 ``sft``
     ``base`` fine-tuned for 300 steps on 1000 ``"mixed"``
-    :func:`~llmkit.alignment.demonstrations` (Ouyang et al. 2022).
+    :func:`~generativeaikit.alignment.demonstrations` (Ouyang et al. 2022).
 ``rm``
-    A :class:`~llmkit.alignment.RewardModel` started from ``sft`` and trained for 800
+    A :class:`~generativeaikit.alignment.RewardModel` started from ``sft`` and trained for 800
     steps on 4096 comparisons of ``sft`` samples by the simulated human.
 """
 
@@ -23,8 +23,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.alignment import (
+from generativeaikit import neural as nn
+from generativeaikit.alignment import (
     ALIGNMENT_GPT,
     RewardModel,
     addition_corpus,

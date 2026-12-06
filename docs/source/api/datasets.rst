@@ -1,9 +1,9 @@
-llmkit.datasets
-===============
+generativeaikit.datasets
+========================
 
-.. automodule:: llmkit.datasets
+.. automodule:: generativeaikit.datasets
    :no-members:
 
-.. autofunction:: llmkit.datasets.shakespeare
+.. autofunction:: generativeaikit.datasets.shakespeare
 
-.. autodata:: llmkit.datasets.shakespeare.VAL_FRACTION
+.. autodata:: generativeaikit.datasets.shakespeare.VAL_FRACTION

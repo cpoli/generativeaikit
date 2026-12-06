@@ -1,5 +1,5 @@
-Exercises: llmkit.adversarial
-=============================
+Exercises: generativeaikit.adversarial
+======================================
 
 .. include:: /_generated/nav/adversarial.rst
 
@@ -11,9 +11,9 @@ the image exercises take a minute or more each and are left to the notebooks.
 
 .. testsetup:: *
 
-   from llmkit import neural as nn
+   from generativeaikit import neural as nn
 
-   adv = llmkit.adversarial
+   adv = generativeaikit.adversarial
 
 1. Predictability minimization: three factors
 ---------------------------------------------
@@ -151,7 +151,7 @@ eigenvalue :math:`\lambda` of :math:`J`.
 -------------------------------------------------------------
 
 From :doc:`/api/gallery/adversarial/dynamics/plot_14_spectral_norm`.
-Run :func:`~llmkit.adversarial.power_iteration` on a matrix whose two
+Run :func:`~generativeaikit.adversarial.power_iteration` on a matrix whose two
 largest singular values are 1 and 0.9, and on one where they are 1 and 0.5.
 How many iterations does each need for three correct digits, and why?
 
@@ -183,7 +183,7 @@ How many iterations does each need for three correct digits, and why?
 From :doc:`/api/gallery/adversarial/dynamics/plot_15_r1_dirac_gan`.
 For the Dirac-GAN with R1 and simultaneous steps of size :math:`h`, find the
 :math:`\gamma` that makes convergence fastest, first from the eigenvalues
-of :math:`I + hJ` and then by running :func:`~llmkit.adversarial.dirac_gan`.
+of :math:`I + hJ` and then by running :func:`~generativeaikit.adversarial.dirac_gan`.
 
 .. dropdown:: Solution
 

@@ -21,10 +21,10 @@ selection rule can reach.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.reasoning.visualizers import plots
+import generativeaikit
+from generativeaikit.reasoning.visualizers import plots
 
-R = llmkit.reasoning
+R = generativeaikit.reasoning
 generator = R.load_model("scratch")
 verifier = R.load_model("verifier_outcome")
 

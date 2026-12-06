@@ -22,10 +22,10 @@ pass through the noise, and declines as more features let the norm shrink.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.scaling.visualizers import plots
+import generativeaikit
+from generativeaikit.scaling.visualizers import plots
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 features = np.union1d(np.geomspace(4, 2000, 24).astype(int), [40])
 curve = sc.random_features_curve(features, n_train=40, noise=0.1, trials=30, seed=0)
 

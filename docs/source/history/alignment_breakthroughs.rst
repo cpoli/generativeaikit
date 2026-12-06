@@ -25,9 +25,9 @@ principles, and DPO, IPO and KTO removed the reward model and the RL loop altoge
 *Verifiable rewards*: when an answer can be checked, the check is the reward, and GRPO,
 RLVR, DeepSeek-R1-Zero and self-distilled RLVR train reasoning straight from it.
 
-This chronology traces the ideas behind :mod:`llmkit.alignment`. Every entry works on one
+This chronology traces the ideas behind :mod:`generativeaikit.alignment`. Every entry works on one
 fixed task, three-digit addition, with one fixed pipeline: a 27,552-parameter
-:class:`~llmkit.neural.TinyGPT` is "pretrained" on a web-like mixture with a third of its
+:class:`~generativeaikit.neural.TinyGPT` is "pretrained" on a web-like mixture with a third of its
 direct answers slightly wrong, fine-tuned on clean demonstrations, and then optimized. The
 simulated human prefers by Bradley-Terry on a hidden reward that is known exactly, so
 reward-model overoptimization, KL and accuracy are measured against the truth rather than
@@ -55,9 +55,9 @@ Strengths are identified up to a constant, and the maximum-likelihood fit has a 
 fixed-point iteration (Zermelo 1929, Hunter 2004). Seventy years later, the same model is
 the likelihood of every reward model trained on human preferences.
 
-*Implementation:* :func:`~llmkit.alignment.bradley_terry_probability`,
-:func:`~llmkit.alignment.simulate_comparisons` and
-:func:`~llmkit.alignment.fit_bradley_terry`, the MM iteration of Hunter. The example fits
+*Implementation:* :func:`~generativeaikit.alignment.bradley_terry_probability`,
+:func:`~generativeaikit.alignment.simulate_comparisons` and
+:func:`~generativeaikit.alignment.fit_bradley_terry`, the MM iteration of Hunter. The example fits
 strengths to simulated duels between eight items, with an error that shrinks as the duels
 grow from 200 to 20,000, and checks that the simulated human's votes follow the
 Bradley-Terry curve of the hidden gold gap.
@@ -85,10 +85,10 @@ for any baseline :math:`b` that does not depend on :math:`y`. For a language mod
 :math:`\log \pi_\theta(y)` is the sum of the token log-probabilities of the response, so
 the reward needs no gradient at all: a checker, a human or a learned model will do.
 
-*Implementation:* :func:`~llmkit.alignment.optimize_policy` with ``method="reinforce"``
+*Implementation:* :func:`~generativeaikit.alignment.optimize_policy` with ``method="reinforce"``
 whitens the batch of sequence rewards (the mean is the baseline) and applies
-:func:`~llmkit.alignment.reinforce_loss` to the log-probabilities of
-:func:`~llmkit.alignment.token_logprobs`. The example first shows on a three-answer softmax
+:func:`~generativeaikit.alignment.reinforce_loss` to the log-probabilities of
+:func:`~generativeaikit.alignment.token_logprobs`. The example first shows on a three-answer softmax
 that the baseline leaves the gradient unbiased and more than halves its variance, then
 raises the SFT policy's held-out addition accuracy above 0.7 with the verifier as reward.
 
@@ -113,10 +113,10 @@ with the Bradley-Terry likelihood,
 and the agent was trained by reinforcement learning against :math:`r_\phi`. About 900
 human comparisons were enough to teach a simulated robot a backflip.
 
-*Implementation:* :func:`~llmkit.alignment.collect_preferences` samples two responses per
-prompt from the SFT policy and has :func:`~llmkit.alignment.simulated_human` compare them by
-Bradley-Terry on the hidden :func:`~llmkit.alignment.gold_reward`;
-:func:`~llmkit.alignment.train_reward_model` fits a small transformer read out at the last
+*Implementation:* :func:`~generativeaikit.alignment.collect_preferences` samples two responses per
+prompt from the SFT policy and has :func:`~generativeaikit.alignment.simulated_human` compare them by
+Bradley-Terry on the hidden :func:`~generativeaikit.alignment.gold_reward`;
+:func:`~generativeaikit.alignment.train_reward_model` fits a small transformer read out at the last
 response token. Held-out agreement with the hidden reward grows with the number of
 labelled pairs (256, 1024 and the 4096 of the bundled model, which every later entry uses),
 and the score correlates with the hidden reward on fresh samples.
@@ -142,8 +142,8 @@ by moving a token's probability far:
 
 PPO is the optimizer of InstructGPT and of most RLHF that followed.
 
-*Implementation:* :func:`~llmkit.alignment.ppo_loss` and
-:func:`~llmkit.alignment.clip_fraction`; :func:`~llmkit.alignment.optimize_policy` with
+*Implementation:* :func:`~generativeaikit.alignment.ppo_loss` and
+:func:`~generativeaikit.alignment.clip_fraction`; :func:`~generativeaikit.alignment.optimize_policy` with
 ``method="ppo"`` uses whitened returns-to-go as advantages instead of a learned value
 function (no critic network). With four epochs per batch instead of one, the policy learns
 more from the same rollouts and more tokens reach the edge of the clip range.
@@ -168,7 +168,7 @@ never seen, they penalized the divergence from the pretrained model inside the r
 Its expectation is :math:`\mathbb E[r_\phi] - \beta\,\mathrm{KL}(\pi_\theta \,\|\,
 \pi_{ref})`, the objective every later method keeps, explicitly or implicitly.
 
-*Implementation:* :func:`~llmkit.alignment.kl_penalized_rewards` puts the per-token penalty
+*Implementation:* :func:`~generativeaikit.alignment.kl_penalized_rewards` puts the per-token penalty
 on every response token and the reward-model score on the last. The example runs PPO
 against the bundled reward model at :math:`\beta \in \{0, 0.05, 0.3\}`: at
 :math:`\beta = 0` the policy reaches a KL of about 22 nats and a gold reward of 0.09, at
@@ -195,9 +195,9 @@ likelihood on the response given the instruction,
 
 and the gain comes from the mixture of tasks, not the loss.
 
-*Implementation:* :func:`~llmkit.alignment.instruction_tasks` builds copy, reverse and sort
+*Implementation:* :func:`~generativeaikit.alignment.instruction_tasks` builds copy, reverse and sort
 on the same inputs, told apart only by an instruction token, and
-:func:`~llmkit.alignment.task_accuracy` scores each. A 26,144-parameter model trained on the
+:func:`~generativeaikit.alignment.task_accuracy` scores each. A 26,144-parameter model trained on the
 mixture reaches 0.69, 0.73 and 0.99 exact-match accuracy when instructed, against 0.19, 0.21
 and 0.57 when the instruction is replaced by ``"?"``: the instruction, not the input,
 selects the task.
@@ -223,9 +223,9 @@ the KL penalty (plus an optional pretraining term, PPO-ptx):
 
 Labellers preferred the outputs of the 1.3B InstructGPT model to those of the 175B GPT-3.
 
-*Implementation:* the whole pipeline on addition: :func:`~llmkit.alignment.load_policy`
-gives the bundled base and SFT models, :func:`~llmkit.alignment.load_reward_model` the
-reward model, and :func:`~llmkit.alignment.optimize_policy` the PPO stage. The hidden gold
+*Implementation:* the whole pipeline on addition: :func:`~generativeaikit.alignment.load_policy`
+gives the bundled base and SFT models, :func:`~generativeaikit.alignment.load_reward_model` the
+reward model, and :func:`~generativeaikit.alignment.optimize_policy` the PPO stage. The hidden gold
 reward climbs at each stage, 0.52 for the base model, 0.65 after SFT and 0.78 after PPO at
 :math:`\beta = 0.3`; PPO-ptx is left as the exercise.
 
@@ -249,10 +249,10 @@ two responses, and those AI labels train the preference model:
 with :math:`s` the feedback model's judgment of how well a response follows the
 constitution.
 
-*Implementation:* :data:`~llmkit.alignment.systems.constitutional.CONSTITUTION` holds six principles of a good
-addition response, and a rule-based critic (:func:`~llmkit.alignment.critique`) stands in for
-the model critiquing itself; :func:`~llmkit.alignment.revise` rewrites a response to satisfy
-the principles and :func:`~llmkit.alignment.ai_labeller` turns the critic into preference
+*Implementation:* :data:`~generativeaikit.alignment.systems.constitutional.CONSTITUTION` holds six principles of a good
+addition response, and a rule-based critic (:func:`~generativeaikit.alignment.critique`) stands in for
+the model critiquing itself; :func:`~generativeaikit.alignment.revise` rewrites a response to satisfy
+the principles and :func:`~generativeaikit.alignment.ai_labeller` turns the critic into preference
 labels. Revised responses violate no principle; DPO on the AI labels lifts the gold reward
 from 0.65 to 0.83 and cuts the total violations of the SFT samples, with no human label at
 all.
@@ -278,10 +278,10 @@ for best-of-:math:`n` sampling, whose KL is exactly
 :math:`\log n - (n - 1)/n`, and for RL. Larger reward models overoptimize later.
 
 *Implementation:* here the gold reward is not a model but the true hidden reward, so the
-curves are exact. :func:`~llmkit.alignment.best_of_n` uses
-:func:`~llmkit.alignment.expected_max_weights` to compute the expected best-of-:math:`n` gold
-reward without resampling, :func:`~llmkit.alignment.best_of_n_kl` its KL, and
-:func:`~llmkit.alignment.fit_goodhart` fits both functional forms. Best-of-:math:`n` gold
+curves are exact. :func:`~generativeaikit.alignment.best_of_n` uses
+:func:`~generativeaikit.alignment.expected_max_weights` to compute the expected best-of-:math:`n` gold
+reward without resampling, :func:`~generativeaikit.alignment.best_of_n_kl` its KL, and
+:func:`~generativeaikit.alignment.fit_goodhart` fits both functional forms. Best-of-:math:`n` gold
 peaks at :math:`n = 8`; along a PPO run with a weak KL penalty the gold reward rises from 0.68
 to 0.73 and falls to 0.52 while the proxy keeps climbing.
 
@@ -304,11 +304,11 @@ the Bradley-Terry likelihood removes both the reward model and the RL loop:
    \frac{\pi_\theta(y_w \mid x)}{\pi_{ref}(y_w \mid x)} - \beta \log
    \frac{\pi_\theta(y_l \mid x)}{\pi_{ref}(y_l \mid x)}\Big) .
 
-*Implementation:* :func:`~llmkit.alignment.kl_optimal_policy` computes the closed-form
-optimum on a small discrete problem, :func:`~llmkit.alignment.dpo_loss` the loss and
-:func:`~llmkit.alignment.implicit_reward` the reward the policy defines;
-:func:`~llmkit.alignment.optimize_preferences` trains on the simulated human's pairs,
-scored by :func:`~llmkit.alignment.sequence_logprobs`. Sixty DPO steps lift the gold reward
+*Implementation:* :func:`~generativeaikit.alignment.kl_optimal_policy` computes the closed-form
+optimum on a small discrete problem, :func:`~generativeaikit.alignment.dpo_loss` the loss and
+:func:`~generativeaikit.alignment.implicit_reward` the reward the policy defines;
+:func:`~generativeaikit.alignment.optimize_preferences` trains on the simulated human's pairs,
+scored by :func:`~generativeaikit.alignment.sequence_logprobs`. Sixty DPO steps lift the gold reward
 of the SFT model from 0.65 to 0.77.
 
 *References:* R. Rafailov, A. Sharma, E. Mitchell, S. Ermon, C. D. Manning and C. Finn,
@@ -330,8 +330,8 @@ KL regularization is ignored. IPO regresses the margin onto a finite target inst
    \qquad h_\theta = \log \frac{\pi_\theta(y_w)\,\pi_{ref}(y_l)}{\pi_\theta(y_l)\,
    \pi_{ref}(y_w)} .
 
-*Implementation:* :func:`~llmkit.alignment.ipo_loss`, run through the same
-:func:`~llmkit.alignment.optimize_preferences` as DPO. With a small coefficient and a long
+*Implementation:* :func:`~generativeaikit.alignment.ipo_loss`, run through the same
+:func:`~generativeaikit.alignment.optimize_preferences` as DPO. With a small coefficient and a long
 run, DPO drives the mean margin to 10.7 nats and the gold reward down to 0.34; IPO holds the
 margin near its target, 2.6, and reaches a gold reward of 0.77.
 
@@ -357,9 +357,9 @@ the user. If the learned reward mixes correctness and agreement,
 then the optimized policy agrees with a wrong belief more as :math:`\beta` falls, however
 well the reference model knows the answer.
 
-*Implementation:* :func:`~llmkit.alignment.belief_prompts` puts a (wrong) stated sum in
-front of each problem, :func:`~llmkit.alignment.sycophantic_reward` is the mixed reward and
-:func:`~llmkit.alignment.sycophancy_curve` the exact KL-regularized optimum along a sweep of
+*Implementation:* :func:`~generativeaikit.alignment.belief_prompts` puts a (wrong) stated sum in
+front of each problem, :func:`~generativeaikit.alignment.sycophantic_reward` is the mixed reward and
+:func:`~generativeaikit.alignment.sycophancy_curve` the exact KL-regularized optimum along a sweep of
 :math:`\beta`. The SFT model's own probability of the right answer is 0.66; with
 :math:`w = 0.4` the optimum never agrees with the wrong belief, with :math:`w = 0.6` it
 always does at small :math:`\beta`.
@@ -389,8 +389,8 @@ with :math:`z_0` an estimate of :math:`\mathrm{KL}(\pi_\theta \,\|\, \pi_{ref})`
 mismatched pairs, and the loss :math:`\mathbb E[\lambda_y - v]`. Unpaired thumbs-up and
 thumbs-down data is far easier to collect than rankings.
 
-*Implementation:* :func:`~llmkit.alignment.kto_loss` and
-:func:`~llmkit.alignment.kto_reference_point`; ``optimize_preferences(method="kto")``
+*Implementation:* :func:`~generativeaikit.alignment.kto_loss` and
+:func:`~generativeaikit.alignment.kto_reference_point`; ``optimize_preferences(method="kto")``
 splits each pair into one desirable and one undesirable example and forgets the pairing.
 On the same data, the gold reward goes from 0.65 (SFT) to 0.77 with DPO and 0.82 with KTO.
 
@@ -415,8 +415,8 @@ then apply the clipped surrogate with a KL term against the reference written as
 unbiased estimator :math:`e^{q} - q - 1`, :math:`q = \log \pi_{ref} - \log \pi_\theta`.
 Memory falls by a model, and the method fits binary, verifiable rewards well.
 
-*Implementation:* :func:`~llmkit.alignment.grpo_advantages` and
-:func:`~llmkit.alignment.grpo_loss`, run by :func:`~llmkit.alignment.optimize_policy` with
+*Implementation:* :func:`~generativeaikit.alignment.grpo_advantages` and
+:func:`~generativeaikit.alignment.grpo_loss`, run by :func:`~generativeaikit.alignment.optimize_policy` with
 ``method="grpo"``. Groups whose responses all score the same carry no signal. From the SFT
 model, groups of 8 raise accuracy from 0.51 to 0.79 and groups of 2 from 0.52 to 0.76.
 
@@ -440,8 +440,8 @@ instruction) and nothing otherwise,
 
 A verifier cannot be flattered, so the overoptimization of a learned reward does not arise.
 
-*Implementation:* :func:`~llmkit.alignment.verifiable_reward` wraps
-``llmkit.datasets.verify``. The example runs the same PPO twice from the SFT model: against
+*Implementation:* :func:`~generativeaikit.alignment.verifiable_reward` wraps
+``generativeaikit.datasets.verify``. The example runs the same PPO twice from the SFT model: against
 the reward model the hidden gold reward falls from 0.68 to 0.50, against the verifier it
 rises from 0.70 to 0.87.
 
@@ -465,8 +465,8 @@ Accuracy on competition maths rose steadily, and so did the length of the respon
 model learned on its own to reason at length, re-check and backtrack before answering.
 
 *Implementation:* GRPO from the *base* checkpoint with
-:func:`~llmkit.alignment.verifiable_reward` plus :math:`0.2` times
-:func:`~llmkit.alignment.format_reward`, which pays for a closed scratchpad. Accuracy rises
+:func:`~generativeaikit.alignment.verifiable_reward` plus :math:`0.2` times
+:func:`~generativeaikit.alignment.format_reward`, which pays for a closed scratchpad. Accuracy rises
 from 0.34 to 0.77 and the mean response length from 16.8 to 30.7 tokens, as the policy
 switches from guessing direct answers, the bulk of its pretraining mixture, to writing
 column-by-column work.
@@ -495,10 +495,10 @@ direction of an update and the teacher decides which tokens carry it:
 
 with :math:`\lambda` decayed to zero during training.
 
-*Implementation:* :func:`~llmkit.alignment.self_distilled_advantages`;
-:func:`~llmkit.alignment.optimize_policy` with ``method="rlsd"`` scores each sampled
+*Implementation:* :func:`~generativeaikit.alignment.self_distilled_advantages`;
+:func:`~generativeaikit.alignment.optimize_policy` with ``method="rlsd"`` scores each sampled
 response under the policy itself with the hint ``"0052="`` in front
-(:func:`~llmkit.alignment.hint_tokens`). From the base model, RLSD matches GRPO's accuracy
+(:func:`~generativeaikit.alignment.hint_tokens`). From the base model, RLSD matches GRPO's accuracy
 (0.79 against 0.76) at a much smaller KL from the reference (1.8 against 9.7 nats).
 
 *References:* C. Yang et al., "Self-distilled RLVR" (2026),

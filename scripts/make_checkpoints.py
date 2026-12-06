@@ -1,4 +1,4 @@
-"""Regenerate the bundled checkpoints in ``llmkit/_checkpoints/`` (PLAN.md, D7).
+"""Regenerate the bundled checkpoints in ``generativeaikit/_checkpoints/`` (PLAN.md, D7).
 
 Each ``scripts/checkpoints/<domain>.py`` defines
 
@@ -7,8 +7,8 @@ Each ``scripts/checkpoints/<domain>.py`` defines
     def build(seed: int) -> dict[str, dict[str, numpy.ndarray]]:
         '''Train and return {slug: {array name: array}}.'''
 
-and this script writes ``llmkit/_checkpoints/<domain>_<slug>.npz`` for every
-slug, recording the seed and ``llmkit.__version__`` in each file, then checks
+and this script writes ``generativeaikit/_checkpoints/<domain>_<slug>.npz`` for every
+slug, recording the seed and ``generativeaikit.__version__`` in each file, then checks
 the 5 MB total. Usage::
 
     python scripts/make_checkpoints.py            # every domain
@@ -22,8 +22,8 @@ import importlib.util
 import sys
 from pathlib import Path
 
-import llmkit
-from llmkit import _checkpoints
+import generativeaikit
+from generativeaikit import _checkpoints
 
 SCRIPTS = Path(__file__).resolve().parent / "checkpoints"
 
@@ -41,7 +41,9 @@ def run(domain: str, path: Path, seed: int) -> list[Path]:
     spec.loader.exec_module(module)
     built = module.build(seed)
     return [
-        _checkpoints.save(f"{domain}_{slug}", arrays, seed=seed, version=llmkit.__version__)
+        _checkpoints.save(
+            f"{domain}_{slug}", arrays, seed=seed, version=generativeaikit.__version__
+        )
         for slug, arrays in built.items()
     ]
 
@@ -49,7 +51,7 @@ def run(domain: str, path: Path, seed: int) -> list[Path]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("domains", nargs="*", help="domains to rebuild (default: all)")
-    parser.add_argument("--seed", type=int, default=llmkit.DEFAULT_SEED)
+    parser.add_argument("--seed", type=int, default=generativeaikit.DEFAULT_SEED)
     args = parser.parse_args(argv)
     scripts = discover()
     unknown = sorted(set(args.domains) - set(scripts))

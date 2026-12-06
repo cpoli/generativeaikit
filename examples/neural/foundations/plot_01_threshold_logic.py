@@ -20,7 +20,7 @@ import itertools
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.neural.systems.history import GATES, gate, xor_network
+from generativeaikit.neural.systems.history import GATES, gate, xor_network
 
 # %%
 # Truth tables

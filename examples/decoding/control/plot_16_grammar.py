@@ -22,12 +22,12 @@ the mask.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit import datasets
-from llmkit.decoding.utils import train_char_gpt
-from llmkit.decoding.visualizers import plots
+import generativeaikit
+from generativeaikit import datasets
+from generativeaikit.decoding.utils import train_char_gpt
+from generativeaikit.decoding.visualizers import plots
 
-dec = llmkit.decoding
+dec = generativeaikit.decoding
 data = datasets.arithmetic(2000, 2, seed=0)
 vocab = datasets.ARITHMETIC_CHARS
 text = "".join(p + a for p, a in zip(data.problems, data.answers, strict=True))

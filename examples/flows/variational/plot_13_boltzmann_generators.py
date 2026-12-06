@@ -33,8 +33,8 @@ whose right well is :math:`\Delta F \approx 1.86` higher than its left one.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import flows
-from llmkit.flows.visualizers import plots
+from generativeaikit import flows
+from generativeaikit.flows.visualizers import plots
 
 data = flows.well_samples(1000, "left", seed=0)
 print(f"training data in the right well: {(data[:, 0] > 0).mean():.0%}")

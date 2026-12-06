@@ -3,7 +3,7 @@ Normalizing flows: exercises
 
 .. include:: /_generated/nav/flows.rst
 
-One exercise per gallery example of :mod:`llmkit.flows`, in the order of the
+One exercise per gallery example of :mod:`generativeaikit.flows`, in the order of the
 :doc:`history </history/flows_breakthroughs>`. Each starts from the example's own setup on
 standardized moons, keeps training budgets to a few hundred steps so the solutions run in
 seconds, and checks its answer numerically. ``x`` holds 1000 standardized moons points and
@@ -13,9 +13,9 @@ seconds, and checks its answer numerically. ``x`` holds 1000 standardized moons 
 
    import numpy as np
 
-   from llmkit import datasets
-   from llmkit import flows as fl
-   from llmkit import neural as nn
+   from generativeaikit import datasets
+   from generativeaikit import flows as fl
+   from generativeaikit import neural as nn
 
    x = datasets.moons(1000, seed=0).x
    x = (x - x.mean(0)) / x.std(0)
@@ -260,7 +260,7 @@ From :doc:`/api/gallery/flows/continuous/plot_09_neural_ode`. Train with ``steps
    The NLL is the same, but with two steps it is the NLL of a different model: the
    discretized map, whose log-determinant no longer matches its own Jacobian
    (error about :math:`10^{-2}`, against :math:`4 \times 10^{-6}` at 16 steps). Because
-   llmkit backpropagates through the fixed steps, the coarse model is trained consistently
+   generativeaikit backpropagates through the fixed steps, the coarse model is trained consistently
    and costs eight times less, but it is not the continuous flow, and its density need not
    integrate to one.
 

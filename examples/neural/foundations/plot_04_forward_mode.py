@@ -18,7 +18,7 @@ error, alongside the value.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.neural.systems.history import Dual, dual_exp, dual_sin, dual_tanh, jvp
+from generativeaikit.neural.systems.history import Dual, dual_exp, dual_sin, dual_tanh, jvp
 
 # %%
 # A Wengert list

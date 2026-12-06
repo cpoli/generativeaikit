@@ -19,7 +19,7 @@ the input scale.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.neural.systems.history import least_squares, lms
+from generativeaikit.neural.systems.history import least_squares, lms
 
 # %%
 # Noisy linear regression

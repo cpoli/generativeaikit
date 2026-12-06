@@ -24,8 +24,8 @@ Compare the distances on the paper's parallel-lines example, then estimate
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit.adversarial.visualizers import plots
+from generativeaikit import adversarial as adv
+from generativeaikit.adversarial.visualizers import plots
 
 # %%
 # Parallel lines
@@ -54,7 +54,7 @@ for t in (0.1, 0.5):
 # A weight-clipped critic
 # -----------------------
 # For :math:`P = N(s, 1)` and :math:`Q = N(0, 1)`, :math:`W_1 = s` (the
-# shift), which :func:`~llmkit.adversarial.wasserstein_1d` confirms from
+# shift), which :func:`~generativeaikit.adversarial.wasserstein_1d` confirms from
 # samples. A critic clipped to :math:`c = 0.05` gives values far from
 # :math:`s`, but in a fixed ratio: it estimates :math:`K s`.
 

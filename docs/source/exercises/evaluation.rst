@@ -1,5 +1,5 @@
-Exercises: llmkit.evaluation
-============================
+Exercises: generativeaikit.evaluation
+=====================================
 
 .. include:: /_generated/nav/evaluation.rst
 
@@ -13,10 +13,10 @@ The solutions share this setup:
 
    >>> from math import comb
    >>> from collections import Counter
-   >>> from llmkit.evaluation.utils import softmax, words
-   >>> ev = llmkit.evaluation
-   >>> train = llmkit.datasets.shakespeare("train")
-   >>> val = llmkit.datasets.shakespeare("val")
+   >>> from generativeaikit.evaluation.utils import softmax, words
+   >>> ev = generativeaikit.evaluation
+   >>> train = generativeaikit.datasets.shakespeare("train")
+   >>> val = generativeaikit.datasets.shakespeare("val")
    >>> alphabet = "".join(sorted(set(train + val)))
 
 1. Text metrics: a word error rate above 1

@@ -23,9 +23,9 @@ across pretraining.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit import pretraining as pt
-from llmkit.pretraining.utils import shakespeare_ids, windows
+from generativeaikit import neural as nn
+from generativeaikit import pretraining as pt
+from generativeaikit.pretraining.utils import shakespeare_ids, windows
 
 T, D, LAYERS, HEADS = 32, 32, 2, 4
 
@@ -96,8 +96,8 @@ plt.show()
 # --------
 # GPT fine-tunes on :math:`L_2 + \lambda L_1`, with the language-model loss
 # :math:`L_1` as an auxiliary term (``lm_weight`` of
-# :func:`~llmkit.pretraining.systems.finetune.classification_loss`). Here half of the windows
-# are corrupted text. What happens to the held-out LM loss with
+# :func:`~generativeaikit.pretraining.systems.finetune.classification_loss`). Here half of the
+# windows are corrupted text. What happens to the held-out LM loss with
 # ``lm_weight=0.5``, and why is this task a poor fit for the auxiliary loss?
 #
 # A worked solution is in :doc:`/exercises/pretraining`.

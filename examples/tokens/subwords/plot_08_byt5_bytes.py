@@ -23,14 +23,14 @@ Measure both sides on Shakespeare with simulated typos.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tokens.utils.text import word_tokens
-from llmkit.tokens.visualizers import plots
+import generativeaikit
+from generativeaikit.tokens.utils.text import word_tokens
+from generativeaikit.tokens.visualizers import plots
 
-tk = llmkit.tokens
+tk = generativeaikit.tokens
 rng = np.random.default_rng(0)
-train = llmkit.datasets.shakespeare()[:200_000]
-val = llmkit.datasets.shakespeare("val")[:20_000]
+train = generativeaikit.datasets.shakespeare()[:200_000]
+val = generativeaikit.datasets.shakespeare("val")[:20_000]
 byt5 = tk.ByteTokenizer()
 bpe = tk.train_byte_bpe(train, 2000)
 

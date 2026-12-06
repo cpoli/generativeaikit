@@ -1,89 +1,89 @@
-llmkit.tools
-============
+generativeaikit.tools
+=====================
 
 .. include:: /_generated/nav/tools.rst
 
-.. automodule:: llmkit.tools
+.. automodule:: generativeaikit.tools
    :no-members:
 
 Every public name in ``core.base`` and ``systems`` is re-exported as
-``llmkit.tools.<name>``; for example ``llmkit.tools.sparse_search`` is
-:func:`llmkit.tools.systems.sparse.sparse_search`. Retrieval covers sparse and dense
+``generativeaikit.tools.<name>``; for example ``generativeaikit.tools.sparse_search`` is
+:func:`generativeaikit.tools.systems.sparse.sparse_search`. Retrieval covers sparse and dense
 search and approximate nearest neighbours; the retrieval-augmented language models run a
-:class:`~llmkit.neural.TinyGPT` next to a datastore; agents act only on the simulated
-tools of :mod:`llmkit.tools.systems.environments`, whose model output is parsed and never
-executed. Results are frozen dataclasses in :mod:`llmkit.tools.core.base`. Plots live in
-:mod:`llmkit.tools.visualizers.plots`, which ``import llmkit`` does not load. The history
+:class:`~generativeaikit.neural.TinyGPT` next to a datastore; agents act only on the simulated
+tools of :mod:`generativeaikit.tools.systems.environments`, whose model output is parsed and never
+executed. Results are frozen dataclasses in :mod:`generativeaikit.tools.core.base`. Plots live in
+:mod:`generativeaikit.tools.visualizers.plots`, which ``import generativeaikit`` does not load. The history
 behind each module is in :doc:`/history/tools_breakthroughs`.
 
 Core types
 ----------
 
-.. automodule:: llmkit.tools.core.base
+.. automodule:: generativeaikit.tools.core.base
    :members:
 
 Sparse retrieval: TF-IDF, BM25 and LSA
 --------------------------------------
 
-.. automodule:: llmkit.tools.systems.sparse
+.. automodule:: generativeaikit.tools.systems.sparse
    :members:
 
 Approximate nearest neighbours: LSH, product quantization and HNSW
 ------------------------------------------------------------------
 
-.. automodule:: llmkit.tools.systems.ann
+.. automodule:: generativeaikit.tools.systems.ann
    :members:
 
 Dense retrieval: DPR and ColBERT
 --------------------------------
 
-.. automodule:: llmkit.tools.systems.dense
+.. automodule:: generativeaikit.tools.systems.dense
    :members:
 
 Memory networks
 ---------------
 
-.. automodule:: llmkit.tools.systems.memnet
+.. automodule:: generativeaikit.tools.systems.memnet
    :members:
 
 Retrieval-augmented language models: kNN-LM, RAG and RETRO
 ----------------------------------------------------------
 
-.. automodule:: llmkit.tools.systems.retrieval_lm
+.. automodule:: generativeaikit.tools.systems.retrieval_lm
    :members:
 
 Position in the context
 -----------------------
 
-.. automodule:: llmkit.tools.systems.context
+.. automodule:: generativeaikit.tools.systems.context
    :members:
 
 Simulated tools and environments
 --------------------------------
 
-.. automodule:: llmkit.tools.systems.environments
+.. automodule:: generativeaikit.tools.systems.environments
    :members:
 
 Agents: ReAct, Reflexion, debate and generative agents
 ------------------------------------------------------
 
-.. automodule:: llmkit.tools.systems.agents
+.. automodule:: generativeaikit.tools.systems.agents
    :members:
 
 Toolformer
 ----------
 
-.. automodule:: llmkit.tools.systems.toolformer
+.. automodule:: generativeaikit.tools.systems.toolformer
    :members:
 
 Helpers
 -------
 
-.. automodule:: llmkit.tools.utils
+.. automodule:: generativeaikit.tools.utils
    :members:
 
 Plots
 -----
 
-.. automodule:: llmkit.tools.visualizers.plots
+.. automodule:: generativeaikit.tools.visualizers.plots
    :members:

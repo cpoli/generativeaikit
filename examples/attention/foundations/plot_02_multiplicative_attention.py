@@ -26,10 +26,10 @@ the reversal task of the previous example.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit.attention import Seq2SeqAttention
-from llmkit.attention.visualizers import plot_attention, plot_bars
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit.attention import Seq2SeqAttention
+from generativeaikit.attention.visualizers import plot_attention, plot_bars
 
 L, V = 10, 8
 

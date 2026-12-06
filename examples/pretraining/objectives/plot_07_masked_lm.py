@@ -24,10 +24,10 @@ and compare the held-out loss on the masked positions as training goes on.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit import pretraining as pt
-from llmkit.pretraining.utils import shakespeare_ids, windows
-from llmkit.pretraining.visualizers import plot_objective
+from generativeaikit import neural as nn
+from generativeaikit import pretraining as pt
+from generativeaikit.pretraining.utils import shakespeare_ids, windows
+from generativeaikit.pretraining.visualizers import plot_objective
 
 T, STEPS = 16, 2000
 checks = np.arange(250, STEPS + 1, 250)

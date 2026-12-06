@@ -1,5 +1,5 @@
-Exercises: llmkit.tokens
-========================
+Exercises: generativeaikit.tokens
+=================================
 
 .. include:: /_generated/nav/tokens.rst
 
@@ -10,12 +10,12 @@ follow the order of :doc:`the history page </history/tokens_breakthroughs>`.
 
 .. testsetup:: *
 
-   from llmkit.tokens.utils.text import word_tokens
+   from generativeaikit.tokens.utils.text import word_tokens
 
-   tk = llmkit.tokens
-   S = llmkit.datasets.shakespeare()
+   tk = generativeaikit.tokens
+   S = generativeaikit.datasets.shakespeare()
    train = S[:200_000]
-   val = llmkit.datasets.shakespeare("val")[:20_000].replace("è", "e")
+   val = generativeaikit.datasets.shakespeare("val")[:20_000].replace("è", "e")
    tokens = word_tokens(S)
    vocab = tk.build_vocab(tokens, min_count=5, max_size=3000)
 

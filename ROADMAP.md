@@ -1,4 +1,4 @@
-# llmkit roadmap
+# generativeaikit roadmap
 
 What isn't done yet, as the session checklist from `prompts/README.md`.
 `PLAN.md` holds the decisions, the parallel work plan and the candidate

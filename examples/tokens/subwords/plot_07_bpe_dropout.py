@@ -24,12 +24,12 @@ from collections import Counter
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tokens.visualizers import plots
+import generativeaikit
+from generativeaikit.tokens.visualizers import plots
 
-tk = llmkit.tokens
+tk = generativeaikit.tokens
 rng = np.random.default_rng(0)
-bpe = tk.train_bpe(llmkit.datasets.shakespeare()[:200_000], 1500)
+bpe = tk.train_bpe(generativeaikit.datasets.shakespeare()[:200_000], 1500)
 line = "Now is the winter of our discontent"
 
 # %%

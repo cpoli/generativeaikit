@@ -25,11 +25,11 @@ silhouettes, with and without the GAN term.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit.adversarial.utils import outlines
-from llmkit.adversarial.visualizers import plots
+from generativeaikit import adversarial as adv
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit.adversarial.utils import outlines
+from generativeaikit.adversarial.visualizers import plots
 
 # %%
 # The patch a logit sees

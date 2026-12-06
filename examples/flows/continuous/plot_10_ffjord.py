@@ -15,7 +15,7 @@ or Jacobian-vector product:
 
 FFJORD holds one Rademacher :math:`\varepsilon` fixed over each solve, so the
 log-likelihood estimate is unbiased and the ODE stays smooth in :math:`t`.
-:class:`~llmkit.flows.CNF` with ``trace="hutchinson"`` does this, with fixed-step
+:class:`~generativeaikit.flows.CNF` with ``trace="hutchinson"`` does this, with fixed-step
 RK4 and direct backpropagation through the solver (no adjoint).
 """
 
@@ -25,9 +25,9 @@ import itertools
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets, flows
-from llmkit import neural as nn
-from llmkit.flows.visualizers import plots
+from generativeaikit import datasets, flows
+from generativeaikit import neural as nn
+from generativeaikit.flows.visualizers import plots
 
 # %%
 # The estimator is unbiased

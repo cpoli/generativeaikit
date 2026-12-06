@@ -23,11 +23,11 @@ The model is the shape classifier of the saliency example.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.interpretability import deconvnet, input_gradient, occlusion, shape_images
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.utils.models import grid_segments
-from llmkit.interpretability.visualizers import plot_image_attribution
+from generativeaikit import neural as nn
+from generativeaikit.interpretability import deconvnet, input_gradient, occlusion, shape_images
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.utils.models import grid_segments
+from generativeaikit.interpretability.visualizers import plot_image_attribution
 
 model = unpack(checkpoint("image"), "model")
 x, shape, _ = shape_images(64, seed=7)

@@ -22,7 +22,7 @@ update (ROME). The key :math:`k` is the MLP's hidden activation, and the value
    C = \mathbb{E}[k k^\top].
 
 The model is the bundled 2-layer transformer with MLPs, trained to recall
-:func:`~llmkit.interpretability.facts`: 24 subjects named by two tokens, 2 relations
+:func:`~generativeaikit.interpretability.facts`: 24 subjects named by two tokens, 2 relations
 each, 48 facts in all.
 """
 
@@ -30,10 +30,10 @@ each, 48 facts in all.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.interpretability import causal_trace, facts, rome_edit
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.visualizers import plot_bars, plot_heatmap
+from generativeaikit import neural as nn
+from generativeaikit.interpretability import causal_trace, facts, rome_edit
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.visualizers import plot_bars, plot_heatmap
 
 model = unpack(checkpoint("facts"), "model")
 task = facts()

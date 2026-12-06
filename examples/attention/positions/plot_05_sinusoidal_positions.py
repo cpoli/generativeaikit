@@ -25,15 +25,15 @@ Here a learned table and sinusoids are trained on short copy (6 symbols) and rec
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.attention import (
+from generativeaikit import neural as nn
+from generativeaikit.attention import (
     fit_task,
     loss_by_position,
     position_model,
     task_accuracy,
     task_batch,
 )
-from llmkit.attention.visualizers import plot_position_loss
+from generativeaikit.attention.visualizers import plot_position_loss
 
 # %%
 # A shift is a rotation

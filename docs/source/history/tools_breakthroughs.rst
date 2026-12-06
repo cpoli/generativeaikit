@@ -20,7 +20,7 @@ the model an *agent*. It interleaves reasoning with tool calls, teaches itself w
 call pays off, learns from its own failures in text, argues with peers and keeps a
 memory stream of its own. A coda measures how well a long context is actually used.
 
-This chronology traces the ideas behind :mod:`llmkit.tools`, from Spärck Jones's
+This chronology traces the ideas behind :mod:`generativeaikit.tools`, from Spärck Jones's
 inverse document frequency in 1972 to generative agents in 2023. Under the scope rule
 every tool is simulated in-process: a calculator, a key-value store, a toy database
 and a gridworld. The corpus is the bundled Shakespeare, split into speeches, and
@@ -44,9 +44,9 @@ vector space model), gave the baseline that ruled search for two decades:
    w_{t,d} = \mathrm{tf}_{t,d} \log\frac{N}{n_t}, \qquad
    s(q, d) = \frac{w_q^\top w_d}{\lVert w_q \rVert \lVert w_d \rVert}.
 
-*Implementation:* :class:`llmkit.tools.systems.sparse.InvertedIndex` holds the
+*Implementation:* :class:`generativeaikit.tools.systems.sparse.InvertedIndex` holds the
 postings lists in compressed sparse row form, and
-:func:`llmkit.tools.systems.sparse.sparse_search` scores with ``weighting="tf-idf"``,
+:func:`generativeaikit.tools.systems.sparse.sparse_search` scores with ``weighting="tf-idf"``,
 touching only the postings of the query terms. The documents are about 6000 Shakespeare
 speeches rather than a library catalogue.
 *References:* K. Spärck Jones, "A statistical interpretation of term specificity and
@@ -69,7 +69,7 @@ that dense retrievers are measured against:
    \frac{\mathrm{tf}_{t,d} (k_1 + 1)}
    {\mathrm{tf}_{t,d} + k_1 \big(1 - b + b\,|d| / \overline{|d|}\big)}.
 
-*Implementation:* :func:`llmkit.tools.systems.sparse.sparse_search` with
+*Implementation:* :func:`generativeaikit.tools.systems.sparse.sparse_search` with
 ``weighting="bm25"`` and Lucene's always-positive IDF. The example compares it with the
 coordination, IDF and TF-IDF weightings by success@k.
 *References:* S. E. Robertson et al., "Okapi at TREC-3", 1994,
@@ -91,9 +91,9 @@ give a point several chances to meet its neighbours:
    P\big[h(x) = h(y)\big] = 1 - \frac{\theta(x, y)}{\pi}, \qquad
    P[\text{candidate}] = 1 - \Big(1 - \big(1 - \tfrac{\theta}{\pi}\big)^{b}\Big)^{L}.
 
-*Implementation:* :class:`llmkit.tools.systems.ann.HyperplaneLSH` hashes 64-dimensional
-LSA vectors (:func:`llmkit.tools.systems.sparse.lsa`) and re-ranks the candidates
-exactly. Recall is measured against :func:`llmkit.tools.systems.ann.exact_search`.
+*Implementation:* :class:`generativeaikit.tools.systems.ann.HyperplaneLSH` hashes 64-dimensional
+LSA vectors (:func:`generativeaikit.tools.systems.sparse.lsa`) and re-ranks the candidates
+exactly. Recall is measured against :func:`generativeaikit.tools.systems.ann.exact_search`.
 *References:* P. Indyk and R. Motwani, "Approximate nearest neighbors: towards removing
 the curse of dimensionality", STOC 1998,
 `doi:10.1145/276698.276876 <https://doi.org/10.1145/276698.276876>`_; M. Charikar,
@@ -115,8 +115,8 @@ asymmetric version keeps the query exact:
    \lVert q - x \rVert^2 \approx \sum_{j=1}^{m}
    \big\lVert q^{(j)} - c^{(j)}_{i_j(x)} \big\rVert^2 .
 
-*Implementation:* :class:`llmkit.tools.systems.ann.ProductQuantizer`, with codebooks
-from :func:`llmkit.tools.systems.ann.kmeans`. The example compares recall against
+*Implementation:* :class:`generativeaikit.tools.systems.ann.ProductQuantizer`, with codebooks
+from :func:`generativeaikit.tools.systems.ann.kmeans`. The example compares recall against
 bytes per vector on the LSA vectors.
 *References:* H. Jégou, M. Douze and C. Schmid, "Product quantization for nearest
 neighbor search", *IEEE TPAMI* 33, 2011,
@@ -137,10 +137,10 @@ that needs two facts takes two hops:
    p_i = \operatorname{softmax}_i\big((u^k)^\top m_i\big), \qquad
    u^{k+1} = u^k + \sum_i p_i\, c_i .
 
-*Implementation:* :class:`llmkit.tools.systems.memnet.MemN2N`, with adjacent weight
+*Implementation:* :class:`generativeaikit.tools.systems.memnet.MemN2N`, with adjacent weight
 tying and a learned temporal encoding, trained by
-:func:`llmkit.tools.systems.memnet.train_memn2n`. The stories come from
-:func:`llmkit.tools.systems.memnet.story_task`, a seeded rebuild of bAbI tasks 1 and 2.
+:func:`generativeaikit.tools.systems.memnet.train_memn2n`. The stories come from
+:func:`generativeaikit.tools.systems.memnet.story_task`, a seeded rebuild of bAbI tasks 1 and 2.
 *References:* J. Weston, S. Chopra and A. Bordes, "Memory networks",
 `arXiv:1410.3916 <https://arxiv.org/abs/1410.3916>`_; S. Sukhbaatar et al.,
 "End-to-end memory networks", NeurIPS 2015,
@@ -161,9 +161,9 @@ nodes, and HNSW became the default index of vector databases:
    \ell = \big\lfloor -\ln U \cdot m_L \big\rfloor, \quad U \sim \mathcal U(0, 1),
    \qquad m_L = 1 / \ln M .
 
-*Implementation:* :class:`llmkit.tools.systems.ann.HNSW`, with the simple
+*Implementation:* :class:`generativeaikit.tools.systems.ann.HNSW`, with the simple
 neighbour selection (the paper's Algorithm 3, not the heuristic) and a search beam ``ef``. The levels come from
-:func:`llmkit.tools.systems.ann.hnsw_levels`. Thousands of vectors stand in for
+:func:`generativeaikit.tools.systems.ann.hnsw_levels`. Thousands of vectors stand in for
 billions.
 *References:* Y. A. Malkov and D. A. Yashunin, "Efficient and robust approximate
 nearest neighbor search using hierarchical navigable small world graphs",
@@ -185,9 +185,9 @@ retrained, so memorising more text means adding rows to the store:
    + \lambda \sum_{(k_i, v_i) \in \mathcal N(x)} [v_i = y]\,
    \frac{e^{-\lVert h(x) - k_i \rVert^2 / T}}{\sum_j e^{-\lVert h(x) - k_j \rVert^2 / T}} .
 
-*Implementation:* :func:`llmkit.tools.systems.retrieval_lm.build_datastore`,
-:func:`llmkit.tools.systems.retrieval_lm.knn_probs` and
-:func:`llmkit.tools.systems.retrieval_lm.interpolation_curve`. They sit next to a
+*Implementation:* :func:`generativeaikit.tools.systems.retrieval_lm.build_datastore`,
+:func:`generativeaikit.tools.systems.retrieval_lm.knn_probs` and
+:func:`generativeaikit.tools.systems.retrieval_lm.interpolation_curve`. They sit next to a
 30k-parameter character TinyGPT, whose perplexity is measured on
 ``shakespeare("val")``. The store has 64k keys rather than 103M.
 *References:* U. Khandelwal et al., "Generalization through memorization: nearest
@@ -209,9 +209,9 @@ not share a word:
    \mathcal L = -\log \frac{e^{E_Q(q)^\top E_P(p^+)}}
    {e^{E_Q(q)^\top E_P(p^+)} + \sum_{p^-} e^{E_Q(q)^\top E_P(p^-)}} .
 
-*Implementation:* :class:`llmkit.tools.systems.dense.DualEncoder` (mean-pooled
-embeddings, without BERT) and :func:`llmkit.tools.systems.dense.in_batch_loss`. They
-are trained on :func:`llmkit.tools.systems.dense.lexical_gap_pairs`, synthetic
+*Implementation:* :class:`generativeaikit.tools.systems.dense.DualEncoder` (mean-pooled
+embeddings, without BERT) and :func:`generativeaikit.tools.systems.dense.in_batch_loss`. They
+are trained on :func:`generativeaikit.tools.systems.dense.lexical_gap_pairs`, synthetic
 query-passage pairs whose words are partly swapped for synonyms.
 *References:* V. Karpukhin et al., "Dense passage retrieval for open-domain question
 answering", EMNLP 2020, `arXiv:2004.04906 <https://arxiv.org/abs/2004.04906>`_.
@@ -231,11 +231,11 @@ draw on a different passage:
    \qquad
    p_{\text{tok}}(y \mid x) = \prod_i \sum_z p(z \mid x)\, p(y_i \mid x, z, y_{<i}).
 
-*Implementation:* :func:`llmkit.tools.systems.retrieval_lm.rag_marginal`, with
-:func:`llmkit.tools.systems.retrieval_lm.rag_inputs` and
-:func:`llmkit.tools.systems.retrieval_lm.train_masked_lm` for a character TinyGPT
+*Implementation:* :func:`generativeaikit.tools.systems.retrieval_lm.rag_marginal`, with
+:func:`generativeaikit.tools.systems.retrieval_lm.rag_inputs` and
+:func:`generativeaikit.tools.systems.retrieval_lm.train_masked_lm` for a character TinyGPT
 reading retrieved 32-character Shakespeare chunks. The retriever is
-:func:`llmkit.tools.systems.retrieval_lm.retrieve_chunks` over hashed n-gram embeddings and
+:func:`generativeaikit.tools.systems.retrieval_lm.retrieve_chunks` over hashed n-gram embeddings and
 stays frozen; the paper trains its query encoder.
 *References:* P. Lewis et al., "Retrieval-augmented generation for knowledge-intensive
 NLP tasks", NeurIPS 2020, `arXiv:2005.11401 <https://arxiv.org/abs/2005.11401>`_.
@@ -253,9 +253,9 @@ match stays a sharp signal. Passage vectors are still computed offline:
 
    s(q, p) = \sum_{i \in q} \max_{j \in p} E(q_i)^\top E(p_j) .
 
-*Implementation:* :class:`llmkit.tools.systems.dense.ColBERT`, trained with the same
+*Implementation:* :class:`generativeaikit.tools.systems.dense.ColBERT`, trained with the same
 in-batch loss and budget as the dual encoder, and searched by
-:func:`llmkit.tools.systems.dense.dense_search`.
+:func:`generativeaikit.tools.systems.dense.dense_search`.
 *References:* O. Khattab and M. Zaharia, "ColBERT: efficient and effective passage
 search via contextualized late interaction over BERT", SIGIR 2020,
 `arXiv:2004.12832 <https://arxiv.org/abs/2004.12832>`_.
@@ -275,9 +275,9 @@ the gain comes from neighbours that overlap the evaluation text:
    \mathrm{CCA}(H_u, E_{u-1}) = \operatorname{softmax}\!\Big(
    \frac{H_u W_Q (E_{u-1} W_K)^\top}{\sqrt d}\Big) E_{u-1} W_V .
 
-*Implementation:* :class:`llmkit.tools.systems.retrieval_lm.RETRO` and
-:class:`llmkit.tools.systems.retrieval_lm.ChunkedCrossAttention`. The chunk index is
-:func:`llmkit.tools.systems.retrieval_lm.build_chunk_index`, which uses hashed n-gram
+*Implementation:* :class:`generativeaikit.tools.systems.retrieval_lm.RETRO` and
+:class:`generativeaikit.tools.systems.retrieval_lm.ChunkedCrossAttention`. The chunk index is
+:func:`generativeaikit.tools.systems.retrieval_lm.build_chunk_index`, which uses hashed n-gram
 embeddings in place of frozen BERT. The model has 40k parameters, and the example
 compares a train-only index with a leaked one.
 *References:* S. Borgeaud et al., "Improving language models by retrieving from
@@ -298,11 +298,11 @@ When the tools fail, falling back to chain of thought does best:
    \tau = (t_1, a_1, o_1, \dots, t_n, a_n, o_n), \qquad
    o_i = \mathrm{tool}(a_i), \quad (t_{i+1}, a_{i+1}) \sim \pi(\cdot \mid q, \tau_{\le i}).
 
-*Implementation:* :func:`llmkit.tools.systems.agents.react`,
-:func:`llmkit.tools.systems.agents.chain_of_thought` and
-:func:`llmkit.tools.systems.agents.react_then_cot`. They are scripted policies over a
-simulated company database (:class:`llmkit.tools.systems.environments.ToolBox`), and
-:class:`llmkit.tools.systems.agents.ParametricMemory` stands in for what an LLM
+*Implementation:* :func:`generativeaikit.tools.systems.agents.react`,
+:func:`generativeaikit.tools.systems.agents.chain_of_thought` and
+:func:`generativeaikit.tools.systems.agents.react_then_cot`. They are scripted policies over a
+simulated company database (:class:`generativeaikit.tools.systems.environments.ToolBox`), and
+:class:`generativeaikit.tools.systems.agents.ParametricMemory` stands in for what an LLM
 recalls.
 *References:* S. Yao et al., "ReAct: synergizing reasoning and acting in language
 models", ICLR 2023, `arXiv:2210.03629 <https://arxiv.org/abs/2210.03629>`_.
@@ -323,9 +323,9 @@ a tool pays off:
    L^+ = -\sum_j w_{j}\, \log p\big(x_{i+j} \mid \mathrm{e}(c, r), x_{< i+j}\big),
    \quad L^- = \min\big(L(\varepsilon), L(\mathrm{e}(c, \varepsilon))\big).
 
-*Implementation:* :func:`llmkit.tools.systems.toolformer.filter_calls`,
-:func:`llmkit.tools.systems.toolformer.augment` and
-:func:`llmkit.tools.systems.toolformer.generate_with_tool`. A 27k-parameter character
+*Implementation:* :func:`generativeaikit.tools.systems.toolformer.filter_calls`,
+:func:`generativeaikit.tools.systems.toolformer.augment` and
+:func:`generativeaikit.tools.systems.toolformer.generate_with_tool`. A 27k-parameter character
 TinyGPT learns three-digit addition with a calculator. Candidate positions are
 enumerated rather than sampled from the model.
 *References:* T. Schick et al., "Toolformer: language models can teach themselves to
@@ -345,9 +345,9 @@ memory is text, yet success rises over trials:
    \tau_{t+1} \sim \pi(\cdot \mid \text{task}, \mathrm{mem}_t), \qquad
    \mathrm{mem}_{t+1} = \big(\mathrm{mem}_t + [\mathrm{reflect}(\tau_t)]\big)_{-\Omega:} .
 
-*Implementation:* :func:`llmkit.tools.systems.agents.reflexion` on
-:class:`llmkit.tools.systems.environments.GridWorld` mazes from
-:func:`llmkit.tools.systems.agents.random_maze`. The policy is a greedy walker, and a
+*Implementation:* :func:`generativeaikit.tools.systems.agents.reflexion` on
+:class:`generativeaikit.tools.systems.environments.GridWorld` mazes from
+:func:`generativeaikit.tools.systems.agents.random_maze`. The policy is a greedy walker, and a
 reflection is the list of dead ends it met, written from a template.
 *References:* N. Shinn et al., "Reflexion: language agents with verbal reinforcement
 learning", NeurIPS 2023, `arXiv:2303.11366 <https://arxiv.org/abs/2303.11366>`_.
@@ -367,7 +367,7 @@ the same mistakes:
    a_{r+1} = a_r + (1 - a_r)\, v\, \big(1 - (1 - a_r)^{n-1}\big)
    \quad \text{(independent agents, verification only)} .
 
-*Implementation:* :func:`llmkit.tools.systems.agents.debate` simulates the agents as
+*Implementation:* :func:`generativeaikit.tools.systems.agents.debate` simulates the agents as
 answer distributions: a correct-answer probability, a verification probability and a
 shared "trap" answer that correlates their errors. No text is generated.
 *References:* Y. Du et al., "Improving factuality and reasoning in language models
@@ -390,11 +390,11 @@ of relevant positions:
    \qquad
    w_i \propto e^{-s \min(i,\, P - 1 - i)} .
 
-*Implementation:* :func:`llmkit.tools.systems.context.recall_at_positions`,
-:func:`llmkit.tools.systems.context.train_recall` and
-:func:`llmkit.tools.systems.context.position_curve`. A TinyGPT is trained on
+*Implementation:* :func:`generativeaikit.tools.systems.context.recall_at_positions`,
+:func:`generativeaikit.tools.systems.context.train_recall` and
+:func:`generativeaikit.tools.systems.context.position_curve`. A TinyGPT is trained on
 associative recall with the queried pair drawn from
-:func:`llmkit.tools.systems.context.edge_weights`, in place of multi-document question
+:func:`generativeaikit.tools.systems.context.edge_weights`, in place of multi-document question
 answering.
 *References:* N. F. Liu et al., "Lost in the middle: how language models use long
 contexts", *TACL* 12, 2024, `arXiv:2307.03172 <https://arxiv.org/abs/2307.03172>`_.
@@ -414,8 +414,8 @@ the village by conversation alone:
    \mathrm{score}(m) = \alpha\, \mathrm{recency}(m) + \beta\, \mathrm{importance}(m)
    + \gamma\, \mathrm{relevance}(m, q) .
 
-*Implementation:* :class:`llmkit.tools.systems.agents.MemoryStream` and
-:func:`llmkit.tools.systems.agents.village`. Relevance is the cosine of hashed
+*Implementation:* :class:`generativeaikit.tools.systems.agents.MemoryStream` and
+:func:`generativeaikit.tools.systems.agents.village`. Relevance is the cosine of hashed
 bag-of-words vectors, and reflections are templates rather than LLM summaries.
 *References:* J. S. Park et al., "Generative agents: interactive simulacra of human
 behavior", UIST 2023, `arXiv:2304.03442 <https://arxiv.org/abs/2304.03442>`_.

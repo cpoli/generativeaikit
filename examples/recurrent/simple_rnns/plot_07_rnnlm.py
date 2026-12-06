@@ -20,12 +20,12 @@ Fit both models and compare validation perplexity.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit import datasets as ds
-from llmkit import neural as nn
-from llmkit.recurrent.visualizers import plots
+import generativeaikit
+from generativeaikit import datasets as ds
+from generativeaikit import neural as nn
+from generativeaikit.recurrent.visualizers import plots
 
-rc = llmkit.recurrent
+rc = generativeaikit.recurrent
 
 # %%
 # Data

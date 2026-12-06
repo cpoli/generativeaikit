@@ -18,7 +18,7 @@ radius and :math:`\gamma` the margin of any separating hyperplane.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.neural.systems.history import novikoff_bound, perceptron, perceptron_predict
+from generativeaikit.neural.systems.history import novikoff_bound, perceptron, perceptron_predict
 
 # %%
 # Separable data with a margin

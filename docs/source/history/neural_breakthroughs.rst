@@ -13,8 +13,8 @@ Neural networks: breakthroughs
    from earlier, simpler methods such as the perceptron-convergence procedure."
    -- the same abstract
 
-Every model in llmkit is a neural network trained by gradient descent on
-:mod:`llmkit.neural`, a few thousand lines of NumPy. This page follows the ideas that
+Every model in generativeaikit is a neural network trained by gradient descent on
+:mod:`generativeaikit.neural`, a few thousand lines of NumPy. This page follows the ideas that
 engine is made of. It starts with the logical neuron of 1943 and the learning rules of
 the perceptron era. Next come the limits Minsky and Papert proved for one layer, and
 the two halves of automatic differentiation, forward and reverse mode. Backpropagation
@@ -32,7 +32,7 @@ a gallery example that reproduce it on a toy problem. The examples run in second
 networks of at most a few tens of thousands of parameters trained on 2D points, 8x8
 digits or random inputs, never the original benchmarks. Mechanisms the engine does not
 ship (the perceptron rule, dual numbers, batch norm, checkpointing) live in
-:mod:`llmkit.neural.systems.history`.
+:mod:`generativeaikit.neural.systems.history`.
 
 .. contents:: Timeline
    :local:
@@ -53,10 +53,10 @@ of them compute any Boolean function, and with loops they can hold state. The we
 were set by hand; nothing was learned yet. XOR needs two layers, because no single
 threshold separates :math:`\{01, 10\}` from :math:`\{00, 11\}`.
 
-*Implementation:* :func:`~llmkit.neural.systems.history.threshold_unit`,
-:func:`~llmkit.neural.systems.history.gate` and
-:func:`~llmkit.neural.systems.history.xor_network`, with hand-set weights in
-:data:`~llmkit.neural.systems.history.threshold.GATES`. The original also had absolute inhibitory
+*Implementation:* :func:`~generativeaikit.neural.systems.history.threshold_unit`,
+:func:`~generativeaikit.neural.systems.history.gate` and
+:func:`~generativeaikit.neural.systems.history.xor_network`, with hand-set weights in
+:data:`~generativeaikit.neural.systems.history.threshold.GATES`. The original also had absolute inhibitory
 inputs, which a negative weight replaces here.
 
 *References:* W. S. McCulloch and W. Pitts, "A logical calculus of the ideas immanent in
@@ -80,8 +80,8 @@ Novikoff proved the bound in 1962. If some unit vector separates the data with m
 :math:`\gamma` and every input has norm at most :math:`R`, the rule makes at most
 :math:`(R/\gamma)^2` mistakes, in any order of presentation.
 
-*Implementation:* :func:`~llmkit.neural.systems.history.perceptron` and
-:func:`~llmkit.neural.systems.history.novikoff_bound` on 2D points. The Mark I
+*Implementation:* :func:`~generativeaikit.neural.systems.history.perceptron` and
+:func:`~generativeaikit.neural.systems.history.novikoff_bound` on 2D points. The Mark I
 perceptron was a machine with random wiring from a 20x20 photocell retina; here it is
 one weight vector.
 
@@ -106,8 +106,8 @@ on the squared error:
 It is the first learning rule derived as a gradient. For a small enough step size it
 converges to the least-squares solution, and above a critical step size it diverges.
 
-*Implementation:* :func:`~llmkit.neural.systems.history.lms` against the closed form
-:func:`~llmkit.neural.systems.history.least_squares`. ADALINE was built from
+*Implementation:* :func:`~generativeaikit.neural.systems.history.lms` against the closed form
+:func:`~generativeaikit.neural.systems.history.least_squares`. ADALINE was built from
 electrochemical memistors; here it is a NumPy loop.
 
 *References:* B. Widrow and M. E. Hoff, "Adaptive switching circuits", *IRE WESCON
@@ -130,9 +130,9 @@ the language of dual numbers :math:`a + b\varepsilon` with :math:`\varepsilon^2 
 One forward pass gives one directional derivative, so a gradient in :math:`n` inputs
 costs :math:`n` passes.
 
-*Implementation:* :class:`~llmkit.neural.systems.history.Dual`,
-:func:`~llmkit.neural.systems.history.jvp` and
-:func:`~llmkit.neural.systems.history.forward_gradient`. Wengert's program generated
+*Implementation:* :class:`~generativeaikit.neural.systems.history.Dual`,
+:func:`~generativeaikit.neural.systems.history.jvp` and
+:func:`~generativeaikit.neural.systems.history.forward_gradient`. Wengert's program generated
 the derivative code; here operator overloading propagates the duals.
 
 *References:* R. E. Wengert, "A simple automatic derivative evaluation program",
@@ -156,7 +156,7 @@ see the whole retina. Hidden layers remove the limit, but nobody yet knew how to
 them.
 
 *Implementation:* a grid search finds no single unit, the perceptron rule never
-converges, and a 2-4-2 tanh network from :class:`~llmkit.neural.MLP`, trained by
+converges, and a 2-4-2 tanh network from :class:`~generativeaikit.neural.MLP`, trained by
 backpropagation, solves XOR. The book's order-:math:`k` predicates are not reproduced.
 
 *References:* M. Minsky and S. Papert, *Perceptrons: An Introduction to Computational
@@ -180,8 +180,8 @@ A single backward sweep gives the gradient with respect to every input at a few 
 the cost of one evaluation, however many inputs there are. Backpropagation is this
 algorithm applied to a network.
 
-*Implementation:* the tape of :class:`~llmkit.neural.Tensor`, timed against
-:func:`~llmkit.neural.systems.history.forward_gradient` as the number of inputs grows.
+*Implementation:* the tape of :class:`~generativeaikit.neural.Tensor`, timed against
+:func:`~generativeaikit.neural.systems.history.forward_gradient` as the number of inputs grows.
 Linnainmaa's thesis had FORTRAN code for scalar operations; the engine works on arrays.
 
 *References:* S. Linnainmaa, "Algoritmin kumulatiivinen pyöristysvirhe yksittäisten
@@ -206,8 +206,8 @@ features of their own. The error signal moves backwards layer by layer:
 In their 8-3-8 encoder problem, eight one-hot patterns must pass through three hidden
 units. The network learns a code close to binary to get them through.
 
-*Implementation:* an 8-3-8 sigmoid :class:`~llmkit.neural.MLP` with a softmax output,
-trained by :class:`~llmkit.neural.Adam`. The paper used a squared error and plain
+*Implementation:* an 8-3-8 sigmoid :class:`~generativeaikit.neural.MLP` with a softmax output,
+trained by :class:`~generativeaikit.neural.Adam`. The paper used a squared error and plain
 gradient descent with momentum.
 
 *References:* D. E. Rumelhart, G. E. Hinton and R. J. Williams, "Learning
@@ -228,7 +228,7 @@ are dense in the continuous functions on the unit cube, for any continuous sigmo
 :math:`\sigma`. Hornik, Stinchcombe and White proved a similar result in the same year.
 The theorem says nothing about how large :math:`N` must be or how to find the weights.
 
-*Implementation:* :func:`~llmkit.neural.systems.history.staircase` builds steep
+*Implementation:* :func:`~generativeaikit.neural.systems.history.staircase` builds steep
 sigmoids into a staircase whose sup error falls like :math:`1/N`, and trained 2-h-1
 networks fit a 2D bump on a 21x21 grid. The theorem is existential; both
 constructions are illustrations.
@@ -254,7 +254,7 @@ Sharing cuts the number of free parameters and makes the features translation
 equivariant. Trained end to end by backpropagation, the network read handwritten ZIP
 codes from the US Postal Service.
 
-*Implementation:* a small :class:`~llmkit.neural.Conv2d` network against a dense
+*Implementation:* a small :class:`~generativeaikit.neural.Conv2d` network against a dense
 network with the same parameter count, on 200 synthetic 8x8 seven-segment
 ``datasets.digits`` at random offsets. The original read 16x16 scans of
 real ZIP codes.
@@ -282,7 +282,7 @@ so it shrinks or grows exponentially with the distance. The thesis was in German
 little read at first. Bengio, Simard and Frasconi published a similar analysis in 1994,
 and the thesis led to the LSTM of 1997.
 
-*Implementation:* :func:`~llmkit.neural.systems.history.layer_gradient_norms` measures
+*Implementation:* :func:`~generativeaikit.neural.systems.history.layer_gradient_norms` measures
 the gradient at every layer of fresh 2- to 20-layer feed-forward stacks with sigmoid,
 tanh and ReLU units. The thesis analysed recurrent networks unrolled in time.
 
@@ -306,9 +306,9 @@ if :math:`n_\text{out} \operatorname{Var}(W) = 1`. Their compromise was
 Weights much smaller than this make the signal die out, and weights much larger make it
 explode or saturate the units.
 
-*Implementation:* :func:`~llmkit.neural.systems.history.activation_scales` on a 20-layer
+*Implementation:* :func:`~generativeaikit.neural.systems.history.activation_scales` on a 20-layer
 tanh stack, followed by training an 8-layer tanh network on two moons with each
-initialization. The engine's :func:`~llmkit.neural.xavier_normal` is the formula above.
+initialization. The engine's :func:`~generativeaikit.neural.xavier_normal` is the formula above.
 The paper trained 5-layer networks on Shapeset and CIFAR-10.
 
 *References:* X. Glorot and Y. Bengio, "Understanding the difficulty of training deep
@@ -356,7 +356,7 @@ Each step trains a different thinned network, and all of them share weights. At 
 time the full network approximates their geometric average, and units cannot rely on
 particular partners, so a large network overfits a small dataset less.
 
-*Implementation:* :class:`~llmkit.neural.Dropout` (inverted dropout, scaled at training
+*Implementation:* :class:`~generativeaikit.neural.Dropout` (inverted dropout, scaled at training
 time) in a 2-128-128-2 ReLU network trained on 40 noisy two-moon points. The paper
 scaled the weights at test time instead and used max-norm constraints.
 
@@ -386,7 +386,7 @@ Each step is roughly :math:`\eta` in size whatever the scale of the gradient, so
 learning rate suits parameters whose gradients differ by orders of magnitude. With its
 default hyperparameters, Adam became the default optimizer of deep learning.
 
-*Implementation:* :class:`~llmkit.neural.Adam` against :class:`~llmkit.neural.SGD`, with
+*Implementation:* :class:`~generativeaikit.neural.Adam` against :class:`~generativeaikit.neural.SGD`, with
 and without momentum, on an ill-conditioned quadratic and a 4-layer network on two
 spirals. The paper's convergence proof was later found to be flawed (Reddi et al. 2018).
 The optimizer is unchanged.
@@ -413,8 +413,8 @@ sigmoid networks trainable. At test time, running averages replace the batch
 statistics. The paper's explanation, reducing "internal covariate shift", has since been
 disputed (Santurkar et al. 2018), but the method stayed.
 
-*Implementation:* :class:`~llmkit.neural.systems.history.BatchNorm1d` and
-:func:`~llmkit.neural.systems.history.batch_norm`, composed from engine operations,
+*Implementation:* :class:`~generativeaikit.neural.systems.history.BatchNorm1d` and
+:func:`~generativeaikit.neural.systems.history.batch_norm`, composed from engine operations,
 in an 8-layer sigmoid network on two spirals. The paper normalized convolutional
 Inception networks on ImageNet.
 
@@ -439,9 +439,9 @@ networks then made each block learn a correction to the identity:
 The identity path carries the gradient through every block unchanged. A 152-layer
 residual network won ImageNet 2015.
 
-*Implementation:* :func:`~llmkit.neural.he_normal` in the ReLU stacks of the
+*Implementation:* :func:`~generativeaikit.neural.he_normal` in the ReLU stacks of the
 vanishing-gradient example, and the same depth sweep of
-:func:`~llmkit.neural.systems.history.layer_gradient_norms` with and without skip
+:func:`~generativeaikit.neural.systems.history.layer_gradient_norms` with and without skip
 connections, plus a 16-layer sigmoid network on two spirals that trains only with skips.
 The paper's blocks were convolutional, with batch norm and projection shortcuts.
 
@@ -469,8 +469,8 @@ A sample's output no longer depends on its batch. Training and test compute the 
 thing, a batch of one works, and recurrent networks can normalize at every time step.
 It became the normalization of the Transformer.
 
-*Implementation:* the engine's :class:`~llmkit.neural.LayerNorm` against
-:class:`~llmkit.neural.systems.history.BatchNorm1d`: how one sample's output varies with
+*Implementation:* the engine's :class:`~generativeaikit.neural.LayerNorm` against
+:class:`~generativeaikit.neural.systems.history.BatchNorm1d`: how one sample's output varies with
 its batch, and 4-layer tanh networks trained with batches of 2, 8 and 64. The paper
 normalized recurrent networks on language and image-caption tasks.
 
@@ -495,7 +495,7 @@ for one extra forward pass, and :math:`O(\log n)` memory if segments are checkpo
 recursively. The idea goes back to checkpointing in reverse-mode differentiation
 (Griewank 1992). Chen et al. brought it to deep learning frameworks.
 
-*Implementation:* :func:`~llmkit.neural.systems.history.checkpointed_backward` on a
+*Implementation:* :func:`~generativeaikit.neural.systems.history.checkpointed_backward` on a
 64-layer tanh network, counting stored activations and layer calls and checking that
 the gradients equal ordinary backpropagation. The paper rewrote MXNet's computation
 graph; memory here is counted in activations, not bytes.
@@ -522,7 +522,7 @@ adaptive step:
 The decay then acts at the rate :math:`\lambda`, independently of the learning-rate
 adaptation. AdamW is the optimizer of nearly every Transformer since.
 
-*Implementation:* :class:`~llmkit.neural.AdamW` against :class:`~llmkit.neural.Adam`
+*Implementation:* :class:`~generativeaikit.neural.AdamW` against :class:`~generativeaikit.neural.Adam`
 with ``weight_decay`` on a weight that the loss ignores, and on a 2-32-32-2 network on
 two spirals over a range of :math:`\lambda`. The paper also decoupled the schedule
 multiplier and tested on CIFAR-10 and ImageNet32.

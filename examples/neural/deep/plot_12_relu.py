@@ -20,8 +20,8 @@ zero for about half of its inputs, so the representation is sparse.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
+from generativeaikit import datasets
+from generativeaikit import neural as nn
 
 # %%
 # Six layers on two spirals

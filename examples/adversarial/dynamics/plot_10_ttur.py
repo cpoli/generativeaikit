@@ -26,8 +26,8 @@ a ring of eight Gaussians.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit.adversarial.visualizers import plots
+from generativeaikit import adversarial as adv
+from generativeaikit.adversarial.visualizers import plots
 
 # %%
 # The threshold in closed form

@@ -25,7 +25,7 @@ it, glitch tokens show what goes wrong when tokenizer and model are trained
 on different data, and entropy-based byte patches let the model choose its
 own units.
 
-This chronology traces the ideas behind :mod:`llmkit.tokens`, from Harris's
+This chronology traces the ideas behind :mod:`generativeaikit.tokens`, from Harris's
 distributional hypothesis of 1954 to the Byte Latent Transformer of 2024.
 Throughout, a tokenizer maps a string :math:`x` to ids
 :math:`(t_1, \dots, t_n)` with :math:`\operatorname{decode}(\operatorname{encode}(x)) = x`
@@ -35,7 +35,7 @@ Every system is a toy trained in seconds on the bundled Shakespeare corpus:
 vocabularies of a few thousand entries, vectors of 20-24 dimensions and no
 pretrained data. The information-theoretic background (entropy, mutual
 information, coding) is taught in mathematicskit, and the count-based
-language models that share these corpora are in :mod:`llmkit.ngrams`.
+language models that share these corpora are in :mod:`generativeaikit.ngrams`.
 
 .. contents:: Timeline
    :local:
@@ -57,12 +57,12 @@ keeps only the associations stronger than chance:
    \operatorname{PPMI}(w, c) = \max\Big(0,\ \log \frac{P(w, c)}{P(w)\, P_\alpha(c)}\Big),
    \qquad P_\alpha(c) \propto c(c)^{\alpha}.
 
-*Implementation:* :func:`llmkit.tokens.systems.distributional.build_vocab`
-and :func:`~llmkit.tokens.systems.distributional.cooccurrence` count windows,
-:func:`~llmkit.tokens.systems.distributional.ppmi` applies the weighting with
+*Implementation:* :func:`generativeaikit.tokens.systems.distributional.build_vocab`
+and :func:`~generativeaikit.tokens.systems.distributional.cooccurrence` count windows,
+:func:`~generativeaikit.tokens.systems.distributional.ppmi` applies the weighting with
 the context smoothing :math:`\alpha = 0.75` of Levy, Goldberg and Dagan
-(2015), and :func:`~llmkit.tokens.systems.distributional.ppmi_embeddings`
-returns the rows as :class:`~llmkit.tokens.core.base.Embeddings`. Harris
+(2015), and :func:`~generativeaikit.tokens.systems.distributional.ppmi_embeddings`
+returns the rows as :class:`~generativeaikit.tokens.core.base.Embeddings`. Harris
 wrote no formula; the PPMI form is the later standard reading of his idea.
 
 *References:* Z. S. Harris, "Distributional structure", *Word* 10(2-3),
@@ -86,11 +86,11 @@ rank-:math:`k` approximation:
    X_k = U_k \Sigma_k V_k^\top = \arg\min_{\operatorname{rank} Y \le k} \lVert X - Y \rVert_F,
    \qquad \lVert X - X_k \rVert_F^2 = \sum_{i > k} \sigma_i^2.
 
-*Implementation:* :func:`llmkit.tokens.systems.lsa.term_document` counts
-words per document, :func:`~llmkit.tokens.systems.lsa.log_entropy` applies
+*Implementation:* :func:`generativeaikit.tokens.systems.lsa.term_document` counts
+words per document, :func:`~generativeaikit.tokens.systems.lsa.log_entropy` applies
 the log-entropy weighting of Dumais (1991),
-:func:`~llmkit.tokens.systems.lsa.rank_k` truncates and
-:func:`~llmkit.tokens.systems.lsa.lsa` returns the rows of
+:func:`~generativeaikit.tokens.systems.lsa.rank_k` truncates and
+:func:`~generativeaikit.tokens.systems.lsa.lsa` returns the rows of
 :math:`U_k \Sigma_k` as word vectors. The documents are 300-word chunks of
 Shakespeare rather than a library of abstracts, and the SVD is NumPy's
 dense one.
@@ -120,9 +120,9 @@ Two decades later the same greedy merge, run on characters with a growing
 alphabet instead of free bytes, became the subword tokenizer of most
 language models.
 
-*Implementation:* :func:`llmkit.tokens.systems.compression.bpe_compress` and
-:func:`~llmkit.tokens.systems.compression.bpe_decompress` work on one block
-and return a :class:`~llmkit.tokens.core.base.Compressed` record. Gage's C
+*Implementation:* :func:`generativeaikit.tokens.systems.compression.bpe_compress` and
+:func:`~generativeaikit.tokens.systems.compression.bpe_decompress` work on one block
+and return a :class:`~generativeaikit.tokens.core.base.Compressed` record. Gage's C
 code split the input into blocks and used a hash table for the pair counts;
 here the whole input is one block and the counts are recomputed each round.
 
@@ -147,11 +147,11 @@ replaced by a random word :math:`w`, by a margin:
 
 This made pre-trained word embeddings a reusable component.
 
-*Implementation:* :func:`llmkit.tokens.systems.cw.train_cw` trains a
-:class:`~llmkit.tokens.systems.cw.WindowScorer` (lookup, one tanh layer,
+*Implementation:* :func:`generativeaikit.tokens.systems.cw.train_cw` trains a
+:class:`~generativeaikit.tokens.systems.cw.WindowScorer` (lookup, one tanh layer,
 linear score) by SGD with hand-written gradients, checked against finite
-differences by :func:`~llmkit.tokens.utils.gradcheck.numerical_gradient`;
-:func:`~llmkit.tokens.systems.cw.cw_loss` is the hinge. One random
+differences by :func:`~generativeaikit.tokens.utils.gradcheck.numerical_gradient`;
+:func:`~generativeaikit.tokens.systems.cw.cw_loss` is the hinge. One random
 corruption per window replaces the sum over the vocabulary, and the model
 trains for 1500 steps instead of weeks.
 
@@ -180,11 +180,11 @@ which prefers pairs whose parts rarely occur apart. BERT later used
 WordPiece with ``##`` marking pieces that continue a word, encoded by
 greedy longest match.
 
-*Implementation:* :func:`llmkit.tokens.systems.wordpiece.train_wordpiece`
+*Implementation:* :func:`generativeaikit.tokens.systems.wordpiece.train_wordpiece`
 merges by the likelihood score and returns a
-:class:`~llmkit.tokens.systems.wordpiece.WordPieceTokenizer` that encodes by
+:class:`~generativeaikit.tokens.systems.wordpiece.WordPieceTokenizer` that encodes by
 BERT's greedy longest match, with
-:data:`~llmkit.tokens.systems.wordpiece.UNK_PIECE` for words it cannot cut.
+:data:`~generativeaikit.tokens.systems.wordpiece.UNK_PIECE` for words it cannot cut.
 The original segmented unspaced text with a language model; here the text
 is split on whitespace first.
 
@@ -216,11 +216,11 @@ Frequent words are also subsampled. Levy and Goldberg (2014) showed that
 the optimum factorizes a shifted PMI matrix, which ties word2vec back to
 counting.
 
-*Implementation:* :func:`llmkit.tokens.systems.word2vec.train_word2vec`
-runs the shared trainer :func:`~llmkit.tokens.utils.sgns.train_sgns` over
-pairs from :func:`~llmkit.tokens.utils.sgns.skipgram_pairs`, with negatives
-from :func:`~llmkit.tokens.utils.sgns.negative_sampling` and the
-subsampling of :func:`~llmkit.tokens.utils.sgns.keep_probability`. It uses
+*Implementation:* :func:`generativeaikit.tokens.systems.word2vec.train_word2vec`
+runs the shared trainer :func:`~generativeaikit.tokens.utils.sgns.train_sgns` over
+pairs from :func:`~generativeaikit.tokens.utils.sgns.skipgram_pairs`, with negatives
+from :func:`~generativeaikit.tokens.utils.sgns.negative_sampling` and the
+subsampling of :func:`~generativeaikit.tokens.utils.sgns.keep_probability`. It uses
 mini-batches and a fixed window instead of Hogwild SGD and a randomly
 shrunk window, on 160k tokens instead of billions.
 
@@ -249,8 +249,8 @@ Analogy benchmarks became the standard intrinsic test of embeddings, and
 Levy and Goldberg (2014) showed that much of the effect is plain
 similarity.
 
-*Implementation:* :func:`llmkit.tokens.systems.analogy.analogy` returns the
-top answers and :func:`~llmkit.tokens.systems.analogy.analogy_rank` the
+*Implementation:* :func:`generativeaikit.tokens.systems.analogy.analogy` returns the
+top answers and :func:`~generativeaikit.tokens.systems.analogy.analogy_rank` the
 rank of the expected one. Vectors from one small corpus rarely rank the
 answer first, so the example reports ranks against a random baseline
 instead of benchmark accuracy.
@@ -276,10 +276,10 @@ over the non-zero cells of the co-occurrence matrix :math:`X`:
    \big(w_i^\top \tilde w_j + b_i + \tilde b_j - \log X_{ij}\big)^2,
    \qquad f(x) = \min\big(1, (x / x_{\max})^{\alpha}\big).
 
-*Implementation:* :func:`llmkit.tokens.systems.glove.train_glove` minimizes
-:func:`~llmkit.tokens.systems.glove.glove_loss` with AdaGrad and
+*Implementation:* :func:`generativeaikit.tokens.systems.glove.train_glove` minimizes
+:func:`~generativeaikit.tokens.systems.glove.glove_loss` with AdaGrad and
 hand-written gradients, weighting by
-:func:`~llmkit.tokens.systems.glove.glove_weight`, and returns
+:func:`~generativeaikit.tokens.systems.glove.glove_weight`, and returns
 :math:`w + \tilde w`. The example uses :math:`x_{\max} = 10` instead of
 100 because Shakespeare's counts are small.
 
@@ -308,11 +308,11 @@ for a fixed number of merges. Encoding replays the merges in order, so
 any word over the base alphabet can be spelled, and frequent words stay
 whole.
 
-*Implementation:* :func:`llmkit.tokens.systems.bpe.train_bpe` learns the
-merges and returns a :class:`~llmkit.tokens.systems.bpe.BPETokenizer`,
+*Implementation:* :func:`generativeaikit.tokens.systems.bpe.train_bpe` learns the
+merges and returns a :class:`~generativeaikit.tokens.systems.bpe.BPETokenizer`,
 whose characters never seen in training map to
-:data:`~llmkit.tokens.systems.bpe.UNK`. The pre-tokenizers of
-:data:`~llmkit.tokens.utils.text.PRETOKENIZERS` split the text first; the
+:data:`~generativeaikit.tokens.systems.bpe.UNK`. The pre-tokenizers of
+:data:`~generativeaikit.tokens.utils.text.PRETOKENIZERS` split the text first; the
 merges are applied by a greedy replay rather than the original's
 regular-expression loop.
 
@@ -341,10 +341,10 @@ neutral word. Gonen and Goldberg (2019) showed that the bias remains
 recoverable from neighbourhoods afterwards: the projection hides the
 direction, not the association.
 
-*Implementation:* :func:`llmkit.tokens.systems.debias.bias_direction`,
-:func:`~llmkit.tokens.systems.debias.direct_bias`,
-:func:`~llmkit.tokens.systems.debias.neutralize` and
-:func:`~llmkit.tokens.systems.debias.equalize` follow the paper's hard
+*Implementation:* :func:`generativeaikit.tokens.systems.debias.bias_direction`,
+:func:`~generativeaikit.tokens.systems.debias.direct_bias`,
+:func:`~generativeaikit.tokens.systems.debias.neutralize` and
+:func:`~generativeaikit.tokens.systems.debias.equalize` follow the paper's hard
 debiasing. The neutral words are chosen by hand rather than by the paper's
 trained classifier, and the corpus is Shakespeare rather than news.
 
@@ -370,11 +370,11 @@ fixed number of buckets, trained with the skip-gram loss:
    v_w = z_w + \sum_{g \in G(w)} z_{h(g)},
    \qquad s(w, c) = u_c^\top v_w.
 
-*Implementation:* :func:`llmkit.tokens.systems.fasttext.char_ngrams`
-extracts the n-grams, :func:`~llmkit.tokens.systems.fasttext.fnv1a` hashes
+*Implementation:* :func:`generativeaikit.tokens.systems.fasttext.char_ngrams`
+extracts the n-grams, :func:`~generativeaikit.tokens.systems.fasttext.fnv1a` hashes
 them as fastText does, and
-:func:`~llmkit.tokens.systems.fasttext.train_fasttext` trains a
-:class:`~llmkit.tokens.systems.fasttext.FastText` model with the shared
+:func:`~generativeaikit.tokens.systems.fasttext.train_fasttext` trains a
+:class:`~generativeaikit.tokens.systems.fasttext.FastText` model with the shared
 negative-sampling trainer. It uses 1500 buckets instead of two million.
 
 *References:* P. Bojanowski, E. Grave, A. Joulin and T. Mikolov, "Enriching
@@ -400,10 +400,10 @@ training a translation model on segmentations sampled from
 
 acts as data augmentation, the subword regularization of the title.
 
-*Implementation:* :func:`llmkit.tokens.systems.unigram.train_unigram` seeds
+*Implementation:* :func:`generativeaikit.tokens.systems.unigram.train_unigram` seeds
 substrings up to ``max_len`` characters, runs EM by forward-backward over
 each word lattice and prunes; the
-:class:`~llmkit.tokens.systems.unigram.UnigramTokenizer` encodes by Viterbi
+:class:`~generativeaikit.tokens.systems.unigram.UnigramTokenizer` encodes by Viterbi
 and samples exactly from the lattice by forward filtering, backward
 sampling. The seed set is all substrings rather than a suffix array.
 
@@ -431,8 +431,8 @@ Either BPE or the unigram model can then be trained without knowing the
 language, which made SentencePiece the default tokenizer of multilingual
 models.
 
-*Implementation:* :func:`llmkit.tokens.systems.sentencepiece.train_sentencepiece`
-maps spaces to :data:`~llmkit.tokens.utils.text.META` and trains either
+*Implementation:* :func:`generativeaikit.tokens.systems.sentencepiece.train_sentencepiece`
+maps spaces to :data:`~generativeaikit.tokens.utils.text.META` and trains either
 model on the result with the ``"meta"`` pre-tokenizer. Normalization
 (NFKC) and the C++ suffix-array trainer are left out.
 
@@ -459,10 +459,10 @@ token is ever unknown, while merges recover characters and words:
 A regular expression splits the text into words, numbers and punctuation
 first so that merges do not cross those boundaries.
 
-*Implementation:* :func:`llmkit.tokens.systems.bpe.train_byte_bpe` returns
-a :class:`~llmkit.tokens.systems.bpe.ByteBPETokenizer` and splits with an
+*Implementation:* :func:`generativeaikit.tokens.systems.bpe.train_byte_bpe` returns
+a :class:`~generativeaikit.tokens.systems.bpe.ByteBPETokenizer` and splits with an
 ASCII approximation of GPT-2's pattern,
-:data:`~llmkit.tokens.utils.text.BYTELEVEL_PATTERN`. GPT-2's printable
+:data:`~generativeaikit.tokens.utils.text.BYTELEVEL_PATTERN`. GPT-2's printable
 byte-to-character table is not needed because tokens are kept as bytes.
 
 *References:* A. Radford, J. Wu, R. Child, D. Luan, D. Amodei and
@@ -488,8 +488,8 @@ so training sees many segmentations of the same word; at test time
 :math:`p = 0` recovers plain BPE, and :math:`p = 1` gives characters.
 
 *Implementation:* the ``dropout`` argument of
-:meth:`llmkit.tokens.systems.bpe.BPETokenizer.encode` and
-:meth:`llmkit.tokens.systems.bpe.ByteBPETokenizer.encode` drops merges
+:meth:`generativeaikit.tokens.systems.bpe.BPETokenizer.encode` and
+:meth:`generativeaikit.tokens.systems.bpe.ByteBPETokenizer.encode` drops merges
 with a seeded generator, and every dropped segmentation still decodes to
 the input. The example measures segmentation diversity rather than
 translation quality.
@@ -518,10 +518,10 @@ tokenizer they replace, and self-attention cost grows with its square:
 ByT5 moves capacity into a deeper encoder and was more robust to noise
 and better on spelling-sensitive tasks at similar compute.
 
-*Implementation:* :class:`llmkit.tokens.systems.bytes.ByteTokenizer`
-reproduces ByT5's ids (offset :data:`~llmkit.tokens.systems.bytes.BYTE_OFFSET`);
-:func:`~llmkit.tokens.systems.bytes.bytes_per_token` and
-:func:`~llmkit.tokens.systems.bytes.changed_tokens` measure the length
+*Implementation:* :class:`generativeaikit.tokens.systems.bytes.ByteTokenizer`
+reproduces ByT5's ids (offset :data:`~generativeaikit.tokens.systems.bytes.BYTE_OFFSET`);
+:func:`~generativeaikit.tokens.systems.bytes.bytes_per_token` and
+:func:`~generativeaikit.tokens.systems.bytes.changed_tokens` measure the length
 cost and typo robustness against byte-level BPE. No model is trained.
 
 *References:* L. Xue, A. Barua, N. Constant, R. Al-Rfou, S. Narang,
@@ -549,10 +549,10 @@ it are candidates,
 
 which they then verified by prompting the model to repeat each one.
 
-*Implementation:* :func:`llmkit.tokens.systems.glitch.train_counts` counts
-token use, :func:`~llmkit.tokens.systems.glitch.train_bigram_lm` trains a
+*Implementation:* :func:`generativeaikit.tokens.systems.glitch.train_counts` counts
+token use, :func:`~generativeaikit.tokens.systems.glitch.train_bigram_lm` trains a
 toy bigram model with weight decay as the stand-in for the language model,
-and :func:`~llmkit.tokens.systems.glitch.glitch_report` scores tokens by
+and :func:`~generativeaikit.tokens.systems.glitch.glitch_report` scores tokens by
 the unembedding indicator. The glitch tokens are injected into the
 tokenizer's data on purpose, and no prompting check is run.
 
@@ -581,11 +581,11 @@ encoder and decoder. In FLOP-controlled studies up to 8B parameters, BLT
 matched tokenizer-based models and scaled better when patch size and
 model size grew together.
 
-*Implementation:* :func:`llmkit.tokens.systems.byte_ngram.fit_byte_ngram`
-fits a :class:`~llmkit.tokens.systems.byte_ngram.ByteNGram` back-off model
+*Implementation:* :func:`generativeaikit.tokens.systems.byte_ngram.fit_byte_ngram`
+fits a :class:`~generativeaikit.tokens.systems.byte_ngram.ByteNGram` back-off model
 in place of BLT's small transformer, and
-:func:`~llmkit.tokens.systems.byte_ngram.entropy_patches` cuts
-:class:`~llmkit.tokens.core.base.Patches` by the global or relative rule.
+:func:`~generativeaikit.tokens.systems.byte_ngram.entropy_patches` cuts
+:class:`~generativeaikit.tokens.core.base.Patches` by the global or relative rule.
 The latent transformer itself is not built.
 
 *References:* A. Pagnoni, R. Pasunuru, P. Rodriguez, J. Nguyen, B. Muller,

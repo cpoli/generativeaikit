@@ -22,8 +22,8 @@ Prune every linear layer of the bundled Shakespeare TinyGPT and compare.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import efficiency as ef
-from llmkit.efficiency.visualizers import plots
+from generativeaikit import efficiency as ef
+from generativeaikit.efficiency.visualizers import plots
 
 gpt = ef.load_gpt()
 val = ef.corpus("val")

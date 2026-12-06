@@ -22,11 +22,11 @@ Shakespeare, then ask which passages it saw.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
-text = llmkit.datasets.shakespeare("train")
+ev = generativeaikit.evaluation
+text = generativeaikit.datasets.shakespeare("train")
 chunks = [text[i : i + 32] for i in range(0, 32 * 6000, 32)]
 rng = np.random.default_rng(0)
 is_seen = rng.random(len(chunks)) < 0.8

@@ -28,11 +28,11 @@ import time
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.diffusion.visualizers import plots
+import generativeaikit
+from generativeaikit.diffusion.visualizers import plots
 
-df, nn = llmkit.diffusion, llmkit.neural
-shapes = llmkit.datasets.shapes(512, 16, seed=1)
+df, nn = generativeaikit.diffusion, generativeaikit.neural
+shapes = generativeaikit.datasets.shapes(512, 16, seed=1)
 x = shapes.images.transpose(0, 3, 1, 2) * 2 - 1
 state = df.checkpoint_state("ldm")
 ae = df.ConvAutoencoder(3, latent=4, width=16, rng=0)

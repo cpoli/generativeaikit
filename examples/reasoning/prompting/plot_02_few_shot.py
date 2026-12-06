@@ -20,10 +20,10 @@ works it in steps.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.reasoning.visualizers import plots
+import generativeaikit
+from generativeaikit.reasoning.visualizers import plots
 
-R = llmkit.reasoning
+R = generativeaikit.reasoning
 model = R.load_model("mixed")
 problems = R.addition(200, 2, seed=300)[0]
 

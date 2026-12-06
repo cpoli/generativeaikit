@@ -26,10 +26,10 @@ matrices.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit import pretraining as pt
-from llmkit.pretraining.utils import shakespeare_ids, windows
-from llmkit.pretraining.visualizers import plot_curves
+from generativeaikit import neural as nn
+from generativeaikit import pretraining as pt
+from generativeaikit.pretraining.utils import shakespeare_ids, windows
+from generativeaikit.pretraining.visualizers import plot_curves
 
 T, STEPS = 32, 600
 checks = np.arange(100, STEPS + 1, 100)

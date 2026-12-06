@@ -21,11 +21,11 @@ pure sampling and top-k sampling by repetition and by likelihood.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.decoding.utils import shakespeare_ids, train_char_gpt
-from llmkit.decoding.visualizers import plots
+import generativeaikit
+from generativeaikit.decoding.utils import shakespeare_ids, train_char_gpt
+from generativeaikit.decoding.visualizers import plots
 
-dec = llmkit.decoding
+dec = generativeaikit.decoding
 tok, train, val = shakespeare_ids()
 model = train_char_gpt(train, tok.vocab_size, 600, seed=0)
 lm = dec.GPTLM(model)
@@ -79,7 +79,7 @@ plt.show()
 # Exercise
 # --------
 # Sample 2000 tokens from ``top_k_filter(logits, 3)`` for some logits and use
-# :func:`~llmkit.decoding.chi_square_test` to show the kept tokens follow the
+# :func:`~generativeaikit.decoding.chi_square_test` to show the kept tokens follow the
 # renormalised distribution.
 #
 # A worked solution is in :doc:`/exercises/decoding`.

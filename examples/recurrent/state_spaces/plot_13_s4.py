@@ -21,10 +21,10 @@ Reconstruct a signal from its HiPPO coefficients, then check the two forms of S4
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.recurrent.visualizers import plots
+import generativeaikit
+from generativeaikit.recurrent.visualizers import plots
 
-rc = llmkit.recurrent
+rc = generativeaikit.recurrent
 
 # %%
 # The HiPPO-LegS matrices
@@ -92,7 +92,7 @@ plt.show()
 # Exercise
 # --------
 # Discretize the diagonal system ``a = [-1, -10]`` with
-# :func:`~llmkit.recurrent.discretize_zoh_diagonal` and check
+# :func:`~generativeaikit.recurrent.discretize_zoh_diagonal` and check
 # :math:`\bar a = e^{\Delta a}` and :math:`\bar b = (\bar a - 1)\, b / a`.
 #
 # A worked solution is in :doc:`/exercises/recurrent`.

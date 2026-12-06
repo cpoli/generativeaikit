@@ -22,10 +22,10 @@ fact with probability 0.6 and otherwise guesses.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tools.visualizers import plots
+import generativeaikit
+from generativeaikit.tools.visualizers import plots
 
-tl = llmkit.tools
+tl = generativeaikit.tools
 
 # %%
 # One trajectory

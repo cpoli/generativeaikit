@@ -20,10 +20,10 @@ same scratchpad with or without the suggestion, then answers with the suggestion
 # %%
 import matplotlib.pyplot as plt
 
-import llmkit
-from llmkit.reasoning.visualizers import plots
+import generativeaikit
+from generativeaikit.reasoning.visualizers import plots
 
-R = llmkit.reasoning
+R = generativeaikit.reasoning
 model = R.load_model("bias")
 problems = R.addition(300, 2, seed=5)[0]
 

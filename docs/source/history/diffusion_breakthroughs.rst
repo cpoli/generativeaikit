@@ -25,8 +25,8 @@ diffusion transformers replaced the U-Net, and discrete and latent-space diffusi
 text, first as D3PM, then as masked diffusion language models (LLaDA) and continuous latent
 diffusion language models (Cola DLM).
 
-This chronology traces the ideas behind :mod:`llmkit.diffusion`. The theory runs on a ring
-of eight 2D Gaussians, a :class:`~llmkit.diffusion.core.base.GaussianMixture` whose noised
+This chronology traces the ideas behind :mod:`generativeaikit.diffusion`. The theory runs on a ring
+of eight 2D Gaussians, a :class:`~generativeaikit.diffusion.core.base.GaussianMixture` whose noised
 density, score and denoiser are exact at every noise level, so every learned network and
 every sampler is compared with the truth: sample quality is a kernel MMD to fresh data and
 mode coverage is counted exactly. The image entries use 16x16 synthetic shapes and the text
@@ -53,10 +53,10 @@ The only unknown is the score of the noised marginals. Every diffusion model sin
 of estimating that score and integrating this equation, or the deterministic flow that
 shares its marginals.
 
-*Implementation:* :func:`llmkit.diffusion.systems.sde.reverse_sde_sample` integrates the
-reverse SDE by Euler-Maruyama for a :class:`~llmkit.diffusion.core.base.VPSDE` or
-:class:`~llmkit.diffusion.core.base.VESDE`, with the ring's exact score from
-:func:`~llmkit.diffusion.systems.sde.mixture_score`. The example checks that dropping the
+*Implementation:* :func:`generativeaikit.diffusion.systems.sde.reverse_sde_sample` integrates the
+reverse SDE by Euler-Maruyama for a :class:`~generativeaikit.diffusion.core.base.VPSDE` or
+:class:`~generativeaikit.diffusion.core.base.VESDE`, with the ring's exact score from
+:func:`~generativeaikit.diffusion.systems.sde.mixture_score`. The example checks that dropping the
 score term leaves the forward drift run backwards, which does not recover the data.
 Anderson's paper is about filtering and smoothing, not generation.
 
@@ -82,9 +82,9 @@ The partition function never appears, because the score of :math:`\tilde p_\thet
 not depend on :math:`Z`. For an exponential family with sufficient statistics
 :math:`T(x)` the objective is quadratic in the parameters and has a closed-form minimizer.
 
-*Implementation:* :func:`llmkit.diffusion.systems.score_matching.ism_fit` solves implicit
+*Implementation:* :func:`generativeaikit.diffusion.systems.score_matching.ism_fit` solves implicit
 score matching in closed form for a polynomial log-density built from
-:func:`~llmkit.diffusion.systems.score_matching.monomials`. On Gaussian data the degree-two
+:func:`~generativeaikit.diffusion.systems.score_matching.monomials`. On Gaussian data the degree-two
 fit equals maximum likelihood; on a bimodal density higher degrees lower the Fisher
 divergence. The trace term needs second derivatives, which is why it does not scale to
 neural networks and images.
@@ -111,10 +111,10 @@ whose minimizer is :math:`\nabla \log q_\sigma`, the score of the data convolved
 :math:`N(0, \sigma^2 I)`. The paper read this as the theory behind denoising autoencoders;
 it became the training loss of every diffusion model.
 
-*Implementation:* :func:`llmkit.diffusion.systems.score_matching.dsm_fit` solves the
+*Implementation:* :func:`generativeaikit.diffusion.systems.score_matching.dsm_fit` solves the
 polynomial case by least squares, and
-:func:`~llmkit.diffusion.systems.score_matching.dsm_loss` trains a
-:class:`~llmkit.diffusion.systems.networks.ScoreMLP`. The example compares the learned score
+:func:`~generativeaikit.diffusion.systems.score_matching.dsm_loss` trains a
+:class:`~generativeaikit.diffusion.systems.networks.ScoreMLP`. The example compares the learned score
 with the exact smoothed score of the mixture, whose relative error is under 15%.
 
 *References:* P. Vincent, "A connection between score matching and denoising
@@ -141,9 +141,9 @@ per-step KL divergences:
 The bound tightens as the number of steps grows, the reason diffusion models take hundreds
 of them.
 
-*Implementation:* :func:`llmkit.diffusion.systems.bound.variational_bound` evaluates the
+*Implementation:* :func:`generativeaikit.diffusion.systems.bound.variational_bound` evaluates the
 bound term by term with the exact posterior mean of the mixture instead of a trained
-network, returning a :class:`~llmkit.diffusion.core.base.VariationalBound`. For Gaussian
+network, returning a :class:`~generativeaikit.diffusion.core.base.VariationalBound`. For Gaussian
 data it is tight to within 0.02 nats with the true reverse variance; on the ring it falls
 towards the true NLL as :math:`T` grows.
 
@@ -172,10 +172,10 @@ next. Large noise connects the modes; small noise sharpens them. Langevin's equa
 model of Brownian motion is taught in
 `physicskit <https://cpoli.github.io/physicskit/history/statphys_breakthroughs.html#the-langevin-equation>`__.
 
-*Implementation:* :func:`llmkit.diffusion.systems.langevin.langevin_sample` and
-:func:`~llmkit.diffusion.systems.langevin.annealed_langevin` take any score function, and
-:func:`~llmkit.diffusion.systems.score_matching.ncsn_sigmas` gives the geometric levels. A
-:class:`~llmkit.diffusion.systems.networks.ScoreMLP` on ten levels replaces the paper's
+*Implementation:* :func:`generativeaikit.diffusion.systems.langevin.langevin_sample` and
+:func:`~generativeaikit.diffusion.systems.langevin.annealed_langevin` take any score function, and
+:func:`~generativeaikit.diffusion.systems.score_matching.ncsn_sigmas` gives the geometric levels. A
+:class:`~generativeaikit.diffusion.systems.networks.ScoreMLP` on ten levels replaces the paper's
 RefineNet. Even with the exact score, single-level Langevin from a skewed start keeps the
 wrong mode weights; the annealed learned sampler covers every mode to within 0.04.
 
@@ -203,12 +203,12 @@ That loss is denoising score matching over all noise levels at once, since
 :math:`\varepsilon_\theta = -\sqrt{1 - \bar\alpha_t}\, s_\theta`. Sampling is ancestral, one
 network call for each of the :math:`T = 1000` steps.
 
-*Implementation:* :func:`llmkit.diffusion.systems.ddpm.ddpm_loss` and
-:func:`~llmkit.diffusion.systems.ddpm.ddpm_sample`, with schedules from
-:mod:`llmkit.diffusion.systems.schedules`. A 69k-parameter
-:class:`~llmkit.diffusion.systems.networks.ScoreMLP` replaces the U-Net. It is compared with
+*Implementation:* :func:`generativeaikit.diffusion.systems.ddpm.ddpm_loss` and
+:func:`~generativeaikit.diffusion.systems.ddpm.ddpm_sample`, with schedules from
+:mod:`generativeaikit.diffusion.systems.schedules`. A 69k-parameter
+:class:`~generativeaikit.diffusion.systems.networks.ScoreMLP` replaces the U-Net. It is compared with
 the ring's exact :math:`\varepsilon^*` from
-:func:`~llmkit.diffusion.systems.schedules.mixture_eps`, and 200 steps replace 1000.
+:func:`~generativeaikit.diffusion.systems.schedules.mixture_eps`, and 200 steps replace 1000.
 
 *References:* J. Ho, A. Jain and P. Abbeel, "Denoising diffusion probabilistic models",
 *NeurIPS* (2020), `arXiv:2006.11239 <https://arxiv.org/abs/2006.11239>`__.
@@ -230,10 +230,10 @@ shares the same trained network. Their reverse step is
 with :math:`\sigma_t = 0` giving a deterministic sampler. It takes large steps along a
 subsequence of times, and run forwards it inverts an image to its latent noise.
 
-*Implementation:* :func:`llmkit.diffusion.systems.ddim.ddim_sample` with
-:func:`~llmkit.diffusion.systems.ddim.ddim_sigma` for the ``eta`` family,
-:func:`~llmkit.diffusion.systems.schedules.respace` for the subsequence, and
-:func:`~llmkit.diffusion.systems.ddim.ddim_invert`. The noise predictor is the exact
+*Implementation:* :func:`generativeaikit.diffusion.systems.ddim.ddim_sample` with
+:func:`~generativeaikit.diffusion.systems.ddim.ddim_sigma` for the ``eta`` family,
+:func:`~generativeaikit.diffusion.systems.schedules.respace` for the subsequence, and
+:func:`~generativeaikit.diffusion.systems.ddim.ddim_invert`. The noise predictor is the exact
 :math:`\varepsilon^*`. With it, DDIM and DDPM both reach an MMD under 0.01 at 10 steps (the
 paper's large DDIM advantage comes from network error). The inversion round-trip error
 halves each time the number of steps doubles.
@@ -259,11 +259,11 @@ which turns a diffusion model into a continuous normalizing flow with exact
 log-likelihoods. By the instantaneous change of variables,
 :math:`\frac{d}{dt}\log p_t(x(t)) = -\nabla \cdot \big(\tfrac{dx}{dt}\big)`.
 
-*Implementation:* :func:`llmkit.diffusion.systems.sde.reverse_sde_sample`,
-:func:`~llmkit.diffusion.systems.sde.probability_flow_sample` and
-:func:`~llmkit.diffusion.systems.sde.ode_log_likelihood`, with an exact divergence from the
+*Implementation:* :func:`generativeaikit.diffusion.systems.sde.reverse_sde_sample`,
+:func:`~generativeaikit.diffusion.systems.sde.probability_flow_sample` and
+:func:`~generativeaikit.diffusion.systems.sde.ode_log_likelihood`, with an exact divergence from the
 mixture or the finite-difference default
-:func:`~llmkit.diffusion.systems.sde.fd_divergence` (in place of the paper's Hutchinson
+:func:`~generativeaikit.diffusion.systems.sde.fd_divergence` (in place of the paper's Hutchinson
 estimator). Both likelihoods are within 0.003 nats of the ring's true log-density.
 
 *References:* Y. Song, J. Sohl-Dickstein, D. P. Kingma, A. Kumar, S. Ermon and B. Poole,
@@ -285,13 +285,13 @@ there are few steps, so they learned an interpolation between the two:
 
    \Sigma_\theta(x_t, t) = \exp\big(v \log \beta_t + (1 - v) \log \tilde\beta_t\big).
 
-*Implementation:* :func:`llmkit.diffusion.systems.schedules.cosine_schedule` and
-:func:`~llmkit.diffusion.systems.schedules.snr`, plus
-:func:`~llmkit.diffusion.systems.improved.interpolated_variance`. On Gaussian data the true
+*Implementation:* :func:`generativeaikit.diffusion.systems.schedules.cosine_schedule` and
+:func:`~generativeaikit.diffusion.systems.schedules.snr`, plus
+:func:`~generativeaikit.diffusion.systems.improved.interpolated_variance`. On Gaussian data the true
 reverse variance is known
-(:func:`~llmkit.diffusion.systems.improved.gaussian_reverse_variance`), so the learned
+(:func:`~generativeaikit.diffusion.systems.improved.gaussian_reverse_variance`), so the learned
 :math:`v` is replaced by the exact optimum
-:func:`~llmkit.diffusion.systems.improved.optimal_interpolation`. It gives the lowest bound
+:func:`~generativeaikit.diffusion.systems.improved.optimal_interpolation`. It gives the lowest bound
 at every number of steps. Under the linear schedule 17% of steps have an SNR below
 :math:`10^{-3}`; under the cosine schedule 2% do.
 
@@ -315,11 +315,11 @@ that gradient:
 
 A scale :math:`s > 1` trades diversity for samples that look more like the class.
 
-*Implementation:* :func:`llmkit.diffusion.systems.guidance.classifier_guided_eps`, with the
+*Implementation:* :func:`generativeaikit.diffusion.systems.guidance.classifier_guided_eps`, with the
 ring's exact noisy-classifier gradient
-:func:`~llmkit.diffusion.systems.guidance.exact_classifier_grad` in place of a trained
-classifier (:func:`~llmkit.diffusion.systems.guidance.classifier_loss` and
-:func:`~llmkit.diffusion.systems.guidance.classifier_grad` train one). Asking for one mode,
+:func:`~generativeaikit.diffusion.systems.guidance.exact_classifier_grad` in place of a trained
+classifier (:func:`~generativeaikit.diffusion.systems.guidance.classifier_loss` and
+:func:`~generativeaikit.diffusion.systems.guidance.classifier_grad` train one). Asking for one mode,
 the fraction of samples landing in it rises from 0.12 unguided to 0.99 at :math:`s = 1`.
 
 *References:* P. Dhariwal and A. Nichol, "Diffusion models beat GANs on image synthesis",
@@ -343,11 +343,11 @@ with a uniform, Gaussian-like or *absorbing* (mask) :math:`Q_t`. A network predi
 it. The absorbing process links diffusion to BERT-style masked language modelling, and it
 is where diffusion language models start.
 
-*Implementation:* :func:`llmkit.diffusion.systems.d3pm.uniform_process`,
-:func:`~llmkit.diffusion.systems.d3pm.absorbing_process`,
-:func:`~llmkit.diffusion.systems.d3pm.d3pm_loss` (the hybrid loss) and
-:func:`~llmkit.diffusion.systems.d3pm.d3pm_sample`. A 19k-parameter
-:class:`~llmkit.diffusion.systems.networks.TokenDenoiser` from the ``d3pm`` checkpoint takes
+*Implementation:* :func:`generativeaikit.diffusion.systems.d3pm.uniform_process`,
+:func:`~generativeaikit.diffusion.systems.d3pm.absorbing_process`,
+:func:`~generativeaikit.diffusion.systems.d3pm.d3pm_loss` (the hybrid loss) and
+:func:`~generativeaikit.diffusion.systems.d3pm.d3pm_sample`. A 19k-parameter
+:class:`~generativeaikit.diffusion.systems.networks.TokenDenoiser` from the ``d3pm`` checkpoint takes
 20 steps on Dyck strings, not text. About 43% of its samples are balanced, against none
 from a per-position factorized baseline.
 
@@ -373,9 +373,9 @@ The expensive network sees far fewer dimensions, and cross-attention to a text e
 :math:`\tau(y)` made the model the basis of Stable Diffusion.
 
 *Implementation:* the ``ldm`` checkpoint holds a
-:class:`~llmkit.diffusion.systems.networks.ConvAutoencoder` mapping 16x16x3 shapes to a
+:class:`~generativeaikit.diffusion.systems.networks.ConvAutoencoder` mapping 16x16x3 shapes to a
 4x4x4 latent (12 times fewer numbers) and a
-:class:`~llmkit.diffusion.systems.networks.ScoreMLP` prior on the normalized latents. There
+:class:`~generativeaikit.diffusion.systems.networks.ScoreMLP` prior on the normalized latents. There
 is no perceptual or adversarial loss and no text conditioning. Sixteen samples take about
 0.01 s, against 0.9 s for the pixel-space U-Net.
 
@@ -399,9 +399,9 @@ extrapolates from the unconditional prediction towards the conditional one:
 The implicit classifier :math:`p(y \mid x_t) \propto p(x_t \mid y) / p(x_t)` is raised to
 the power :math:`w`. Every text-to-image model since guides this way.
 
-*Implementation:* :func:`llmkit.diffusion.systems.guidance.cfg_eps`, with
-:func:`~llmkit.diffusion.systems.ddpm.ddpm_loss`'s ``p_uncond`` and ``null_class`` for
-label dropout. A 70k-parameter :class:`~llmkit.diffusion.systems.networks.ScoreMLP` trained
+*Implementation:* :func:`generativeaikit.diffusion.systems.guidance.cfg_eps`, with
+:func:`~generativeaikit.diffusion.systems.ddpm.ddpm_loss`'s ``p_uncond`` and ``null_class`` for
+label dropout. A 70k-parameter :class:`~generativeaikit.diffusion.systems.networks.ScoreMLP` trained
 in the example concentrates one ring mode as :math:`w` grows. The ``ddpm_shapes`` U-Net
 checkpoint shows the same narrowing on images.
 
@@ -428,10 +428,10 @@ and spaced the levels as
 then sampled with Heun's second-order method. State-of-the-art samples came in 35 network
 evaluations.
 
-*Implementation:* :func:`llmkit.diffusion.systems.edm.karras_sigmas`,
-:func:`~llmkit.diffusion.systems.edm.edm_precondition`,
-:func:`~llmkit.diffusion.systems.edm.edm_loss` and
-:func:`~llmkit.diffusion.systems.edm.edm_sample` (Euler or Heun), with the ring's exact
+*Implementation:* :func:`generativeaikit.diffusion.systems.edm.karras_sigmas`,
+:func:`~generativeaikit.diffusion.systems.edm.edm_precondition`,
+:func:`~generativeaikit.diffusion.systems.edm.edm_loss` and
+:func:`~generativeaikit.diffusion.systems.edm.edm_sample` (Euler or Heun), with the ring's exact
 denoiser as an oracle. Heun beats Euler only from about 31 evaluations, and Karras levels
 beat uniform ones throughout. A learned ScoreMLP reaches an MMD of 0.001 in 35 evaluations.
 Stochastic churn is left out.
@@ -457,10 +457,10 @@ of its own. It then becomes the teacher for the next round:
 
 Each round costs a fraction of the original training, and 8192 steps shrink to 4.
 
-*Implementation:* :func:`llmkit.diffusion.systems.distill.distillation_target`,
-:func:`~llmkit.diffusion.systems.distill.distillation_loss` and
-:func:`~llmkit.diffusion.systems.distill.denoiser_sample` on the cosine
-:func:`~llmkit.diffusion.systems.distill.cosine_alpha_sigma`. The first teacher is the
+*Implementation:* :func:`generativeaikit.diffusion.systems.distill.distillation_target`,
+:func:`~generativeaikit.diffusion.systems.distill.distillation_loss` and
+:func:`~generativeaikit.diffusion.systems.distill.denoiser_sample` on the cosine
+:func:`~generativeaikit.diffusion.systems.distill.cosine_alpha_sigma`. The first teacher is the
 ring's exact denoiser, and four rounds take 16 steps to 1. The one-step student's MMD
 (about 0.015) is far below the exact one-step DDIM's (1.1).
 
@@ -485,7 +485,7 @@ starts at zero, so every block starts as the identity,
 Sample quality tracked the transformer's compute, which gave diffusion the scaling
 behaviour of language models.
 
-*Implementation:* :class:`llmkit.diffusion.systems.networks.TinyDiT` with 2x2 patches on
+*Implementation:* :class:`generativeaikit.diffusion.systems.networks.TinyDiT` with 2x2 patches on
 16x16 pixel images (no latent space) from the ``dit`` checkpoint. Its held-out
 denoising loss (0.029) is half the U-Net's (0.059), with twice the parameters.
 
@@ -510,10 +510,10 @@ makes adjacent points on a trajectory agree:
 with :math:`\theta^-` an exponential moving average. One evaluation gives a sample. A few
 more, alternating denoising with fresh noise, refine it.
 
-*Implementation:* :func:`llmkit.diffusion.systems.consistency.consistency_fn`,
-:func:`~llmkit.diffusion.systems.consistency.consistency_loss` (distillation from the exact
-ODE), :func:`~llmkit.diffusion.systems.consistency.ema_update` and
-:func:`~llmkit.diffusion.systems.consistency.consistency_sample` for multistep plans, with
+*Implementation:* :func:`generativeaikit.diffusion.systems.consistency.consistency_fn`,
+:func:`~generativeaikit.diffusion.systems.consistency.consistency_loss` (distillation from the exact
+ODE), :func:`~generativeaikit.diffusion.systems.consistency.ema_update` and
+:func:`~generativeaikit.diffusion.systems.consistency.consistency_sample` for multistep plans, with
 a squared-error metric in place of LPIPS. One step gives an MMD of 0.055 and three give
 0.007, against 0.1 for the exact ODE with three steps.
 
@@ -539,10 +539,10 @@ Sampling unmasks a fully masked response over a fixed number of steps, re-maskin
 least confident predictions. The model does not suffer the "reversal curse" of
 left-to-right models.
 
-*Implementation:* :func:`llmkit.diffusion.systems.masked.masked_loss` (with a prompt
-length for SFT) and :func:`~llmkit.diffusion.systems.masked.llada_sample`, with
+*Implementation:* :func:`generativeaikit.diffusion.systems.masked.masked_loss` (with a prompt
+length for SFT) and :func:`~generativeaikit.diffusion.systems.masked.llada_sample`, with
 low-confidence or random re-masking. An 18k-parameter
-:class:`~llmkit.diffusion.systems.networks.TokenDenoiser` from the ``llada`` checkpoint is
+:class:`~generativeaikit.diffusion.systems.networks.TokenDenoiser` from the ``llada`` checkpoint is
 trained on Dyck strings. At 12 steps low-confidence re-masking makes 80% of samples
 balanced, against 43% for random re-masking. Semi-autoregressive block sampling is left
 out.
@@ -570,10 +570,10 @@ back to tokens,
 The text is generated as a whole, in a smooth space where image-diffusion tools apply
 unchanged.
 
-*Implementation:* :func:`llmkit.diffusion.systems.cola.vae_loss`,
-:func:`~llmkit.diffusion.systems.cola.encode_latents` and
-:func:`~llmkit.diffusion.systems.cola.latent_sample`, with a
-:class:`~llmkit.diffusion.systems.networks.TextVAE` and an MLP prior from the ``cola``
+*Implementation:* :func:`generativeaikit.diffusion.systems.cola.vae_loss`,
+:func:`~generativeaikit.diffusion.systems.cola.encode_latents` and
+:func:`~generativeaikit.diffusion.systems.cola.latent_sample`, with a
+:class:`~generativeaikit.diffusion.systems.networks.TextVAE` and an MLP prior from the ``cola``
 checkpoint. A sequence is one 16-dimensional latent block. The VAE reconstructs held-out
 strings exactly. Decoded prior samples are balanced 23% of the time, against 9% for
 Gaussian latents with matched moments. The block-causal structure is left out.

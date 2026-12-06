@@ -23,8 +23,8 @@ Fit three MAF layers to two moons.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets, flows
-from llmkit.flows.visualizers import plots
+from generativeaikit import datasets, flows
+from generativeaikit.flows.visualizers import plots
 
 x = datasets.moons(1000, seed=0).x
 x = (x - x.mean(0)) / x.std(0)
@@ -72,7 +72,7 @@ plt.show()
 # %%
 # Exercise
 # --------
-# Drop the :class:`~llmkit.flows.Permute` layers. Which conditional
+# Drop the :class:`~generativeaikit.flows.Permute` layers. Which conditional
 # :math:`p(x_2 \mid x_1)` or :math:`p(x_1 \mid x_2)` must the model now express,
 # and does the NLL suffer?
 #

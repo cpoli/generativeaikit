@@ -24,8 +24,8 @@ Gaussianize two moons, standardized.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets, flows
-from llmkit.flows.visualizers import plots
+from generativeaikit import datasets, flows
+from generativeaikit.flows.visualizers import plots
 
 x = datasets.moons(500, seed=0).x
 x = (x - x.mean(0)) / x.std(0)
@@ -33,7 +33,7 @@ x = (x - x.mean(0)) / x.std(0)
 # %%
 # Six steps, three rotation rules
 # -------------------------------
-# :func:`~llmkit.flows.gaussianity` is a moment distance to :math:`\mathcal
+# :func:`~generativeaikit.flows.gaussianity` is a moment distance to :math:`\mathcal
 # N(0, I)` (zero for a perfect Gaussian sample). It falls under every rule,
 # because the kernel CDFs keep smoothing the marginals, but only the rotations
 # remove dependence: without them the likelihood stalls far higher.

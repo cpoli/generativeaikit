@@ -1,6 +1,6 @@
-"""Benchmark one ``llmkit.neural`` training step against the D6 budget (PLAN.md, S01b).
+"""Benchmark one ``generativeaikit.neural`` training step against the D6 budget (PLAN.md, S01b).
 
-A seeded :data:`llmkit.neural.SMALL_100K` TinyGPT trains on Shakespeare characters with
+A seeded :data:`generativeaikit.neural.SMALL_100K` TinyGPT trains on Shakespeare characters with
 AdamW at batch 32 and context 64. D6 allows 2k steps in 30 s on an M4, so the median full
 step (forward, backward, optimizer) must stay within 15 ms. Usage::
 
@@ -16,8 +16,8 @@ import time
 
 import numpy as np
 
-import llmkit.neural as nn
-from llmkit import datasets
+import generativeaikit.neural as nn
+from generativeaikit import datasets
 
 BATCH = 32
 BUDGET_MS = 30_000 / 2_000  # D6: 2k steps in 30 s

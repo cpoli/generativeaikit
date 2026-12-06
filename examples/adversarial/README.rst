@@ -1,5 +1,5 @@
-llmkit.adversarial
-==================
+generativeaikit.adversarial
+===========================
 
-Gallery examples for :mod:`llmkit.adversarial`, one per breakthrough on
+Gallery examples for :mod:`generativeaikit.adversarial`, one per breakthrough on
 :doc:`/history/adversarial_breakthroughs`.

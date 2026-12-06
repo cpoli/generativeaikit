@@ -23,11 +23,11 @@ Index Shakespeare's 200,000 training words and count arbitrary n-grams.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.ngrams.utils import text
+import generativeaikit
+from generativeaikit.ngrams.utils import text
 
-ng = llmkit.ngrams
-words = text.words(llmkit.datasets.shakespeare("train"))
+ng = generativeaikit.ngrams
+words = text.words(generativeaikit.datasets.shakespeare("train"))
 vocab = text.build_vocabulary(words, min_count=2)
 train = vocab.encode(words)
 V = len(vocab)

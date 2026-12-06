@@ -1,5 +1,5 @@
-Exercises: llmkit.pretraining
-=============================
+Exercises: generativeaikit.pretraining
+======================================
 
 .. include:: /_generated/nav/pretraining.rst
 
@@ -13,8 +13,8 @@ The doctests share this setup:
 
 .. doctest::
 
-   >>> pt = llmkit.pretraining
-   >>> from llmkit.pretraining.utils import shakespeare_ids, windows
+   >>> pt = generativeaikit.pretraining
+   >>> from generativeaikit.pretraining.utils import shakespeare_ids, windows
    >>> tok, ids = shakespeare_ids("train")
    >>> _, val = shakespeare_ids("val")
    >>> specials = pt.special_tokens(tok.vocab_size)
@@ -190,7 +190,7 @@ auxiliary loss?
       0.5
 
    Pass ``lm_weight=0.5`` to
-   :func:`~llmkit.pretraining.systems.finetune.classification_loss` and measure the
+   :func:`~generativeaikit.pretraining.systems.finetune.classification_loss` and measure the
    language-model loss on clean held-out Shakespeare after fine-tuning. The auxiliary
    loss keeps the trunk a language model, so it should forget less than without it.
    But it is computed on the fine-tuning windows, and half of them have a quarter of
@@ -245,7 +245,7 @@ the sentinels. Does the ordering change?
       (4, 20)
 
    Set the sentinel targets to ``pt.IGNORE`` before calling
-   :func:`~llmkit.pretraining.systems.objectives.objective_loss`:
+   :func:`~generativeaikit.pretraining.systems.objectives.objective_loss`:
    ``np.where(np.isin(batch.targets, specials.sentinels), pt.IGNORE, batch.targets)``.
    Here a sixth of the targets are sentinels. A sentinel is predictable from the
    input (it is the next one in order), so including it lowers the average, more so

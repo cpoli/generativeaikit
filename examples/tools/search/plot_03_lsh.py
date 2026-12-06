@@ -19,11 +19,11 @@ union of the query's buckets is scored exactly.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tools.utils import shakespeare_passages
-from llmkit.tools.visualizers import plots
+import generativeaikit
+from generativeaikit.tools.utils import shakespeare_passages
+from generativeaikit.tools.visualizers import plots
 
-tl = llmkit.tools
+tl = generativeaikit.tools
 
 # %%
 # Passage vectors and the brute-force truth

@@ -21,8 +21,8 @@ never showed.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.attention import (
+from generativeaikit import neural as nn
+from generativeaikit.attention import (
     apply_rotary,
     fit_task,
     loss_by_position,
@@ -30,7 +30,7 @@ from llmkit.attention import (
     task_accuracy,
     task_batch,
 )
-from llmkit.attention.visualizers import plot_curves, plot_position_loss
+from generativeaikit.attention.visualizers import plot_curves, plot_position_loss
 
 # %%
 # Scores depend on the offset

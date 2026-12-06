@@ -13,14 +13,14 @@ it is about to name the colour, almost all of them sit on the shape.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.multimodal import (
+from generativeaikit.multimodal import (
     CAPTION_WORDS,
     ShowAttendTell,
     attribute_scores,
     image_text,
     train_captioner,
 )
-from llmkit.multimodal.visualizers.plots import plot_image_grid
+from generativeaikit.multimodal.visualizers.plots import plot_image_grid
 
 data = image_text(2000, seed=0)
 test = image_text(300, seed=1)

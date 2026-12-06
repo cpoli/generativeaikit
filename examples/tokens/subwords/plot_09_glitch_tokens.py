@@ -25,11 +25,11 @@ Reproduce the mechanism with a byte-level BPE tokenizer and a bigram model.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tokens.visualizers import plots
+import generativeaikit
+from generativeaikit.tokens.visualizers import plots
 
-tk = llmkit.tokens
-model_data = llmkit.datasets.shakespeare()[:100_000]
+tk = generativeaikit.tokens
+model_data = generativeaikit.datasets.shakespeare()[:100_000]
 tokenizer_data = model_data + " xqzzyvault SolidGoldMagikarp" * 300
 
 # %%

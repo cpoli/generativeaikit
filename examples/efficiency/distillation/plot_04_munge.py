@@ -27,10 +27,10 @@ of 4,000 MUNGE points. *Fidelity* is agreement with the teacher on test data.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import efficiency as ef
-from llmkit import neural as nn
-from llmkit.efficiency.visualizers import plots
+from generativeaikit import datasets
+from generativeaikit import efficiency as ef
+from generativeaikit import neural as nn
+from generativeaikit.efficiency.visualizers import plots
 
 D = 10
 Q = np.linalg.qr(np.random.default_rng(3).normal(size=(D, D)))[0]

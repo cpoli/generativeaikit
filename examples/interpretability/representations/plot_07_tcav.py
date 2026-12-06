@@ -23,10 +23,10 @@ concept matters when its scores sit away from the null's.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit.interpretability import concept_activation_vector, shape_images, tcav
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.utils.models import mlp_head, mlp_hidden
+from generativeaikit import datasets
+from generativeaikit.interpretability import concept_activation_vector, shape_images, tcav
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.utils.models import mlp_head, mlp_hidden
 
 model = unpack(checkpoint("image"), "model")
 x, shape, colour = shape_images(1200, seed=11)

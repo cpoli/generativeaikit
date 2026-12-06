@@ -22,12 +22,12 @@ Split Shakespeare into 300-word documents and compute LSA word vectors.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tokens.utils.text import word_tokens
-from llmkit.tokens.visualizers import plots
+import generativeaikit
+from generativeaikit.tokens.utils.text import word_tokens
+from generativeaikit.tokens.visualizers import plots
 
-tk = llmkit.tokens
-tokens = word_tokens(llmkit.datasets.shakespeare())
+tk = generativeaikit.tokens
+tokens = word_tokens(generativeaikit.datasets.shakespeare())
 vocab = tk.build_vocab(tokens, min_count=5, max_size=3000)
 documents = [tokens[i : i + 300] for i in range(0, len(tokens), 300)]
 

@@ -20,8 +20,8 @@ principal variance unexplained.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import autoencoders as ae
-from llmkit.autoencoders.utils.linalg import pca
+from generativeaikit import autoencoders as ae
+from generativeaikit.autoencoders.utils.linalg import pca
 
 # %%
 # A one-dimensional arc

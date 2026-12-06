@@ -22,9 +22,9 @@ so the same budget buys far more steps than the neural ODE example.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets, flows
-from llmkit import neural as nn
-from llmkit.flows.visualizers import plots
+from generativeaikit import datasets, flows
+from generativeaikit import neural as nn
+from generativeaikit.flows.visualizers import plots
 
 x = datasets.moons(2000, seed=0).x
 x = (x - x.mean(0)) / x.std(0)
@@ -36,7 +36,7 @@ print(f"{v.num_parameters()} parameters, {fit.seconds:.1f} s for {len(fit.losses
 # Steps needed at sampling time
 # -----------------------------
 # The learned field is not straight, so a few Euler steps land far from the
-# fine-solver endpoint. :func:`~llmkit.flows.steps_report` measures the gap and the
+# fine-solver endpoint. :func:`~generativeaikit.flows.steps_report` measures the gap and the
 # straightness :math:`S = \int_0^1 \mathbb E \|(x_1 - x_0) - v(x_t, t)\|^2 dt`
 # (zero for a field whose paths are straight lines).
 
@@ -53,7 +53,7 @@ assert quality[16] < 0.25 and quality[16] < quality[1]
 # %%
 # An independent check
 # --------------------
-# Wrapped in :class:`~llmkit.flows.CNF`, the same field is an exact-likelihood
+# Wrapped in :class:`~generativeaikit.flows.CNF`, the same field is an exact-likelihood
 # flow: its density must integrate to one over a grid.
 
 cnf = flows.CNF(2, steps=16, field=v, rng=0)

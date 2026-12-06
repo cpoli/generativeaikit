@@ -28,7 +28,7 @@ import functools
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.attention import (
+from generativeaikit.attention import (
     GroupedQueryAttention,
     TransformerLM,
     fit_task,
@@ -36,7 +36,7 @@ from llmkit.attention import (
     task_batch,
     task_loss,
 )
-from llmkit.attention.visualizers import plot_bars, plot_curves
+from generativeaikit.attention.visualizers import plot_bars, plot_curves
 
 # %%
 # Train the multi-head checkpoint

@@ -19,18 +19,18 @@ the mixture for the real model. Domains that are easy (already learned) or
 hopeless (pure noise) both have small excess loss and lose weight.
 
 The four domains here are Shakespeare, balanced brackets, addition problems
-and copy strings (:func:`llmkit.pretraining.utils.data.domain_texts`).
+and copy strings (:func:`generativeaikit.pretraining.utils.data.domain_texts`).
 """
 
 # %%
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit import pretraining as pt
-from llmkit.pretraining.utils import DOMAINS, domain_texts
-from llmkit.pretraining.visualizers import plot_doremi_weights
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit import pretraining as pt
+from generativeaikit.pretraining.utils import DOMAINS, domain_texts
+from generativeaikit.pretraining.visualizers import plot_doremi_weights
 
 L, STEPS = 33, 500
 

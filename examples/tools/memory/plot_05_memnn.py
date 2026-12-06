@@ -19,10 +19,10 @@ is the milk?* (who got it, then where that person went), needs two hops.
 # %%
 import matplotlib.pyplot as plt
 
-import llmkit
-from llmkit.tools.visualizers import plots
+import generativeaikit
+from generativeaikit.tools.visualizers import plots
 
-tl = llmkit.tools
+tl = generativeaikit.tools
 
 # %%
 # Hops against supporting facts

@@ -15,7 +15,7 @@ Spectral normalization enforces it, the inverse is the fixed point of
    \Big|\text{tail after } n \text{ terms}\Big| \le d\,\frac{c^{n+1}}{n + 1}
    \frac{1}{1 - c}.
 
-:class:`~llmkit.flows.ResidualFlow` uses exact singular values for the
+:class:`~generativeaikit.flows.ResidualFlow` uses exact singular values for the
 normalization and the exact trace of each power (the paper uses power
 iteration and Hutchinson's estimator, which matter only in high dimension).
 """
@@ -24,8 +24,8 @@ iteration and Hutchinson's estimator, which matter only in high dimension).
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets, flows
-from llmkit.flows.visualizers import plots
+from generativeaikit import datasets, flows
+from generativeaikit.flows.visualizers import plots
 
 x = datasets.moons(1000, seed=0).x
 x = (x - x.mean(0)) / x.std(0)

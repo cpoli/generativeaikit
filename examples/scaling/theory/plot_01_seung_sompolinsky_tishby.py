@@ -22,10 +22,10 @@ fitted. A perceptron trained to zero training error does better: its error falls
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.scaling.visualizers import plots
+import generativeaikit
+from generativeaikit.scaling.visualizers import plots
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 alphas = np.geomspace(0.5, 32, 8)
 hebb = sc.teacher_student_curve(alphas, rule="hebb", trials=20, seed=0)
 perceptron = sc.teacher_student_curve(alphas, rule="perceptron", trials=10, seed=0)

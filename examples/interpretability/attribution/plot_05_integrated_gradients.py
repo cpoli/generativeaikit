@@ -21,11 +21,11 @@ integral is a midpoint rule of ``steps`` points.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit.interpretability import input_gradient, integrated_gradients, shape_images
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.visualizers import plot_curves, plot_image_attribution
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit.interpretability import input_gradient, integrated_gradients, shape_images
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.visualizers import plot_curves, plot_image_attribution
 
 model = unpack(checkpoint("image"), "model")
 x, shape, _ = shape_images(64, seed=7)

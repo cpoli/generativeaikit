@@ -25,9 +25,9 @@ check the critic's input gradient by finite differences.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit import neural as nn
-from llmkit.adversarial.visualizers import plots
+from generativeaikit import adversarial as adv
+from generativeaikit import neural as nn
+from generativeaikit.adversarial.visualizers import plots
 
 means = adv.mixture_means(8, 2.0)
 sample_real = adv.mixture_sampler(8, 2.0, scale=0.05)
@@ -35,7 +35,7 @@ sample_real = adv.mixture_sampler(8, 2.0, scale=0.05)
 # %%
 # The input gradient, checked by finite differences
 # -------------------------------------------------
-# :meth:`~llmkit.adversarial.Critic.input_gradient` writes the backward pass
+# :meth:`~generativeaikit.adversarial.Critic.input_gradient` writes the backward pass
 # as forward operations, so that the penalty itself can be differentiated.
 
 f = adv.Critic([2, 16, 16, 1], rng=0)

@@ -25,14 +25,14 @@ the previous example, which packs 13 features into 5 dimensions.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.interpretability import (
+from generativeaikit.interpretability import (
     dictionary_stats,
     max_cosine,
     sparse_features,
     train_dictionary,
 )
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.visualizers import plot_bars, plot_heatmap
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.visualizers import plot_bars, plot_heatmap
 
 W = unpack(checkpoint("superposition"), "wide").W.data  # (20 features, 5 dimensions)
 true = W[np.linalg.norm(W, axis=1) > 0.5]  # the 13 represented feature directions

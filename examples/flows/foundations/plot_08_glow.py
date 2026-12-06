@@ -23,8 +23,8 @@ Fit four Glow steps to two moons, with learned and fixed mixing.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets, flows
-from llmkit.flows.visualizers import plots
+from generativeaikit import datasets, flows
+from generativeaikit.flows.visualizers import plots
 
 x = datasets.moons(1000, seed=0).x
 x = (x - x.mean(0)) / x.std(0)
@@ -41,7 +41,7 @@ flow = models["lu"]
 # %%
 # An independent check
 # --------------------
-# Each :class:`~llmkit.flows.InvertibleLinear` is linear, so central
+# Each :class:`~generativeaikit.flows.InvertibleLinear` is linear, so central
 # differences recover :math:`W` exactly; its log-determinant from
 # :func:`numpy.linalg.slogdet` must match the LU formula.
 

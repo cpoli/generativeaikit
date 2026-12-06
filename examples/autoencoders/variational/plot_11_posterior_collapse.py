@@ -23,9 +23,9 @@ KL below that line and as reconstructions that forget the topic.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import autoencoders as ae
-from llmkit import neural as nn
-from llmkit.autoencoders.visualizers import plot_curves
+from generativeaikit import autoencoders as ae
+from generativeaikit import neural as nn
+from generativeaikit.autoencoders.visualizers import plot_curves
 
 # %%
 # Three runs

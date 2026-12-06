@@ -23,11 +23,11 @@ right temperature is known.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.utils import softmax
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.utils import softmax
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
+ev = generativeaikit.evaluation
 fit_set = ev.synthetic_logits(5000, 10, 2.5, seed=0)
 test = ev.synthetic_logits(5000, 10, 2.5, seed=1)
 

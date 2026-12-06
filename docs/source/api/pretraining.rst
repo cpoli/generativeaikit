@@ -1,95 +1,95 @@
-llmkit.pretraining
-==================
+generativeaikit.pretraining
+===========================
 
 .. include:: /_generated/nav/pretraining.rst
 
-.. automodule:: llmkit.pretraining
+.. automodule:: generativeaikit.pretraining
    :no-members:
 
 Pretraining objectives, optimization and data for tiny language models. Every
 objective is a collator, a function from a batch of token windows to an
-:class:`~llmkit.pretraining.core.base.ObjectiveBatch` of inputs and targets, applied to
-one shared :class:`~llmkit.pretraining.systems.model.TinyTransformer`. The objectives
+:class:`~generativeaikit.pretraining.core.base.ObjectiveBatch` of inputs and targets, applied to
+one shared :class:`~generativeaikit.pretraining.systems.model.TinyTransformer`. The objectives
 are causal LM, masked LM, span corruption, fill-in-the-middle, multi-token prediction
 and replaced-token detection. Around them sit learning-rate schedules (SGDR, warmup,
 slanted triangular, warmup-stable-decay), float16 numerics with loss scaling, μP and
 the Muon optimizer, fine-tuning and probing helpers, memorization and deduplication,
 and DoReMi domain weights. Every name in the sections below except ``utils`` and the
-plots is also available directly from ``llmkit.pretraining``.
+plots is also available directly from ``generativeaikit.pretraining``.
 
-The package builds on :mod:`llmkit.neural` and the corpora of :mod:`llmkit.datasets`.
+The package builds on :mod:`generativeaikit.neural` and the corpora of :mod:`generativeaikit.datasets`.
 See :doc:`/history/pretraining_breakthroughs` for the history and
 :doc:`/exercises/pretraining` for exercises. Plotting helpers live in
-:mod:`llmkit.pretraining.visualizers.plots`, which ``import llmkit`` does not load.
+:mod:`generativeaikit.pretraining.visualizers.plots`, which ``import generativeaikit`` does not load.
 
 Results
 -------
 
-.. automodule:: llmkit.pretraining.core.base
+.. automodule:: generativeaikit.pretraining.core.base
    :members:
 
 Model and special tokens
 ------------------------
 
-.. automodule:: llmkit.pretraining.systems.model
+.. automodule:: generativeaikit.pretraining.systems.model
    :members:
 
 Objectives
 ----------
 
-.. automodule:: llmkit.pretraining.systems.objectives
+.. automodule:: generativeaikit.pretraining.systems.objectives
    :members:
 
 Schedules
 ---------
 
-.. automodule:: llmkit.pretraining.systems.schedules
+.. automodule:: generativeaikit.pretraining.systems.schedules
    :members:
 
 Mixed precision
 ---------------
 
-.. automodule:: llmkit.pretraining.systems.precision
+.. automodule:: generativeaikit.pretraining.systems.precision
    :members:
 
 Optimizers: Muon and scaled Adam
 --------------------------------
 
-.. automodule:: llmkit.pretraining.systems.optim
+.. automodule:: generativeaikit.pretraining.systems.optim
    :members:
 
 μP
 --
 
-.. automodule:: llmkit.pretraining.systems.mup
+.. automodule:: generativeaikit.pretraining.systems.mup
    :members:
 
 Fine-tuning and probes
 ----------------------
 
-.. automodule:: llmkit.pretraining.systems.finetune
+.. automodule:: generativeaikit.pretraining.systems.finetune
    :members:
 
 Memorization and deduplication
 ------------------------------
 
-.. automodule:: llmkit.pretraining.systems.memorization
+.. automodule:: generativeaikit.pretraining.systems.memorization
    :members:
 
 DoReMi
 ------
 
-.. automodule:: llmkit.pretraining.systems.doremi
+.. automodule:: generativeaikit.pretraining.systems.doremi
    :members:
 
 Utilities
 ---------
 
-.. automodule:: llmkit.pretraining.utils.data
+.. automodule:: generativeaikit.pretraining.utils.data
    :members:
 
 Plots
 -----
 
-.. automodule:: llmkit.pretraining.visualizers.plots
+.. automodule:: generativeaikit.pretraining.visualizers.plots
    :members:

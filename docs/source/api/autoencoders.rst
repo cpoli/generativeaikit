@@ -1,9 +1,9 @@
-llmkit.autoencoders
-===================
+generativeaikit.autoencoders
+============================
 
 .. include:: /_generated/nav/autoencoders.rst
 
-.. automodule:: llmkit.autoencoders
+.. automodule:: generativeaikit.autoencoders
    :no-members:
 
 Models that learn a code by reconstructing their input, in five families. The
@@ -17,102 +17,102 @@ collapse, and the beta-VAE tools. The discrete models are the VQ-VAE, a two-leve
 VQ-VAE-2 and a transformer prior over their codes. The last family is the masked
 autoencoder.
 
-Every name below is also available directly from ``llmkit.autoencoders``. The
-:class:`~llmkit.autoencoders.systems.vq.VectorQuantizer`,
-:class:`~llmkit.autoencoders.systems.vq.VQVAE` and
-:func:`~llmkit.autoencoders.systems.vq.straight_through` interfaces are kept stable for
-:mod:`llmkit.multimodal`, which tokenizes images with them. Plotting helpers live in
-:mod:`llmkit.autoencoders.visualizers.plots`, which ``import llmkit`` does not load.
+Every name below is also available directly from ``generativeaikit.autoencoders``. The
+:class:`~generativeaikit.autoencoders.systems.vq.VectorQuantizer`,
+:class:`~generativeaikit.autoencoders.systems.vq.VQVAE` and
+:func:`~generativeaikit.autoencoders.systems.vq.straight_through` interfaces are kept stable for
+:mod:`generativeaikit.multimodal`, which tokenizes images with them. Plotting helpers live in
+:mod:`generativeaikit.autoencoders.visualizers.plots`, which ``import generativeaikit`` does not load.
 
 Results
 -------
 
-.. automodule:: llmkit.autoencoders.core.base
+.. automodule:: generativeaikit.autoencoders.core.base
    :members:
 
 Boltzmann machines
 ------------------
 
-.. automodule:: llmkit.autoencoders.systems.boltzmann
+.. automodule:: generativeaikit.autoencoders.systems.boltzmann
    :members:
 
 Restricted Boltzmann machines
 -----------------------------
 
-.. automodule:: llmkit.autoencoders.systems.rbm
+.. automodule:: generativeaikit.autoencoders.systems.rbm
    :members:
 
 Helmholtz machines
 ------------------
 
-.. automodule:: llmkit.autoencoders.systems.helmholtz
+.. automodule:: generativeaikit.autoencoders.systems.helmholtz
    :members:
 
 Deep belief nets
 ----------------
 
-.. automodule:: llmkit.autoencoders.systems.dbn
+.. automodule:: generativeaikit.autoencoders.systems.dbn
    :members:
 
 Deterministic autoencoders
 --------------------------
 
-.. automodule:: llmkit.autoencoders.systems.autoencoder
+.. automodule:: generativeaikit.autoencoders.systems.autoencoder
    :members:
 
 Variational autoencoders
 ------------------------
 
-.. automodule:: llmkit.autoencoders.systems.vae
+.. automodule:: generativeaikit.autoencoders.systems.vae
    :members:
 
 Sentence VAE
 ------------
 
-.. automodule:: llmkit.autoencoders.systems.text_vae
+.. automodule:: generativeaikit.autoencoders.systems.text_vae
    :members:
 
 Disentanglement
 ---------------
 
-.. automodule:: llmkit.autoencoders.systems.beta_vae
+.. automodule:: generativeaikit.autoencoders.systems.beta_vae
    :members:
 
 Vector quantization
 -------------------
 
-.. automodule:: llmkit.autoencoders.systems.vq
+.. automodule:: generativeaikit.autoencoders.systems.vq
    :members:
 
 Code priors
 -----------
 
-.. automodule:: llmkit.autoencoders.systems.prior
+.. automodule:: generativeaikit.autoencoders.systems.prior
    :members:
 
 Masked autoencoders
 -------------------
 
-.. automodule:: llmkit.autoencoders.systems.mae
+.. automodule:: generativeaikit.autoencoders.systems.mae
    :members:
 
 Data
 ----
 
-.. automodule:: llmkit.autoencoders.utils.data
+.. automodule:: generativeaikit.autoencoders.utils.data
    :members:
 
 Linear algebra and losses
 -------------------------
 
-.. automodule:: llmkit.autoencoders.utils.linalg
+.. automodule:: generativeaikit.autoencoders.utils.linalg
    :members:
 
-.. automodule:: llmkit.autoencoders.utils.losses
+.. automodule:: generativeaikit.autoencoders.utils.losses
    :members:
 
 Plots
 -----
 
-.. automodule:: llmkit.autoencoders.visualizers.plots
+.. automodule:: generativeaikit.autoencoders.visualizers.plots
    :members:

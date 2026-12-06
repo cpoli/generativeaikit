@@ -26,10 +26,10 @@ to 8x8.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit.adversarial.visualizers import plots
+from generativeaikit import adversarial as adv
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit.adversarial.visualizers import plots
 
 # %%
 # Fade-in and minibatch standard deviation

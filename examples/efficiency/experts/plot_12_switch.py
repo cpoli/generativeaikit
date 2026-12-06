@@ -28,9 +28,9 @@ regression with and without the auxiliary loss, and the capacity factor
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import efficiency as ef
-from llmkit import neural as nn
-from llmkit.efficiency.visualizers import plots
+from generativeaikit import efficiency as ef
+from generativeaikit import neural as nn
+from generativeaikit.efficiency.visualizers import plots
 
 rng = np.random.default_rng(0)
 centers = rng.normal(size=(8, 8)) * 2.0

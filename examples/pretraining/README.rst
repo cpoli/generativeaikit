@@ -1,5 +1,5 @@
-llmkit.pretraining
-==================
+generativeaikit.pretraining
+===========================
 
-Gallery examples for :mod:`llmkit.pretraining`, one per breakthrough on
+Gallery examples for :mod:`generativeaikit.pretraining`, one per breakthrough on
 :doc:`/history/pretraining_breakthroughs`.

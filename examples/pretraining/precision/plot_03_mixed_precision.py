@@ -27,10 +27,10 @@ gradients of a large network.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit import pretraining as pt
-from llmkit.pretraining.utils import shakespeare_ids, windows
-from llmkit.pretraining.visualizers import plot_curves, plot_loss_scale
+from generativeaikit import neural as nn
+from generativeaikit import pretraining as pt
+from generativeaikit.pretraining.utils import shakespeare_ids, windows
+from generativeaikit.pretraining.visualizers import plot_curves, plot_loss_scale
 
 T, STEPS, SHRINK = 32, 300, 1e-6
 

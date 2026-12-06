@@ -19,11 +19,11 @@ the asymmetric distance: the query is exact, only the database is quantized.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tools.utils import shakespeare_passages
-from llmkit.tools.visualizers import plots
+import generativeaikit
+from generativeaikit.tools.utils import shakespeare_passages
+from generativeaikit.tools.visualizers import plots
 
-tl = llmkit.tools
+tl = generativeaikit.tools
 
 # %%
 # Codes and reconstructions

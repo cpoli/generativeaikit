@@ -24,9 +24,9 @@ of eight Gaussians with and without spectral normalization.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit import neural as nn
-from llmkit.adversarial.visualizers import plots
+from generativeaikit import adversarial as adv
+from generativeaikit import neural as nn
+from generativeaikit.adversarial.visualizers import plots
 
 # %%
 # Power iteration against the SVD
@@ -102,7 +102,7 @@ plt.show()
 # %%
 # Exercise
 # --------
-# Run :func:`~llmkit.adversarial.power_iteration` on a matrix whose two
+# Run :func:`~generativeaikit.adversarial.power_iteration` on a matrix whose two
 # largest singular values are 1 and 0.9, and on one where they are 1 and 0.5.
 # How many iterations does each need for three correct digits, and why?
 #

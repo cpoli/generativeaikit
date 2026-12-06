@@ -21,8 +21,8 @@ the same endpoints, so they need different numbers of steps.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets, flows
-from llmkit.flows.visualizers import plots
+from generativeaikit import datasets, flows
+from generativeaikit.flows.visualizers import plots
 
 x = datasets.moons(2000, seed=0).x
 x = (x - x.mean(0)) / x.std(0)

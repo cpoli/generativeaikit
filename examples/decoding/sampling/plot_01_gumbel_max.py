@@ -21,11 +21,11 @@ Check both claims with a chi-square test.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.decoding.utils import softmax
-from llmkit.decoding.visualizers import plots
+import generativeaikit
+from generativeaikit.decoding.utils import softmax
+from generativeaikit.decoding.visualizers import plots
 
-dec = llmkit.decoding
+dec = generativeaikit.decoding
 logits = np.array([2.0, 1.0, 0.5, 0.0, -1.0, -3.0])
 probs = softmax(logits)
 

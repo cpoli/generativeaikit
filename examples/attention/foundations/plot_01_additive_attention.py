@@ -22,10 +22,10 @@ same GRU without attention must carry all ten symbols in one 32-number state.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit.attention import Seq2SeqAttention
-from llmkit.attention.visualizers import plot_attention, plot_curves
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit.attention import Seq2SeqAttention
+from generativeaikit.attention.visualizers import plot_attention, plot_curves
 
 L, V = 10, 8
 

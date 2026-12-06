@@ -1,5 +1,5 @@
-Exercises: llmkit.efficiency
-============================
+Exercises: generativeaikit.efficiency
+=====================================
 
 .. include:: /_generated/nav/efficiency.rst
 
@@ -13,7 +13,7 @@ notebooks.
 
 .. testsetup:: *
 
-   ef = llmkit.efficiency
+   ef = generativeaikit.efficiency
 
 1. MUNGE: the local-variance parameter
 --------------------------------------

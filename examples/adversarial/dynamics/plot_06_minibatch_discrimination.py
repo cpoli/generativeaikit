@@ -24,9 +24,9 @@ discriminator, then try both fixes.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit import neural as nn
-from llmkit.adversarial.visualizers import plots
+from generativeaikit import adversarial as adv
+from generativeaikit import neural as nn
+from generativeaikit.adversarial.visualizers import plots
 
 means = adv.mixture_means(8, 2.0)
 sample_real = adv.mixture_sampler(8, 2.0, scale=0.05)

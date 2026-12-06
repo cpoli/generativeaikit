@@ -8,6 +8,6 @@ def build(seed: int) -> dict[str, dict[str, np.ndarray]]:
 ```
 
 `python scripts/make_checkpoints.py [<domain> ...]` runs them and writes each
-`llmkit/_checkpoints/<domain>_<slug>.npz`, recording the seed and the llmkit
+`generativeaikit/_checkpoints/<domain>_<slug>.npz`, recording the seed and the generativeaikit
 version. Each file is at most 1 MB, all of them at most 5 MB (PLAN.md D7).
 Files starting with `_` are helpers, not scripts.

@@ -24,9 +24,9 @@ Othello-like games. A prediction is scored by whether its top move is legal.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.interpretability import fit_tuned_lens, logit_lens, othello_task, tuned_lens
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.visualizers import plot_curves
+from generativeaikit.interpretability import fit_tuned_lens, logit_lens, othello_task, tuned_lens
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.visualizers import plot_curves
 
 model = unpack(checkpoint("othello"), "model")
 task = othello_task(600, seed=5)

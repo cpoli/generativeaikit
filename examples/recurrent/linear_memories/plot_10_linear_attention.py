@@ -22,10 +22,10 @@ Check the two forms against each other and a brute-force loop, then measure reca
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.recurrent.visualizers import plots
+import generativeaikit
+from generativeaikit.recurrent.visualizers import plots
 
-rc = llmkit.recurrent
+rc = generativeaikit.recurrent
 
 # %%
 # The recurrent and parallel forms agree
@@ -87,6 +87,6 @@ plt.show()
 # Exercise
 # --------
 # Run the parallel form with ``feature="identity"`` and ``normalize=False``; show it
-# equals :func:`~llmkit.recurrent.fast_weights`.
+# equals :func:`~generativeaikit.recurrent.fast_weights`.
 #
 # A worked solution is in :doc:`/exercises/recurrent`.

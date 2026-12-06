@@ -28,16 +28,16 @@ The model is the facts transformer of the causal-tracing example, with two bundl
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.interpretability import (
+from generativeaikit import neural as nn
+from generativeaikit.interpretability import (
     attribution_graph,
     dictionary_stats,
     facts,
     graph_influence,
     run_with_cache,
 )
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.visualizers import plot_attribution_graph, plot_bars
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.visualizers import plot_attribution_graph, plot_bars
 
 arrays = checkpoint("facts")
 model = unpack(arrays, "model")

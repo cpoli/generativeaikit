@@ -21,8 +21,8 @@ import itertools
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.neural.systems.history import perceptron, threshold_unit
+from generativeaikit import neural as nn
+from generativeaikit.neural.systems.history import perceptron, threshold_unit
 
 # %%
 # No single unit computes XOR

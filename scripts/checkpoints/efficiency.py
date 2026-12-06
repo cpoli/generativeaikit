@@ -1,20 +1,21 @@
-"""Checkpoints for :mod:`llmkit.efficiency`: the model that every experiment compresses.
+"""Checkpoints for :mod:`generativeaikit.efficiency`: the model that every experiment compresses.
 
 Slugs
 -----
 ``gpt``
-    :data:`~llmkit.neural.TINY_25K` trained for :data:`~llmkit.efficiency.GPT_STEPS`
-    steps of :func:`~llmkit.efficiency.train_lm` (batch 32, AdamW, peak learning rate
-    3e-3 with cosine decay) on the Shakespeare training split. Stored as float32
-    (PLAN.md D7) and loaded as float64 by :func:`~llmkit.efficiency.load_gpt`.
+    :data:`~generativeaikit.neural.TINY_25K` trained for
+    :data:`~generativeaikit.efficiency.GPT_STEPS` steps of
+    :func:`~generativeaikit.efficiency.train_lm` (batch 32, AdamW, peak learning rate 3e-3 with
+    cosine decay) on the Shakespeare training split. Stored as float32 (PLAN.md D7) and loaded as
+    float64 by :func:`~generativeaikit.efficiency.load_gpt`.
 """
 
 from __future__ import annotations
 
 import numpy as np
 
-from llmkit import efficiency as ef
-from llmkit import neural as nn
+from generativeaikit import efficiency as ef
+from generativeaikit import neural as nn
 
 
 def build(seed: int) -> dict[str, dict[str, np.ndarray]]:

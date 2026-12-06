@@ -1,6 +1,6 @@
 # Security Policy
 
-llmkit is **teaching software**. Its models are tiny, trained from scratch in
+generativeaikit is **teaching software**. Its models are tiny, trained from scratch in
 NumPy, and run entirely offline: no model APIs, no downloaded weights, no
 network access. Their outputs are not fluent, safe or reliable, and the
 alignment, evaluation and tool-use experiments are simulations of mechanisms,

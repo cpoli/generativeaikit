@@ -28,7 +28,7 @@ import functools
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.attention import (
+from generativeaikit.attention import (
     MaskedAttention,
     TransformerLM,
     density,
@@ -39,7 +39,7 @@ from llmkit.attention import (
     task_accuracy,
     task_batch,
 )
-from llmkit.attention.visualizers import plot_bars, plot_curves, plot_mask
+from generativeaikit.attention.visualizers import plot_bars, plot_curves, plot_mask
 
 # %%
 # The patterns

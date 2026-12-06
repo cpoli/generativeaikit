@@ -21,9 +21,9 @@ decoder can model the data better.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import autoencoders as ae
-from llmkit.autoencoders.visualizers import plot_curves
-from llmkit.datasets import digits
+from generativeaikit import autoencoders as ae
+from generativeaikit.autoencoders.visualizers import plot_curves
+from generativeaikit.datasets import digits
 
 # %%
 # The bound tightens with k

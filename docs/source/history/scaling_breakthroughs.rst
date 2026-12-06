@@ -24,7 +24,7 @@ and colleagues showed that much of the suddenness comes from the metric. The lat
 entries move the question from training to use: how to size a model that will be served
 for billions of tokens, and how to spend compute at test time.
 
-This chronology traces the ideas behind :mod:`llmkit.scaling`. Its theory entries are
+This chronology traces the ideas behind :mod:`generativeaikit.scaling`. Its theory entries are
 exact or nearly exact: Gaussian teacher-student perceptrons, least-squares learning
 curves and random-features regression. Its empirical entries reproduce each paper's
 experiment in miniature, with NumPy character Transformers of 300 to 100k parameters on
@@ -52,10 +52,10 @@ teacher-student overlap is exact,
 and smarter learning rules reach :math:`\alpha^{-1}`. These were the first learning
 curves derived as power laws in the amount of data.
 
-*Implementation:* :func:`llmkit.scaling.systems.learning_curves.hebb_theory` gives the
-exact curve. :func:`~llmkit.scaling.systems.learning_curves.teacher_student_curve`
+*Implementation:* :func:`generativeaikit.scaling.systems.learning_curves.hebb_theory` gives the
+exact curve. :func:`~generativeaikit.scaling.systems.learning_curves.teacher_student_curve`
 measures Hebbian and perceptron students. The example fits both with
-:func:`~llmkit.scaling.systems.fitting.fit_power_law`.
+:func:`~generativeaikit.scaling.systems.fitting.fit_power_law`.
 
 *References:* H. S. Seung, H. Sompolinsky and N. Tishby, "Statistical mechanics of
 learning from examples", *Physical Review A* 45(8), 6056-6091 (1992),
@@ -77,9 +77,9 @@ without training it on all the data. Training and test error approach the same a
 
 so fitting both on small subsets predicts the large-data error and ranks models cheaply.
 
-*Implementation:* :func:`llmkit.scaling.systems.learning_curves.least_squares_curve`
+*Implementation:* :func:`generativeaikit.scaling.systems.learning_curves.least_squares_curve`
 measures the two curves for noisy linear regression.
-:func:`~llmkit.scaling.systems.learning_curves.fit_cortes` fits them jointly with a
+:func:`~generativeaikit.scaling.systems.learning_curves.fit_cortes` fits them jointly with a
 shared asymptote.
 
 *References:* C. Cortes, L. D. Jackel, S. A. Solla, V. Vapnik and J. S. Denker,
@@ -101,7 +101,7 @@ showed a small-data region, a power-law region and an irreducible floor:
 
 The exponent depended on the task (about 0.07 to 0.35), not on the architecture.
 
-*Implementation:* :func:`llmkit.scaling.systems.fitting.fit_power_law` with
+*Implementation:* :func:`generativeaikit.scaling.systems.fitting.fit_power_law` with
 ``irreducible=True`` fits the floor and the exponent jointly. The example uses the
 ``data`` checkpoint, the best of five run lengths for each slice of Shakespeare.
 
@@ -124,7 +124,7 @@ examples :math:`n`, and falls again beyond it. There the minimum-norm interpolan
 
 grows smoother as :math:`p` grows.
 
-*Implementation:* :func:`llmkit.scaling.systems.double_descent.random_features_curve`
+*Implementation:* :func:`generativeaikit.scaling.systems.double_descent.random_features_curve`
 fits random ReLU features by minimum-norm least squares across :math:`p`.
 
 *References:* M. Belkin, D. Hsu, S. Ma and S. Mandal, "Reconciling modern
@@ -148,9 +148,9 @@ of magnitude of non-embedding parameters :math:`N` and found smooth power laws i
 They concluded that compute should go mostly into parameters,
 :math:`N_{\mathrm{opt}} \propto C^{0.73}`, which shaped GPT-3.
 
-*Implementation:* :func:`llmkit.scaling.systems.fitting.fit_kaplan` fits the formula to
-the ``isoflop`` checkpoint's 33 runs. :func:`~llmkit.scaling.systems.training.run_sweep`
-and :func:`~llmkit.scaling.systems.training.isoflop_plan` produced them.
+*Implementation:* :func:`generativeaikit.scaling.systems.fitting.fit_kaplan` fits the formula to
+the ``isoflop`` checkpoint's 33 runs. :func:`~generativeaikit.scaling.systems.training.run_sweep`
+and :func:`~generativeaikit.scaling.systems.training.isoflop_plan` produced them.
 
 *References:* J. Kaplan et al., "Scaling laws for neural language models",
 `arXiv:2001.08361 <https://arxiv.org/abs/2001.08361>`__.
@@ -171,10 +171,10 @@ squared loss then scales as
 
 so lower-dimensional data gives steeper laws.
 
-*Implementation:* :func:`llmkit.scaling.systems.manifold.manifold_data` embeds a smooth
-:math:`d`-dimensional function. :func:`~llmkit.scaling.systems.manifold.two_nn_dimension`
+*Implementation:* :func:`generativeaikit.scaling.systems.manifold.manifold_data` embeds a smooth
+:math:`d`-dimensional function. :func:`~generativeaikit.scaling.systems.manifold.two_nn_dimension`
 estimates :math:`d`, and
-:func:`~llmkit.scaling.systems.manifold.piecewise_linear_scaling` measures the
+:func:`~generativeaikit.scaling.systems.manifold.piecewise_linear_scaling` measures the
 exponent.
 
 *References:* U. Sharma and J. Kaplan, "Scaling laws from the data manifold dimension",
@@ -195,9 +195,9 @@ mathematics, each with its own exponent and its own irreducible loss:
 
 The functional form carries over across domains; the constants do not.
 
-*Implementation:* :func:`llmkit.scaling.systems.training.image_corpus` and
-:func:`~llmkit.scaling.systems.training.math_corpus` build pixel and arithmetic strings
-for the same models as :func:`~llmkit.scaling.systems.training.text_corpus`. The
+*Implementation:* :func:`generativeaikit.scaling.systems.training.image_corpus` and
+:func:`~generativeaikit.scaling.systems.training.math_corpus` build pixel and arithmetic strings
+for the same models as :func:`~generativeaikit.scaling.systems.training.text_corpus`. The
 ``modalities`` checkpoint holds one size sweep per corpus.
 
 *References:* T. Henighan et al., "Scaling laws for autoregressive generative modeling",
@@ -219,10 +219,10 @@ model reaches with :math:`D_F` tokens the loss that training from scratch needs
 For English to Python they found :math:`\alpha \approx 0.18` and
 :math:`\beta \approx 0.38`: pretraining is worth most when target data are scarce.
 
-*Implementation:* :func:`llmkit.scaling.systems.allocation.effective_data_transferred`
+*Implementation:* :func:`generativeaikit.scaling.systems.allocation.effective_data_transferred`
 inverts a scratch power law, and
-:func:`~llmkit.scaling.systems.allocation.fit_transfer` fits the law.
-:func:`~llmkit.scaling.systems.training.reversed_corpus` gives the target, Shakespeare
+:func:`~generativeaikit.scaling.systems.allocation.fit_transfer` fits the law.
+:func:`~generativeaikit.scaling.systems.training.reversed_corpus` gives the target, Shakespeare
 written backwards, in place of code.
 
 *References:* D. Hernandez, J. Kaplan, T. Henighan and S. McCandlish, "Scaling laws for
@@ -245,9 +245,9 @@ grow together, about 20 tokens per parameter. Their approach 3 fits
 Chinchilla (70B parameters, 1.4T tokens) beat the four-times-larger Gopher at the same
 compute.
 
-*Implementation:* :func:`llmkit.scaling.systems.fitting.fit_isoflop` (approach 2),
-:func:`~llmkit.scaling.systems.fitting.fit_chinchilla` (approach 3, Huber loss on
-:math:`\log L`) and :func:`~llmkit.scaling.systems.fitting.bootstrap_chinchilla` for
+*Implementation:* :func:`generativeaikit.scaling.systems.fitting.fit_isoflop` (approach 2),
+:func:`~generativeaikit.scaling.systems.fitting.fit_chinchilla` (approach 3, Huber loss on
+:math:`\log L`) and :func:`~generativeaikit.scaling.systems.fitting.bootstrap_chinchilla` for
 percentile intervals.
 
 *References:* J. Hoffmann et al., "Training compute-optimal large language models",
@@ -268,13 +268,13 @@ weights until the memorizing solution costs more than the general one,
 
    \theta \leftarrow \theta - \eta\,\big(\nabla_\theta L + \lambda\,\theta\big).
 
-Why the general solution wins belongs to :mod:`llmkit.interpretability`; here grokking
+Why the general solution wins belongs to :mod:`generativeaikit.interpretability`; here grokking
 is a training-time phenomenon to measure.
 
-*Implementation:* :func:`llmkit.scaling.systems.grokking.train_grokking` trains on
+*Implementation:* :func:`generativeaikit.scaling.systems.grokking.train_grokking` trains on
 ``datasets.modular_addition`` with and without weight decay. The ``grokking`` checkpoint
 records the curves and weight norms, and
-:meth:`~llmkit.scaling.core.base.GrokkingRun.first_step` finds the crossings.
+:meth:`~generativeaikit.scaling.core.base.GrokkingRun.first_step` finds the crossings.
 
 *References:* A. Power, Y. Burda, H. Edwards, I. Babuschkin and V. Misra, "Grokking:
 generalization beyond overfitting on small algorithmic datasets",
@@ -295,10 +295,10 @@ predictable by extrapolating smaller models. The metric was usually exact match 
    \mathrm{EM} = \frac{1}{M}\sum_{m=1}^{M}
    \prod_{\ell=1}^{L} \mathbf 1\big[\hat y_{m\ell} = y_{m\ell}\big].
 
-*Implementation:* :func:`llmkit.scaling.systems.emergence.train_arithmetic` trains a size
-sweep on two-digit addition. :func:`~llmkit.scaling.systems.emergence.score_answers`
+*Implementation:* :func:`generativeaikit.scaling.systems.emergence.train_arithmetic` trains a size
+sweep on two-digit addition. :func:`~generativeaikit.scaling.systems.emergence.score_answers`
 stores per-token probabilities in the ``emergence`` checkpoint, and
-:func:`~llmkit.scaling.systems.emergence.exact_match` scores them.
+:func:`~generativeaikit.scaling.systems.emergence.exact_match` scores them.
 
 *References:* J. Wei et al., "Emergent abilities of large language models",
 *Transactions on Machine Learning Research* (2022),
@@ -320,8 +320,8 @@ answer is roughly
 which stays near zero and then shoots up. The same models scored by per-token accuracy or
 log-likelihood improve smoothly.
 
-*Implementation:* :func:`llmkit.scaling.systems.emergence.token_accuracy` and
-:func:`~llmkit.scaling.systems.emergence.token_log_likelihood` rescore the same
+*Implementation:* :func:`generativeaikit.scaling.systems.emergence.token_accuracy` and
+:func:`~generativeaikit.scaling.systems.emergence.token_log_likelihood` rescore the same
 ``emergence`` checkpoint that the Wei example uses.
 
 *References:* R. Schaeffer, B. Miranda and S. Koyejo, "Are emergent abilities of large
@@ -341,9 +341,9 @@ decays, and the effective data saturate at :math:`U(1 + R^*)`:
 
    D' = U + U R^{*}\left(1 - e^{-R/R^{*}}\right), \qquad R = D/U - 1.
 
-*Implementation:* :func:`llmkit.scaling.systems.allocation.fit_repetition` fits
+*Implementation:* :func:`generativeaikit.scaling.systems.allocation.fit_repetition` fits
 :math:`R^*` so that :math:`L(D')` follows the fresh-data law, using the ``data``
-checkpoint's repeated runs. :meth:`~llmkit.scaling.core.base.RepetitionFit.effective_tokens`
+checkpoint's repeated runs. :meth:`~generativeaikit.scaling.core.base.RepetitionFit.effective_tokens`
 evaluates :math:`D'`.
 
 *References:* N. Muennighoff et al., "Scaling data-constrained language models",
@@ -366,10 +366,10 @@ tokens:
 With heavy demand the optimum is a smaller model trained far past 20 tokens per
 parameter, as LLaMA-style models are.
 
-*Implementation:* :func:`llmkit.scaling.systems.allocation.inference_optimal` solves for
+*Implementation:* :func:`generativeaikit.scaling.systems.allocation.inference_optimal` solves for
 :math:`D` on the loss constraint and minimizes the total over :math:`\log N` by
 golden-section search, using a fitted
-:class:`~llmkit.scaling.core.base.ChinchillaFit`.
+:class:`~generativeaikit.scaling.core.base.ChinchillaFit`.
 
 *References:* N. Sardana and J. Frankle, "Beyond Chinchilla-optimal: accounting for
 inference in language model scaling laws", *ICML* (2024),
@@ -392,8 +392,8 @@ size. Counting the head changes the cost of a model with vocabulary :math:`V`:
 At small scale the head is a large share of the model, so ignoring it steepens the
 apparent exponent.
 
-*Implementation:* :func:`llmkit.scaling.systems.fitting.fit_isoflop` with
-``with_head=True``, and :func:`~llmkit.scaling.systems.fitting.fit_chinchilla` on
+*Implementation:* :func:`generativeaikit.scaling.systems.fitting.fit_isoflop` with
+``with_head=True``, and :func:`~generativeaikit.scaling.systems.fitting.fit_chinchilla` on
 :math:`N + d_{\mathrm{model}}V` using ``Sweep.head_params``.
 
 *References:* T. Porian, M. Wortsman, J. Jitsev, L. Schmidt and Y. Carmon, "Resolving
@@ -417,11 +417,11 @@ problems the small model can already solve sometimes. The ceiling is coverage,
 
 the chance that at least one of :math:`k` samples is right.
 
-*Implementation:* :func:`llmkit.scaling.systems.test_time.sample_answers` draws answers
+*Implementation:* :func:`generativeaikit.scaling.systems.test_time.sample_answers` draws answers
 checked by ``datasets.verify``.
-:func:`~llmkit.scaling.systems.test_time.pass_at_k`,
-:func:`~llmkit.scaling.systems.test_time.majority_vote_accuracy` and
-:func:`~llmkit.scaling.systems.test_time.best_of_n_accuracy` score them.
+:func:`~generativeaikit.scaling.systems.test_time.pass_at_k`,
+:func:`~generativeaikit.scaling.systems.test_time.majority_vote_accuracy` and
+:func:`~generativeaikit.scaling.systems.test_time.best_of_n_accuracy` score them.
 
 *References:* C. Snell, J. Lee, K. Xu and A. Kumar, "Scaling LLM test-time compute
 optimally can be more effective than scaling model parameters", *ICLR* (2025),

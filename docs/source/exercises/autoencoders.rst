@@ -1,9 +1,9 @@
-Exercises: llmkit.autoencoders
-==============================
+Exercises: generativeaikit.autoencoders
+=======================================
 
 .. include:: /_generated/nav/autoencoders.rst
 
-These exercises extend the gallery examples of :mod:`llmkit.autoencoders`. Each one runs
+These exercises extend the gallery examples of :mod:`generativeaikit.autoencoders`. Each one runs
 in about a second; try it before opening the solution.
 
 1. When contrastive divergence is nearly exact
@@ -17,7 +17,7 @@ measurement with weights drawn at scale 0.3. Why is CD-1 then nearly unbiased?
 
    .. doctest::
 
-      >>> from llmkit import autoencoders as ae
+      >>> from generativeaikit import autoencoders as ae
       >>> pairs = np.repeat(np.array([[1.0, 1, 0, 0], [0, 0, 1, 1]]), 4000, axis=0)
       >>> def cd1_bias(scale):
       ...     rng = np.random.default_rng(2)
@@ -48,8 +48,8 @@ columns are generally *not* orthogonal, and recover the principal directions fro
 
    .. doctest::
 
-      >>> from llmkit import autoencoders as ae
-      >>> from llmkit.autoencoders.utils.linalg import principal_angles
+      >>> from generativeaikit import autoencoders as ae
+      >>> from generativeaikit.autoencoders.utils.linalg import principal_angles
       >>> rng = np.random.default_rng(0)
       >>> rotation = np.linalg.qr(rng.standard_normal((6, 6)))[0]
       >>> x = rng.standard_normal((400, 6)) * np.array([3, 2, 1, 0.5, 0.3, 0.1]) @ rotation
@@ -82,10 +82,10 @@ fixed noise variance of 0.05. Show that training with noise variance 0.1 and
 
    .. doctest::
 
-      >>> from llmkit import autoencoders as ae
-      >>> from llmkit import neural as nn
-      >>> from llmkit.autoencoders.utils.losses import gaussian_kl
-      >>> from llmkit.datasets import digits
+      >>> from generativeaikit import autoencoders as ae
+      >>> from generativeaikit import neural as nn
+      >>> from generativeaikit.autoencoders.utils.losses import gaussian_kl
+      >>> from generativeaikit.datasets import digits
       >>> X = digits(64, seed=0).images.reshape(64, -1)
       >>> vae = ae.VAE(64, 4, hidden=(32,), likelihood="gaussian", noise_var=0.1, rng=0)
       >>> with nn.no_grad():
@@ -116,7 +116,7 @@ Why can no continuous one-unit code succeed there?
 
    .. doctest::
 
-      >>> from llmkit import autoencoders as ae
+      >>> from generativeaikit import autoencoders as ae
       >>> def final_error(span):
       ...     theta = np.random.default_rng(0).uniform(0, span, 500)
       ...     points = np.c_[np.cos(theta), np.sin(theta)]
@@ -145,7 +145,7 @@ does the encoder see, and why does the error rise?
 
    .. doctest::
 
-      >>> from llmkit import autoencoders as ae
+      >>> from generativeaikit import autoencoders as ae
       >>> model = ae.MAE(8, 4, d_model=16, n_layers=1, decoder_dim=16, rng=0)
       >>> _, mask = model.predict(np.zeros((3, 8, 8)), 0.75, np.random.default_rng(0))
       >>> model.count, (~mask).sum(axis=1).tolist()
@@ -169,8 +169,8 @@ could they be revived?
 
    .. doctest::
 
-      >>> from llmkit import autoencoders as ae
-      >>> from llmkit.datasets import digits
+      >>> from generativeaikit import autoencoders as ae
+      >>> from generativeaikit.datasets import digits
       >>> X = digits(512, seed=0).images.reshape(512, -1)
       >>> runs = {K: ae.train_vqvae(ae.VQVAE(64, 4, K, rng=0), X, 1500, batch_size=64)
       ...         for K in (16, 64)}

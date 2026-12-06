@@ -20,9 +20,9 @@ formula is fitted to the 33 runs of the ``isoflop`` checkpoint: character models
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
+import generativeaikit
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 sweep = sc.checkpoint_sweep()
 N, D, L = sweep.params, sweep.tokens, sweep.loss
 fit = sc.fit_kaplan(N, D, L)

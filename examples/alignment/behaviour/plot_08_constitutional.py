@@ -19,10 +19,10 @@ reward of the simulated human.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.alignment.visualizers import plots
+import generativeaikit
+from generativeaikit.alignment.visualizers import plots
 
-al = llmkit.alignment
+al = generativeaikit.alignment
 
 sft = al.load_policy("sft")
 test = al.addition_prompts(256, seed=50)

@@ -23,11 +23,11 @@ the prior is an MLP, and both come from the ``cola`` checkpoint.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.diffusion.visualizers import plots
+import generativeaikit
+from generativeaikit.diffusion.visualizers import plots
 
-df, nn = llmkit.diffusion, llmkit.neural
-data = llmkit.datasets.dyck(2000, 2, 12, seed=1).tokens
+df, nn = generativeaikit.diffusion, generativeaikit.neural
+data = generativeaikit.datasets.dyck(2000, 2, 12, seed=1).tokens
 state = df.checkpoint_state("cola")
 vae = df.TextVAE(4, 12, latent=16, hidden=128, rng=0)
 vae.load_state_dict({k[4:]: v for k, v in state.items() if k.startswith("vae.")})

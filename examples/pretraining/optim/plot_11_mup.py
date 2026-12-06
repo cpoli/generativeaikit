@@ -24,9 +24,9 @@ on Shakespeare, under SP and under μP.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import pretraining as pt
-from llmkit.pretraining.utils import shakespeare_ids
-from llmkit.pretraining.visualizers import plot_mup_sweep
+from generativeaikit import pretraining as pt
+from generativeaikit.pretraining.utils import shakespeare_ids
+from generativeaikit.pretraining.visualizers import plot_mup_sweep
 
 WIDTHS = [32, 64, 128, 256]
 LRS = np.logspace(-3.5, -0.5, 7)

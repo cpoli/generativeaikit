@@ -3,7 +3,7 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "llmkit"
+name = "generativeaikit"
 dynamic = ["version"]
 description = "An educational toolkit for language models and generative AI, built from scratch in NumPy: history, mathematics, tiny models and gallery experiments."
 readme = "README.md"
@@ -41,9 +41,9 @@ dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.6"]
-test = ["llmkit[plot]", "pytest>=7", "pytest-cov>=4", "hypothesis>=6"]
+test = ["generativeaikit[plot]", "pytest>=7", "pytest-cov>=4", "hypothesis>=6"]
 docs = [
-    "llmkit[plot]",
+    "generativeaikit[plot]",
     "sphinx>=7",
     "pydata-sphinx-theme>=0.15",
     "sphinx-gallery>=0.17",
@@ -55,7 +55,7 @@ docs = [
     "pillow>=9",
 ]
 dev = [
-    "llmkit[test,docs]",
+    "generativeaikit[test,docs]",
     "ruff==0.16.6",
     "mypy>=1.10",
     "pre-commit>=3.7",
@@ -64,48 +64,48 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/cpoli/llmkit"
-Documentation = "https://cpoli.github.io/llmkit/"
-Repository = "https://github.com/cpoli/llmkit"
-Issues = "https://github.com/cpoli/llmkit/issues"
-Changelog = "https://github.com/cpoli/llmkit/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/cpoli/generativeaikit"
+Documentation = "https://cpoli.github.io/generativeaikit/"
+Repository = "https://github.com/cpoli/generativeaikit"
+Issues = "https://github.com/cpoli/generativeaikit/issues"
+Changelog = "https://github.com/cpoli/generativeaikit/blob/main/CHANGELOG.md"
 
 [tool.setuptools.dynamic]
-version = { attr = "llmkit.__version__" }
+version = { attr = "generativeaikit.__version__" }
 
 [tool.setuptools.packages.find]
-include = ["llmkit*"]
-exclude = ["llmkit.tests", "llmkit.*.tests"]
+include = ["generativeaikit*"]
+exclude = ["generativeaikit.tests", "generativeaikit.*.tests"]
 
 [tool.setuptools.package-data]
-llmkit = ["py.typed", "datasets/data/*.txt", "datasets/data/README.md", "_checkpoints/*.npz"]
+generativeaikit = ["py.typed", "datasets/data/*.txt", "datasets/data/README.md", "_checkpoints/*.npz"]
 
 [tool.setuptools.exclude-package-data]
 "*" = ["tests/*", "tests/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = [
-    "llmkit/tests",
-    "llmkit/datasets/tests",
-    "llmkit/neural/tests",
-    "llmkit/ngrams/tests",
-    "llmkit/tokens/tests",
-    "llmkit/attention/tests",
-    "llmkit/recurrent/tests",
-    "llmkit/autoencoders/tests",
-    "llmkit/adversarial/tests",
-    "llmkit/flows/tests",
-    "llmkit/diffusion/tests",
-    "llmkit/multimodal/tests",
-    "llmkit/pretraining/tests",
-    "llmkit/scaling/tests",
-    "llmkit/alignment/tests",
-    "llmkit/decoding/tests",
-    "llmkit/efficiency/tests",
-    "llmkit/reasoning/tests",
-    "llmkit/tools/tests",
-    "llmkit/interpretability/tests",
-    "llmkit/evaluation/tests",
+    "generativeaikit/tests",
+    "generativeaikit/datasets/tests",
+    "generativeaikit/neural/tests",
+    "generativeaikit/ngrams/tests",
+    "generativeaikit/tokens/tests",
+    "generativeaikit/attention/tests",
+    "generativeaikit/recurrent/tests",
+    "generativeaikit/autoencoders/tests",
+    "generativeaikit/adversarial/tests",
+    "generativeaikit/flows/tests",
+    "generativeaikit/diffusion/tests",
+    "generativeaikit/multimodal/tests",
+    "generativeaikit/pretraining/tests",
+    "generativeaikit/scaling/tests",
+    "generativeaikit/alignment/tests",
+    "generativeaikit/decoding/tests",
+    "generativeaikit/efficiency/tests",
+    "generativeaikit/reasoning/tests",
+    "generativeaikit/tools/tests",
+    "generativeaikit/interpretability/tests",
+    "generativeaikit/evaluation/tests",
 ]
 addopts = "--strict-markers"
 
@@ -128,12 +128,12 @@ ignore = [
 [tool.mypy]
 python_version = "3.10"
 strict = true
-files = ["llmkit"]
+files = ["generativeaikit"]
 exclude = ["/tests/"]
 
 [tool.coverage.run]
 branch = true
-source = ["llmkit"]
+source = ["generativeaikit"]
 omit = ["*/tests/*"]
 
 [tool.coverage.report]

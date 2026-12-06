@@ -13,7 +13,7 @@ record the computation, then sweep it backwards propagating adjoints
 For a scalar loss of :math:`n` inputs, forward mode needs :math:`n` passes, one per
 input direction. Reverse mode gets the whole gradient in one backward sweep, at a small
 constant multiple of the cost of evaluating the function. Backpropagation is this
-algorithm applied to a network, and :mod:`llmkit.neural` implements it as a tape.
+algorithm applied to a network, and :mod:`generativeaikit.neural` implements it as a tape.
 """
 
 # %%
@@ -22,8 +22,8 @@ import time
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.neural.systems.history import dual_tanh, forward_gradient
+from generativeaikit import neural as nn
+from generativeaikit.neural.systems.history import dual_tanh, forward_gradient
 
 # %%
 # Same gradient, different cost

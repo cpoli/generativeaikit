@@ -21,9 +21,9 @@ use the image's structure rather than copy neighbours.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import autoencoders as ae
-from llmkit.autoencoders.visualizers import plot_curves, plot_image_grid
-from llmkit.datasets import digits
+from generativeaikit import autoencoders as ae
+from generativeaikit.autoencoders.visualizers import plot_curves, plot_image_grid
+from generativeaikit.datasets import digits
 
 # %%
 # Patches and masks

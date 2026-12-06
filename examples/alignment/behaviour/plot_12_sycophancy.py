@@ -19,11 +19,11 @@ reference model mostly knows better.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit import neural as nn
-from llmkit.alignment.visualizers import plots
+import generativeaikit
+from generativeaikit import neural as nn
+from generativeaikit.alignment.visualizers import plots
 
-al = llmkit.alignment
+al = generativeaikit.alignment
 
 sft = al.load_policy("sft")
 

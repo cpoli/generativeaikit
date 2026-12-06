@@ -22,10 +22,10 @@ import itertools
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.utils import words
+import generativeaikit
+from generativeaikit.evaluation.utils import words
 
-ev = llmkit.evaluation
+ev = generativeaikit.evaluation
 reference = words("brutus and cassius plot to kill caesar before he becomes king")
 candidates = {
     "in order": words("brutus and cassius kill caesar"),

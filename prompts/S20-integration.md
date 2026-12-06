@@ -7,7 +7,7 @@ sections of `PLAN.md`. Read code only where a note or a failure points you.
    only if it stays backward compatible. Update the API sections of
    `CLAUDE.md`, and re-run the affected domains' tests (named in the notes).
 2. **Full checks.** Run these once, then fix what they find:
-   `ruff check .`, `mypy`, `pytest -q --cov=llmkit --cov-branch`, the doctests,
+   `ruff check .`, `mypy`, `pytest -q --cov=generativeaikit --cov-branch`, the doctests,
    and the full `make html` and `make doctest`. Run them only once and then fix,
    not in a loop.
 3. **Docs cleanup.** Deduplicate `napoleon_type_aliases` and

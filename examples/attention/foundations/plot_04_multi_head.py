@@ -22,8 +22,8 @@ back, and one head does that lookup.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.attention import fit_task, position_model, task_accuracy, task_batch
-from llmkit.attention.visualizers import plot_attention, plot_bars, plot_curves
+from generativeaikit.attention import fit_task, position_model, task_accuracy, task_batch
+from generativeaikit.attention.visualizers import plot_attention, plot_bars, plot_curves
 
 L = 8
 heads = [1, 2, 4, 8]

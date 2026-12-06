@@ -17,10 +17,10 @@ The responses grew longer as the model learned to reason. The base model here
 # %%
 import matplotlib.pyplot as plt
 
-import llmkit
-from llmkit.alignment.visualizers import plots
+import generativeaikit
+from generativeaikit.alignment.visualizers import plots
 
-al = llmkit.alignment
+al = generativeaikit.alignment
 
 
 def reward(responses, problems):

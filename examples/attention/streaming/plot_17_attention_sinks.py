@@ -26,10 +26,10 @@ recover nearly all of it.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit.attention import sink_mass, sink_model, streaming_mask, with_start
-from llmkit.attention.visualizers import plot_curves, plot_mask, plot_sink_mass
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit.attention import sink_mass, sink_model, streaming_mask, with_start
+from generativeaikit.attention.visualizers import plot_curves, plot_mask, plot_sink_mass
 
 # %%
 # The checkpoint

@@ -22,12 +22,12 @@ Synonyms that BLEU scores as misses now earn partial credit.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.utils import words
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.utils import words
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
-emb = ev.cooccurrence_embeddings(llmkit.datasets.shakespeare("train")[:300000], 400, 24)
+ev = generativeaikit.evaluation
+emb = ev.cooccurrence_embeddings(generativeaikit.datasets.shakespeare("train")[:300000], 400, 24)
 reference = words("the king is dead")
 candidates = {
     "lord": words("the lord is dead"),

@@ -1,7 +1,7 @@
 :orphan:
 
-Developing llmkit
-=================
+Developing generativeaikit
+==========================
 
 .. include:: ../../CONTRIBUTING.md
    :parser: myst_parser.sphinx_

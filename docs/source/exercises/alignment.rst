@@ -1,5 +1,5 @@
-Exercises: llmkit.alignment
-===========================
+Exercises: generativeaikit.alignment
+====================================
 
 .. include:: /_generated/nav/alignment.rst
 
@@ -13,9 +13,9 @@ left to the notebooks.
 
 .. testsetup:: *
 
-   from llmkit import neural as nn
+   from generativeaikit import neural as nn
 
-   al = llmkit.alignment
+   al = generativeaikit.alignment
 
 1. Bradley-Terry: which gaps can a fit recover?
 -----------------------------------------------
@@ -81,7 +81,7 @@ the remaining pairs with the simulated human's.
 
    About half of the pairs tie: two direct answers violate the same principle
    ("show your work"), and the critic has no way to check a bare number, so
-   :func:`~llmkit.alignment.ai_labeller` has to break the tie at random. Where
+   :func:`~generativeaikit.alignment.ai_labeller` has to break the tie at random. Where
    the critic does see a difference, its label agrees with the hidden reward
    94% of the time, close to the simulated human's 98%. AI feedback is only as
    good as what the constitution can check; its overall agreement in the

@@ -25,10 +25,10 @@ import math
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit.adversarial.visualizers import plots
+from generativeaikit import adversarial as adv
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit.adversarial.visualizers import plots
 
 # %%
 # The truncated normal
@@ -119,7 +119,7 @@ plt.show()
 # Exercise
 # --------
 # Truncate in :math:`z` instead: sample with
-# :func:`~llmkit.adversarial.truncated_normal` at thresholds 2, 1 and 0.5 and
+# :func:`~generativeaikit.adversarial.truncated_normal` at thresholds 2, 1 and 0.5 and
 # compare the diversity with the :math:`\psi` sweep. Why does
 # :math:`z`-truncation change it so little here?
 #

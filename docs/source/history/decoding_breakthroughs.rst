@@ -24,7 +24,7 @@ draft models and extra heads verified in one call. A fourth controls what
 comes out: contrast with a weaker model, guidance towards the prompt, a
 hidden watermark and grammars that every output must satisfy.
 
-This chronology traces the ideas behind :mod:`llmkit.decoding`, from
+This chronology traces the ideas behind :mod:`generativeaikit.decoding`, from
 Gumbel's extreme values of 1954 to min-:math:`p` sampling of 2024.
 Throughout, a model supplies logits :math:`\ell` over a vocabulary
 :math:`V` and :math:`p = \operatorname{softmax}(\ell)`; every sampler is a
@@ -34,8 +34,8 @@ are a toy hidden Markov model, random Markov language models whose sequence
 distribution can be enumerated exactly, n-gram models, and a 30k-parameter
 character TinyGPT trained in seconds on the bundled Shakespeare corpus.
 Probability and information theory are taught in mathematicskit, and the
-models being decoded are built in :mod:`llmkit.ngrams` and
-:mod:`llmkit.neural`.
+models being decoded are built in :mod:`generativeaikit.ngrams` and
+:mod:`generativeaikit.neural`.
 
 .. contents:: Timeline
    :local:
@@ -57,9 +57,9 @@ replacement, the basis of stochastic beam search.
    P\Big(\arg\max_i (\ell_i + G_i) = j\Big) = \frac{e^{\ell_j}}{\sum_i e^{\ell_i}},
    \qquad G_i = -\log(-\log U_i),\ U_i \sim \mathcal{U}(0, 1).
 
-*Implementation:* :func:`llmkit.decoding.systems.sampling.gumbel_max` and
-:func:`~llmkit.decoding.systems.sampling.gumbel_top_k` perturb a logit vector with a seeded
-generator, and :func:`~llmkit.decoding.systems.sampling.chi_square_test` compares their
+*Implementation:* :func:`generativeaikit.decoding.systems.sampling.gumbel_max` and
+:func:`~generativeaikit.decoding.systems.sampling.gumbel_top_k` perturb a logit vector with a seeded
+generator, and :func:`~generativeaikit.decoding.systems.sampling.chi_square_test` compares their
 frequencies with the softmax and with the without-replacement law. Gumbel
 studied maxima, not sampling; the trick is the later reading used in machine
 learning.
@@ -86,12 +86,12 @@ such as all token prefixes, is too large.
    \delta_t(j) = \max_i \big[\delta_{t-1}(i) + \log A_{ij}\big] + \log B_j(o_t),
    \qquad \psi_t(j) = \arg\max_i \big[\delta_{t-1}(i) + \log A_{ij}\big].
 
-*Implementation:* :func:`llmkit.decoding.systems.search.casino_hmm` builds the occasionally dishonest
+*Implementation:* :func:`generativeaikit.decoding.systems.search.casino_hmm` builds the occasionally dishonest
 casino of Durbin et al. (a fair and a loaded die),
-:func:`~llmkit.decoding.systems.search.sample_hmm` rolls it, and
-:func:`~llmkit.decoding.systems.search.viterbi` decodes in log space, checked against brute
+:func:`~generativeaikit.decoding.systems.search.sample_hmm` rolls it, and
+:func:`~generativeaikit.decoding.systems.search.viterbi` decodes in log space, checked against brute
 force over all :math:`2^{10}` paths with
-:func:`~llmkit.decoding.systems.search.path_log_prob`. The decoder is the textbook HMM form, not
+:func:`~generativeaikit.decoding.systems.search.path_log_prob`. The decoder is the textbook HMM form, not
 Viterbi's trellis decoder for codes.
 
 *References:* A. J. Viterbi, "Error bounds for convolutional codes and an asymptotically
@@ -116,12 +116,12 @@ forty years later.
    B_t = \operatorname{top}_W \big\{ (y_{<t}, y) : y_{<t} \in B_{t-1},\ y \in V \big\}
    \quad \text{by} \quad \log p(y_{<t}) + \log p(y \mid y_{<t}).
 
-*Implementation:* :func:`llmkit.decoding.systems.search.beam_search` keeps a fixed number of
+*Implementation:* :func:`generativeaikit.decoding.systems.search.beam_search` keeps a fixed number of
 hypotheses (Harpy pruned by a score threshold instead) over any scorer, such as
-:func:`~llmkit.decoding.systems.search.lm_scorer` for a language model, and stops once
+:func:`~generativeaikit.decoding.systems.search.lm_scorer` for a language model, and stops once
 ``beam_width`` hypotheses have finished. The example compares it with
-:func:`llmkit.decoding.systems.models.enumerate_sequences` on random Markov language models from
-:func:`~llmkit.decoding.systems.models.random_markov_lm`.
+:func:`generativeaikit.decoding.systems.models.enumerate_sequences` on random Markov language models from
+:func:`~generativeaikit.decoding.systems.models.random_markov_lm`.
 
 *References:* B. T. Lowerre, *The HARPY Speech Recognition System*, PhD thesis,
 Carnegie Mellon University (1976).
@@ -144,8 +144,8 @@ covered.
    \mathrm{lp}(Y) = \frac{(5 + |Y|)^\alpha}{6^\alpha}, \qquad
    \mathrm{cp}(X; Y) = \beta \sum_i \log \min\Big(\sum_j a_{ij}, 1\Big).
 
-*Implementation:* :func:`llmkit.decoding.systems.search.length_penalty`,
-:func:`~llmkit.decoding.systems.search.coverage_penalty` and :func:`~llmkit.decoding.systems.search.gnmt_score`
+*Implementation:* :func:`generativeaikit.decoding.systems.search.length_penalty`,
+:func:`~generativeaikit.decoding.systems.search.coverage_penalty` and :func:`~generativeaikit.decoding.systems.search.gnmt_score`
 implement the formulas, and ``beam_search(..., length_penalty=alpha)``
 reranks finished hypotheses. With no translation model, the coverage penalty
 is only checked on a hand-made attention matrix.
@@ -171,8 +171,8 @@ outputs.
    \log p(y \mid y_{<t}) - \lambda \sum_{h < g}
    \#\{\text{group } h \text{ chose } y \text{ at step } t\}.
 
-*Implementation:* :func:`llmkit.decoding.systems.search.diverse_beam_search` uses the Hamming
-diversity term, and :func:`llmkit.decoding.systems.generation.distinct_n` counts distinct
+*Implementation:* :func:`generativeaikit.decoding.systems.search.diverse_beam_search` uses the Hamming
+diversity term, and :func:`generativeaikit.decoding.systems.generation.distinct_n` counts distinct
 n-grams across the hypotheses of a Shakespeare TinyGPT.
 
 *References:* A. K. Vijayakumar et al., "Diverse beam search: decoding diverse solutions
@@ -195,10 +195,10 @@ renormalised.
    \tilde p(x) = \frac{p(x)\,[x \in V^{(k)}]}{\sum_{y \in V^{(k)}} p(y)}, \qquad
    V^{(k)} = \text{the } k \text{ most probable tokens}.
 
-*Implementation:* :func:`llmkit.decoding.systems.sampling.top_k_filter` masks logits and
-:func:`~llmkit.decoding.systems.sampling.sample_top_k` samples; the samplers are pure functions
+*Implementation:* :func:`generativeaikit.decoding.systems.sampling.top_k_filter` masks logits and
+:func:`~generativeaikit.decoding.systems.sampling.sample_top_k` samples; the samplers are pure functions
 of logits and a generator, tested by chi-square.
-:func:`llmkit.decoding.systems.generation.generate` drives them on a character-level TinyGPT
+:func:`generativeaikit.decoding.systems.generation.generate` drives them on a character-level TinyGPT
 rather than a word-level story model.
 
 *References:* A. Fan, M. Lewis and Y. Dauphin, "Hierarchical neural story generation",
@@ -221,10 +221,10 @@ output is exactly greedy decoding and each call emits between 1 and
    \hat k = \max\{ j \le k : \hat y_{t+i} = \arg\max_y p(y \mid y_{<t+i})
    \text{ for all } i \le j \}.
 
-*Implementation:* :func:`llmkit.decoding.systems.parallel.fit_lookahead` builds the proposals as
-a :class:`~llmkit.decoding.systems.parallel.LookaheadTable` of n-gram counts (the most frequent
+*Implementation:* :func:`generativeaikit.decoding.systems.parallel.fit_lookahead` builds the proposals as
+a :class:`~generativeaikit.decoding.systems.parallel.LookaheadTable` of n-gram counts (the most frequent
 token :math:`j` steps after the context) instead of trained heads, and
-:func:`~llmkit.decoding.systems.parallel.blockwise_parallel_decode` verifies them.
+:func:`~generativeaikit.decoding.systems.parallel.blockwise_parallel_decode` verifies them.
 
 *References:* M. Stern, N. Shazeer and J. Uszkoreit, "Blockwise parallel decoding for deep
 autoregressive models", NeurIPS (2018),
@@ -246,8 +246,8 @@ model is unsure and shrinks when it is confident.
 
    V^{(p)} = \text{smallest } V' \subseteq V \text{ with } \sum_{x \in V'} p(x) \ge p .
 
-*Implementation:* :func:`llmkit.decoding.systems.sampling.top_p_filter` and
-:func:`~llmkit.decoding.systems.sampling.sample_top_p`, compared on confident and unsure steps of
+*Implementation:* :func:`generativeaikit.decoding.systems.sampling.top_p_filter` and
+:func:`~generativeaikit.decoding.systems.sampling.sample_top_p`, compared on confident and unsure steps of
 a Shakespeare TinyGPT.
 
 *References:* A. Holtzman, J. Buys, L. Du, M. Forbes and Y. Choi, "The curious case of
@@ -270,8 +270,8 @@ when that token is far more probable than typical.
 
    \big| -\log p(x) - H(p) \big|, \qquad H(p) = -\sum_y p(y) \log p(y).
 
-*Implementation:* :func:`llmkit.decoding.systems.sampling.typical_filter` and
-:func:`~llmkit.decoding.systems.sampling.sample_typical`, on a hand-built distribution and a
+*Implementation:* :func:`generativeaikit.decoding.systems.sampling.typical_filter` and
+:func:`~generativeaikit.decoding.systems.sampling.sample_typical`, on a hand-built distribution and a
 Shakespeare TinyGPT.
 
 *References:* C. Meister, T. Pimentel, G. Wiher and R. Cotterell, "Locally typical
@@ -294,9 +294,9 @@ that score. It avoids the loops of greedy decoding without any sampling.
    s(x) = \log p_{\text{exp}}(x) - \log p_{\text{ama}}(x), \qquad
    x \in \{x : p_{\text{exp}}(x) \ge \alpha \max_y p_{\text{exp}}(y)\}.
 
-*Implementation:* :func:`llmkit.decoding.systems.guidance.contrastive_logits` and
-:func:`~llmkit.decoding.systems.guidance.contrastive_processor`, with a TinyGPT as the expert and
-a character bigram :class:`~llmkit.decoding.systems.models.NGramLM` as the amateur, where Li et
+*Implementation:* :func:`generativeaikit.decoding.systems.guidance.contrastive_logits` and
+:func:`~generativeaikit.decoding.systems.guidance.contrastive_processor`, with a TinyGPT as the expert and
+a character bigram :class:`~generativeaikit.decoding.systems.models.NGramLM` as the amateur, where Li et
 al. paired two sizes of the same model family.
 
 *References:* X. L. Li et al., "Contrastive decoding: open-ended text generation as
@@ -321,10 +321,10 @@ yields :math:`(1 - \alpha^{\gamma + 1}) / (1 - \alpha)` tokens on average.
    p'(x) = \frac{\max\big(0, p(x) - q(x)\big)}{\sum_y \max\big(0, p(y) - q(y)\big)}, \qquad
    \alpha = \sum_x \min\big(p(x), q(x)\big).
 
-*Implementation:* :func:`llmkit.decoding.systems.speculative.speculative_decode` returns a
-:class:`~llmkit.decoding.core.base.SpeculativeResult` with the acceptance
-rate. :func:`~llmkit.decoding.systems.speculative.speculative_distribution` computes the exact
-output law, which matches :func:`llmkit.decoding.systems.models.enumerate_sequences` of the
+*Implementation:* :func:`generativeaikit.decoding.systems.speculative.speculative_decode` returns a
+:class:`~generativeaikit.decoding.core.base.SpeculativeResult` with the acceptance
+rate. :func:`~generativeaikit.decoding.systems.speculative.speculative_distribution` computes the exact
+output law, which matches :func:`generativeaikit.decoding.systems.models.enumerate_sequences` of the
 target. The target call is simulated per token, so the speed-up is counted
 in calls, not seconds.
 
@@ -349,11 +349,11 @@ one-proportion z-score; unwatermarked text is green with probability
 
    z = \frac{|s|_G - \gamma T}{\sqrt{T \gamma (1 - \gamma)}} .
 
-*Implementation:* :func:`llmkit.decoding.systems.watermark.green_list`,
-:func:`~llmkit.decoding.systems.watermark.watermark_processor` and
-:func:`~llmkit.decoding.systems.watermark.detect_watermark` (with ``unique=True`` scoring each
+*Implementation:* :func:`generativeaikit.decoding.systems.watermark.green_list`,
+:func:`~generativeaikit.decoding.systems.watermark.watermark_processor` and
+:func:`~generativeaikit.decoding.systems.watermark.detect_watermark` (with ``unique=True`` scoring each
 distinct pair once, as the authors' follow-up recommends), and
-:func:`~llmkit.decoding.systems.watermark.false_positive_rate` for the normal tail. The example
+:func:`~generativeaikit.decoding.systems.watermark.false_positive_rate` for the normal tail. The example
 measures the false positive rate on unwatermarked text and the cost in log
 probability. The hash is a seeded generator, not a cryptographic one.
 
@@ -376,9 +376,9 @@ from it.
 
    \log \tilde p(x \mid c) = \log p(x) + s\,\big(\log p(x \mid c) - \log p(x)\big).
 
-*Implementation:* :func:`llmkit.decoding.systems.guidance.cfg_logits` and
-:func:`~llmkit.decoding.systems.guidance.cfg_processor`, on a
-:class:`~llmkit.decoding.systems.models.TopicLM` (a mixture of Markov chains selected by a marker
+*Implementation:* :func:`generativeaikit.decoding.systems.guidance.cfg_logits` and
+:func:`~generativeaikit.decoding.systems.guidance.cfg_processor`, on a
+:class:`~generativeaikit.decoding.systems.models.TopicLM` (a mixture of Markov chains selected by a marker
 token) whose topic posterior is exact, instead of a pretrained model.
 
 *References:* G. Sanchez et al., "Stay on topic with classifier-free guidance" (2023),
@@ -401,13 +401,13 @@ per step, and every output parses by construction.
    \mathcal{V}(q) = \{ v \in \mathcal{V} : \delta^*(q, v) \text{ is defined and can
    still reach an accepting state} \}.
 
-*Implementation:* :func:`llmkit.decoding.systems.grammar.compile_regex` (Thompson's NFA and
+*Implementation:* :func:`generativeaikit.decoding.systems.grammar.compile_regex` (Thompson's NFA and
 the subset construction, written from scratch) returns an
-:class:`~llmkit.decoding.core.base.FSM`, :func:`~llmkit.decoding.systems.grammar.token_index`
-builds the :class:`~llmkit.decoding.core.base.TokenIndex`, and
-:func:`~llmkit.decoding.systems.grammar.grammar_processor` masks a TinyGPT trained on the
-``llmkit.datasets.arithmetic`` problems described by
-:func:`~llmkit.decoding.systems.grammar.arithmetic_regex`. Tokens are single characters, so no
+:class:`~generativeaikit.decoding.core.base.FSM`, :func:`~generativeaikit.decoding.systems.grammar.token_index`
+builds the :class:`~generativeaikit.decoding.core.base.TokenIndex`, and
+:func:`~generativeaikit.decoding.systems.grammar.grammar_processor` masks a TinyGPT trained on the
+``generativeaikit.datasets.arithmetic`` problems described by
+:func:`~generativeaikit.decoding.systems.grammar.arithmetic_regex`. Tokens are single characters, so no
 multi-character token crosses a state boundary.
 
 *References:* B. T. Willard and R. Louf, "Efficient guided generation for large language
@@ -430,9 +430,9 @@ decoding.
    p_j(y \mid h_t) = \operatorname{softmax}\big(W_{\text{out}}\,
    (h_t + \operatorname{SiLU}(W_j h_t))\big)_y .
 
-*Implementation:* :class:`llmkit.decoding.systems.parallel.MedusaHeads`,
-:func:`~llmkit.decoding.systems.parallel.train_medusa` (Medusa-1, frozen backbone) and
-:func:`~llmkit.decoding.systems.parallel.medusa_decode`, which verifies each candidate path in
+*Implementation:* :class:`generativeaikit.decoding.systems.parallel.MedusaHeads`,
+:func:`~generativeaikit.decoding.systems.parallel.train_medusa` (Medusa-1, frozen backbone) and
+:func:`~generativeaikit.decoding.systems.parallel.medusa_decode`, which verifies each candidate path in
 turn rather than with a tree attention mask.
 
 *References:* T. Cai et al., "Medusa: simple LLM inference acceleration framework with
@@ -455,8 +455,8 @@ tail.
 
    V^{\min} = \{ x : p(x) \ge p_{\text{base}} \cdot \max_y p(y) \}.
 
-*Implementation:* :func:`llmkit.decoding.systems.sampling.min_p_filter` and
-:func:`~llmkit.decoding.systems.sampling.sample_min_p`, applied after temperature as in the
+*Implementation:* :func:`generativeaikit.decoding.systems.sampling.min_p_filter` and
+:func:`~generativeaikit.decoding.systems.sampling.sample_min_p`, applied after temperature as in the
 paper, with samples scored under the untempered TinyGPT instead of by human
 raters or benchmarks.
 

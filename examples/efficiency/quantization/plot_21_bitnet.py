@@ -23,9 +23,9 @@ the bundled TinyGPT, and train a ternary model from scratch beside a float one.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import efficiency as ef
-from llmkit import neural as nn
-from llmkit.efficiency.visualizers import plots
+from generativeaikit import efficiency as ef
+from generativeaikit import neural as nn
+from generativeaikit.efficiency.visualizers import plots
 
 gpt = ef.load_gpt()
 val = ef.corpus("val")

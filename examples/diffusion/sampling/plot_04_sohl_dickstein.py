@@ -23,10 +23,10 @@ variance and the number of steps to decide how tight the bound is.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.diffusion.visualizers import plots
+import generativeaikit
+from generativeaikit.diffusion.visualizers import plots
 
-df = llmkit.diffusion
+df = generativeaikit.diffusion
 rng = np.random.default_rng(0)
 
 # %%

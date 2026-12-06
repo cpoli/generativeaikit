@@ -34,10 +34,10 @@ inference, and Google's web-scale "stupid backoff" showed that data can beat
 cleverness. In 2024, suffix arrays over trillions of tokens brought back the
 n-gram with :math:`n` unbounded.
 
-This chronology traces those ideas through :mod:`llmkit.ngrams`. Each entry
+This chronology traces those ideas through :mod:`generativeaikit.ngrams`. Each entry
 states the problem, gives the method and its key equation, and links the
 code and a gallery example that reproduce it. Every model is trained on
-:func:`llmkit.datasets.shakespeare`, about 200,000 words, and every
+:func:`generativeaikit.datasets.shakespeare`, about 200,000 words, and every
 perplexity is measured on its validation split, so the methods can be
 compared directly. That corpus is small by the standards of the later
 entries, and several examples show where a method's advantage needs more
@@ -63,10 +63,10 @@ process whose next state depends only on the current one:
    P(x_{t+1} = j \mid x_t = i) = P_{ij},
    \qquad \pi = \pi P \;\text{(the stationary distribution).}
 
-*Implementation:* :func:`llmkit.ngrams.systems.markov.vowel_consonant`
-labels the letters, :func:`~llmkit.ngrams.systems.markov.markov_chain`
+*Implementation:* :func:`generativeaikit.ngrams.systems.markov.vowel_consonant`
+labels the letters, :func:`~generativeaikit.ngrams.systems.markov.markov_chain`
 counts the transitions and
-:func:`~llmkit.ngrams.systems.markov.stationary_distribution` finds
+:func:`~generativeaikit.ngrams.systems.markov.stationary_distribution` finds
 :math:`\pi`. The example repeats Markov's count on Shakespeare's letters.
 
 *References:* A. A. Markov, "An example of statistical investigation of the
@@ -93,9 +93,9 @@ and its sampling rule is the one used by every model since:
 
    w_t \sim P(\,\cdot \mid w_{t-n+1} \dots w_{t-1}) = \frac{c(w_{t-n+1} \dots w_{t-1}\, \cdot\,)}{c(w_{t-n+1} \dots w_{t-1})}.
 
-*Implementation:* :func:`llmkit.ngrams.systems.markov.generate` samples
-from any :class:`~llmkit.ngrams.core.base.LanguageModel`, here smoothed letter
-and word models from :func:`~llmkit.ngrams.systems.smoothing.kneser_ney`, so
+*Implementation:* :func:`generativeaikit.ngrams.systems.markov.generate` samples
+from any :class:`~generativeaikit.ngrams.core.base.LanguageModel`, here smoothed letter
+and word models from :func:`~generativeaikit.ngrams.systems.smoothing.kneser_ney`, so
 an unseen context backs off instead of stopping. Shannon drew his samples by
 hand from a book; the example draws them from Shakespeare's statistics.
 
@@ -122,8 +122,8 @@ brings words never seen before, the reason smoothing is needed at all:
    f_r \approx \frac{C}{r^{s}}, \quad s \approx 1,
    \qquad \log f_r = \log C - s \log r.
 
-*Implementation:* :func:`llmkit.ngrams.systems.zipf.rank_frequency` sorts
-the counts and :func:`~llmkit.ngrams.systems.zipf.zipf_fit` fits the line on
+*Implementation:* :func:`generativeaikit.ngrams.systems.zipf.rank_frequency` sorts
+the counts and :func:`~generativeaikit.ngrams.systems.zipf.zipf_fit` fits the line on
 log-log axes over a chosen range of ranks. The exercise measures the
 companion Heaps' law, the growth of the vocabulary with the text length.
 
@@ -149,11 +149,11 @@ decades:
 
    \sum_{i} i\,(q_i - q_{i+1}) \log_2 i \;\le\; H \;\le\; -\sum_i q_i \log_2 q_i.
 
-*Implementation:* :func:`llmkit.ngrams.systems.entropy.ngram_entropies`
+*Implementation:* :func:`generativeaikit.ngrams.systems.entropy.ngram_entropies`
 computes :math:`F_N`. A smoothed letter model plays Shannon's subject:
-:func:`~llmkit.ngrams.systems.entropy.prediction_ranks` records the rank of
+:func:`~generativeaikit.ngrams.systems.entropy.prediction_ranks` records the rank of
 the true letter in the model's guesses and
-:func:`~llmkit.ngrams.systems.entropy.shannon_bounds` turns the ranks into
+:func:`~generativeaikit.ngrams.systems.entropy.shannon_bounds` turns the ranks into
 the two bounds. A model is a weaker guesser than a person, so the bounds sit
 above Shannon's.
 
@@ -180,9 +180,9 @@ line to :math:`\log N_r`:
 
    P_0 = \frac{N_1}{N}, \qquad r^* = (r + 1)\,\frac{N_{r+1}}{N_r}.
 
-*Implementation:* :func:`llmkit.ngrams.systems.smoothing.good_turing`
+*Implementation:* :func:`generativeaikit.ngrams.systems.smoothing.good_turing`
 computes Gale and Sampson's estimate and
-:func:`~llmkit.ngrams.systems.smoothing.good_turing_model` turns it into a
+:func:`~generativeaikit.ngrams.systems.smoothing.good_turing_model` turns it into a
 bigram model that backs off to the unigram for the unseen mass.
 
 *References:* I. J. Good, "The population frequencies of species and the
@@ -211,10 +211,10 @@ the same vocabulary and the same test tokens:
    \mathrm{PP} = \exp\Bigl(-\frac{1}{T} \sum_{t=1}^{T} \ln P(w_t \mid h_t)\Bigr)
    = 2^{H}, \qquad H = \text{cross-entropy in bits}.
 
-*Implementation:* :func:`llmkit.ngrams.systems.perplexity.perplexity`,
-:func:`~llmkit.ngrams.systems.perplexity.cross_entropy` and
-:func:`~llmkit.ngrams.systems.perplexity.log_probs` score any model;
-:func:`~llmkit.ngrams.systems.perplexity.normalized_perplexity` first
+*Implementation:* :func:`generativeaikit.ngrams.systems.perplexity.perplexity`,
+:func:`~generativeaikit.ngrams.systems.perplexity.cross_entropy` and
+:func:`~generativeaikit.ngrams.systems.perplexity.log_probs` score any model;
+:func:`~generativeaikit.ngrams.systems.perplexity.normalized_perplexity` first
 renormalizes models whose scores do not sum to one. The example compares
 maximum likelihood, add-one and Kneser-Ney models of orders 1 to 4.
 
@@ -244,11 +244,11 @@ counts, so frequent contexts trust their own estimate more:
 
 where :math:`h'` is :math:`h` without its oldest token.
 
-*Implementation:* :func:`llmkit.ngrams.systems.smoothing.jelinek_mercer`
+*Implementation:* :func:`generativeaikit.ngrams.systems.smoothing.jelinek_mercer`
 fits one weight per order by EM on a held-out stream, from the
 maximum-likelihood levels of
-:func:`~llmkit.ngrams.systems.smoothing.maximum_likelihood`.
-:func:`~llmkit.ngrams.systems.smoothing.additive` gives the add-:math:`k`
+:func:`~generativeaikit.ngrams.systems.smoothing.maximum_likelihood`.
+:func:`~generativeaikit.ngrams.systems.smoothing.additive` gives the add-:math:`k`
 baseline it replaced.
 
 *References:* F. Jelinek and R. L. Mercer, "Interpolated estimation of
@@ -279,7 +279,7 @@ model was the standard in speech recognition for a decade:
 with :math:`\alpha(h)` chosen so that the probabilities after :math:`h` sum
 to one.
 
-*Implementation:* :func:`llmkit.ngrams.systems.smoothing.katz` computes the
+*Implementation:* :func:`generativeaikit.ngrams.systems.smoothing.katz` computes the
 discounts :math:`d_c` from the counts of counts and the back-off weights
 from each context's statistics, for any order.
 
@@ -307,7 +307,7 @@ embeddings were later shown to factorize:
    I(x, y) = \log_2 \frac{P(x, y)}{P(x)\, P(y)}
    = \log_2 \frac{N\, f(x, y)}{f(x)\, f(y)}.
 
-*Implementation:* :func:`llmkit.ngrams.systems.collocations.association_ratios`
+*Implementation:* :func:`generativeaikit.ngrams.systems.collocations.association_ratios`
 counts ordered pairs within a window and drops pairs seen fewer than
 ``min_count`` times, where the ratio is unstable.
 
@@ -335,11 +335,11 @@ repeats:
    \text{rank}_{2k}(i) = \operatorname{rank}\bigl(\text{rank}_k(i),\, \text{rank}_k(i + k)\bigr),
    \qquad c(p) = \bigl|\{\, i : p \preceq \text{suffix}_{\text{SA}[i]} \,\}\bigr|.
 
-*Implementation:* :func:`llmkit.ngrams.systems.suffix_array.build_suffix_array`
+*Implementation:* :func:`generativeaikit.ngrams.systems.suffix_array.build_suffix_array`
 sorts by prefix doubling,
-:func:`~llmkit.ngrams.systems.suffix_array.suffix_range` and
-:func:`~llmkit.ngrams.systems.suffix_array.count_occurrences` find the
-block of a phrase, and :func:`~llmkit.ngrams.systems.suffix_array.lcp_array`
+:func:`~generativeaikit.ngrams.systems.suffix_array.suffix_range` and
+:func:`~generativeaikit.ngrams.systems.suffix_array.count_occurrences` find the
+block of a phrase, and :func:`~generativeaikit.ngrams.systems.suffix_array.lcp_array`
 computes Kasai's array.
 
 *References:* U. Manber and G. Myers, "Suffix arrays: a new method for
@@ -372,11 +372,11 @@ embeddings replaced them:
    \qquad
    I(C_1; C_2) = \sum_{c, c'} p(c, c') \log_2 \frac{p(c, c')}{p_l(c)\, p_r(c')}.
 
-*Implementation:* :func:`llmkit.ngrams.systems.brown.brown_clusters` runs
+*Implementation:* :func:`generativeaikit.ngrams.systems.brown.brown_clusters` runs
 the windowed algorithm, with
-:func:`~llmkit.ngrams.systems.brown.merge_losses` scoring every candidate
+:func:`~generativeaikit.ngrams.systems.brown.merge_losses` scoring every candidate
 merge at once, and
-:func:`~llmkit.ngrams.systems.brown.class_bigram_model` builds the class
+:func:`~generativeaikit.ngrams.systems.brown.class_bigram_model` builds the class
 model. The example clusters the 1000 most frequent words into 50 classes.
 
 *References:* P. F. Brown, V. J. Della Pietra, P. V. deSouza, J. C. Lai and
@@ -405,9 +405,9 @@ became the best n-gram smoothing:
    \qquad
    P_{\text{cont}}(w) = \frac{N_{1+}(\bullet\, w)}{N_{1+}(\bullet\, \bullet)}.
 
-*Implementation:* :func:`llmkit.ngrams.systems.smoothing.kneser_ney` with
+*Implementation:* :func:`generativeaikit.ngrams.systems.smoothing.kneser_ney` with
 ``modified=False`` builds interpolated Kneser-Ney of any order from the
-continuation counts of :func:`~llmkit.ngrams.systems.counts.continuation_table`.
+continuation counts of :func:`~generativeaikit.ngrams.systems.counts.continuation_table`.
 The example shows the frequent but context-bound words that the continuation
 count demotes.
 
@@ -436,11 +436,11 @@ Kneser-Ney was the default of toolkits such as SRILM and KenLM:
    D_2 = 2 - 3Y\frac{N_3}{N_2}, \quad
    D_{3+} = 3 - 4Y\frac{N_4}{N_3}.
 
-*Implementation:* :func:`llmkit.ngrams.systems.smoothing.kneser_ney_discounts`
+*Implementation:* :func:`generativeaikit.ngrams.systems.smoothing.kneser_ney_discounts`
 computes the three discounts and
-:func:`~llmkit.ngrams.systems.smoothing.compare_smoothing` repeats the
+:func:`~generativeaikit.ngrams.systems.smoothing.compare_smoothing` repeats the
 study in miniature: every method in
-:data:`~llmkit.ngrams.systems.smoothing.SMOOTHING_METHODS`, trained on
+:data:`~generativeaikit.ngrams.systems.smoothing.SMOOTHING_METHODS`, trained on
 growing fractions of Shakespeare and scored on the validation split.
 
 *References:* S. F. Chen and J. Goodman, "An empirical study of smoothing
@@ -470,13 +470,13 @@ Word embeddings, and every neural language model since, descend from it:
    y = b + W x + U \tanh(d + H x), \qquad
    P(w_t \mid h) = \operatorname{softmax}(y)_{w_t}.
 
-*Implementation:* :func:`llmkit.ngrams.systems.nplm.init_nplm` creates an
-:class:`~llmkit.ngrams.core.base.NPLM`,
-:func:`~llmkit.ngrams.systems.nplm.nplm_loss` and
-:func:`~llmkit.ngrams.systems.nplm.nplm_gradients` are the hand-written
+*Implementation:* :func:`generativeaikit.ngrams.systems.nplm.init_nplm` creates an
+:class:`~generativeaikit.ngrams.core.base.NPLM`,
+:func:`~generativeaikit.ngrams.systems.nplm.nplm_loss` and
+:func:`~generativeaikit.ngrams.systems.nplm.nplm_gradients` are the hand-written
 forward and backward passes, checked against central differences from
-:func:`llmkit.ngrams.utils.gradcheck.numerical_gradient`, and
-:func:`~llmkit.ngrams.systems.nplm.train_nplm` runs minibatch SGD. The
+:func:`generativeaikit.ngrams.utils.gradcheck.numerical_gradient`, and
+:func:`~generativeaikit.ngrams.systems.nplm.train_nplm` runs minibatch SGD. The
 example's model has 82,056 parameters over a 1000-word vocabulary.
 
 *References:* Y. Bengio, R. Ducharme, P. Vincent and C. Jauvin, "A neural
@@ -503,7 +503,7 @@ over the seating beat it:
    P(w \mid u) = \frac{c_{uw} - d\, t_{uw}}{\theta + c_{u\cdot}}
    + \frac{\theta + d\, t_{u\cdot}}{\theta + c_{u\cdot}}\, P(w \mid \pi(u)).
 
-*Implementation:* :func:`llmkit.ngrams.systems.pitman_yor.hpylm` runs the
+*Implementation:* :func:`generativeaikit.ngrams.systems.pitman_yor.hpylm` runs the
 Gibbs sampler over the seating arrangements, with Teh's auxiliary-variable
 updates for the discounts :math:`d` and strengths :math:`\theta`, and
 returns the predictive model with its sampled hyperparameters.
@@ -535,9 +535,9 @@ as data grew, a lesson in scale that language modelling would learn again:
    \end{cases}
    \qquad \alpha = 0.4, \quad S(w) = \frac{c(w)}{N}.
 
-*Implementation:* :func:`llmkit.ngrams.systems.smoothing.stupid_backoff`
+*Implementation:* :func:`generativeaikit.ngrams.systems.smoothing.stupid_backoff`
 builds the score and
-:func:`~llmkit.ngrams.systems.perplexity.normalized_perplexity` renormalizes
+:func:`~generativeaikit.ngrams.systems.perplexity.normalized_perplexity` renormalizes
 it over the vocabulary so it can be compared with the other methods. On
 200,000 words it loses to Kneser-Ney: its advantage needs web-scale data.
 
@@ -565,7 +565,7 @@ perplexity by up to 73%:
    P_\infty(w \mid h) = \frac{c(h' w)}{c(h')}, \qquad
    h' = \text{the longest suffix of } h \text{ with } c(h') > 0.
 
-*Implementation:* :func:`llmkit.ngrams.systems.suffix_array.infinigram`
+*Implementation:* :func:`generativeaikit.ngrams.systems.suffix_array.infinigram`
 finds the effective :math:`n` at every position by binary search in the
 suffix array and returns the :math:`\infty`-gram's probabilities and
 predictions. On Shakespeare the typical match is three tokens, long matches

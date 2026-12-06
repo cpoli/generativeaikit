@@ -20,10 +20,10 @@ accuracy.
 # %%
 import matplotlib.pyplot as plt
 
-import llmkit
-from llmkit.reasoning.visualizers import plots
+import generativeaikit
+from generativeaikit.reasoning.visualizers import plots
 
-R = llmkit.reasoning
+R = generativeaikit.reasoning
 
 # %%
 # A weak model from a few rationales

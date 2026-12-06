@@ -21,7 +21,7 @@ at training length 6 but outside it at test length 12.
 # %%
 import matplotlib.pyplot as plt
 
-from llmkit.attention import (
+from generativeaikit.attention import (
     fit_task,
     loss_by_position,
     position_model,
@@ -29,7 +29,7 @@ from llmkit.attention import (
     task_accuracy,
     task_batch,
 )
-from llmkit.attention.visualizers import plot_attention, plot_position_loss
+from generativeaikit.attention.visualizers import plot_attention, plot_position_loss
 
 # %%
 # Clipped offsets

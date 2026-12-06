@@ -22,15 +22,15 @@ which digit comes out.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import adversarial as adv
-from llmkit import datasets
-from llmkit import neural as nn
-from llmkit.adversarial.visualizers import plots
+from generativeaikit import adversarial as adv
+from generativeaikit import datasets
+from generativeaikit import neural as nn
+from generativeaikit.adversarial.visualizers import plots
 
 # %%
 # Conditioning
 # ------------
-# :func:`~llmkit.adversarial.condition` appends labels as columns to a
+# :func:`~generativeaikit.adversarial.condition` appends labels as columns to a
 # vector and as planes to an image.
 
 data = datasets.digits(1024, 8, seed=0)

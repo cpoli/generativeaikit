@@ -21,10 +21,10 @@ thoughts; at this scale the final stage alone suffices, without the curriculum.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.reasoning.visualizers import plots
+import generativeaikit
+from generativeaikit.reasoning.visualizers import plots
 
-R = llmkit.reasoning
+R = generativeaikit.reasoning
 model = R.load_model("coconut")
 operands = np.random.default_rng(99).integers(0, 100, size=(300, 2))
 

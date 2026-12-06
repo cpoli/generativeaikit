@@ -22,8 +22,8 @@ wherever it is active, and with He initialization the stack keeps the gradient s
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import neural as nn
-from llmkit.neural.systems.history import layer_gradient_norms
+from generativeaikit import neural as nn
+from generativeaikit.neural.systems.history import layer_gradient_norms
 
 # %%
 # Gradient norm at every layer of a 20-layer stack

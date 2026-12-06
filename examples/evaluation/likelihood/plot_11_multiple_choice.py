@@ -26,12 +26,12 @@ an n-gram model cannot use few-shot demonstrations either.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
-train = llmkit.datasets.shakespeare("train")
-val = llmkit.datasets.shakespeare("val")
+ev = generativeaikit.evaluation
+train = generativeaikit.datasets.shakespeare("train")
+val = generativeaikit.datasets.shakespeare("val")
 model = ev.fit_char_ngram(train, 5, "".join(sorted(set(train + val))))
 qs = ev.cloze_questions(val, 300, seed=0)
 print(f"stem: ...{qs.contexts[0][-40:]!r}")

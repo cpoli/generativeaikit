@@ -1,5 +1,5 @@
-Exercises: llmkit.scaling
-=========================
+Exercises: generativeaikit.scaling
+==================================
 
 .. include:: /_generated/nav/scaling.rst
 
@@ -12,7 +12,7 @@ to the notebooks.
 
 .. testsetup:: *
 
-   sc = llmkit.scaling
+   sc = generativeaikit.scaling
    sweep = sc.checkpoint_sweep()
    N, D, L = sweep.params, sweep.tokens, sweep.loss
 

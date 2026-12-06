@@ -23,12 +23,12 @@ compare what they merge first and how many tokens they need.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tokens.visualizers import plots
+import generativeaikit
+from generativeaikit.tokens.visualizers import plots
 
-tk = llmkit.tokens
-train = llmkit.datasets.shakespeare()[:200_000]
-val = llmkit.datasets.shakespeare("val")[:20_000]
+tk = generativeaikit.tokens
+train = generativeaikit.datasets.shakespeare()[:200_000]
+val = generativeaikit.datasets.shakespeare("val")[:20_000]
 
 # %%
 # Likelihood score against frequency

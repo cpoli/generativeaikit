@@ -20,11 +20,11 @@ fit recovers them.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.utils import central_difference
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.utils import central_difference
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
+ev = generativeaikit.evaluation
 skills = np.array([-1.2, -0.7, -0.4, -0.1, 0.1, 0.5, 0.8, 0.9])
 skills = skills - skills.mean()
 votes = ev.simulate_votes(skills, 4000, seed=0)

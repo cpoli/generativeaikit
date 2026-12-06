@@ -23,10 +23,10 @@ the same runs are refitted with and without it.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.scaling.visualizers import plots
+import generativeaikit
+from generativeaikit.scaling.visualizers import plots
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 sweep = sc.checkpoint_sweep()
 share = sweep.head_params / sweep.params
 print(f"head / non-embedding params: {share.max():.0%} down to {share.min():.0%}")

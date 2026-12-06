@@ -21,8 +21,8 @@ For Gaussian data the optimum is linear, the Wiener filter
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import autoencoders as ae
-from llmkit.datasets import gaussian_mixture
+from generativeaikit import autoencoders as ae
+from generativeaikit.datasets import gaussian_mixture
 
 # %%
 # The linear case is the Wiener filter

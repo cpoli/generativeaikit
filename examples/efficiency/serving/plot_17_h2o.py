@@ -22,8 +22,8 @@ TinyGPT -- where the premise fails, and H2O loses to a plain sliding window.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import efficiency as ef
-from llmkit.efficiency.visualizers import plots
+from generativeaikit import efficiency as ef
+from generativeaikit.efficiency.visualizers import plots
 
 
 def heavy_hitter_head(T: int, d: int, heavy: list[int], seed: int) -> tuple[np.ndarray, ...]:

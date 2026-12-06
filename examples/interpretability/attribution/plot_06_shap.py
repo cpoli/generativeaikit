@@ -30,7 +30,7 @@ from itertools import permutations
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.interpretability import (
+from generativeaikit.interpretability import (
     all_coalitions,
     coalition_values,
     exact_shapley,
@@ -38,9 +38,9 @@ from llmkit.interpretability import (
     score_function,
     shape_images,
 )
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.utils.models import grid_segments
-from llmkit.interpretability.visualizers import plot_bars, plot_shapley
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.utils.models import grid_segments
+from generativeaikit.interpretability.visualizers import plot_bars, plot_shapley
 
 model = unpack(checkpoint("image"), "model")
 x, shape, _ = shape_images(16, seed=7)

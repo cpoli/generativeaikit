@@ -22,11 +22,11 @@ Score a few kinship and pronoun analogies on PPMI and skip-gram vectors.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tokens.utils.text import word_tokens
+import generativeaikit
+from generativeaikit.tokens.utils.text import word_tokens
 
-tk = llmkit.tokens
-tokens = word_tokens(llmkit.datasets.shakespeare())
+tk = generativeaikit.tokens
+tokens = word_tokens(generativeaikit.datasets.shakespeare())
 vocab = tk.build_vocab(tokens, min_count=5, max_size=3000)
 rng = np.random.default_rng(0)
 

@@ -26,8 +26,8 @@ likelihood*: flow matching, rectified flow, stochastic interpolants and minibatc
 transport train the ODE's velocity field directly, and the choice of training times
 became a design decision of text-to-image models.
 
-This chronology traces the ideas behind :mod:`llmkit.flows`. Everything runs in 2D, on
-standardized moons, rings and mixtures from :mod:`llmkit.datasets`, so every flow's
+This chronology traces the ideas behind :mod:`generativeaikit.flows`. Everything runs in 2D, on
+standardized moons, rings and mixtures from :mod:`generativeaikit.datasets`, so every flow's
 log-determinant is compared with a brute-force Jacobian and every learned density is
 integrated on a grid to check that it sums to one. Continuous flows use fixed-step RK4
 with direct backpropagation through the solver, not the adjoint method. The Boltzmann
@@ -57,10 +57,10 @@ kernel density estimate of each coordinate's CDF,
 
 so the log-density is exact and the fit needs no gradients at all.
 
-*Implementation:* :func:`llmkit.flows.systems.gaussianization.fit_gaussianization`
-stacks :class:`~llmkit.flows.systems.gaussianization.MarginalGaussianization` layers
+*Implementation:* :func:`generativeaikit.flows.systems.gaussianization.fit_gaussianization`
+stacks :class:`~generativeaikit.flows.systems.gaussianization.MarginalGaussianization` layers
 with random rotations and tracks
-:func:`~llmkit.flows.systems.gaussianization.gaussianity` per layer. Without rotations
+:func:`~generativeaikit.flows.systems.gaussianization.gaussianity` per layer. Without rotations
 the layers only repeat the first marginal map, and the example shows the NLL stuck well
 above the rotated fit.
 
@@ -83,10 +83,10 @@ one by a neural function of the other,
 so the layer is inverted by subtraction and has a unit Jacobian whatever :math:`m` is. A
 final diagonal scaling supplies the only volume change.
 
-*Implementation:* :class:`llmkit.flows.systems.coupling.AdditiveCoupling` with
-:class:`~llmkit.flows.systems.coupling.Scaling`, stacked by
-:func:`~llmkit.flows.systems.coupling.coupling_stack`; the example checks the
-log-determinant against :func:`~llmkit.flows.utils.brute_force_log_det`.
+*Implementation:* :class:`generativeaikit.flows.systems.coupling.AdditiveCoupling` with
+:class:`~generativeaikit.flows.systems.coupling.Scaling`, stacked by
+:func:`~generativeaikit.flows.systems.coupling.coupling_stack`; the example checks the
+log-determinant against :func:`~generativeaikit.flows.utils.brute_force_log_det`.
 
 *References:* L. Dinh, D. Krueger and Y. Bengio, "NICE: Non-linear independent
 components estimation", ICLR workshop (2015).
@@ -108,11 +108,11 @@ bends space along one direction,
 
 with :math:`u` constrained so that :math:`w^\top u \ge -1` keeps it invertible.
 
-*Implementation:* :class:`llmkit.flows.systems.planar.PlanarFlow` with
-:func:`~llmkit.flows.systems.training.fit_reverse_kl` on the ring energy
-:func:`~llmkit.flows.systems.energies.ring_energy`; the KL falls with the number of
+*Implementation:* :class:`generativeaikit.flows.systems.planar.PlanarFlow` with
+:func:`~generativeaikit.flows.systems.training.fit_reverse_kl` on the ring energy
+:func:`~generativeaikit.flows.systems.energies.ring_energy`; the KL falls with the number of
 layers, and the exact log-partition comes from
-:func:`~llmkit.flows.utils.grid_log_partition`.
+:func:`~generativeaikit.flows.utils.grid_log_partition`.
 
 *References:* D. J. Rezende and S. Mohamed, "Variational inference with normalizing
 flows", *ICML* (2015), PMLR 37, 1530–1538.
@@ -134,9 +134,9 @@ into an autoregressive model by masking its weights: each unit gets a degree
 
 so one forward pass gives every conditional and the product is a normalized density.
 
-*Implementation:* :class:`llmkit.flows.systems.autoregressive.MADE` built from
-:func:`~llmkit.flows.systems.autoregressive.made_masks`, trained on 2D points
-discretized to binary codes by :func:`~llmkit.flows.utils.binary_codes`. The example
+*Implementation:* :class:`generativeaikit.flows.systems.autoregressive.MADE` built from
+:func:`~generativeaikit.flows.systems.autoregressive.made_masks`, trained on 2D points
+discretized to binary codes by :func:`~generativeaikit.flows.utils.binary_codes`. The example
 checks that every input-to-output path respects the ordering and that the model's
 probabilities sum to one.
 
@@ -160,8 +160,8 @@ that *sampling* is parallel,
 which is what a variational posterior needs: samples and their own densities in one pass.
 Density evaluation of an arbitrary point becomes sequential.
 
-*Implementation:* :class:`llmkit.flows.systems.autoregressive.IAF`, interleaved with
-:class:`~llmkit.flows.systems.coupling.Permute` and trained by reverse KL on the ring
+*Implementation:* :class:`generativeaikit.flows.systems.autoregressive.IAF`, interleaved with
+:class:`~generativeaikit.flows.systems.coupling.Permute` and trained by reverse KL on the ring
 energy; importance weights recover the log-partition.
 
 *References:* D. P. Kingma, T. Salimans, R. Jozefowicz, X. Chen, I. Sutskever and
@@ -183,7 +183,7 @@ Laurent Dinh, Jascha Sohl-Dickstein and Samy Bengio gave the coupling layer a sc
 keeping the inverse and the log-determinant as cheap as NICE's while letting every layer
 change volume.
 
-*Implementation:* :class:`llmkit.flows.systems.coupling.AffineCoupling`; the example
+*Implementation:* :class:`generativeaikit.flows.systems.coupling.AffineCoupling`; the example
 checks the log-determinant against the brute-force Jacobian to :math:`10^{-6}` and the
 learned density's grid integral to 0.01.
 
@@ -205,9 +205,9 @@ autoregressive layers in the density direction,
 
 so likelihood is one parallel pass and sampling is sequential: the mirror image of IAF.
 
-*Implementation:* :class:`llmkit.flows.systems.autoregressive.MAF`; the example checks
+*Implementation:* :class:`generativeaikit.flows.systems.autoregressive.MAF`; the example checks
 that the Jacobian is triangular with
-:func:`~llmkit.flows.utils.brute_force_jacobian` and that the learned density
+:func:`~generativeaikit.flows.utils.brute_force_jacobian` and that the learned density
 integrates to one.
 
 *References:* G. Papamakarios, T. Pavlakou and I. Murray, "Masked autoregressive flow for
@@ -229,10 +229,10 @@ sum of diagonal entries,
 
 and added *actnorm*, a per-channel affine layer initialized from the first batch.
 
-*Implementation:* :class:`llmkit.flows.systems.glow.ActNorm`,
-:class:`~llmkit.flows.systems.glow.InvertibleLinear` and
-:func:`~llmkit.flows.systems.glow.lu_decompose`, assembled by
-:func:`~llmkit.flows.systems.glow.glow_stack`. In 2D the "1x1 convolution" is a
+*Implementation:* :class:`generativeaikit.flows.systems.glow.ActNorm`,
+:class:`~generativeaikit.flows.systems.glow.InvertibleLinear` and
+:func:`~generativeaikit.flows.systems.glow.lu_decompose`, assembled by
+:func:`~generativeaikit.flows.systems.glow.glow_stack`. In 2D the "1x1 convolution" is a
 :math:`2 \times 2` matrix; the example checks its log-determinant and inverse.
 
 *References:* D. P. Kingma and P. Dhariwal, "Glow: Generative flow with invertible 1x1
@@ -255,8 +255,8 @@ flow, the log-density then obeys the *instantaneous change of variables*,
 so the log-determinant is an integral of a trace, and any field :math:`v` gives an
 invertible map. The paper trained through the solver with the adjoint method.
 
-*Implementation:* :class:`llmkit.flows.systems.continuous.CNF` with ``trace="exact"``,
-integrated by :func:`~llmkit.flows.systems.continuous.rk4`. llmkit backpropagates
+*Implementation:* :class:`generativeaikit.flows.systems.continuous.CNF` with ``trace="exact"``,
+integrated by :func:`~generativeaikit.flows.systems.continuous.rk4`. generativeaikit backpropagates
 directly through the fixed RK4 steps instead of solving the adjoint ODE, which is exact
 for the discretized map. The example shows the log-determinant and round-trip errors
 falling as the step count grows (to :math:`5 \times 10^{-6}` and :math:`2 \times 10^{-7}`
@@ -283,8 +283,8 @@ unbiased estimator,
 using one vector-Jacobian product per probe. Rademacher probes have lower variance than
 Gaussian ones because :math:`\varepsilon_j^2 = 1` removes the diagonal's contribution.
 
-*Implementation:* :func:`llmkit.flows.systems.continuous.hutchinson_trace` with
-:func:`~llmkit.flows.systems.continuous.rademacher` probes, used by ``CNF`` with
+*Implementation:* :func:`generativeaikit.flows.systems.continuous.hutchinson_trace` with
+:func:`~generativeaikit.flows.systems.continuous.rademacher` probes, used by ``CNF`` with
 ``trace="hutchinson"``. Unbiasedness is checked exactly by averaging over all
 :math:`2^d` sign vectors; the example also compares Rademacher and Gaussian variances
 (standard deviation 0.45 against 1.53).
@@ -311,9 +311,9 @@ and expanded its log-determinant as a power series,
 whose error after :math:`n` terms is at most
 :math:`-d\,\big[\log(1 - L) + \sum_{k=1}^{n} L^k / k\big]` for :math:`L = \operatorname{Lip}(g)`.
 
-*Implementation:* :class:`llmkit.flows.systems.iresnet.ResidualFlow` with spectrally
-normalized :class:`~llmkit.flows.systems.networks.TanhMLP` blocks and
-:func:`~llmkit.flows.systems.iresnet.power_series_log_det`; the example shows the series
+*Implementation:* :class:`generativeaikit.flows.systems.iresnet.ResidualFlow` with spectrally
+normalized :class:`~generativeaikit.flows.systems.networks.TanhMLP` blocks and
+:func:`~generativeaikit.flows.systems.iresnet.power_series_log_det`; the example shows the series
 error falling geometrically, faster at Lipschitz constant 0.5 than 0.9. Exact traces of
 :math:`J^k` replace the paper's stochastic estimates, which are affordable in 2D.
 
@@ -338,8 +338,8 @@ value, derivative and inverse are all closed form. On bin :math:`k` with
 
 and the inverse solves a quadratic.
 
-*Implementation:* :func:`llmkit.flows.systems.splines.rq_spline` and
-:class:`~llmkit.flows.systems.splines.RQSplineCoupling`; on an eight-mode target the
+*Implementation:* :func:`generativeaikit.flows.systems.splines.rq_spline` and
+:class:`~generativeaikit.flows.systems.splines.RQSplineCoupling`; on an eight-mode target the
 spline flow gets within 0.05 nats of :math:`\log 8` and beats the affine coupling of the
 same size.
 
@@ -363,10 +363,10 @@ samples from one metastable state with reverse KL to the energy,
 and removed the remaining bias with importance weights :math:`e^{-u(x)}/q(x)`, which
 give free-energy differences between states the data never visited.
 
-*Implementation:* :func:`llmkit.flows.systems.boltzmann.fit_boltzmann` and
-:func:`~llmkit.flows.systems.boltzmann.reweight` on
-:func:`~llmkit.flows.systems.energies.double_well_energy`, with the exact free energy
-from :func:`~llmkit.flows.systems.boltzmann.double_well_free_energy`. Trained on the left
+*Implementation:* :func:`generativeaikit.flows.systems.boltzmann.fit_boltzmann` and
+:func:`~generativeaikit.flows.systems.boltzmann.reweight` on
+:func:`~generativeaikit.flows.systems.energies.double_well_energy`, with the exact free energy
+from :func:`~generativeaikit.flows.systems.boltzmann.double_well_free_energy`. Trained on the left
 well only, the flow finds the right one and estimates :math:`\Delta F` within 0.15. The
 molecular systems of the paper are out of scope; the statistical mechanics is in
 `physicskit <https://cpoli.github.io/physicskit/history/statphys_breakthroughs.html>`__.
@@ -390,11 +390,11 @@ regressing on a *conditional* one has the same gradient,
    \big\| v_\theta(x_t, t) - \big(x_1 - (1 - \sigma_{\min}) x_0\big) \big\|^2,
    \qquad x_t = \big(1 - (1 - \sigma_{\min}) t\big) x_0 + t\, x_1 .
 
-*Implementation:* :func:`llmkit.flows.systems.matching.fit_matching` with
-``method="fm"`` and :func:`~llmkit.flows.systems.matching.matching_targets`; samples come
-from :func:`~llmkit.flows.systems.matching.integrate`, and wrapping the field in a ``CNF``
+*Implementation:* :func:`generativeaikit.flows.systems.matching.fit_matching` with
+``method="fm"`` and :func:`~generativeaikit.flows.systems.matching.matching_targets`; samples come
+from :func:`~generativeaikit.flows.systems.matching.integrate`, and wrapping the field in a ``CNF``
 gives an exact density that integrates to one on a grid.
-:func:`~llmkit.flows.systems.matching.steps_report` measures straightness and the error
+:func:`~generativeaikit.flows.systems.matching.steps_report` measures straightness and the error
 of few-step Euler solves against a fine RK4 solve.
 
 *References:* Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel and M. Le, "Flow matching
@@ -419,7 +419,7 @@ which never increases transport cost and drives the straightness :math:`S` towar
 so one Euler step suffices.
 
 *Implementation:* ``method="rectified"`` and
-:func:`~llmkit.flows.systems.matching.reflow_pairs`. One reflow round drops the
+:func:`~generativeaikit.flows.systems.matching.reflow_pairs`. One reflow round drops the
 straightness from 0.84 to 0.003 and the steps needed for an Euler error below 0.1 from 16
 to 1.
 
@@ -443,7 +443,7 @@ trigonometric interpolant, optionally with a latent noise term, is
    + \gamma(t)\, z, \qquad \gamma(t) = \sigma\, t (1 - t).
 
 *Implementation:* ``method="trig"`` in
-:func:`~llmkit.flows.systems.matching.matching_targets`, whose velocity target the
+:func:`~generativeaikit.flows.systems.matching.matching_targets`, whose velocity target the
 example checks by finite differences, compared with the linear path on straightness. The
 straightness measure is taken against each method's own path, so it says how
 deterministic the learned field is, not which path is shorter.
@@ -468,8 +468,8 @@ minibatch by optimal transport before computing targets,
 so the conditional paths cross less, the marginal field is straighter, and few-step
 samples improve without a second training round.
 
-*Implementation:* :func:`llmkit.flows.systems.matching.ot_pairing` solves the assignment
-with :func:`~llmkit.flows.utils.linear_assignment` (Hungarian algorithm, checked against
+*Implementation:* :func:`generativeaikit.flows.systems.matching.ot_pairing` solves the assignment
+with :func:`~generativeaikit.flows.utils.linear_assignment` (Hungarian algorithm, checked against
 brute-force permutations), and ``method="otcfm"`` trains on the pairs. At batch 128
 straightness drops from 0.78 to 0.004.
 
@@ -494,7 +494,7 @@ logit-normal,
    \pi(t) = \frac{1}{s\sqrt{2\pi}}\, \frac{1}{t(1 - t)}
    \exp\!\Big(-\frac{(\operatorname{logit} t - m)^2}{2 s^2}\Big).
 
-*Implementation:* :func:`llmkit.flows.systems.matching.sample_times` with
+*Implementation:* :func:`generativeaikit.flows.systems.matching.sample_times` with
 ``"logit_normal"``, passed to ``fit_matching`` as ``times``; the example checks the
 sampler's histogram against the density. On a 2D toy with 600 training steps uniform
 times give the better samples, and the example reports that rather than claiming the

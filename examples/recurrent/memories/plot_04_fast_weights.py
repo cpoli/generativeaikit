@@ -21,10 +21,10 @@ Check the recurrence against an explicit sum, then watch crosstalk set in.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.recurrent.visualizers import plots
+import generativeaikit
+from generativeaikit.recurrent.visualizers import plots
 
-rc = llmkit.recurrent
+rc = generativeaikit.recurrent
 
 # %%
 # The fast weights are a running sum of outer products

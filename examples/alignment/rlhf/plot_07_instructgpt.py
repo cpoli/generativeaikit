@@ -21,9 +21,9 @@ which was "pretrained" on a web-like mixture where a third of the direct answers
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
+import generativeaikit
 
-al = llmkit.alignment
+al = generativeaikit.alignment
 
 test = al.addition_prompts(256, seed=50)
 

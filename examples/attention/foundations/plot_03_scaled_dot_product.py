@@ -20,8 +20,8 @@ to zero. Dividing by :math:`\sqrt{d_k}` keeps the logits at unit scale at every 
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.attention import softmax_saturation
-from llmkit.attention.visualizers import plot_saturation
+from generativeaikit.attention import softmax_saturation
+from generativeaikit.attention.visualizers import plot_saturation
 
 dims = [1, 4, 16, 64, 256, 1024]
 raw = softmax_saturation(dims, n_keys=64, scaled=False, seed=0)

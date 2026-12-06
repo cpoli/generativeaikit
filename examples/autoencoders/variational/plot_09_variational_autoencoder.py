@@ -23,11 +23,11 @@ map of seven-segment digits.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import autoencoders as ae
-from llmkit import neural as nn
-from llmkit.autoencoders.utils.linalg import linear_gaussian_log_likelihood
-from llmkit.autoencoders.visualizers import plot_curves, plot_image_grid, plot_latents
-from llmkit.datasets import digits
+from generativeaikit import autoencoders as ae
+from generativeaikit import neural as nn
+from generativeaikit.autoencoders.utils.linalg import linear_gaussian_log_likelihood
+from generativeaikit.autoencoders.visualizers import plot_curves, plot_image_grid, plot_latents
+from generativeaikit.datasets import digits
 
 # %%
 # The reparameterisation trick

@@ -21,10 +21,10 @@ fit to the ``isoflop`` checkpoint and the target is a loss of 2.3 nats.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.scaling.visualizers import plots
+import generativeaikit
+from generativeaikit.scaling.visualizers import plots
 
-sc = llmkit.scaling
+sc = generativeaikit.scaling
 sweep = sc.checkpoint_sweep()
 fit = sc.fit_chinchilla(sweep.params, sweep.tokens, sweep.loss)
 target = 2.3

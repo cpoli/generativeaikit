@@ -18,10 +18,10 @@ means a good response. Without it the policy finds what the reward model overrat
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.alignment.visualizers import plots
+import generativeaikit
+from generativeaikit.alignment.visualizers import plots
 
-al = llmkit.alignment
+al = generativeaikit.alignment
 
 rm = al.load_reward_model()
 prompts = al.addition_prompts(512, seed=11)

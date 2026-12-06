@@ -21,15 +21,15 @@ Cluster Shakespeare's 1000 most frequent words into 50 classes.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.ngrams.utils import text
-from llmkit.ngrams.visualizers import plots
+import generativeaikit
+from generativeaikit.ngrams.utils import text
+from generativeaikit.ngrams.visualizers import plots
 
-ng = llmkit.ngrams
-words = text.words(llmkit.datasets.shakespeare("train"))
+ng = generativeaikit.ngrams
+words = text.words(generativeaikit.datasets.shakespeare("train"))
 vocab = text.build_vocabulary(words, min_count=2)
 train = vocab.encode(words)
-val = vocab.encode(text.words(llmkit.datasets.shakespeare("val")))
+val = vocab.encode(text.words(generativeaikit.datasets.shakespeare("val")))
 V = len(vocab)
 
 # %%

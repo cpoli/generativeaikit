@@ -21,11 +21,11 @@ log probability under the untempered model.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.decoding.utils import shakespeare_ids, train_char_gpt
-from llmkit.decoding.visualizers import plots
+import generativeaikit
+from generativeaikit.decoding.utils import shakespeare_ids, train_char_gpt
+from generativeaikit.decoding.visualizers import plots
 
-dec = llmkit.decoding
+dec = generativeaikit.decoding
 tok, train, val = shakespeare_ids()
 lm = dec.GPTLM(train_char_gpt(train, tok.vocab_size, 600, seed=0))
 prompt = np.asarray(tok.encode("BRUTUS:\n"))
@@ -61,6 +61,6 @@ plt.show()
 # --------
 # For a distribution with top probability :math:`p_1`, how many tokens of
 # probability :math:`\epsilon` can min-p admit? Check your bound with
-# :func:`~llmkit.decoding.min_p_filter`.
+# :func:`~generativeaikit.decoding.min_p_filter`.
 #
 # A worked solution is in :doc:`/exercises/decoding`.

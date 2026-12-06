@@ -1,4 +1,4 @@
-llmkit.flows
-============
+generativeaikit.flows
+=====================
 
-Gallery examples for :mod:`llmkit.flows`, one per breakthrough on :doc:`/history/flows_breakthroughs`.
+Gallery examples for :mod:`generativeaikit.flows`, one per breakthrough on :doc:`/history/flows_breakthroughs`.

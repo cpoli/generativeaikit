@@ -20,8 +20,8 @@ where :math:`\hat m_t` and :math:`\hat v_t` are built from the loss gradient onl
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets
-from llmkit import neural as nn
+from generativeaikit import datasets
+from generativeaikit import neural as nn
 
 # %%
 # A weight the loss does not use

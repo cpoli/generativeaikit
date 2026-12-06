@@ -21,10 +21,10 @@ flipped with probability 0.2, standing in for an imperfect model's judgement.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.reasoning.visualizers import plots
+import generativeaikit
+from generativeaikit.reasoning.visualizers import plots
 
-R = llmkit.reasoning
+R = generativeaikit.reasoning
 rng = np.random.default_rng(0)
 puzzles = [p for p in rng.integers(1, 14, size=(200, 4)).tolist() if R.solvable(p)][:40]
 print(len(puzzles), "solvable puzzles, e.g.", puzzles[0])

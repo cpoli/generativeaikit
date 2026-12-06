@@ -22,11 +22,11 @@ Here the model is a two-layer transformer on Dyck strings from the ``llada`` che
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.diffusion.visualizers import plots
+import generativeaikit
+from generativeaikit.diffusion.visualizers import plots
 
-df, nn = llmkit.diffusion, llmkit.neural
-data = llmkit.datasets.dyck(2000, 2, 12, seed=1).tokens
+df, nn = generativeaikit.diffusion, generativeaikit.neural
+data = generativeaikit.datasets.dyck(2000, 2, 12, seed=1).tokens
 net = df.TokenDenoiser(5, 4, length=12, d=32, layers=2, heads=4, timed=False, rng=0)
 net.load_state_dict(df.checkpoint_state("llada"))
 logits = df.model_logits(net)

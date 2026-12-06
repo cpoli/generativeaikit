@@ -25,11 +25,11 @@ Measure and remove a gender direction in Shakespeare skip-gram vectors.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tokens.utils.text import word_tokens
+import generativeaikit
+from generativeaikit.tokens.utils.text import word_tokens
 
-tk = llmkit.tokens
-tokens = word_tokens(llmkit.datasets.shakespeare())
+tk = generativeaikit.tokens
+tokens = word_tokens(generativeaikit.datasets.shakespeare())
 vocab = tk.build_vocab(tokens, min_count=5, max_size=3000)
 emb = tk.train_word2vec(tokens, vocab, dim=24, seed=0)
 

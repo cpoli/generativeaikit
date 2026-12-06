@@ -23,8 +23,8 @@ Model two moons quantized to six bits: a distribution over 64 cells.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets, flows
-from llmkit import neural as nn
+from generativeaikit import datasets, flows
+from generativeaikit import neural as nn
 
 x = datasets.moons(2000, seed=0).x
 x = (x - x.mean(0)) / x.std(0)

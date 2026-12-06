@@ -22,14 +22,14 @@ level to start the next, with step :math:`\alpha_i \propto \sigma_i^2`.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.diffusion.visualizers import plots
+import generativeaikit
+from generativeaikit.diffusion.visualizers import plots
 
-df, nn = llmkit.diffusion, llmkit.neural
+df, nn = generativeaikit.diffusion, generativeaikit.neural
 rng = np.random.default_rng(0)
 a = 2 * np.pi * np.arange(8) / 8
 ring = df.GaussianMixture(2 * np.stack([np.cos(a), np.sin(a)], 1), np.ones(8) / 8, 0.2)
-data = llmkit.datasets.gaussian_mixture(20000, k=8, radius=2.0, scale=0.2, seed=0).x
+data = generativeaikit.datasets.gaussian_mixture(20000, k=8, radius=2.0, scale=0.2, seed=0).x
 
 # %%
 # Plain Langevin gets the weights wrong

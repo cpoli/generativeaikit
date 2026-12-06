@@ -13,9 +13,15 @@ past. A global condition :math:`h` (here the tone class) enters every gate:
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import datasets as ds
-from llmkit.multimodal import WaveNet, mu_law_decode, mu_law_encode, receptive_field, train_wavenet
-from llmkit.multimodal.visualizers.plots import plot_curves, plot_waveforms
+from generativeaikit import datasets as ds
+from generativeaikit.multimodal import (
+    WaveNet,
+    mu_law_decode,
+    mu_law_encode,
+    receptive_field,
+    train_wavenet,
+)
+from generativeaikit.multimodal.visualizers.plots import plot_curves, plot_waveforms
 
 sr, levels = 8000, 32
 freqs = np.array([250.0, 500.0, 750.0, 1000.0])

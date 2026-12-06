@@ -24,11 +24,11 @@ import time
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.diffusion.visualizers import plots
+import generativeaikit
+from generativeaikit.diffusion.visualizers import plots
 
-df, nn = llmkit.diffusion, llmkit.neural
-shapes = llmkit.datasets.shapes(512, 16, seed=1)
+df, nn = generativeaikit.diffusion, generativeaikit.neural
+shapes = generativeaikit.datasets.shapes(512, 16, seed=1)
 x, y = shapes.images.transpose(0, 3, 1, 2) * 2 - 1, shapes.shape
 s = df.linear_schedule(200, 1e-4, 0.05)
 dit = df.TinyDiT(3, 16, patch=2, d=48, layers=3, heads=4, n_classes=4, rng=0)

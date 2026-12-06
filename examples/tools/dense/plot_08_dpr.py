@@ -20,11 +20,11 @@ contain. BM25 cannot match a synonym; a dense encoder can learn that it means th
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.tools.utils import shakespeare_passages
-from llmkit.tools.visualizers import plots
+import generativeaikit
+from generativeaikit.tools.utils import shakespeare_passages
+from generativeaikit.tools.visualizers import plots
 
-tl = llmkit.tools
+tl = generativeaikit.tools
 
 
 def bm25_ids(pairs, k):
@@ -76,7 +76,7 @@ assert curves["BM25, replace 0"][0] > curves["DPR, replace 0"][0]
 
 model, pairs = models[1.0]
 words = np.unique(pairs.queries[:1000] - pairs.n_vocab)
-with llmkit.neural.no_grad():
+with generativeaikit.neural.no_grad():
     S = model.score((words + pairs.n_vocab)[:, None], words[:, None]).data
 top1 = (S.argmax(1) == np.arange(len(words))).mean()
 print(

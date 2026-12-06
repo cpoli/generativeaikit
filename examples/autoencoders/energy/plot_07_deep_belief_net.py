@@ -20,8 +20,8 @@ units per layer the bound and the true log-likelihood are exact sums.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit import autoencoders as ae
-from llmkit.autoencoders.visualizers import plot_curves, plot_image_grid
+from generativeaikit import autoencoders as ae
+from generativeaikit.autoencoders.visualizers import plot_curves, plot_image_grid
 
 # %%
 # A tied start makes the bound tight

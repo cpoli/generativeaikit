@@ -28,7 +28,7 @@ more problems: their training data may already contain the test set
 (contamination), and running every benchmark costs thousands of GPU hours
 (tinyBenchmarks).
 
-This chronology traces those ideas through :mod:`llmkit.evaluation`. Each
+This chronology traces those ideas through :mod:`generativeaikit.evaluation`. Each
 entry gives the method and its key equation, and links the code and a
 gallery example that reproduce it. **Several entries need a pretrained
 network that this package does not have, so each uses a stand-in that the
@@ -36,7 +36,7 @@ entry names.** The image metrics run on Gaussian-mixture feature vectors
 passed through a fixed random projection instead of Inception features,
 BERTScore uses word embeddings learned from Shakespeare co-occurrences
 instead of BERT, the language models are character n-grams fitted to
-:func:`llmkit.datasets.shakespeare`, and the LLM judge and the Arena voters
+:func:`generativeaikit.datasets.shakespeare`, and the LLM judge and the Arena voters
 are simulated from known skills, so every fit can be checked against the
 truth.
 
@@ -59,10 +59,10 @@ the character error rate of OCR:
    D_{i-1,j-1} + [r_i \ne h_j]\big), \qquad
    \mathrm{WER} = \frac{S + D + I}{N}.
 
-*Implementation:* :func:`llmkit.evaluation.systems.edit_distance.levenshtein`
+*Implementation:* :func:`generativeaikit.evaluation.systems.edit_distance.levenshtein`
 fills the table and backtraces one optimal alignment, and
-:func:`~llmkit.evaluation.systems.edit_distance.word_error_rate` and
-:func:`~llmkit.evaluation.systems.edit_distance.character_error_rate` pool
+:func:`~generativeaikit.evaluation.systems.edit_distance.word_error_rate` and
+:func:`~generativeaikit.evaluation.systems.edit_distance.character_error_rate` pool
 the counts over a corpus. The example aligns a misheard line of *Julius
 Caesar* and checks the distance against a breadth-first search over edits.
 
@@ -86,11 +86,11 @@ number of equally likely choices at each step:
    \mathrm{PPL} = \exp\Big(-\frac{1}{T}\sum_{t=1}^T \log P(x_t \mid x_{<t})\Big)
    = 2^{\text{bits per token}}.
 
-*Implementation:* :func:`llmkit.evaluation.systems.perplexity.fit_char_ngram`
+*Implementation:* :func:`generativeaikit.evaluation.systems.perplexity.fit_char_ngram`
 fits add-one-smoothed character n-grams,
-:func:`~llmkit.evaluation.systems.perplexity.char_log_probs` scores a text
-and :func:`~llmkit.evaluation.systems.perplexity.perplexity` and
-:func:`~llmkit.evaluation.systems.perplexity.bits_per_character` summarise
+:func:`~generativeaikit.evaluation.systems.perplexity.char_log_probs` scores a text
+and :func:`~generativeaikit.evaluation.systems.perplexity.perplexity` and
+:func:`~generativeaikit.evaluation.systems.perplexity.bits_per_character` summarise
 it. On Shakespeare, training perplexity falls with every order while the
 held-out perplexity is lowest at order 5, about 7.1 per character.
 
@@ -115,9 +115,9 @@ rank LLMs:
    E_A = \frac{1}{1 + 10^{(R_B - R_A)/400}}, \qquad
    R_A \leftarrow R_A + K\,(S_A - E_A).
 
-*Implementation:* :func:`llmkit.evaluation.systems.ratings.elo_ratings` runs
+*Implementation:* :func:`generativeaikit.evaluation.systems.ratings.elo_ratings` runs
 the online update over votes from
-:func:`~llmkit.evaluation.systems.ratings.simulate_votes`, drawn from known
+:func:`~generativeaikit.evaluation.systems.ratings.simulate_votes`, drawn from known
 Bradley–Terry skills. The ratings converge to within about 40 points of
 the skills converted to Elo units, and reshuffling the same votes moves
 them, which is the order dependence that later led Arena to Bradley–Terry.
@@ -142,8 +142,8 @@ and became the standard metric for two decades:
    \mathrm{BLEU} = \mathrm{BP} \cdot \exp\Big(\tfrac14 \sum_{n=1}^4 \log p_n\Big),
    \qquad \mathrm{BP} = \min\big(1, e^{1 - r/c}\big).
 
-*Implementation:* :func:`llmkit.evaluation.systems.overlap.bleu` pools
-:func:`~llmkit.evaluation.systems.overlap.modified_precision` over the
+*Implementation:* :func:`generativeaikit.evaluation.systems.overlap.bleu` pools
+:func:`~generativeaikit.evaluation.systems.overlap.modified_precision` over the
 corpus, with optional add-one smoothing. The example ranks a close
 translation, a reworded one and a truncated one of two Shakespeare lines;
 the truncated one has perfect precision but loses on brevity.
@@ -168,9 +168,9 @@ words in the right order without requiring them to be adjacent:
    P_\mathrm{lcs} = \frac{\mathrm{LCS}(X, Y)}{|Y|}, \quad
    F = \frac{(1 + \beta^2) R P}{R + \beta^2 P}.
 
-*Implementation:* :func:`llmkit.evaluation.systems.overlap.rouge_n` and
-:func:`~llmkit.evaluation.systems.overlap.rouge_l`, with
-:func:`~llmkit.evaluation.systems.overlap.lcs_length` by dynamic
+*Implementation:* :func:`generativeaikit.evaluation.systems.overlap.rouge_n` and
+:func:`~generativeaikit.evaluation.systems.overlap.rouge_l`, with
+:func:`~generativeaikit.evaluation.systems.overlap.lcs_length` by dynamic
 programming. The example checks the LCS against brute force over
 subsequences and shows that shuffling a summary keeps its ROUGE-1 but
 lowers its ROUGE-L.
@@ -194,12 +194,12 @@ average:
 
    \mathrm{IS} = \exp\Big(\mathbb{E}_x\, \mathrm{KL}\big(p(y \mid x) \,\|\, p(y)\big)\Big).
 
-*Implementation:* :func:`llmkit.evaluation.systems.generative.inception_score`
+*Implementation:* :func:`generativeaikit.evaluation.systems.generative.inception_score`
 with split means and standard deviations. **Stand-in:** samples come from
-:func:`~llmkit.evaluation.systems.generative.gaussian_mixture_features`
+:func:`~generativeaikit.evaluation.systems.generative.gaussian_mixture_features`
 and the "Inception" posterior is the exact Bayes posterior over the mixture
 components, from
-:func:`~llmkit.evaluation.systems.generative.class_posteriors`. The score
+:func:`~generativeaikit.evaluation.systems.generative.class_posteriors`. The score
 falls as modes are dropped and as samples are blurred towards the centre.
 
 *References:* T. Salimans, I. Goodfellow, W. Zaremba, V. Cheung, A. Radford
@@ -223,12 +223,12 @@ best, dividing all logits by one temperature fitted on held-out data:
    \mathrm{ECE} = \sum_b \frac{|B_b|}{N}\,\big|\mathrm{acc}(B_b) - \mathrm{conf}(B_b)\big|,
    \qquad T^* = \arg\min_T\; -\sum_i \log \mathrm{softmax}(z_i / T)_{y_i}.
 
-*Implementation:* :func:`llmkit.evaluation.systems.calibration.reliability_diagram`
+*Implementation:* :func:`generativeaikit.evaluation.systems.calibration.reliability_diagram`
 bins the predictions, and
-:func:`~llmkit.evaluation.systems.calibration.fit_temperature` minimises the
+:func:`~generativeaikit.evaluation.systems.calibration.fit_temperature` minimises the
 NLL over :math:`\log T` with the hand-written gradient
-:func:`~llmkit.evaluation.systems.calibration.nll_temperature_gradient`.
-On :func:`~llmkit.evaluation.systems.calibration.synthetic_logits`,
+:func:`~generativeaikit.evaluation.systems.calibration.nll_temperature_gradient`.
+On :func:`~generativeaikit.evaluation.systems.calibration.synthetic_logits`,
 made overconfident by a known factor of 2.5, it recovers :math:`T \approx 2.52`
 and cuts the ECE from 0.26 to 0.02.
 
@@ -251,12 +251,12 @@ and measures the Fréchet (Wasserstein-2) distance between the two:
    \mathrm{FID} = \lVert \mu_r - \mu_g \rVert^2
    + \operatorname{tr}\big(\Sigma_r + \Sigma_g - 2 (\Sigma_r \Sigma_g)^{1/2}\big).
 
-*Implementation:* :func:`llmkit.evaluation.systems.generative.frechet_distance`
+*Implementation:* :func:`generativeaikit.evaluation.systems.generative.frechet_distance`
 takes the matrix square root through a symmetric eigendecomposition, and
-:func:`~llmkit.evaluation.systems.generative.fid` applies it to feature
+:func:`~generativeaikit.evaluation.systems.generative.fid` applies it to feature
 sets. **Stand-in:** the features are Gaussian-mixture points passed through
 a fixed random tanh projection,
-:func:`~llmkit.evaluation.systems.generative.random_projection`, in place
+:func:`~generativeaikit.evaluation.systems.generative.random_projection`, in place
 of Inception-v3. FID grows with added noise and with dropped modes, and
 matches a direct eigenvalue computation.
 
@@ -283,10 +283,10 @@ precision–recall pairs between the two histograms:
 
 summarised by :math:`F_8` (recall) and :math:`F_{1/8}` (precision).
 
-*Implementation:* :func:`llmkit.evaluation.systems.divergence.quantize`
+*Implementation:* :func:`generativeaikit.evaluation.systems.divergence.quantize`
 clusters the pooled features with k-means,
-:func:`~llmkit.evaluation.systems.divergence.prd_curve` traces the curve and
-:func:`~llmkit.evaluation.systems.divergence.prd_scores` averages it over
+:func:`~generativeaikit.evaluation.systems.divergence.prd_curve` traces the curve and
+:func:`~generativeaikit.evaluation.systems.divergence.prd_scores` averages it over
 several clusterings. A generator that drops three of six modes keeps its
 precision (:math:`F_{1/8} = 0.98`) but loses recall (:math:`F_8 = 0.50`);
 one that invents three modes does the opposite.
@@ -311,11 +311,11 @@ of contextual BERT embeddings, and the reverse gives recall:
    R = \frac{1}{|x|}\sum_{x_i \in x} \max_{\hat x_j \in \hat x} \mathbf{x}_i^\top \hat{\mathbf{x}}_j,
    \qquad P = \frac{1}{|\hat x|}\sum_{\hat x_j} \max_{x_i} \mathbf{x}_i^\top \hat{\mathbf{x}}_j.
 
-*Implementation:* :func:`llmkit.evaluation.systems.bertscore.bertscore`,
+*Implementation:* :func:`generativeaikit.evaluation.systems.bertscore.bertscore`,
 with optional IDF weights from
-:func:`~llmkit.evaluation.systems.bertscore.idf_weights`. **Stand-in:** the
+:func:`~generativeaikit.evaluation.systems.bertscore.idf_weights`. **Stand-in:** the
 embeddings come from
-:func:`~llmkit.evaluation.systems.bertscore.cooccurrence_embeddings`, an
+:func:`~generativeaikit.evaluation.systems.bertscore.cooccurrence_embeddings`, an
 SVD of the positive PMI matrix of Shakespeare word co-occurrences, with
 optional mixing of neighbouring tokens for context. "The lord is dead"
 scores 0.86 against "the king is dead", and an unrelated line 0.48.
@@ -342,12 +342,12 @@ or by the option's unconditional probability:
    \frac{\log P(c_i \mid q)}{|c_i|}, \quad
    \log \frac{P(c_i \mid q)}{P(c_i)}.
 
-*Implementation:* :func:`llmkit.evaluation.systems.multiple_choice.score_choices`
+*Implementation:* :func:`generativeaikit.evaluation.systems.multiple_choice.score_choices`
 implements the three rules and
-:func:`~llmkit.evaluation.systems.multiple_choice.evaluate_multiple_choice`
+:func:`~generativeaikit.evaluation.systems.multiple_choice.evaluate_multiple_choice`
 reports accuracy with its binomial standard error. **Stand-in:** the
 questions are Shakespeare cloze items from
-:func:`~llmkit.evaluation.systems.multiple_choice.cloze_questions`, where
+:func:`~generativeaikit.evaluation.systems.multiple_choice.cloze_questions`, where
 the distractors are other continuations of different lengths, and the model
 is a character 5-gram. Accuracy is 0.49 by sum, 0.60 by mean and 0.88 by
 PMI.
@@ -373,11 +373,11 @@ sample:
 
    \widehat{\text{pass@}k} = 1 - \binom{n - c}{k} \Big/ \binom{n}{k}.
 
-*Implementation:* :func:`llmkit.evaluation.systems.pass_at_k.pass_at_k`
+*Implementation:* :func:`generativeaikit.evaluation.systems.pass_at_k.pass_at_k`
 uses the numerically stable product form,
-:func:`~llmkit.evaluation.systems.pass_at_k.pass_at_k_enumerated` counts the
+:func:`~generativeaikit.evaluation.systems.pass_at_k.pass_at_k_enumerated` counts the
 subsets directly, and
-:func:`~llmkit.evaluation.systems.pass_at_k.simulate_pass_at_k` compares
+:func:`~generativeaikit.evaluation.systems.pass_at_k.simulate_pass_at_k` compares
 both estimators with the truth over simulated problems. The example checks
 the formula against brute-force enumeration.
 
@@ -402,9 +402,9 @@ the area under the curve:
    \mathcal{C} = \Big\{\big(e^{-c\,\mathrm{KL}(Q \| R_\lambda)},\,
    e^{-c\,\mathrm{KL}(P \| R_\lambda)}\big)\Big\}.
 
-*Implementation:* :func:`llmkit.evaluation.systems.divergence.mauve` with
-:func:`~llmkit.evaluation.systems.divergence.kl_divergence`, on histograms
-from :func:`~llmkit.evaluation.systems.divergence.quantize`. **Stand-in:**
+*Implementation:* :func:`generativeaikit.evaluation.systems.divergence.mauve` with
+:func:`~generativeaikit.evaluation.systems.divergence.kl_divergence`, on histograms
+from :func:`~generativeaikit.evaluation.systems.divergence.quantize`. **Stand-in:**
 the "text" is again Gaussian-mixture features through a random projection.
 A model that puts more and more of its mass on one mode, a stand-in for
 repetitive text, falls from 1.00 to 0.05.
@@ -432,14 +432,14 @@ twice, with the order swapped, and to call an inconsistent pair a tie.
    \text{debiased} = \tfrac12\big(\mathbb{1}[A \succ B \mid AB] + \mathbb{1}[A \succ B \mid BA]\big).
 
 *Implementation:* **Stand-in:** the judge is the logistic model above, from
-:func:`llmkit.evaluation.systems.judge.judge_pairs`, not an LLM.
-:func:`~llmkit.evaluation.systems.judge.position_consistency`,
-:func:`~llmkit.evaluation.systems.judge.first_position_rate` and
-:func:`~llmkit.evaluation.systems.judge.debiased_preference` measure and
+:func:`generativeaikit.evaluation.systems.judge.judge_pairs`, not an LLM.
+:func:`~generativeaikit.evaluation.systems.judge.position_consistency`,
+:func:`~generativeaikit.evaluation.systems.judge.first_position_rate` and
+:func:`~generativeaikit.evaluation.systems.judge.debiased_preference` measure and
 remove the bias, and
-:func:`~llmkit.evaluation.systems.judge.fit_position_bias` recovers
+:func:`~generativeaikit.evaluation.systems.judge.fit_position_bias` recovers
 :math:`b` by Newton's method with the hand-written
-:func:`~llmkit.evaluation.systems.judge.position_bias_gradient`. With
+:func:`~generativeaikit.evaluation.systems.judge.position_bias_gradient`. With
 :math:`b = 2` the single-order verdict agrees with the true quality 62% of
 the time and the swapped verdict, ties dropped, 87%.
 
@@ -466,9 +466,9 @@ not:
    \text{Min-}K\%(x) = \frac{1}{|S_k|} \sum_{x_t \in S_k} \log P(x_t \mid x_{<t}),
    \qquad S_k = \text{the } k\% \text{ lowest-probability tokens}.
 
-*Implementation:* :func:`llmkit.evaluation.systems.contamination.min_k_prob`
-and :func:`~llmkit.evaluation.systems.contamination.membership_scores`, with
-:func:`~llmkit.evaluation.systems.contamination.auroc` by the rank
+*Implementation:* :func:`generativeaikit.evaluation.systems.contamination.min_k_prob`
+and :func:`~generativeaikit.evaluation.systems.contamination.membership_scores`, with
+:func:`~generativeaikit.evaluation.systems.contamination.auroc` by the rank
 statistic. **Stand-in:** the "pretrained model" is a character 4-gram fitted
 on 80% of 32-character Shakespeare passages, and the other 20% are the
 unseen set. Min-K% at :math:`k = 0.1` reaches an AUROC of 0.75, against
@@ -496,10 +496,10 @@ confidence intervals:
    P(i \succ j) = \sigma(s_i - s_j), \qquad
    \hat s = \arg\max_s \sum_t \log \sigma\big(\pm(s_{a_t} - s_{b_t})\big).
 
-*Implementation:* :func:`llmkit.evaluation.systems.ratings.bradley_terry`
+*Implementation:* :func:`generativeaikit.evaluation.systems.ratings.bradley_terry`
 uses Hunter's minorise–maximise iteration, checked against the hand-written
-:func:`~llmkit.evaluation.systems.ratings.bt_gradient`, and
-:func:`~llmkit.evaluation.systems.ratings.bootstrap_bradley_terry` refits on
+:func:`~generativeaikit.evaluation.systems.ratings.bt_gradient`, and
+:func:`~generativeaikit.evaluation.systems.ratings.bootstrap_bradley_terry` refits on
 resampled votes. **Stand-in:** the votes are simulated from eight known
 skills; the fit recovers them to within 0.15.
 
@@ -527,11 +527,11 @@ results:
    \hat{\mathrm{acc}}_\text{p-IRT} = \frac{1}{N}\Big(\sum_{i \in A} y_i
    + \sum_{i \notin A} \sigma\big(a_i(\hat\theta - b_i)\big)\Big).
 
-*Implementation:* :func:`llmkit.evaluation.systems.irt.fit_irt` fits the
+*Implementation:* :func:`generativeaikit.evaluation.systems.irt.fit_irt` fits the
 2PL model by Adam with the hand-written gradients of
-:func:`~llmkit.evaluation.systems.irt.irt_loss_and_gradients`,
-:func:`~llmkit.evaluation.systems.irt.select_anchor_items` picks the
-medoids, and :func:`~llmkit.evaluation.systems.irt.tiny_benchmark_estimate`
+:func:`~generativeaikit.evaluation.systems.irt.irt_loss_and_gradients`,
+:func:`~generativeaikit.evaluation.systems.irt.select_anchor_items` picks the
+medoids, and :func:`~generativeaikit.evaluation.systems.irt.tiny_benchmark_estimate`
 gives the anchor and p-IRT estimates. **Stand-in:** the benchmark is
 simulated from the 2PL model, 300 items and 60 models. With 20 items the
 p-IRT estimate is off by 0.063 on average, against 0.095 for a random

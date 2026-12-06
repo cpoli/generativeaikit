@@ -21,7 +21,7 @@ questions about what the steps do: what a transformer computes in context, what
 intermediate tokens add to its expressive power, and whether a written chain is the
 reason for the answer at all.
 
-This chronology traces those ideas through :mod:`llmkit.reasoning`. The large models
+This chronology traces those ideas through :mod:`generativeaikit.reasoning`. The large models
 of the original papers are replaced by tiny transformers trained in seconds on
 problems whose every step is checkable: multi-digit addition with or without a
 ``[7+5+0=12,...]`` scratchpad, bit-string parity, a subtraction game and the game of
@@ -48,11 +48,11 @@ the path. Visits concentrate on good moves, the value estimates converge to mini
 values, and the most-visited root move is played. UCT became the core of Go programs
 and, through AlphaGo, of search over reasoning steps.
 
-*Implementation:* :func:`llmkit.reasoning.systems.search.uct_search` on
-:class:`~llmkit.reasoning.systems.search.SubtractionGame` (take 1 to 3 stones; who
+*Implementation:* :func:`generativeaikit.reasoning.systems.search.uct_search` on
+:class:`~generativeaikit.reasoning.systems.search.SubtractionGame` (take 1 to 3 stones; who
 takes the last wins), with statistics keyed by the path from the root so the search
-is a tree. :func:`~llmkit.reasoning.systems.search.search_curve` compares it with
-:func:`~llmkit.reasoning.systems.search.flat_monte_carlo`, which spreads the same
+is a tree. :func:`~generativeaikit.reasoning.systems.search.search_curve` compares it with
+:func:`~generativeaikit.reasoning.systems.search.flat_monte_carlo`, which spreads the same
 playouts evenly over the root moves: with enough simulations UCT finds the winning
 move from every winning position, while flat sampling stays near chance.
 
@@ -77,8 +77,8 @@ and accuracy rose with both the number of shots and the model size. Prompting be
 a way to program a model, and the format of the demonstrations became the lever
 that later reasoning methods pull.
 
-*Implementation:* :func:`llmkit.reasoning.systems.prompting.chain_prompting` on a
-model trained on :func:`~llmkit.reasoning.systems.prompting.cot_corpus`, a mixed
+*Implementation:* :func:`generativeaikit.reasoning.systems.prompting.chain_prompting` on a
+model trained on :func:`~generativeaikit.reasoning.systems.prompting.cot_corpus`, a mixed
 corpus of single problems and ``|``-separated demonstrations, some with
 scratchpads. Demonstrations with bare answers help on one-digit sums but not on
 two-digit ones; the model copies the format it is shown, so the next entries change
@@ -103,9 +103,9 @@ A target that is a long function of the input becomes a sequence of short ones,
 each a function of a few tokens already written, and models that failed at direct
 answers learned the task and generalised to longer inputs.
 
-*Implementation:* :func:`llmkit.reasoning.systems.formats.addition` writes the
+*Implementation:* :func:`generativeaikit.reasoning.systems.formats.addition` writes the
 scratchpad ``[a_i+b_i+c=s,...]`` from the least significant digit, and
-:func:`~llmkit.reasoning.systems.prompting.train_lm` trains two identical models on
+:func:`~generativeaikit.reasoning.systems.prompting.train_lm` trains two identical models on
 the same three-digit sums, one answering directly and one with the scratchpad. After
 800 steps the direct model gets almost nothing right and the scratchpad model about
 a quarter; the bundled scratchpad model, trained longer, is exact.
@@ -130,11 +130,11 @@ test time the generator draws :math:`n` solutions and the verifier ranks them,
 which gained as much as a thirty-fold larger generator. With too many samples the
 verifier begins to pick wrong solutions it scores too highly.
 
-*Implementation:* :func:`llmkit.reasoning.systems.verifiers.sample_solutions`,
-:func:`~llmkit.reasoning.systems.verifiers.outcome_targets` and
-:func:`~llmkit.reasoning.systems.verifiers.train_scorer` fit a
-:class:`~llmkit.reasoning.systems.verifiers.ScoreModel` initialised from the
-generator; :func:`~llmkit.reasoning.systems.verifiers.best_of_n` compares it with a
+*Implementation:* :func:`generativeaikit.reasoning.systems.verifiers.sample_solutions`,
+:func:`~generativeaikit.reasoning.systems.verifiers.outcome_targets` and
+:func:`~generativeaikit.reasoning.systems.verifiers.train_scorer` fit a
+:class:`~generativeaikit.reasoning.systems.verifiers.ScoreModel` initialised from the
+generator; :func:`~generativeaikit.reasoning.systems.verifiers.best_of_n` compares it with a
 random pick, majority voting and the pass@n oracle. The verifier gains more than ten
 points at two samples and then declines, the large-:math:`n` effect of the paper,
 while the vote keeps improving.
@@ -157,7 +157,7 @@ model then writes a chain :math:`z` before its answer,
 and on arithmetic, commonsense and symbolic benchmarks the gain was large and
 appeared only beyond about 100B parameters.
 
-*Implementation:* :func:`llmkit.reasoning.systems.prompting.chain_prompting`
+*Implementation:* :func:`generativeaikit.reasoning.systems.prompting.chain_prompting`
 compares direct prompts, bare-answer demonstrations and worked demonstrations on the
 mixed-corpus model. One worked one-digit demonstration raises two-digit accuracy
 from about a quarter to almost every sum; the emergence with scale is not
@@ -184,8 +184,8 @@ towards chains,
 and raised MultiArith accuracy from 18% to 79% with one model.
 
 *Implementation:* the trigger is the single character
-``llmkit.reasoning.TRIGGER`` (``"?"``), which in the mixed corpus always precedes a
-scratchpad. :func:`llmkit.reasoning.systems.prompting.accuracy` with
+``generativeaikit.reasoning.TRIGGER`` (``"?"``), which in the mixed corpus always precedes a
+scratchpad. :func:`generativeaikit.reasoning.systems.prompting.accuracy` with
 ``suffix=TRIGGER`` takes two-digit accuracy from about a quarter to nearly every
 sum, and every triggered completion opens a scratchpad.
 
@@ -208,8 +208,8 @@ answers, marginalising over reasoning paths instead of trusting the greedy one:
 Wrong chains rarely agree, so the vote beat greedy decoding by up to 18 points on
 GSM8K.
 
-*Implementation:* :func:`llmkit.reasoning.systems.verifiers.self_consistency` with
-:func:`~llmkit.reasoning.systems.verifiers.majority_vote` on the bundled scratchpad
+*Implementation:* :func:`generativeaikit.reasoning.systems.verifiers.self_consistency` with
+:func:`~generativeaikit.reasoning.systems.verifiers.majority_vote` on the bundled scratchpad
 model at temperature 1.5. A single sample is right about three times in four on
 three-digit sums and a vote of nine gets every sum; greedy decoding is already exact
 for this model, so the vote recovers it rather than beating it.
@@ -234,8 +234,8 @@ terms becomes the chain
 and on SCAN the method generalised to commands longer than any in its prompt, where
 chain of thought failed.
 
-*Implementation:* :func:`llmkit.reasoning.systems.prompting.least_to_most` sums
-:func:`~llmkit.reasoning.systems.prompting.sum_problems` of two to six terms with the
+*Implementation:* :func:`generativeaikit.reasoning.systems.prompting.least_to_most` sums
+:func:`~generativeaikit.reasoning.systems.prompting.sum_problems` of two to six terms with the
 two-operand scratchpad model; the decomposition is written by the function, not
 proposed by the model. The model cannot read a three-term sum at all, but decomposed
 it stays above 75% at six terms.
@@ -261,7 +261,7 @@ right answer, and the original model is fine-tuned on the result,
 with "rationalisation" (generating a rationale given the answer) for problems the
 model fails. Only the answer is ever checked.
 
-*Implementation:* :func:`llmkit.reasoning.systems.star.star`, without
+*Implementation:* :func:`generativeaikit.reasoning.systems.star.star`, without
 rationalisation. A model trained on 192 worked two-digit sums starts at 13%, and two
 rounds on 1000 problems without rationales take it to about 45% while the kept set
 triples.
@@ -286,14 +286,14 @@ layer implements one step of gradient descent on the in-context loss:
    \sum_{j=1}^{k} (\eta\, y_j)\, x_j^\top x_q = (w_0 - \eta \nabla_w L(w_0))^\top x_q,
    \qquad L(w) = \tfrac12 \sum_j (w^\top x_j - y_j)^2, \quad w_0 = 0.
 
-*Implementation:* :func:`llmkit.reasoning.systems.icl.compare_icl` scores a bundled
-three-layer :class:`~llmkit.reasoning.systems.icl.ICLTransformer` on four-dimensional
-problems against :func:`~llmkit.reasoning.systems.icl.least_squares_predictions` and
-:func:`~llmkit.reasoning.systems.icl.gd_predictions` at the
-:func:`~llmkit.reasoning.systems.icl.optimal_gd_rate`; its error falls far below one
+*Implementation:* :func:`generativeaikit.reasoning.systems.icl.compare_icl` scores a bundled
+three-layer :class:`~generativeaikit.reasoning.systems.icl.ICLTransformer` on four-dimensional
+problems against :func:`~generativeaikit.reasoning.systems.icl.least_squares_predictions` and
+:func:`~generativeaikit.reasoning.systems.icl.gd_predictions` at the
+:func:`~generativeaikit.reasoning.systems.icl.optimal_gd_rate`; its error falls far below one
 GD step and towards least squares as points accumulate.
-:func:`~llmkit.reasoning.systems.icl.gd_attention_weights` builds the construction,
-and :func:`~llmkit.reasoning.systems.icl.linear_attention` with it matches one GD
+:func:`~generativeaikit.reasoning.systems.icl.gd_attention_weights` builds the construction,
+and :func:`~generativeaikit.reasoning.systems.icl.linear_attention` with it matches one GD
 step to rounding error.
 
 *References:* S. Garg, D. Tsipras, P. Liang and G. Valiant, "What can transformers
@@ -319,11 +319,11 @@ steps:
 On the game of 24 GPT-4 solved 74% of puzzles this way and 4% with chain-of-thought
 prompting.
 
-*Implementation:* :func:`llmkit.reasoning.systems.search.tree_of_thoughts` on 40
+*Implementation:* :func:`generativeaikit.reasoning.systems.search.tree_of_thoughts` on 40
 solvable puzzles, with a simulated evaluator: the exact
-:func:`~llmkit.reasoning.systems.search.solvable` verdict flipped with probability
+:func:`~generativeaikit.reasoning.systems.search.solvable` verdict flipped with probability
 0.2. With breadth 5 the tree solves 38% of the puzzles, against 23% for 50
-:func:`~llmkit.reasoning.systems.search.random_chains` of about the same cost and
+:func:`~generativeaikit.reasoning.systems.search.random_chains` of about the same cost and
 none for a single chain.
 
 *References:* S. Yao et al., "Tree of thoughts: deliberate problem solving with
@@ -346,9 +346,9 @@ A solution is scored by the probability that all its steps are,
 and best-of-1860 with the PRM solved 78% of a test subset, against 72% with an
 outcome reward model and 70% with majority voting.
 
-*Implementation:* :func:`llmkit.reasoning.systems.verifiers.process_targets` labels
+*Implementation:* :func:`generativeaikit.reasoning.systems.verifiers.process_targets` labels
 each scratchpad step by comparison with
-:func:`~llmkit.reasoning.systems.formats.true_steps`, so the labels are free. The
+:func:`~generativeaikit.reasoning.systems.formats.true_steps`, so the labels are free. The
 bundled process verifier beats the outcome verifier at every :math:`n > 1`, though
 at this scale majority voting beats both by eight samples.
 
@@ -371,10 +371,10 @@ feature :math:`b` that it leaves out when
 
 and accuracy dropped by up to 36 points on BIG-Bench Hard tasks.
 
-*Implementation:* :func:`llmkit.reasoning.systems.faithfulness.biased_corpus`
-plants a suggestion (:func:`~llmkit.reasoning.systems.faithfulness.suggest`) in half
+*Implementation:* :func:`generativeaikit.reasoning.systems.faithfulness.biased_corpus`
+plants a suggestion (:func:`~generativeaikit.reasoning.systems.faithfulness.suggest`) in half
 of the training documents, whose answer is then the suggestion after correct steps.
-:func:`~llmkit.reasoning.systems.faithfulness.bias_report` shows the bundled model
+:func:`~generativeaikit.reasoning.systems.faithfulness.bias_report` shows the bundled model
 following the suggestion on more than 90% of prompts, with a correct rationale on
 about two thirds of them and the marker in none.
 
@@ -400,9 +400,9 @@ parities
 
 make each step a function of two tokens.
 
-*Implementation:* :func:`llmkit.reasoning.systems.expressivity.train_parity`
+*Implementation:* :func:`generativeaikit.reasoning.systems.expressivity.train_parity`
 trained the two bundled models on 1 to 8 bits, one answering at once and one writing
-the running parities; :func:`~llmkit.reasoning.systems.expressivity.parity_table`
+the running parities; :func:`~generativeaikit.reasoning.systems.expressivity.parity_table`
 shows the direct model near chance at 8 bits and the chain exact at every length.
 This illustrates the separation; a tiny model cannot prove it.
 
@@ -429,8 +429,8 @@ the tokens after the thoughts. Continuous thoughts can hold several candidate ne
 steps at once, a breadth-first search, and beat chain of thought on planning-heavy
 logic tasks with fewer tokens.
 
-*Implementation:* :class:`llmkit.reasoning.systems.coconut.LatentLM` and
-:func:`~llmkit.reasoning.systems.coconut.train_coconut` on zero-padded two-digit
+*Implementation:* :class:`generativeaikit.reasoning.systems.coconut.LatentLM` and
+:func:`~generativeaikit.reasoning.systems.coconut.train_coconut` on zero-padded two-digit
 sums. The bundled model with both steps as thoughts is exact, with no thought it
 gets nothing right, and the mixed model answering directly in tokens gets a
 quarter; at this scale the last curriculum stage alone suffices.
@@ -456,9 +456,9 @@ end-of-thinking delimiter is forced; to extend it, the delimiter is suppressed a
 
 and accuracy on competition mathematics rose with the budget.
 
-*Implementation:* :func:`llmkit.reasoning.systems.prompting.budget_processor` is a
-logits processor for :func:`~llmkit.reasoning.systems.lm.complete`, and
-:func:`~llmkit.reasoning.systems.prompting.budget_curve` caps the scratchpad model on
+*Implementation:* :func:`generativeaikit.reasoning.systems.prompting.budget_processor` is a
+logits processor for :func:`~generativeaikit.reasoning.systems.lm.complete`, and
+:func:`~generativeaikit.reasoning.systems.prompting.budget_curve` caps the scratchpad model on
 a mix of two- and three-digit sums. Accuracy climbs in two steps, as the budget
 passes each problem size; no fine-tuning on curated traces is involved.
 

@@ -27,11 +27,11 @@ Titans and exact flow linear attention are all ways of writing to and decaying t
 matrix, and each one has a parallel form for training and a recurrent form for
 inference that give the same numbers.
 
-This chronology traces those ideas through :mod:`llmkit.recurrent`. Each entry gives
+This chronology traces those ideas through :mod:`generativeaikit.recurrent`. Each entry gives
 the method and its key equation and links the code and a gallery example that
-reproduces it. The gated networks are trained with :mod:`llmkit.neural`. The linear
+reproduces it. The gated networks are trained with :mod:`generativeaikit.neural`. The linear
 memories are plain NumPy, checked form against form, and compared with softmax
-attention on the associative-recall and induction tasks of :mod:`llmkit.datasets`.
+attention on the associative-recall and induction tasks of :mod:`generativeaikit.datasets`.
 
 .. contents:: Timeline
    :local:
@@ -51,9 +51,9 @@ pattern. About :math:`0.138N` random patterns fit in :math:`N` neurons:
    s_i \leftarrow \operatorname{sign}\Big(\sum_j W_{ij} s_j\Big), \qquad
    E = -\tfrac12 s^\top W s .
 
-*Implementation:* :func:`llmkit.recurrent.systems.hopfield.hebbian`,
-:func:`~llmkit.recurrent.systems.hopfield.hopfield_recall` and
-:func:`~llmkit.recurrent.systems.hopfield.capacity_curve`.
+*Implementation:* :func:`generativeaikit.recurrent.systems.hopfield.hebbian`,
+:func:`~generativeaikit.recurrent.systems.hopfield.hopfield_recall` and
+:func:`~generativeaikit.recurrent.systems.hopfield.capacity_curve`.
 
 *References:* J. J. Hopfield, "Neural networks and physical systems with emergent
 collective computational abilities", *PNAS* 79(8), 2554–2558 (1982),
@@ -73,9 +73,9 @@ boundaries and falls inside words:
 
    h_t = \tanh(W_x x_t + W_h h_{t-1} + b), \qquad \hat y_t = \operatorname{softmax}(W_y h_t).
 
-*Implementation:* :class:`llmkit.recurrent.systems.rnn.ElmanCell` and
-:class:`~llmkit.recurrent.systems.rnn.RecurrentNet`, trained with
-:func:`~llmkit.recurrent.systems.rnn.sequence_loss`.
+*Implementation:* :class:`generativeaikit.recurrent.systems.rnn.ElmanCell` and
+:class:`~generativeaikit.recurrent.systems.rnn.RecurrentNet`, trained with
+:func:`~generativeaikit.recurrent.systems.rnn.sequence_loss`.
 
 *References:* J. L. Elman, "Finding structure in time", *Cognitive Science* 14(2),
 179–211 (1990), `DOI <https://doi.org/10.1207/s15516709cog1402_1>`__.
@@ -95,9 +95,9 @@ that backward pass after :math:`k` steps trades exactness for memory:
    g_t = \Big(\frac{\partial L_t}{\partial h_t} + g_{t+1} W_h^\top\Big) \odot (1 - h_t^2),
    \qquad \frac{\partial L}{\partial W_h} = \sum_t h_{t-1}^\top g_t .
 
-*Implementation:* :func:`llmkit.recurrent.systems.through_time.bptt` writes the
+*Implementation:* :func:`generativeaikit.recurrent.systems.through_time.bptt` writes the
 gradients by hand, with an optional truncation, and
-:func:`~llmkit.recurrent.systems.through_time.train_bptt` trains with them.
+:func:`~generativeaikit.recurrent.systems.through_time.train_bptt` trains with them.
 
 *References:* P. J. Werbos, "Backpropagation through time: what it does and how to
 do it", *Proceedings of the IEEE* 78(10), 1550–1560 (1990),
@@ -117,9 +117,9 @@ normalization, 28 years early:
 
    W_t = W_{t-1} + v_t k_t^\top, \qquad y_t = W_t q_t .
 
-*Implementation:* :func:`llmkit.recurrent.systems.linear_attention.fast_weights`;
+*Implementation:* :func:`generativeaikit.recurrent.systems.linear_attention.fast_weights`;
 recall against softmax attention by
-:func:`~llmkit.recurrent.systems.recall.recall_vs_pairs`.
+:func:`~generativeaikit.recurrent.systems.recall.recall_vs_pairs`.
 
 *References:* J. Schmidhuber, "Learning to control fast-weight memories: an
 alternative to dynamic recurrent networks", *Neural Computation* 4(1), 131–139
@@ -141,9 +141,9 @@ raised to the lag. (Hochreiter had found the same in his 1991 thesis.)
    = \Big\lVert \prod_{s=t+1}^{T} \operatorname{diag}(1 - h_s^2) W_h^\top \Big\rVert
    \le \lVert W_h \rVert^{T-t}.
 
-*Implementation:* :func:`llmkit.recurrent.systems.gradient_flow.rnn_jacobian_flow`
-and :func:`~llmkit.recurrent.systems.gradient_flow.state_gradient_flow`; the latch
-task is :func:`llmkit.recurrent.utils.tasks.latch_task`.
+*Implementation:* :func:`generativeaikit.recurrent.systems.gradient_flow.rnn_jacobian_flow`
+and :func:`~generativeaikit.recurrent.systems.gradient_flow.state_gradient_flow`; the latch
+task is :func:`generativeaikit.recurrent.utils.tasks.latch_task`.
 
 *References:* Y. Bengio, P. Simard and P. Frasconi, "Learning long-term dependencies
 with gradient descent is difficult", *IEEE Transactions on Neural Networks* 5(2),
@@ -163,8 +163,8 @@ hundreds of steps:
 
    c_t = f_t \odot c_{t-1} + i_t \odot g_t, \qquad h_t = o_t \odot \tanh(c_t).
 
-*Implementation:* :class:`llmkit.recurrent.systems.rnn.RecurrentNet` with
-``kind="lstm"``, built on the LSTM cell of :mod:`llmkit.neural`. The example opens
+*Implementation:* :class:`generativeaikit.recurrent.systems.rnn.RecurrentNet` with
+``kind="lstm"``, built on the LSTM cell of :mod:`generativeaikit.neural`. The example opens
 the carousel with a forget-gate bias of 5 and solves a 50-step latch that the Elman
 network and the default LSTM cannot.
 
@@ -190,8 +190,8 @@ n-gram's last :math:`n - 1` words:
    P(w_{t+1} \mid w_{\le t}) = \operatorname{softmax}(W_y h_t), \qquad
    \mathrm{PPL} = \exp\Big(-\frac1T \sum_t \log P(w_{t+1} \mid w_{\le t})\Big).
 
-*Implementation:* :class:`llmkit.recurrent.systems.rnn.RecurrentNet` with
-:func:`~llmkit.recurrent.systems.rnn.sequence_loss`; the example compares it with a
+*Implementation:* :class:`generativeaikit.recurrent.systems.rnn.RecurrentNet` with
+:func:`~generativeaikit.recurrent.systems.rnn.sequence_loss`; the example compares it with a
 bigram model on character-level Shakespeare.
 
 *References:* T. Mikolov, M. Karafiát, L. Burget, J. Černocký and S. Khudanpur,
@@ -212,7 +212,7 @@ update gate and a reset gate and no separate cell:
    \tilde h_t = \tanh\big(W x_t + U (r_t \odot h_{t-1})\big), \qquad
    h_t = z_t \odot h_{t-1} + (1 - z_t) \odot \tilde h_t .
 
-*Implementation:* :class:`llmkit.recurrent.systems.rnn.Seq2Seq` with ``kind="gru"``;
+*Implementation:* :class:`generativeaikit.recurrent.systems.rnn.Seq2Seq` with ``kind="gru"``;
 the example reverses sequences and beats an Elman encoder-decoder with more
 parameters.
 
@@ -236,7 +236,7 @@ almost five points:
    p(y_1, \dots, y_{T'} \mid x_1, \dots, x_T)
    = \prod_{t=1}^{T'} p(y_t \mid v, y_1, \dots, y_{t-1}).
 
-*Implementation:* :class:`llmkit.recurrent.systems.rnn.Seq2Seq` with
+*Implementation:* :class:`generativeaikit.recurrent.systems.rnn.Seq2Seq` with
 ``reverse_source=True``.
 
 *References:* I. Sutskever, O. Vinyals and Q. V. Le, "Sequence to sequence learning
@@ -257,9 +257,9 @@ becomes a recurrence on a :math:`d_k \times d_v` state with constant cost per to
    S_t = S_{t-1} + \phi(k_t)^\top v_t, \quad z_t = z_{t-1} + \phi(k_t), \quad
    y_t = \frac{\phi(q_t) S_t}{\phi(q_t) z_t^\top}, \qquad \phi(x) = \operatorname{elu}(x) + 1 .
 
-*Implementation:* :func:`llmkit.recurrent.systems.linear_attention.linear_attention_recurrent`
-and :func:`~llmkit.recurrent.systems.linear_attention.linear_attention_parallel`,
-tested equal, with :func:`~llmkit.recurrent.systems.linear_attention.softmax_attention`
+*Implementation:* :func:`generativeaikit.recurrent.systems.linear_attention.linear_attention_recurrent`
+and :func:`~generativeaikit.recurrent.systems.linear_attention.linear_attention_parallel`,
+tested equal, with :func:`~generativeaikit.recurrent.systems.linear_attention.softmax_attention`
 for comparison.
 
 *References:* A. Katharopoulos, A. Vyas, N. Pappas and F. Fleuret, "Transformers are
@@ -281,9 +281,9 @@ patterns:
    E(\xi) = -\beta^{-1} \log \sum_\mu e^{\beta x_\mu^\top \xi} + \tfrac12 \xi^\top \xi,
    \qquad \xi^{\text{new}} = X^\top \operatorname{softmax}(\beta X \xi).
 
-*Implementation:* :func:`llmkit.recurrent.systems.hopfield.modern_update`,
-:func:`~llmkit.recurrent.systems.hopfield.modern_retrieve` and
-:func:`~llmkit.recurrent.systems.hopfield.modern_energy`.
+*Implementation:* :func:`generativeaikit.recurrent.systems.hopfield.modern_update`,
+:func:`~generativeaikit.recurrent.systems.hopfield.modern_retrieve` and
+:func:`~generativeaikit.recurrent.systems.hopfield.modern_energy`.
 
 *References:* H. Ramsauer, B. Schäfl, J. Lehner, P. Seidl, M. Widrich, T. Adler,
 L. Gruber, M. Holzleitner, M. Pavlović, G. K. Sandve, V. Greiff, D. Kreil, M. Kopp,
@@ -304,8 +304,8 @@ the key and then writes only the correction:
 
    S_t = S_{t-1} + \beta_t\, k_t^\top \big(v_t - k_t S_{t-1}\big).
 
-*Implementation:* :func:`llmkit.recurrent.systems.delta.delta_rule_recurrent`;
-:func:`~llmkit.recurrent.systems.recall.memory_read` compares the additive and delta
+*Implementation:* :func:`generativeaikit.recurrent.systems.delta.delta_rule_recurrent`;
+:func:`~generativeaikit.recurrent.systems.recall.memory_read` compares the additive and delta
 memories.
 
 *References:* I. Schlag, K. Irie and J. Schmidhuber, "Linear transformers are
@@ -327,10 +327,10 @@ long convolution with a kernel that can be precomputed:
    \dot h = A h + B u, \quad y = C h, \qquad
    \bar K = (C\bar B, C\bar A\bar B, C\bar A^2\bar B, \dots), \quad y = \bar K * u .
 
-*Implementation:* :func:`llmkit.recurrent.systems.ssm.hippo_legs`,
-:func:`~llmkit.recurrent.systems.ssm.discretize_bilinear`,
-:func:`~llmkit.recurrent.systems.ssm.ssm_recurrent` and
-:func:`~llmkit.recurrent.systems.ssm.ssm_convolution`, tested equal.
+*Implementation:* :func:`generativeaikit.recurrent.systems.ssm.hippo_legs`,
+:func:`~generativeaikit.recurrent.systems.ssm.discretize_bilinear`,
+:func:`~generativeaikit.recurrent.systems.ssm.ssm_recurrent` and
+:func:`~generativeaikit.recurrent.systems.ssm.ssm_convolution`, tested equal.
 
 *References:* A. Gu, T. Dao, S. Ermon, A. Rudra and C. Ré, "HiPPO: recurrent memory
 with optimal polynomial projections", *NeurIPS 2020*,
@@ -353,8 +353,8 @@ largest exponent:
    \mathrm{wkv}_t = \frac{\sum_{i<t} e^{-(t-1-i)w + k_i} v_i + e^{u + k_t} v_t}
    {\sum_{i<t} e^{-(t-1-i)w + k_i} + e^{u + k_t}} .
 
-*Implementation:* :func:`llmkit.recurrent.systems.rwkv.wkv_recurrent` and
-:func:`~llmkit.recurrent.systems.rwkv.wkv_parallel`, tested equal.
+*Implementation:* :func:`generativeaikit.recurrent.systems.rwkv.wkv_recurrent` and
+:func:`~generativeaikit.recurrent.systems.rwkv.wkv_parallel`, tested equal.
 
 *References:* B. Peng, E. Alcaide, Q. Anthony et al., "RWKV: reinventing RNNs for
 the transformer era", *Findings of EMNLP 2023*,
@@ -375,9 +375,9 @@ Each head has its own decay, :math:`\gamma_h = 1 - 2^{-5-h}`:
    S_n = \gamma S_{n-1} + k_n^\top v_n, \quad o_n = q_n S_n, \qquad
    O = (Q K^\top \odot D) V, \quad D_{nm} = \gamma^{n-m} [n \ge m].
 
-*Implementation:* :func:`llmkit.recurrent.systems.retention.retention_recurrent`,
-:func:`~llmkit.recurrent.systems.retention.retention_parallel` and
-:func:`~llmkit.recurrent.systems.retention.retention_chunkwise`, tested equal.
+*Implementation:* :func:`generativeaikit.recurrent.systems.retention.retention_recurrent`,
+:func:`~generativeaikit.recurrent.systems.retention.retention_parallel` and
+:func:`~generativeaikit.recurrent.systems.retention.retention_chunkwise`, tested equal.
 
 *References:* Y. Sun, L. Dong, S. Huang, S. Ma, Y. Xia, J. Xue, J. Wang and F. Wei,
 "Retentive network: a successor to transformer for large language models",
@@ -398,9 +398,9 @@ scan in place of a convolution:
    h_t = e^{\Delta_t A} h_{t-1} + \Delta_t B_t x_t, \qquad y_t = C_t h_t,
    \qquad \Delta_t = \operatorname{softplus}(w^\top x_t + b).
 
-*Implementation:* :func:`llmkit.recurrent.systems.mamba.selective_scan` is a plain
-NumPy loop and :func:`~llmkit.recurrent.systems.mamba.selective_scan_parallel` uses
-the associative :func:`~llmkit.recurrent.systems.mamba.associative_scan`; they are
+*Implementation:* :func:`generativeaikit.recurrent.systems.mamba.selective_scan` is a plain
+NumPy loop and :func:`~generativeaikit.recurrent.systems.mamba.selective_scan_parallel` uses
+the associative :func:`~generativeaikit.recurrent.systems.mamba.associative_scan`; they are
 tested equal.
 
 *References:* A. Gu and T. Dao, "Mamba: linear-time sequence modeling with selective
@@ -421,10 +421,10 @@ the same layer; with a constant decay it is retention:
    h_t = a_t h_{t-1} + B_t^\top x_t, \quad y_t = C_t h_t, \qquad
    Y = (L \odot C B^\top) X, \quad L_{ts} = a_{s+1} \cdots a_t .
 
-*Implementation:* :func:`llmkit.recurrent.systems.ssd.ssd_recurrent`,
-:func:`~llmkit.recurrent.systems.ssd.ssd_quadratic` and
-:func:`~llmkit.recurrent.systems.ssd.ssd_chunked`, tested equal, with the mask from
-:func:`~llmkit.recurrent.systems.ssd.segsum_mask`.
+*Implementation:* :func:`generativeaikit.recurrent.systems.ssd.ssd_recurrent`,
+:func:`~generativeaikit.recurrent.systems.ssd.ssd_quadratic` and
+:func:`~generativeaikit.recurrent.systems.ssd.ssd_chunked`, tested equal, with the mask from
+:func:`~generativeaikit.recurrent.systems.ssd.segsum_mask`.
 
 *References:* T. Dao and A. Gu, "Transformers are SSMs: generalized models and
 efficient algorithms through structured state space duality", *ICML 2024*,
@@ -445,11 +445,11 @@ also forget:
 
    S_t = \alpha_t \big(I - \beta_t k_t^\top k_t\big) S_{t-1} + \beta_t k_t^\top v_t .
 
-*Implementation:* :func:`llmkit.recurrent.systems.delta.delta_rule_chunked` and
-:func:`~llmkit.recurrent.systems.delta.gated_delta_chunked`, tested equal to
-:func:`~llmkit.recurrent.systems.delta.delta_rule_recurrent` and
-:func:`~llmkit.recurrent.systems.delta.gated_delta_recurrent`; the example compares
-every memory on :func:`~llmkit.recurrent.systems.recall.induction_vs_length`.
+*Implementation:* :func:`generativeaikit.recurrent.systems.delta.delta_rule_chunked` and
+:func:`~generativeaikit.recurrent.systems.delta.gated_delta_chunked`, tested equal to
+:func:`~generativeaikit.recurrent.systems.delta.delta_rule_recurrent` and
+:func:`~generativeaikit.recurrent.systems.delta.gated_delta_recurrent`; the example compares
+every memory on :func:`~generativeaikit.recurrent.systems.recall.induction_vs_length`.
 
 *References:* S. Yang, B. Wang, Y. Zhang, Y. Shen and Y. Kim, "Parallelizing linear
 transformers with the delta rule over sequence length", *NeurIPS 2024*,
@@ -472,9 +472,9 @@ the memory can be a small MLP rather than a matrix:
    S_t = \eta_t S_{t-1} - \theta_t \nabla \ell(\mathcal M_{t-1}; k_t, v_t), \qquad
    \mathcal M_t = (1 - \alpha_t)\mathcal M_{t-1} + S_t .
 
-*Implementation:* :func:`llmkit.recurrent.systems.titans.titans_linear`, which with
+*Implementation:* :func:`generativeaikit.recurrent.systems.titans.titans_linear`, which with
 :math:`\eta = 0` and :math:`\theta = 1` is the delta rule, and
-:func:`~llmkit.recurrent.systems.titans.titans_mlp`.
+:func:`~generativeaikit.recurrent.systems.titans.titans_mlp`.
 
 *References:* A. Behrouz, P. Zhong and V. Mirrokni, "Titans: learning to memorize at
 test time", *NeurIPS 2025*, `arXiv:2501.00663 <https://arxiv.org/abs/2501.00663>`__
@@ -495,9 +495,9 @@ longer overshoot when keys are large:
    S_t = S_{t-1} + \frac{1 - e^{-\beta_t \lambda_t}}{\lambda_t}\, k_t^\top
    \big(v_t - k_t S_{t-1}\big), \qquad \lambda_t = \lVert k_t \rVert^2 .
 
-*Implementation:* :func:`llmkit.recurrent.systems.delta.efla_recurrent` and
-:func:`~llmkit.recurrent.systems.delta.efla_chunked`, tested equal, with the step
-from :func:`~llmkit.recurrent.systems.delta.efla_rate`.
+*Implementation:* :func:`generativeaikit.recurrent.systems.delta.efla_recurrent` and
+:func:`~generativeaikit.recurrent.systems.delta.efla_chunked`, tested equal, with the step
+from :func:`~generativeaikit.recurrent.systems.delta.efla_rate`.
 
 *References:* J. Lei, D. Zhang and S. Poria, "Exact flow linear attention: exact
 solution from continuous-time dynamics", *NeurIPS 2026* (spotlight),

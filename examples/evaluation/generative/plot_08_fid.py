@@ -23,10 +23,10 @@ fixed random projection to 32 dimensions followed by ``tanh``.
 import matplotlib.pyplot as plt
 import numpy as np
 
-import llmkit
-from llmkit.evaluation.visualizers import plots
+import generativeaikit
+from generativeaikit.evaluation.visualizers import plots
 
-ev = llmkit.evaluation
+ev = generativeaikit.evaluation
 means = 2.5 * np.eye(8)
 net = ev.random_projection(8, 32, seed=0)
 real = ev.extract(net, ev.gaussian_mixture_features(4000, means, 0.5, seed=1).x)

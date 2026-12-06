@@ -20,10 +20,10 @@ surrogate can be compared with the exact Shapley values of the same game.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from llmkit.interpretability import exact_shapley, lime, score_function, shape_images
-from llmkit.interpretability.utils.checkpoints import checkpoint, unpack
-from llmkit.interpretability.utils.models import grid_segments
-from llmkit.interpretability.visualizers import plot_bars
+from generativeaikit.interpretability import exact_shapley, lime, score_function, shape_images
+from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+from generativeaikit.interpretability.utils.models import grid_segments
+from generativeaikit.interpretability.visualizers import plot_bars
 
 model = unpack(checkpoint("image"), "model")
 x, shape, _ = shape_images(16, seed=7)

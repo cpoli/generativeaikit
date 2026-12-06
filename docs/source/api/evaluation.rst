@@ -1,9 +1,9 @@
-llmkit.evaluation
-=================
+generativeaikit.evaluation
+==========================
 
 .. include:: /_generated/nav/evaluation.rst
 
-.. automodule:: llmkit.evaluation
+.. automodule:: generativeaikit.evaluation
    :no-members:
 
 Ways to score language and generative models: edit distance and word
@@ -15,110 +15,110 @@ tinyBenchmarks item response theory. Pretrained networks are replaced by
 stand-ins: random-projection features of Gaussian mixtures for Inception,
 Shakespeare co-occurrence embeddings for BERT, character n-grams for
 language models and simulated voters and judges. Every name below is also
-available directly from ``llmkit.evaluation``. Plotting helpers live in
-:mod:`llmkit.evaluation.visualizers`, which ``import llmkit`` does not load.
+available directly from ``generativeaikit.evaluation``. Plotting helpers live in
+:mod:`generativeaikit.evaluation.visualizers`, which ``import generativeaikit`` does not load.
 
 Results
 -------
 
-.. automodule:: llmkit.evaluation.core.base
+.. automodule:: generativeaikit.evaluation.core.base
    :members:
 
 Edit distance
 -------------
 
-.. automodule:: llmkit.evaluation.systems.edit_distance
+.. automodule:: generativeaikit.evaluation.systems.edit_distance
    :members:
 
 Perplexity of character n-grams
 -------------------------------
 
-.. automodule:: llmkit.evaluation.systems.perplexity
+.. automodule:: generativeaikit.evaluation.systems.perplexity
    :members:
 
 Elo and Bradley–Terry ratings
 -----------------------------
 
-.. automodule:: llmkit.evaluation.systems.ratings
+.. automodule:: generativeaikit.evaluation.systems.ratings
    :members:
 
 BLEU and ROUGE
 --------------
 
-.. automodule:: llmkit.evaluation.systems.overlap
+.. automodule:: generativeaikit.evaluation.systems.overlap
    :members:
 
 Inception Score and FID
 -----------------------
 
-.. automodule:: llmkit.evaluation.systems.generative
+.. automodule:: generativeaikit.evaluation.systems.generative
    :members:
 
 Calibration
 -----------
 
-.. automodule:: llmkit.evaluation.systems.calibration
+.. automodule:: generativeaikit.evaluation.systems.calibration
    :members:
 
 Precision–recall curves and MAUVE
 ---------------------------------
 
-.. automodule:: llmkit.evaluation.systems.divergence
+.. automodule:: generativeaikit.evaluation.systems.divergence
    :members:
 
 BERTScore
 ---------
 
-.. automodule:: llmkit.evaluation.systems.bertscore
+.. automodule:: generativeaikit.evaluation.systems.bertscore
    :members:
 
 Multiple-choice scoring
 -----------------------
 
-.. automodule:: llmkit.evaluation.systems.multiple_choice
+.. automodule:: generativeaikit.evaluation.systems.multiple_choice
    :members:
 
 pass@k
 ------
 
-.. automodule:: llmkit.evaluation.systems.pass_at_k
+.. automodule:: generativeaikit.evaluation.systems.pass_at_k
    :members:
 
 LLM-as-a-judge
 --------------
 
-.. automodule:: llmkit.evaluation.systems.judge
+.. automodule:: generativeaikit.evaluation.systems.judge
    :members:
 
 Contamination detection
 -----------------------
 
-.. automodule:: llmkit.evaluation.systems.contamination
+.. automodule:: generativeaikit.evaluation.systems.contamination
    :members:
 
 Item response theory and tinyBenchmarks
 ---------------------------------------
 
-.. automodule:: llmkit.evaluation.systems.irt
+.. automodule:: generativeaikit.evaluation.systems.irt
    :members:
 
 Utilities
 ---------
 
-.. automodule:: llmkit.evaluation.utils.text
+.. automodule:: generativeaikit.evaluation.utils.text
    :members:
 
-.. automodule:: llmkit.evaluation.utils.numerics
+.. automodule:: generativeaikit.evaluation.utils.numerics
    :members:
 
-.. automodule:: llmkit.evaluation.utils.clustering
+.. automodule:: generativeaikit.evaluation.utils.clustering
    :members:
 
 Plots
 -----
 
-.. automodule:: llmkit.evaluation.visualizers
+.. automodule:: generativeaikit.evaluation.visualizers
    :no-members:
 
-.. automodule:: llmkit.evaluation.visualizers.plots
+.. automodule:: generativeaikit.evaluation.visualizers.plots
    :members:
