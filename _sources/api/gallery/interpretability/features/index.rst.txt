@@ -1,0 +1,87 @@
+
+
+.. _sphx_glr_api_gallery_interpretability_features:
+
+Features
+--------
+
+Many features in few dimensions: superposition in toy models, sparse autoencoders that
+pull the features back out, and attribution graphs built on transcoders.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Why do neurons respond to many unrelated things? Elhage et al. trained the smallest model that can show it: n features compressed into m &lt; n dimensions and read back,">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/features/images/thumb/sphx_glr_plot_13_superposition_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/features/plot_13_superposition`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Toy models of superposition (Elhage et al., 2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If a model stores more features than it has neurons (superposition), no single neuron is a feature. Bricken et al. and Cunningham et al. undid the compression with a sparse autoencoder (SAE) trained on the activations h. It is an overcomplete dictionary whose codes are pushed towards zero:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/features/images/thumb/sphx_glr_plot_17_saes_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/features/plot_17_saes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sparse autoencoders and monosemantic features (Bricken et al., 2023; Cunningham et al., 2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="SAEs find features but not how they connect. Ameisen et al. replace each MLP with a transcoder, a sparse dictionary trained to map the MLP&#x27;s input to its output. On one prompt they then freeze the attention patterns and norm scales and add the transcoder&#x27;s error as a constant. The replacement model reproduces the real one exactly and is linear in its leaves: token embeddings, active features and errors. Every node&#x27;s value then splits into edge weights, gradient times value,">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/features/images/thumb/sphx_glr_plot_19_attribution_graphs_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/features/plot_19_attribution_graphs`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Attribution graphs from transcoders (Ameisen et al., 2025)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/interpretability/features/plot_13_superposition
+   /api/gallery/interpretability/features/plot_17_saes
+   /api/gallery/interpretability/features/plot_19_attribution_graphs
+

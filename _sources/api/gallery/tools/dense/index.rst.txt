@@ -1,0 +1,70 @@
+
+
+.. _sphx_glr_api_gallery_tools_dense:
+
+Dense retrieval
+---------------
+
+Retrievers trained on query-passage pairs instead of matching words: DPR's dual encoder
+and ColBERT's late interaction, on synthetic queries whose words are swapped for
+synonyms the passages never contain.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Karpukhin et al. replaced BM25 in open-domain question answering with two encoders, E_Q and E_P, scored by an inner product and trained so each question beats the other passages in its batch,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/dense/images/thumb/sphx_glr_plot_08_dpr_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/dense/plot_08_dpr`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dense passage retrieval (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Khattab and Zaharia kept one vector per token instead of pooling a passage into one. The score sums, over query tokens, the best match among the passage&#x27;s tokens,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/dense/images/thumb/sphx_glr_plot_10_colbert_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/dense/plot_10_colbert`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ColBERT: late interaction (2020)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/tools/dense/plot_08_dpr
+   /api/gallery/tools/dense/plot_10_colbert
+

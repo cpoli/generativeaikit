@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>generativeaikit.tools.core.base &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/generativeaikit/tools/core/base';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/_modules/generativeaikit/tools/core/base.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">generativeaikit.tools.core.base</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for generativeaikit.tools.core.base</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Frozen result dataclasses shared by :mod:`generativeaikit.tools`."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"ChunkIndex"</span><span class="p">,</span>
+    <span class="s2">"CompanyQuestion"</span><span class="p">,</span>
+    <span class="s2">"Corpus"</span><span class="p">,</span>
+    <span class="s2">"Datastore"</span><span class="p">,</span>
+    <span class="s2">"DebateResult"</span><span class="p">,</span>
+    <span class="s2">"DiffusionResult"</span><span class="p">,</span>
+    <span class="s2">"InterpolationCurve"</span><span class="p">,</span>
+    <span class="s2">"MemoryRecord"</span><span class="p">,</span>
+    <span class="s2">"PositionCurve"</span><span class="p">,</span>
+    <span class="s2">"QueryPassagePairs"</span><span class="p">,</span>
+    <span class="s2">"RankingMetrics"</span><span class="p">,</span>
+    <span class="s2">"ReflexionResult"</span><span class="p">,</span>
+    <span class="s2">"SearchResult"</span><span class="p">,</span>
+    <span class="s2">"Step"</span><span class="p">,</span>
+    <span class="s2">"StoryTask"</span><span class="p">,</span>
+    <span class="s2">"ToolCallFilter"</span><span class="p">,</span>
+    <span class="s2">"Trajectory"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="n">IntArray</span> <span class="o">=</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">]</span>
+    <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span>
+    <span class="n">BoolArray</span> <span class="o">=</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]</span>
+<span class="k">else</span><span class="p">:</span>  <span class="c1"># Sphinx renders the annotations as numpy.ndarray, which intersphinx resolves.</span>
+    <span class="n">IntArray</span> <span class="o">=</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">BoolArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+
+
+<div class="viewcode-block" id="Corpus">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.Corpus">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Corpus</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A list of passages and their lowercased word tokens.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    texts : tuple of str</span>
+<span class="sd">        The passages as written.</span>
+<span class="sd">    terms : tuple of tuple of str</span>
+<span class="sd">        The word tokens of each passage, from :func:`generativeaikit.tools.utils.tokenize`.</span>
+<span class="sd">    """</span>
+
+    <span class="n">texts</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">terms</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">texts</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="SearchResult">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.SearchResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SearchResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The top-``k`` documents for a batch of queries.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ids</span>
+<span class="sd">        ``(Q, k)`` document ids, best first; ``-1`` pads queries with fewer hits.</span>
+<span class="sd">    scores</span>
+<span class="sd">        ``(Q, k)`` scores (similarities, or negated distances), best first.</span>
+<span class="sd">    n_scored</span>
+<span class="sd">        ``(Q,)`` how many documents had a score computed for each query (exactly, or</span>
+<span class="sd">        from a compressed code): the cost that an approximate index saves.</span>
+<span class="sd">    """</span>
+
+    <span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">scores</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">n_scored</span><span class="p">:</span> <span class="n">IntArray</span></div>
+
+
+
+<div class="viewcode-block" id="RankingMetrics">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.RankingMetrics">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RankingMetrics</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""How well a ranking finds the one relevant document per query.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ks</span>
+<span class="sd">        The cut-offs.</span>
+<span class="sd">    success</span>
+<span class="sd">        ``success[i]``: the fraction of queries whose target is in the top ``ks[i]``.</span>
+<span class="sd">    mrr</span>
+<span class="sd">        Mean reciprocal rank of the target (0 when it is not retrieved).</span>
+<span class="sd">    """</span>
+
+    <span class="n">ks</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">success</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">mrr</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+
+<div class="viewcode-block" id="QueryPassagePairs">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.QueryPassagePairs">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">QueryPassagePairs</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Synthetic queries paired with the passage they came from.</span>
+
+<span class="sd">    Word ids below ``n_vocab`` are passage words (``0`` pads, ``1`` is out of</span>
+<span class="sd">    vocabulary); a query word ``w`` replaced by its synonym has id ``w + n_vocab``,</span>
+<span class="sd">    which never appears in a passage.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    queries</span>
+<span class="sd">        ``(N, Lq)`` padded query word ids.</span>
+<span class="sd">    passages</span>
+<span class="sd">        ``(N, Lp)`` padded passage word ids.</span>
+<span class="sd">    query_terms : tuple of tuple of str</span>
+<span class="sd">        The queries as strings, synonyms written ``word~``, for sparse retrieval.</span>
+<span class="sd">    n_vocab</span>
+<span class="sd">        Size of the passage vocabulary, including the pad and unknown ids.</span>
+<span class="sd">    """</span>
+
+    <span class="n">queries</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">passages</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">query_terms</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">n_vocab</span><span class="p">:</span> <span class="nb">int</span></div>
+
+
+
+<div class="viewcode-block" id="StoryTask">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.StoryTask">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">StoryTask</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""bAbI-style stories with a question and a one-word answer each.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    stories</span>
+<span class="sd">        ``(n, S, W)`` word ids: ``S`` sentences of ``W`` words, ``0`` pads.</span>
+<span class="sd">    questions</span>
+<span class="sd">        ``(n, W)`` word ids.</span>
+<span class="sd">    answers</span>
+<span class="sd">        ``(n,)`` answer word ids.</span>
+<span class="sd">    supporting</span>
+<span class="sd">        ``(n, hops)`` indices of the sentences needed to answer, the last one first.</span>
+<span class="sd">    vocab : tuple of str</span>
+<span class="sd">        The words; id ``0`` is the pad ``"&lt;pad&gt;"``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">stories</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">questions</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">answers</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">supporting</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">vocab</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+
+<div class="viewcode-block" id="StoryTask.decode">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.StoryTask.decode">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The words of ``ids`` without padding."""</span>
+        <span class="k">return</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="k">if</span> <span class="n">i</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="InterpolationCurve">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.InterpolationCurve">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InterpolationCurve</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Perplexity of a mixture ``(1 - lam) p_LM + lam p_other`` over a grid of ``lam``.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    lambdas</span>
+<span class="sd">        The mixture weights; ``0`` is the language model alone.</span>
+<span class="sd">    perplexity</span>
+<span class="sd">        Perplexity at each weight.</span>
+<span class="sd">    """</span>
+
+    <span class="n">lambdas</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">perplexity</span><span class="p">:</span> <span class="n">FloatArray</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">best</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""``(lam, perplexity)`` at the minimum."""</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">perplexity</span><span class="p">))</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lambdas</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">perplexity</span><span class="p">[</span><span class="n">i</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="Datastore">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.Datastore">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Datastore</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A kNN-LM datastore: one ``(context vector, next token)`` pair per training position.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    keys</span>
+<span class="sd">        ``(N, d)`` final hidden states of the language model.</span>
+<span class="sd">    values</span>
+<span class="sd">        ``(N,)`` the token that followed each context.</span>
+<span class="sd">    """</span>
+
+    <span class="n">keys</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">values</span><span class="p">:</span> <span class="n">IntArray</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ChunkIndex">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.ChunkIndex">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ChunkIndex</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Fixed-length chunks of a token sequence, keyed for retrieval.</span>
+
+<span class="sd">    Chunk ``j`` is ``tokens[j * chunk : (j + 1) * chunk]``; a retrieved neighbour is the</span>
+<span class="sd">    chunk followed by its continuation, ``2 * chunk`` tokens, as in RETRO.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    keys</span>
+<span class="sd">        ``(n_chunks, dim)`` unit retrieval keys.</span>
+<span class="sd">    tokens</span>
+<span class="sd">        The indexed sequence.</span>
+<span class="sd">    chunk</span>
+<span class="sd">        Tokens per chunk.</span>
+<span class="sd">    """</span>
+
+    <span class="n">keys</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">tokens</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">chunk</span><span class="p">:</span> <span class="nb">int</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">keys</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ChunkIndex.neighbours">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.ChunkIndex.neighbours">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">neighbours</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">chunk_ids</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IntArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The ``2 * chunk`` tokens of each chunk and its continuation, shape ``(..., 2C)``."""</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">chunk_ids</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">:</span> <span class="n">IntArray</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">ids</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">chunk</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">chunk</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="n">out</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Step">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.Step">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Step</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One turn of an agent: an optional thought, an action and what it returned.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    thought</span>
+<span class="sd">        Free text the policy wrote before acting (``""`` for act-only policies).</span>
+<span class="sd">    action</span>
+<span class="sd">        ``Tool[argument]``, or ``Finish[answer]``.</span>
+<span class="sd">    observation</span>
+<span class="sd">        The tool's reply (``""`` after ``Finish``).</span>
+<span class="sd">    """</span>
+
+    <span class="n">thought</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">action</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">observation</span><span class="p">:</span> <span class="nb">str</span></div>
+
+
+
+<div class="viewcode-block" id="Trajectory">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.Trajectory">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Trajectory</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A whole episode of an agent on one question.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    question</span>
+<span class="sd">        The task.</span>
+<span class="sd">    steps : tuple of Step</span>
+<span class="sd">        The turns, in order.</span>
+<span class="sd">    answer : str or None</span>
+<span class="sd">        The final answer (``None`` when the step budget ran out).</span>
+<span class="sd">    success</span>
+<span class="sd">        Whether ``answer`` equals the ground truth.</span>
+<span class="sd">    """</span>
+
+    <span class="n">question</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">steps</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Step</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">answer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">success</span><span class="p">:</span> <span class="nb">bool</span>
+
+<div class="viewcode-block" id="Trajectory.transcript">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.Trajectory.transcript">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">transcript</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The episode as ``Thought / Action / Observation`` lines."""</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"Question: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">question</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">steps</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">thought</span><span class="p">:</span>
+                <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Thought </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">thought</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Action </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">action</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">observation</span><span class="p">:</span>
+                <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Observation </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">observation</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ToolCallFilter">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.ToolCallFilter">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ToolCallFilter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Toolformer's filter applied to candidate API calls.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    example</span>
+<span class="sd">        Index of the training text each candidate belongs to.</span>
+<span class="sd">    position</span>
+<span class="sd">        Character position where the call would be inserted.</span>
+<span class="sd">    gain</span>
+<span class="sd">        ``L^- - L^+``: how much the call and its result lower the loss of the text after it.</span>
+<span class="sd">    kept</span>
+<span class="sd">        ``gain &gt;= tau``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">example</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">position</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">gain</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">kept</span><span class="p">:</span> <span class="n">BoolArray</span></div>
+
+
+
+<div class="viewcode-block" id="ReflexionResult">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.ReflexionResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReflexionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Success of repeated trials on a batch of tasks.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    success</span>
+<span class="sd">        ``(tasks, trials)``: whether trial ``t`` solved task ``i``.</span>
+<span class="sd">    reflections : tuple of tuple of str</span>
+<span class="sd">        For each task, the reflections written after each failed trial.</span>
+<span class="sd">    """</span>
+
+    <span class="n">success</span><span class="p">:</span> <span class="n">BoolArray</span>
+    <span class="n">reflections</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">solved_by</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fraction of tasks solved at or before each trial."""</span>
+        <span class="n">out</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="o">.</span><span class="n">accumulate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">success</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="DebateResult">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.DebateResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DebateResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Answers of several agents over rounds of debate.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    answers</span>
+<span class="sd">        ``(rounds + 1, agents, questions)``; round 0 is the independent answer.</span>
+<span class="sd">    truth</span>
+<span class="sd">        ``(questions,)`` correct answers.</span>
+<span class="sd">    """</span>
+
+    <span class="n">answers</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">truth</span><span class="p">:</span> <span class="n">IntArray</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">accuracy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``(rounds + 1,)`` mean accuracy over agents and questions."""</span>
+        <span class="n">out</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">answers</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">truth</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">majority_accuracy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``(rounds + 1,)`` accuracy of the agents' majority vote (ties: lowest answer)."""</span>
+        <span class="n">acc</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">answers</span><span class="p">:</span>
+            <span class="n">votes</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">col</span><span class="p">,</span> <span class="n">return_counts</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">T</span><span class="p">]</span>
+            <span class="n">maj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">u</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">c</span><span class="p">)]</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">votes</span><span class="p">])</span>
+            <span class="n">acc</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">maj</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">truth</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">acc</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="PositionCurve">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.PositionCurve">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PositionCurve</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Accuracy as a function of where the relevant item sits in the context.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    positions</span>
+<span class="sd">        Index of the relevant item (``0`` is the start of the context).</span>
+<span class="sd">    accuracy</span>
+<span class="sd">        Accuracy at each position.</span>
+<span class="sd">    """</span>
+
+    <span class="n">positions</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">accuracy</span><span class="p">:</span> <span class="n">FloatArray</span></div>
+
+
+
+<div class="viewcode-block" id="MemoryRecord">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.MemoryRecord">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MemoryRecord</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One entry of a generative agent's memory stream.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    time</span>
+<span class="sd">        When it was written.</span>
+<span class="sd">    text</span>
+<span class="sd">        The observation or reflection.</span>
+<span class="sd">    importance</span>
+<span class="sd">        Poignancy on a 1-10 scale.</span>
+<span class="sd">    kind</span>
+<span class="sd">        ``"observation"`` or ``"reflection"``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">time</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">importance</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"observation"</span></div>
+
+
+
+<div class="viewcode-block" id="CompanyQuestion">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.CompanyQuestion">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CompanyQuestion</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A two-hop question about a :class:`~generativeaikit.tools.Company`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    text</span>
+<span class="sd">        "How much do X and their manager earn together?"</span>
+<span class="sd">    subject</span>
+<span class="sd">        ``X`` as written in the question (possibly lowercased).</span>
+<span class="sd">    answer</span>
+<span class="sd">        The true total salary, as a string.</span>
+<span class="sd">    """</span>
+
+    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">subject</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">answer</span><span class="p">:</span> <span class="nb">str</span></div>
+
+
+
+<div class="viewcode-block" id="DiffusionResult">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.core.base.DiffusionResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DiffusionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""How far one piece of news spread through a village of generative agents.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    aware</span>
+<span class="sd">        ``(steps + 1,)`` fraction of agents whose memory holds the news after each step.</span>
+<span class="sd">    attended</span>
+<span class="sd">        Fraction of agents that retrieve the news when planning at the end.</span>
+<span class="sd">    """</span>
+
+    <span class="n">aware</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">attended</span><span class="p">:</span> <span class="nb">float</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

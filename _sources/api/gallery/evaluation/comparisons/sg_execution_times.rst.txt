@@ -1,0 +1,49 @@
+
+:orphan:
+
+.. _sphx_glr_api_gallery_evaluation_comparisons_sg_execution_times:
+
+
+Computation times
+=================
+**00:01.121** total execution time for 5 files **from api/gallery/evaluation/comparisons**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_api_gallery_evaluation_comparisons_plot_16_chatbot_arena.py` (``plot_16_chatbot_arena.py``)
+     - 00:00.400
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_comparisons_plot_17_tiny_benchmarks.py` (``plot_17_tiny_benchmarks.py``)
+     - 00:00.280
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_comparisons_plot_03_elo.py` (``plot_03_elo.py``)
+     - 00:00.226
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_comparisons_plot_12_pass_at_k.py` (``plot_12_pass_at_k.py``)
+     - 00:00.125
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_comparisons_plot_14_llm_judge.py` (``plot_14_llm_judge.py``)
+     - 00:00.089
+     - 0.0

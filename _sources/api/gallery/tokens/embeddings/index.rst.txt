@@ -1,0 +1,177 @@
+
+
+.. _sphx_glr_api_gallery_tokens_embeddings:
+
+Word embeddings
+---------------
+
+Static word vectors learned from co-occurrence, from counting contexts to
+predicting them, and what their geometry encodes.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Zellig Harris argued that words which occur in the same environments tend to have similar meanings: their distribution is evidence of their meaning. A direct way to act on this is to describe each word by the contexts it occurs in. Count co-occurrences c(w, c) within a small window, then keep only the associations that are stronger than chance, the positive pointwise mutual information">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_01_distributional_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_01_distributional`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The distributional hypothesis (1954)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Scott Deerwester, Susan Dumais and colleagues indexed documents by a term-document matrix X and found that a truncated SVD">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_02_lsa_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_02_lsa`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Latent semantic analysis (1990)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ronan Collobert and Jason Weston trained word vectors as the first layer of one network shared across NLP tasks. The unsupervised part needs no labels: a small network f scores a window of words, and a real window s must beat the same window with its centre word replaced by a random word w, by a margin,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_03_collobert_weston_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_03_collobert_weston`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Collobert and Weston's window ranker (2008)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Tomas Mikolov and colleagues dropped the hidden layer: skip-gram with negative sampling trains two tables, word vectors v_w and context vectors u_c, so that a logistic classifier separates the observed (word, context) pairs from k random ones,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_04_word2vec_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_04_word2vec`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">word2vec (2013)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Mikolov, Yih and Zweig noticed that relations show up as roughly constant offsets between word vectors, so &quot;a is to b as c is to ?&quot; can be answered by vector arithmetic (3CosAdd),">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_05_analogies_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_05_analogies`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Linear regularities and analogies (2013)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jeffrey Pennington, Richard Socher and Christopher Manning argued that ratios of co-occurrence probabilities carry meaning, and fitted vectors directly to the log counts by weighted least squares,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_06_glove_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_06_glove`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">GloVe (2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Tolga Bolukbasi and colleagues showed that word vectors learn the social associations of their corpus: in news embeddings &quot;man is to computer programmer as woman is to homemaker&quot;. They estimate a gender direction g as the top principal component of defining-pair differences (he - she, man - woman, ...), measure the bias of a word as |\cos(w, g)|, and neutralize words that should carry no such component,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_07_debiasing_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_07_debiasing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measuring and removing bias (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Piotr Bojanowski, Edouard Grave, Armand Joulin and Tomas Mikolov represented a word as the sum of vectors for its character n-grams, with &lt; and &gt; marking the word boundary,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_08_fasttext_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_08_fasttext`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">fastText subword vectors (2017)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/tokens/embeddings/plot_01_distributional
+   /api/gallery/tokens/embeddings/plot_02_lsa
+   /api/gallery/tokens/embeddings/plot_03_collobert_weston
+   /api/gallery/tokens/embeddings/plot_04_word2vec
+   /api/gallery/tokens/embeddings/plot_05_analogies
+   /api/gallery/tokens/embeddings/plot_06_glove
+   /api/gallery/tokens/embeddings/plot_07_debiasing
+   /api/gallery/tokens/embeddings/plot_08_fasttext
+

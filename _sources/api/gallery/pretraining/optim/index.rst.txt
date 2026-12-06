@@ -1,0 +1,69 @@
+
+
+.. _sphx_glr_api_gallery_pretraining_optim:
+
+Parametrization and optimizers
+------------------------------
+
+Hyperparameters that transfer across width, and an optimizer that
+orthogonalizes its updates.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Tuning the learning rate of a big model is expensive, and in the standard parametrization (SP) the best rate moves as the model widens, so a rate tuned on a small model does not transfer. Yang et al. rescaled the initialisation and the per-layer Adam learning rates with the width n so that every layer&#x27;s update stays the same size as n grows. For Adam, relative to a base width n_0:">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/optim/images/thumb/sphx_glr_plot_11_mup_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/optim/plot_11_mup`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Maximal-update parametrization (μP, Yang et al., 2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The gradient of a weight matrix is usually close to low rank: a few directions dominate and the rest barely move. Muon takes the momentum M of each hidden weight matrix and replaces it by the nearest semi-orthogonal matrix, so every direction gets the same step:">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/optim/images/thumb/sphx_glr_plot_16_muon_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/optim/plot_16_muon`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Muon: orthogonalized momentum (Jordan et al., 2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/pretraining/optim/plot_11_mup
+   /api/gallery/pretraining/optim/plot_16_muon
+

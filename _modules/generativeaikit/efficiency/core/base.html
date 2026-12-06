@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>generativeaikit.efficiency.core.base &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/generativeaikit/efficiency/core/base';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/_modules/generativeaikit/efficiency/core/base.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">generativeaikit.efficiency.core.base</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for generativeaikit.efficiency.core.base</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Frozen result dataclasses shared by :mod:`generativeaikit.efficiency`."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="w"> </span><span class="kn">import</span> <span class="n">neural</span> <span class="k">as</span> <span class="n">nn</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"AWQResult"</span><span class="p">,</span>
+    <span class="s2">"AttentionResult"</span><span class="p">,</span>
+    <span class="s2">"CompressedLayer"</span><span class="p">,</span>
+    <span class="s2">"CompressedModel"</span><span class="p">,</span>
+    <span class="s2">"EvictionResult"</span><span class="p">,</span>
+    <span class="s2">"Int8Matmul"</span><span class="p">,</span>
+    <span class="s2">"IntegerMatmul"</span><span class="p">,</span>
+    <span class="s2">"LotteryTicket"</span><span class="p">,</span>
+    <span class="s2">"OnlineSoftmax"</span><span class="p">,</span>
+    <span class="s2">"Quantized"</span><span class="p">,</span>
+    <span class="s2">"Requests"</span><span class="p">,</span>
+    <span class="s2">"RoutingStats"</span><span class="p">,</span>
+    <span class="s2">"ServingResult"</span><span class="p">,</span>
+    <span class="s2">"SharedWeights"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">Array</span> <span class="o">=</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="Quantized">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.Quantized">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Quantized</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Integer codes and the grid that maps them back to reals.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    q : numpy.ndarray</span>
+<span class="sd">        Integer codes, the shape of the input.</span>
+<span class="sd">    scale : numpy.ndarray</span>
+<span class="sd">        Step size, broadcastable to ``q``.</span>
+<span class="sd">    zero : numpy.ndarray</span>
+<span class="sd">        Zero point (the code of the real value 0), broadcastable to ``q``.</span>
+<span class="sd">    bits : int</span>
+<span class="sd">        Bits per code.</span>
+<span class="sd">    levels : numpy.ndarray or None</span>
+<span class="sd">        A codebook in ``[-1, 1]`` for non-uniform grids (NF4); then the value of a code is</span>
+<span class="sd">        ``levels[q] * scale`` and ``zero`` is unused.</span>
+<span class="sd">    """</span>
+
+    <span class="n">q</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">scale</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">zero</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">bits</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">levels</span><span class="p">:</span> <span class="n">Array</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="Quantized.dequantize">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.Quantized.dequantize">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dequantize</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The real values the codes stand for, in float64."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">levels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">q</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">zero</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="IntegerMatmul">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.IntegerMatmul">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IntegerMatmul</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""An integer-only matrix product ``r3 = S3 (q3 - Z3)`` (Jacob et al. 2018).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    q : numpy.ndarray</span>
+<span class="sd">        Output codes, ``uint8``-valued.</span>
+<span class="sd">    scale : float</span>
+<span class="sd">        Output scale ``S3``.</span>
+<span class="sd">    zero : int</span>
+<span class="sd">        Output zero point ``Z3``.</span>
+<span class="sd">    accumulator : numpy.ndarray</span>
+<span class="sd">        The ``int32`` sums of ``(q1 - Z1)(q2 - Z2)`` before requantization.</span>
+<span class="sd">    multiplier : int</span>
+<span class="sd">        The fixed-point mantissa ``M0`` of ``M = S1 S2 / S3 = M0 2^-shift``.</span>
+<span class="sd">    shift : int</span>
+<span class="sd">        The right shift of the fixed-point multiplier.</span>
+<span class="sd">    """</span>
+
+    <span class="n">q</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">zero</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">accumulator</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">multiplier</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">shift</span><span class="p">:</span> <span class="nb">int</span>
+
+<div class="viewcode-block" id="IntegerMatmul.dequantize">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.IntegerMatmul.dequantize">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dequantize</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The real output ``S3 (q3 - Z3)``."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">q</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">zero</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Int8Matmul">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.Int8Matmul">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Int8Matmul</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""An LLM.int8() product: int8 for most features, float for the outliers.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    out : numpy.ndarray</span>
+<span class="sd">        The product ``X W``.</span>
+<span class="sd">    outliers : numpy.ndarray</span>
+<span class="sd">        Indices of the input features kept in floating point.</span>
+<span class="sd">    """</span>
+
+    <span class="n">out</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">outliers</span><span class="p">:</span> <span class="n">Array</span></div>
+
+
+
+<div class="viewcode-block" id="CompressedLayer">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.CompressedLayer">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CompressedLayer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A quantized or pruned weight matrix and its layer-wise reconstruction error.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    weight : numpy.ndarray</span>
+<span class="sd">        The new weight ``(in, out)``, already dequantized.</span>
+<span class="sd">    error : float</span>
+<span class="sd">        ``||X W - X W_hat||_F^2`` on the calibration inputs.</span>
+<span class="sd">    """</span>
+
+    <span class="n">weight</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">error</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+
+<div class="viewcode-block" id="CompressedModel">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.CompressedModel">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CompressedModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A model whose linear layers were compressed one after another.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    model : generativeaikit.neural.Module</span>
+<span class="sd">        The compressed copy; the original is left untouched.</span>
+<span class="sd">    errors : dict</span>
+<span class="sd">        Layer name to its layer-wise error ``||X W - X W_hat||_F^2``.</span>
+<span class="sd">    density : float</span>
+<span class="sd">        Fraction of nonzero weights over the compressed layers.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Module</span>
+    <span class="n">errors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+    <span class="n">density</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+
+<div class="viewcode-block" id="AWQResult">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.AWQResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AWQResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Activation-aware weight quantization with its grid search.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    weight : numpy.ndarray</span>
+<span class="sd">        The effective weight ``diag(s)^-1 Q(diag(s) W)``.</span>
+<span class="sd">    alpha : float</span>
+<span class="sd">        The chosen exponent of ``s = mean|x|^alpha``.</span>
+<span class="sd">    scales : numpy.ndarray</span>
+<span class="sd">        The per-input-channel scales ``s``.</span>
+<span class="sd">    alphas : numpy.ndarray</span>
+<span class="sd">        Every exponent tried.</span>
+<span class="sd">    errors : numpy.ndarray</span>
+<span class="sd">        The reconstruction error at each exponent.</span>
+<span class="sd">    """</span>
+
+    <span class="n">weight</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">scales</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">alphas</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">errors</span><span class="p">:</span> <span class="n">Array</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">error</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The reconstruction error at the chosen exponent."""</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">errors</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="SharedWeights">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.SharedWeights">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SharedWeights</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Weights shared through a k-means codebook (Han et al. 2016).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    codebook : numpy.ndarray</span>
+<span class="sd">        The cluster centroids.</span>
+<span class="sd">    codes : numpy.ndarray</span>
+<span class="sd">        The centroid index of every weight; ``-1`` marks a pruned weight.</span>
+<span class="sd">    """</span>
+
+    <span class="n">codebook</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">codes</span><span class="p">:</span> <span class="n">Array</span>
+
+<div class="viewcode-block" id="SharedWeights.weight">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.SharedWeights.weight">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">weight</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The shared weight matrix, zero where pruned."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">codes</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">codebook</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">codes</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="OnlineSoftmax">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.OnlineSoftmax">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">OnlineSoftmax</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A softmax computed in one pass, with its running statistics.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    probs : numpy.ndarray</span>
+<span class="sd">        The softmax along the last axis.</span>
+<span class="sd">    max : numpy.ndarray</span>
+<span class="sd">        The running maximum ``m`` at the end of the pass.</span>
+<span class="sd">    normalizer : numpy.ndarray</span>
+<span class="sd">        The running sum ``d = sum exp(x - m)``.</span>
+<span class="sd">    accesses : int</span>
+<span class="sd">        Memory accesses per element: 3 (one fused read, one read, one write), against 4</span>
+<span class="sd">        for the safe three-pass softmax.</span>
+<span class="sd">    """</span>
+
+    <span class="n">probs</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="nb">max</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">normalizer</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">accesses</span><span class="p">:</span> <span class="nb">int</span></div>
+
+
+
+<div class="viewcode-block" id="AttentionResult">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.AttentionResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AttentionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Attention output with the slow-memory traffic it took, counted in elements.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    out : numpy.ndarray</span>
+<span class="sd">        ``softmax(Q K^T / sqrt(d)) V``.</span>
+<span class="sd">    lse : numpy.ndarray</span>
+<span class="sd">        Log-sum-exp of every row of scores, the only statistic kept for the backward pass.</span>
+<span class="sd">    reads : int</span>
+<span class="sd">        Elements read from slow memory (HBM).</span>
+<span class="sd">    writes : int</span>
+<span class="sd">        Elements written to slow memory.</span>
+<span class="sd">    """</span>
+
+    <span class="n">out</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">lse</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">reads</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">writes</span><span class="p">:</span> <span class="nb">int</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">traffic</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Reads plus writes."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">reads</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">writes</span></div>
+
+
+
+<div class="viewcode-block" id="Requests">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.Requests">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Requests</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A simulated serving trace.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    arrival : numpy.ndarray</span>
+<span class="sd">        Arrival step of each request, nondecreasing.</span>
+<span class="sd">    prompt : numpy.ndarray</span>
+<span class="sd">        Prompt length in tokens.</span>
+<span class="sd">    output : numpy.ndarray</span>
+<span class="sd">        Number of tokens the request will generate.</span>
+<span class="sd">    """</span>
+
+    <span class="n">arrival</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">prompt</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">output</span><span class="p">:</span> <span class="n">Array</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Number of requests."""</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">arrival</span><span class="o">.</span><span class="n">size</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ServingResult">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.ServingResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ServingResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""What a serving simulation did, step by step.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    running : numpy.ndarray</span>
+<span class="sd">        Requests in the batch at each step.</span>
+<span class="sd">    used : numpy.ndarray</span>
+<span class="sd">        KV slots holding a token at each step.</span>
+<span class="sd">    reserved : numpy.ndarray</span>
+<span class="sd">        KV slots allocated at each step.</span>
+<span class="sd">    finished : numpy.ndarray</span>
+<span class="sd">        Step at which each request finished.</span>
+<span class="sd">    preemptions : int</span>
+<span class="sd">        Requests evicted to make room and recomputed later.</span>
+<span class="sd">    capacity : int</span>
+<span class="sd">        KV slots in the pool.</span>
+<span class="sd">    """</span>
+
+    <span class="n">running</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">used</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">reserved</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">finished</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">preemptions</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">capacity</span><span class="p">:</span> <span class="nb">int</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">waste</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fraction of allocated slots that hold no token, averaged over steps."""</span>
+        <span class="n">busy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reserved</span> <span class="o">&gt;</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">busy</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="k">return</span> <span class="mf">0.0</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">used</span><span class="p">[</span><span class="n">busy</span><span class="p">]</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">reserved</span><span class="p">[</span><span class="n">busy</span><span class="p">]))</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">throughput</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The mean batch size, which is the number of tokens generated per step."""</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">running</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="EvictionResult">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.EvictionResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">EvictionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Decoding with a bounded KV cache.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    out : numpy.ndarray</span>
+<span class="sd">        Attention output ``(T, d)`` with the bounded cache.</span>
+<span class="sd">    full : numpy.ndarray</span>
+<span class="sd">        Attention output with the full cache.</span>
+<span class="sd">    kept : numpy.ndarray</span>
+<span class="sd">        ``kept[t, j]`` is True when key ``j`` was in the cache at step ``t``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">out</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">full</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">kept</span><span class="p">:</span> <span class="n">Array</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">error</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Relative error ``||out - full|| / ||full||``."""</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">full</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">full</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="RoutingStats">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.RoutingStats">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RoutingStats</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""How a mixture-of-experts layer routed one batch.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    expert : numpy.ndarray</span>
+<span class="sd">        ``(N, k)`` experts chosen per token, best first.</span>
+<span class="sd">    load : numpy.ndarray</span>
+<span class="sd">        Tokens processed by each expert after capacity dropping.</span>
+<span class="sd">    importance : numpy.ndarray</span>
+<span class="sd">        Sum of gate values per expert.</span>
+<span class="sd">    dropped : int</span>
+<span class="sd">        Token-expert assignments dropped for lack of capacity.</span>
+<span class="sd">    """</span>
+
+    <span class="n">expert</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">load</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">importance</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">dropped</span><span class="p">:</span> <span class="nb">int</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">utilization</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fraction of the routed tokens that each expert processed."""</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">load</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">load</span> <span class="o">/</span> <span class="n">total</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="LotteryTicket">
+<a class="viewcode-back" href="../../../../api/efficiency.html#generativeaikit.efficiency.core.base.LotteryTicket">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LotteryTicket</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The rounds of iterative magnitude pruning with rewinding.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    masks : dict of str to numpy.ndarray</span>
+<span class="sd">        Final boolean keep-mask of each pruned layer's weight, keyed by layer name.</span>
+<span class="sd">    density : numpy.ndarray</span>
+<span class="sd">        Fraction of the pruned weights kept, per round (round 0 is dense).</span>
+<span class="sd">    scores : numpy.ndarray</span>
+<span class="sd">        What the training callback returned, per round.</span>
+<span class="sd">    init : dict of str to numpy.ndarray</span>
+<span class="sd">        The state the surviving weights are rewound to before every round.</span>
+<span class="sd">    """</span>
+
+    <span class="n">masks</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Array</span><span class="p">]</span>
+    <span class="n">density</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">scores</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">init</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Array</span><span class="p">]</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

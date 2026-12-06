@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Exercises: generativeaikit.pretraining" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/exercises/pretraining.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.pretraining hub · History · Examples · Exercises · API reference One exercise per gallery example, in the order of Pretraining: breakthroughs. Each solution has a short doctest that..." />
+<meta name="description" content="generativeaikit.pretraining hub · History · Examples · Exercises · API reference One exercise per gallery example, in the order of Pretraining: breakthroughs. Each solution has a short doctest that..." />
+
+    <title>Exercises: generativeaikit.pretraining &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'exercises/pretraining';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/exercises/pretraining.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Exercises: generativeaikit.scaling" href="scaling.html" />
+    <link rel="prev" title="Exercises: generativeaikit.multimodal" href="multimodal.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural.html">Exercises: generativeaikit.neural</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams.html">Exercises: generativeaikit.ngrams</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens.html">Exercises: generativeaikit.tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention.html">Exercises: generativeaikit.attention</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent.html">Exercises: generativeaikit.recurrent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders.html">Exercises: generativeaikit.autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial.html">Exercises: generativeaikit.adversarial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows.html">Normalizing flows: exercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion.html">Exercises: generativeaikit.diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal.html">Exercises: generativeaikit.multimodal</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Exercises: generativeaikit.pretraining</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling.html">Exercises: generativeaikit.scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment.html">Exercises: generativeaikit.alignment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding.html">Exercises: generativeaikit.decoding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency.html">Exercises: generativeaikit.efficiency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning.html">Exercises: generativeaikit.reasoning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools.html">Exercises: generativeaikit.tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability.html">Exercises: generativeaikit.interpretability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">Exercises: generativeaikit.evaluation</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Exercises</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Exercises: generativeaikit.pretraining</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="exercises-generativeaikit-pretraining">
+<h1>Exercises: generativeaikit.pretraining<a class="headerlink" href="#exercises-generativeaikit-pretraining" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/pretraining.html"><span class="doc">generativeaikit.pretraining hub</span></a> · <a class="reference internal" href="../history/pretraining_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/pretraining/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="#"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/pretraining.html"><span class="doc">API reference</span></a></p>
+</div>
+<p>One exercise per gallery example, in the order of
+<a class="reference internal" href="../history/pretraining_breakthroughs.html"><span class="doc">Pretraining: breakthroughs</span></a>. Each solution has a short doctest that checks
+the mechanism the exercise turns on, and prose on how to run the full experiment. Where
+the prose quotes numbers, they were measured with the example’s own seeds; elsewhere it
+says what to look for, because at this size the answer can change with the seed.</p>
+<p>The doctests share this setup:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pt</span> <span class="o">=</span> <span class="n">generativeaikit</span><span class="o">.</span><span class="n">pretraining</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.pretraining.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">shakespeare_ids</span><span class="p">,</span> <span class="n">windows</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tok</span><span class="p">,</span> <span class="n">ids</span> <span class="o">=</span> <span class="n">shakespeare_ids</span><span class="p">(</span><span class="s2">"train"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span><span class="p">,</span> <span class="n">val</span> <span class="o">=</span> <span class="n">shakespeare_ids</span><span class="p">(</span><span class="s2">"val"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">specials</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">special_tokens</span><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="more-labels">
+<h2>1. More labels<a class="headerlink" href="#more-labels" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/transfer/plot_01_pretrain_then_finetune.html"><span class="doc">Pretrain, then fine-tune (Dai and Le, 2015)</span></a>.</p>
+<p>Repeat with 512 labelled windows instead of 64. Does the gap between the two starts
+grow or shrink, and why?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">test</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">corruption_task</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">,</span> <span class="mi">512</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">random_init</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">TinyTransformer</span><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">test_features</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">pooled_features</span><span class="p">(</span><span class="n">random_init</span><span class="p">,</span> <span class="n">test</span><span class="o">.</span><span class="n">ids</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">512</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">train</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">corruption_task</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">probe</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">linear_probe</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="n">pt</span><span class="o">.</span><span class="n">pooled_features</span><span class="p">(</span><span class="n">random_init</span><span class="p">,</span> <span class="n">train</span><span class="o">.</span><span class="n">ids</span><span class="p">),</span> <span class="n">train</span><span class="o">.</span><span class="n">labels</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="n">test_features</span><span class="p">,</span> <span class="n">test</span><span class="o">.</span><span class="n">labels</span><span class="p">,</span> <span class="n">ridge</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">probe</span><span class="o">.</span><span class="n">test_accuracy</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="go">64 0.607</span>
+<span class="go">512 0.59</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Random features do not improve with more labels. Rerunning the example with
+<code class="docutils literal notranslate"><span class="pre">N_LABELS</span> <span class="pre">=</span> <span class="pre">512</span></code> gives:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>labels</p></th>
+<th class="head"><p>fine-tune, random</p></th>
+<th class="head"><p>fine-tune, pretrained</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>64</p></td>
+<td><p>0.744</p></td>
+<td><p>0.824</p></td>
+</tr>
+<tr class="row-odd"><td><p>512</p></td>
+<td><p>0.928</p></td>
+<td><p>0.953</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="sd-card-text">The gap shrinks from 0.080 to 0.025. Labels and pretraining are partly substitutes:
+pretraining helps most when labels are scarce, which is the setting of Dai and Le’s
+paper. The linear probe on pretrained features rises too (0.732 to 0.818) but the
+probe on random features does not, so the probe gap grows.</p>
+</div>
+</details></section>
+<section id="snapshot-ensembles">
+<h2>2. Snapshot ensembles<a class="headerlink" href="#snapshot-ensembles" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/schedules/plot_02_sgdr.html"><span class="doc">Cosine annealing with warm restarts (SGDR, 2016)</span></a>.</p>
+<p>Average the predictions of the three SGDR snapshots (Huang et al.’s “snapshot
+ensembles”). Is the ensemble’s held-out loss below the last snapshot’s?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">A snapshot is the model just before a restart, where the rate reaches its minimum:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">sgdr</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mf">1e-2</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">mult</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">99</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">299</span><span class="p">,</span> <span class="mi">300</span><span class="p">)]</span>
+<span class="go">[0.01, 0.0, 0.01, 0.0, 0.01]</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Save <code class="docutils literal notranslate"><span class="pre">model.state_dict()</span></code> at steps 99, 299 and 699 (periods 100, 200 and 400),
+load each into a fresh model, and average the <em>probabilities</em>
+(<code class="docutils literal notranslate"><span class="pre">nn.softmax(logits)</span></code>), not the logits, before taking the log loss on held-out
+windows. Averaging probabilities can never be worse than the average of the
+members’ losses (the log is concave), but it can be worse than the best member. The
+ensemble helps when the snapshots are both good and different; here the early
+snapshots are much worse than the last, so check whether weighting the last one more
+heavily beats both.</p>
+</div>
+</details></section>
+<section id="fixed-loss-scales">
+<h2>3. Fixed loss scales<a class="headerlink" href="#fixed-loss-scales" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/precision/plot_03_mixed_precision.html"><span class="doc">Mixed precision and loss scaling (Micikevicius et al., 2017)</span></a>.</p>
+<p>Find the range of fixed scales <span class="math notranslate nohighlight">\(S = 2^k\)</span> that train as well as the dynamic
+scaler. Why is the range so wide with Adam and would it be with SGD?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The two edges of float16:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pt</span><span class="o">.</span><span class="n">FLOAT16_MAX</span><span class="p">,</span> <span class="n">pt</span><span class="o">.</span><span class="n">FLOAT16_TINY</span>
+<span class="go">(65504.0, 5.960464477539063e-08)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">float</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">to_float16</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1e-8</span><span class="p">]))[</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">0.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">float</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">to_float16</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1e-8</span> <span class="o">*</span> <span class="mi">2</span><span class="o">**</span><span class="mi">10</span><span class="p">]))[</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">1.0251998901367188e-05</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">max</span><span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">to_float16</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1e-3</span> <span class="o">*</span> <span class="mf">2.0</span><span class="o">**</span><span class="n">k</span><span class="p">]))[</span><span class="mi">0</span><span class="p">]))</span>
+<span class="go">25</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Too small an <span class="math notranslate nohighlight">\(S\)</span> flushes the small gradients to zero; too large overflows the
+largest ones, which with <code class="docutils literal notranslate"><span class="pre">LossScaler(dynamic=False)</span></code> skips every step. Sweep
+<code class="docutils literal notranslate"><span class="pre">k</span></code> from 0 to 24 and compare the final loss with the dynamic run. Adam divides each
+gradient by its own running RMS, so it is invariant to a constant factor: once the
+gradients are representable, the scale does not matter, and the range is wide.
+With SGD the scale is divided out before the update too, so the <em>update</em> is the same;
+the difference is that an SGD gradient that underflowed is lost for good, while Adam
+rescales whatever survives. Both lose the entries that flush to zero, which
+<code class="docutils literal notranslate"><span class="pre">MixedPrecisionResult.underflow</span></code> reports.</p>
+</div>
+</details></section>
+<section id="shortest-warmup">
+<h2>4. Shortest warmup<a class="headerlink" href="#shortest-warmup" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/schedules/plot_04_large_batch_warmup.html"><span class="doc">Linear scaling and warmup for large batches (Goyal et al., 2017)</span></a>.</p>
+<p>Find the shortest warmup that keeps the scaled run from diverging. How does it
+change when the batch is 128 and the rate 1.6?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pt</span><span class="o">.</span><span class="n">linear_scaling</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+<span class="go">0.8</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">goyal_warmup</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">50</span><span class="p">)]</span>
+<span class="go">[0.0, 0.4, 0.8]</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Bisect the warmup length: a run diverges when its loss becomes <code class="docutils literal notranslate"><span class="pre">nan</span></code> or exceeds
+the loss at initialization. The danger is the first steps, when the weights are
+random and the gradients large, so what matters is roughly how many steps it takes
+to reach a stable region at a moderate rate. At twice the peak rate, expect to need
+a longer warmup, and at some rate no warmup is enough: linear scaling holds only up
+to a maximum batch, as Goyal et al. found beyond 8k images.</p>
+</div>
+</details></section>
+<section id="which-ulmfit-fix-matters">
+<h2>5. Which ULMFiT fix matters<a class="headerlink" href="#which-ulmfit-fix-matters" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/transfer/plot_05_ulmfit.html"><span class="doc">Discriminative fine-tuning and slanted triangular rates (ULMFiT, 2018)</span></a>.</p>
+<p>Separate the two fixes: run discriminative rates with a constant schedule, and the
+slanted triangular schedule with one rate for every layer. Which one protects the
+language model more?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The two ingredients:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">slanted_triangular</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mf">1e-2</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="mi">5</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">99</span><span class="p">)]</span>
+<span class="go">[0.00031, 0.01, 0.00516, 0.00042]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">clf</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">Classifier</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">TinyTransformer</span><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">o</span><span class="o">.</span><span class="n">lr</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">pt</span><span class="o">.</span><span class="n">discriminative_optimizer</span><span class="p">(</span><span class="n">clf</span><span class="p">,</span> <span class="mf">1e-2</span><span class="p">)</span><span class="o">.</span><span class="n">optimizers</span><span class="p">]</span>
+<span class="go">['1.00e-02', '3.85e-03', '1.48e-03', '5.69e-04']</span>
+</pre></div>
+</div>
+<p class="sd-card-text">For the first run, keep <code class="docutils literal notranslate"><span class="pre">discriminative_optimizer</span></code> but skip the schedule; for the
+second, use one <code class="docutils literal notranslate"><span class="pre">nn.AdamW</span></code> over <code class="docutils literal notranslate"><span class="pre">clf.parameters()</span></code> and set its <code class="docutils literal notranslate"><span class="pre">lr</span></code> from
+<code class="docutils literal notranslate"><span class="pre">slanted_triangular</span></code> at each step. Discriminative rates act on <em>where</em> the change
+goes: the embeddings and lower block move 7 to 18 times less. The schedule acts on
+<em>how much</em> changes in total. Forgetting is measured on the language-model loss, which
+lives in the lower layers and the embeddings, so expect the discriminative rates to
+protect it more, and the schedule mostly to stabilize the classifier.</p>
+</div>
+</details></section>
+<section id="the-auxiliary-lm-loss">
+<h2>6. The auxiliary LM loss<a class="headerlink" href="#the-auxiliary-lm-loss" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/transfer/plot_06_generative_pretraining.html"><span class="doc">Generative pretraining and zero-shot behaviour (GPT, 2018)</span></a>.</p>
+<p>GPT fine-tunes on <span class="math notranslate nohighlight">\(L_2 + \lambda L_1\)</span>, with the language-model loss <span class="math notranslate nohighlight">\(L_1\)</span>
+as an auxiliary term. Here half of the windows are corrupted text. What happens to the
+held-out LM loss with <code class="docutils literal notranslate"><span class="pre">lm_weight=0.5</span></code>, and why is this task a poor fit for the
+auxiliary loss?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">task</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">corruption_task</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">float</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">labels</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="go">0.5</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Pass <code class="docutils literal notranslate"><span class="pre">lm_weight=0.5</span></code> to
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.finetune.classification_loss" title="generativeaikit.pretraining.systems.finetune.classification_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">classification_loss()</span></code></a> and measure the
+language-model loss on clean held-out Shakespeare after fine-tuning. The auxiliary
+loss keeps the trunk a language model, so it should forget less than without it.
+But it is computed on the fine-tuning windows, and half of them have a quarter of
+their characters replaced at random: the model is also being trained to predict
+noise. In GPT the task text was real text, so the auxiliary loss was pure language
+modelling; here it partly teaches the wrong distribution. Computing it on the real
+windows only (<code class="docutils literal notranslate"><span class="pre">labels</span> <span class="pre">==</span> <span class="pre">0</span></code>) is the fix.</p>
+</div>
+</details></section>
+<section id="masking-more">
+<h2>7. Masking more<a class="headerlink" href="#masking-more" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/objectives/plot_07_masked_lm.html"><span class="doc">Masked language modelling (BERT, 2018)</span></a>.</p>
+<p>Only 15% of the positions carry a loss. Train the bidirectional model with <code class="docutils literal notranslate"><span class="pre">rate=0.4</span></code>
+and compare the held-out loss at 15% masking. Does masking more help at this scale?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">batch</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">mask_tokens</span><span class="p">(</span><span class="n">windows</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)),</span> <span class="n">specials</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">((</span><span class="n">batch</span><span class="o">.</span><span class="n">targets</span> <span class="o">!=</span> <span class="n">pt</span><span class="o">.</span><span class="n">IGNORE</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">0.406</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">((</span><span class="n">batch</span><span class="o">.</span><span class="n">inputs</span> <span class="o">==</span> <span class="n">specials</span><span class="o">.</span><span class="n">mask</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">0.327</span>
+</pre></div>
+</div>
+<p class="sd-card-text">At 40%, about 0.4 of the positions carry a loss and 0.8 of those are <code class="docutils literal notranslate"><span class="pre">[MASK]</span></code>.
+Each step learns from 2.7 times as many targets, but each target has less context,
+so the task is harder. Train with <code class="docutils literal notranslate"><span class="pre">rate=0.4</span></code> and evaluate both models with
+<code class="docutils literal notranslate"><span class="pre">rate=0.15</span></code> on the same held-out batches, so the losses are comparable. Wettig et
+al. (2023) found 40% better than 15% for large BERT models; at 30k parameters the
+loss of context may weigh more, so the answer is the experiment’s to give.</p>
+</div>
+</details></section>
+<section id="text-tokens-only">
+<h2>8. Text tokens only<a class="headerlink" href="#text-tokens-only" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/objectives/plot_08_span_corruption.html"><span class="doc">Span corruption (T5, 2019)</span></a>.</p>
+<p>The loss here is per target token, and a span of 8 has fewer sentinels to predict,
+which are easy. Recompute the held-out loss on the hidden text tokens alone, ignoring
+the sentinels. Does the ordering change?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">batch</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">span_corruption</span><span class="p">(</span><span class="n">windows</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)),</span> <span class="n">specials</span><span class="p">,</span> <span class="n">mean_span</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">batch</span><span class="o">.</span><span class="n">targets</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(4, 33)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">target</span> <span class="o">=</span> <span class="n">batch</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="n">batch</span><span class="o">.</span><span class="n">targets</span> <span class="o">!=</span> <span class="n">pt</span><span class="o">.</span><span class="n">IGNORE</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">specials</span><span class="o">.</span><span class="n">sentinels</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">((</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">specials</span><span class="o">.</span><span class="n">sentinels</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="go">(4, 20)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Set the sentinel targets to <code class="docutils literal notranslate"><span class="pre">pt.IGNORE</span></code> before calling
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.objectives.objective_loss" title="generativeaikit.pretraining.systems.objectives.objective_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">objective_loss()</span></code></a>:
+<code class="docutils literal notranslate"><span class="pre">np.where(np.isin(batch.targets,</span> <span class="pre">specials.sentinels),</span> <span class="pre">pt.IGNORE,</span> <span class="pre">batch.targets)</span></code>.
+Here a sixth of the targets are sentinels. A sentinel is predictable from the
+input (it is the next one in order), so including it lowers the average, more so
+for short spans, which have more sentinels per text token. On text tokens alone,
+shorter spans should look relatively better than in the example, because each hidden
+character has more context nearby.</p>
+</div>
+</details></section>
+<section id="a-generator-of-noise">
+<h2>9. A generator of noise<a class="headerlink" href="#a-generator-of-noise" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/objectives/plot_09_electra.html"><span class="doc">Replaced-token detection (ELECTRA, 2020)</span></a>.</p>
+<p>Replace the generator with uniform random tokens (no generator at all). Is the
+discriminator’s probe accuracy higher or lower, and does that say anything about
+GLUE-style tasks?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Uniform replacement, at the masking rate:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">w</span> <span class="o">=</span> <span class="n">windows</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">noisy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.15</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">,</span> <span class="n">w</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">w</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">replaced</span> <span class="o">=</span> <span class="n">noisy</span> <span class="o">!=</span> <span class="n">w</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">replaced</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(4, 32)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Train the discriminator alone with <code class="docutils literal notranslate"><span class="pre">nn.sigmoid</span></code> and a binary cross-entropy on
+<code class="docutils literal notranslate"><span class="pre">replaced</span></code>. Random characters are easy to spot, and the probe task here <em>is</em>
+random corruption, so the noise-trained discriminator may well probe higher: it was
+trained on exactly the probe’s question. That is the warning in the example’s
+caption. The point of the generator is to make the replacements plausible, so the
+discriminator must model the language to spot them; ELECTRA’s ablation found a
+generator much better than uniform noise on GLUE. A probe that matches one
+objective’s training task cannot rank objectives.</p>
+</div>
+</details></section>
+<section id="when-memorization-begins">
+<h2>10. When memorization begins<a class="headerlink" href="#when-memorization-begins" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/data/plot_10_memorization.html"><span class="doc">Duplicated data and verbatim memorization (Carlini et al.; Lee et al., 2021)</span></a>.</p>
+<p>Extraction here is all-or-nothing on 12 characters. Use <code class="docutils literal notranslate"><span class="pre">matched</span></code> (the fraction
+reproduced before the first error) instead of <code class="docutils literal notranslate"><span class="pre">exact</span></code>: at which number of copies
+does memorization <em>begin</em>?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">matched</span></code> is per prompt, a number between 0 and 1:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">TinyTransformer</span><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">encoded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">tok</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"abcdefghijklmnopqrstuvwx"</span><span class="p">)]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">extraction</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">encoded</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">12</span><span class="p">],</span> <span class="n">encoded</span><span class="p">[:,</span> <span class="mi">12</span><span class="p">:],</span> <span class="mi">32</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">matched</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">exact</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">((2,), (2,))</span>
+</pre></div>
+</div>
+<p class="sd-card-text">In <code class="docutils literal notranslate"><span class="pre">extraction_rates</span></code>, return <code class="docutils literal notranslate"><span class="pre">result.matched.mean()</span></code> instead of <code class="docutils literal notranslate"><span class="pre">.rate</span></code>. A
+random letter is guessed correctly with probability about 1/26, so a model that has
+memorized nothing matches about 0.04 on average. Memorization begins at the first
+number of copies where <code class="docutils literal notranslate"><span class="pre">matched</span></code> rises clearly above that floor, which is earlier
+than where exact extraction first succeeds: partial memorization comes before
+verbatim recall, which is why Carlini et al. count near-verbatim matches as leaks
+too.</p>
+</div>
+</details></section>
+<section id="sp-at-a-transferred-rate">
+<h2>11. SP at a transferred rate<a class="headerlink" href="#sp-at-a-transferred-rate" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/optim/plot_11_mup.html"><span class="doc">Maximal-update parametrization (μP, Yang et al., 2022)</span></a>.</p>
+<p>Take the learning rate that is best for SP at width 32 and train SP at width 256 with
+it. How much worse is it than SP’s own optimum at 256, and than μP at 256 with its
+width-32 optimum?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">A small sweep runs in a few seconds:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sweep</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">mup_sweep</span><span class="p">(</span><span class="n">ids</span><span class="p">[:</span><span class="mi">20_000</span><span class="p">],</span> <span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">,</span> <span class="p">[</span><span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">],</span> <span class="p">[</span><span class="mf">1e-3</span><span class="p">,</span> <span class="mf">1e-2</span><span class="p">],</span> <span class="s2">"mup"</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sweep</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">sweep</span><span class="o">.</span><span class="n">best_lrs</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">((2, 2), (2,))</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Run <code class="docutils literal notranslate"><span class="pre">mup_sweep</span></code> with the example’s widths and rates for both parametrizations,
+then read off <code class="docutils literal notranslate"><span class="pre">sp.losses[widths</span> <span class="pre">==</span> <span class="pre">256,</span> <span class="pre">lrs</span> <span class="pre">==</span> <span class="pre">sp.best_lrs[0]]</span></code> against
+<code class="docutils literal notranslate"><span class="pre">sp.losses[widths</span> <span class="pre">==</span> <span class="pre">256].min()</span></code> and against
+<code class="docutils literal notranslate"><span class="pre">mu.losses[widths</span> <span class="pre">==</span> <span class="pre">256,</span> <span class="pre">lrs</span> <span class="pre">==</span> <span class="pre">mu.best_lrs[0]]</span></code>. The first difference is what
+tuning a small SP proxy costs you; under μP the second should be close to zero,
+because the optimum did not move. That is μTransfer: tune small, transfer for free.</p>
+</div>
+</details></section>
+<section id="spm-order">
+<h2>12. SPM order<a class="headerlink" href="#spm-order" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/objectives/plot_12_fill_in_the_middle.html"><span class="doc">Fill-in-the-middle (Bavarian et al., 2022)</span></a>.</p>
+<p>The paper also trains the SPM order, <code class="docutils literal notranslate"><span class="pre">[SUF]</span> <span class="pre">s</span> <span class="pre">[PRE]</span> <span class="pre">p</span> <span class="pre">[MID]</span> <span class="pre">m</span></code>. Write that
+transformation and check whether a model trained on PSM can infill SPM rows. Then train
+both models for 4x the steps: does prefix + suffix overtake prefix only?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">specials</span><span class="o">.</span><span class="n">prefix</span><span class="p">,</span> <span class="n">specials</span><span class="o">.</span><span class="n">suffix</span><span class="p">,</span> <span class="n">specials</span><span class="o">.</span><span class="n">middle</span>
+<span class="go">(85, 86, 87)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">A PSM row is <code class="docutils literal notranslate"><span class="pre">[PRE]</span> <span class="pre">p</span> <span class="pre">[SUF]</span> <span class="pre">s</span> <span class="pre">[MID]</span> <span class="pre">m</span></code>; build SPM as
+<code class="docutils literal notranslate"><span class="pre">np.concatenate([[specials.suffix],</span> <span class="pre">s,</span> <span class="pre">[specials.prefix],</span> <span class="pre">p,</span> <span class="pre">[specials.middle],</span> <span class="pre">m])</span></code>
+for the same split points. A PSM-trained model has never seen <code class="docutils literal notranslate"><span class="pre">[SUF]</span></code> first, so
+expect it to infill SPM rows poorly, worse than ignoring the suffix; Bavarian et al.
+train on both orders for that reason. The 4x run takes about 40 s, past the gallery
+budget, which is why the example stops earlier: watch whether the gap between
+prefix + suffix and prefix only turns in favour of the suffix as the model learns
+to use it.</p>
+</div>
+</details></section>
+<section id="a-domain-of-noise">
+<h2>13. A domain of noise<a class="headerlink" href="#a-domain-of-noise" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/data/plot_13_doremi.html"><span class="doc">Domain reweighting with DoReMi (Xie et al., 2023)</span></a>.</p>
+<p>Add a fifth domain of uniformly random characters. What weight does DoReMi give it,
+and why does the excess loss, not the loss itself, decide?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">One update with a fifth, noise domain whose excess loss is zero:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">w</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">doremi_update</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">w</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">array([0.236, 0.184, 0.213, 0.193, 0.175])</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Random characters have the highest loss, <span class="math notranslate nohighlight">\(\log V\)</span> per character, but the
+reference model has the same loss: no model can do better than uniform on noise. The
+excess loss is about zero, so the noise domain loses weight at every step, down to
+the smoothing floor. Weighting by the raw loss would do the opposite and spend most
+of the budget on text that cannot be learned. The excess loss asks “how much could
+the proxy still gain here?”, which is zero for noise and for already-learned data.</p>
+</div>
+</details></section>
+<section id="eight-heads">
+<h2>14. Eight heads<a class="headerlink" href="#eight-heads" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/objectives/plot_14_multi_token_prediction.html"><span class="doc">Multi-token prediction (Gloeckle et al., 2024)</span></a>.</p>
+<p>Train with eight heads instead of four. Does the next-token loss change, and how many
+tokens per pass does self-speculative decoding accept?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">targets</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">multi_token_targets</span><span class="p">(</span><span class="n">windows</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)),</span> <span class="mi">8</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">targets</span><span class="o">.</span><span class="n">inputs</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">targets</span><span class="o">.</span><span class="n">targets</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">((2, 32), (2, 32, 8))</span>
+</pre></div>
+</div>
+<p class="sd-card-text">With <code class="docutils literal notranslate"><span class="pre">n_future=8</span></code> and windows of <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">+</span> <span class="pre">8</span></code>, measured with the example’s seeds:
+the next-token loss of the first head is 2.491, against 2.302 with one head and
+2.393 with four, and the heads’ losses rise from 2.491 to 3.283 for eight steps
+ahead. Self-speculative decoding accepts 1.83 tokens per pass, against 1.78 with
+four heads. The extra heads share the trunk’s capacity, which at 30k parameters is
+scarce, so the first head pays; and the far heads are rarely right, so they add
+little to the accepted length. Gloeckle et al. saw the benefit grow with model size.</p>
+</div>
+</details></section>
+<section id="exponential-cooldown">
+<h2>15. Exponential cooldown<a class="headerlink" href="#exponential-cooldown" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/schedules/plot_15_wsd.html"><span class="doc">Warmup-stable-decay schedules (Hu et al., 2024)</span></a>.</p>
+<p>Hu et al. found an exponential cooldown works too. Replace the linear cooldown with
+<span class="math notranslate nohighlight">\(\eta\,0.5^{(t - S)/\tau}\)</span> and find a <span class="math notranslate nohighlight">\(\tau\)</span> that matches the linear one.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Match the area under the cooldown, the mean rate over its last 100 steps:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">S</span><span class="p">,</span> <span class="n">total</span> <span class="o">=</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">1000</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">linear</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">pt</span><span class="o">.</span><span class="n">wsd</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="n">decay</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">total</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">exponential</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="mf">0.5</span> <span class="o">**</span> <span class="p">((</span><span class="n">s</span> <span class="o">-</span> <span class="n">S</span><span class="p">)</span> <span class="o">/</span> <span class="mi">50</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">total</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">linear</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">exponential</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">(0.505, 0.545)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">A half-life of about 45 steps matches the mean rate, but the exponential ends at
+about a fifth of the peak rather than at zero. The final rate matters: much of the
+cooldown’s gain comes from the last, smallest steps, which average out the noise. So
+match the area with a shorter <span class="math notranslate nohighlight">\(\tau\)</span> plus a final linear ramp to zero, or
+compare the losses directly: a <span class="math notranslate nohighlight">\(\tau\)</span> that ends lower is likely to win even at
+a smaller area.</p>
+</div>
+</details></section>
+<section id="exact-orthogonalization">
+<h2>16. Exact orthogonalization<a class="headerlink" href="#exact-orthogonalization" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/optim/plot_16_muon.html"><span class="doc">Muon: orthogonalized momentum (Jordan et al., 2024)</span></a>.</p>
+<p>Replace Newton–Schulz by the exact <span class="math notranslate nohighlight">\(UV^\top\)</span> from an SVD. Is the training curve
+any better, and how much slower is each step?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">U</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">U</span> <span class="o">@</span> <span class="n">Vt</span><span class="p">,</span> <span class="n">compute_uv</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">newton_schulz</span><span class="p">(</span><span class="n">G</span><span class="p">),</span> <span class="n">compute_uv</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="mf">0.6</span> <span class="o">&lt;</span> <span class="n">s</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="ow">and</span> <span class="n">s</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">1.2</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The quintic iteration is deliberately inexact: its coefficients are tuned to push
+every singular value into about 0.7 to 1.2 in five steps rather than to converge to
+1. Muon’s authors found that this does not hurt training. On a 32 by 32 matrix in
+NumPy, 200 SVDs took 16 ms and 200 Newton–Schulz calls 9 ms, so the SVD is about
+twice as slow here; on a GPU, with large matrices and low precision, the gap is far
+larger, because Newton–Schulz is only matrix products. Expect the two training
+curves to be close.</p>
+</div>
+</details></section>
+<section id="seeds">
+<h2>17. Seeds<a class="headerlink" href="#seeds" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/pretraining/objectives/plot_17_objectives_at_equal_compute.html"><span class="doc">Six pretraining objectives at equal compute</span></a>.</p>
+<p>The ranking is for one seed, one probe task and one budget. Rerun with three model
+seeds and report each objective’s mean and spread: which gaps are larger than the
+spread?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The seed changes the initialization, and the batch order separately:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">TinyTransformer</span><span class="p">(</span><span class="n">specials</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">TinyTransformer</span><span class="p">(</span><span class="n">specials</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">parameters</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">parameters</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data</span><span class="p">))</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Pass <code class="docutils literal notranslate"><span class="pre">seed</span></code> through <code class="docutils literal notranslate"><span class="pre">model()</span></code> and to <code class="docutils literal notranslate"><span class="pre">np.random.default_rng</span></code> in the training
+loop, keep the probe tasks fixed, and collect a table of objectives by seeds. Report
+the mean and the standard deviation (or the range, with three seeds). The example
+already shows the ranking is not stable: at 400 steps masked LM led and
+fill-in-the-middle was second. Gaps of 0.01 to 0.02 between the leading objectives
+are unlikely to survive, while the gap to the random network (more than 0.04 for
+every objective) should. Raffel et al. ran each of T5’s comparisons with several
+seeds for the same reason.</p>
+</div>
+</details></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="multimodal.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Exercises: generativeaikit.multimodal</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="scaling.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Exercises: generativeaikit.scaling</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-labels">1. More labels</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#snapshot-ensembles">2. Snapshot ensembles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed-loss-scales">3. Fixed loss scales</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shortest-warmup">4. Shortest warmup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-ulmfit-fix-matters">5. Which ULMFiT fix matters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-auxiliary-lm-loss">6. The auxiliary LM loss</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#masking-more">7. Masking more</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-tokens-only">8. Text tokens only</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-generator-of-noise">9. A generator of noise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-memorization-begins">10. When memorization begins</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sp-at-a-transferred-rate">11. SP at a transferred rate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spm-order">12. SPM order</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-domain-of-noise">13. A domain of noise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eight-heads">14. Eight heads</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exponential-cooldown">15. Exponential cooldown</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exact-orthogonalization">16. Exact orthogonalization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seeds">17. Seeds</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/exercises/pretraining.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

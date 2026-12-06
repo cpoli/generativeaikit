@@ -1,0 +1,32 @@
+generativeaikit.interpretability: Interpretability
+==================================================
+
+Probes, attention patterns, induction heads, activation patching, superposition and sparse dictionaries in tiny transformers.
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: History
+      :link: /history/interpretability_breakthroughs
+      :link-type: doc
+
+      The breakthroughs behind this subpackage, linked to the implementation.
+
+   .. grid-item-card:: Examples
+      :link: /api/gallery/interpretability/index
+      :link-type: doc
+
+      The runnable example gallery.
+
+   .. grid-item-card:: Exercises
+      :link: /exercises/interpretability
+      :link-type: doc
+
+      Exercises with worked solutions.
+
+   .. grid-item-card:: API reference
+      :link: /api/interpretability
+      :link-type: doc
+
+      Every public class and function.
+

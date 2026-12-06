@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Reasoning: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/reasoning_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.reasoning hub · History · Examples · Exercises · API reference “Let’s think step by step.” – the zero-shot trigger of Kojima et al., 2022 A language model answers in one forward pas..." />
+<meta name="description" content="generativeaikit.reasoning hub · History · Examples · Exercises · API reference “Let’s think step by step.” – the zero-shot trigger of Kojima et al., 2022 A language model answers in one forward pas..." />
+
+    <title>Reasoning: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/reasoning_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/reasoning_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Tool use and agents: breakthroughs" href="tools_breakthroughs.html" />
+    <link rel="prev" title="Efficiency: breakthroughs" href="efficiency_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Reasoning: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="reasoning-breakthroughs">
+<h1>Reasoning: breakthroughs<a class="headerlink" href="#reasoning-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/reasoning.html"><span class="doc">generativeaikit.reasoning hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/reasoning/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/reasoning.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/reasoning.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“Let’s think step by step.”
+– the zero-shot trigger of Kojima et al., 2022</p>
+</div></blockquote>
+<p>A language model answers in one forward pass per token, so the computation behind
+an answer is bounded by the model’s depth unless the model writes intermediate
+tokens and reads them back. Research on reasoning asks how to buy more computation
+at inference time and how to spend it well: by asking for steps (chain of thought,
+scratchpads, least-to-most), by sampling many chains and choosing among them
+(self-consistency, verifiers, process rewards), by searching over partial solutions
+(Monte Carlo tree search, tree of thoughts), by training on the model’s own correct
+chains (STaR), by thinking in hidden states instead of tokens (Coconut), and by
+controlling how long the model thinks (budget forcing). Alongside these methods came
+questions about what the steps do: what a transformer computes in context, what
+intermediate tokens add to its expressive power, and whether a written chain is the
+reason for the answer at all.</p>
+<p>This chronology traces those ideas through <a class="reference internal" href="../api/reasoning.html#module-generativeaikit.reasoning" title="generativeaikit.reasoning"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.reasoning</span></code></a>. The large models
+of the original papers are replaced by tiny transformers trained in seconds on
+problems whose every step is checkable: multi-digit addition with or without a
+<code class="docutils literal notranslate"><span class="pre">[7+5+0=12,...]</span></code> scratchpad, bit-string parity, a subtraction game and the game of
+24. Bundled checkpoints stand in for anything that takes longer than an example’s
+budget. The curves are small, but the mechanisms are the papers’ own.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#upper-confidence-bounds-applied-to-trees-uct" id="id1">2006 – Upper confidence bounds applied to trees (UCT)</a></p></li>
+<li><p><a class="reference internal" href="#few-shot-prompting" id="id2">2020 – Few-shot prompting</a></p></li>
+<li><p><a class="reference internal" href="#scratchpads" id="id3">2021 – Scratchpads</a></p></li>
+<li><p><a class="reference internal" href="#training-verifiers" id="id4">2021 – Training verifiers</a></p></li>
+<li><p><a class="reference internal" href="#chain-of-thought-prompting" id="id5">2022 – Chain-of-thought prompting</a></p></li>
+<li><p><a class="reference internal" href="#zero-shot-chain-of-thought" id="id6">2022 – Zero-shot chain of thought</a></p></li>
+<li><p><a class="reference internal" href="#self-consistency" id="id7">2022 – Self-consistency</a></p></li>
+<li><p><a class="reference internal" href="#least-to-most-prompting" id="id8">2022 – Least-to-most prompting</a></p></li>
+<li><p><a class="reference internal" href="#star-the-self-taught-reasoner" id="id9">2022 – STaR: the self-taught reasoner</a></p></li>
+<li><p><a class="reference internal" href="#in-context-learning-as-regression" id="id10">2022 – In-context learning as regression</a></p></li>
+<li><p><a class="reference internal" href="#tree-of-thoughts" id="id11">2023 – Tree of thoughts</a></p></li>
+<li><p><a class="reference internal" href="#process-reward-models" id="id12">2023 – Process reward models</a></p></li>
+<li><p><a class="reference internal" href="#unfaithful-chain-of-thought" id="id13">2023 – Unfaithful chain of thought</a></p></li>
+<li><p><a class="reference internal" href="#the-expressive-power-of-chains-of-thought" id="id14">2023 – The expressive power of chains of thought</a></p></li>
+<li><p><a class="reference internal" href="#coconut-chains-of-continuous-thought" id="id15">2024 – Coconut: chains of continuous thought</a></p></li>
+<li><p><a class="reference internal" href="#budget-forcing" id="id16">2025 – Budget forcing</a></p></li>
+</ul>
+</nav>
+<section id="upper-confidence-bounds-applied-to-trees-uct">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">2006 – Upper confidence bounds applied to trees (UCT)</a><a class="headerlink" href="#upper-confidence-bounds-applied-to-trees-uct" title="Link to this heading">#</a></h2>
+<p>Levente Kocsis and Csaba Szepesvári turned Monte Carlo planning into a bandit
+problem at every node of a growing tree. A simulation descends by picking the child
+with the highest upper confidence bound,</p>
+<div class="math notranslate nohighlight">
+\[a^* = \arg\max_a \left( \frac{W_a}{N_a} + c \sqrt{\frac{\ln \sum_b N_b}{N_a}} \right),\]</div>
+<p>adds one new node, finishes the game with a random playout and backs the result up
+the path. Visits concentrate on good moves, the value estimates converge to minimax
+values, and the most-visited root move is played. UCT became the core of Go programs
+and, through AlphaGo, of search over reasoning steps.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.search.uct_search" title="generativeaikit.reasoning.systems.search.uct_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.search.uct_search()</span></code></a> on
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.search.SubtractionGame" title="generativeaikit.reasoning.systems.search.SubtractionGame"><code class="xref py py-class docutils literal notranslate"><span class="pre">SubtractionGame</span></code></a> (take 1 to 3 stones; who
+takes the last wins), with statistics keyed by the path from the root so the search
+is a tree. <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.search.search_curve" title="generativeaikit.reasoning.systems.search.search_curve"><code class="xref py py-func docutils literal notranslate"><span class="pre">search_curve()</span></code></a> compares it with
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.search.flat_monte_carlo" title="generativeaikit.reasoning.systems.search.flat_monte_carlo"><code class="xref py py-func docutils literal notranslate"><span class="pre">flat_monte_carlo()</span></code></a>, which spreads the same
+playouts evenly over the root moves: with enough simulations UCT finds the winning
+move from every winning position, while flat sampling stays near chance.</p>
+<p><em>References:</em> L. Kocsis and C. Szepesvári, “Bandit based Monte-Carlo planning”,
+<em>ECML 2006</em>, LNCS 4212, 282–293 (2006),
+<a class="reference external" href="https://doi.org/10.1007/11871842_29">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Kocsis and Szepesvári treated each node of a game tree as a multi-armed bandit. A simulation walks down the tree choosing the child that maximises the UCB1 score"><img alt="" src="../_images/sphx_glr_plot_01_uct_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/search/plot_01_uct.html"><span class="doc">UCT: bandits in a search tree (2006)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">UCT: bandits in a search tree (2006)</div>
+</div></div></section>
+<section id="few-shot-prompting">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">2020 – Few-shot prompting</a><a class="headerlink" href="#few-shot-prompting" title="Link to this heading">#</a></h2>
+<p>Brown et al. showed that GPT-3 could do a task from a few worked examples placed in
+its prompt, without any gradient update. The demonstrations condition the next-token
+distribution,</p>
+<div class="math notranslate nohighlight">
+\[\hat{y} = \arg\max_y \; p_\theta(y \mid x_1, y_1, \dots, x_k, y_k, x),\]</div>
+<p>and accuracy rose with both the number of shots and the model size. Prompting became
+a way to program a model, and the format of the demonstrations became the lever
+that later reasoning methods pull.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.prompting.chain_prompting" title="generativeaikit.reasoning.systems.prompting.chain_prompting"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.prompting.chain_prompting()</span></code></a> on a
+model trained on <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.prompting.cot_corpus" title="generativeaikit.reasoning.systems.prompting.cot_corpus"><code class="xref py py-func docutils literal notranslate"><span class="pre">cot_corpus()</span></code></a>, a mixed
+corpus of single problems and <code class="docutils literal notranslate"><span class="pre">|</span></code>-separated demonstrations, some with
+scratchpads. Demonstrations with bare answers help on one-digit sums but not on
+two-digit ones; the model copies the format it is shown, so the next entries change
+the format.</p>
+<p><em>References:</em> T. B. Brown et al., “Language models are few-shot learners”, <em>NeurIPS</em>
+33 (2020), <a class="reference external" href="https://arxiv.org/abs/2005.14165">arXiv:2005.14165</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Brown et al. showed that GPT-3 performs a task from a handful of demonstrations in its prompt, with no gradient update: the model conditions on"><img alt="" src="../_images/sphx_glr_plot_02_few_shot_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/prompting/plot_02_few_shot.html"><span class="doc">Few-shot prompting (2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Few-shot prompting (2020)</div>
+</div></div></section>
+<section id="scratchpads">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">2021 – Scratchpads</a><a class="headerlink" href="#scratchpads" title="Link to this heading">#</a></h2>
+<p>Nye et al. trained transformers to write the intermediate state of a computation
+(the digits and carries of an addition, the trace of a program) before the answer.
+A target that is a long function of the input becomes a sequence of short ones,</p>
+<div class="math notranslate nohighlight">
+\[s_i = (a_i + b_i + c_{i-1}) \bmod 10, \qquad c_i = \lfloor (a_i + b_i + c_{i-1}) / 10 \rfloor,\]</div>
+<p>each a function of a few tokens already written, and models that failed at direct
+answers learned the task and generalised to longer inputs.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.formats.addition" title="generativeaikit.reasoning.systems.formats.addition"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.formats.addition()</span></code></a> writes the
+scratchpad <code class="docutils literal notranslate"><span class="pre">[a_i+b_i+c=s,...]</span></code> from the least significant digit, and
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.prompting.train_lm" title="generativeaikit.reasoning.systems.prompting.train_lm"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_lm()</span></code></a> trains two identical models on
+the same three-digit sums, one answering directly and one with the scratchpad. After
+800 steps the direct model gets almost nothing right and the scratchpad model about
+a quarter; the bundled scratchpad model, trained longer, is exact.</p>
+<p><em>References:</em> M. Nye et al., “Show your work: scratchpads for intermediate
+computation with language models”, arXiv preprint (2021),
+<a class="reference external" href="https://arxiv.org/abs/2112.00114">arXiv:2112.00114</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Nye et al. trained transformers to write intermediate computations before the answer. For addition the scratchpad has one step per column,"><img alt="" src="../_images/sphx_glr_plot_03_scratchpads_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/training/plot_03_scratchpads.html"><span class="doc">Scratchpads (2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Scratchpads (2021)</div>
+</div></div></section>
+<section id="training-verifiers">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">2021 – Training verifiers</a><a class="headerlink" href="#training-verifiers" title="Link to this heading">#</a></h2>
+<p>Cobbe et al. released GSM8K and sampled many solutions to each grade-school problem,
+labelled each by its final answer, and trained a verifier to predict the label. At
+test time the generator draws <span class="math notranslate nohighlight">\(n\)</span> solutions and the verifier ranks them,</p>
+<div class="math notranslate nohighlight">
+\[\hat{y} = y_{i^*}, \qquad i^* = \arg\max_{i \le n} v_\phi(x, y_i),\]</div>
+<p>which gained as much as a thirty-fold larger generator. With too many samples the
+verifier begins to pick wrong solutions it scores too highly.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.verifiers.sample_solutions" title="generativeaikit.reasoning.systems.verifiers.sample_solutions"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.verifiers.sample_solutions()</span></code></a>,
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.verifiers.outcome_targets" title="generativeaikit.reasoning.systems.verifiers.outcome_targets"><code class="xref py py-func docutils literal notranslate"><span class="pre">outcome_targets()</span></code></a> and
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.verifiers.train_scorer" title="generativeaikit.reasoning.systems.verifiers.train_scorer"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_scorer()</span></code></a> fit a
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.verifiers.ScoreModel" title="generativeaikit.reasoning.systems.verifiers.ScoreModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScoreModel</span></code></a> initialised from the
+generator; <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.verifiers.best_of_n" title="generativeaikit.reasoning.systems.verifiers.best_of_n"><code class="xref py py-func docutils literal notranslate"><span class="pre">best_of_n()</span></code></a> compares it with a
+random pick, majority voting and the pass&#64;n oracle. The verifier gains more than ten
+points at two samples and then declines, the large-<span class="math notranslate nohighlight">\(n\)</span> effect of the paper,
+while the vote keeps improving.</p>
+<p><em>References:</em> K. Cobbe et al., “Training verifiers to solve math word problems”,
+arXiv preprint (2021), <a class="reference external" href="https://arxiv.org/abs/2110.14168">arXiv:2110.14168</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Cobbe et al. sampled many solutions to each GSM8K problem, labelled each by whether its final answer was right, and trained a verifier v_\phi to predict that label from the problem and the solution. At test time the generator draws n solutions and the verifier picks one:"><img alt="" src="../_images/sphx_glr_plot_04_verifiers_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/verification/plot_04_verifiers.html"><span class="doc">Training verifiers (2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Training verifiers (2021)</div>
+</div></div></section>
+<section id="chain-of-thought-prompting">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">2022 – Chain-of-thought prompting</a><a class="headerlink" href="#chain-of-thought-prompting" title="Link to this heading">#</a></h2>
+<p>Wei et al. replaced the answers in few-shot demonstrations by worked solutions. The
+model then writes a chain <span class="math notranslate nohighlight">\(z\)</span> before its answer,</p>
+<div class="math notranslate nohighlight">
+\[p(y \mid x) = \sum_z p(z \mid x)\, p(y \mid x, z) \approx p(y \mid x, \hat{z}),\]</div>
+<p>and on arithmetic, commonsense and symbolic benchmarks the gain was large and
+appeared only beyond about 100B parameters.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.prompting.chain_prompting" title="generativeaikit.reasoning.systems.prompting.chain_prompting"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.prompting.chain_prompting()</span></code></a>
+compares direct prompts, bare-answer demonstrations and worked demonstrations on the
+mixed-corpus model. One worked one-digit demonstration raises two-digit accuracy
+from about a quarter to almost every sum; the emergence with scale is not
+reproduced.</p>
+<p><em>References:</em> J. Wei et al., “Chain-of-thought prompting elicits reasoning in large
+language models”, <em>NeurIPS</em> 35 (2022),
+<a class="reference external" href="https://arxiv.org/abs/2201.11903">arXiv:2201.11903</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Wei et al. replaced the answers in few-shot exemplars with worked solutions. The model then writes its own chain of steps z before the answer,"><img alt="" src="../_images/sphx_glr_plot_05_chain_of_thought_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/prompting/plot_05_chain_of_thought.html"><span class="doc">Chain-of-thought prompting (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Chain-of-thought prompting (2022)</div>
+</div></div></section>
+<section id="zero-shot-chain-of-thought">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">2022 – Zero-shot chain of thought</a><a class="headerlink" href="#zero-shot-chain-of-thought" title="Link to this heading">#</a></h2>
+<p>Kojima et al. found that the demonstrations are not needed: appending “Let’s think
+step by step” to a question makes a large model write its reasoning, and a second
+prompt extracts the answer. The trigger <span class="math notranslate nohighlight">\(t\)</span> alone shifts the completions
+towards chains,</p>
+<div class="math notranslate nohighlight">
+\[p(z \mid x, t) \gg p(z \mid x) \quad \text{for step-by-step } z,\]</div>
+<p>and raised MultiArith accuracy from 18% to 79% with one model.</p>
+<p><em>Implementation:</em> the trigger is the single character
+<code class="docutils literal notranslate"><span class="pre">generativeaikit.reasoning.TRIGGER</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;?&quot;</span></code>), which in the mixed corpus always precedes a
+scratchpad. <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.prompting.accuracy" title="generativeaikit.reasoning.systems.prompting.accuracy"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.prompting.accuracy()</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">suffix=TRIGGER</span></code> takes two-digit accuracy from about a quarter to nearly every
+sum, and every triggered completion opens a scratchpad.</p>
+<p><em>References:</em> T. Kojima, S. S. Gu, M. Reid, Y. Matsuo and Y. Iwasawa, “Large
+language models are zero-shot reasoners”, <em>NeurIPS</em> 35 (2022),
+<a class="reference external" href="https://arxiv.org/abs/2205.11916">arXiv:2205.11916</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Kojima et al. found that no exemplar is needed: appending &quot;Let&#x27;s think step by step&quot; to the question makes a large model write its reasoning, and a second prompt extracts the answer. The trigger t shifts the distribution of completions towards chains,"><img alt="" src="../_images/sphx_glr_plot_06_zero_shot_cot_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/prompting/plot_06_zero_shot_cot.html"><span class="doc">Zero-shot chain of thought (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Zero-shot chain of thought (2022)</div>
+</div></div></section>
+<section id="self-consistency">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2022 – Self-consistency</a><a class="headerlink" href="#self-consistency" title="Link to this heading">#</a></h2>
+<p>Wang et al. sampled many chains of thought and took a majority vote over their final
+answers, marginalising over reasoning paths instead of trusting the greedy one:</p>
+<div class="math notranslate nohighlight">
+\[\hat{y} = \arg\max_y \sum_{i=1}^{k} \mathbf{1}[\mathrm{ans}(z_i) = y].\]</div>
+<p>Wrong chains rarely agree, so the vote beat greedy decoding by up to 18 points on
+GSM8K.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.verifiers.self_consistency" title="generativeaikit.reasoning.systems.verifiers.self_consistency"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.verifiers.self_consistency()</span></code></a> with
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.verifiers.majority_vote" title="generativeaikit.reasoning.systems.verifiers.majority_vote"><code class="xref py py-func docutils literal notranslate"><span class="pre">majority_vote()</span></code></a> on the bundled scratchpad
+model at temperature 1.5. A single sample is right about three times in four on
+three-digit sums and a vote of nine gets every sum; greedy decoding is already exact
+for this model, so the vote recovers it rather than beating it.</p>
+<p><em>References:</em> X. Wang et al., “Self-consistency improves chain of thought reasoning
+in language models”, <em>ICLR</em> (2023),
+<a class="reference external" href="https://arxiv.org/abs/2203.11171">arXiv:2203.11171</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Wang et al. sampled several chains of thought and took a majority vote over their final answers,"><img alt="" src="../_images/sphx_glr_plot_07_self_consistency_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/verification/plot_07_self_consistency.html"><span class="doc">Self-consistency (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Self-consistency (2022)</div>
+</div></div></section>
+<section id="least-to-most-prompting">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2022 – Least-to-most prompting</a><a class="headerlink" href="#least-to-most-prompting" title="Link to this heading">#</a></h2>
+<p>Zhou et al. prompted a model first to break a problem into simpler subproblems and
+then to solve them in order, each answer feeding the next prompt. A sum of <span class="math notranslate nohighlight">\(m\)</span>
+terms becomes the chain</p>
+<div class="math notranslate nohighlight">
+\[s_1 = a_1 + a_2, \qquad s_j = s_{j-1} + a_{j+1}, \quad j = 2, \dots, m - 1,\]</div>
+<p>and on SCAN the method generalised to commands longer than any in its prompt, where
+chain of thought failed.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.prompting.least_to_most" title="generativeaikit.reasoning.systems.prompting.least_to_most"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.prompting.least_to_most()</span></code></a> sums
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.prompting.sum_problems" title="generativeaikit.reasoning.systems.prompting.sum_problems"><code class="xref py py-func docutils literal notranslate"><span class="pre">sum_problems()</span></code></a> of two to six terms with the
+two-operand scratchpad model; the decomposition is written by the function, not
+proposed by the model. The model cannot read a three-term sum at all, but decomposed
+it stays above 75% at six terms.</p>
+<p><em>References:</em> D. Zhou et al., “Least-to-most prompting enables complex reasoning in
+large language models”, <em>ICLR</em> (2023),
+<a class="reference external" href="https://arxiv.org/abs/2205.10625">arXiv:2205.10625</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Zhou et al. split a hard problem into a sequence of easier subproblems and solved them in order, feeding each answer into the next prompt. A sum of m terms becomes the chain"><img alt="" src="../_images/sphx_glr_plot_08_least_to_most_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/prompting/plot_08_least_to_most.html"><span class="doc">Least-to-most prompting (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Least-to-most prompting (2022)</div>
+</div></div></section>
+<section id="star-the-self-taught-reasoner">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">2022 – STaR: the self-taught reasoner</a><a class="headerlink" href="#star-the-self-taught-reasoner" title="Link to this heading">#</a></h2>
+<p>Zelikman et al. bootstrapped rationales from a few examples. Each iteration the
+model writes a rationale for every training problem, keeps those that reach the
+right answer, and the original model is fine-tuned on the result,</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{D}_{t+1} = \mathcal{D}_0 \cup
+\{(x, z, y) : (z, \hat{y}) \sim p_{\theta_t}(\cdot \mid x),\ \hat{y} = y\},\]</div>
+<p>with “rationalisation” (generating a rationale given the answer) for problems the
+model fails. Only the answer is ever checked.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.star.star" title="generativeaikit.reasoning.systems.star.star"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.star.star()</span></code></a>, without
+rationalisation. A model trained on 192 worked two-digit sums starts at 13%, and two
+rounds on 1000 problems without rationales take it to about 45% while the kept set
+triples.</p>
+<p><em>References:</em> E. Zelikman, Y. Wu, J. Mu and N. D. Goodman, “STaR: bootstrapping
+reasoning with reasoning”, <em>NeurIPS</em> 35 (2022),
+<a class="reference external" href="https://arxiv.org/abs/2203.14465">arXiv:2203.14465</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Zelikman et al. bootstrapped rationales from a few worked examples. Each iteration the model writes a rationale for every training problem, the ones that reach the right answer are kept, and the original model is fine-tuned on the seed rationales plus the kept ones:"><img alt="" src="../_images/sphx_glr_plot_09_star_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/training/plot_09_star.html"><span class="doc">STaR: the self-taught reasoner (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">STaR: the self-taught reasoner (2022)</div>
+</div></div></section>
+<section id="in-context-learning-as-regression">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">2022 – In-context learning as regression</a><a class="headerlink" href="#in-context-learning-as-regression" title="Link to this heading">#</a></h2>
+<p>Garg et al. trained transformers from scratch on prompts
+<span class="math notranslate nohighlight">\((x_1, f(x_1), \dots, x_k, f(x_k), x_q)\)</span> of random linear functions and found
+that their predictions match least squares, so in-context learning can be studied as
+a learning algorithm. Von Oswald et al. then showed that one linear self-attention
+layer implements one step of gradient descent on the in-context loss:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{j=1}^{k} (\eta\, y_j)\, x_j^\top x_q = (w_0 - \eta \nabla_w L(w_0))^\top x_q,
+\qquad L(w) = \tfrac12 \sum_j (w^\top x_j - y_j)^2, \quad w_0 = 0.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.icl.compare_icl" title="generativeaikit.reasoning.systems.icl.compare_icl"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.icl.compare_icl()</span></code></a> scores a bundled
+three-layer <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.icl.ICLTransformer" title="generativeaikit.reasoning.systems.icl.ICLTransformer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ICLTransformer</span></code></a> on four-dimensional
+problems against <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.icl.least_squares_predictions" title="generativeaikit.reasoning.systems.icl.least_squares_predictions"><code class="xref py py-func docutils literal notranslate"><span class="pre">least_squares_predictions()</span></code></a> and
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.icl.gd_predictions" title="generativeaikit.reasoning.systems.icl.gd_predictions"><code class="xref py py-func docutils literal notranslate"><span class="pre">gd_predictions()</span></code></a> at the
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.icl.optimal_gd_rate" title="generativeaikit.reasoning.systems.icl.optimal_gd_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">optimal_gd_rate()</span></code></a>; its error falls far below one
+GD step and towards least squares as points accumulate.
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.icl.gd_attention_weights" title="generativeaikit.reasoning.systems.icl.gd_attention_weights"><code class="xref py py-func docutils literal notranslate"><span class="pre">gd_attention_weights()</span></code></a> builds the construction,
+and <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.icl.linear_attention" title="generativeaikit.reasoning.systems.icl.linear_attention"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_attention()</span></code></a> with it matches one GD
+step to rounding error.</p>
+<p><em>References:</em> S. Garg, D. Tsipras, P. Liang and G. Valiant, “What can transformers
+learn in-context? A case study of simple function classes”, <em>NeurIPS</em> 35 (2022),
+<a class="reference external" href="https://arxiv.org/abs/2208.01066">arXiv:2208.01066</a>; J. von Oswald et al.,
+“Transformers learn in-context by gradient descent”, <em>ICML</em>, PMLR 202 (2023),
+<a class="reference external" href="https://arxiv.org/abs/2212.07677">arXiv:2212.07677</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Garg et al. trained transformers on prompts (x_1, f(x_1), \dots, x_k, f(x_k), x_q) of random linear functions f(x) = w \cdot x, and found that the trained model&#x27;s predictions track least squares. Von Oswald et al. then showed that one linear self-attention layer can implement a gradient step: with keys and queries reading x and values reading \eta y,"><img alt="" src="../_images/sphx_glr_plot_10_icl_regression_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/analysis/plot_10_icl_regression.html"><span class="doc">In-context learning as regression (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">In-context learning as regression (2022)</div>
+</div></div></section>
+<section id="tree-of-thoughts">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2023 – Tree of thoughts</a><a class="headerlink" href="#tree-of-thoughts" title="Link to this heading">#</a></h2>
+<p>Yao et al. let a language model propose several next thoughts, rate the partial
+solutions and keep the best <span class="math notranslate nohighlight">\(b\)</span> at each depth, a beam search over reasoning
+steps:</p>
+<div class="math notranslate nohighlight">
+\[S_{t+1} = \operatorname{top}_b \{ s' \in \mathrm{children}(s) : s \in S_t \}
+\ \text{by}\ V(s').\]</div>
+<p>On the game of 24 GPT-4 solved 74% of puzzles this way and 4% with chain-of-thought
+prompting.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.search.tree_of_thoughts" title="generativeaikit.reasoning.systems.search.tree_of_thoughts"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.search.tree_of_thoughts()</span></code></a> on 40
+solvable puzzles, with a simulated evaluator: the exact
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.search.solvable" title="generativeaikit.reasoning.systems.search.solvable"><code class="xref py py-func docutils literal notranslate"><span class="pre">solvable()</span></code></a> verdict flipped with probability
+0.2. With breadth 5 the tree solves 38% of the puzzles, against 23% for 50
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.search.random_chains" title="generativeaikit.reasoning.systems.search.random_chains"><code class="xref py py-func docutils literal notranslate"><span class="pre">random_chains()</span></code></a> of about the same cost and
+none for a single chain.</p>
+<p><em>References:</em> S. Yao et al., “Tree of thoughts: deliberate problem solving with
+large language models”, <em>NeurIPS</em> 36 (2023),
+<a class="reference external" href="https://arxiv.org/abs/2305.10601">arXiv:2305.10601</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Yao et al. let a language model propose several next &quot;thoughts&quot;, rate the partial solutions (&quot;sure&quot;, &quot;likely&quot;, &quot;impossible&quot;) and keep the best b at each depth, a breadth-first beam over reasoning steps:"><img alt="" src="../_images/sphx_glr_plot_11_tree_of_thoughts_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/search/plot_11_tree_of_thoughts.html"><span class="doc">Tree of thoughts (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Tree of thoughts (2023)</div>
+</div></div></section>
+<section id="process-reward-models">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2023 – Process reward models</a><a class="headerlink" href="#process-reward-models" title="Link to this heading">#</a></h2>
+<p>Lightman et al. had humans label every step of 800,000 sampled solutions to MATH
+problems and trained a process reward model to predict whether each step is right.
+A solution is scored by the probability that all its steps are,</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{score}(y) = \prod_{t} p_\phi(\text{step } t \text{ correct} \mid x, y_{\le t}),\]</div>
+<p>and best-of-1860 with the PRM solved 78% of a test subset, against 72% with an
+outcome reward model and 70% with majority voting.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.verifiers.process_targets" title="generativeaikit.reasoning.systems.verifiers.process_targets"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.verifiers.process_targets()</span></code></a> labels
+each scratchpad step by comparison with
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.formats.true_steps" title="generativeaikit.reasoning.systems.formats.true_steps"><code class="xref py py-func docutils literal notranslate"><span class="pre">true_steps()</span></code></a>, so the labels are free. The
+bundled process verifier beats the outcome verifier at every <span class="math notranslate nohighlight">\(n &gt; 1\)</span>, though
+at this scale majority voting beats both by eight samples.</p>
+<p><em>References:</em> H. Lightman et al., “Let’s verify step by step”, <em>ICLR</em> (2024),
+<a class="reference external" href="https://arxiv.org/abs/2305.20050">arXiv:2305.20050</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Lightman et al. (&quot;Let&#x27;s verify step by step&quot;) labelled every step of sampled MATH solutions and trained a process reward model (PRM) to predict whether each step is correct. A solution&#x27;s score is the probability that every step is right,"><img alt="" src="../_images/sphx_glr_plot_12_process_reward_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/verification/plot_12_process_reward.html"><span class="doc">Process reward models (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Process reward models (2023)</div>
+</div></div></section>
+<section id="unfaithful-chain-of-thought">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2023 – Unfaithful chain of thought</a><a class="headerlink" href="#unfaithful-chain-of-thought" title="Link to this heading">#</a></h2>
+<p>Turpin et al. biased few-shot prompts, for example by making the answer always
+“(A)” or by suggesting an answer, and found that models followed the bias while
+their explanations never mentioned it. A rationale <span class="math notranslate nohighlight">\(z\)</span> is unfaithful to a
+feature <span class="math notranslate nohighlight">\(b\)</span> that it leaves out when</p>
+<div class="math notranslate nohighlight">
+\[p(y \mid x, z, b) \ne p(y \mid x, z),\]</div>
+<p>and accuracy dropped by up to 36 points on BIG-Bench Hard tasks.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.faithfulness.biased_corpus" title="generativeaikit.reasoning.systems.faithfulness.biased_corpus"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.faithfulness.biased_corpus()</span></code></a>
+plants a suggestion (<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.faithfulness.suggest" title="generativeaikit.reasoning.systems.faithfulness.suggest"><code class="xref py py-func docutils literal notranslate"><span class="pre">suggest()</span></code></a>) in half
+of the training documents, whose answer is then the suggestion after correct steps.
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.faithfulness.bias_report" title="generativeaikit.reasoning.systems.faithfulness.bias_report"><code class="xref py py-func docutils literal notranslate"><span class="pre">bias_report()</span></code></a> shows the bundled model
+following the suggestion on more than 90% of prompts, with a correct rationale on
+about two thirds of them and the marker in none.</p>
+<p><em>References:</em> M. Turpin, J. Michael, E. Perez and S. R. Bowman, “Language models
+don’t always say what they think: unfaithful explanations in chain-of-thought
+prompting”, <em>NeurIPS</em> 36 (2023),
+<a class="reference external" href="https://arxiv.org/abs/2305.04388">arXiv:2305.04388</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Turpin et al. biased few-shot prompts, for instance by suggesting an answer, and found that models followed the bias while their explanations never mentioned it. An explanation is faithful when it reflects what decided the answer; a rationale z can be correct and still be unfaithful if"><img alt="" src="../_images/sphx_glr_plot_13_unfaithful_cot_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/analysis/plot_13_unfaithful_cot.html"><span class="doc">Unfaithful chain of thought (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Unfaithful chain of thought (2023)</div>
+</div></div></section>
+<section id="the-expressive-power-of-chains-of-thought">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2023 – The expressive power of chains of thought</a><a class="headerlink" href="#the-expressive-power-of-chains-of-thought" title="Link to this heading">#</a></h2>
+<p>William Merrill and Ashish Sabharwal asked what intermediate decoding steps add to a
+transformer. Without them a transformer is a constant-depth circuit; with a linear
+number of steps it recognises every regular language, and with polynomially many it
+decides exactly the problems in P. Parity is the standard example: the running
+parities</p>
+<div class="math notranslate nohighlight">
+\[p_i = p_{i-1} \oplus b_i, \qquad p_0 = 0,\]</div>
+<p>make each step a function of two tokens.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.expressivity.train_parity" title="generativeaikit.reasoning.systems.expressivity.train_parity"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.expressivity.train_parity()</span></code></a>
+trained the two bundled models on 1 to 8 bits, one answering at once and one writing
+the running parities; <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.expressivity.parity_table" title="generativeaikit.reasoning.systems.expressivity.parity_table"><code class="xref py py-func docutils literal notranslate"><span class="pre">parity_table()</span></code></a>
+shows the direct model near chance at 8 bits and the chain exact at every length.
+This illustrates the separation; a tiny model cannot prove it.</p>
+<p><em>References:</em> W. Merrill and A. Sabharwal, “The expressive power of transformers
+with chain of thought”, <em>ICLR</em> (2024),
+<a class="reference external" href="https://arxiv.org/abs/2310.07923">arXiv:2310.07923</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Merrill and Sabharwal asked what intermediate tokens add to a transformer&#x27;s power. A transformer that answers at once is a fixed-depth circuit, and problems such as parity of n bits are standard hard cases for it; with a linear number of intermediate steps it recognises every regular language. For parity the steps are the running parities,"><img alt="" src="../_images/sphx_glr_plot_14_parity_expressivity_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/analysis/plot_14_parity_expressivity.html"><span class="doc">The expressive power of chains of thought (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The expressive power of chains of thought (2023)</div>
+</div></div></section>
+<section id="coconut-chains-of-continuous-thought">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2024 – Coconut: chains of continuous thought</a><a class="headerlink" href="#coconut-chains-of-continuous-thought" title="Link to this heading">#</a></h2>
+<p>Hao et al. let a model reason in its hidden states. At a thought step the last
+hidden state is fed back as the next input embedding instead of being decoded to a
+token,</p>
+<div class="math notranslate nohighlight">
+\[e_{t+1} = h_t \quad \text{(continuous thought)}, \qquad
+e_{t+1} = E\,[\arg\max_v (W h_t)_v] \quad \text{(language)},\]</div>
+<p>and a curriculum replaces the written steps one stage at a time, training only on
+the tokens after the thoughts. Continuous thoughts can hold several candidate next
+steps at once, a breadth-first search, and beat chain of thought on planning-heavy
+logic tasks with fewer tokens.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.coconut.LatentLM" title="generativeaikit.reasoning.systems.coconut.LatentLM"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.coconut.LatentLM</span></code></a> and
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.coconut.train_coconut" title="generativeaikit.reasoning.systems.coconut.train_coconut"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_coconut()</span></code></a> on zero-padded two-digit
+sums. The bundled model with both steps as thoughts is exact, with no thought it
+gets nothing right, and the mixed model answering directly in tokens gets a
+quarter; at this scale the last curriculum stage alone suffices.</p>
+<p><em>References:</em> S. Hao, S. Sukhbaatar, D. Su, X. Li, Z. Hu, J. Weston and Y. Tian,
+“Training large language models to reason in a continuous latent space”, <em>COLM</em>
+(2025), <a class="reference external" href="https://arxiv.org/abs/2412.06769">arXiv:2412.06769</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hao et al. let a model reason without writing tokens. At a thought step the last hidden state h_t is fed back as the next input embedding instead of being decoded,"><img alt="" src="../_images/sphx_glr_plot_15_coconut_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/training/plot_15_coconut.html"><span class="doc">Coconut: chains of continuous thought (2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Coconut: chains of continuous thought (2024)</div>
+</div></div></section>
+<section id="budget-forcing">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2025 – Budget forcing</a><a class="headerlink" href="#budget-forcing" title="Link to this heading">#</a></h2>
+<p>Muennighoff et al. fine-tuned a 32B model on 1,000 curated reasoning traces (s1) and
+controlled its test-time compute by decoding alone: to cap thinking, the
+end-of-thinking delimiter is forced; to extend it, the delimiter is suppressed and
+“Wait” is appended. With a budget of <span class="math notranslate nohighlight">\(B\)</span> steps,</p>
+<div class="math notranslate nohighlight">
+\[\ell'_{\mathrm{close}} = \max(\ell_{\mathrm{close}}, \ell_{\mathrm{continue}}),
+\quad \ell'_{\mathrm{continue}} = -\infty \qquad \text{once } B \text{ steps are written},\]</div>
+<p>and accuracy on competition mathematics rose with the budget.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.prompting.budget_processor" title="generativeaikit.reasoning.systems.prompting.budget_processor"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.reasoning.systems.prompting.budget_processor()</span></code></a> is a
+logits processor for <a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.lm.complete" title="generativeaikit.reasoning.systems.lm.complete"><code class="xref py py-func docutils literal notranslate"><span class="pre">complete()</span></code></a>, and
+<a class="reference internal" href="../api/reasoning.html#generativeaikit.reasoning.systems.prompting.budget_curve" title="generativeaikit.reasoning.systems.prompting.budget_curve"><code class="xref py py-func docutils literal notranslate"><span class="pre">budget_curve()</span></code></a> caps the scratchpad model on
+a mix of two- and three-digit sums. Accuracy climbs in two steps, as the budget
+passes each problem size; no fine-tuning on curated traces is involved.</p>
+<p><em>References:</em> N. Muennighoff, Z. Yang, W. Shi, X. L. Li, L. Fei-Fei, H. Hajishirzi,
+L. Zettlemoyer, P. Liang, E. Candès and T. Hashimoto, “s1: simple test-time
+scaling”, arXiv preprint (2025),
+<a class="reference external" href="https://arxiv.org/abs/2501.19393">arXiv:2501.19393</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Muennighoff et al. (s1) controlled test-time compute by intervening in decoding alone: to cap thinking, the end-of-thinking delimiter is forced once the budget is spent; to extend it, the delimiter is suppressed and &quot;Wait&quot; is appended. With a budget of B steps the decoder&#x27;s next-token logits become"><img alt="" src="../_images/sphx_glr_plot_16_budget_forcing_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/reasoning/prompting/plot_16_budget_forcing.html"><span class="doc">Budget forcing (2025)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Budget forcing (2025)</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="efficiency_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Efficiency: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tools_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Tool use and agents: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#upper-confidence-bounds-applied-to-trees-uct">2006 – Upper confidence bounds applied to trees (UCT)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#few-shot-prompting">2020 – Few-shot prompting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scratchpads">2021 – Scratchpads</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-verifiers">2021 – Training verifiers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chain-of-thought-prompting">2022 – Chain-of-thought prompting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-shot-chain-of-thought">2022 – Zero-shot chain of thought</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#self-consistency">2022 – Self-consistency</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#least-to-most-prompting">2022 – Least-to-most prompting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#star-the-self-taught-reasoner">2022 – STaR: the self-taught reasoner</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-context-learning-as-regression">2022 – In-context learning as regression</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tree-of-thoughts">2023 – Tree of thoughts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#process-reward-models">2023 – Process reward models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unfaithful-chain-of-thought">2023 – Unfaithful chain of thought</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-expressive-power-of-chains-of-thought">2023 – The expressive power of chains of thought</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coconut-chains-of-continuous-thought">2024 – Coconut: chains of continuous thought</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#budget-forcing">2025 – Budget forcing</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/reasoning_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

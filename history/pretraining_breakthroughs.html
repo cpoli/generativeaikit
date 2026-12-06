@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Pretraining: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/pretraining_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.pretraining hub · History · Examples · Exercises · API reference “We present two approaches that use unlabeled data to improve sequence learning with recurrent networks.” – Andrew M..." />
+<meta name="description" content="generativeaikit.pretraining hub · History · Examples · Exercises · API reference “We present two approaches that use unlabeled data to improve sequence learning with recurrent networks.” – Andrew M..." />
+
+    <title>Pretraining: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/pretraining_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/pretraining_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Scaling laws: breakthroughs" href="scaling_breakthroughs.html" />
+    <link rel="prev" title="Multimodal models: breakthroughs" href="multimodal_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Pretraining: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="pretraining-breakthroughs">
+<h1>Pretraining: breakthroughs<a class="headerlink" href="#pretraining-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/pretraining.html"><span class="doc">generativeaikit.pretraining hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/pretraining/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/pretraining.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/pretraining.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“We present two approaches that use unlabeled data to improve sequence
+learning with recurrent networks.”
+– Andrew M. Dai and Quoc V. Le, 2015</p>
+<p>“Our goal is to learn a universal representation that transfers with little
+adaptation to a wide range of tasks.”
+– Radford, Narasimhan, Salimans and Sutskever, 2018</p>
+</div></blockquote>
+<p>A language model is pretrained once, on a large amount of unlabelled text, and then
+adapted many times. This page follows the decade of ideas behind that recipe, in three
+strands that keep crossing.</p>
+<p>The first strand is <em>what to predict</em>. Dai and Le showed that pretraining a recurrent
+network as a language model helps a classifier trained afterwards. GPT made the
+pretrained Transformer the default starting point. BERT, T5, ELECTRA,
+fill-in-the-middle and multi-token prediction then changed the objective while keeping
+the network.</p>
+<p>The second strand is <em>how to optimize</em>: cosine restarts, warmup for large batches,
+mixed precision with loss scaling, ULMFiT’s careful fine-tuning, μP’s learning rates
+that transfer across widths, warmup-stable-decay schedules and the Muon optimizer.</p>
+<p>The third strand is <em>what to train on</em>: repeated text is memorized verbatim, so
+deduplicate it, and the mixture of domains can be learned rather than set by hand.</p>
+<p>Every objective here is a <em>collator</em> (a function from a window of text to inputs and
+targets) plus a loss, applied to one small Transformer,
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.model.TinyTransformer" title="generativeaikit.pretraining.systems.model.TinyTransformer"><code class="xref py py-class docutils literal notranslate"><span class="pre">TinyTransformer</span></code></a>, so they can be compared at
+equal compute (<a class="reference internal" href="../api/gallery/pretraining/objectives/plot_17_objectives_at_equal_compute.html"><span class="doc">the last example</span></a>).
+The examples train models of about 30k parameters for a few hundred to two thousand
+steps on the bundled Shakespeare, so they show mechanisms and the shape of curves, not
+benchmark scores.</p>
+<p>ELMo (Peters et al., 2018) is not on this page. Its contribution was contextual
+features from a deep bidirectional LSTM, and <a class="reference internal" href="../api/recurrent.html#module-generativeaikit.recurrent" title="generativeaikit.recurrent"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.recurrent</span></code></a> covers the LSTM.
+The objectives comparison takes its place.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#semi-supervised-sequence-learning-pretrain-then-fine-tune" id="id1">2015 – Semi-supervised sequence learning: pretrain, then fine-tune</a></p></li>
+<li><p><a class="reference internal" href="#sgdr-cosine-annealing-with-warm-restarts" id="id2">2016 – SGDR: cosine annealing with warm restarts</a></p></li>
+<li><p><a class="reference internal" href="#mixed-precision-training-and-loss-scaling" id="id3">2017 – Mixed-precision training and loss scaling</a></p></li>
+<li><p><a class="reference internal" href="#linear-scaling-and-warmup-for-large-batches" id="id4">2017 – Linear scaling and warmup for large batches</a></p></li>
+<li><p><a class="reference internal" href="#ulmfit-discriminative-fine-tuning-and-slanted-triangular-rates" id="id5">2018 – ULMFiT: discriminative fine-tuning and slanted triangular rates</a></p></li>
+<li><p><a class="reference internal" href="#gpt-generative-pretraining-of-a-transformer" id="id6">2018 – GPT: generative pretraining of a Transformer</a></p></li>
+<li><p><a class="reference internal" href="#bert-masked-language-modelling" id="id7">2018 – BERT: masked language modelling</a></p></li>
+<li><p><a class="reference internal" href="#t5-span-corruption-and-a-systematic-study-of-objectives" id="id8">2019 – T5: span corruption and a systematic study of objectives</a></p></li>
+<li><p><a class="reference internal" href="#electra-replaced-token-detection" id="id9">2020 – ELECTRA: replaced-token detection</a></p></li>
+<li><p><a class="reference internal" href="#duplicated-data-verbatim-memorization-and-deduplication" id="id10">2021 – Duplicated data, verbatim memorization and deduplication</a></p></li>
+<li><p><a class="reference internal" href="#p-hyperparameters-that-transfer-across-width" id="id11">2022 – μP: hyperparameters that transfer across width</a></p></li>
+<li><p><a class="reference internal" href="#fill-in-the-middle" id="id12">2022 – Fill-in-the-middle</a></p></li>
+<li><p><a class="reference internal" href="#doremi-learned-domain-weights" id="id13">2023 – DoReMi: learned domain weights</a></p></li>
+<li><p><a class="reference internal" href="#multi-token-prediction" id="id14">2024 – Multi-token prediction</a></p></li>
+<li><p><a class="reference internal" href="#warmup-stable-decay-schedules" id="id15">2024 – Warmup-stable-decay schedules</a></p></li>
+<li><p><a class="reference internal" href="#muon-orthogonalized-momentum" id="id16">2024 – Muon: orthogonalized momentum</a></p></li>
+</ul>
+</nav>
+<section id="semi-supervised-sequence-learning-pretrain-then-fine-tune">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">2015 – Semi-supervised sequence learning: pretrain, then fine-tune</a><a class="headerlink" href="#semi-supervised-sequence-learning-pretrain-then-fine-tune" title="Link to this heading">#</a></h2>
+<p>Labelled text is scarce and unlabelled text is not. Dai and Le first trained an LSTM
+as a language model (or a sequence autoencoder) on unlabelled text, then used its
+weights to start a classifier:</p>
+<div class="math notranslate nohighlight">
+\[\theta_0 = \arg\min_\theta\; -\sum_t \log p_\theta(x_t \mid x_{&lt;t}),
+\qquad \theta^\star = \arg\min_{\theta \text{ from } \theta_0}\; \mathcal{L}_\text{task}(\theta).\]</div>
+<p>Starting from pretrained weights made training more stable and improved accuracy on
+sentiment and topic classification, most of all when labels were few.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.objectives.causal_lm" title="generativeaikit.pretraining.systems.objectives.causal_lm"><code class="xref py py-func docutils literal notranslate"><span class="pre">causal_lm()</span></code></a> pretraining
+of a <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.model.TinyTransformer" title="generativeaikit.pretraining.systems.model.TinyTransformer"><code class="xref py py-class docutils literal notranslate"><span class="pre">TinyTransformer</span></code></a> (not an LSTM), then a
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.finetune.Classifier" title="generativeaikit.pretraining.systems.finetune.Classifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">Classifier</span></code></a> fine-tuned on 64 labelled
+windows of the synthetic task from
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.finetune.corruption_task" title="generativeaikit.pretraining.systems.finetune.corruption_task"><code class="xref py py-func docutils literal notranslate"><span class="pre">corruption_task()</span></code></a>: is this window real
+Shakespeare, or are a quarter of its characters random?</p>
+<p><em>References:</em> A. M. Dai and Q. V. Le, “Semi-supervised sequence learning”, <em>NeurIPS</em>,
+2015.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Dai and Le trained a recurrent network as a language model on unlabelled text, then used its weights to start a supervised classifier. The pretrained start beat random initialization on every task they tried, most of all when labels were few. The pretraining loss is ordinary next-token cross-entropy,"><img alt="" src="../_images/sphx_glr_plot_01_pretrain_then_finetune_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/transfer/plot_01_pretrain_then_finetune.html"><span class="doc">Pretrain, then fine-tune (Dai and Le, 2015)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Pretrain, then fine-tune (Dai and Le, 2015)</div>
+</div></div></section>
+<section id="sgdr-cosine-annealing-with-warm-restarts">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">2016 – SGDR: cosine annealing with warm restarts</a><a class="headerlink" href="#sgdr-cosine-annealing-with-warm-restarts" title="Link to this heading">#</a></h2>
+<p>Loshchilov and Hutter decayed the learning rate along half a cosine and then restarted
+it at its peak, with each period <span class="math notranslate nohighlight">\(T_i\)</span> longer than the last:</p>
+<div class="math notranslate nohighlight">
+\[\eta_t = \eta_\text{min} + \tfrac{1}{2}(\eta_\text{max} - \eta_\text{min})
+\bigl(1 + \cos(\pi\, T_\text{cur} / T_i)\bigr).\]</div>
+<p>Each restart leaves a good model just before it (a <em>snapshot</em>), so one run gives
+usable models at several budgets. The single cosine decay, without restarts, became
+the standard pretraining schedule.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.schedules.sgdr" title="generativeaikit.pretraining.systems.schedules.sgdr"><code class="xref py py-func docutils literal notranslate"><span class="pre">sgdr()</span></code></a>, a pure function of
+the step, compared with a constant rate on Shakespeare.</p>
+<p><em>References:</em> I. Loshchilov and F. Hutter, “SGDR: stochastic gradient descent with warm
+restarts”, <em>ICLR</em>, 2017 (arXiv 1608.03983, 2016).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Loshchilov and Hutter annealed the learning rate along half a cosine and then restarted it at the top, with each cycle T_\text{mult} times longer than the last:"><img alt="" src="../_images/sphx_glr_plot_02_sgdr_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/schedules/plot_02_sgdr.html"><span class="doc">Cosine annealing with warm restarts (SGDR, 2016)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Cosine annealing with warm restarts (SGDR, 2016)</div>
+</div></div></section>
+<section id="mixed-precision-training-and-loss-scaling">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">2017 – Mixed-precision training and loss scaling</a><a class="headerlink" href="#mixed-precision-training-and-loss-scaling" title="Link to this heading">#</a></h2>
+<p>Half precision (float16) halves memory and is much faster on modern hardware, but it
+cannot hold numbers below about <span class="math notranslate nohighlight">\(6\times 10^{-8}\)</span>, and many gradients are
+smaller than that. Micikevicius et al. kept a float32 master copy of the weights, ran
+the forward and backward passes in float16, and multiplied the loss by a scale
+<span class="math notranslate nohighlight">\(S\)</span> before the backward pass, so small gradients survive. The gradients are
+divided by <span class="math notranslate nohighlight">\(S\)</span> again before the update:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}g = \frac{1}{S}\, \nabla_\theta \bigl(S \cdot \mathcal{L}\bigr)_\text{fp16},
+\qquad S \leftarrow \begin{cases} S/2 &amp; \text{if } g \text{ overflowed (skip the step)}, \\
+2S &amp; \text{after } N \text{ clean steps}. \end{cases}\end{split}\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.precision.to_float16" title="generativeaikit.pretraining.systems.precision.to_float16"><code class="xref py py-func docutils literal notranslate"><span class="pre">to_float16()</span></code></a> rounds the
+activations and gradients through NumPy’s float16, and
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.precision.mixed_precision_train" title="generativeaikit.pretraining.systems.precision.mixed_precision_train"><code class="xref py py-func docutils literal notranslate"><span class="pre">mixed_precision_train()</span></code></a> with a
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.precision.LossScaler" title="generativeaikit.pretraining.systems.precision.LossScaler"><code class="xref py py-class docutils literal notranslate"><span class="pre">LossScaler</span></code></a> keeps the float64 master
+weights. The example shows gradients underflowing without scaling, then the dynamic
+scaler’s skipped steps and recovery. There is no speed-up here, only the numerics.</p>
+<p><em>References:</em> P. Micikevicius et al., “Mixed precision training”, <em>ICLR</em>, 2018 (arXiv
+1710.03740, 2017).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Half-precision floats halve memory and run several times faster on tensor cores, but float16 has a narrow range: nothing below 2^{-24}\approx 6\times10^{-8} (it flushes to zero) and nothing above 65,504 (it overflows to inf). Micikevicius et al. kept a float32 master copy of the weights and multiplied the loss by a scale S before the backward pass, so the gradients land in float16&#x27;s range, then divided by S before the update:"><img alt="" src="../_images/sphx_glr_plot_03_mixed_precision_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/precision/plot_03_mixed_precision.html"><span class="doc">Mixed precision and loss scaling (Micikevicius et al., 2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Mixed precision and loss scaling (Micikevicius et al., 2017)</div>
+</div></div></section>
+<section id="linear-scaling-and-warmup-for-large-batches">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">2017 – Linear scaling and warmup for large batches</a><a class="headerlink" href="#linear-scaling-and-warmup-for-large-batches" title="Link to this heading">#</a></h2>
+<p>Goyal et al. trained ImageNet in an hour with minibatches of 8192 images. Two rules
+made it work: scale the learning rate with the batch, and ramp it up linearly over the
+first steps, while the network changes fastest:</p>
+<div class="math notranslate nohighlight">
+\[\eta(B) = \eta_0 \frac{B}{B_0}, \qquad
+\eta_t = \eta(B)\,\min\!\bigl(1, t / t_\text{warm}\bigr).\]</div>
+<p>Warmup is now in almost every Transformer schedule.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.schedules.linear_scaling" title="generativeaikit.pretraining.systems.schedules.linear_scaling"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_scaling()</span></code></a> and
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.schedules.goyal_warmup" title="generativeaikit.pretraining.systems.schedules.goyal_warmup"><code class="xref py py-func docutils literal notranslate"><span class="pre">goyal_warmup()</span></code></a> with SGD on the Shakespeare
+Transformer, where the scaled rate without warmup diverges and the same rate with
+warmup trains.</p>
+<p><em>References:</em> P. Goyal et al., “Accurate, large minibatch SGD: training ImageNet in 1
+hour”, arXiv 1706.02677, 2017.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Goyal et al. trained ResNet-50 on ImageNet in one hour by growing the minibatch to 8,192 images. Two rules made it work. The linear scaling rule: multiply the batch by k, multiply the SGD learning rate by k. And gradual warmup: the scaled rate is too large for the first steps, while the weights are changing fast, so ramp up to it linearly,"><img alt="" src="../_images/sphx_glr_plot_04_large_batch_warmup_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/schedules/plot_04_large_batch_warmup.html"><span class="doc">Linear scaling and warmup for large batches (Goyal et al., 2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Linear scaling and warmup for large batches (Goyal et al., 2017)</div>
+</div></div></section>
+<section id="ulmfit-discriminative-fine-tuning-and-slanted-triangular-rates">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">2018 – ULMFiT: discriminative fine-tuning and slanted triangular rates</a><a class="headerlink" href="#ulmfit-discriminative-fine-tuning-and-slanted-triangular-rates" title="Link to this heading">#</a></h2>
+<p>Fine-tuning a pretrained language model with one large learning rate destroys what it
+learned (<em>catastrophic forgetting</em>). Howard and Ruder gave lower layers smaller rates,
+<span class="math notranslate nohighlight">\(\eta^{(l-1)} = \eta^{(l)} / 2.6\)</span>, and used a schedule that rises quickly and
+decays slowly:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\eta_t = \eta_\text{max} \frac{1 + p\,(r - 1)}{r}, \qquad
+p = \begin{cases} t / c &amp; t &lt; c, \\ 1 - \dfrac{t - c}{c\,(1/\kappa - 1)} &amp; t \ge c, \end{cases}\end{split}\]</div>
+<p>with <span class="math notranslate nohighlight">\(c = \kappa T\)</span> the cut and <span class="math notranslate nohighlight">\(r\)</span> the ratio of the peak to the lowest
+rate.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.finetune.discriminative_optimizer" title="generativeaikit.pretraining.systems.finetune.discriminative_optimizer"><code class="xref py py-func docutils literal notranslate"><span class="pre">discriminative_optimizer()</span></code></a>
+(an <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.optim.OptimizerGroup" title="generativeaikit.pretraining.systems.optim.OptimizerGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">OptimizerGroup</span></code></a> with one AdamW per layer)
+and <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.schedules.slanted_triangular" title="generativeaikit.pretraining.systems.schedules.slanted_triangular"><code class="xref py py-func docutils literal notranslate"><span class="pre">slanted_triangular()</span></code></a>. The example
+measures the classifier’s accuracy and the language-model loss after fine-tuning. It
+leaves out gradual unfreezing and the AWD-LSTM.</p>
+<p><em>References:</em> J. Howard and S. Ruder, “Universal language model fine-tuning for text
+classification”, <em>ACL</em>, 2018.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Howard and Ruder found that fine-tuning a pretrained language model on a small labelled set often wiped out what pretraining had taught it (catastrophic forgetting). ULMFiT has two fixes. Discriminative fine-tuning gives each layer its own learning rate, smaller towards the input, \eta^{l-1} = \eta^l / 2.6. The slanted triangular schedule rises linearly for the first 10% of steps and then decays linearly,"><img alt="" src="../_images/sphx_glr_plot_05_ulmfit_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/transfer/plot_05_ulmfit.html"><span class="doc">Discriminative fine-tuning and slanted triangular rates (ULMFiT, 2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Discriminative fine-tuning and slanted triangular rates (ULMFiT, 2018)</div>
+</div></div></section>
+<section id="gpt-generative-pretraining-of-a-transformer">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">2018 – GPT: generative pretraining of a Transformer</a><a class="headerlink" href="#gpt-generative-pretraining-of-a-transformer" title="Link to this heading">#</a></h2>
+<p>Radford et al. pretrained a 12-layer Transformer decoder as a language model on books,
+then fine-tuned it on each task with the language-model loss kept as an auxiliary
+term:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L} = \mathcal{L}_\text{task} + \lambda\, \mathcal{L}_\text{LM},
+\qquad \mathcal{L}_\text{LM} = -\sum_t \log p_\theta(x_t \mid x_{&lt;t}).\]</div>
+<p>The same pretrained network improved the state of the art on nine of twelve tasks.
+The paper also measured <em>zero-shot</em> behaviour: how well the pretrained model did on a
+task before any fine-tuning, which grew steadily during pretraining.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.finetune.classification_loss" title="generativeaikit.pretraining.systems.finetune.classification_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">classification_loss()</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">lm_weight</span></code> for the auxiliary term. The zero-shot measurement is the language model’s
+own likelihood ranking of real against corrupted windows, tracked during pretraining.</p>
+<p><em>References:</em> A. Radford, K. Narasimhan, T. Salimans and I. Sutskever, “Improving
+language understanding by generative pre-training”, OpenAI technical report, 2018.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Radford et al. pretrained a Transformer decoder as a language model and fine-tuned it with one new linear layer. They also tracked zero-shot heuristics during pretraining: tasks solved with the language model alone, with no labels at all. The heuristics improved steadily with pretraining, evidence that the generative objective was learning what the tasks need."><img alt="" src="../_images/sphx_glr_plot_06_generative_pretraining_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/transfer/plot_06_generative_pretraining.html"><span class="doc">Generative pretraining and zero-shot behaviour (GPT, 2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Generative pretraining and zero-shot behaviour (GPT, 2018)</div>
+</div></div></section>
+<section id="bert-masked-language-modelling">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2018 – BERT: masked language modelling</a><a class="headerlink" href="#bert-masked-language-modelling" title="Link to this heading">#</a></h2>
+<p>A left-to-right model never sees the right context. Devlin et al. hid 15% of the
+tokens and trained a bidirectional encoder to restore them. Of the chosen positions,
+80% become <code class="docutils literal notranslate"><span class="pre">[MASK]</span></code>, 10% a random token and 10% stay unchanged:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}_\text{MLM} = -\sum_{i \in M} \log p_\theta\bigl(x_i \mid \tilde x\bigr),
+\qquad |M| \approx 0.15\, T.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.objectives.mask_tokens" title="generativeaikit.pretraining.systems.objectives.mask_tokens"><code class="xref py py-func docutils literal notranslate"><span class="pre">mask_tokens()</span></code></a> with the
+special tokens of <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.model.special_tokens" title="generativeaikit.pretraining.systems.model.special_tokens"><code class="xref py py-func docutils literal notranslate"><span class="pre">special_tokens()</span></code></a>, on a
+non-causal <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.model.TinyTransformer" title="generativeaikit.pretraining.systems.model.TinyTransformer"><code class="xref py py-class docutils literal notranslate"><span class="pre">TinyTransformer</span></code></a>. The example
+compares the held-out masked-token loss of a bidirectional and a left-to-right model.
+It leaves out next-sentence prediction.</p>
+<p><em>References:</em> J. Devlin, M.-W. Chang, K. Lee and K. Toutanova, “BERT: pre-training of
+deep bidirectional transformers for language understanding”, <em>NAACL</em>, 2019 (arXiv
+1810.04805, 2018).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A left-to-right language model sees only the past. Devlin et al. wanted an encoder that reads both directions at once, which next-token prediction cannot train (each token would see itself). They masked 15% of the tokens and predicted only those:"><img alt="" src="../_images/sphx_glr_plot_07_masked_lm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/objectives/plot_07_masked_lm.html"><span class="doc">Masked language modelling (BERT, 2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Masked language modelling (BERT, 2018)</div>
+</div></div></section>
+<section id="t5-span-corruption-and-a-systematic-study-of-objectives">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2019 – T5: span corruption and a systematic study of objectives</a><a class="headerlink" href="#t5-span-corruption-and-a-systematic-study-of-objectives" title="Link to this heading">#</a></h2>
+<p>Raffel et al. cast every task as text to text and compared pretraining objectives,
+architectures and data at a fixed budget. Their choice was <em>span corruption</em>: drop
+contiguous spans of about 15% of the tokens, replace each by a sentinel, and train the
+model to output the sentinels followed by the text they hid,</p>
+<div class="math notranslate nohighlight">
+\[\text{the } \langle s_0\rangle \text{ sat on } \langle s_1\rangle
+\;\longmapsto\; \langle s_0\rangle\ \text{cat}\ \langle s_1\rangle\ \text{the mat}.\]</div>
+<p>Longer spans make inputs and targets shorter, so each step is cheaper.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.objectives.span_corruption" title="generativeaikit.pretraining.systems.objectives.span_corruption"><code class="xref py py-func docutils literal notranslate"><span class="pre">span_corruption()</span></code></a>
+(spans from <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.objectives.random_spans" title="generativeaikit.pretraining.systems.objectives.random_spans"><code class="xref py py-func docutils literal notranslate"><span class="pre">random_spans()</span></code></a>) on one
+decoder-only network that reads the corrupted input and then predicts the target,
+rather than T5’s encoder-decoder. The equal-compute comparison of six objectives
+follows T5’s study on a small scale.</p>
+<p><em>References:</em> C. Raffel et al., “Exploring the limits of transfer learning with a
+unified text-to-text transformer”, <em>JMLR</em> 21(140), 2020 (arXiv 1910.10683, 2019).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Raffel et al. compared pretraining objectives in one text-to-text framework and settled on span corruption: drop about 15% of the tokens in contiguous spans, replace each span with one sentinel, and train the model to output the sentinels followed by what they hide::"><img alt="" src="../_images/sphx_glr_plot_08_span_corruption_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/objectives/plot_08_span_corruption.html"><span class="doc">Span corruption (T5, 2019)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Span corruption (T5, 2019)</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The objectives in this gallery differ only in the collator, the function that turns a window of text into inputs and targets, and in the loss read off the output. Causal LM predicts every next token; masked LM (BERT) the 15% hidden ones; span corruption (T5) the dropped spans behind sentinels; fill-in-the-middle a moved middle; multi-token prediction four tokens ahead; ELECTRA asks which tokens a small generator replaced. Each fits the same template,"><img alt="" src="../_images/sphx_glr_plot_17_objectives_at_equal_compute_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/objectives/plot_17_objectives_at_equal_compute.html"><span class="doc">Six pretraining objectives at equal compute</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Six pretraining objectives at equal compute</div>
+</div></div></section>
+<section id="electra-replaced-token-detection">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">2020 – ELECTRA: replaced-token detection</a><a class="headerlink" href="#electra-replaced-token-detection" title="Link to this heading">#</a></h2>
+<p>Masked language modelling learns from only 15% of the positions. Clark et al. let a
+small masked LM (the generator) fill the masks with plausible tokens, and trained the
+main network (the discriminator) to say, at <em>every</em> position, whether the token was
+replaced:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L} = \mathcal{L}_\text{MLM}(\theta_G)
++ \lambda \sum_{t=1}^{T} \operatorname{BCE}\bigl(D_\theta(\tilde x)_t,\ \mathbf{1}[\tilde x_t \ne x_t]\bigr),
+\qquad \lambda = 50.\]</div>
+<p>The generator works best at a quarter to a half of the discriminator’s width: a
+generator that is too good leaves little to detect.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.objectives.electra_loss" title="generativeaikit.pretraining.systems.objectives.electra_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">electra_loss()</span></code></a>, returning
+an <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.objectives.ElectraLoss" title="generativeaikit.pretraining.systems.objectives.ElectraLoss"><code class="xref py py-class docutils literal notranslate"><span class="pre">ElectraLoss</span></code></a>. Features are compared
+with a linear probe (<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.finetune.linear_probe" title="generativeaikit.pretraining.systems.finetune.linear_probe"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_probe()</span></code></a>) on the
+corruption task, which happens to resemble the discriminator’s own job; the paper’s
+evidence is on GLUE.</p>
+<p><em>References:</em> K. Clark, M.-T. Luong, Q. V. Le and C. D. Manning, “ELECTRA: pre-training
+text encoders as discriminators rather than generators”, <em>ICLR</em>, 2020.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A masked language model learns from only the 15% of positions it masks. Clark et al. trained a small MLM generator to fill the masks with samples, and a discriminator to say, at every position, whether the token is the original one:"><img alt="" src="../_images/sphx_glr_plot_09_electra_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/objectives/plot_09_electra.html"><span class="doc">Replaced-token detection (ELECTRA, 2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Replaced-token detection (ELECTRA, 2020)</div>
+</div></div></section>
+<section id="duplicated-data-verbatim-memorization-and-deduplication">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">2021 – Duplicated data, verbatim memorization and deduplication</a><a class="headerlink" href="#duplicated-data-verbatim-memorization-and-deduplication" title="Link to this heading">#</a></h2>
+<p>Carlini et al. extracted hundreds of verbatim training sequences from GPT-2 by
+prompting it. Lee et al. found long repeated substrings throughout the standard
+corpora and removed every repeat of 50 tokens or more (<em>ExactSubstr</em>, with a suffix
+array). The deduplicated models emitted memorized text about ten times less often and
+trained no worse. Kandpal et al. then measured how steeply extraction grows with the
+number of copies:</p>
+<div class="math notranslate nohighlight">
+\[\text{extraction rate}(c) = \Pr\bigl[\operatorname{greedy}(x_{1:k}) = x_{k+1:2k}
+\;\big|\; x \text{ appears } c \text{ times}\bigr].\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.memorization.insert_copies" title="generativeaikit.pretraining.systems.memorization.insert_copies"><code class="xref py py-func docutils literal notranslate"><span class="pre">insert_copies()</span></code></a> plants
+random 24-letter secrets 1 to 64 times in Shakespeare,
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.memorization.extraction" title="generativeaikit.pretraining.systems.memorization.extraction"><code class="xref py py-func docutils literal notranslate"><span class="pre">extraction()</span></code></a> measures greedy extraction,
+and <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.memorization.dedup_exact" title="generativeaikit.pretraining.systems.memorization.dedup_exact"><code class="xref py py-func docutils literal notranslate"><span class="pre">dedup_exact()</span></code></a> removes repeats with a
+hash of every window rather than a suffix array. Differential privacy, the principled
+defence, is in cybersecuritykit’s <code class="docutils literal notranslate"><span class="pre">privacy</span></code>.</p>
+<p><em>References:</em> K. Lee et al., “Deduplicating training data makes language models
+better”, <em>ACL</em>, 2022 (arXiv 2107.06499, 2021); N. Carlini et al., “Extracting training
+data from large language models”, <em>USENIX Security</em>, 2021; N. Kandpal, E. Wallace and
+C. Raffel, “Deduplicating training data mitigates privacy risks in language models”,
+<em>ICML</em>, 2022.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Web corpora repeat themselves: boilerplate, mirrored pages, licences. Carlini et al. (2021) showed that a language model can be prompted to emit training text verbatim, and Kandpal, Lee et al. found that extraction depends steeply on how many times a sequence was duplicated. Lee et al. (2022) removed every repeated substring of at least 50 tokens (ExactSubstr) and found that the deduplicated models emit memorized text about ten times less often, and train no worse."><img alt="" src="../_images/sphx_glr_plot_10_memorization_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/data/plot_10_memorization.html"><span class="doc">Duplicated data and verbatim memorization (Carlini et al.; Lee et al., 2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Duplicated data and verbatim memorization (Carlini et al.; Lee et al., 2021)</div>
+</div></div></section>
+<section id="p-hyperparameters-that-transfer-across-width">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2022 – μP: hyperparameters that transfer across width</a><a class="headerlink" href="#p-hyperparameters-that-transfer-across-width" title="Link to this heading">#</a></h2>
+<p>In the standard parametrization the best learning rate shifts as a network widens, so
+a rate tuned on a small model is wrong for a large one. Yang et al. derived the
+<em>maximal update parametrization</em>, which rescales the initialization, the output
+multiplier and the per-layer learning rates with the width <span class="math notranslate nohighlight">\(n\)</span> so that every
+layer’s update stays the same size. For Adam, relative to a base width <span class="math notranslate nohighlight">\(n_0\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\eta_\text{hidden} = \eta\, \frac{n_0}{n}, \qquad
+f(x) = \frac{n_0}{n}\, W_\text{out}\, h(x), \qquad W_\text{out} = 0 \text{ at initialization}.\]</div>
+<p>The best rate found at a small width is then the best at every width (<em>μTransfer</em>).
+The paper tuned a 40M-parameter proxy and transferred its hyperparameters to GPT-3
+6.7B.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.mup.CharMLP" title="generativeaikit.pretraining.systems.mup.CharMLP"><code class="xref py py-class docutils literal notranslate"><span class="pre">CharMLP</span></code></a> (a character MLP,
+not a Transformer) under <code class="docutils literal notranslate"><span class="pre">&quot;sp&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;mup&quot;</span></code>, with
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.optim.ScaledAdam" title="generativeaikit.pretraining.systems.optim.ScaledAdam"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScaledAdam</span></code></a> for the per-layer rates and
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.mup.mup_sweep" title="generativeaikit.pretraining.systems.mup.mup_sweep"><code class="xref py py-func docutils literal notranslate"><span class="pre">mup_sweep()</span></code></a> for the width and learning-rate grid.</p>
+<p><em>References:</em> G. Yang et al., “Tensor programs V: tuning large neural networks via
+zero-shot hyperparameter transfer”, arXiv 2203.03466, 2022.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Tuning the learning rate of a big model is expensive, and in the standard parametrization (SP) the best rate moves as the model widens, so a rate tuned on a small model does not transfer. Yang et al. rescaled the initialisation and the per-layer Adam learning rates with the width n so that every layer&#x27;s update stays the same size as n grows. For Adam, relative to a base width n_0:"><img alt="" src="../_images/sphx_glr_plot_11_mup_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/optim/plot_11_mup.html"><span class="doc">Maximal-update parametrization (μP, Yang et al., 2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Maximal-update parametrization (μP, Yang et al., 2022)</div>
+</div></div></section>
+<section id="fill-in-the-middle">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2022 – Fill-in-the-middle</a><a class="headerlink" href="#fill-in-the-middle" title="Link to this heading">#</a></h2>
+<p>A code model is often asked to complete a hole, with code on both sides. Bavarian et
+al. kept the left-to-right model and changed only the data: split a document into a
+prefix, a middle and a suffix, then move the middle to the end behind sentinel tokens,</p>
+<div class="math notranslate nohighlight">
+\[(p, m, s) \;\longmapsto\; \langle\text{PRE}\rangle\, p\, \langle\text{SUF}\rangle\, s\,
+\langle\text{MID}\rangle\, m,\]</div>
+<p>for half of the training documents. The model learned to infill and lost almost
+nothing at ordinary left-to-right prediction (<em>FIM-for-free</em>).</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.objectives.fill_in_the_middle" title="generativeaikit.pretraining.systems.objectives.fill_in_the_middle"><code class="xref py py-func docutils literal notranslate"><span class="pre">fill_in_the_middle()</span></code></a> on
+character windows, with character-level split points. At this size the FIM model
+learns the format at a small left-to-right cost, but the suffix does not yet beat the
+prefix alone; the paper’s gains came at hundreds of millions of parameters.</p>
+<p><em>References:</em> M. Bavarian et al., “Efficient training of language models to fill in the
+middle”, arXiv 2207.14255, 2022.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A left-to-right model cannot fill a gap: it never sees what comes after. Bavarian et al. kept the causal LM and only rearranged the data. Cut a document into prefix, middle and suffix, move the middle to the end, and mark the parts with three new tokens (the PSM order):"><img alt="" src="../_images/sphx_glr_plot_12_fill_in_the_middle_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/objectives/plot_12_fill_in_the_middle.html"><span class="doc">Fill-in-the-middle (Bavarian et al., 2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Fill-in-the-middle (Bavarian et al., 2022)</div>
+</div></div></section>
+<section id="doremi-learned-domain-weights">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2023 – DoReMi: learned domain weights</a><a class="headerlink" href="#doremi-learned-domain-weights" title="Link to this heading">#</a></h2>
+<p>The proportions of web, books, code and other domains in a pretraining mixture were
+set by hand. Xie et al. trained a small <em>reference</em> model on a default mixture, then a
+small <em>proxy</em> with Group DRO, which raises the weight of the domains where the proxy
+lags the reference most:</p>
+<div class="math notranslate nohighlight">
+\[\lambda_i = \overline{\max(\ell_\theta - \ell_\text{ref},\ 0)}_{\,i}, \qquad
+\alpha \leftarrow (1 - c)\,\operatorname{normalize}\bigl(\alpha \odot e^{\eta \lambda}\bigr) + \frac{c}{k}.\]</div>
+<p>The average <span class="math notranslate nohighlight">\(\alpha\)</span> over the run became the mixture for an 8B model, which
+reached the baseline’s downstream accuracy 2.6 times faster.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.doremi.doremi" title="generativeaikit.pretraining.systems.doremi.doremi"><code class="xref py py-func docutils literal notranslate"><span class="pre">doremi()</span></code></a> and
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.doremi.doremi_update" title="generativeaikit.pretraining.systems.doremi.doremi_update"><code class="xref py py-func docutils literal notranslate"><span class="pre">doremi_update()</span></code></a> on four domains from
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.utils.data.domain_texts" title="generativeaikit.pretraining.utils.data.domain_texts"><code class="xref py py-func docutils literal notranslate"><span class="pre">domain_texts()</span></code></a> (Shakespeare, Dyck brackets,
+addition and copying), returning a
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.core.base.DoReMiResult" title="generativeaikit.pretraining.core.base.DoReMiResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">DoReMiResult</span></code></a>. The main model is the same size as
+the proxy.</p>
+<p><em>References:</em> S. M. Xie et al., “DoReMi: optimizing data mixtures speeds up language
+model pretraining”, <em>NeurIPS</em>, 2023.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A pretraining corpus is a mixture of domains (web, books, code, …), and the mixture weights are usually set by hand. Xie et al. learned them with a small proxy model. First train a reference model on the uniform mixture. Then train the proxy with Group DRO: at every step, measure each domain&#x27;s excess loss over the reference and move the weights towards the domains where the proxy lags most,"><img alt="" src="../_images/sphx_glr_plot_13_doremi_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/data/plot_13_doremi.html"><span class="doc">Domain reweighting with DoReMi (Xie et al., 2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Domain reweighting with DoReMi (Xie et al., 2023)</div>
+</div></div></section>
+<section id="multi-token-prediction">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2024 – Multi-token prediction</a><a class="headerlink" href="#multi-token-prediction" title="Link to this heading">#</a></h2>
+<p>Gloeckle et al. put <span class="math notranslate nohighlight">\(n\)</span> output heads on a shared trunk, head <span class="math notranslate nohighlight">\(j\)</span> predicting
+the token <span class="math notranslate nohighlight">\(j\)</span> steps ahead, and trained on the sum of the losses:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}_n = -\sum_t \sum_{j=1}^{n} \log p_\theta(x_{t+j} \mid x_{\le t}).\]</div>
+<p>At several billion parameters, four-token prediction improved code models on
+generative benchmarks. The extra heads also give a draft for <em>self-speculative
+decoding</em>, which made inference up to three times faster.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.objectives.multi_token_targets" title="generativeaikit.pretraining.systems.objectives.multi_token_targets"><code class="xref py py-func docutils literal notranslate"><span class="pre">multi_token_targets()</span></code></a> and
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.objectives.multi_token_loss" title="generativeaikit.pretraining.systems.objectives.multi_token_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">multi_token_loss()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">n_future</span></code> linear
+heads, not the paper’s extra Transformer layers. At this size the extra heads cost the
+first head a little, and self-speculative decoding still accepts more than one token
+per pass with output identical to greedy decoding.</p>
+<p><em>References:</em> F. Gloeckle, B. Y. Idrissi, B. Rozière, D. Lopez-Paz and G. Synnaeve,
+“Better &amp; faster large language models via multi-token prediction”, <em>ICML</em>, PMLR 235,
+2024.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Next-token prediction asks for one token per position. Gloeckle et al. put n output heads on one shared trunk, head j predicting the token j steps ahead, and trained on the sum of their losses:"><img alt="" src="../_images/sphx_glr_plot_14_multi_token_prediction_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/objectives/plot_14_multi_token_prediction.html"><span class="doc">Multi-token prediction (Gloeckle et al., 2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Multi-token prediction (Gloeckle et al., 2024)</div>
+</div></div></section>
+<section id="warmup-stable-decay-schedules">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2024 – Warmup-stable-decay schedules</a><a class="headerlink" href="#warmup-stable-decay-schedules" title="Link to this heading">#</a></h2>
+<p>A cosine schedule must know the total number of steps in advance, so every budget
+needs its own run. Hu et al. (MiniCPM) held the learning rate constant after warmup
+and decayed it only in a short final phase:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\eta_t = \begin{cases} \eta\, t / W &amp; t &lt; W, \\ \eta &amp; W \le t &lt; S, \\
+\eta\, f(t - S) &amp; S \le t \le T, \end{cases}\end{split}\]</div>
+<p>with <span class="math notranslate nohighlight">\(f\)</span> decreasing over about the last 10% of steps. Any checkpoint of the
+stable phase can be cooled down into a finished model, so one run serves many budgets,
+and the run can be continued later.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.schedules.wsd" title="generativeaikit.pretraining.systems.schedules.wsd"><code class="xref py py-func docutils literal notranslate"><span class="pre">wsd()</span></code></a> with a linear
+cooldown, against the cosine on Shakespeare: a cooldown from each of several stable
+checkpoints matches a cosine run of that length.</p>
+<p><em>References:</em> S. Hu et al., “MiniCPM: unveiling the potential of small language models
+with scalable training strategies”, arXiv 2404.06395, 2024.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A cosine schedule needs the length of the run in advance: stop it early and the learning rate is still high, continue it and there is nothing left to decay. MiniCPM&#x27;s warmup-stable-decay (WSD) schedule warms up, holds the learning rate constant for as long as wanted, and cools down only at the end,"><img alt="" src="../_images/sphx_glr_plot_15_wsd_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/schedules/plot_15_wsd.html"><span class="doc">Warmup-stable-decay schedules (Hu et al., 2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Warmup-stable-decay schedules (Hu et al., 2024)</div>
+</div></div></section>
+<section id="muon-orthogonalized-momentum">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2024 – Muon: orthogonalized momentum</a><a class="headerlink" href="#muon-orthogonalized-momentum" title="Link to this heading">#</a></h2>
+<p>Jordan et al. replaced the momentum <span class="math notranslate nohighlight">\(M\)</span> of each hidden weight matrix by its
+nearest semi-orthogonal matrix, so every singular direction of the update moves by the
+same amount. The orthogonalization uses five steps of a quintic Newton–Schulz
+iteration, only matrix products:</p>
+<div class="math notranslate nohighlight">
+\[X \leftarrow aX + b\,(XX^\top)X + c\,(XX^\top)^2 X,
+\qquad (a, b, c) = (3.4445,\ -4.7750,\ 2.0315).\]</div>
+<p>Muon set speed records for small GPT training runs (the NanoGPT speedrun). Liu et al.
+(2025) added weight decay and matched the update size to AdamW’s, and trained a 16B
+mixture-of-experts model with about half the compute AdamW needed.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.optim.newton_schulz" title="generativeaikit.pretraining.systems.optim.newton_schulz"><code class="xref py py-func docutils literal notranslate"><span class="pre">newton_schulz()</span></code></a> and
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.optim.Muon" title="generativeaikit.pretraining.systems.optim.Muon"><code class="xref py py-class docutils literal notranslate"><span class="pre">Muon</span></code></a> on the hidden matrices from
+<a class="reference internal" href="../api/pretraining.html#generativeaikit.pretraining.systems.optim.muon_param_groups" title="generativeaikit.pretraining.systems.optim.muon_param_groups"><code class="xref py py-func docutils literal notranslate"><span class="pre">muon_param_groups()</span></code></a>, with AdamW for the
+embeddings, the head and the vectors.</p>
+<p><em>References:</em> K. Jordan et al., “Muon: an optimizer for hidden layers in neural
+networks”, blog post, 2024, <a class="reference external" href="https://kellerjordan.github.io/posts/muon/">https://kellerjordan.github.io/posts/muon/</a>; J. Liu et al.,
+“Muon is scalable for LLM training”, arXiv 2502.16982, 2025.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The gradient of a weight matrix is usually close to low rank: a few directions dominate and the rest barely move. Muon takes the momentum M of each hidden weight matrix and replaces it by the nearest semi-orthogonal matrix, so every direction gets the same step:"><img alt="" src="../_images/sphx_glr_plot_16_muon_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/pretraining/optim/plot_16_muon.html"><span class="doc">Muon: orthogonalized momentum (Jordan et al., 2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Muon: orthogonalized momentum (Jordan et al., 2024)</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="multimodal_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Multimodal models: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="scaling_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Scaling laws: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#semi-supervised-sequence-learning-pretrain-then-fine-tune">2015 – Semi-supervised sequence learning: pretrain, then fine-tune</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sgdr-cosine-annealing-with-warm-restarts">2016 – SGDR: cosine annealing with warm restarts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mixed-precision-training-and-loss-scaling">2017 – Mixed-precision training and loss scaling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-scaling-and-warmup-for-large-batches">2017 – Linear scaling and warmup for large batches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ulmfit-discriminative-fine-tuning-and-slanted-triangular-rates">2018 – ULMFiT: discriminative fine-tuning and slanted triangular rates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gpt-generative-pretraining-of-a-transformer">2018 – GPT: generative pretraining of a Transformer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bert-masked-language-modelling">2018 – BERT: masked language modelling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#t5-span-corruption-and-a-systematic-study-of-objectives">2019 – T5: span corruption and a systematic study of objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#electra-replaced-token-detection">2020 – ELECTRA: replaced-token detection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#duplicated-data-verbatim-memorization-and-deduplication">2021 – Duplicated data, verbatim memorization and deduplication</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#p-hyperparameters-that-transfer-across-width">2022 – μP: hyperparameters that transfer across width</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fill-in-the-middle">2022 – Fill-in-the-middle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#doremi-learned-domain-weights">2023 – DoReMi: learned domain weights</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-token-prediction">2024 – Multi-token prediction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warmup-stable-decay-schedules">2024 – Warmup-stable-decay schedules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#muon-orthogonalized-momentum">2024 – Muon: orthogonalized momentum</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/pretraining_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

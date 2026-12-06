@@ -1,0 +1,160 @@
+
+
+.. _sphx_glr_api_gallery_recurrent_linear_memories:
+
+Linear attention and the delta rule
+-----------------------------------
+
+Linear attention, RWKV, retention, DeltaNet, Titans and exact flow linear attention:
+each is a matrix memory with a recurrent form and a parallel or chunked form, compared
+with softmax attention on associative recall.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Katharopoulos and colleagues replaced the softmax similarity by a kernel \phi(q)\cdot\phi(k) with \phi = \operatorname{elu} + 1. Causal attention then factors through a running state,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_10_linear_attention_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_10_linear_attention`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Transformers are RNNs: linear attention (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Schlag, Irie and Schmidhuber showed that linear attention is Schmidhuber&#x27;s 1992 fast weight memory, and that its additive write cannot overwrite a stored association. They replaced it by the delta rule of Widrow and Hoff: read what the key currently retrieves, and write only the error,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_12_delta_rule_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_12_delta_rule`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Linear transformers are secretly fast weight programmers (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Peng and colleagues built a language model whose time mixing is a weighted average of past values with a learned per-channel decay w and a bonus u for the current token,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_14_rwkv_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_14_rwkv`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">RWKV: an RNN with a transformer's training (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sun and colleagues gave linear attention an exponential decay \gamma and wrote it three ways that give identical outputs:">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_15_retnet_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_15_retnet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Retentive networks: one layer, three forms (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The delta rule of 2021 was a strictly sequential loop. Yang and colleagues showed that the product of its Householder-like transitions I - \beta_t k_t^\top k_t inside a chunk has a compact WY form, so each chunk can be done with matrix products and only the chunk-to-chunk state is sequential. Gated DeltaNet (Yang, Kautz and Hatamizadeh, 2025) adds a decay \alpha_t that forgets everything a little,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_18_deltanet_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_18_deltanet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Parallelizing the delta rule over sequence length (2024)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Behrouz, Zhong and Mirrokni treat the memory as a model \mathcal M trained while it reads. Each token gives an associative loss \ell_t = \tfrac12\lVert \mathcal M(k_t) - v_t\rVert^2; its gradient is the surprise, accumulated with momentum \eta and applied with a forgetting gate \alpha,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_19_titans_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_19_titans`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Titans: learning to memorize at test time (2024)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lei, Zhang and Poria read the delta rule as one explicit Euler step of the gradient flow \dot S = -k^\top(kS - v) of the associative loss. That flow is linear and rank one, so it can be integrated exactly for a time \beta:">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_20_efla_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_20_efla`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Exact flow linear attention (2026)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/recurrent/linear_memories/plot_10_linear_attention
+   /api/gallery/recurrent/linear_memories/plot_12_delta_rule
+   /api/gallery/recurrent/linear_memories/plot_14_rwkv
+   /api/gallery/recurrent/linear_memories/plot_15_retnet
+   /api/gallery/recurrent/linear_memories/plot_18_deltanet
+   /api/gallery/recurrent/linear_memories/plot_19_titans
+   /api/gallery/recurrent/linear_memories/plot_20_efla
+

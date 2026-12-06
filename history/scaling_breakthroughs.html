@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Scaling laws: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/scaling_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.scaling hub · History · Examples · Exercises · API reference “The biggest lesson that can be read from 70 years of AI research is that general methods that leverage computation are ..." />
+<meta name="description" content="generativeaikit.scaling hub · History · Examples · Exercises · API reference “The biggest lesson that can be read from 70 years of AI research is that general methods that leverage computation are ..." />
+
+    <title>Scaling laws: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/scaling_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/scaling_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Alignment: breakthroughs" href="alignment_breakthroughs.html" />
+    <link rel="prev" title="Pretraining: breakthroughs" href="pretraining_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Scaling laws: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="scaling-laws-breakthroughs">
+<h1>Scaling laws: breakthroughs<a class="headerlink" href="#scaling-laws-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/scaling.html"><span class="doc">generativeaikit.scaling hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/scaling/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/scaling.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/scaling.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“The biggest lesson that can be read from 70 years of AI research is that general
+methods that leverage computation are ultimately the most effective, and by a large
+margin.”
+– Richard Sutton, <em>The Bitter Lesson</em>, 2019</p>
+</div></blockquote>
+<p>A scaling law says how the loss of a model falls as it gets more data, more parameters or
+more compute, usually as a power law towards a floor. The idea is older than deep
+learning. Statistical physicists in the early 1990s computed learning curves of
+perceptrons exactly, and Cortes and Vapnik’s colleagues fitted power laws to them to
+predict how a classifier would do on more data. Hestness and colleagues at Baidu showed
+in 2017 that deep networks follow the same curves across tasks. Kaplan and colleagues at
+OpenAI turned the curves into a recipe for spending compute in 2020. Chinchilla
+corrected that recipe in 2022, and Porian and colleagues traced the disagreement to
+bookkeeping in 2024. Alongside the laws came phenomena that seem to break them: double
+descent, grokking, and “emergent” abilities that appear suddenly with scale. Schaeffer
+and colleagues showed that much of the suddenness comes from the metric. The latest
+entries move the question from training to use: how to size a model that will be served
+for billions of tokens, and how to spend compute at test time.</p>
+<p>This chronology traces the ideas behind <a class="reference internal" href="../api/scaling.html#module-generativeaikit.scaling" title="generativeaikit.scaling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.scaling</span></code></a>. Its theory entries are
+exact or nearly exact: Gaussian teacher-student perceptrons, least-squares learning
+curves and random-features regression. Its empirical entries reproduce each paper’s
+experiment in miniature, with NumPy character Transformers of 300 to 100k parameters on
+Shakespeare, pixel strings and arithmetic. The sweeps run once in
+<code class="docutils literal notranslate"><span class="pre">scripts/checkpoints/scaling.py</span></code>. Only their loss tables ship, as small checkpoints, so
+every fit and plot in the gallery runs in seconds.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#statistical-mechanics-of-learning" id="id1">1992 – Statistical mechanics of learning</a></p></li>
+<li><p><a class="reference internal" href="#learning-curves-predict-the-asymptote" id="id2">1993 – Learning curves predict the asymptote</a></p></li>
+<li><p><a class="reference internal" href="#deep-learning-scaling-is-predictable" id="id3">2017 – Deep learning scaling is predictable</a></p></li>
+<li><p><a class="reference internal" href="#double-descent" id="id4">2019 – Double descent</a></p></li>
+<li><p><a class="reference internal" href="#scaling-laws-for-neural-language-models" id="id5">2020 – Scaling laws for neural language models</a></p></li>
+<li><p><a class="reference internal" href="#scaling-from-the-data-manifold" id="id6">2020 – Scaling from the data manifold</a></p></li>
+<li><p><a class="reference internal" href="#scaling-laws-across-modalities" id="id7">2020 – Scaling laws across modalities</a></p></li>
+<li><p><a class="reference internal" href="#scaling-laws-for-transfer" id="id8">2021 – Scaling laws for transfer</a></p></li>
+<li><p><a class="reference internal" href="#compute-optimal-training-chinchilla" id="id9">2022 – Compute-optimal training (Chinchilla)</a></p></li>
+<li><p><a class="reference internal" href="#grokking" id="id10">2022 – Grokking</a></p></li>
+<li><p><a class="reference internal" href="#emergent-abilities" id="id11">2022 – Emergent abilities</a></p></li>
+<li><p><a class="reference internal" href="#are-emergent-abilities-a-mirage" id="id12">2023 – Are emergent abilities a mirage?</a></p></li>
+<li><p><a class="reference internal" href="#scaling-data-constrained-language-models" id="id13">2023 – Scaling data-constrained language models</a></p></li>
+<li><p><a class="reference internal" href="#accounting-for-inference" id="id14">2023 – Accounting for inference</a></p></li>
+<li><p><a class="reference internal" href="#resolving-the-kaplan-chinchilla-discrepancy" id="id15">2024 – Resolving the Kaplan-Chinchilla discrepancy</a></p></li>
+<li><p><a class="reference internal" href="#scaling-test-time-compute" id="id16">2024 – Scaling test-time compute</a></p></li>
+</ul>
+</nav>
+<section id="statistical-mechanics-of-learning">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">1992 – Statistical mechanics of learning</a><a class="headerlink" href="#statistical-mechanics-of-learning" title="Link to this heading">#</a></h2>
+<p>Seung, Sompolinsky and Tishby treated a perceptron learning from a teacher perceptron as
+a physical system. In the limit of many inputs, its generalization error depends only on
+the number of examples per weight, <span class="math notranslate nohighlight">\(\alpha = P/N\)</span>. For Hebbian learning the
+teacher-student overlap is exact,</p>
+<div class="math notranslate nohighlight">
+\[R(\alpha) = \sqrt{\frac{2\alpha/\pi}{1 + 2\alpha/\pi}}, \qquad
+\varepsilon(\alpha) = \frac{\arccos R}{\pi} \sim \alpha^{-1/2},\]</div>
+<p>and smarter learning rules reach <span class="math notranslate nohighlight">\(\alpha^{-1}\)</span>. These were the first learning
+curves derived as power laws in the amount of data.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.learning_curves.hebb_theory" title="generativeaikit.scaling.systems.learning_curves.hebb_theory"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.learning_curves.hebb_theory()</span></code></a> gives the
+exact curve. <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.learning_curves.teacher_student_curve" title="generativeaikit.scaling.systems.learning_curves.teacher_student_curve"><code class="xref py py-func docutils literal notranslate"><span class="pre">teacher_student_curve()</span></code></a>
+measures Hebbian and perceptron students. The example fits both with
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.fitting.fit_power_law" title="generativeaikit.scaling.systems.fitting.fit_power_law"><code class="xref py py-func docutils literal notranslate"><span class="pre">fit_power_law()</span></code></a>.</p>
+<p><em>References:</em> H. S. Seung, H. Sompolinsky and N. Tishby, “Statistical mechanics of
+learning from examples”, <em>Physical Review A</em> 45(8), 6056-6091 (1992),
+<a class="reference external" href="https://doi.org/10.1103/PhysRevA.45.6056">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Seung, Sompolinsky and Tishby computed the generalization error of a perceptron that learns a teacher perceptron from P random examples in N dimensions. In the thermodynamic limit the error depends only on the load \alpha = P / N, and for the Hebb rule w = \sum_\mu y_\mu x_\mu it has a closed form,"><img alt="" src="../_images/sphx_glr_plot_01_seung_sompolinsky_tishby_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/theory/plot_01_seung_sompolinsky_tishby.html"><span class="doc">Statistical mechanics of learning (1992)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Statistical mechanics of learning (1992)</div>
+</div></div></section>
+<section id="learning-curves-predict-the-asymptote">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">1993 – Learning curves predict the asymptote</a><a class="headerlink" href="#learning-curves-predict-the-asymptote" title="Link to this heading">#</a></h2>
+<p>Cortes, Jackel, Solla, Vapnik and Denker wanted to know how good a classifier would get
+without training it on all the data. Training and test error approach the same asymptote
+<span class="math notranslate nohighlight">\(a\)</span> from opposite sides,</p>
+<div class="math notranslate nohighlight">
+\[\varepsilon_{\mathrm{test}}(n) = a + \frac{b}{n^{\alpha}}, \qquad
+\varepsilon_{\mathrm{train}}(n) = a - \frac{c}{n^{\beta}},\]</div>
+<p>so fitting both on small subsets predicts the large-data error and ranks models cheaply.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.learning_curves.least_squares_curve" title="generativeaikit.scaling.systems.learning_curves.least_squares_curve"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.learning_curves.least_squares_curve()</span></code></a>
+measures the two curves for noisy linear regression.
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.learning_curves.fit_cortes" title="generativeaikit.scaling.systems.learning_curves.fit_cortes"><code class="xref py py-func docutils literal notranslate"><span class="pre">fit_cortes()</span></code></a> fits them jointly with a
+shared asymptote.</p>
+<p><em>References:</em> C. Cortes, L. D. Jackel, S. A. Solla, V. Vapnik and J. S. Denker,
+“Learning curves: asymptotic values and rate of convergence”, <em>Advances in Neural
+Information Processing Systems</em> 6, 327-334 (1993).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Cortes, Jackel, Solla, Vapnik and Denker wanted to know how good a classifier would be with far more data, without collecting it. Their observation: the training error rises towards the large-data error a while the test error falls towards it, both as power laws,"><img alt="" src="../_images/sphx_glr_plot_02_cortes_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/theory/plot_02_cortes.html"><span class="doc">Learning curves: asymptotic values and rate of convergence (1993)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Learning curves: asymptotic values and rate of convergence (1993)</div>
+</div></div></section>
+<section id="deep-learning-scaling-is-predictable">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">2017 – Deep learning scaling is predictable</a><a class="headerlink" href="#deep-learning-scaling-is-predictable" title="Link to this heading">#</a></h2>
+<p>Hestness and colleagues at Baidu trained translation, language, image and speech models
+on growing slices of their data, retuning the model size at each slice. Every task
+showed a small-data region, a power-law region and an irreducible floor:</p>
+<div class="math notranslate nohighlight">
+\[L(U) = E + A\,U^{-\alpha}.\]</div>
+<p>The exponent depended on the task (about 0.07 to 0.35), not on the architecture.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.fitting.fit_power_law" title="generativeaikit.scaling.systems.fitting.fit_power_law"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.fitting.fit_power_law()</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">irreducible=True</span></code> fits the floor and the exponent jointly. The example uses the
+<code class="docutils literal notranslate"><span class="pre">data</span></code> checkpoint, the best of five run lengths for each slice of Shakespeare.</p>
+<p><em>References:</em> J. Hestness et al., “Deep learning scaling is predictable, empirically”,
+<a class="reference external" href="https://arxiv.org/abs/1712.00409">arXiv:1712.00409</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hestness and colleagues at Baidu trained models on growing slices of their data for translation, language modelling, image classification and speech, tuning the model size at every slice, and found the same three regions each time: a small-data region near guessing, a power-law region"><img alt="" src="../_images/sphx_glr_plot_03_hestness_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/laws/plot_03_hestness.html"><span class="doc">Deep learning scaling is predictable, empirically (2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Deep learning scaling is predictable, empirically (2017)</div>
+</div></div></section>
+<section id="double-descent">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">2019 – Double descent</a><a class="headerlink" href="#double-descent" title="Link to this heading">#</a></h2>
+<p>Belkin, Hsu, Ma and Mandal reconciled the classical U-shaped bias-variance curve with
+huge networks that fit their training data and still generalize. Test error peaks at the
+<em>interpolation threshold</em>, where the number of features <span class="math notranslate nohighlight">\(p\)</span> equals the number of
+examples <span class="math notranslate nohighlight">\(n\)</span>, and falls again beyond it. There the minimum-norm interpolant</p>
+<div class="math notranslate nohighlight">
+\[\hat w = \Phi^{+} y = \Phi^{\top}(\Phi\Phi^{\top})^{-1} y \quad (p &gt; n)\]</div>
+<p>grows smoother as <span class="math notranslate nohighlight">\(p\)</span> grows.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.double_descent.random_features_curve" title="generativeaikit.scaling.systems.double_descent.random_features_curve"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.double_descent.random_features_curve()</span></code></a>
+fits random ReLU features by minimum-norm least squares across <span class="math notranslate nohighlight">\(p\)</span>.</p>
+<p><em>References:</em> M. Belkin, D. Hsu, S. Ma and S. Mandal, “Reconciling modern
+machine-learning practice and the classical bias-variance trade-off”, <em>PNAS</em> 116(32),
+15849-15854 (2019), <a class="reference external" href="https://arxiv.org/abs/1812.11118">arXiv:1812.11118</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Belkin, Hsu, Ma and Mandal reconciled the textbook U-shaped bias-variance curve with the practice of training ever-larger networks. Past the interpolation threshold, where the model first fits the training data exactly, the test error falls again. For regression on p random features \phi(x) = \mathrm{relu}(Wx)/\sqrt p with the minimum-norm solution"><img alt="" src="../_images/sphx_glr_plot_04_double_descent_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/theory/plot_04_double_descent.html"><span class="doc">Double descent (2019)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Double descent (2019)</div>
+</div></div></section>
+<section id="scaling-laws-for-neural-language-models">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">2020 – Scaling laws for neural language models</a><a class="headerlink" href="#scaling-laws-for-neural-language-models" title="Link to this heading">#</a></h2>
+<p>Kaplan and colleagues at OpenAI measured Transformer language models over seven orders
+of magnitude of non-embedding parameters <span class="math notranslate nohighlight">\(N\)</span> and found smooth power laws in
+<span class="math notranslate nohighlight">\(N\)</span>, data <span class="math notranslate nohighlight">\(D\)</span> and compute, with one formula for both limits:</p>
+<div class="math notranslate nohighlight">
+\[L(N, D) = \left[\left(\frac{N_c}{N}\right)^{\alpha_N/\alpha_D}
+          + \frac{D_c}{D}\right]^{\alpha_D}.\]</div>
+<p>They concluded that compute should go mostly into parameters,
+<span class="math notranslate nohighlight">\(N_{\mathrm{opt}} \propto C^{0.73}\)</span>, which shaped GPT-3.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.fitting.fit_kaplan" title="generativeaikit.scaling.systems.fitting.fit_kaplan"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.fitting.fit_kaplan()</span></code></a> fits the formula to
+the <code class="docutils literal notranslate"><span class="pre">isoflop</span></code> checkpoint’s 33 runs. <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.training.run_sweep" title="generativeaikit.scaling.systems.training.run_sweep"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_sweep()</span></code></a>
+and <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.training.isoflop_plan" title="generativeaikit.scaling.systems.training.isoflop_plan"><code class="xref py py-func docutils literal notranslate"><span class="pre">isoflop_plan()</span></code></a> produced them.</p>
+<p><em>References:</em> J. Kaplan et al., “Scaling laws for neural language models”,
+<a class="reference external" href="https://arxiv.org/abs/2001.08361">arXiv:2001.08361</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Kaplan and colleagues at OpenAI trained Transformers from 768 to 1.5 billion non-embedding parameters on up to 23 billion tokens and found that one formula covers both the model-limited and the data-limited regime,"><img alt="" src="../_images/sphx_glr_plot_05_kaplan_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/laws/plot_05_kaplan.html"><span class="doc">Scaling laws for neural language models (2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Scaling laws for neural language models (2020)</div>
+</div></div></section>
+<section id="scaling-from-the-data-manifold">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">2020 – Scaling from the data manifold</a><a class="headerlink" href="#scaling-from-the-data-manifold" title="Link to this heading">#</a></h2>
+<p>Sharma and Kaplan explained where the exponents come from. A network with <span class="math notranslate nohighlight">\(N\)</span>
+parameters that divides a data manifold of intrinsic dimension <span class="math notranslate nohighlight">\(d\)</span> into pieces of
+size <span class="math notranslate nohighlight">\(N^{-1/d}\)</span> makes a piecewise-linear error of order <span class="math notranslate nohighlight">\(N^{-2/d}\)</span>. The
+squared loss then scales as</p>
+<div class="math notranslate nohighlight">
+\[L(N) \propto N^{-4/d},\]</div>
+<p>so lower-dimensional data gives steeper laws.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.manifold.manifold_data" title="generativeaikit.scaling.systems.manifold.manifold_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.manifold.manifold_data()</span></code></a> embeds a smooth
+<span class="math notranslate nohighlight">\(d\)</span>-dimensional function. <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.manifold.two_nn_dimension" title="generativeaikit.scaling.systems.manifold.two_nn_dimension"><code class="xref py py-func docutils literal notranslate"><span class="pre">two_nn_dimension()</span></code></a>
+estimates <span class="math notranslate nohighlight">\(d\)</span>, and
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.manifold.piecewise_linear_scaling" title="generativeaikit.scaling.systems.manifold.piecewise_linear_scaling"><code class="xref py py-func docutils literal notranslate"><span class="pre">piecewise_linear_scaling()</span></code></a> measures the
+exponent.</p>
+<p><em>References:</em> U. Sharma and J. Kaplan, “Scaling laws from the data manifold dimension”,
+<em>Journal of Machine Learning Research</em> 23(9), 1-34 (2022),
+<a class="reference external" href="https://arxiv.org/abs/2004.10802">arXiv:2004.10802</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Sharma and Kaplan asked where the exponents come from. A model with N parameters that carves a d-dimensional data manifold into regions and is accurate to second order inside each one has regions of size s \propto N^{-1/d}, so its squared error scales as s^4:"><img alt="" src="../_images/sphx_glr_plot_06_manifold_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/theory/plot_06_manifold.html"><span class="doc">Scaling from the dimension of the data manifold (2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Scaling from the dimension of the data manifold (2020)</div>
+</div></div></section>
+<section id="scaling-laws-across-modalities">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2020 – Scaling laws across modalities</a><a class="headerlink" href="#scaling-laws-across-modalities" title="Link to this heading">#</a></h2>
+<p>Henighan and colleagues found the same power laws for images, video, multimodal data and
+mathematics, each with its own exponent and its own irreducible loss:</p>
+<div class="math notranslate nohighlight">
+\[L_m(N) = E_m + \left(\frac{N_{0,m}}{N}\right)^{\alpha_m}.\]</div>
+<p>The functional form carries over across domains; the constants do not.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.training.image_corpus" title="generativeaikit.scaling.systems.training.image_corpus"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.training.image_corpus()</span></code></a> and
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.training.math_corpus" title="generativeaikit.scaling.systems.training.math_corpus"><code class="xref py py-func docutils literal notranslate"><span class="pre">math_corpus()</span></code></a> build pixel and arithmetic strings
+for the same models as <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.training.text_corpus" title="generativeaikit.scaling.systems.training.text_corpus"><code class="xref py py-func docutils literal notranslate"><span class="pre">text_corpus()</span></code></a>. The
+<code class="docutils literal notranslate"><span class="pre">modalities</span></code> checkpoint holds one size sweep per corpus.</p>
+<p><em>References:</em> T. Henighan et al., “Scaling laws for autoregressive generative modeling”,
+<a class="reference external" href="https://arxiv.org/abs/2010.14701">arXiv:2010.14701</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Henighan and colleagues at OpenAI asked whether Kaplan&#x27;s power laws were a fact about English or about autoregressive models. They trained the same Transformers on images, video, multimodal pairs and mathematics and found, for every modality,"><img alt="" src="../_images/sphx_glr_plot_07_henighan_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/laws/plot_07_henighan.html"><span class="doc">Scaling laws for autoregressive generative modeling (2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Scaling laws for autoregressive generative modeling (2020)</div>
+</div></div></section>
+<section id="scaling-laws-for-transfer">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2021 – Scaling laws for transfer</a><a class="headerlink" href="#scaling-laws-for-transfer" title="Link to this heading">#</a></h2>
+<p>Hernandez and colleagues measured pretraining in units of target data. If a fine-tuned
+model reaches with <span class="math notranslate nohighlight">\(D_F\)</span> tokens the loss that training from scratch needs
+<span class="math notranslate nohighlight">\(D_E\)</span> tokens for, pretraining transferred <span class="math notranslate nohighlight">\(D_T = D_E - D_F\)</span> tokens, and</p>
+<div class="math notranslate nohighlight">
+\[D_T = k\,D_F^{\alpha}\,N^{\beta}.\]</div>
+<p>For English to Python they found <span class="math notranslate nohighlight">\(\alpha \approx 0.18\)</span> and
+<span class="math notranslate nohighlight">\(\beta \approx 0.38\)</span>: pretraining is worth most when target data are scarce.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.allocation.effective_data_transferred" title="generativeaikit.scaling.systems.allocation.effective_data_transferred"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.allocation.effective_data_transferred()</span></code></a>
+inverts a scratch power law, and
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.allocation.fit_transfer" title="generativeaikit.scaling.systems.allocation.fit_transfer"><code class="xref py py-func docutils literal notranslate"><span class="pre">fit_transfer()</span></code></a> fits the law.
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.training.reversed_corpus" title="generativeaikit.scaling.systems.training.reversed_corpus"><code class="xref py py-func docutils literal notranslate"><span class="pre">reversed_corpus()</span></code></a> gives the target, Shakespeare
+written backwards, in place of code.</p>
+<p><em>References:</em> D. Hernandez, J. Kaplan, T. Henighan and S. McCandlish, “Scaling laws for
+transfer”, <a class="reference external" href="https://arxiv.org/abs/2102.01293">arXiv:2102.01293</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hernandez and colleagues pretrained Transformers on English text, fine-tuned them on Python code, and asked how many code tokens the pretraining was worth. If a model fine-tuned on D_F tokens reaches the loss that training from scratch reaches with D_E tokens, the effective data transferred is D_T = D_E - D_F, and across sizes and data they found"><img alt="" src="../_images/sphx_glr_plot_08_hernandez_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/laws/plot_08_hernandez.html"><span class="doc">Scaling laws for transfer (2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Scaling laws for transfer (2021)</div>
+</div></div></section>
+<section id="compute-optimal-training-chinchilla">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">2022 – Compute-optimal training (Chinchilla)</a><a class="headerlink" href="#compute-optimal-training-chinchilla" title="Link to this heading">#</a></h2>
+<p>Hoffmann and colleagues at DeepMind trained over 400 models and refitted the allocation
+with three methods. All three gave <span class="math notranslate nohighlight">\(a \approx 0.5\)</span>: parameters and tokens should
+grow together, about 20 tokens per parameter. Their approach 3 fits</p>
+<div class="math notranslate nohighlight">
+\[L(N, D) = E + \frac{A}{N^{\alpha}} + \frac{B}{D^{\beta}}, \qquad
+N_{\mathrm{opt}} \propto C^{\beta/(\alpha+\beta)}.\]</div>
+<p>Chinchilla (70B parameters, 1.4T tokens) beat the four-times-larger Gopher at the same
+compute.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.fitting.fit_isoflop" title="generativeaikit.scaling.systems.fitting.fit_isoflop"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.fitting.fit_isoflop()</span></code></a> (approach 2),
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.fitting.fit_chinchilla" title="generativeaikit.scaling.systems.fitting.fit_chinchilla"><code class="xref py py-func docutils literal notranslate"><span class="pre">fit_chinchilla()</span></code></a> (approach 3, Huber loss on
+<span class="math notranslate nohighlight">\(\log L\)</span>) and <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.fitting.bootstrap_chinchilla" title="generativeaikit.scaling.systems.fitting.bootstrap_chinchilla"><code class="xref py py-func docutils literal notranslate"><span class="pre">bootstrap_chinchilla()</span></code></a> for
+percentile intervals.</p>
+<p><em>References:</em> J. Hoffmann et al., “Training compute-optimal large language models”,
+<em>Advances in Neural Information Processing Systems</em> 35 (2022),
+<a class="reference external" href="https://arxiv.org/abs/2203.15556">arXiv:2203.15556</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hoffmann and colleagues at DeepMind trained over 400 models and asked how a compute budget C \approx 6ND should be split between parameters and tokens. Their approach 2 fits a parabola to each isoFLOP slice and reads off its minimum; approach 3 fits one surface to every run,"><img alt="" src="../_images/sphx_glr_plot_09_chinchilla_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/compute/plot_09_chinchilla.html"><span class="doc">Training compute-optimal large language models (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Training compute-optimal large language models (2022)</div>
+</div></div></section>
+<section id="grokking">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">2022 – Grokking</a><a class="headerlink" href="#grokking" title="Link to this heading">#</a></h2>
+<p>Power and colleagues trained small Transformers on modular arithmetic tables. Training
+accuracy reached 100% early, but validation accuracy stayed at chance for thousands of
+steps and then jumped to 100%. Weight decay was the strongest lever: it shrinks the
+weights until the memorizing solution costs more than the general one,</p>
+<div class="math notranslate nohighlight">
+\[\theta \leftarrow \theta - \eta\,\big(\nabla_\theta L + \lambda\,\theta\big).\]</div>
+<p>Why the general solution wins belongs to <a class="reference internal" href="../api/interpretability.html#module-generativeaikit.interpretability" title="generativeaikit.interpretability"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.interpretability</span></code></a>; here grokking
+is a training-time phenomenon to measure.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.grokking.train_grokking" title="generativeaikit.scaling.systems.grokking.train_grokking"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.grokking.train_grokking()</span></code></a> trains on
+<code class="docutils literal notranslate"><span class="pre">datasets.modular_addition</span></code> with and without weight decay. The <code class="docutils literal notranslate"><span class="pre">grokking</span></code> checkpoint
+records the curves and weight norms, and
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.core.base.GrokkingRun.first_step" title="generativeaikit.scaling.core.base.GrokkingRun.first_step"><code class="xref py py-meth docutils literal notranslate"><span class="pre">first_step()</span></code></a> finds the crossings.</p>
+<p><em>References:</em> A. Power, Y. Burda, H. Edwards, I. Babuschkin and V. Misra, “Grokking:
+generalization beyond overfitting on small algorithmic datasets”,
+<a class="reference external" href="https://arxiv.org/abs/2201.02177">arXiv:2201.02177</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Power, Burda, Edwards, Babuschkin and Misra trained small Transformers on tables of a binary operation, a \circ b \bmod p, with only part of the table for training. The networks memorized the training half quickly and then, long after, the validation accuracy jumped from chance to perfect. Weight decay was the strongest lever: without it the jump often never came. The curve is a scaling phenomenon in steps:"><img alt="" src="../_images/sphx_glr_plot_10_grokking_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/phenomena/plot_10_grokking.html"><span class="doc">Grokking: generalization beyond overfitting on small algorithmic datasets (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Grokking: generalization beyond overfitting on small algorithmic datasets (2022)</div>
+</div></div></section>
+<section id="emergent-abilities">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2022 – Emergent abilities</a><a class="headerlink" href="#emergent-abilities" title="Link to this heading">#</a></h2>
+<p>Wei and colleagues collected tasks where few-shot accuracy stayed near chance for small
+models and rose sharply above some scale. They called the abilities <em>emergent</em>: not
+predictable by extrapolating smaller models. The metric was usually exact match over the
+<span class="math notranslate nohighlight">\(L\)</span> answer tokens,</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{EM} = \frac{1}{M}\sum_{m=1}^{M}
+\prod_{\ell=1}^{L} \mathbf 1\big[\hat y_{m\ell} = y_{m\ell}\big].\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.emergence.train_arithmetic" title="generativeaikit.scaling.systems.emergence.train_arithmetic"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.emergence.train_arithmetic()</span></code></a> trains a size
+sweep on two-digit addition. <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.emergence.score_answers" title="generativeaikit.scaling.systems.emergence.score_answers"><code class="xref py py-func docutils literal notranslate"><span class="pre">score_answers()</span></code></a>
+stores per-token probabilities in the <code class="docutils literal notranslate"><span class="pre">emergence</span></code> checkpoint, and
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.emergence.exact_match" title="generativeaikit.scaling.systems.emergence.exact_match"><code class="xref py py-func docutils literal notranslate"><span class="pre">exact_match()</span></code></a> scores them.</p>
+<p><em>References:</em> J. Wei et al., “Emergent abilities of large language models”,
+<em>Transactions on Machine Learning Research</em> (2022),
+<a class="reference external" href="https://arxiv.org/abs/2206.07682">arXiv:2206.07682</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Wei and colleagues collected tasks, from multi-digit arithmetic to word unscrambling, on which models of every size scored at chance until, at some scale, accuracy jumped. They called an ability emergent if it is"><img alt="" src="../_images/sphx_glr_plot_11_wei_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/phenomena/plot_11_wei.html"><span class="doc">Emergent abilities of large language models (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Emergent abilities of large language models (2022)</div>
+</div></div></section>
+<section id="are-emergent-abilities-a-mirage">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2023 – Are emergent abilities a mirage?</a><a class="headerlink" href="#are-emergent-abilities-a-mirage" title="Link to this heading">#</a></h2>
+<p>Schaeffer, Miranda and Koyejo showed that the jumps come largely from the metric. If
+per-token accuracy <span class="math notranslate nohighlight">\(p(N)\)</span> improves smoothly, exact match on an <span class="math notranslate nohighlight">\(L\)</span>-token
+answer is roughly</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{EM}(N) \approx p(N)^{L},\]</div>
+<p>which stays near zero and then shoots up. The same models scored by per-token accuracy or
+log-likelihood improve smoothly.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.emergence.token_accuracy" title="generativeaikit.scaling.systems.emergence.token_accuracy"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.emergence.token_accuracy()</span></code></a> and
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.emergence.token_log_likelihood" title="generativeaikit.scaling.systems.emergence.token_log_likelihood"><code class="xref py py-func docutils literal notranslate"><span class="pre">token_log_likelihood()</span></code></a> rescore the same
+<code class="docutils literal notranslate"><span class="pre">emergence</span></code> checkpoint that the Wei example uses.</p>
+<p><em>References:</em> R. Schaeffer, B. Miranda and S. Koyejo, “Are emergent abilities of large
+language models a mirage?”, <em>Advances in Neural Information Processing Systems</em> 36
+(2023), <a class="reference external" href="https://arxiv.org/abs/2304.15004">arXiv:2304.15004</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Schaeffer, Miranda and Koyejo argued that many emergent abilities come from the metric, not the model. If a model gets each of L answer tokens right with probability p(N) that improves smoothly with size, exact match behaves like"><img alt="" src="../_images/sphx_glr_plot_12_schaeffer_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/phenomena/plot_12_schaeffer.html"><span class="doc">Are emergent abilities of large language models a mirage? (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Are emergent abilities of large language models a mirage? (2023)</div>
+</div></div></section>
+<section id="scaling-data-constrained-language-models">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2023 – Scaling data-constrained language models</a><a class="headerlink" href="#scaling-data-constrained-language-models" title="Link to this heading">#</a></h2>
+<p>Muennighoff and colleagues asked what repeated data is worth when unique text runs out.
+Four epochs are almost as good as fresh data. Beyond that, the value of each repeat
+decays, and the effective data saturate at <span class="math notranslate nohighlight">\(U(1 + R^*)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[D' = U + U R^{*}\left(1 - e^{-R/R^{*}}\right), \qquad R = D/U - 1.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.allocation.fit_repetition" title="generativeaikit.scaling.systems.allocation.fit_repetition"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.allocation.fit_repetition()</span></code></a> fits
+<span class="math notranslate nohighlight">\(R^*\)</span> so that <span class="math notranslate nohighlight">\(L(D')\)</span> follows the fresh-data law, using the <code class="docutils literal notranslate"><span class="pre">data</span></code>
+checkpoint’s repeated runs. <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.core.base.RepetitionFit.effective_tokens" title="generativeaikit.scaling.core.base.RepetitionFit.effective_tokens"><code class="xref py py-meth docutils literal notranslate"><span class="pre">effective_tokens()</span></code></a>
+evaluates <span class="math notranslate nohighlight">\(D'\)</span>.</p>
+<p><em>References:</em> N. Muennighoff et al., “Scaling data-constrained language models”,
+<em>Advances in Neural Information Processing Systems</em> 36 (2023),
+<a class="reference external" href="https://arxiv.org/abs/2305.16264">arXiv:2305.16264</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Muennighoff and colleagues asked what happens when the unique text runs out and a model must see the same tokens again. They found that a few epochs are almost as good as fresh data and that the value of further repeats decays exponentially: U unique tokens seen for R = D/U - 1 extra epochs are worth"><img alt="" src="../_images/sphx_glr_plot_13_muennighoff_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/compute/plot_13_muennighoff.html"><span class="doc">Scaling data-constrained language models (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Scaling data-constrained language models (2023)</div>
+</div></div></section>
+<section id="accounting-for-inference">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2023 – Accounting for inference</a><a class="headerlink" href="#accounting-for-inference" title="Link to this heading">#</a></h2>
+<p>Sardana and Frankle added serving cost to the Chinchilla problem. A model is trained once
+but runs <span class="math notranslate nohighlight">\(2N\)</span> FLOPs for each of its <span class="math notranslate nohighlight">\(D_{\mathrm{inf}}\)</span> lifetime inference
+tokens:</p>
+<div class="math notranslate nohighlight">
+\[\min_{N, D}\; 6ND + 2N D_{\mathrm{inf}} \quad\text{s.t.}\quad L(N, D) = \ell.\]</div>
+<p>With heavy demand the optimum is a smaller model trained far past 20 tokens per
+parameter, as LLaMA-style models are.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.allocation.inference_optimal" title="generativeaikit.scaling.systems.allocation.inference_optimal"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.allocation.inference_optimal()</span></code></a> solves for
+<span class="math notranslate nohighlight">\(D\)</span> on the loss constraint and minimizes the total over <span class="math notranslate nohighlight">\(\log N\)</span> by
+golden-section search, using a fitted
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.core.base.ChinchillaFit" title="generativeaikit.scaling.core.base.ChinchillaFit"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChinchillaFit</span></code></a>.</p>
+<p><em>References:</em> N. Sardana and J. Frankle, “Beyond Chinchilla-optimal: accounting for
+inference in language model scaling laws”, <em>ICML</em> (2024),
+<a class="reference external" href="https://arxiv.org/abs/2401.00448">arXiv:2401.00448</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Chinchilla minimises training compute alone. Sardana and Frankle added the cost of serving the model, 2N FLOPs for each of D_{\mathrm{inf}} inference tokens, and asked which (N, D) reaches a target loss \ell most cheaply over its lifetime:"><img alt="" src="../_images/sphx_glr_plot_14_sardana_frankle_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/compute/plot_14_sardana_frankle.html"><span class="doc">Beyond Chinchilla-optimal: accounting for inference (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Beyond Chinchilla-optimal: accounting for inference (2023)</div>
+</div></div></section>
+<section id="resolving-the-kaplan-chinchilla-discrepancy">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2024 – Resolving the Kaplan-Chinchilla discrepancy</a><a class="headerlink" href="#resolving-the-kaplan-chinchilla-discrepancy" title="Link to this heading">#</a></h2>
+<p>Porian and colleagues reproduced both exponents, 0.73 and 0.5, and found three causes for
+the gap: the last layer’s compute, which Kaplan’s non-embedding count leaves out; an
+overly long learning-rate warmup; and AdamW hyperparameters that were not retuned per
+size. Counting the head changes the cost of a model with vocabulary <span class="math notranslate nohighlight">\(V\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[C = 6\,(N + d_{\mathrm{model}} V)\,D .\]</div>
+<p>At small scale the head is a large share of the model, so ignoring it steepens the
+apparent exponent.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.fitting.fit_isoflop" title="generativeaikit.scaling.systems.fitting.fit_isoflop"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.fitting.fit_isoflop()</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">with_head=True</span></code>, and <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.fitting.fit_chinchilla" title="generativeaikit.scaling.systems.fitting.fit_chinchilla"><code class="xref py py-func docutils literal notranslate"><span class="pre">fit_chinchilla()</span></code></a> on
+<span class="math notranslate nohighlight">\(N + d_{\mathrm{model}}V\)</span> using <code class="docutils literal notranslate"><span class="pre">Sweep.head_params</span></code>.</p>
+<p><em>References:</em> T. Porian, M. Wortsman, J. Jitsev, L. Schmidt and Y. Carmon, “Resolving
+discrepancies in compute-optimal scaling of language models”, <em>Advances in Neural
+Information Processing Systems</em> 37 (2024),
+<a class="reference external" href="https://arxiv.org/abs/2406.19146">arXiv:2406.19146</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Kaplan et al. found N_{\mathrm{opt}} \propto C^{0.73}; Chinchilla found C^{0.5}. Porian and colleagues reproduced both and traced most of the gap to three choices in Kaplan&#x27;s setup, the first being the compute count itself: Kaplan&#x27;s N leaves out the output projection, whose d_{\mathrm{model}} \cdot V parameters are a large share of a small model,"><img alt="" src="../_images/sphx_glr_plot_15_porian_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/compute/plot_15_porian.html"><span class="doc">Resolving discrepancies in compute-optimal scaling (2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Resolving discrepancies in compute-optimal scaling (2024)</div>
+</div></div></section>
+<section id="scaling-test-time-compute">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2024 – Scaling test-time compute</a><a class="headerlink" href="#scaling-test-time-compute" title="Link to this heading">#</a></h2>
+<p>Snell, Lee, Xu and Kumar compared spending inference compute on more samples with
+spending it on a bigger model. Drawing <span class="math notranslate nohighlight">\(k\)</span> answers and keeping the best by a
+verifier, or the most common, can beat a model several times larger at equal FLOPs, on
+problems the small model can already solve sometimes. The ceiling is coverage,</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{pass&#64;}k = 1 - \binom{n - c}{k} \Big/ \binom{n}{k},\]</div>
+<p>the chance that at least one of <span class="math notranslate nohighlight">\(k\)</span> samples is right.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.test_time.sample_answers" title="generativeaikit.scaling.systems.test_time.sample_answers"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.scaling.systems.test_time.sample_answers()</span></code></a> draws answers
+checked by <code class="docutils literal notranslate"><span class="pre">datasets.verify</span></code>.
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.test_time.pass_at_k" title="generativeaikit.scaling.systems.test_time.pass_at_k"><code class="xref py py-func docutils literal notranslate"><span class="pre">pass_at_k()</span></code></a>,
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.test_time.majority_vote_accuracy" title="generativeaikit.scaling.systems.test_time.majority_vote_accuracy"><code class="xref py py-func docutils literal notranslate"><span class="pre">majority_vote_accuracy()</span></code></a> and
+<a class="reference internal" href="../api/scaling.html#generativeaikit.scaling.systems.test_time.best_of_n_accuracy" title="generativeaikit.scaling.systems.test_time.best_of_n_accuracy"><code class="xref py py-func docutils literal notranslate"><span class="pre">best_of_n_accuracy()</span></code></a> score them.</p>
+<p><em>References:</em> C. Snell, J. Lee, K. Xu and A. Kumar, “Scaling LLM test-time compute
+optimally can be more effective than scaling model parameters”, <em>ICLR</em> (2025),
+<a class="reference external" href="https://arxiv.org/abs/2408.03314">arXiv:2408.03314</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Snell, Lee, Xu and Kumar asked when it pays to spend compute at inference, sampling many answers and choosing among them, rather than training a larger model. With k samples of a model with N parameters, answering costs about"><img alt="" src="../_images/sphx_glr_plot_16_snell_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/scaling/phenomena/plot_16_snell.html"><span class="doc">Scaling LLM test-time compute optimally can be more effective than scaling parameters (2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Scaling LLM test-time compute optimally can be more effective than scaling parameters (2024)</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="pretraining_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Pretraining: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="alignment_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Alignment: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#statistical-mechanics-of-learning">1992 – Statistical mechanics of learning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-curves-predict-the-asymptote">1993 – Learning curves predict the asymptote</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deep-learning-scaling-is-predictable">2017 – Deep learning scaling is predictable</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#double-descent">2019 – Double descent</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scaling-laws-for-neural-language-models">2020 – Scaling laws for neural language models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scaling-from-the-data-manifold">2020 – Scaling from the data manifold</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scaling-laws-across-modalities">2020 – Scaling laws across modalities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scaling-laws-for-transfer">2021 – Scaling laws for transfer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-optimal-training-chinchilla">2022 – Compute-optimal training (Chinchilla)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grokking">2022 – Grokking</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#emergent-abilities">2022 – Emergent abilities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#are-emergent-abilities-a-mirage">2023 – Are emergent abilities a mirage?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scaling-data-constrained-language-models">2023 – Scaling data-constrained language models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accounting-for-inference">2023 – Accounting for inference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resolving-the-kaplan-chinchilla-discrepancy">2024 – Resolving the Kaplan-Chinchilla discrepancy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scaling-test-time-compute">2024 – Scaling test-time compute</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/scaling_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+
+
+.. _sphx_glr_api_gallery_reasoning_training:
+
+Training to reason
+------------------
+
+Teaching the model to write steps: scratchpads, self-taught rationales and
+continuous thoughts that replace the written steps.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Nye et al. trained transformers to write intermediate computations before the answer. For addition the scratchpad has one step per column,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/training/images/thumb/sphx_glr_plot_03_scratchpads_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/training/plot_03_scratchpads`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scratchpads (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Zelikman et al. bootstrapped rationales from a few worked examples. Each iteration the model writes a rationale for every training problem, the ones that reach the right answer are kept, and the original model is fine-tuned on the seed rationales plus the kept ones:">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/training/images/thumb/sphx_glr_plot_09_star_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/training/plot_09_star`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">STaR: the self-taught reasoner (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hao et al. let a model reason without writing tokens. At a thought step the last hidden state h_t is fed back as the next input embedding instead of being decoded,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/training/images/thumb/sphx_glr_plot_15_coconut_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/training/plot_15_coconut`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Coconut: chains of continuous thought (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/reasoning/training/plot_03_scratchpads
+   /api/gallery/reasoning/training/plot_09_star
+   /api/gallery/reasoning/training/plot_15_coconut
+

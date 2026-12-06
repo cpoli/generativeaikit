@@ -1,0 +1,443 @@
+:orphan:
+
+generativeaikit.evaluation
+==========================
+
+Gallery examples for :mod:`generativeaikit.evaluation`, one per breakthrough on
+:doc:`/history/evaluation_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Comparing models
+----------------
+
+Elo and Bradley–Terry ratings from pairwise votes, pass@k for code, LLM
+judges and their position bias, and item response theory for small
+benchmarks.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Arpad Elo rated chess players by a running update. Player A&#x27;s expected score against B follows a logistic curve in the rating gap, and after each game both ratings move towards the result,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/comparisons/images/thumb/sphx_glr_plot_03_elo_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/comparisons/plot_03_elo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Elo ratings (1978)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chen et al. evaluated Codex by functional correctness: sample code, run the unit tests and report pass@k, the chance that at least one of k samples passes. Drawing n \ge k samples of which c pass, the unbiased estimator is">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/comparisons/images/thumb/sphx_glr_plot_12_pass_at_k_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/comparisons/plot_12_pass_at_k`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">pass@k for code generation (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Zheng et al. used strong LLMs to grade chatbot answers pairwise (MT-Bench) and found the judges agreed with humans about as often as humans agree with each other, but favoured the answer shown first. Their remedy is to ask twice with the order swapped and count an inconsistent pair as a tie.">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/comparisons/images/thumb/sphx_glr_plot_14_llm_judge_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/comparisons/plot_14_llm_judge`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">LLM-as-a-judge and position bias (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chiang et al. crowdsourced anonymous pairwise votes between chatbots and ranked them with the Bradley–Terry model, fitted by maximum likelihood with bootstrap confidence intervals:">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/comparisons/images/thumb/sphx_glr_plot_16_chatbot_arena_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/comparisons/plot_16_chatbot_arena`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Chatbot Arena and Bradley–Terry (2024)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Polo et al. showed that a full LLM benchmark can be estimated from about a hundred well-chosen items. They fit a two-parameter item response theory (IRT) model on many models&#x27; results,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/comparisons/images/thumb/sphx_glr_plot_17_tiny_benchmarks_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/comparisons/plot_17_tiny_benchmarks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">tinyBenchmarks (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Sample-quality metrics
+----------------------
+
+Inception Score, FID, precision/recall for distributions and MAUVE, computed
+on synthetic Gaussian-mixture features passed through a fixed random
+projection that stands in for an Inception network.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Salimans, Goodfellow, Zaremba, Cheung, Radford and Chen scored image generators with a pretrained Inception classifier: each sample should be classified confidently, and the samples together should cover many classes,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/generative/images/thumb/sphx_glr_plot_06_inception_score_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/generative/plot_06_inception_score`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inception Score (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Heusel, Ramsauer, Unterthiner, Nessler and Hochreiter compared real and generated samples through the statistics of their Inception features. Each set is summarised by a Gaussian, and FID is the Fréchet (2-Wasserstein) distance between the two Gaussians,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/generative/images/thumb/sphx_glr_plot_08_fid_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/generative/plot_08_fid`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fréchet Inception Distance (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sajjadi, Bachem, Lucic, Bousquet and Gelly observed that one number such as FID cannot separate two failures: samples that are unrealistic (low precision) and modes that are never generated (low recall). After quantizing reference and model features into k-means histograms P and Q, they trace a whole curve">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/generative/images/thumb/sphx_glr_plot_09_prd_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/generative/plot_09_prd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Precision and recall for distributions (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Pillutla, Swayamdipta, Zellers, Thickstun, Welleck, Choi and Harchaoui measured the gap between human text P and model text Q with the divergence frontier of the two quantized feature distributions. For the mixtures R_\lambda = \lambda P + (1 - \lambda) Q the frontier is">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/generative/images/thumb/sphx_glr_plot_13_mauve_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/generative/plot_13_mauve`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">MAUVE (2021)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Likelihood-based evaluation
+---------------------------
+
+Perplexity, calibration, multiple-choice scoring and membership inference,
+all computed from a character n-gram model's token probabilities.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jelinek, Mercer, Bahl and Baker proposed perplexity as the measure of a speech recogniser&#x27;s language model: the exponentiated cross-entropy on held-out text,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/likelihood/images/thumb/sphx_glr_plot_02_perplexity_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/likelihood/plot_02_perplexity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Perplexity (1977)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Guo, Pleiss, Sun and Weinberger showed that modern deep networks are overconfident and that one scalar fixes most of it: divide the logits by a temperature T fitted on held-out data,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/likelihood/images/thumb/sphx_glr_plot_07_calibration_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/likelihood/plot_07_calibration`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Calibration and temperature scaling (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hendrycks, Burns, Basart, Zou, Mazeika, Song and Steinhardt&#x27;s MMLU asks 57 subjects&#x27; worth of four-option questions and scores a model by which option it assigns the highest likelihood. How the options are scored matters as much as the model:">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/likelihood/images/thumb/sphx_glr_plot_11_multiple_choice_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/likelihood/plot_11_multiple_choice`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multiple-choice benchmarks: MMLU (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Shi, Ajith, Xia, Huang, Liu, Blevins, Chen and Zettlemoyer asked whether a passage was in a model&#x27;s training data. Seen text has fewer surprising tokens, so they average only the k\% lowest token log-probabilities,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/likelihood/images/thumb/sphx_glr_plot_15_min_k_prob_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/likelihood/plot_15_min_k_prob`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Detecting pretraining data with Min-K% Prob (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Text-overlap metrics
+--------------------
+
+Edit distance, BLEU, ROUGE and BERTScore: scoring a generated string against
+one or more references.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Vladimir Levenshtein defined the distance between two strings as the fewest insertions, deletions and substitutions that turn one into the other. Speech recognition later adopted it at the word level as the word error rate,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/text_metrics/images/thumb/sphx_glr_plot_01_levenshtein_wer_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/text_metrics/plot_01_levenshtein_wer`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Levenshtein distance and word error rate (1966)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Papineni, Roukos, Ward and Zhu scored machine translation by clipped n-gram precision against several references, with a brevity penalty for short output,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/text_metrics/images/thumb/sphx_glr_plot_04_bleu_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/text_metrics/plot_04_bleu`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">BLEU (2002)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chin-Yew Lin&#x27;s ROUGE scores summaries by recall: how much of the reference the candidate covers. ROUGE-N counts overlapping n-grams; ROUGE-L uses the longest common subsequence, which rewards in-order matches without requiring them to be contiguous,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/text_metrics/images/thumb/sphx_glr_plot_05_rouge_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/text_metrics/plot_05_rouge`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ROUGE (2004)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Zhang, Kishore, Wu, Weinberger and Artzi replaced exact n-gram matches with cosine similarity between contextual token embeddings. Each candidate token is matched greedily to its most similar reference token,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/text_metrics/images/thumb/sphx_glr_plot_10_bertscore_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/text_metrics/plot_10_bertscore`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">BERTScore (2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/evaluation/comparisons/index.rst
+   /api/gallery/evaluation/generative/index.rst
+   /api/gallery/evaluation/likelihood/index.rst
+   /api/gallery/evaluation/text_metrics/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: evaluation_python.zip </api/gallery/evaluation/evaluation_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: evaluation_jupyter.zip </api/gallery/evaluation/evaluation_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

@@ -1,0 +1,32 @@
+generativeaikit.attention: Attention and transformers
+=====================================================
+
+Additive and dot-product attention, multi-head self-attention, positional encodings and the transformer block, built up piece by piece.
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: History
+      :link: /history/attention_breakthroughs
+      :link-type: doc
+
+      The breakthroughs behind this subpackage, linked to the implementation.
+
+   .. grid-item-card:: Examples
+      :link: /api/gallery/attention/index
+      :link-type: doc
+
+      The runnable example gallery.
+
+   .. grid-item-card:: Exercises
+      :link: /exercises/attention
+      :link-type: doc
+
+      Exercises with worked solutions.
+
+   .. grid-item-card:: API reference
+      :link: /api/attention
+      :link-type: doc
+
+      Every public class and function.
+

@@ -1,0 +1,160 @@
+
+
+.. _sphx_glr_api_gallery_ngrams_smoothing:
+
+Smoothing n-gram models
+-----------------------
+
+From Good-Turing to Kneser-Ney, hierarchical Pitman-Yor processes and stupid
+backoff: every method that gives unseen n-grams some probability, scored by
+perplexity on held-out Shakespeare.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="I. J. Good, building on wartime work with Alan Turing, estimated how often an event seen r times will really occur. With N_r the number of distinct events seen exactly r times in N observations, the adjusted count is">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_05_good_turing_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_05_good_turing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Good-Turing frequency estimation (1953)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frederick Jelinek and Robert Mercer mixed models of every order,">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_07_jelinek_mercer_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_07_jelinek_mercer`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Jelinek-Mercer interpolation (1980)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Slava Katz discounted the counts of rare n-grams with Good-Turing and gave the freed mass to the lower-order model, but only for words never seen after the context:">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_08_katz_backoff_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_08_katz_backoff`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Katz backoff (1987)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Reinhard Kneser and Hermann Ney noticed that the lower-order model is only used when the full context fails, so it should not predict how often a word occurs but in how many different contexts it occurs. Their lower order uses continuation counts N_{1+}(\bullet w), the number of distinct words seen before w, and an absolute discount D:">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_12_kneser_ney_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_12_kneser_ney`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Kneser-Ney smoothing (1995)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Stanley Chen and Joshua Goodman compared every smoothing method of the day on corpora of many sizes and found interpolated Kneser-Ney best. Their modified version uses three discounts per order, for n-grams seen once, twice and three or more times, set from the counts of counts:">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_13_chen_goodman_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_13_chen_goodman`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Chen and Goodman's modified Kneser-Ney (1996)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Yee Whye Teh showed that interpolated Kneser-Ney is an approximation to a Bayesian model. Each context&#x27;s next-word distribution G_h is drawn from a Pitman-Yor process whose base measure is the distribution of the shorter context,">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_15_hierarchical_pitman_yor_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_15_hierarchical_pitman_yor`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hierarchical Pitman-Yor language models (2006)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Thorsten Brants and colleagues at Google trained 5-gram models on up to two trillion words. Normalized smoothing was too costly at that scale, so they used a score that is not a probability at all:">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_16_stupid_backoff_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_16_stupid_backoff`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Stupid backoff (2007)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/ngrams/smoothing/plot_05_good_turing
+   /api/gallery/ngrams/smoothing/plot_07_jelinek_mercer
+   /api/gallery/ngrams/smoothing/plot_08_katz_backoff
+   /api/gallery/ngrams/smoothing/plot_12_kneser_ney
+   /api/gallery/ngrams/smoothing/plot_13_chen_goodman
+   /api/gallery/ngrams/smoothing/plot_15_hierarchical_pitman_yor
+   /api/gallery/ngrams/smoothing/plot_16_stupid_backoff
+

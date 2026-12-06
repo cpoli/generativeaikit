@@ -1,0 +1,105 @@
+
+
+.. _sphx_glr_api_gallery_evaluation_text_metrics:
+
+Text-overlap metrics
+--------------------
+
+Edit distance, BLEU, ROUGE and BERTScore: scoring a generated string against
+one or more references.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Vladimir Levenshtein defined the distance between two strings as the fewest insertions, deletions and substitutions that turn one into the other. Speech recognition later adopted it at the word level as the word error rate,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/text_metrics/images/thumb/sphx_glr_plot_01_levenshtein_wer_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/text_metrics/plot_01_levenshtein_wer`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Levenshtein distance and word error rate (1966)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Papineni, Roukos, Ward and Zhu scored machine translation by clipped n-gram precision against several references, with a brevity penalty for short output,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/text_metrics/images/thumb/sphx_glr_plot_04_bleu_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/text_metrics/plot_04_bleu`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">BLEU (2002)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chin-Yew Lin&#x27;s ROUGE scores summaries by recall: how much of the reference the candidate covers. ROUGE-N counts overlapping n-grams; ROUGE-L uses the longest common subsequence, which rewards in-order matches without requiring them to be contiguous,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/text_metrics/images/thumb/sphx_glr_plot_05_rouge_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/text_metrics/plot_05_rouge`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ROUGE (2004)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Zhang, Kishore, Wu, Weinberger and Artzi replaced exact n-gram matches with cosine similarity between contextual token embeddings. Each candidate token is matched greedily to its most similar reference token,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/text_metrics/images/thumb/sphx_glr_plot_10_bertscore_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/text_metrics/plot_10_bertscore`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">BERTScore (2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/evaluation/text_metrics/plot_01_levenshtein_wer
+   /api/gallery/evaluation/text_metrics/plot_04_bleu
+   /api/gallery/evaluation/text_metrics/plot_05_rouge
+   /api/gallery/evaluation/text_metrics/plot_10_bertscore
+

@@ -1,0 +1,89 @@
+
+
+.. _sphx_glr_api_gallery_tools_augmented:
+
+Retrieval-augmented language models
+-----------------------------------
+
+A TinyGPT next to a datastore of Shakespeare: kNN-LM mixes in the next tokens of its
+nearest contexts, RAG conditions on retrieved chunks and marginalises over them, and
+RETRO reads neighbours through chunked cross-attention. Each is scored by perplexity on
+``shakespeare('val')``.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Khandelwal et al. kept a trained language model frozen and stored, for every position of a text, the pair (hidden state, next token). At test time the hidden state looks up its k nearest keys, and their next tokens form a second distribution,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/augmented/images/thumb/sphx_glr_plot_07_knn_lm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/augmented/plot_07_knn_lm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">kNN-LM: nearest neighbours for the next token (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lewis et al. retrieved K passages z for an input x and let a generator condition on each one, marginalising the retriever out either once per sequence or at every token,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/augmented/images/thumb/sphx_glr_plot_09_rag_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/augmented/plot_09_rag`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">RAG: retrieval-augmented generation (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Borgeaud et al. split the input into chunks of m tokens, retrieved neighbours (chunk plus continuation) for each, and let the decoder cross-attend to the neighbours of the previous chunk only, which keeps it causal:">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/augmented/images/thumb/sphx_glr_plot_11_retro_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/augmented/plot_11_retro`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">RETRO: chunked cross-attention over neighbours (2021)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/tools/augmented/plot_07_knn_lm
+   /api/gallery/tools/augmented/plot_09_rag
+   /api/gallery/tools/augmented/plot_11_retro
+

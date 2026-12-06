@@ -1,0 +1,105 @@
+
+
+.. _sphx_glr_api_gallery_evaluation_likelihood:
+
+Likelihood-based evaluation
+---------------------------
+
+Perplexity, calibration, multiple-choice scoring and membership inference,
+all computed from a character n-gram model's token probabilities.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jelinek, Mercer, Bahl and Baker proposed perplexity as the measure of a speech recogniser&#x27;s language model: the exponentiated cross-entropy on held-out text,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/likelihood/images/thumb/sphx_glr_plot_02_perplexity_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/likelihood/plot_02_perplexity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Perplexity (1977)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Guo, Pleiss, Sun and Weinberger showed that modern deep networks are overconfident and that one scalar fixes most of it: divide the logits by a temperature T fitted on held-out data,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/likelihood/images/thumb/sphx_glr_plot_07_calibration_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/likelihood/plot_07_calibration`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Calibration and temperature scaling (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hendrycks, Burns, Basart, Zou, Mazeika, Song and Steinhardt&#x27;s MMLU asks 57 subjects&#x27; worth of four-option questions and scores a model by which option it assigns the highest likelihood. How the options are scored matters as much as the model:">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/likelihood/images/thumb/sphx_glr_plot_11_multiple_choice_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/likelihood/plot_11_multiple_choice`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multiple-choice benchmarks: MMLU (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Shi, Ajith, Xia, Huang, Liu, Blevins, Chen and Zettlemoyer asked whether a passage was in a model&#x27;s training data. Seen text has fewer surprising tokens, so they average only the k\% lowest token log-probabilities,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/likelihood/images/thumb/sphx_glr_plot_15_min_k_prob_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/likelihood/plot_15_min_k_prob`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Detecting pretraining data with Min-K% Prob (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/evaluation/likelihood/plot_02_perplexity
+   /api/gallery/evaluation/likelihood/plot_07_calibration
+   /api/gallery/evaluation/likelihood/plot_11_multiple_choice
+   /api/gallery/evaluation/likelihood/plot_15_min_k_prob
+

@@ -1,0 +1,46 @@
+
+:orphan:
+
+.. _sphx_glr_api_gallery_evaluation_likelihood_sg_execution_times:
+
+
+Computation times
+=================
+**00:05.538** total execution time for 4 files **from api/gallery/evaluation/likelihood**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_api_gallery_evaluation_likelihood_plot_15_min_k_prob.py` (``plot_15_min_k_prob.py``)
+     - 00:02.583
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_likelihood_plot_11_multiple_choice.py` (``plot_11_multiple_choice.py``)
+     - 00:01.367
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_likelihood_plot_02_perplexity.py` (``plot_02_perplexity.py``)
+     - 00:01.190
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_likelihood_plot_07_calibration.py` (``plot_07_calibration.py``)
+     - 00:00.398
+     - 0.0

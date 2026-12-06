@@ -1,0 +1,106 @@
+
+
+.. _sphx_glr_api_gallery_scaling_theory:
+
+Learning curves in theory
+-------------------------
+
+Before language models: the statistical mechanics of a perceptron, classifier error
+extrapolated from small samples, double descent past the interpolation threshold, and
+the exponent set by the dimension of the data manifold. All run live.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Seung, Sompolinsky and Tishby computed the generalization error of a perceptron that learns a teacher perceptron from P random examples in N dimensions. In the thermodynamic limit the error depends only on the load \alpha = P / N, and for the Hebb rule w = \sum_\mu y_\mu x_\mu it has a closed form,">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/theory/images/thumb/sphx_glr_plot_01_seung_sompolinsky_tishby_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/theory/plot_01_seung_sompolinsky_tishby`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Statistical mechanics of learning (1992)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Cortes, Jackel, Solla, Vapnik and Denker wanted to know how good a classifier would be with far more data, without collecting it. Their observation: the training error rises towards the large-data error a while the test error falls towards it, both as power laws,">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/theory/images/thumb/sphx_glr_plot_02_cortes_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/theory/plot_02_cortes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Learning curves: asymptotic values and rate of convergence (1993)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Belkin, Hsu, Ma and Mandal reconciled the textbook U-shaped bias-variance curve with the practice of training ever-larger networks. Past the interpolation threshold, where the model first fits the training data exactly, the test error falls again. For regression on p random features \phi(x) = \mathrm{relu}(Wx)/\sqrt p with the minimum-norm solution">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/theory/images/thumb/sphx_glr_plot_04_double_descent_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/theory/plot_04_double_descent`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Double descent (2019)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sharma and Kaplan asked where the exponents come from. A model with N parameters that carves a d-dimensional data manifold into regions and is accurate to second order inside each one has regions of size s \propto N^{-1/d}, so its squared error scales as s^4:">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/theory/images/thumb/sphx_glr_plot_06_manifold_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/theory/plot_06_manifold`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaling from the dimension of the data manifold (2020)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/scaling/theory/plot_01_seung_sompolinsky_tishby
+   /api/gallery/scaling/theory/plot_02_cortes
+   /api/gallery/scaling/theory/plot_04_double_descent
+   /api/gallery/scaling/theory/plot_06_manifold
+

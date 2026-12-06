@@ -1,0 +1,122 @@
+
+
+.. _sphx_glr_api_gallery_diffusion_sampling:
+
+Denoising diffusion samplers
+----------------------------
+
+The discrete-time view: the Sohl-Dickstein variational bound, DDPM ancestral sampling, deterministic DDIM and its inversion, the probability-flow ODE with exact likelihoods, and the learned variances of improved DDPM. Each sampler runs on the exact noise predictor of a 2D Gaussian mixture, so every error comes from the discretization alone.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Deep Unsupervised Learning using Nonequilibrium Thermodynamics introduced diffusion models. A fixed forward Markov chain q(x_t \mid x_{t-1}) slowly destroys structure, and a learned reverse chain p_\theta(x_{t-1}\mid x_t) rebuilds it. The model is trained by a variational bound that splits into one KL divergence per step:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/sampling/images/thumb/sphx_glr_plot_04_sohl_dickstein_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/sampling/plot_04_sohl_dickstein`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sohl-Dickstein's diffusion bound (2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ho, Jain and Abbeel made Sohl-Dickstein&#x27;s model work by changing the parameterization. The forward process has the closed-form marginal x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1-\bar\alpha_t}\,\varepsilon. Instead of the reverse mean, a network predicts the noise \varepsilon, and the weighted bound reduces to plain regression:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/sampling/images/thumb/sphx_glr_plot_06_ddpm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/sampling/plot_06_ddpm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Denoising diffusion probabilistic models (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Song, Meng and Ermon noticed that DDPM&#x27;s training loss only depends on the marginals q(x_t\mid x_0), so any process with those marginals can reuse the same network. They built a family of non-Markovian processes indexed by \eta:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/sampling/images/thumb/sphx_glr_plot_07_ddim_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/sampling/plot_07_ddim`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Denoising diffusion implicit models (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Song, Sohl-Dickstein, Kingma, Kumar, Ermon and Poole unified NCSN and DDPM as two discretizations of a forward stochastic differential equation dx = f(x, t)\,dt + g(t)\,dw: the variance exploding SDE behind NCSN and the variance preserving SDE behind DDPM. Both are reversed by Anderson&#x27;s equation, and both share a deterministic probability flow ODE with the same marginals,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/sampling/images/thumb/sphx_glr_plot_08_score_sde_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/sampling/plot_08_score_sde`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Score-based generative modeling through SDEs (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Nichol and Dhariwal made two changes to DDPM that improve its log-likelihood and let it sample in fewer steps. First, a cosine schedule, \bar\alpha_t = f(t)/f(0) with f(t) = \cos^2\!\big(\tfrac{\pi}{2} \tfrac{t/T + s}{1 + s}\big), which destroys information gradually where the linear schedule wastes its last steps on pure noise. Second, a learned reverse variance that interpolates between the two fixed DDPM choices in log space,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/sampling/images/thumb/sphx_glr_plot_09_improved_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/sampling/plot_09_improved`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Improved denoising diffusion probabilistic models (2021)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/diffusion/sampling/plot_04_sohl_dickstein
+   /api/gallery/diffusion/sampling/plot_06_ddpm
+   /api/gallery/diffusion/sampling/plot_07_ddim
+   /api/gallery/diffusion/sampling/plot_08_score_sde
+   /api/gallery/diffusion/sampling/plot_09_improved
+

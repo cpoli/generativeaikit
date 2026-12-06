@@ -1,0 +1,442 @@
+:orphan:
+
+generativeaikit.autoencoders
+============================
+
+Gallery examples for :mod:`generativeaikit.autoencoders`, one per breakthrough on
+:doc:`/history/autoencoders_breakthroughs`. They are grouped by family: energy-based
+models (Boltzmann machines, RBMs, wake-sleep, contrastive divergence and deep belief
+nets: 01, 02, 05, 06, 07), deterministic autoencoders (linear = PCA, nonlinear PCA,
+denoising: 03, 04, 08), variational autoencoders (VAE, IWAE, posterior collapse,
+beta-VAE: 09-12), discrete latents (VQ-VAE and VQ-VAE-2: 13, 14) and masked
+autoencoders (15).
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Deterministic autoencoders
+--------------------------
+
+Networks that squeeze data through a bottleneck and rebuild it: linear ones recover
+principal components, nonlinear ones bend the subspace, and denoising ones learn the
+score of the data.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bourlard and Kamp proved that a linear autoencoder trained on squared error gains nothing from a nonlinear hidden layer and finds exactly the principal subspace of the data. Baldi and Hornik (1989) showed the error surface has no other local minima. By Eckart and Young the best rank-k reconstruction error is">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/deterministic/images/thumb/sphx_glr_plot_03_linear_autoencoder_pca_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/deterministic/plot_03_linear_autoencoder_pca`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A linear autoencoder learns the principal subspace (1988)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kramer put nonlinear layers on both sides of the bottleneck: a mapping layer, a one-unit code, and a demapping layer,">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/deterministic/images/thumb/sphx_glr_plot_04_kramer_nonlinear_pca_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/deterministic/plot_04_kramer_nonlinear_pca`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Kramer's nonlinear PCA (1991)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Vincent, Larochelle, Bengio and Manzagol trained autoencoders to rebuild clean inputs from corrupted ones, which forces them to learn structure instead of the identity. For Gaussian noise the best denoiser is the posterior mean, and Tweedie&#x27;s formula ties it to the score of the noise-smoothed density (Vincent 2011):">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/deterministic/images/thumb/sphx_glr_plot_08_denoising_autoencoder_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/deterministic/plot_08_denoising_autoencoder`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Denoising autoencoders (2008)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Discrete latents
+----------------
+
+Vector quantisation gives an autoencoder a finite vocabulary of codes: the VQ-VAE with
+its straight-through gradient and codebook usage, and the two-level VQ-VAE-2 whose codes
+are modelled, and sampled, by a small autoregressive transformer prior.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Van den Oord, Vinyals and Kavukcuoglu replaced the Gaussian code of a VAE by the nearest of K learned codebook vectors, z_q = e_k with k = \arg\min_j \|z_e - e_j\|. The argmin has no gradient, so the decoder&#x27;s gradient is copied straight through to the encoder, and two extra terms train the codebook and keep the encoder committed to it:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/discrete/images/thumb/sphx_glr_plot_13_vq_vae_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/discrete/plot_13_vq_vae`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">VQ-VAE (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Razavi, van den Oord and Vinyals stacked two VQ levels: a top code for global structure and bottom codes, conditioned on it, for local detail. The autoencoder is trained first; then an autoregressive prior is fitted to the discrete codes, and new images are decoded from sampled codes:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/discrete/images/thumb/sphx_glr_plot_14_vq_vae_2_prior_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/discrete/plot_14_vq_vae_2_prior`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">VQ-VAE-2 and a learned code prior (2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Energy-based models
+-------------------
+
+Boltzmann machines, restricted Boltzmann machines, the Helmholtz machine and deep
+belief nets, trained on tiny binary images where the partition function can be summed
+exactly.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ackley, Hinton and Sejnowski gave a network of stochastic binary units an energy and a Boltzmann distribution,">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/energy/images/thumb/sphx_glr_plot_01_boltzmann_encoder_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/energy/plot_01_boltzmann_encoder`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The Boltzmann machine learns the 4-2-4 encoder (1985)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Smolensky&#x27;s harmonium removes the links inside each layer, leaving a bipartite graph of visible units v and hidden units h:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/energy/images/thumb/sphx_glr_plot_02_harmonium_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/energy/plot_02_harmonium`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The harmonium: a restricted Boltzmann machine (1986)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dayan, Hinton, Neal and Zemel paired a top-down generative net p with a bottom-up recognition net q and trained both with local delta rules. In the wake phase q infers causes of real data and p learns to regenerate them; in the sleep phase p dreams and q learns to invert the dreams:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/energy/images/thumb/sphx_glr_plot_05_helmholtz_wake_sleep_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/energy/plot_05_helmholtz_wake_sleep`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The Helmholtz machine and wake-sleep (1995)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The model term of the RBM gradient needs samples from the equilibrium distribution, which Gibbs sampling reaches only slowly. Hinton&#x27;s contrastive divergence starts the chain at the data and stops after k steps:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/energy/images/thumb/sphx_glr_plot_06_contrastive_divergence_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/energy/plot_06_contrastive_divergence`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Contrastive divergence (2002)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hinton, Osindero and Teh stacked RBMs. Train one RBM on the data, then a second on the hidden activities of the first. The new layer replaces the first RBM&#x27;s prior over h, and the variational bound on the log-likelihood,">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/energy/images/thumb/sphx_glr_plot_07_deep_belief_net_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/energy/plot_07_deep_belief_net`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Deep belief nets and greedy layer-wise training (2006)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Masked autoencoders
+-------------------
+
+Hide most of the input and reconstruct it: the masked autoencoder encodes only the
+visible patches of an image and asks a light decoder to fill in the rest.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="He, Chen, Xie, Li, Dollár and Girshick cut an image into patches, hid a large random fraction of them, and trained a transformer to reconstruct the hidden pixels. The encoder sees only the visible patches; a small decoder receives their encodings plus a shared mask token at every hidden position. The loss counts the hidden patches only:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/masked/images/thumb/sphx_glr_plot_15_masked_autoencoder_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/masked/plot_15_masked_autoencoder`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Masked autoencoder (2021)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Variational autoencoders
+------------------------
+
+Autoencoders read as latent variable models: the VAE and its evidence lower bound, the
+tighter importance-weighted bound, posterior collapse in a text VAE and the β-VAE's
+pressure towards disentangled codes. Each bound is checked against an exact or
+quadrature log-likelihood.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kingma and Welling (and, independently, Rezende, Mohamed and Wierstra) trained a latent variable model p_\theta(x \mid z) p(z) together with an encoder q_\phi(z \mid x) by maximising the evidence lower bound">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/variational/images/thumb/sphx_glr_plot_09_variational_autoencoder_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/variational/plot_09_variational_autoencoder`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Variational autoencoder (2013)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Burda, Grosse and Salakhutdinov tightened the ELBO by averaging k importance weights inside the logarithm:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/variational/images/thumb/sphx_glr_plot_10_importance_weighted_autoencoder_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/variational/plot_10_importance_weighted_autoencoder`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Importance-weighted autoencoder (2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bowman et al. put a VAE around an LSTM language model and found that the KL term went to zero: a strong autoregressive decoder models the sentence without the code, so the cheapest optimum sets q(z \mid x) = p(z). Their two remedies were to anneal the KL weight from 0 to 1 and to drop decoder input words, which forces the decoder to lean on z:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/variational/images/thumb/sphx_glr_plot_11_posterior_collapse_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/variational/plot_11_posterior_collapse`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Posterior collapse and KL annealing (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Higgins et al. weighted the KL term of the ELBO by \beta &gt; 1:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/variational/images/thumb/sphx_glr_plot_12_beta_vae_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/variational/plot_12_beta_vae`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">β-VAE (2017)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/autoencoders/deterministic/index.rst
+   /api/gallery/autoencoders/discrete/index.rst
+   /api/gallery/autoencoders/energy/index.rst
+   /api/gallery/autoencoders/masked/index.rst
+   /api/gallery/autoencoders/variational/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: autoencoders_python.zip </api/gallery/autoencoders/autoencoders_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: autoencoders_jupyter.zip </api/gallery/autoencoders/autoencoders_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

@@ -1,0 +1,86 @@
+
+
+.. _sphx_glr_api_gallery_flows_continuous:
+
+Continuous-time and residual flows
+----------------------------------
+
+Neural ODEs, FFJORD's trace estimator and invertible residual networks.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ricky Chen, Yulia Rubanova, Jesse Bettencourt and David Duvenaud let a network define a velocity instead of a map. A sample moves along \dot x = f_\theta(x, t), and its log-density moves along the instantaneous change of variables:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/continuous/images/thumb/sphx_glr_plot_09_neural_ode_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/continuous/plot_09_neural_ode`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Neural ordinary differential equations (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The exact trace in a neural ODE costs one Jacobian column per dimension. Will Grathwohl, Ricky Chen, Jesse Bettencourt, Ilya Sutskever and David Duvenaud replaced it with Hutchinson&#x27;s (1989) estimator, which needs one vector-Jacobian or Jacobian-vector product:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/continuous/images/thumb/sphx_glr_plot_10_ffjord_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/continuous/plot_10_ffjord`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">FFJORD and Hutchinson's trace estimator (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jens Behrmann, Will Grathwohl, Ricky Chen, David Duvenaud and Jörn-Henrik Jacobsen showed that an ordinary residual block z = x + g(x) is invertible when g is a contraction, \operatorname{Lip}(g) &lt; 1. Spectral normalization enforces it, the inverse is the fixed point of x \leftarrow z - g(x), and the log-determinant is a power series:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/continuous/images/thumb/sphx_glr_plot_11_iresnet_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/continuous/plot_11_iresnet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Invertible residual networks (2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/flows/continuous/plot_09_neural_ode
+   /api/gallery/flows/continuous/plot_10_ffjord
+   /api/gallery/flows/continuous/plot_11_iresnet
+

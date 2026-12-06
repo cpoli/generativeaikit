@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Normalizing flows: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/flows_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.flows hub · History · Examples · Exercises · API reference “The flow can be viewed as a sequence of invertible transformations that maps the initial density into a valid probability..." />
+<meta name="description" content="generativeaikit.flows hub · History · Examples · Exercises · API reference “The flow can be viewed as a sequence of invertible transformations that maps the initial density into a valid probability..." />
+
+    <title>Normalizing flows: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/flows_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/flows_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Diffusion models: breakthroughs" href="diffusion_breakthroughs.html" />
+    <link rel="prev" title="Adversarial networks: breakthroughs" href="adversarial_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Normalizing flows: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="normalizing-flows-breakthroughs">
+<h1>Normalizing flows: breakthroughs<a class="headerlink" href="#normalizing-flows-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/flows.html"><span class="doc">generativeaikit.flows hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/flows/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/flows.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/flows.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“The flow can be viewed as a sequence of invertible transformations that maps the
+initial density into a valid probability distribution.”
+– Danilo Rezende and Shakir Mohamed, <em>Variational inference with normalizing
+flows</em>, 2015</p>
+</div></blockquote>
+<p>A normalizing flow writes a density as the image of a simple one under an invertible map
+<span class="math notranslate nohighlight">\(x = f^{-1}(z)\)</span>, and the change-of-variables formula
+<span class="math notranslate nohighlight">\(\log p(x) = \log \phi(f(x)) + \log|\det \partial f / \partial x|\)</span> gives an exact
+likelihood. The whole field is a search for maps that are expressive and still cheap to
+invert and to differentiate. The first answer was iterative: Chen and Gopinath (2000)
+alternated rotations with one-dimensional Gaussianizations. Deep learning brought
+<em>structured Jacobians</em>: coupling layers (NICE, RealNVP, Glow, spline flows) whose
+Jacobians are triangular, autoregressive layers (MADE, MAF, IAF) that trade a fast
+direction for a slow one, and planar layers built for variational inference. Then
+<em>continuous time</em>: a neural ODE has a log-determinant that is the integral of a trace,
+FFJORD estimated that trace with random probes, and invertible ResNets got the same
+freedom from a contraction. Since 2022 the field has been about <em>regression instead of
+likelihood</em>: flow matching, rectified flow, stochastic interpolants and minibatch optimal
+transport train the ODE’s velocity field directly, and the choice of training times
+became a design decision of text-to-image models.</p>
+<p>This chronology traces the ideas behind <a class="reference internal" href="../api/flows.html#module-generativeaikit.flows" title="generativeaikit.flows"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.flows</span></code></a>. Everything runs in 2D, on
+standardized moons, rings and mixtures from <a class="reference internal" href="../api/datasets.html#module-generativeaikit.datasets" title="generativeaikit.datasets"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.datasets</span></code></a>, so every flow’s
+log-determinant is compared with a brute-force Jacobian and every learned density is
+integrated on a grid to check that it sums to one. Continuous flows use fixed-step RK4
+with direct backpropagation through the solver, not the adjoint method. The Boltzmann
+generator entry uses a 2D double-well energy; the statistical mechanics behind it
+(Boltzmann weights and free energies) belongs to
+<a class="reference external" href="https://cpoli.github.io/physicskit/history/statphys_breakthroughs.html">physicskit</a>.
+Tabak and Vanden-Eijnden’s 2010 density estimation by dual ascent is the field’s
+direct ancestor but is left out: its ascent on the log-likelihood functional has no
+faithful small implementation separate from the iterative Gaussianization below.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#iterative-gaussianization" id="id1">2000 – Iterative Gaussianization</a></p></li>
+<li><p><a class="reference internal" href="#nice" id="id2">2014 – NICE</a></p></li>
+<li><p><a class="reference internal" href="#variational-inference-with-planar-flows" id="id3">2015 – Variational inference with planar flows</a></p></li>
+<li><p><a class="reference internal" href="#made" id="id4">2015 – MADE</a></p></li>
+<li><p><a class="reference internal" href="#inverse-autoregressive-flow" id="id5">2016 – Inverse autoregressive flow</a></p></li>
+<li><p><a class="reference internal" href="#realnvp" id="id6">2016 – RealNVP</a></p></li>
+<li><p><a class="reference internal" href="#masked-autoregressive-flow" id="id7">2017 – Masked autoregressive flow</a></p></li>
+<li><p><a class="reference internal" href="#glow" id="id8">2018 – Glow</a></p></li>
+<li><p><a class="reference internal" href="#neural-ordinary-differential-equations" id="id9">2018 – Neural ordinary differential equations</a></p></li>
+<li><p><a class="reference internal" href="#ffjord" id="id10">2018 – FFJORD</a></p></li>
+<li><p><a class="reference internal" href="#invertible-residual-networks" id="id11">2019 – Invertible residual networks</a></p></li>
+<li><p><a class="reference internal" href="#neural-spline-flows" id="id12">2019 – Neural spline flows</a></p></li>
+<li><p><a class="reference internal" href="#boltzmann-generators" id="id13">2019 – Boltzmann generators</a></p></li>
+<li><p><a class="reference internal" href="#flow-matching" id="id14">2022 – Flow matching</a></p></li>
+<li><p><a class="reference internal" href="#rectified-flow" id="id15">2022 – Rectified flow</a></p></li>
+<li><p><a class="reference internal" href="#stochastic-interpolants" id="id16">2022 – Stochastic interpolants</a></p></li>
+<li><p><a class="reference internal" href="#minibatch-optimal-transport-flow-matching" id="id17">2023 – Minibatch optimal transport flow matching</a></p></li>
+<li><p><a class="reference internal" href="#logit-normal-timestep-sampling" id="id18">2024 – Logit-normal timestep sampling</a></p></li>
+</ul>
+</nav>
+<section id="iterative-gaussianization">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">2000 – Iterative Gaussianization</a><a class="headerlink" href="#iterative-gaussianization" title="Link to this heading">#</a></h2>
+<p>Scott Chen and Ramesh Gopinath noticed that rotating a density and Gaussianizing each
+coordinate separately never increases its distance from a standard normal, and usually
+decreases it. Each layer applies a rotation <span class="math notranslate nohighlight">\(R\)</span> and a marginal map built from a
+kernel density estimate of each coordinate’s CDF,</p>
+<div class="math notranslate nohighlight">
+\[z_j = \Phi^{-1}\!\big(F_j\big((R\,x)_j\big)\big), \qquad
+\log p(x) = \log \phi(z) + \sum_j \big[\log f_j(y_j) - \log \phi(z_j)\big],\]</div>
+<p>so the log-density is exact and the fit needs no gradients at all.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.gaussianization.fit_gaussianization" title="generativeaikit.flows.systems.gaussianization.fit_gaussianization"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.gaussianization.fit_gaussianization()</span></code></a>
+stacks <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.gaussianization.MarginalGaussianization" title="generativeaikit.flows.systems.gaussianization.MarginalGaussianization"><code class="xref py py-class docutils literal notranslate"><span class="pre">MarginalGaussianization</span></code></a> layers
+with random rotations and tracks
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.gaussianization.gaussianity" title="generativeaikit.flows.systems.gaussianization.gaussianity"><code class="xref py py-func docutils literal notranslate"><span class="pre">gaussianity()</span></code></a> per layer. Without rotations
+the layers only repeat the first marginal map, and the example shows the NLL stuck well
+above the rotated fit.</p>
+<p><em>References:</em> S. S. Chen and R. A. Gopinath, “Gaussianization”, <em>Advances in Neural
+Information Processing Systems 13</em> (2000), 423–429.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Scott Chen and Ramesh Gopinath turned any density into a standard normal one step at a time. Each step pushes every coordinate through its own CDF and the normal quantile, then rotates:"><img alt="" src="../_images/sphx_glr_plot_01_gaussianization_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/foundations/plot_01_gaussianization.html"><span class="doc">Iterative Gaussianization (2000)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Iterative Gaussianization (2000)</div>
+</div></div></section>
+<section id="nice">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">2014 – NICE</a><a class="headerlink" href="#nice" title="Link to this heading">#</a></h2>
+<p>Laurent Dinh, David Krueger and Yoshua Bengio split the input in two halves and shifted
+one by a neural function of the other,</p>
+<div class="math notranslate nohighlight">
+\[y_1 = x_1, \qquad y_2 = x_2 + m(x_1), \qquad
+\det \frac{\partial y}{\partial x} = 1,\]</div>
+<p>so the layer is inverted by subtraction and has a unit Jacobian whatever <span class="math notranslate nohighlight">\(m\)</span> is. A
+final diagonal scaling supplies the only volume change.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.coupling.AdditiveCoupling" title="generativeaikit.flows.systems.coupling.AdditiveCoupling"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.coupling.AdditiveCoupling</span></code></a> with
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.coupling.Scaling" title="generativeaikit.flows.systems.coupling.Scaling"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scaling</span></code></a>, stacked by
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.coupling.coupling_stack" title="generativeaikit.flows.systems.coupling.coupling_stack"><code class="xref py py-func docutils literal notranslate"><span class="pre">coupling_stack()</span></code></a>; the example checks the
+log-determinant against <a class="reference internal" href="../api/flows.html#generativeaikit.flows.utils.brute_force_log_det" title="generativeaikit.flows.utils.brute_force_log_det"><code class="xref py py-func docutils literal notranslate"><span class="pre">brute_force_log_det()</span></code></a>.</p>
+<p><em>References:</em> L. Dinh, D. Krueger and Y. Bengio, “NICE: Non-linear independent
+components estimation”, ICLR workshop (2015).
+<a class="reference external" href="https://arxiv.org/abs/1410.8516">arXiv:1410.8516</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Laurent Dinh, David Krueger and Yoshua Bengio split the input in two and shift one half by any network of the other:"><img alt="" src="../_images/sphx_glr_plot_02_nice_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/foundations/plot_02_nice.html"><span class="doc">NICE (2014)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">NICE (2014)</div>
+</div></div></section>
+<section id="variational-inference-with-planar-flows">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">2015 – Variational inference with planar flows</a><a class="headerlink" href="#variational-inference-with-planar-flows" title="Link to this heading">#</a></h2>
+<p>Danilo Rezende and Shakir Mohamed used a flow to make a variational posterior richer
+than a Gaussian, training it by reverse KL against an unnormalized target. A planar layer
+bends space along one direction,</p>
+<div class="math notranslate nohighlight">
+\[f(z) = z + u\, h(w^\top z + b), \qquad
+\log\Big|\det \frac{\partial f}{\partial z}\Big| = \log\big|1 + u^\top h'(w^\top z + b)\, w\big|,\]</div>
+<p>with <span class="math notranslate nohighlight">\(u\)</span> constrained so that <span class="math notranslate nohighlight">\(w^\top u \ge -1\)</span> keeps it invertible.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.planar.PlanarFlow" title="generativeaikit.flows.systems.planar.PlanarFlow"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.planar.PlanarFlow</span></code></a> with
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.training.fit_reverse_kl" title="generativeaikit.flows.systems.training.fit_reverse_kl"><code class="xref py py-func docutils literal notranslate"><span class="pre">fit_reverse_kl()</span></code></a> on the ring energy
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.energies.ring_energy" title="generativeaikit.flows.systems.energies.ring_energy"><code class="xref py py-func docutils literal notranslate"><span class="pre">ring_energy()</span></code></a>; the KL falls with the number of
+layers, and the exact log-partition comes from
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.utils.grid_log_partition" title="generativeaikit.flows.utils.grid_log_partition"><code class="xref py py-func docutils literal notranslate"><span class="pre">grid_log_partition()</span></code></a>.</p>
+<p><em>References:</em> D. J. Rezende and S. Mohamed, “Variational inference with normalizing
+flows”, <em>ICML</em> (2015), PMLR 37, 1530–1538.
+<a class="reference external" href="https://arxiv.org/abs/1505.05770">arXiv:1505.05770</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Danilo Rezende and Shakir Mohamed proposed normalizing flows for variational inference: push a Gaussian through a chain of simple invertible maps and keep the density by the change of variables. Their planar map bends space along one hyperplane:"><img alt="" src="../_images/sphx_glr_plot_04_planar_flows_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/variational/plot_04_planar_flows.html"><span class="doc">Planar flows (2015)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Planar flows (2015)</div>
+</div></div></section>
+<section id="made">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">2015 – MADE</a><a class="headerlink" href="#made" title="Link to this heading">#</a></h2>
+<p>Mathieu Germain, Karol Gregor, Iain Murray and Hugo Larochelle turned an autoencoder
+into an autoregressive model by masking its weights: each unit gets a degree
+<span class="math notranslate nohighlight">\(m(k)\)</span>, and a connection survives only if</p>
+<div class="math notranslate nohighlight">
+\[M^{(l)}_{k k'} = \mathbf 1\big[m^{(l)}(k) \ge m^{(l-1)}(k')\big], \qquad
+p(x) = \prod_i p(x_i \mid x_{&lt;i}),\]</div>
+<p>so one forward pass gives every conditional and the product is a normalized density.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.autoregressive.MADE" title="generativeaikit.flows.systems.autoregressive.MADE"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.autoregressive.MADE</span></code></a> built from
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.autoregressive.made_masks" title="generativeaikit.flows.systems.autoregressive.made_masks"><code class="xref py py-func docutils literal notranslate"><span class="pre">made_masks()</span></code></a>, trained on 2D points
+discretized to binary codes by <a class="reference internal" href="../api/flows.html#generativeaikit.flows.utils.binary_codes" title="generativeaikit.flows.utils.binary_codes"><code class="xref py py-func docutils literal notranslate"><span class="pre">binary_codes()</span></code></a>. The example
+checks that every input-to-output path respects the ordering and that the model’s
+probabilities sum to one.</p>
+<p><em>References:</em> M. Germain, K. Gregor, I. Murray and H. Larochelle, “MADE: Masked
+autoencoder for distribution estimation”, <em>ICML</em> (2015), PMLR 37, 881–889.
+<a class="reference external" href="https://arxiv.org/abs/1502.03509">arXiv:1502.03509</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Mathieu Germain, Karol Gregor, Iain Murray and Hugo Larochelle made one autoencoder compute every conditional of an autoregressive model at once. Give each hidden unit a degree m(k) and keep a weight only when it cannot carry information from a later input to an earlier output:"><img alt="" src="../_images/sphx_glr_plot_03_made_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/autoregressive/plot_03_made.html"><span class="doc">MADE (2015)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">MADE (2015)</div>
+</div></div></section>
+<section id="inverse-autoregressive-flow">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">2016 – Inverse autoregressive flow</a><a class="headerlink" href="#inverse-autoregressive-flow" title="Link to this heading">#</a></h2>
+<p>Diederik Kingma and colleagues inverted the direction of an autoregressive transform so
+that <em>sampling</em> is parallel,</p>
+<div class="math notranslate nohighlight">
+\[x_i = \mu_i(z_{&lt;i}) + \sigma_i(z_{&lt;i})\, z_i, \qquad
+\log\Big|\det \frac{\partial x}{\partial z}\Big| = \sum_i \log \sigma_i,\]</div>
+<p>which is what a variational posterior needs: samples and their own densities in one pass.
+Density evaluation of an arbitrary point becomes sequential.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.autoregressive.IAF" title="generativeaikit.flows.systems.autoregressive.IAF"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.autoregressive.IAF</span></code></a>, interleaved with
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.coupling.Permute" title="generativeaikit.flows.systems.coupling.Permute"><code class="xref py py-class docutils literal notranslate"><span class="pre">Permute</span></code></a> and trained by reverse KL on the ring
+energy; importance weights recover the log-partition.</p>
+<p><em>References:</em> D. P. Kingma, T. Salimans, R. Jozefowicz, X. Chen, I. Sutskever and
+M. Welling, “Improved variational inference with inverse autoregressive flow”, <em>NeurIPS</em>
+(2016). <a class="reference external" href="https://arxiv.org/abs/1606.04934">arXiv:1606.04934</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Diederik Kingma, Tim Salimans and colleagues turned MADE around. An IAF step maps noise to a sample with shift and scale computed from the noise that came before:"><img alt="" src="../_images/sphx_glr_plot_06_iaf_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/autoregressive/plot_06_iaf.html"><span class="doc">Inverse autoregressive flow (2016)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Inverse autoregressive flow (2016)</div>
+</div></div></section>
+<section id="realnvp">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">2016 – RealNVP</a><a class="headerlink" href="#realnvp" title="Link to this heading">#</a></h2>
+<p>Laurent Dinh, Jascha Sohl-Dickstein and Samy Bengio gave the coupling layer a scale,</p>
+<div class="math notranslate nohighlight">
+\[y_2 = x_2 \odot e^{s(x_1)} + t(x_1), \qquad
+\log\Big|\det \frac{\partial y}{\partial x}\Big| = \sum_j s_j(x_1),\]</div>
+<p>keeping the inverse and the log-determinant as cheap as NICE’s while letting every layer
+change volume.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.coupling.AffineCoupling" title="generativeaikit.flows.systems.coupling.AffineCoupling"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.coupling.AffineCoupling</span></code></a>; the example
+checks the log-determinant against the brute-force Jacobian to <span class="math notranslate nohighlight">\(10^{-6}\)</span> and the
+learned density’s grid integral to 0.01.</p>
+<p><em>References:</em> L. Dinh, J. Sohl-Dickstein and S. Bengio, “Density estimation using Real
+NVP”, <em>ICLR</em> (2017). <a class="reference external" href="https://arxiv.org/abs/1605.08803">arXiv:1605.08803</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Laurent Dinh, Jascha Sohl-Dickstein and Samy Bengio let the coupling scale as well as shift:"><img alt="" src="../_images/sphx_glr_plot_05_realnvp_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/foundations/plot_05_realnvp.html"><span class="doc">RealNVP (2016)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">RealNVP (2016)</div>
+</div></div></section>
+<section id="masked-autoregressive-flow">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2017 – Masked autoregressive flow</a><a class="headerlink" href="#masked-autoregressive-flow" title="Link to this heading">#</a></h2>
+<p>George Papamakarios, Theo Pavlakou and Iain Murray stacked MADEs as Gaussian
+autoregressive layers in the density direction,</p>
+<div class="math notranslate nohighlight">
+\[z_i = \frac{x_i - \mu_i(x_{&lt;i})}{\sigma_i(x_{&lt;i})}, \qquad
+\log p(x) = \log\phi(z) - \sum_i \log\sigma_i(x_{&lt;i}),\]</div>
+<p>so likelihood is one parallel pass and sampling is sequential: the mirror image of IAF.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.autoregressive.MAF" title="generativeaikit.flows.systems.autoregressive.MAF"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.autoregressive.MAF</span></code></a>; the example checks
+that the Jacobian is triangular with
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.utils.brute_force_jacobian" title="generativeaikit.flows.utils.brute_force_jacobian"><code class="xref py py-func docutils literal notranslate"><span class="pre">brute_force_jacobian()</span></code></a> and that the learned density
+integrates to one.</p>
+<p><em>References:</em> G. Papamakarios, T. Pavlakou and I. Murray, “Masked autoregressive flow for
+density estimation”, <em>NeurIPS</em> (2017).
+<a class="reference external" href="https://arxiv.org/abs/1705.07057">arXiv:1705.07057</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="George Papamakarios, Theo Pavlakou and Iain Murray stacked MADEs into a flow for density estimation. Each layer normalizes a coordinate with a shift and scale computed from the data before it:"><img alt="" src="../_images/sphx_glr_plot_07_maf_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/autoregressive/plot_07_maf.html"><span class="doc">Masked autoregressive flow (2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Masked autoregressive flow (2017)</div>
+</div></div></section>
+<section id="glow">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2018 – Glow</a><a class="headerlink" href="#glow" title="Link to this heading">#</a></h2>
+<p>Diederik Kingma and Prafulla Dhariwal replaced fixed permutations with a learned
+invertible linear map, parameterized by an LU factorization so its log-determinant is a
+sum of diagonal entries,</p>
+<div class="math notranslate nohighlight">
+\[W = P L (U + \operatorname{diag} s), \qquad \log|\det W| = \sum_j \log|s_j|,\]</div>
+<p>and added <em>actnorm</em>, a per-channel affine layer initialized from the first batch.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.glow.ActNorm" title="generativeaikit.flows.systems.glow.ActNorm"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.glow.ActNorm</span></code></a>,
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.glow.InvertibleLinear" title="generativeaikit.flows.systems.glow.InvertibleLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvertibleLinear</span></code></a> and
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.glow.lu_decompose" title="generativeaikit.flows.systems.glow.lu_decompose"><code class="xref py py-func docutils literal notranslate"><span class="pre">lu_decompose()</span></code></a>, assembled by
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.glow.glow_stack" title="generativeaikit.flows.systems.glow.glow_stack"><code class="xref py py-func docutils literal notranslate"><span class="pre">glow_stack()</span></code></a>. In 2D the “1x1 convolution” is a
+<span class="math notranslate nohighlight">\(2 \times 2\)</span> matrix; the example checks its log-determinant and inverse.</p>
+<p><em>References:</em> D. P. Kingma and P. Dhariwal, “Glow: Generative flow with invertible 1x1
+convolutions”, <em>NeurIPS</em> (2018). <a class="reference external" href="https://arxiv.org/abs/1807.03039">arXiv:1807.03039</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Diederik Kingma and Prafulla Dhariwal built each step of a flow from three layers: an actnorm (a per-channel affine map initialized from data), an invertible 1 \times 1 convolution and an affine coupling. The convolution is a learned matrix W, parameterized by its LU decomposition so that the determinant is free:"><img alt="" src="../_images/sphx_glr_plot_08_glow_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/foundations/plot_08_glow.html"><span class="doc">Glow (2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Glow (2018)</div>
+</div></div></section>
+<section id="neural-ordinary-differential-equations">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">2018 – Neural ordinary differential equations</a><a class="headerlink" href="#neural-ordinary-differential-equations" title="Link to this heading">#</a></h2>
+<p>Ricky Chen, Yulia Rubanova, Jesse Bettencourt and David Duvenaud treated a residual
+network as the Euler discretization of an ODE and asked what happens in the limit. For a
+flow, the log-density then obeys the <em>instantaneous change of variables</em>,</p>
+<div class="math notranslate nohighlight">
+\[\frac{dz}{dt} = v(z, t), \qquad
+\frac{d \log p(z(t))}{dt} = -\operatorname{tr}\frac{\partial v}{\partial z},\]</div>
+<p>so the log-determinant is an integral of a trace, and any field <span class="math notranslate nohighlight">\(v\)</span> gives an
+invertible map. The paper trained through the solver with the adjoint method.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.continuous.CNF" title="generativeaikit.flows.systems.continuous.CNF"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.continuous.CNF</span></code></a> with <code class="docutils literal notranslate"><span class="pre">trace=&quot;exact&quot;</span></code>,
+integrated by <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.continuous.rk4" title="generativeaikit.flows.systems.continuous.rk4"><code class="xref py py-func docutils literal notranslate"><span class="pre">rk4()</span></code></a>. generativeaikit backpropagates
+directly through the fixed RK4 steps instead of solving the adjoint ODE, which is exact
+for the discretized map. The example shows the log-determinant and round-trip errors
+falling as the step count grows (to <span class="math notranslate nohighlight">\(5 \times 10^{-6}\)</span> and <span class="math notranslate nohighlight">\(2 \times 10^{-7}\)</span>
+at 32 steps).</p>
+<p><em>References:</em> R. T. Q. Chen, Y. Rubanova, J. Bettencourt and D. Duvenaud, “Neural
+ordinary differential equations”, <em>NeurIPS</em> (2018).
+<a class="reference external" href="https://arxiv.org/abs/1806.07366">arXiv:1806.07366</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Ricky Chen, Yulia Rubanova, Jesse Bettencourt and David Duvenaud let a network define a velocity instead of a map. A sample moves along \dot x = f_\theta(x, t), and its log-density moves along the instantaneous change of variables:"><img alt="" src="../_images/sphx_glr_plot_09_neural_ode_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/continuous/plot_09_neural_ode.html"><span class="doc">Neural ordinary differential equations (2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Neural ordinary differential equations (2018)</div>
+</div></div></section>
+<section id="ffjord">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">2018 – FFJORD</a><a class="headerlink" href="#ffjord" title="Link to this heading">#</a></h2>
+<p>Will Grathwohl, Ricky Chen, Jesse Bettencourt, Ilya Sutskever and David Duvenaud removed
+the cost of the exact trace, which takes <span class="math notranslate nohighlight">\(d\)</span> backward passes, with Hutchinson’s
+unbiased estimator,</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{tr} A = \mathbb E_\varepsilon\big[\varepsilon^\top A\, \varepsilon\big],
+\qquad \mathbb E[\varepsilon \varepsilon^\top] = I,\]</div>
+<p>using one vector-Jacobian product per probe. Rademacher probes have lower variance than
+Gaussian ones because <span class="math notranslate nohighlight">\(\varepsilon_j^2 = 1\)</span> removes the diagonal’s contribution.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.continuous.hutchinson_trace" title="generativeaikit.flows.systems.continuous.hutchinson_trace"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.continuous.hutchinson_trace()</span></code></a> with
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.continuous.rademacher" title="generativeaikit.flows.systems.continuous.rademacher"><code class="xref py py-func docutils literal notranslate"><span class="pre">rademacher()</span></code></a> probes, used by <code class="docutils literal notranslate"><span class="pre">CNF</span></code> with
+<code class="docutils literal notranslate"><span class="pre">trace=&quot;hutchinson&quot;</span></code>. Unbiasedness is checked exactly by averaging over all
+<span class="math notranslate nohighlight">\(2^d\)</span> sign vectors; the example also compares Rademacher and Gaussian variances
+(standard deviation 0.45 against 1.53).</p>
+<p><em>References:</em> W. Grathwohl, R. T. Q. Chen, J. Bettencourt, I. Sutskever and
+D. Duvenaud, “FFJORD: Free-form continuous dynamics for scalable reversible generative
+models”, <em>ICLR</em> (2019). <a class="reference external" href="https://arxiv.org/abs/1810.01367">arXiv:1810.01367</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The exact trace in a neural ODE costs one Jacobian column per dimension. Will Grathwohl, Ricky Chen, Jesse Bettencourt, Ilya Sutskever and David Duvenaud replaced it with Hutchinson&#x27;s (1989) estimator, which needs one vector-Jacobian or Jacobian-vector product:"><img alt="" src="../_images/sphx_glr_plot_10_ffjord_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/continuous/plot_10_ffjord.html"><span class="doc">FFJORD and Hutchinson’s trace estimator (2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">FFJORD and Hutchinson's trace estimator (2018)</div>
+</div></div></section>
+<section id="invertible-residual-networks">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2019 – Invertible residual networks</a><a class="headerlink" href="#invertible-residual-networks" title="Link to this heading">#</a></h2>
+<p>Jens Behrmann, Will Grathwohl, Ricky Chen, David Duvenaud and Jörn-Henrik Jacobsen showed
+that a residual block <span class="math notranslate nohighlight">\(f(x) = x + g(x)\)</span> is invertible whenever
+<span class="math notranslate nohighlight">\(\operatorname{Lip}(g) &lt; 1\)</span>, by Banach’s fixed point <span class="math notranslate nohighlight">\(x \leftarrow y - g(x)\)</span>,
+and expanded its log-determinant as a power series,</p>
+<div class="math notranslate nohighlight">
+\[\log\det(I + J_g) = \sum_{k=1}^{\infty} \frac{(-1)^{k+1}}{k}
+\operatorname{tr}\big(J_g^k\big),\]</div>
+<p>whose error after <span class="math notranslate nohighlight">\(n\)</span> terms is at most
+<span class="math notranslate nohighlight">\(-d\,\big[\log(1 - L) + \sum_{k=1}^{n} L^k / k\big]\)</span> for <span class="math notranslate nohighlight">\(L = \operatorname{Lip}(g)\)</span>.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.iresnet.ResidualFlow" title="generativeaikit.flows.systems.iresnet.ResidualFlow"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.iresnet.ResidualFlow</span></code></a> with spectrally
+normalized <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.networks.TanhMLP" title="generativeaikit.flows.systems.networks.TanhMLP"><code class="xref py py-class docutils literal notranslate"><span class="pre">TanhMLP</span></code></a> blocks and
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.iresnet.power_series_log_det" title="generativeaikit.flows.systems.iresnet.power_series_log_det"><code class="xref py py-func docutils literal notranslate"><span class="pre">power_series_log_det()</span></code></a>; the example shows the series
+error falling geometrically, faster at Lipschitz constant 0.5 than 0.9. Exact traces of
+<span class="math notranslate nohighlight">\(J^k\)</span> replace the paper’s stochastic estimates, which are affordable in 2D.</p>
+<p><em>References:</em> J. Behrmann, W. Grathwohl, R. T. Q. Chen, D. Duvenaud and
+J.-H. Jacobsen, “Invertible residual networks”, <em>ICML</em> (2019), PMLR 97, 573–582.
+<a class="reference external" href="https://arxiv.org/abs/1811.00995">arXiv:1811.00995</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Jens Behrmann, Will Grathwohl, Ricky Chen, David Duvenaud and Jörn-Henrik Jacobsen showed that an ordinary residual block z = x + g(x) is invertible when g is a contraction, \operatorname{Lip}(g) &lt; 1. Spectral normalization enforces it, the inverse is the fixed point of x \leftarrow z - g(x), and the log-determinant is a power series:"><img alt="" src="../_images/sphx_glr_plot_11_iresnet_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/continuous/plot_11_iresnet.html"><span class="doc">Invertible residual networks (2019)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Invertible residual networks (2019)</div>
+</div></div></section>
+<section id="neural-spline-flows">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2019 – Neural spline flows</a><a class="headerlink" href="#neural-spline-flows" title="Link to this heading">#</a></h2>
+<p>Conor Durkan, Artur Bekasov, Iain Murray and George Papamakarios replaced the affine map
+in a coupling layer by a monotone rational-quadratic spline with <span class="math notranslate nohighlight">\(K\)</span> bins, whose
+value, derivative and inverse are all closed form. On bin <span class="math notranslate nohighlight">\(k\)</span> with
+<span class="math notranslate nohighlight">\(\xi = (x - x_k)/w_k\)</span> and slope <span class="math notranslate nohighlight">\(s_k = h_k / w_k\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[y = y_k + \frac{h_k\big[s_k \xi^2 + \delta_k \xi (1 - \xi)\big]}
+{s_k + (\delta_{k+1} + \delta_k - 2 s_k)\, \xi (1 - \xi)},\]</div>
+<p>and the inverse solves a quadratic.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.splines.rq_spline" title="generativeaikit.flows.systems.splines.rq_spline"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.splines.rq_spline()</span></code></a> and
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.splines.RQSplineCoupling" title="generativeaikit.flows.systems.splines.RQSplineCoupling"><code class="xref py py-class docutils literal notranslate"><span class="pre">RQSplineCoupling</span></code></a>; on an eight-mode target the
+spline flow gets within 0.05 nats of <span class="math notranslate nohighlight">\(\log 8\)</span> and beats the affine coupling of the
+same size.</p>
+<p><em>References:</em> C. Durkan, A. Bekasov, I. Murray and G. Papamakarios, “Neural spline
+flows”, <em>NeurIPS</em> (2019). <a class="reference external" href="https://arxiv.org/abs/1906.04032">arXiv:1906.04032</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Conor Durkan, Artur Bekasov, Iain Murray and George Papamakarios replaced the affine map inside a coupling with a monotone rational-quadratic spline. A network outputs K bin widths, K heights and K - 1 knot derivatives; inside bin k, with \xi = (x - x^k) / w^k and s_k = h^k / w^k,"><img alt="" src="../_images/sphx_glr_plot_12_neural_spline_flows_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/autoregressive/plot_12_neural_spline_flows.html"><span class="doc">Neural spline flows (2019)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Neural spline flows (2019)</div>
+</div></div></section>
+<section id="boltzmann-generators">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2019 – Boltzmann generators</a><a class="headerlink" href="#boltzmann-generators" title="Link to this heading">#</a></h2>
+<p>Frank Noé, Simon Olsson, Jonas Köhler and Hao Wu trained a flow to sample a Boltzmann
+distribution <span class="math notranslate nohighlight">\(p(x) \propto e^{-u(x)/kT}\)</span> directly, mixing maximum likelihood on
+samples from one metastable state with reverse KL to the energy,</p>
+<div class="math notranslate nohighlight">
+\[\mathcal L = -w_{\mathrm{ML}}\, \mathbb E_{\mathrm{data}} \log q(x)
++ w_{\mathrm{KL}}\, \mathbb E_{q}\big[u(x) + \log q(x)\big],\]</div>
+<p>and removed the remaining bias with importance weights <span class="math notranslate nohighlight">\(e^{-u(x)}/q(x)\)</span>, which
+give free-energy differences between states the data never visited.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.boltzmann.fit_boltzmann" title="generativeaikit.flows.systems.boltzmann.fit_boltzmann"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.boltzmann.fit_boltzmann()</span></code></a> and
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.boltzmann.reweight" title="generativeaikit.flows.systems.boltzmann.reweight"><code class="xref py py-func docutils literal notranslate"><span class="pre">reweight()</span></code></a> on
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.energies.double_well_energy" title="generativeaikit.flows.systems.energies.double_well_energy"><code class="xref py py-func docutils literal notranslate"><span class="pre">double_well_energy()</span></code></a>, with the exact free energy
+from <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.boltzmann.double_well_free_energy" title="generativeaikit.flows.systems.boltzmann.double_well_free_energy"><code class="xref py py-func docutils literal notranslate"><span class="pre">double_well_free_energy()</span></code></a>. Trained on the left
+well only, the flow finds the right one and estimates <span class="math notranslate nohighlight">\(\Delta F\)</span> within 0.15. The
+molecular systems of the paper are out of scope; the statistical mechanics is in
+<a class="reference external" href="https://cpoli.github.io/physicskit/history/statphys_breakthroughs.html">physicskit</a>.</p>
+<p><em>References:</em> F. Noé, S. Olsson, J. Köhler and H. Wu, “Boltzmann generators: Sampling
+equilibrium states of many-body systems with deep learning”, <em>Science</em> 365(6457),
+eaaw1147 (2019). <a class="reference external" href="https://doi.org/10.1126/science.aaw1147">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Frank Noé, Simon Olsson, Jonas Köhler and Hao Wu trained a flow to sample a Boltzmann distribution p(x) \propto e^{-u(x)/kT} in one shot, instead of waiting for molecular dynamics to cross an energy barrier. The loss mixes maximum likelihood on configurations from one metastable state with the reverse KL divergence to the energy,"><img alt="" src="../_images/sphx_glr_plot_13_boltzmann_generators_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/variational/plot_13_boltzmann_generators.html"><span class="doc">Boltzmann generators (2019)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Boltzmann generators (2019)</div>
+</div></div></section>
+<section id="flow-matching">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2022 – Flow matching</a><a class="headerlink" href="#flow-matching" title="Link to this heading">#</a></h2>
+<p>Yaron Lipman, Ricky Chen, Heli Ben-Hamu, Maximilian Nickel and Matt Le trained a
+continuous flow without simulating it. The marginal velocity is intractable, but
+regressing on a <em>conditional</em> one has the same gradient,</p>
+<div class="math notranslate nohighlight">
+\[\mathcal L = \mathbb E_{t, x_0, x_1}
+\big\| v_\theta(x_t, t) - \big(x_1 - (1 - \sigma_{\min}) x_0\big) \big\|^2,
+\qquad x_t = \big(1 - (1 - \sigma_{\min}) t\big) x_0 + t\, x_1 .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.matching.fit_matching" title="generativeaikit.flows.systems.matching.fit_matching"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.matching.fit_matching()</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">method=&quot;fm&quot;</span></code> and <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.matching.matching_targets" title="generativeaikit.flows.systems.matching.matching_targets"><code class="xref py py-func docutils literal notranslate"><span class="pre">matching_targets()</span></code></a>; samples come
+from <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.matching.integrate" title="generativeaikit.flows.systems.matching.integrate"><code class="xref py py-func docutils literal notranslate"><span class="pre">integrate()</span></code></a>, and wrapping the field in a <code class="docutils literal notranslate"><span class="pre">CNF</span></code>
+gives an exact density that integrates to one on a grid.
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.matching.steps_report" title="generativeaikit.flows.systems.matching.steps_report"><code class="xref py py-func docutils literal notranslate"><span class="pre">steps_report()</span></code></a> measures straightness and the error
+of few-step Euler solves against a fine RK4 solve.</p>
+<p><em>References:</em> Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel and M. Le, “Flow matching
+for generative modeling”, <em>ICLR</em> (2023).
+<a class="reference external" href="https://arxiv.org/abs/2210.02747">arXiv:2210.02747</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Training a continuous flow by maximum likelihood means solving the ODE at every step. Yaron Lipman, Ricky Chen, Heli Ben-Hamu, Maximilian Nickel and Matt Le regressed the field directly on the velocity of a conditional path instead, with no solver in the loop:"><img alt="" src="../_images/sphx_glr_plot_14_flow_matching_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/matching/plot_14_flow_matching.html"><span class="doc">Flow matching (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Flow matching (2022)</div>
+</div></div></section>
+<section id="rectified-flow">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2022 – Rectified flow</a><a class="headerlink" href="#rectified-flow" title="Link to this heading">#</a></h2>
+<p>Xingchao Liu, Chengyue Gong and Qiang Liu trained the straight-line velocity
+<span class="math notranslate nohighlight">\(x_1 - x_0\)</span>, then <em>reflowed</em>: they paired each noise point with the sample the
+learned ODE sends it to and trained again,</p>
+<div class="math notranslate nohighlight">
+\[(x_0, x_1) \;\to\; \big(x_0, \mathrm{ODE}_v(x_0)\big), \qquad
+S(v) = \mathbb E \int_0^1 \big\| (x_1 - x_0) - v(x_t, t) \big\|^2 dt,\]</div>
+<p>which never increases transport cost and drives the straightness <span class="math notranslate nohighlight">\(S\)</span> towards zero,
+so one Euler step suffices.</p>
+<p><em>Implementation:</em> <code class="docutils literal notranslate"><span class="pre">method=&quot;rectified&quot;</span></code> and
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.matching.reflow_pairs" title="generativeaikit.flows.systems.matching.reflow_pairs"><code class="xref py py-func docutils literal notranslate"><span class="pre">reflow_pairs()</span></code></a>. One reflow round drops the
+straightness from 0.84 to 0.003 and the steps needed for an Euler error below 0.1 from 16
+to 1.</p>
+<p><em>References:</em> X. Liu, C. Gong and Q. Liu, “Flow straight and fast: Learning to generate
+and transfer data with rectified flow”, <em>ICLR</em> (2023).
+<a class="reference external" href="https://arxiv.org/abs/2209.03003">arXiv:2209.03003</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Xingchao Liu, Chengyue Gong and Qiang Liu trained on straight lines, x_t = (1 - t) x_0 + t x_1 with target x_1 - x_0, and then reflowed: draw noise, push it through the learned ODE, and train a new field on those deterministic pairs."><img alt="" src="../_images/sphx_glr_plot_15_rectified_flow_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/matching/plot_15_rectified_flow.html"><span class="doc">Rectified flow (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Rectified flow (2022)</div>
+</div></div></section>
+<section id="stochastic-interpolants">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2022 – Stochastic interpolants</a><a class="headerlink" href="#stochastic-interpolants" title="Link to this heading">#</a></h2>
+<p>Michael Albergo and Eric Vanden-Eijnden framed the same idea for any interpolant
+<span class="math notranslate nohighlight">\(x_t = I(t, x_0, x_1)\)</span> between the two distributions: the velocity
+<span class="math notranslate nohighlight">\(\mathbb E[\partial_t I \mid x_t]\)</span> transports one into the other. Their
+trigonometric interpolant, optionally with a latent noise term, is</p>
+<div class="math notranslate nohighlight">
+\[x_t = \cos\!\big(\tfrac{\pi t}{2}\big) x_0 + \sin\!\big(\tfrac{\pi t}{2}\big) x_1
++ \gamma(t)\, z, \qquad \gamma(t) = \sigma\, t (1 - t).\]</div>
+<p><em>Implementation:</em> <code class="docutils literal notranslate"><span class="pre">method=&quot;trig&quot;</span></code> in
+<a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.matching.matching_targets" title="generativeaikit.flows.systems.matching.matching_targets"><code class="xref py py-func docutils literal notranslate"><span class="pre">matching_targets()</span></code></a>, whose velocity target the
+example checks by finite differences, compared with the linear path on straightness. The
+straightness measure is taken against each method’s own path, so it says how
+deterministic the learned field is, not which path is shorter.</p>
+<p><em>References:</em> M. S. Albergo and E. Vanden-Eijnden, “Building normalizing flows with
+stochastic interpolants”, <em>ICLR</em> (2023).
+<a class="reference external" href="https://arxiv.org/abs/2209.15571">arXiv:2209.15571</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Michael Albergo and Eric Vanden-Eijnden framed flow matching as a choice of interpolant between two densities, any path with the right endpoints, plus an optional latent noise that vanishes at both ends:"><img alt="" src="../_images/sphx_glr_plot_16_stochastic_interpolants_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/matching/plot_16_stochastic_interpolants.html"><span class="doc">Stochastic interpolants (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Stochastic interpolants (2022)</div>
+</div></div></section>
+<section id="minibatch-optimal-transport-flow-matching">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2023 – Minibatch optimal transport flow matching</a><a class="headerlink" href="#minibatch-optimal-transport-flow-matching" title="Link to this heading">#</a></h2>
+<p>Alexander Tong and colleagues kept the independent-coupling regression but re-paired each
+minibatch by optimal transport before computing targets,</p>
+<div class="math notranslate nohighlight">
+\[\pi^\star = \arg\min_{\pi \in S_n} \sum_i \|x_0^{(i)} - x_1^{(\pi(i))}\|^2,
+\qquad x_t = (1 - t)\, x_0 + t\, x_1^{(\pi^\star)} + \sigma \varepsilon,\]</div>
+<p>so the conditional paths cross less, the marginal field is straighter, and few-step
+samples improve without a second training round.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.matching.ot_pairing" title="generativeaikit.flows.systems.matching.ot_pairing"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.matching.ot_pairing()</span></code></a> solves the assignment
+with <a class="reference internal" href="../api/flows.html#generativeaikit.flows.utils.linear_assignment" title="generativeaikit.flows.utils.linear_assignment"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_assignment()</span></code></a> (Hungarian algorithm, checked against
+brute-force permutations), and <code class="docutils literal notranslate"><span class="pre">method=&quot;otcfm&quot;</span></code> trains on the pairs. At batch 128
+straightness drops from 0.78 to 0.004.</p>
+<p><em>References:</em> A. Tong, K. Fatras, N. Malkin, G. Huguet, Y. Zhang, J. Rector-Brooks,
+G. Wolf and Y. Bengio, “Improving and generalizing flow-based generative models with
+minibatch optimal transport”, <em>Transactions on Machine Learning Research</em> (2024).
+<a class="reference external" href="https://arxiv.org/abs/2302.00482">arXiv:2302.00482</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Alexander Tong and colleagues kept the straight-line path but changed which noise sample is paired with which data point. Within each minibatch they solve the assignment problem"><img alt="" src="../_images/sphx_glr_plot_17_ot_cfm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/matching/plot_17_ot_cfm.html"><span class="doc">Minibatch optimal-transport flow matching (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Minibatch optimal-transport flow matching (2023)</div>
+</div></div></section>
+<section id="logit-normal-timestep-sampling">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2024 – Logit-normal timestep sampling</a><a class="headerlink" href="#logit-normal-timestep-sampling" title="Link to this heading">#</a></h2>
+<p>Patrick Esser and colleagues scaled rectified flows to text-to-image transformers and
+compared distributions for the training time <span class="math notranslate nohighlight">\(t\)</span>. Uniform times waste effort near
+the endpoints, where the velocity is easy to predict; their best choice was the
+logit-normal,</p>
+<div class="math notranslate nohighlight">
+\[t = \sigma(m + s\,\varepsilon), \qquad
+\pi(t) = \frac{1}{s\sqrt{2\pi}}\, \frac{1}{t(1 - t)}
+\exp\!\Big(-\frac{(\operatorname{logit} t - m)^2}{2 s^2}\Big).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/flows.html#generativeaikit.flows.systems.matching.sample_times" title="generativeaikit.flows.systems.matching.sample_times"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.flows.systems.matching.sample_times()</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">&quot;logit_normal&quot;</span></code>, passed to <code class="docutils literal notranslate"><span class="pre">fit_matching</span></code> as <code class="docutils literal notranslate"><span class="pre">times</span></code>; the example checks the
+sampler’s histogram against the density. On a 2D toy with 600 training steps uniform
+times give the better samples, and the example reports that rather than claiming the
+paper’s image-scale gain.</p>
+<p><em>References:</em> P. Esser, S. Kulal, A. Blattmann, R. Entezari, J. Müller, H. Saini,
+Y. Levi, D. Lorenz, A. Sauer, F. Boesel, D. Podell, T. Dockhorn, Z. English and
+R. Rombach, “Scaling rectified flow transformers for high-resolution image synthesis”,
+<em>ICML</em> (2024), PMLR 235, 12606–12633.
+<a class="reference external" href="https://arxiv.org/abs/2403.03206">arXiv:2403.03206</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Patrick Esser and colleagues trained rectified flows for text-to-image models and compared ways of choosing the training time. Uniform t spends as much effort near the endpoints, where the target velocity is easy to predict (near t = 0 it is almost the data mean minus the noise), as in the middle. Their best sampler was logit-normal:"><img alt="" src="../_images/sphx_glr_plot_18_logit_normal_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/flows/matching/plot_18_logit_normal.html"><span class="doc">Logit-normal timestep sampling (2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Logit-normal timestep sampling (2024)</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="adversarial_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Adversarial networks: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="diffusion_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Diffusion models: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iterative-gaussianization">2000 – Iterative Gaussianization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nice">2014 – NICE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variational-inference-with-planar-flows">2015 – Variational inference with planar flows</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#made">2015 – MADE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inverse-autoregressive-flow">2016 – Inverse autoregressive flow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#realnvp">2016 – RealNVP</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#masked-autoregressive-flow">2017 – Masked autoregressive flow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#glow">2018 – Glow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#neural-ordinary-differential-equations">2018 – Neural ordinary differential equations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ffjord">2018 – FFJORD</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#invertible-residual-networks">2019 – Invertible residual networks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#neural-spline-flows">2019 – Neural spline flows</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boltzmann-generators">2019 – Boltzmann generators</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-matching">2022 – Flow matching</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rectified-flow">2022 – Rectified flow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stochastic-interpolants">2022 – Stochastic interpolants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#minibatch-optimal-transport-flow-matching">2023 – Minibatch optimal transport flow matching</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logit-normal-timestep-sampling">2024 – Logit-normal timestep sampling</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/flows_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

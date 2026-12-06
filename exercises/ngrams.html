@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Exercises: generativeaikit.ngrams" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/exercises/ngrams.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.ngrams hub · History · Examples · Exercises · API reference Each problem comes from the exercise at the end of a gallery example. Try it in the example’s notebook first, then open t..." />
+<meta name="description" content="generativeaikit.ngrams hub · History · Examples · Exercises · API reference Each problem comes from the exercise at the end of a gallery example. Try it in the example’s notebook first, then open t..." />
+
+    <title>Exercises: generativeaikit.ngrams &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'exercises/ngrams';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/exercises/ngrams.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Exercises: generativeaikit.tokens" href="tokens.html" />
+    <link rel="prev" title="Exercises: generativeaikit.neural" href="neural.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural.html">Exercises: generativeaikit.neural</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Exercises: generativeaikit.ngrams</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens.html">Exercises: generativeaikit.tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention.html">Exercises: generativeaikit.attention</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent.html">Exercises: generativeaikit.recurrent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders.html">Exercises: generativeaikit.autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial.html">Exercises: generativeaikit.adversarial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows.html">Normalizing flows: exercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion.html">Exercises: generativeaikit.diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal.html">Exercises: generativeaikit.multimodal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining.html">Exercises: generativeaikit.pretraining</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling.html">Exercises: generativeaikit.scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment.html">Exercises: generativeaikit.alignment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding.html">Exercises: generativeaikit.decoding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency.html">Exercises: generativeaikit.efficiency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning.html">Exercises: generativeaikit.reasoning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools.html">Exercises: generativeaikit.tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability.html">Exercises: generativeaikit.interpretability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">Exercises: generativeaikit.evaluation</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Exercises</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Exercises: generativeaikit.ngrams</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="exercises-generativeaikit-ngrams">
+<h1>Exercises: generativeaikit.ngrams<a class="headerlink" href="#exercises-generativeaikit-ngrams" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/ngrams.html"><span class="doc">generativeaikit.ngrams hub</span></a> · <a class="reference internal" href="../history/ngrams_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/ngrams/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="#"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/ngrams.html"><span class="doc">API reference</span></a></p>
+</div>
+<p>Each problem comes from the exercise at the end of a gallery example. Try it
+in the example’s notebook first, then open the solution. Every solution is
+run by the documentation build’s doctests, so its code is known to work.</p>
+<p>The solutions share this setup, the same one the word-level examples use:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.ngrams.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">text</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ng</span> <span class="o">=</span> <span class="n">generativeaikit</span><span class="o">.</span><span class="n">ngrams</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">corpus</span> <span class="o">=</span> <span class="n">generativeaikit</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">shakespeare</span><span class="p">(</span><span class="s2">"train"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">words</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">words</span><span class="p">(</span><span class="n">corpus</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">vocab</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">build_vocabulary</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">min_count</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">train</span> <span class="o">=</span> <span class="n">vocab</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">val_words</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">words</span><span class="p">(</span><span class="n">generativeaikit</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">shakespeare</span><span class="p">(</span><span class="s2">"val"</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">val</span> <span class="o">=</span> <span class="n">vocab</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">val_words</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">V</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">vocab</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">V</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">train</span><span class="p">)</span>
+<span class="go">(5903, 198503)</span>
+</pre></div>
+</div>
+<section id="markov-chains-a-second-order-chain">
+<h2>1. Markov chains: a second-order chain<a class="headerlink" href="#markov-chains-a-second-order-chain" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/information/plot_01_markov_chains.html"><span class="doc">Markov’s chains of letters (1913)</span></a>. Fit a
+chain on the four states given by the last two vowel/consonant labels. Does
+the probability of a vowel after “vowel, vowel” differ from the probability
+after “consonant, vowel”?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">vowel_consonant</span><span class="p">(</span><span class="n">corpus</span><span class="p">[:</span><span class="mi">200_000</span><span class="p">])</span>  <span class="c1"># 1 = vowel</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">chain</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">markov_chain</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">s</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="mi">4</span><span class="p">)</span>  <span class="c1"># 0 cc, 1 cv, 2 vc, 3 vv</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">chain</span><span class="o">.</span><span class="n">transition</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">(0.194, 0.056)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">After “consonant, vowel” a second vowel follows 19% of the time, and after
+“vowel, vowel” only 6% of the time. Three vowels in a row are rare, so the
+first-order chain, which gives the same answer for both histories, misses
+real structure. Markov’s own count of two-letter histories showed the
+same effect for Russian.</p>
+</div>
+</details></section>
+<section id="shannon-s-approximations-whole-words">
+<h2>2. Shannon’s approximations: whole words<a class="headerlink" href="#shannon-s-approximations-whole-words" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/information/plot_02_shannon_approximations.html"><span class="doc">Shannon’s n-gram approximations to English (1948)</span></a>.
+Generate 20 words from word bigram and trigram models. How much longer do
+grammatical runs become?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">model</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">kneser_ney</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">order</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">vocab</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1948</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())))</span>
+<span class="go">2 &lt;unk&gt; him pass curled you and the duke to pass nym . nathaniel . angelo . costard . but no</span>
+<span class="go">3 &lt;unk&gt; you laugh et &lt;unk&gt; , and you may change publius . maria . pompey . pompey . what shall</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Both models produce locally plausible runs of three or four words (“and
+the duke to pass”, “and you may change”), but the trigram’s runs are not
+much longer. On 200,000 words most trigram contexts were seen once or
+never, so the model keeps backing off to bigrams. Shannon drew his
+samples from a far larger body of text, a book, by opening it at random.
+The speaker-name lines (<code class="docutils literal notranslate"><span class="pre">nym</span> <span class="pre">.</span></code>) are the stage-play format leaking
+through.</p>
+</div>
+</details></section>
+<section id="zipf-s-law-heaps-law">
+<h2>3. Zipf’s law: Heaps’ law<a class="headerlink" href="#zipf-s-law-heaps-law" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/information/plot_03_zipf_law.html"><span class="doc">Zipf’s law of word frequencies (1949)</span></a>. Measure the
+vocabulary size at ten prefix lengths and fit <span class="math notranslate nohighlight">\(\beta\)</span> in
+<span class="math notranslate nohighlight">\(K N^\beta\)</span>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">geomspace</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">),</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">words</span><span class="p">[:</span><span class="n">n</span><span class="p">]))</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">ns</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sizes</span>
+<span class="go">[351, 540, 822, 1244, 1810, 2460, 3657, 5591, 8423, 11300]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">beta</span><span class="p">,</span> <span class="n">log_K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">ns</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">sizes</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">beta</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">0.66</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The vocabulary grows like <span class="math notranslate nohighlight">\(N^{0.66}\)</span>, never levelling off: every new
+play brings new names and rare words. Count the raw words, not the ids,
+because the <code class="docutils literal notranslate"><span class="pre">min_count=2</span></code> vocabulary is capped at its 5903 entries.</p>
+</div>
+</details></section>
+<section id="shannon-s-bounds-with-a-weaker-predictor">
+<h2>4. Shannon’s bounds with a weaker predictor<a class="headerlink" href="#shannon-s-bounds-with-a-weaker-predictor" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/information/plot_04_shannon_entropy.html"><span class="doc">Shannon’s entropy of printed English (1951)</span></a>.
+Recompute the bounds from a letter bigram model’s ranks.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode_letters</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">letters</span><span class="p">(</span><span class="n">corpus</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">held</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode_letters</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">letters</span><span class="p">(</span><span class="n">generativeaikit</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">shakespeare</span><span class="p">(</span><span class="s2">"val"</span><span class="p">)))[:</span><span class="mi">20_000</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">model</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">kneser_ney</span><span class="p">(</span><span class="n">letters</span><span class="p">,</span> <span class="mi">27</span><span class="p">,</span> <span class="n">order</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">b</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">shannon_bounds</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">prediction_ranks</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">held</span><span class="p">),</span> <span class="mi">27</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">lower</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">upper</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">cross_entropy</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">held</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">2 2.55 3.51 3.36</span>
+<span class="go">6 1.55 2.61 2.21</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Both bounds rise by about a bit, because a weak predictor ranks the true
+letter lower. The bounds are bounds on the entropy only when the predictor
+is as good as possible: the bigram’s interval [2.55, 3.51] lies entirely
+above the 6-gram’s cross-entropy of 2.21 bits, an achievable rate. This is
+why Shannon used human subjects, the best predictors he had.</p>
+</div>
+</details></section>
+<section id="good-turing-the-raw-estimate-breaks-down">
+<h2>5. Good-Turing: the raw estimate breaks down<a class="headerlink" href="#good-turing-the-raw-estimate-breaks-down" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_05_good_turing.html"><span class="doc">Good-Turing frequency estimation (1953)</span></a>. Compute the
+raw <span class="math notranslate nohighlight">\(r^* = (r + 1) N_{r+1} / N_r\)</span> for <span class="math notranslate nohighlight">\(r = 1, \dots, 30\)</span> and find
+where it breaks down.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">half</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">train</span><span class="p">[</span><span class="n">i</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">200</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">train</span><span class="p">),</span> <span class="mi">400</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">N</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">count_ngrams</span><span class="p">(</span><span class="n">half</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">counts_of_counts</span><span class="p">(</span><span class="mi">31</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">raw</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">N</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="o">/</span> <span class="n">N</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">31</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">raw</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[0.32, 1.17, 2.16, 2.96, 4.28, 4.18, 6.63, 7.9]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">:][</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">6</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The adjusted counts first decrease at <span class="math notranslate nohighlight">\(r = 6\)</span>, and above
+<span class="math notranslate nohighlight">\(r \approx 15\)</span> they jump up and down (64 at <span class="math notranslate nohighlight">\(r = 25\)</span>), because
+<span class="math notranslate nohighlight">\(N_{r+1}\)</span> is a handful of bigrams. Good’s paper smoothed the
+<span class="math notranslate nohighlight">\(N_r\)</span> before using them; <code class="docutils literal notranslate"><span class="pre">good_turing</span></code> fits Gale and Sampson’s
+log-linear line and switches to it where the raw estimate becomes noisy.</p>
+</div>
+</details></section>
+<section id="perplexity-depends-on-the-vocabulary">
+<h2>6. Perplexity depends on the vocabulary<a class="headerlink" href="#perplexity-depends-on-the-vocabulary" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/information/plot_06_perplexity.html"><span class="doc">Perplexity (1977)</span></a>. Rebuild the
+vocabulary with <code class="docutils literal notranslate"><span class="pre">min_count=5</span></code> and recompute the trigram perplexity.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">v5</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">build_vocabulary</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">min_count</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t5</span><span class="p">,</span> <span class="n">val5</span> <span class="o">=</span> <span class="n">v5</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">words</span><span class="p">),</span> <span class="n">v5</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">val_words</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">v5</span><span class="p">)</span>
+<span class="go">2767</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">perplexity</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">kneser_ney</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">val</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">161.1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">perplexity</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">kneser_ney</span><span class="p">(</span><span class="n">t5</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">v5</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">val5</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">100.6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">val</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">val5</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)),</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">(0.101, 0.144)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Perplexity falls from 161 to 101, but the task got easier, not the model
+better: 14% of validation tokens are now <code class="docutils literal notranslate"><span class="pre">&lt;unk&gt;</span></code> instead of 10%, and
+<code class="docutils literal notranslate"><span class="pre">&lt;unk&gt;</span></code> is one of the most predictable tokens. Models are comparable only
+on the same vocabulary and the same test tokens.</p>
+</div>
+</details></section>
+<section id="jelinek-mercer-one-weight-for-every-context">
+<h2>7. Jelinek-Mercer: one weight for every context<a class="headerlink" href="#jelinek-mercer-one-weight-for-every-context" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_07_jelinek_mercer.html"><span class="doc">Jelinek-Mercer interpolation (1980)</span></a>. Split the
+validation contexts by how often they were seen and compute the trigram’s
+share of the interpolated probability in each bucket.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tr</span><span class="p">,</span> <span class="n">held</span> <span class="o">=</span> <span class="n">train</span><span class="p">[:</span><span class="o">-</span><span class="mi">20_000</span><span class="p">],</span> <span class="n">train</span><span class="p">[</span><span class="o">-</span><span class="mi">20_000</span><span class="p">:]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">jm</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">jelinek_mercer</span><span class="p">(</span><span class="n">tr</span><span class="p">,</span> <span class="n">held</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lam</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">jm</span><span class="o">.</span><span class="n">levels</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">weights</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rows</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">windows</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">ml</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">maximum_likelihood</span><span class="p">(</span><span class="n">tr</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">prob</span><span class="p">(</span><span class="n">rows</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">rows</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">share</span> <span class="o">=</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">ml</span><span class="p">)</span> <span class="o">/</span> <span class="n">jm</span><span class="o">.</span><span class="n">prob</span><span class="p">(</span><span class="n">rows</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">rows</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">seen</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">count_ngrams</span><span class="p">(</span><span class="n">tr</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ng</span><span class="o">.</span><span class="n">encode_ngrams</span><span class="p">(</span><span class="n">rows</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">V</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">))]:</span>
+<span class="gp">... </span>    <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">seen</span> <span class="o">&gt;=</span> <span class="n">lo</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">seen</span> <span class="o">&lt;=</span> <span class="n">hi</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">share</span><span class="p">[</span><span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="go">1 1938 0.07</span>
+<span class="go">2 4409 0.129</span>
+<span class="go">11 10083 0.206</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The trigram supplies 7% of the probability after contexts seen once and
+21% after frequent ones. A context seen once gives an unreliable
+distribution, so it should get a smaller weight; a single <span class="math notranslate nohighlight">\(\lambda\)</span>
+(0.21 here) is tuned mostly on the frequent contexts. Jelinek and Mercer
+tied a separate <span class="math notranslate nohighlight">\(\lambda\)</span> to each bucket of context counts.</p>
+</div>
+</details></section>
+<section id="katz-against-interpolation-seen-and-unseen">
+<h2>8. Katz against interpolation, seen and unseen<a class="headerlink" href="#katz-against-interpolation-seen-and-unseen" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_08_katz_backoff.html"><span class="doc">Katz backoff (1987)</span></a>. Compare
+<code class="docutils literal notranslate"><span class="pre">katz</span></code> and <code class="docutils literal notranslate"><span class="pre">jelinek_mercer</span></code> on validation trigrams seen and unseen in
+training.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">count_ngrams</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">known</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">ng</span><span class="o">.</span><span class="n">encode_ngrams</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">windows</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">V</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">model</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"Katz"</span><span class="p">,</span> <span class="n">ng</span><span class="o">.</span><span class="n">katz</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="p">(</span><span class="s2">"JM"</span><span class="p">,</span> <span class="n">jm</span><span class="p">)]:</span>
+<span class="gp">... </span>    <span class="n">lp</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">log_probs</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">val</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">lp</span><span class="p">[</span><span class="n">known</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">lp</span><span class="p">[</span><span class="o">~</span><span class="n">known</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="go">Katz 36.0 438.8</span>
+<span class="go">JM 27.8 457.5</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Interpolation wins on seen trigrams (27.8 against 36.0). It adds the
+lower orders, which helps when a trigram was seen only once or twice.
+Katz wins on unseen ones, because it spends all the discounted mass on
+them, scaled to the right total. Most validation trigrams are unseen, so
+the overall winner depends on the mixture; Kneser-Ney combines the
+strengths of both.</p>
+</div>
+</details></section>
+<section id="church-and-hanks-window-size">
+<h2>9. Church and Hanks: window size<a class="headerlink" href="#church-and-hanks-window-size" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/classes/plot_09_church_hanks.html"><span class="doc">Church and Hanks’ association ratio (1990)</span></a>. List the top
+pairs involving “king” for windows 2 and 10.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">every</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">words</span><span class="p">(</span><span class="n">generativeaikit</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">shakespeare</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">v_all</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">build_vocabulary</span><span class="p">(</span><span class="n">every</span><span class="p">,</span> <span class="n">min_count</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ids</span><span class="p">,</span> <span class="n">king</span> <span class="o">=</span> <span class="n">v_all</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">every</span><span class="p">),</span> <span class="n">v_all</span><span class="o">.</span><span class="n">encode</span><span class="p">([</span><span class="s2">"king"</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">window</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">col</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">association_ratios</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">v_all</span><span class="p">),</span> <span class="n">window</span><span class="o">=</span><span class="n">window</span><span class="p">,</span> <span class="n">min_count</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">pairs</span> <span class="o">=</span> <span class="n">col</span><span class="o">.</span><span class="n">pairs</span><span class="p">[(</span><span class="n">col</span><span class="o">.</span><span class="n">pairs</span> <span class="o">==</span> <span class="n">king</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)][:</span><span class="mi">5</span><span class="p">]</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="p">[</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">v_all</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">])</span>
+<span class="go">2 ['the king', 'great king', 'king lear', 'king hath', 'king of']</span>
+<span class="go">10 ["king navarre's", 'king reads', 'dramatis king', 'king navarre', 'king park']</span>
+</pre></div>
+</div>
+<p class="sd-card-text">With a window of 2 the pairs are phrases: “great king”, “king lear”. With
+10 they are topical: the <em>Love’s Labour’s Lost</em> scenes in the King of
+Navarre’s park, and the cast list (“dramatis personae”). Church and Hanks
+made the same contrast between syntactic and semantic association.</p>
+</div>
+</details></section>
+<section id="suffix-arrays-distinct-n-grams-from-the-lcp">
+<h2>10. Suffix arrays: distinct n-grams from the LCP<a class="headerlink" href="#suffix-arrays-distinct-n-grams-from-the-lcp" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/suffix_arrays/plot_10_suffix_arrays.html"><span class="doc">Manber and Myers’ suffix arrays (1990)</span></a>. Count
+the distinct 1- to 4-grams from the LCP array.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">index</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">build_suffix_array</span><span class="p">(</span><span class="n">train</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lcp</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">lcp_array</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">length</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">train</span><span class="p">)</span> <span class="o">-</span> <span class="n">index</span><span class="o">.</span><span class="n">positions</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">length</span> <span class="o">&gt;=</span> <span class="n">n</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">lcp</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">)))</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+<span class="go">[5903, 67146, 146441, 182719]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">keys</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ng</span><span class="o">.</span><span class="n">count_ngrams</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span><span class="o">.</span><span class="n">tables</span><span class="p">]</span>
+<span class="go">[5903, 67146, 146441, 182719]</span>
+</pre></div>
+</div>
+<p class="sd-card-text">In sorted order, the suffixes that start with the same n-gram are
+adjacent. A suffix starts a new n-gram exactly when it shares fewer than
+<span class="math notranslate nohighlight">\(n\)</span> tokens with its predecessor and is at least <span class="math notranslate nohighlight">\(n\)</span> long. One
+array answers the question for every <span class="math notranslate nohighlight">\(n\)</span>, while <code class="docutils literal notranslate"><span class="pre">count_ngrams</span></code>
+needs a table per order and runs out of 64-bit codes beyond the 4-gram at
+this vocabulary size.</p>
+</div>
+</details></section>
+<section id="brown-clustering-the-top-of-the-tree">
+<h2>11. Brown clustering: the top of the tree<a class="headerlink" href="#brown-clustering-the-top-of-the-tree" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/classes/plot_11_brown_clusters.html"><span class="doc">Brown clustering (1992)</span></a>. Print the
+first merges of the final 50 classes, with their three most frequent words.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">brown</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">brown_clusters</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">n_words</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">freq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">V</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">top</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">members</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">brown</span><span class="o">.</span><span class="n">clusters</span> <span class="o">==</span> <span class="n">c</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">vocab</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">members</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">freq</span><span class="p">[</span><span class="n">members</span><span class="p">])][:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">brown</span><span class="o">.</span><span class="n">merges</span><span class="p">[:</span><span class="mi">5</span><span class="p">]:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">top</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">top</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+<span class="go">['in', 'by', 'on'] ['with', 'without', 'between']</span>
+<span class="go">['the', 'your', 'his'] ['my', "gloucester's", "ford's"]</span>
+<span class="go">['for', 'before', 'after'] ['as', 'till', 'ere']</span>
+<span class="go">['have', 'had', 'took'] ['am', 'hope']</span>
+<span class="go">['i'] ['we', 'they']</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The first merges join prepositions, then determiners with possessives,
+then conjunctions, verbs and subject pronouns: the cheapest merges join
+classes that play the same syntactic role. Later merges in the list join
+classes that already absorbed earlier ones, because names are reused.</p>
+</div>
+</details></section>
+<section id="kneser-ney-where-the-gain-comes-from">
+<h2>12. Kneser-Ney: where the gain comes from<a class="headerlink" href="#kneser-ney-where-the-gain-comes-from" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_12_kneser_ney.html"><span class="doc">Kneser-Ney smoothing (1995)</span></a>. Compare
+Kneser-Ney with an interpolated model whose lower order is the plain
+unigram.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">perplexity</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">kneser_ney</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">modified</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">val</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">166.7</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">perplexity</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">jelinek_mercer</span><span class="p">(</span><span class="n">tr</span><span class="p">,</span> <span class="n">held</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">val</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">184.9</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Interpolated Kneser-Ney’s bigram (166.7) beats Jelinek-Mercer’s (184.9),
+which mixes in the frequency unigram. Part of the gap comes from absolute
+discounting, which takes more mass from rare bigrams than a single
+<span class="math notranslate nohighlight">\(\lambda\)</span> does. The rest comes from the continuation counts, which
+send that mass to words that follow many different contexts.</p>
+</div>
+</details></section>
+<section id="chen-and-goodman-the-gap-against-training-size">
+<h2>13. Chen and Goodman: the gap against training size<a class="headerlink" href="#chen-and-goodman-the-gap-against-training-size" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_13_chen_goodman.html"><span class="doc">Chen and Goodman’s modified Kneser-Ney (1996)</span></a>. Compute Katz
+minus modified KN, in bits per word, at five training fractions.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cmp</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">compare_smoothing</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">train</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">fractions</span><span class="o">=</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"Katz"</span><span class="p">,</span> <span class="s2">"modified Kneser-Ney"</span><span class="p">]</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">cmp</span><span class="o">.</span><span class="n">perplexity</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">cmp</span><span class="o">.</span><span class="n">perplexity</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[0.23, 0.25, 0.35, 0.27, 0.24]</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Modified KN is a quarter to a third of a bit per word better at every
+size, with no clear trend over a factor of 10 in data. Chen and Goodman
+found the gap fairly constant over several orders of magnitude, and the
+ranking of the methods stable, which is why they could recommend modified
+Kneser-Ney for every data size.</p>
+</div>
+</details></section>
+<section id="bengio-s-nplm-without-direct-connections">
+<h2>14. Bengio’s NPLM without direct connections<a class="headerlink" href="#bengio-s-nplm-without-direct-connections" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/classes/plot_14_bengio_nplm.html"><span class="doc">Bengio’s neural probabilistic language model (2003)</span></a>. Train the same
+model with <code class="docutils literal notranslate"><span class="pre">direct=False</span></code>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">v1</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">build_vocabulary</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">max_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t1</span><span class="p">,</span> <span class="n">val1</span> <span class="o">=</span> <span class="n">v1</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">words</span><span class="p">),</span> <span class="n">v1</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">val_words</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">direct</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">model</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">init_nplm</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">embedding_dim</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">hidden</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">direct</span><span class="o">=</span><span class="n">direct</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">2003</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">run</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">train_nplm</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">2003</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">direct</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">n_params</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">perplexity</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">val1</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="go">True 82056 51.9</span>
+<span class="go">False 50056 53.2</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Without <code class="docutils literal notranslate"><span class="pre">W</span></code> the model has 39% fewer parameters and trains to a slightly
+worse perplexity in the same 2000 steps. The direct connections are a
+linear shortcut from the context vectors to the output, learned fast,
+while the tanh path catches up. That matches Bengio et al.’s observation
+that they mostly sped up training.</p>
+</div>
+</details></section>
+<section id="pitman-yor-more-tables-than-types">
+<h2>15. Pitman-Yor: more tables than types<a class="headerlink" href="#pitman-yor-more-tables-than-types" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_15_hierarchical_pitman_yor.html"><span class="doc">Hierarchical Pitman-Yor language models (2006)</span></a>.
+Compare the final number of tables with the number of distinct 1-, 2- and
+3-grams.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">hpylm</span><span class="p">(</span><span class="n">train</span><span class="p">[:</span><span class="mi">60_000</span><span class="p">],</span> <span class="n">V</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">sweeps</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">2006</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">tables</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[86542, 89629, 91376, 92506]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">types</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">keys</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ng</span><span class="o">.</span><span class="n">count_ngrams</span><span class="p">(</span><span class="n">train</span><span class="p">[:</span><span class="mi">60_000</span><span class="p">],</span> <span class="mi">3</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span><span class="o">.</span><span class="n">tables</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">types</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">types</span><span class="p">)</span>
+<span class="go">([3990, 26957, 49059], 80006)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Interpolated Kneser-Ney is the special case with one table per type,
+about 80,000 here. The sampler seats 92,506 customers’ tables, at least
+12,500 extra, and the number keeps growing with each sweep. Frequent words
+in frequent contexts spread over several tables, which lowers their
+effective discount, the same correction modified Kneser-Ney’s three
+discounts make by hand.</p>
+</div>
+</details></section>
+<section id="stupid-backoff-tuning-alpha">
+<h2>16. Stupid backoff: tuning alpha<a class="headerlink" href="#stupid-backoff-tuning-alpha" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_16_stupid_backoff.html"><span class="doc">Stupid backoff (2007)</span></a>. Sweep
+<code class="docutils literal notranslate"><span class="pre">alpha</span></code> and compute the renormalized perplexity.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">alpha</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">sb</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">stupid_backoff</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">ng</span><span class="o">.</span><span class="n">normalized_perplexity</span><span class="p">(</span><span class="n">sb</span><span class="p">,</span> <span class="n">val</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="go">0.1 549.2</span>
+<span class="go">0.4 259.8</span>
+<span class="go">0.9 210.7</span>
+</pre></div>
+</div>
+<p class="sd-card-text">On Shakespeare the perplexity keeps falling up to <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">0.9</span></code>, far
+from Brants et al.’s 0.4. With 200,000 words most contexts are unseen, so
+backing off is the normal case and a large factor fits better. With
+trillions of words, the setting Brants et al. built it for, the
+higher-order counts are reliable and a stronger penalty on backing off
+pays. They also scored translations with BLEU, not perplexity.</p>
+</div>
+</details></section>
+<section id="infini-gram-accuracy-against-match-length">
+<h2>17. Infini-gram: accuracy against match length<a class="headerlink" href="#infini-gram-accuracy-against-match-length" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/ngrams/suffix_arrays/plot_17_infinigram.html"><span class="doc">Infini-gram (2024)</span></a>. Compute the
+argmax accuracy for each effective n.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">res</span> <span class="o">=</span> <span class="n">ng</span><span class="o">.</span><span class="n">infinigram</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">val</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">hit</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">effective_n</span> <span class="o">==</span> <span class="n">n</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">hit</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">prediction</span><span class="p">[</span><span class="n">hit</span><span class="p">]</span> <span class="o">==</span> <span class="n">y</span><span class="p">[</span><span class="n">hit</span><span class="p">])),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">2 5134 0.15</span>
+<span class="go">3 9358 0.13</span>
+<span class="go">4 5578 0.11</span>
+<span class="go">5 1404 0.12</span>
+<span class="go">6 241 0.15</span>
+<span class="go">7 47 0.28</span>
+<span class="go">8 19 0.32</span>
+<span class="go">9 8 0.38</span>
+<span class="go">10 3 0.67</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Accuracy is flat, 11-15%, up to 6-token matches, then climbs to 28-67%
+for the few longer ones, the trend Liu et al. found. The counts show why
+the effect is small here: only 79 of 21,794 positions match seven or more
+tokens. On a trillion-token corpus long matches are common, and they
+produce most of the <span class="math notranslate nohighlight">\(\infty\)</span>-gram’s correct predictions.</p>
+</div>
+</details></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="neural.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Exercises: generativeaikit.neural</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tokens.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Exercises: generativeaikit.tokens</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#markov-chains-a-second-order-chain">1. Markov chains: a second-order chain</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shannon-s-approximations-whole-words">2. Shannon’s approximations: whole words</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zipf-s-law-heaps-law">3. Zipf’s law: Heaps’ law</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shannon-s-bounds-with-a-weaker-predictor">4. Shannon’s bounds with a weaker predictor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#good-turing-the-raw-estimate-breaks-down">5. Good-Turing: the raw estimate breaks down</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perplexity-depends-on-the-vocabulary">6. Perplexity depends on the vocabulary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jelinek-mercer-one-weight-for-every-context">7. Jelinek-Mercer: one weight for every context</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#katz-against-interpolation-seen-and-unseen">8. Katz against interpolation, seen and unseen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#church-and-hanks-window-size">9. Church and Hanks: window size</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suffix-arrays-distinct-n-grams-from-the-lcp">10. Suffix arrays: distinct n-grams from the LCP</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#brown-clustering-the-top-of-the-tree">11. Brown clustering: the top of the tree</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kneser-ney-where-the-gain-comes-from">12. Kneser-Ney: where the gain comes from</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chen-and-goodman-the-gap-against-training-size">13. Chen and Goodman: the gap against training size</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bengio-s-nplm-without-direct-connections">14. Bengio’s NPLM without direct connections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pitman-yor-more-tables-than-types">15. Pitman-Yor: more tables than types</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stupid-backoff-tuning-alpha">16. Stupid backoff: tuning alpha</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#infini-gram-accuracy-against-match-length">17. Infini-gram: accuracy against match length</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/exercises/ngrams.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

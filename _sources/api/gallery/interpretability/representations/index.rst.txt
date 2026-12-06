@@ -1,0 +1,123 @@
+
+
+.. _sphx_glr_api_gallery_interpretability_representations:
+
+Representations
+---------------
+
+What a hidden state encodes and how to use it: linear probes, concept vectors, the logit
+and tuned lens, a board state inside a game model, and steering vectors.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A probe asks what a layer makes linearly available. Freeze the network, read the activations h_\ell(x) at layer \ell and fit a softmax regression to a property y of the input:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/representations/images/thumb/sphx_glr_plot_04_linear_probes_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/representations/plot_04_linear_probes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Linear classifier probes (Alain and Bengio, 2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="TCAV asks whether a human concept matters to a class. Collect examples of the concept and random examples, read their activations at a layer and fit a linear classifier between them; its unit normal v_C is the concept activation vector. The concept&#x27;s sensitivity for an input is the directional derivative of the class logit along it, and the TCAV score is the fraction of the class&#x27;s inputs where it is positive:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/representations/images/thumb/sphx_glr_plot_07_tcav_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/representations/plot_07_tcav`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Testing with concept activation vectors (Kim et al., 2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A transformer adds to one residual stream, block after block, and decodes only the last one. The logit lens decodes every intermediate stream with the model&#x27;s own final norm and unembedding, to watch the prediction form:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/representations/images/thumb/sphx_glr_plot_09_logit_lens_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/representations/plot_09_logit_lens`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The logit lens and the tuned lens (nostalgebraist, 2020; Belrose et al., 2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A transformer trained only on move sequences never sees a board. Li et al. found the board could nevertheless be decoded from its activations, and Nanda et al. showed it is linear once squares are labelled relative to the player to move (mine, theirs, empty) instead of black and white. One probe per square s reads the residual stream h_\ell:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/representations/images/thumb/sphx_glr_plot_15_othello_world_model_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/representations/plot_15_othello_world_model`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">An emergent world model in Othello-GPT (Li et al., 2023; Nanda et al., 2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If a concept is a direction in the residual stream, adding that direction should switch the concept on. Activation addition takes the mean difference of activations between paired prompts that differ only in the concept and adds a multiple of it during a new run:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/representations/images/thumb/sphx_glr_plot_18_steering_vectors_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/representations/plot_18_steering_vectors`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Steering vectors and representation reading (Turner et al., 2023; Zou et al., 2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/interpretability/representations/plot_04_linear_probes
+   /api/gallery/interpretability/representations/plot_07_tcav
+   /api/gallery/interpretability/representations/plot_09_logit_lens
+   /api/gallery/interpretability/representations/plot_15_othello_world_model
+   /api/gallery/interpretability/representations/plot_18_steering_vectors
+

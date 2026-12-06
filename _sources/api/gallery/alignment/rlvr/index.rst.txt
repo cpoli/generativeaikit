@@ -1,0 +1,106 @@
+
+
+.. _sphx_glr_api_gallery_alignment_rlvr:
+
+Verifiable rewards
+------------------
+
+Reinforcement learning against a checker instead of a learned reward: GRPO's
+group-normalized advantages, RLVR, R1-Zero's longer reasoning from a base model, and
+self-distillation from the policy shown the answer.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Shao et al. (DeepSeekMath) dropped PPO&#x27;s value network. GRPO samples a group of G responses to each prompt and uses each one&#x27;s standing within its group as the advantage of every one of its tokens,">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlvr/images/thumb/sphx_glr_plot_14_grpo_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlvr/plot_14_grpo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Group relative policy optimization (2024)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lambert et al. (Tülu 3) trained on tasks whose answers can be checked, replacing the learned reward by a verifier:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlvr/images/thumb/sphx_glr_plot_15_rlvr_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlvr/plot_15_rlvr`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reinforcement learning with verifiable rewards (2024)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="DeepSeek-AI applied GRPO directly to a base model, without supervised fine-tuning, with only rule-based rewards: an accuracy reward and a format reward for thinking inside tags before answering,">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlvr/images/thumb/sphx_glr_plot_16_r1_zero_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlvr/plot_16_r1_zero`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">DeepSeek-R1-Zero: reasoning from pure reinforcement learning (2025)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Yang et al. combined RLVR with on-policy self-distillation (RLSD). The verifier sets the sign of each response&#x27;s update, as in GRPO, while the model itself, shown the reference answer as privileged information, acts as a teacher whose log-ratio to the student redistributes the credit across tokens:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlvr/images/thumb/sphx_glr_plot_17_rlsd_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlvr/plot_17_rlsd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Self-distilled RLVR (2026)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/alignment/rlvr/plot_14_grpo
+   /api/gallery/alignment/rlvr/plot_15_rlvr
+   /api/gallery/alignment/rlvr/plot_16_r1_zero
+   /api/gallery/alignment/rlvr/plot_17_rlsd
+

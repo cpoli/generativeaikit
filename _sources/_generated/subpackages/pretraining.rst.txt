@@ -1,0 +1,32 @@
+generativeaikit.pretraining: Pretraining
+========================================
+
+Next-token and masked objectives, learning-rate schedules, data mixtures and the training curves of tiny language models.
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: History
+      :link: /history/pretraining_breakthroughs
+      :link-type: doc
+
+      The breakthroughs behind this subpackage, linked to the implementation.
+
+   .. grid-item-card:: Examples
+      :link: /api/gallery/pretraining/index
+      :link-type: doc
+
+      The runnable example gallery.
+
+   .. grid-item-card:: Exercises
+      :link: /exercises/pretraining
+      :link-type: doc
+
+      Exercises with worked solutions.
+
+   .. grid-item-card:: API reference
+      :link: /api/pretraining
+      :link-type: doc
+
+      Every public class and function.
+

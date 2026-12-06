@@ -1,0 +1,122 @@
+
+
+.. _sphx_glr_api_gallery_efficiency_pruning:
+
+Pruning
+-------
+
+Optimal Brain Damage and Surgeon, deep compression, lottery tickets and SparseGPT. The layer-wise methods are measured as the perplexity of the same trained TinyGPT against sparsity.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LeCun, Denker and Solla ranked weights by the increase in loss their removal would cause, from a second-order Taylor expansion with a diagonal Hessian:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/pruning/images/thumb/sphx_glr_plot_01_optimal_brain_damage_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/pruning/plot_01_optimal_brain_damage`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Optimal Brain Damage (1989)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hassibi and Stork kept the full inverse Hessian. Removing weight q under the constraint e_q^\top \delta w + w_q = 0 gives the saliency and the update of every other weight in closed form:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/pruning/images/thumb/sphx_glr_plot_03_optimal_brain_surgeon_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/pruning/plot_03_optimal_brain_surgeon`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Optimal Brain Surgeon (1993)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Han, Mao and Dally chained three steps: prune small weights, share the survivors through a k-means codebook of 2^b centroids, and Huffman-code the indices. Storage per layer, with n surviving weights and code lengths \ell_c for counts n_c:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/pruning/images/thumb/sphx_glr_plot_06_deep_compression_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/pruning/plot_06_deep_compression`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Deep compression (2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frankle and Carbin conjectured that a dense network f(x; \theta_0) contains a sparse subnetwork m \odot \theta_0 that, trained in isolation from the same initialization, matches the dense accuracy. They found it by iterative magnitude pruning with rewinding:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/pruning/images/thumb/sphx_glr_plot_10_lottery_ticket_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/pruning/plot_10_lottery_ticket`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The lottery ticket hypothesis (2019)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frantar and Alistarh made OBS-style compensation cheap enough for billion-parameter models. Columns are visited left to right; each pruned weight&#x27;s error is spread over the not yet visited columns through the Cholesky factor of H^{-1}, with H = 2XX^\top + \lambda I:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/pruning/images/thumb/sphx_glr_plot_16_sparsegpt_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/pruning/plot_16_sparsegpt`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SparseGPT (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/efficiency/pruning/plot_01_optimal_brain_damage
+   /api/gallery/efficiency/pruning/plot_03_optimal_brain_surgeon
+   /api/gallery/efficiency/pruning/plot_06_deep_compression
+   /api/gallery/efficiency/pruning/plot_10_lottery_ticket
+   /api/gallery/efficiency/pruning/plot_16_sparsegpt
+

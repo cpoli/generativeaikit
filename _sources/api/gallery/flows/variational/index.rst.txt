@@ -1,0 +1,68 @@
+
+
+.. _sphx_glr_api_gallery_flows_variational:
+
+Flows fitted to an energy
+-------------------------
+
+Planar flows for variational inference and Boltzmann generators: training by the reverse KL divergence, with no data from the target.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Danilo Rezende and Shakir Mohamed proposed normalizing flows for variational inference: push a Gaussian through a chain of simple invertible maps and keep the density by the change of variables. Their planar map bends space along one hyperplane:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/variational/images/thumb/sphx_glr_plot_04_planar_flows_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/variational/plot_04_planar_flows`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Planar flows (2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frank Noé, Simon Olsson, Jonas Köhler and Hao Wu trained a flow to sample a Boltzmann distribution p(x) \propto e^{-u(x)/kT} in one shot, instead of waiting for molecular dynamics to cross an energy barrier. The loss mixes maximum likelihood on configurations from one metastable state with the reverse KL divergence to the energy,">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/variational/images/thumb/sphx_glr_plot_13_boltzmann_generators_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/variational/plot_13_boltzmann_generators`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Boltzmann generators (2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/flows/variational/plot_04_planar_flows
+   /api/gallery/flows/variational/plot_13_boltzmann_generators
+

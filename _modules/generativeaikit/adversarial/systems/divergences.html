@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>generativeaikit.adversarial.systems.divergences &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/generativeaikit/adversarial/systems/divergences';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/_modules/generativeaikit/adversarial/systems/divergences.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">generativeaikit.adversarial.systems.divergences</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for generativeaikit.adversarial.systems.divergences</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""What a discriminator measures: f-divergences (f-GAN) and the Wasserstein distance.</span>
+
+<span class="sd">**f-GAN** (Nowozin, Cseke and Tomioka 2016). For convex ``f`` with ``f(1) = 0``,</span>
+<span class="sd">``D_f(P || Q) = E_Q f(p / q)``, and Fenchel duality ``f(u) = sup_t (t u - f*(t))``</span>
+<span class="sd">gives the variational lower bound of Nguyen, Wainwright and Jordan (2010):</span>
+
+<span class="sd">.. math::</span>
+
+<span class="sd">    D_f(P \\| Q) \\ge \\sup_T \\; \\mathbb{E}_P[T(x)] - \\mathbb{E}_Q[f^*(T(x))],</span>
+
+<span class="sd">tight at ``T* = f'(p / q)``. A network outputs ``V(x)`` and an output activation</span>
+<span class="sd">``T = g_f(V)`` keeps ``T`` in the domain of ``f*`` (Nowozin et al. 2016, Table 2). The</span>
+<span class="sd">``"gan"`` row is the original GAN objective, ``2 JS - log 4``.</span>
+
+<span class="sd">**Wasserstein** (Arjovsky, Chintala and Bottou 2017). By Kantorovich-Rubinstein duality,</span>
+<span class="sd">``W_1(P, Q) = sup_{|f|_L &lt;= 1} E_P f - E_Q f``; a critic with weight clipping or a</span>
+<span class="sd">gradient penalty (Gulrajani et al. 2017) approximates the supremum. On two parallel</span>
+<span class="sd">segments (Example 1) ``W_1 = |theta|`` is continuous while JS, KL and total variation</span>
+<span class="sd">jump.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="w"> </span><span class="kn">import</span> <span class="n">_validation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="w"> </span><span class="kn">import</span> <span class="n">neural</span> <span class="k">as</span> <span class="n">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.adversarial.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">DivergenceEstimate</span><span class="p">,</span> <span class="n">ParallelLines</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.adversarial.systems.gan</span><span class="w"> </span><span class="kn">import</span> <span class="n">_distributions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.adversarial.systems.losses</span><span class="w"> </span><span class="kn">import</span> <span class="n">softplus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.adversarial.systems.networks</span><span class="w"> </span><span class="kn">import</span> <span class="n">Critic</span><span class="p">,</span> <span class="n">gradient_penalty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_SEED</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"CONSTRAINTS"</span><span class="p">,</span>
+    <span class="s2">"F_DIVERGENCES"</span><span class="p">,</span>
+    <span class="s2">"conjugate"</span><span class="p">,</span>
+    <span class="s2">"estimate_divergence"</span><span class="p">,</span>
+    <span class="s2">"estimate_wasserstein"</span><span class="p">,</span>
+    <span class="s2">"f_divergence"</span><span class="p">,</span>
+    <span class="s2">"f_generator"</span><span class="p">,</span>
+    <span class="s2">"inverse_activation"</span><span class="p">,</span>
+    <span class="s2">"output_activation"</span><span class="p">,</span>
+    <span class="s2">"parallel_lines"</span><span class="p">,</span>
+    <span class="s2">"variational_bound"</span><span class="p">,</span>
+    <span class="s2">"wasserstein_1d"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">Array</span> <span class="o">=</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span>
+<span class="n">Sampler</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">Array</span><span class="p">]</span>
+
+<span class="n">F_DIVERGENCES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"kl"</span><span class="p">,</span> <span class="s2">"reverse_kl"</span><span class="p">,</span> <span class="s2">"pearson"</span><span class="p">,</span> <span class="s2">"hellinger"</span><span class="p">,</span> <span class="s2">"jensen_shannon"</span><span class="p">,</span> <span class="s2">"gan"</span><span class="p">)</span>
+<span class="sd">"""tuple of str: The f-divergences of Nowozin et al. (2016), Table 2."""</span>
+
+<span class="n">CONSTRAINTS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"gradient_penalty"</span><span class="p">,</span> <span class="s2">"weight_clip"</span><span class="p">)</span>
+<span class="sd">"""tuple of str: Ways to keep a Wasserstein critic Lipschitz."""</span>
+
+<span class="n">_LOG2</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">F_DIVERGENCES</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"divergence must be one of </span><span class="si">{</span><span class="n">F_DIVERGENCES</span><span class="si">}</span><span class="s2">, not </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="f_generator">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.systems.divergences.f_generator">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">f_generator</span><span class="p">(</span><span class="n">u</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The convex generator ``f(u)`` of each divergence, for ``u &gt; 0``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; [float(f_generator(np.array([1.0]), n)[0]) for n in ("kl", "pearson", "gan")]</span>
+<span class="sd">    [0.0, 0.0, -1.3862943611198906]</span>
+<span class="sd">    """</span>
+    <span class="n">_check</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">table</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Array</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"kl"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">u</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">u</span><span class="p">),</span>
+        <span class="s2">"reverse_kl"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">u</span><span class="p">),</span>
+        <span class="s2">"pearson"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span>
+        <span class="s2">"hellinger"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span>
+        <span class="s2">"jensen_shannon"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">u</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">u</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">((</span><span class="n">u</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)),</span>
+        <span class="s2">"gan"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">u</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">u</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">u</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="n">name</span><span class="p">]())</span></div>
+
+
+
+<div class="viewcode-block" id="conjugate">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.systems.divergences.conjugate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">conjugate</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The Fenchel conjugate ``f*(t) = sup_u (t u - f(u))``, on its domain.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; float(conjugate(np.array([1.0]), "kl")[0])</span>
+<span class="sd">    1.0</span>
+<span class="sd">    """</span>
+    <span class="n">_check</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">table</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Array</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"kl"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"reverse_kl"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="o">-</span><span class="n">t</span><span class="p">),</span>
+        <span class="s2">"pearson"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">t</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">4</span> <span class="o">+</span> <span class="n">t</span><span class="p">,</span>
+        <span class="s2">"hellinger"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">t</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">t</span><span class="p">),</span>
+        <span class="s2">"jensen_shannon"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">t</span><span class="p">)),</span>
+        <span class="s2">"gan"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="n">t</span><span class="p">)),</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="n">name</span><span class="p">]())</span></div>
+
+
+
+<div class="viewcode-block" id="output_activation">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.systems.divergences.output_activation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">output_activation</span><span class="p">(</span><span class="n">v</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``g_f(v)``, mapping a network output into the domain of ``f*``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; bool(np.isclose(output_activation(np.array([0.0]), "gan")[0], -np.log(2)))</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">_check</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">table</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Array</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"kl"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">v</span><span class="p">,</span>
+        <span class="s2">"reverse_kl"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">v</span><span class="p">),</span>
+        <span class="s2">"pearson"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">v</span><span class="p">,</span>
+        <span class="s2">"hellinger"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">v</span><span class="p">),</span>
+        <span class="s2">"jensen_shannon"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">_LOG2</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">v</span><span class="p">)),</span>
+        <span class="s2">"gan"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">v</span><span class="p">),</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="n">name</span><span class="p">]())</span></div>
+
+
+
+<div class="viewcode-block" id="inverse_activation">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.systems.divergences.inverse_activation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">inverse_activation</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The inverse of :func:`output_activation`: the ``v`` with ``g_f(v) = t``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; float(inverse_activation(output_activation(np.array([0.7]), "hellinger"), "hellinger")[0])</span>
+<span class="sd">    0.7</span>
+<span class="sd">    """</span>
+    <span class="n">_check</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">table</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Array</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"kl"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">t</span><span class="p">,</span>
+        <span class="s2">"reverse_kl"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="o">-</span><span class="n">t</span><span class="p">),</span>
+        <span class="s2">"pearson"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">t</span><span class="p">,</span>
+        <span class="s2">"hellinger"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">t</span><span class="p">),</span>
+        <span class="s2">"jensen_shannon"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"gan"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="o">-</span><span class="n">t</span><span class="p">)),</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="n">name</span><span class="p">]())</span></div>
+
+
+
+<div class="viewcode-block" id="f_divergence">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.systems.divergences.f_divergence">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">f_divergence</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``D_f(P || Q) = sum_x q(x) f(p(x) / q(x))`` for strictly positive distributions.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; round(f_divergence([0.5, 0.5], [0.25, 0.75], "kl"), 6)</span>
+<span class="sd">    0.143841</span>
+<span class="sd">    """</span>
+    <span class="n">_check</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">p_arr</span><span class="p">,</span> <span class="n">q_arr</span> <span class="o">=</span> <span class="n">_distributions</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">q_arr</span> <span class="o">*</span> <span class="n">f_generator</span><span class="p">(</span><span class="n">p_arr</span> <span class="o">/</span> <span class="n">q_arr</span><span class="p">,</span> <span class="n">name</span><span class="p">)))</span></div>
+
+
+
+<div class="viewcode-block" id="variational_bound">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.systems.divergences.variational_bound">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">variational_bound</span><span class="p">(</span><span class="n">v_p</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">v_q</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``E_P[g_f(V)] - E_Q[f*(g_f(V))]`` as a differentiable scalar.</span>
+
+<span class="sd">    Each pair ``f*(g_f(v))`` is simplified to a stable expression, e.g. ``softplus(v)``</span>
+<span class="sd">    for the GAN row and ``exp(v) - 1`` for squared Hellinger.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    v_p, v_q : ~generativeaikit.neural.Tensor</span>
+<span class="sd">        Raw network outputs on samples of ``P`` and ``Q``.</span>
+<span class="sd">    name : str</span>
+<span class="sd">        One of :data:`F_DIVERGENCES`.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; from generativeaikit import neural as nn</span>
+<span class="sd">    &gt;&gt;&gt; zero = nn.Tensor(np.zeros(3))</span>
+<span class="sd">    &gt;&gt;&gt; round(variational_bound(zero, zero, "jensen_shannon").item(), 12)</span>
+<span class="sd">    0.0</span>
+<span class="sd">    """</span>
+    <span class="n">_check</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"kl"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">v_p</span><span class="p">)</span> <span class="o">-</span> <span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">v_q</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"reverse_kl"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="o">-</span><span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">v_p</span><span class="p">))</span> <span class="o">-</span> <span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">v_q</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"pearson"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">v_p</span><span class="p">)</span> <span class="o">-</span> <span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">v_q</span> <span class="o">*</span> <span class="n">v_q</span> <span class="o">*</span> <span class="mf">0.25</span> <span class="o">+</span> <span class="n">v_q</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"hellinger"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">nn</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">v_p</span><span class="p">))</span> <span class="o">-</span> <span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">v_q</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"jensen_shannon"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_LOG2</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">softplus</span><span class="p">(</span><span class="o">-</span><span class="n">v_p</span><span class="p">))</span> <span class="o">+</span> <span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">softplus</span><span class="p">(</span><span class="n">v_q</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="o">-</span><span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">softplus</span><span class="p">(</span><span class="o">-</span><span class="n">v_p</span><span class="p">))</span> <span class="o">-</span> <span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">softplus</span><span class="p">(</span><span class="n">v_q</span><span class="p">))</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_first</span><span class="p">(</span><span class="n">sample</span><span class="p">:</span> <span class="n">Sampler</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sample</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+
+<div class="viewcode-block" id="estimate_divergence">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.systems.divergences.estimate_divergence">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">estimate_divergence</span><span class="p">(</span>
+    <span class="n">sample_p</span><span class="p">:</span> <span class="n">Sampler</span><span class="p">,</span>
+    <span class="n">sample_q</span><span class="p">:</span> <span class="n">Sampler</span><span class="p">,</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">,</span>
+    <span class="n">batch</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span>
+    <span class="n">hidden</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">16</span><span class="p">,</span>
+    <span class="n">lr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-2</span><span class="p">,</span>
+    <span class="n">eval_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8192</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_SEED</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DivergenceEstimate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Train ``V`` to maximize :func:`variational_bound`, then evaluate it on fresh samples.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sample_p, sample_q : callable</span>
+<span class="sd">        ``sample(rng, n) -&gt; (n, d)`` draws from ``P`` and ``Q``.</span>
+<span class="sd">    name : str</span>
+<span class="sd">        One of :data:`F_DIVERGENCES`.</span>
+<span class="sd">    steps, batch : int</span>
+<span class="sd">        Adam steps and samples per distribution per step.</span>
+<span class="sd">    hidden : int</span>
+<span class="sd">        Width of the two tanh hidden layers.</span>
+<span class="sd">    lr : float</span>
+<span class="sd">        Adam learning rate.</span>
+<span class="sd">    eval_size : int</span>
+<span class="sd">        Fresh samples per distribution for the final estimate.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        Seed for initialization and sampling.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    DivergenceEstimate</span>
+<span class="sd">        A lower bound on ``D_f(P || Q)`` up to sampling error.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; same = lambda rng, n: rng.normal(size=(n, 1))</span>
+<span class="sd">    &gt;&gt;&gt; est = estimate_divergence(same, same, "pearson", steps=50)</span>
+<span class="sd">    &gt;&gt;&gt; bool(abs(est.estimate) &lt; 0.05)</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">_check</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">steps</span><span class="p">,</span> <span class="s2">"steps"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">V</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MLP</span><span class="p">([</span><span class="n">_first</span><span class="p">(</span><span class="n">sample_p</span><span class="p">),</span> <span class="n">hidden</span><span class="p">,</span> <span class="n">hidden</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"tanh"</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
+    <span class="n">opt</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">V</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">lr</span><span class="p">)</span>
+    <span class="n">history</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+        <span class="n">xp</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sample_p</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">batch</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="n">xq</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sample_q</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">batch</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="n">bound</span> <span class="o">=</span> <span class="n">variational_bound</span><span class="p">(</span><span class="n">V</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">V</span><span class="p">(</span><span class="n">xq</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">V</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+        <span class="p">(</span><span class="o">-</span><span class="n">bound</span><span class="p">)</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+        <span class="n">opt</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+        <span class="n">history</span><span class="p">[</span><span class="n">step</span><span class="p">]</span> <span class="o">=</span> <span class="n">bound</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+    <span class="n">eval_rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">nn</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+        <span class="n">xp</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sample_p</span><span class="p">(</span><span class="n">eval_rng</span><span class="p">,</span> <span class="n">eval_size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="n">xq</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sample_q</span><span class="p">(</span><span class="n">eval_rng</span><span class="p">,</span> <span class="n">eval_size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="n">estimate</span> <span class="o">=</span> <span class="n">variational_bound</span><span class="p">(</span><span class="n">V</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">V</span><span class="p">(</span><span class="n">xq</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">DivergenceEstimate</span><span class="p">(</span><span class="n">divergence</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">estimate</span><span class="o">=</span><span class="n">estimate</span><span class="p">,</span> <span class="n">history</span><span class="o">=</span><span class="n">history</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="wasserstein_1d">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.systems.divergences.wasserstein_1d">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">wasserstein_1d</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Exact ``W_1`` between two equal-size 1D samples: the mean gap of their order statistics.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; wasserstein_1d([0.0, 1.0, 2.0], [3.0, 1.0, 2.0])</span>
+<span class="sd">    1.0</span>
+<span class="sd">    """</span>
+    <span class="n">a_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">b_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">a_arr</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">b_arr</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"samples must have equal sizes"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">a_arr</span> <span class="o">-</span> <span class="n">b_arr</span><span class="p">)))</span></div>
+
+
+
+<div class="viewcode-block" id="parallel_lines">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.systems.divergences.parallel_lines">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parallel_lines</span><span class="p">(</span><span class="n">theta</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ParallelLines</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Distances between ``(0, U[0, 1])`` and ``(theta, U[0, 1])`` (Arjovsky et al. 2017, Ex. 1).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; r = parallel_lines([0.0, 0.3])</span>
+<span class="sd">    &gt;&gt;&gt; r.wasserstein.tolist(), r.jensen_shannon.round(4).tolist(), r.kl.tolist()</span>
+<span class="sd">    ([0.0, 0.3], [0.0, 0.6931], [0.0, inf])</span>
+<span class="sd">    """</span>
+    <span class="n">th</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">apart</span> <span class="o">=</span> <span class="n">th</span> <span class="o">!=</span> <span class="mi">0</span>
+    <span class="k">return</span> <span class="n">ParallelLines</span><span class="p">(</span>
+        <span class="n">theta</span><span class="o">=</span><span class="n">th</span><span class="p">,</span>
+        <span class="n">wasserstein</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">th</span><span class="p">),</span>
+        <span class="n">jensen_shannon</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">apart</span><span class="p">,</span> <span class="n">_LOG2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+        <span class="n">kl</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">apart</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+        <span class="n">total_variation</span><span class="o">=</span><span class="n">apart</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="estimate_wasserstein">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.systems.divergences.estimate_wasserstein">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">estimate_wasserstein</span><span class="p">(</span>
+    <span class="n">sample_p</span><span class="p">:</span> <span class="n">Sampler</span><span class="p">,</span>
+    <span class="n">sample_q</span><span class="p">:</span> <span class="n">Sampler</span><span class="p">,</span>
+    <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">,</span>
+    <span class="n">constraint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"gradient_penalty"</span><span class="p">,</span>
+    <span class="n">batch</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span>
+    <span class="n">hidden</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">16</span><span class="p">,</span>
+    <span class="n">lr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5e-3</span><span class="p">,</span>
+    <span class="n">penalty</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+    <span class="n">clip</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+    <span class="n">eval_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8192</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_SEED</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DivergenceEstimate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Train a Lipschitz critic for ``W_1(P, Q) = sup_f E_P f - E_Q f``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sample_p, sample_q : callable</span>
+<span class="sd">        ``sample(rng, n) -&gt; (n, d)`` draws.</span>
+<span class="sd">    steps, batch : int</span>
+<span class="sd">        Adam steps and samples per step.</span>
+<span class="sd">    constraint : {"gradient_penalty", "weight_clip"}</span>
+<span class="sd">        Gulrajani et al. (2017) with weight ``penalty``, or Arjovsky et al. (2017) with</span>
+<span class="sd">        weights clipped to ``[-clip, clip]``.</span>
+<span class="sd">    hidden : int</span>
+<span class="sd">        Width of the critic's two leaky-ReLU layers. Narrow critics can get stuck at a</span>
+<span class="sd">        negative slope: with a strong penalty, the slope has to pass through 0</span>
+<span class="sd">        (penalty ``penalty``) to change sign.</span>
+<span class="sd">    lr : float</span>
+<span class="sd">        Adam learning rate (betas ``(0.5, 0.9)``).</span>
+<span class="sd">    penalty, clip : float</span>
+<span class="sd">        Strength of each constraint.</span>
+<span class="sd">    eval_size : int</span>
+<span class="sd">        Fresh samples for the final estimate.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        Seed for initialization and sampling.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    DivergenceEstimate</span>
+<span class="sd">        ``divergence`` is ``"wasserstein"``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; p = lambda rng, n: rng.normal(1.0, 1.0, (n, 1))</span>
+<span class="sd">    &gt;&gt;&gt; q = lambda rng, n: rng.normal(0.0, 1.0, (n, 1))</span>
+<span class="sd">    &gt;&gt;&gt; bool(abs(estimate_wasserstein(p, q, steps=150).estimate - 1.0) &lt; 0.25)</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">constraint</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">CONSTRAINTS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"constraint must be one of </span><span class="si">{</span><span class="n">CONSTRAINTS</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">steps</span><span class="p">,</span> <span class="s2">"steps"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">Critic</span><span class="p">([</span><span class="n">_first</span><span class="p">(</span><span class="n">sample_p</span><span class="p">),</span> <span class="n">hidden</span><span class="p">,</span> <span class="n">hidden</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
+    <span class="n">opt</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">lr</span><span class="p">,</span> <span class="n">betas</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">))</span>
+    <span class="n">history</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+        <span class="n">xp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sample_p</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">batch</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">xq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sample_q</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">batch</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">gap</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">xp</span><span class="p">)))</span> <span class="o">-</span> <span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">xq</span><span class="p">)))</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="o">-</span><span class="n">gap</span>
+        <span class="k">if</span> <span class="n">constraint</span> <span class="o">==</span> <span class="s2">"gradient_penalty"</span><span class="p">:</span>
+            <span class="n">loss</span> <span class="o">=</span> <span class="n">loss</span> <span class="o">+</span> <span class="n">penalty</span> <span class="o">*</span> <span class="n">gradient_penalty</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">xp</span><span class="p">,</span> <span class="n">xq</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+        <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+        <span class="n">opt</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">constraint</span> <span class="o">==</span> <span class="s2">"weight_clip"</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">parameters</span><span class="p">():</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="o">-</span><span class="n">clip</span><span class="p">,</span> <span class="n">clip</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">history</span><span class="p">[</span><span class="n">step</span><span class="p">]</span> <span class="o">=</span> <span class="n">gap</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+    <span class="n">eval_rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">nn</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+        <span class="n">tp</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sample_p</span><span class="p">(</span><span class="n">eval_rng</span><span class="p">,</span> <span class="n">eval_size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="n">tq</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">sample_q</span><span class="p">(</span><span class="n">eval_rng</span><span class="p">,</span> <span class="n">eval_size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="n">estimate</span> <span class="o">=</span> <span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">tp</span><span class="p">))</span> <span class="o">-</span> <span class="n">nn</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">tq</span><span class="p">)))</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">DivergenceEstimate</span><span class="p">(</span><span class="n">divergence</span><span class="o">=</span><span class="s2">"wasserstein"</span><span class="p">,</span> <span class="n">estimate</span><span class="o">=</span><span class="n">estimate</span><span class="p">,</span> <span class="n">history</span><span class="o">=</span><span class="n">history</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

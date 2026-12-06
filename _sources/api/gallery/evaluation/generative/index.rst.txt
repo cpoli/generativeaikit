@@ -1,0 +1,106 @@
+
+
+.. _sphx_glr_api_gallery_evaluation_generative:
+
+Sample-quality metrics
+----------------------
+
+Inception Score, FID, precision/recall for distributions and MAUVE, computed
+on synthetic Gaussian-mixture features passed through a fixed random
+projection that stands in for an Inception network.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Salimans, Goodfellow, Zaremba, Cheung, Radford and Chen scored image generators with a pretrained Inception classifier: each sample should be classified confidently, and the samples together should cover many classes,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/generative/images/thumb/sphx_glr_plot_06_inception_score_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/generative/plot_06_inception_score`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inception Score (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Heusel, Ramsauer, Unterthiner, Nessler and Hochreiter compared real and generated samples through the statistics of their Inception features. Each set is summarised by a Gaussian, and FID is the Fréchet (2-Wasserstein) distance between the two Gaussians,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/generative/images/thumb/sphx_glr_plot_08_fid_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/generative/plot_08_fid`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fréchet Inception Distance (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sajjadi, Bachem, Lucic, Bousquet and Gelly observed that one number such as FID cannot separate two failures: samples that are unrealistic (low precision) and modes that are never generated (low recall). After quantizing reference and model features into k-means histograms P and Q, they trace a whole curve">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/generative/images/thumb/sphx_glr_plot_09_prd_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/generative/plot_09_prd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Precision and recall for distributions (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Pillutla, Swayamdipta, Zellers, Thickstun, Welleck, Choi and Harchaoui measured the gap between human text P and model text Q with the divergence frontier of the two quantized feature distributions. For the mixtures R_\lambda = \lambda P + (1 - \lambda) Q the frontier is">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/generative/images/thumb/sphx_glr_plot_13_mauve_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/generative/plot_13_mauve`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">MAUVE (2021)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/evaluation/generative/plot_06_inception_score
+   /api/gallery/evaluation/generative/plot_08_fid
+   /api/gallery/evaluation/generative/plot_09_prd
+   /api/gallery/evaluation/generative/plot_13_mauve
+

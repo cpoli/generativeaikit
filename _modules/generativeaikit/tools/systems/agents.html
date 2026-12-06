@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>generativeaikit.tools.systems.agents &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/generativeaikit/tools/systems/agents';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/_modules/generativeaikit/tools/systems/agents.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">generativeaikit.tools.systems.agents</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for generativeaikit.tools.systems.agents</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Agents with simulated tools: ReAct, Reflexion, multi-agent debate and generative agents.</span>
+
+<span class="sd">The policies here are *scripted*: each is a short, readable program that writes the</span>
+<span class="sd">thoughts and actions an LLM agent would, so the experiments isolate the structural idea</span>
+<span class="sd">of each paper (interleaving reasoning with tool calls, reflecting on failures, debating,</span>
+<span class="sd">remembering) from the language model's skill. Tools are the simulated ones of</span>
+<span class="sd">:mod:`generativeaikit.tools.systems.environments`; nothing a policy writes is executed (scope</span>
+<span class="sd">rule D3).</span>
+
+<span class="sd">References</span>
+<span class="sd">----------</span>
+<span class="sd">S. Yao et al., "ReAct: synergizing reasoning and acting in language models", *ICLR*, 2023</span>
+<span class="sd">(arXiv:2210.03629, 2022).</span>
+<span class="sd">N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan and S. Yao, "Reflexion: language agents</span>
+<span class="sd">with verbal reinforcement learning", *NeurIPS*, 2023 (arXiv:2303.11366).</span>
+<span class="sd">Y. Du, S. Li, A. Torralba, J. B. Tenenbaum and I. Mordatch, "Improving factuality and</span>
+<span class="sd">reasoning in language models through multiagent debate", *ICML*, 2024 (arXiv:2305.14325,</span>
+<span class="sd">2023).</span>
+<span class="sd">J. S. Park, J. C. O'Brien, C. J. Cai, M. R. Morris, P. Liang and M. S. Bernstein,</span>
+<span class="sd">"Generative agents: interactive simulacra of human behavior", *UIST*, 2023</span>
+<span class="sd">(arXiv:2304.03442).</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="w"> </span><span class="kn">import</span> <span class="n">_validation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.tools.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CompanyQuestion</span><span class="p">,</span>
+    <span class="n">DebateResult</span><span class="p">,</span>
+    <span class="n">DiffusionResult</span><span class="p">,</span>
+    <span class="n">FloatArray</span><span class="p">,</span>
+    <span class="n">MemoryRecord</span><span class="p">,</span>
+    <span class="n">ReflexionResult</span><span class="p">,</span>
+    <span class="n">Step</span><span class="p">,</span>
+    <span class="n">Trajectory</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.tools.systems.environments</span><span class="w"> </span><span class="kn">import</span> <span class="n">Company</span><span class="p">,</span> <span class="n">GridWorld</span><span class="p">,</span> <span class="n">ToolBox</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.tools.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_rng</span><span class="p">,</span> <span class="n">hash_embed</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"MemoryStream"</span><span class="p">,</span>
+    <span class="s2">"ParametricMemory"</span><span class="p">,</span>
+    <span class="s2">"act_only"</span><span class="p">,</span>
+    <span class="s2">"chain_of_thought"</span><span class="p">,</span>
+    <span class="s2">"company_questions"</span><span class="p">,</span>
+    <span class="s2">"debate"</span><span class="p">,</span>
+    <span class="s2">"random_maze"</span><span class="p">,</span>
+    <span class="s2">"react"</span><span class="p">,</span>
+    <span class="s2">"react_then_cot"</span><span class="p">,</span>
+    <span class="s2">"reflexion"</span><span class="p">,</span>
+    <span class="s2">"village"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="c1"># --------------------------------------------------------------------------- ReAct</span>
+
+
+<div class="viewcode-block" id="company_questions">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.company_questions">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">company_questions</span><span class="p">(</span>
+    <span class="n">company</span><span class="p">:</span> <span class="n">Company</span><span class="p">,</span>
+    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">lowercase</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">CompanyQuestion</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""``n`` questions "How much do X and their manager earn together?".</span>
+
+<span class="sd">    A fraction ``lowercase`` of them writes ``X`` in lower case, which the case-sensitive</span>
+<span class="sd">    tools do not find as written.</span>
+
+<span class="sd">    &gt;&gt;&gt; from generativeaikit.tools import random_company</span>
+<span class="sd">    &gt;&gt;&gt; qs = company_questions(random_company(6, seed=0), 3, lowercase=0.0, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; len(qs), qs[0].text.startswith("How much do ")</span>
+<span class="sd">    (3, True)</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">probability</span><span class="p">(</span><span class="n">lowercase</span><span class="p">,</span> <span class="s2">"lowercase"</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">as_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">company</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">company</span><span class="o">.</span><span class="n">names</span><span class="p">)))]</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">company</span><span class="o">.</span><span class="n">salary</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">+</span> <span class="n">company</span><span class="o">.</span><span class="n">salary</span><span class="p">[</span><span class="n">company</span><span class="o">.</span><span class="n">manager</span><span class="p">[</span><span class="n">x</span><span class="p">]]</span>
+        <span class="n">subject</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">lowercase</span> <span class="k">else</span> <span class="n">x</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"How much do </span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2"> and their manager earn together?"</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">CompanyQuestion</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">subject</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">total</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">out</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ParametricMemory">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.ParametricMemory">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ParametricMemory</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""What a model "knows" without tools: each fact is right with probability ``p_know``.</span>
+
+<span class="sd">    Unknown facts are hallucinated: a wrong manager, or a salary off by 1-30. Names are</span>
+<span class="sd">    matched case-insensitively, as a language model would.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    company : Company</span>
+<span class="sd">        The facts to remember.</span>
+<span class="sd">    p_know : float</span>
+<span class="sd">        Probability that each fact is remembered correctly.</span>
+<span class="sd">    seed : int or numpy.random.Generator</span>
+<span class="sd">        Which facts are hallucinated, and how.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from generativeaikit.tools import random_company</span>
+<span class="sd">    &gt;&gt;&gt; c = random_company(6, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; m = ParametricMemory(c, p_know=1.0)</span>
+<span class="sd">    &gt;&gt;&gt; x = c.names[1]</span>
+<span class="sd">    &gt;&gt;&gt; m.manager(x.lower()) == c.manager[x], m.salary(x) == c.salary[x]</span>
+<span class="sd">    (True, True)</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">company</span><span class="p">:</span> <span class="n">Company</span><span class="p">,</span> <span class="n">p_know</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_validation</span><span class="o">.</span><span class="n">probability</span><span class="p">(</span><span class="n">p_know</span><span class="p">,</span> <span class="s2">"p_know"</span><span class="p">)</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">as_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_manager</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">boss</span> <span class="ow">in</span> <span class="n">company</span><span class="o">.</span><span class="n">manager</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">others</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">company</span><span class="o">.</span><span class="n">names</span> <span class="k">if</span> <span class="n">n</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">boss</span><span class="p">)]</span>
+            <span class="n">known</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">p_know</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_manager</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">boss</span> <span class="k">if</span> <span class="n">known</span> <span class="k">else</span> <span class="n">others</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">others</span><span class="p">)))]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_salary</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">pay</span> <span class="ow">in</span> <span class="n">company</span><span class="o">.</span><span class="n">salary</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">known</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">p_know</span>
+            <span class="n">off</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">31</span><span class="p">))</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_salary</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">pay</span> <span class="k">if</span> <span class="n">known</span> <span class="k">else</span> <span class="n">pay</span> <span class="o">+</span> <span class="n">off</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_ceo</span> <span class="o">=</span> <span class="n">company</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+<div class="viewcode-block" id="ParametricMemory.manager">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.ParametricMemory.manager">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">manager</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The remembered manager of ``name`` (the CEO for anyone unknown)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_manager</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">title</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ceo</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ParametricMemory.salary">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.ParametricMemory.salary">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">salary</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The remembered salary of ``name`` (0 for anyone unknown)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_salary</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">title</span><span class="p">(),</span> <span class="mi">0</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_OutOfSteps</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Episode</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">question</span><span class="p">:</span> <span class="n">CompanyQuestion</span><span class="p">,</span> <span class="n">tools</span><span class="p">:</span> <span class="n">ToolBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">max_steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">max_steps</span><span class="p">,</span> <span class="s2">"max_steps"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">question</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tools</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_steps</span> <span class="o">=</span> <span class="n">question</span><span class="p">,</span> <span class="n">tools</span><span class="p">,</span> <span class="n">max_steps</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Step</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">act</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">thought</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">action</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">steps</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_steps</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_OutOfSteps</span>
+        <span class="n">obs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tools</span><span class="p">(</span><span class="n">action</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">tools</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Step</span><span class="p">(</span><span class="n">thought</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">obs</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">obs</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">finish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">thought</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">answer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Trajectory</span><span class="p">:</span>
+        <span class="n">shown</span> <span class="o">=</span> <span class="s2">"unknown"</span> <span class="k">if</span> <span class="n">answer</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">answer</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Step</span><span class="p">(</span><span class="n">thought</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Finish[</span><span class="si">{</span><span class="n">shown</span><span class="si">}</span><span class="s2">]"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="p">(</span><span class="n">answer</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">result</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">answer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Trajectory</span><span class="p">:</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="n">answer</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">question</span><span class="o">.</span><span class="n">answer</span>
+        <span class="k">return</span> <span class="n">Trajectory</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">question</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">steps</span><span class="p">),</span> <span class="n">answer</span><span class="p">,</span> <span class="n">ok</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_salary_query</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Salary[SELECT salary WHERE name = </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">]"</span>
+
+
+<div class="viewcode-block" id="react">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.react">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">react</span><span class="p">(</span><span class="n">question</span><span class="p">:</span> <span class="n">CompanyQuestion</span><span class="p">,</span> <span class="n">tools</span><span class="p">:</span> <span class="n">ToolBox</span><span class="p">,</span> <span class="n">max_steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Trajectory</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Interleave a thought before every tool call, and use it to recover from errors.</span>
+
+<span class="sd">    On ``not found`` the thought notes that names are capitalised and retries; on a</span>
+<span class="sd">    missing salary it gives up honestly (``answer=None``) rather than guess.</span>
+
+<span class="sd">    &gt;&gt;&gt; from generativeaikit.tools import random_company</span>
+<span class="sd">    &gt;&gt;&gt; c = random_company(6, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; q = company_questions(c, 1, lowercase=1.0, seed=0)[0]</span>
+<span class="sd">    &gt;&gt;&gt; t = react(q, c.tools())</span>
+<span class="sd">    &gt;&gt;&gt; t.success, len(t.steps)</span>
+<span class="sd">    (True, 6)</span>
+<span class="sd">    """</span>
+    <span class="n">ep</span> <span class="o">=</span> <span class="n">_Episode</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">tools</span><span class="p">,</span> <span class="n">max_steps</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">question</span><span class="o">.</span><span class="n">subject</span>
+        <span class="n">boss</span> <span class="o">=</span> <span class="n">ep</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="sa">f</span><span class="s2">"I need to find who manages </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Manager[</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">boss</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"not found"</span><span class="p">):</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
+            <span class="n">thought</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Not found; names are capitalised, so I will try </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">."</span>
+            <span class="n">boss</span> <span class="o">=</span> <span class="n">ep</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="n">thought</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Manager[</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">boss</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"not found"</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">ep</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> is not in the company records."</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">pays</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">who</span> <span class="ow">in</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">boss</span><span class="p">):</span>
+            <span class="n">obs</span> <span class="o">=</span> <span class="n">ep</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Now I need what </span><span class="si">{</span><span class="n">who</span><span class="si">}</span><span class="s2"> earns."</span><span class="p">,</span> <span class="n">_salary_query</span><span class="p">(</span><span class="n">who</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">obs</span> <span class="o">==</span> <span class="s2">"no rows"</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">ep</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The table has no salary for </span><span class="si">{</span><span class="n">who</span><span class="si">}</span><span class="s2">; I cannot answer."</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">pays</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">obs</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">ep</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Add </span><span class="si">{</span><span class="n">pays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">pays</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Calculator[</span><span class="si">{</span><span class="n">pays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> + </span><span class="si">{</span><span class="n">pays</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ep</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span><span class="sa">f</span><span class="s2">"So together they earn </span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">_OutOfSteps</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ep</span><span class="o">.</span><span class="n">result</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="act_only">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.act_only">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">act_only</span><span class="p">(</span><span class="n">question</span><span class="p">:</span> <span class="n">CompanyQuestion</span><span class="p">,</span> <span class="n">tools</span><span class="p">:</span> <span class="n">ToolBox</span><span class="p">,</span> <span class="n">max_steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Trajectory</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The same tool calls with no thoughts, so an error observation is never reasoned</span>
+<span class="sd">    about: the policy repeats the failing action until its budget runs out.</span>
+
+<span class="sd">    &gt;&gt;&gt; from generativeaikit.tools import random_company</span>
+<span class="sd">    &gt;&gt;&gt; c = random_company(6, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; q = company_questions(c, 1, lowercase=1.0, seed=0)[0]</span>
+<span class="sd">    &gt;&gt;&gt; t = act_only(q, c.tools(), max_steps=4)</span>
+<span class="sd">    &gt;&gt;&gt; t.answer is None, {s.action for s in t.steps} == {f"Manager[{q.subject}]"}</span>
+<span class="sd">    (True, True)</span>
+<span class="sd">    """</span>
+    <span class="n">ep</span> <span class="o">=</span> <span class="n">_Episode</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">tools</span><span class="p">,</span> <span class="n">max_steps</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">boss</span> <span class="o">=</span> <span class="n">ep</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Manager[</span><span class="si">{</span><span class="n">question</span><span class="o">.</span><span class="n">subject</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+        <span class="k">while</span> <span class="n">boss</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"not found"</span><span class="p">):</span>
+            <span class="n">boss</span> <span class="o">=</span> <span class="n">ep</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Manager[</span><span class="si">{</span><span class="n">question</span><span class="o">.</span><span class="n">subject</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+        <span class="n">pays</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">who</span> <span class="ow">in</span> <span class="p">(</span><span class="n">question</span><span class="o">.</span><span class="n">subject</span><span class="p">,</span> <span class="n">boss</span><span class="p">):</span>
+            <span class="n">obs</span> <span class="o">=</span> <span class="n">ep</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">_salary_query</span><span class="p">(</span><span class="n">who</span><span class="p">))</span>
+            <span class="k">while</span> <span class="n">obs</span> <span class="o">==</span> <span class="s2">"no rows"</span><span class="p">:</span>
+                <span class="n">obs</span> <span class="o">=</span> <span class="n">ep</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">_salary_query</span><span class="p">(</span><span class="n">who</span><span class="p">))</span>
+            <span class="n">pays</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">obs</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">ep</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Calculator[</span><span class="si">{</span><span class="n">pays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> + </span><span class="si">{</span><span class="n">pays</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ep</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">_OutOfSteps</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ep</span><span class="o">.</span><span class="n">result</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="chain_of_thought">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.chain_of_thought">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">chain_of_thought</span><span class="p">(</span><span class="n">question</span><span class="p">:</span> <span class="n">CompanyQuestion</span><span class="p">,</span> <span class="n">memory</span><span class="p">:</span> <span class="n">ParametricMemory</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Trajectory</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Reason from parametric memory alone: no tools, so no grounding against them.</span>
+
+<span class="sd">    &gt;&gt;&gt; from generativeaikit.tools import random_company</span>
+<span class="sd">    &gt;&gt;&gt; c = random_company(6, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; q = company_questions(c, 1, seed=0)[0]</span>
+<span class="sd">    &gt;&gt;&gt; chain_of_thought(q, ParametricMemory(c, p_know=1.0)).success</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">ep</span> <span class="o">=</span> <span class="n">_Episode</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">question</span><span class="o">.</span><span class="n">subject</span>
+    <span class="n">boss</span> <span class="o">=</span> <span class="n">memory</span><span class="o">.</span><span class="n">manager</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">memory</span><span class="o">.</span><span class="n">salary</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">memory</span><span class="o">.</span><span class="n">salary</span><span class="p">(</span><span class="n">boss</span><span class="p">)</span>
+    <span class="n">thought</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2"> reports to </span><span class="si">{</span><span class="n">boss</span><span class="si">}</span><span class="s2">; </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2"> earns </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">boss</span><span class="si">}</span><span class="s2"> earns </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">, so </span><span class="si">{</span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="si">}</span><span class="s2">."</span>
+    <span class="k">return</span> <span class="n">ep</span><span class="o">.</span><span class="n">finish</span><span class="p">(</span><span class="n">thought</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="react_then_cot">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.react_then_cot">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">react_then_cot</span><span class="p">(</span>
+    <span class="n">question</span><span class="p">:</span> <span class="n">CompanyQuestion</span><span class="p">,</span> <span class="n">tools</span><span class="p">:</span> <span class="n">ToolBox</span><span class="p">,</span> <span class="n">memory</span><span class="p">:</span> <span class="n">ParametricMemory</span><span class="p">,</span> <span class="n">max_steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Trajectory</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""ReAct, backing off to chain of thought when it ends without an answer.</span>
+
+<span class="sd">    The ReAct paper's best prompting combination: tools where they work, internal</span>
+<span class="sd">    knowledge where they do not.</span>
+
+<span class="sd">    &gt;&gt;&gt; from generativeaikit.tools import random_company</span>
+<span class="sd">    &gt;&gt;&gt; c = random_company(6, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; q = company_questions(c, 1, lowercase=0.0, seed=0)[0]</span>
+<span class="sd">    &gt;&gt;&gt; tools = c.tools(missing=frozenset(c.names))</span>
+<span class="sd">    &gt;&gt;&gt; react_then_cot(q, tools, ParametricMemory(c, p_know=1.0)).success</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">react</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">tools</span><span class="p">,</span> <span class="n">max_steps</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">answer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">t</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">chain_of_thought</span><span class="p">(</span><span class="n">question</span><span class="p">,</span> <span class="n">memory</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Trajectory</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">question</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">steps</span> <span class="o">+</span> <span class="n">c</span><span class="o">.</span><span class="n">steps</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">answer</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">success</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------------- Reflexion</span>
+
+
+<div class="viewcode-block" id="random_maze">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.random_maze">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">random_maze</span><span class="p">(</span>
+    <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span> <span class="n">wall_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GridWorld</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A solvable maze from ``(0, 0)`` to the opposite corner with random walls.</span>
+
+<span class="sd">    &gt;&gt;&gt; g = random_maze(5, 0.3, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; g.start, g.goal, g.start in g.walls</span>
+<span class="sd">    ((0, 0), (4, 4), False)</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">probability</span><span class="p">(</span><span class="n">wall_fraction</span><span class="p">,</span> <span class="s2">"wall_fraction"</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">as_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">start</span><span class="p">,</span> <span class="n">goal</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">cells</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">wall_fraction</span>
+        <span class="n">walls</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">((</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="k">if</span> <span class="n">cells</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">])</span> <span class="o">-</span> <span class="p">{</span>
+            <span class="n">start</span><span class="p">,</span>
+            <span class="n">goal</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">GridWorld</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">walls</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">goal</span><span class="p">)</span>
+        <span class="n">seen</span><span class="p">,</span> <span class="n">todo</span> <span class="o">=</span> <span class="p">{</span><span class="n">start</span><span class="p">},</span> <span class="n">deque</span><span class="p">([</span><span class="n">start</span><span class="p">])</span>
+        <span class="k">while</span> <span class="n">todo</span><span class="p">:</span>
+            <span class="n">cell</span> <span class="o">=</span> <span class="n">todo</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">GridWorld</span><span class="o">.</span><span class="n">MOVES</span><span class="p">:</span>
+                <span class="n">nxt</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">neighbour</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">nxt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">nxt</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+                    <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">nxt</span><span class="p">)</span>
+                    <span class="n">todo</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nxt</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">goal</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">g</span></div>
+
+
+
+<span class="n">_BACK</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"up"</span><span class="p">:</span> <span class="s2">"down"</span><span class="p">,</span> <span class="s2">"down"</span><span class="p">:</span> <span class="s2">"up"</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">:</span> <span class="s2">"right"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">:</span> <span class="s2">"left"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_maze_trial</span><span class="p">(</span>
+    <span class="n">env</span><span class="p">:</span> <span class="n">GridWorld</span><span class="p">,</span>
+    <span class="n">avoid</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]],</span>
+    <span class="n">max_steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">epsilon</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]]:</span>
+<span class="w">    </span><span class="sd">"""Depth-first search by tool calls, greedy towards the goal; returns the dead ends."""</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+    <span class="n">path</span><span class="p">,</span> <span class="n">closed</span> <span class="o">=</span> <span class="p">[</span><span class="n">env</span><span class="o">.</span><span class="n">start</span><span class="p">],</span> <span class="p">{</span><span class="n">env</span><span class="o">.</span><span class="n">start</span><span class="p">}</span> <span class="o">|</span> <span class="n">avoid</span>
+    <span class="n">dead</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">tried</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_steps</span><span class="p">):</span>
+        <span class="n">cell</span> <span class="o">=</span> <span class="n">path</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="p">(</span><span class="n">dr</span><span class="p">,</span> <span class="n">dc</span><span class="p">)</span> <span class="ow">in</span> <span class="n">GridWorld</span><span class="o">.</span><span class="n">MOVES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">r</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">cell</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">dr</span><span class="p">,</span> <span class="n">cell</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">dc</span>
+            <span class="k">if</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">tried</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span> <span class="ow">or</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="ow">in</span> <span class="n">closed</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">r</span> <span class="o">&lt;</span> <span class="n">env</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">c</span> <span class="o">&lt;</span> <span class="n">env</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+                <span class="n">gap</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">goal</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">r</span><span class="p">)</span> <span class="o">+</span> <span class="nb">abs</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">goal</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span>
+                <span class="n">options</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">gap</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">)))</span>
+        <span class="k">if</span> <span class="n">options</span><span class="p">:</span>
+            <span class="n">options</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+            <span class="n">pick</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">options</span><span class="p">)))</span> <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">epsilon</span> <span class="k">else</span> <span class="mi">0</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="n">options</span><span class="p">[</span><span class="n">pick</span><span class="p">]</span>
+            <span class="n">tried</span><span class="p">[</span><span class="n">cell</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+            <span class="n">obs</span> <span class="o">=</span> <span class="n">env</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+            <span class="n">closed</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">obs</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"goal"</span><span class="p">):</span>
+                <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="n">dead</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">obs</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"blocked"</span><span class="p">):</span>
+                <span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">dead</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+            <span class="n">prev</span> <span class="o">=</span> <span class="n">path</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">move</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">GridWorld</span><span class="o">.</span><span class="n">MOVES</span> <span class="k">if</span> <span class="n">env</span><span class="o">.</span><span class="n">neighbour</span><span class="p">(</span><span class="n">prev</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="o">==</span> <span class="n">cell</span><span class="p">)</span>
+            <span class="n">env</span><span class="p">(</span><span class="n">_BACK</span><span class="p">[</span><span class="n">move</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">break</span>
+    <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="n">dead</span>
+
+
+<div class="viewcode-block" id="reflexion">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.reflexion">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reflexion</span><span class="p">(</span>
+    <span class="n">mazes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">GridWorld</span><span class="p">],</span>
+    <span class="n">trials</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span>
+    <span class="n">max_steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
+    <span class="n">memory</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">epsilon</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ReflexionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Retry each maze, carrying verbal reflections on past failures between trials.</span>
+
+<span class="sd">    After a failed trial the agent writes "dead ends at ..." listing the cells it had to</span>
+<span class="sd">    back out of; the next trial avoids every cell named in the last ``memory``</span>
+<span class="sd">    reflections. ``memory=0`` is the retry-only baseline (the policy is still stochastic,</span>
+<span class="sd">    so retries alone sometimes succeed).</span>
+
+<span class="sd">    &gt;&gt;&gt; mazes = [random_maze(5, 0.3, seed=s) for s in range(3)]</span>
+<span class="sd">    &gt;&gt;&gt; r = reflexion(mazes, trials=3, max_steps=40)</span>
+<span class="sd">    &gt;&gt;&gt; r.success.shape, len(r.reflections)</span>
+<span class="sd">    ((3, 3), 3)</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">trials</span><span class="p">,</span> <span class="s2">"trials"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">memory</span><span class="p">,</span> <span class="s2">"memory"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">probability</span><span class="p">(</span><span class="n">epsilon</span><span class="p">,</span> <span class="s2">"epsilon"</span><span class="p">)</span>
+    <span class="n">streams</span> <span class="o">=</span> <span class="n">as_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">31</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">mazes</span><span class="p">))</span>
+    <span class="n">success</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">mazes</span><span class="p">),</span> <span class="n">trials</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">texts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">env</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mazes</span><span class="p">):</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">streams</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
+        <span class="n">notes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">written</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">trials</span><span class="p">):</span>
+            <span class="n">avoid</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="o">*</span><span class="n">notes</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span> <span class="o">-</span> <span class="n">memory</span> <span class="p">:])</span> <span class="k">if</span> <span class="n">memory</span> <span class="k">else</span> <span class="nb">set</span><span class="p">()</span>
+            <span class="n">ok</span><span class="p">,</span> <span class="n">dead</span> <span class="o">=</span> <span class="n">_maze_trial</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">avoid</span><span class="p">,</span> <span class="n">max_steps</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+            <span class="n">success</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">ok</span>
+            <span class="k">if</span> <span class="n">ok</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dead</span><span class="p">)</span>
+            <span class="n">written</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Trial </span><span class="si">{</span><span class="n">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> failed; dead ends at </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">dead</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="n">success</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">t</span><span class="p">:]</span> <span class="o">=</span> <span class="n">success</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span>
+        <span class="n">texts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">written</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">ReflexionResult</span><span class="p">(</span><span class="n">success</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">texts</span><span class="p">))</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------------- debate</span>
+
+
+<div class="viewcode-block" id="debate">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.debate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">debate</span><span class="p">(</span>
+    <span class="n">agents</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">questions</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span>
+    <span class="n">rounds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="n">p_correct</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.6</span><span class="p">,</span>
+    <span class="n">options</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+    <span class="n">verify</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">correlation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DebateResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Simulated multi-agent debate on multiple-choice questions.</span>
+
+<span class="sd">    Round 0: each agent is right with ``p_correct``; a wrong agent picks the question's</span>
+<span class="sd">    shared "trap" answer with probability ``correlation``, else a random wrong one. Each</span>
+<span class="sd">    later round, an agent who reads a correct answer (a peer's or its own) recognises it</span>
+<span class="sd">    with probability ``verify`` (a correct argument is checkable); otherwise it moves to</span>
+<span class="sd">    the plurality, keeping its own answer on a tie.</span>
+
+<span class="sd">    &gt;&gt;&gt; r = debate(3, 100, 2, p_correct=1.0)</span>
+<span class="sd">    &gt;&gt;&gt; r.accuracy.tolist()</span>
+<span class="sd">    [1.0, 1.0, 1.0]</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">((</span><span class="n">agents</span><span class="p">,</span> <span class="s2">"agents"</span><span class="p">),</span> <span class="p">(</span><span class="n">questions</span><span class="p">,</span> <span class="s2">"questions"</span><span class="p">),</span> <span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="s2">"options"</span><span class="p">)):</span>
+        <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">2</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"options"</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">rounds</span><span class="p">,</span> <span class="s2">"rounds"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">pv</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">((</span><span class="n">p_correct</span><span class="p">,</span> <span class="s2">"p_correct"</span><span class="p">),</span> <span class="p">(</span><span class="n">verify</span><span class="p">,</span> <span class="s2">"verify"</span><span class="p">),</span> <span class="p">(</span><span class="n">correlation</span><span class="p">,</span> <span class="s2">"correlation"</span><span class="p">)):</span>
+        <span class="n">_validation</span><span class="o">.</span><span class="n">probability</span><span class="p">(</span><span class="n">pv</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">as_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">truth</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">questions</span><span class="p">)</span>
+    <span class="n">trap</span> <span class="o">=</span> <span class="p">(</span><span class="n">truth</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">questions</span><span class="p">))</span> <span class="o">%</span> <span class="n">options</span>
+    <span class="n">rand_wrong</span> <span class="o">=</span> <span class="p">(</span><span class="n">truth</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">agents</span><span class="p">,</span> <span class="n">questions</span><span class="p">)))</span> <span class="o">%</span> <span class="n">options</span>
+    <span class="n">use_trap</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">agents</span><span class="p">,</span> <span class="n">questions</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">correlation</span>
+    <span class="n">wrong</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">use_trap</span><span class="p">,</span> <span class="n">trap</span><span class="p">,</span> <span class="n">rand_wrong</span><span class="p">)</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">agents</span><span class="p">,</span> <span class="n">questions</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">p_correct</span><span class="p">,</span> <span class="n">truth</span><span class="p">,</span> <span class="n">wrong</span><span class="p">)</span>
+    <span class="n">history</span> <span class="o">=</span> <span class="p">[</span><span class="n">first</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">rounds</span><span class="p">):</span>
+        <span class="n">cur</span> <span class="o">=</span> <span class="n">history</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">nxt</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">checks</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">agents</span><span class="p">,</span> <span class="n">questions</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">verify</span>
+        <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">questions</span><span class="p">):</span>
+            <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">cur</span><span class="p">[:,</span> <span class="n">q</span><span class="p">],</span> <span class="n">minlength</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
+            <span class="n">top</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">counts</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">counts</span><span class="p">))</span>
+            <span class="n">seen_right</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">cur</span><span class="p">[:,</span> <span class="n">q</span><span class="p">]</span> <span class="o">==</span> <span class="n">truth</span><span class="p">[</span><span class="n">q</span><span class="p">]))</span>
+            <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">agents</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">checks</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">q</span><span class="p">]</span> <span class="ow">and</span> <span class="n">seen_right</span><span class="p">:</span>
+                    <span class="n">nxt</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">q</span><span class="p">]</span> <span class="o">=</span> <span class="n">truth</span><span class="p">[</span><span class="n">q</span><span class="p">]</span>
+                <span class="k">elif</span> <span class="n">cur</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">q</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">top</span><span class="p">:</span>
+                    <span class="n">nxt</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">q</span><span class="p">]</span> <span class="o">=</span> <span class="n">top</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nxt</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">DebateResult</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">history</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="n">truth</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">))</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------------- memory</span>
+
+
+<div class="viewcode-block" id="MemoryStream">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.MemoryStream">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MemoryStream</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A generative agent's memory: records scored by recency, importance and relevance.</span>
+
+<span class="sd">    ``score = a * recency + b * importance + c * relevance``, each min-max normalised over</span>
+<span class="sd">    the stream; recency is ``decay ** (now - time)``, relevance the cosine of hashed</span>
+<span class="sd">    bag-of-words vectors (standing in for the paper's text embeddings). When the</span>
+<span class="sd">    importance of new records adds up past ``reflect_threshold``, a *reflection* is</span>
+<span class="sd">    written from the three most important of them; a template stands in for the LLM's</span>
+<span class="sd">    summary.</span>
+
+<span class="sd">    &gt;&gt;&gt; s = MemoryStream()</span>
+<span class="sd">    &gt;&gt;&gt; s.add(0, "the bakery opens at nine", 2)</span>
+<span class="sd">    &gt;&gt;&gt; s.add(5, "a fire broke out at the mill", 9)</span>
+<span class="sd">    &gt;&gt;&gt; s.add(6, "ate an apple", 1)</span>
+<span class="sd">    &gt;&gt;&gt; [r.text for r in s.retrieve("when does the bakery open", now=6, k=1)]</span>
+<span class="sd">    ['a fire broke out at the mill']</span>
+<span class="sd">    &gt;&gt;&gt; s.weights = (0.0, 0.0, 1.0)  # relevance only</span>
+<span class="sd">    &gt;&gt;&gt; [r.text for r in s.retrieve("when does the bakery open", now=6, k=1)]</span>
+<span class="sd">    ['the bakery opens at nine']</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">decay</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.995</span><span class="p">,</span>
+        <span class="n">weights</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+        <span class="n">reflect_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">dim</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_validation</span><span class="o">.</span><span class="n">probability</span><span class="p">(</span><span class="n">decay</span><span class="p">,</span> <span class="s2">"decay"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">decay</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">=</span> <span class="n">decay</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">dim</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reflect_threshold</span> <span class="o">=</span> <span class="n">reflect_threshold</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">MemoryRecord</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_vectors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_pending</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">MemoryRecord</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">)</span>
+
+<div class="viewcode-block" id="MemoryStream.add">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.MemoryStream.add">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">importance</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"observation"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Append a record, reflecting first if the importance threshold is passed."""</span>
+        <span class="n">rec</span> <span class="o">=</span> <span class="n">MemoryRecord</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">importance</span><span class="p">),</span> <span class="n">kind</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rec</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_vectors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">hash_embed</span><span class="p">([</span><span class="n">text</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">!=</span> <span class="s2">"observation"</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">reflect_threshold</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_pending</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rec</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">importance</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pending</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reflect_threshold</span><span class="p">:</span>
+            <span class="n">top</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_pending</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="o">-</span><span class="n">r</span><span class="o">.</span><span class="n">importance</span><span class="p">)[:</span><span class="mi">3</span><span class="p">]</span>
+            <span class="n">summary</span> <span class="o">=</span> <span class="s2">"reflection: "</span> <span class="o">+</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">text</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">top</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pending</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">summary</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">r</span><span class="o">.</span><span class="n">importance</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">top</span><span class="p">])),</span> <span class="s2">"reflection"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MemoryStream.scores">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.MemoryStream.scores">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">scores</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The retrieval score of every record for ``query`` at time ``now``."""</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">unit</span><span class="p">(</span><span class="n">v</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+            <span class="n">span</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+            <span class="n">out</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="p">(</span><span class="n">v</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="o">/</span> <span class="n">span</span> <span class="k">if</span> <span class="n">span</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">out</span>
+
+        <span class="n">times</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="o">.</span><span class="n">time</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">imp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span><span class="o">.</span><span class="n">importance</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">])</span>
+        <span class="n">rel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vectors</span><span class="p">)</span> <span class="o">@</span> <span class="n">hash_embed</span><span class="p">([</span><span class="n">query</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">weights</span>
+        <span class="n">out</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">unit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">decay</span> <span class="o">**</span> <span class="p">(</span><span class="n">now</span> <span class="o">-</span> <span class="n">times</span><span class="p">))</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">unit</span><span class="p">(</span><span class="n">imp</span><span class="p">)</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">unit</span><span class="p">(</span><span class="n">rel</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">out</span></div>
+
+
+<div class="viewcode-block" id="MemoryStream.retrieve">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.MemoryStream.retrieve">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">retrieve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">MemoryRecord</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The ``k`` best-scoring records, best first (ties: most recent)."""</span>
+        <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[]</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scores</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="o">-</span><span class="n">i</span><span class="p">))[:</span><span class="n">k</span><span class="p">]</span>
+        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">records</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">order</span><span class="p">]</span></div>
+</div>
+
+
+
+<span class="n">_FILLER</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"a cat"</span><span class="p">,</span> <span class="s2">"the rain"</span><span class="p">,</span> <span class="s2">"a cart"</span><span class="p">,</span> <span class="s2">"the baker"</span><span class="p">,</span> <span class="s2">"some birds"</span><span class="p">,</span> <span class="s2">"the river"</span><span class="p">,</span> <span class="s2">"a fox"</span><span class="p">)</span>
+<span class="n">_NEWS</span> <span class="o">=</span> <span class="s2">"there is a party event at the cafe this week and everyone is invited"</span>
+<span class="n">_QUERY</span> <span class="o">=</span> <span class="s2">"is there any event this week"</span>
+
+
+<div class="viewcode-block" id="village">
+<a class="viewcode-back" href="../../../../api/tools.html#generativeaikit.tools.systems.agents.village">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">village</span><span class="p">(</span>
+    <span class="n">agents</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span>
+    <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
+    <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DiffusionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Information diffusion among generative agents, after Park et al.'s party.</span>
+
+<span class="sd">    At time 0, agent 0 learns of a party (importance 8). Every step each agent observes</span>
+<span class="sd">    some low-importance filler, then agents pair up at random and each tells the other</span>
+<span class="sd">    its ``k`` best memories for the query "is there any event this week"; the listener</span>
+<span class="sd">    stores them. At the end, an agent *attends* if the news is among its top ``k``.</span>
+
+<span class="sd">    &gt;&gt;&gt; r = village(6, 10, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; r.aware.shape, bool(r.aware[0] == 1 / 6)</span>
+<span class="sd">    ((11,), True)</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">agents</span><span class="p">,</span> <span class="s2">"agents"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">steps</span><span class="p">,</span> <span class="s2">"steps"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">as_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">streams</span> <span class="o">=</span> <span class="p">[</span><span class="n">MemoryStream</span><span class="p">(</span><span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">agents</span><span class="p">)]</span>
+    <span class="n">streams</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">_NEWS</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">aware</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="nb">any</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="n">_NEWS</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">records</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">streams</span><span class="p">]))</span>
+
+    <span class="n">curve</span> <span class="o">=</span> <span class="p">[</span><span class="n">aware</span><span class="p">()]</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">steps</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">streams</span><span class="p">):</span>
+            <span class="n">thing</span> <span class="o">=</span> <span class="n">_FILLER</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">_FILLER</span><span class="p">)))]</span>
+            <span class="n">s</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"agent </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> saw </span><span class="si">{</span><span class="n">thing</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)))</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">agents</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">order</span><span class="p">[::</span><span class="mi">2</span><span class="p">],</span> <span class="n">order</span><span class="p">[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+            <span class="n">told</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">):</span> <span class="n">streams</span><span class="p">[</span><span class="n">b</span><span class="p">]</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="n">_QUERY</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span>
+                <span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">):</span> <span class="n">streams</span><span class="p">[</span><span class="n">a</span><span class="p">]</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="n">_QUERY</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span>
+            <span class="p">}</span>
+            <span class="k">for</span> <span class="n">listener</span><span class="p">,</span> <span class="n">recs</span> <span class="ow">in</span> <span class="n">told</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">recs</span><span class="p">:</span>
+                    <span class="n">streams</span><span class="p">[</span><span class="n">listener</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">importance</span><span class="p">)</span>
+        <span class="n">curve</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">aware</span><span class="p">())</span>
+    <span class="n">attended</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span>
+        <span class="p">[</span><span class="nb">any</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="n">_NEWS</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="n">_QUERY</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">streams</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">DiffusionResult</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">curve</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">attended</span><span class="p">))</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

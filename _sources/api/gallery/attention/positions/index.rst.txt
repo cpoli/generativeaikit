@@ -1,0 +1,124 @@
+
+
+.. _sphx_glr_api_gallery_attention_positions:
+
+Positions
+---------
+
+Attention is blind to order until positions are added. Sinusoids, relative biases, rotary
+embeddings, ALiBi and position interpolation, each trained short and tested long on the
+copy and recall tasks.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Attention is permutation-equivariant: shuffle the inputs and the outputs shuffle with them. The transformer adds a position vector to each token embedding,">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/positions/images/thumb/sphx_glr_plot_05_sinusoidal_positions_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/positions/plot_05_sinusoidal_positions`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sinusoidal positions (Vaswani et al., 2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="What a token usually needs from position is not &quot;I am at 37&quot; but &quot;that key is 3 back&quot;. Shaw, Uszkoreit and Vaswani add a learned vector for each clipped offset to the keys:">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/positions/images/thumb/sphx_glr_plot_06_relative_positions_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/positions/plot_06_relative_positions`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Relative positions (Shaw et al., 2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="RoPE encodes position by rotating queries and keys instead of adding vectors to the input. Each pair of dimensions (x_{2i}, x_{2i+1}) of a query or key at position m is rotated by the angle m\theta_i, with \theta_i = 10000^{-2i/d}. Rotations compose, so the score depends on the offset alone:">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/positions/images/thumb/sphx_glr_plot_07_rotary_embeddings_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/positions/plot_07_rotary_embeddings`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Rotary position embeddings (Su et al., 2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="&quot;Train short, test long.&quot; Press, Smith and Lewis drop position embeddings altogether and subtract a penalty proportional to distance from every attention logit,">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/positions/images/thumb/sphx_glr_plot_08_alibi_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/positions/plot_08_alibi`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ALiBi: attention with linear biases (Press et al., 2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A RoPE model trained on L tokens has only seen rotation angles m\theta_i for m &lt; L. To run it on L&#x27; &gt; L tokens, Chen, Wong, Chen and Tian interpolate rather than extrapolate: divide every position by s = L&#x27;/L,">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/positions/images/thumb/sphx_glr_plot_09_position_interpolation_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/positions/plot_09_position_interpolation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Position interpolation (Chen et al., 2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/attention/positions/plot_05_sinusoidal_positions
+   /api/gallery/attention/positions/plot_06_relative_positions
+   /api/gallery/attention/positions/plot_07_rotary_embeddings
+   /api/gallery/attention/positions/plot_08_alibi
+   /api/gallery/attention/positions/plot_09_position_interpolation
+

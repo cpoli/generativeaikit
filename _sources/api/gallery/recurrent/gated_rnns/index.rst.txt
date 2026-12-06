@@ -1,0 +1,87 @@
+
+
+.. _sphx_glr_api_gallery_recurrent_gated_rnns:
+
+Gated recurrent networks
+------------------------
+
+The LSTM's protected cell, the GRU and the encoder-decoder: gates that keep a
+gradient alive over long gaps, and sequence-to-sequence learning.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hochreiter and Schmidhuber gave the recurrent unit a cell c_t that is changed only additively, through multiplicative gates:">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/gated_rnns/images/thumb/sphx_glr_plot_06_lstm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/gated_rnns/plot_06_lstm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Long short-term memory (1997)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Cho and colleagues simplified the LSTM to two gates and no separate cell. An update gate z_t interpolates between the old state and a candidate, and a reset gate r_t decides how much of the old state the candidate sees:">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/gated_rnns/images/thumb/sphx_glr_plot_08_gru_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/gated_rnns/plot_08_gru`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The gated recurrent unit (2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sutskever, Vinyals and Le encoded a source sentence into the final state of one LSTM and decoded the translation from it with another, trained end to end on">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/gated_rnns/images/thumb/sphx_glr_plot_09_seq2seq_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/gated_rnns/plot_09_seq2seq`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sequence to sequence learning (2014)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/recurrent/gated_rnns/plot_06_lstm
+   /api/gallery/recurrent/gated_rnns/plot_08_gru
+   /api/gallery/recurrent/gated_rnns/plot_09_seq2seq
+

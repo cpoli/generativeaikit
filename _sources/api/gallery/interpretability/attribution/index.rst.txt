@@ -1,0 +1,142 @@
+
+
+.. _sphx_glr_api_gallery_interpretability_attribution:
+
+Attribution
+-----------
+
+Which inputs a prediction depends on: gradients, occlusion, local surrogates, Shapley
+values and path integrals on a small shape classifier, and whether attention weights
+explain a prediction.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="For an image classifier with class score S_c(I), Simonyan, Vedaldi and Zisserman read a first-order Taylor expansion around an image I_0,">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/attribution/images/thumb/sphx_glr_plot_01_saliency_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/attribution/plot_01_saliency`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Saliency maps (Simonyan, Vedaldi and Zisserman, 2013)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Zeiler and Fergus probed a convolutional network two ways. Occlusion slides a grey patch over the image and records how far the correct class score falls,">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/attribution/images/thumb/sphx_glr_plot_02_occlusion_deconvnet_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/attribution/plot_02_occlusion_deconvnet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Occlusion and the deconvnet (Zeiler and Fergus, 2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LIME explains one prediction of any black box f by fitting a simple model near it. Superpixels are switched on and off at random (z \in \{0, 1\}^m), the black box scores each perturbed image, and a weighted ridge regression on z is the explanation:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/attribution/images/thumb/sphx_glr_plot_03_lime_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/attribution/plot_03_lime`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">LIME: local surrogate models (Ribeiro, Singh and Guestrin, 2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sundararajan, Taly and Yan asked which axioms an attribution method should satisfy. Gradients fail sensitivity: a ReLU network can be flat at the input even where a feature changes the output. Their fix integrates the gradient along the straight path from a baseline x&#x27; to the input,">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/attribution/images/thumb/sphx_glr_plot_05_integrated_gradients_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/attribution/plot_05_integrated_gradients`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Integrated gradients (Sundararajan, Taly and Yan, 2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Shapley (1953) split the value of a cooperative game among its players as each player&#x27;s average marginal contribution over all orders of arrival:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/attribution/images/thumb/sphx_glr_plot_06_shap_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/attribution/plot_06_shap`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SHAP: Shapley values as explanations (Lundberg and Lee, 2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Attention weights look like an explanation: a distribution over the input tokens, read off for free. Jain and Wallace tested two things an explanation should satisfy. It should agree with other importance measures (they compared Kendall&#x27;s \tau against gradient importance), and different weights should give different predictions. They searched for adversarial attention \tilde a far from the model&#x27;s a that leaves the output alone,">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/attribution/images/thumb/sphx_glr_plot_08_attention_explanation_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/attribution/plot_08_attention_explanation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Attention is not explanation (Jain and Wallace, 2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/interpretability/attribution/plot_01_saliency
+   /api/gallery/interpretability/attribution/plot_02_occlusion_deconvnet
+   /api/gallery/interpretability/attribution/plot_03_lime
+   /api/gallery/interpretability/attribution/plot_05_integrated_gradients
+   /api/gallery/interpretability/attribution/plot_06_shap
+   /api/gallery/interpretability/attribution/plot_08_attention_explanation
+

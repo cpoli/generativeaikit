@@ -1,0 +1,68 @@
+
+
+.. _sphx_glr_api_gallery_diffusion_guidance:
+
+Guidance
+--------
+
+Guidance steers a diffusion model towards a class. Classifier guidance adds the gradient of a classifier's log-probability, and the scale trades diversity for fidelity. Classifier-free guidance extrapolates from an unconditional prediction to a conditional one and is shown on a 16x16 shapes U-Net.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dhariwal and Nichol steered an unconditional diffusion model towards a class by adding the gradient of a classifier trained on noisy images. By Bayes&#x27; rule the conditional score is the unconditional score plus the classifier&#x27;s gradient; scaling that gradient by s samples from a sharpened distribution p(x)\,p(y \mid x)^s:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/guidance/images/thumb/sphx_glr_plot_10_classifier_guidance_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/guidance/plot_10_classifier_guidance`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Classifier guidance (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ho and Salimans removed the separate classifier. One network is trained both with and without the label, by replacing the label with a null token a fraction of the time. At sampling time the two predictions are extrapolated,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/guidance/images/thumb/sphx_glr_plot_13_cfg_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/guidance/plot_13_cfg`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Classifier-free guidance (2022)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/diffusion/guidance/plot_10_classifier_guidance
+   /api/gallery/diffusion/guidance/plot_13_cfg
+

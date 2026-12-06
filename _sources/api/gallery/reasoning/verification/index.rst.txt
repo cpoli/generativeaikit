@@ -1,0 +1,87 @@
+
+
+.. _sphx_glr_api_gallery_reasoning_verification:
+
+Sampling and verifying
+----------------------
+
+Drawing many solutions and choosing among them: majority voting, and verifiers
+trained on final answers or on every step.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Cobbe et al. sampled many solutions to each GSM8K problem, labelled each by whether its final answer was right, and trained a verifier v_\phi to predict that label from the problem and the solution. At test time the generator draws n solutions and the verifier picks one:">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/verification/images/thumb/sphx_glr_plot_04_verifiers_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/verification/plot_04_verifiers`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Training verifiers (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Wang et al. sampled several chains of thought and took a majority vote over their final answers,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/verification/images/thumb/sphx_glr_plot_07_self_consistency_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/verification/plot_07_self_consistency`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Self-consistency (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lightman et al. (&quot;Let&#x27;s verify step by step&quot;) labelled every step of sampled MATH solutions and trained a process reward model (PRM) to predict whether each step is correct. A solution&#x27;s score is the probability that every step is right,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/verification/images/thumb/sphx_glr_plot_12_process_reward_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/verification/plot_12_process_reward`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Process reward models (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/reasoning/verification/plot_04_verifiers
+   /api/gallery/reasoning/verification/plot_07_self_consistency
+   /api/gallery/reasoning/verification/plot_12_process_reward
+

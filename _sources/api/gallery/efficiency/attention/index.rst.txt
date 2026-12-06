@@ -1,0 +1,68 @@
+
+
+.. _sphx_glr_api_gallery_efficiency_attention:
+
+Exact attention with less memory traffic
+----------------------------------------
+
+The online softmax and FlashAttention: identical outputs to rounding, with slow-memory traffic counted. NumPy shows no speedup; the counts show where a GPU's would come from.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The safe softmax reads its input three times: once for the max m, once for the normalizer d = \sum_j e^{x_j - m}, once to write e^{x_i - m} / d. Milakov and Gimelshein keep both statistics in one pass, rescaling the running sum whenever the max grows:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/attention/images/thumb/sphx_glr_plot_09_online_softmax_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/attention/plot_09_online_softmax`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Online normalizer for softmax (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Standard attention writes the N \times N scores to slow memory, reads them back for the softmax and again for the product with V. Dao et al. tile Q, K, V into blocks that fit in on-chip SRAM of M elements and fold each key block into running statistics with the online softmax, so S and P are never stored:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/attention/images/thumb/sphx_glr_plot_14_flash_attention_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/attention/plot_14_flash_attention`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">FlashAttention (2022)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/efficiency/attention/plot_09_online_softmax
+   /api/gallery/efficiency/attention/plot_14_flash_attention
+

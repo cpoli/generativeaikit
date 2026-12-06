@@ -1,0 +1,32 @@
+generativeaikit.evaluation: Evaluation
+======================================
+
+Perplexity and calibration, benchmark construction, contamination, model-graded scoring and the statistics of comparing models.
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: History
+      :link: /history/evaluation_breakthroughs
+      :link-type: doc
+
+      The breakthroughs behind this subpackage, linked to the implementation.
+
+   .. grid-item-card:: Examples
+      :link: /api/gallery/evaluation/index
+      :link-type: doc
+
+      The runnable example gallery.
+
+   .. grid-item-card:: Exercises
+      :link: /exercises/evaluation
+      :link-type: doc
+
+      Exercises with worked solutions.
+
+   .. grid-item-card:: API reference
+      :link: /api/evaluation
+      :link-type: doc
+
+      Every public class and function.
+

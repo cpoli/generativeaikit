@@ -1,0 +1,70 @@
+
+
+.. _sphx_glr_api_gallery_alignment_preferences:
+
+Preferences and reward models
+-----------------------------
+
+Turning pairwise comparisons into a scalar score: the Bradley-Terry model and its
+maximum-likelihood fit, then a reward model trained on a simulated human's preferences
+between the SFT policy's own answers.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bradley and Terry modelled a contest between items i and j by a hidden strength s per item,">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/preferences/images/thumb/sphx_glr_plot_01_bradley_terry_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/preferences/plot_01_bradley_terry`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bradley-Terry paired comparisons (1952)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Christiano, Leike, Brown, Martic, Legg and Amodei replaced a hand-written reward with one learned from a person&#x27;s choices between two behaviours. A network r_\phi(x, y) scores a response y to a prompt x, and Bradley-Terry turns score differences into the probability of each label:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/preferences/images/thumb/sphx_glr_plot_03_reward_model_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/preferences/plot_03_reward_model`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Deep RL from human preferences (2017)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/alignment/preferences/plot_01_bradley_terry
+   /api/gallery/alignment/preferences/plot_03_reward_model
+

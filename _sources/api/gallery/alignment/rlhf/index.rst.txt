@@ -1,0 +1,124 @@
+
+
+.. _sphx_glr_api_gallery_alignment_rlhf:
+
+Reinforcement learning from human feedback
+------------------------------------------
+
+The policy-gradient side of the pipeline: REINFORCE, PPO's clipped surrogate, the KL
+penalty against the reference model, the full InstructGPT recipe and the
+overoptimization of a learned reward measured against the hidden one.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Williams showed that a stochastic policy \pi_\theta can follow the gradient of its expected reward using only samples and their log-probabilities:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlhf/images/thumb/sphx_glr_plot_02_reinforce_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlhf/plot_02_reinforce`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">REINFORCE (1992)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Schulman, Wolski, Dhariwal, Radford and Klimov made it safe to take several gradient steps on one batch of samples. With the probability ratio \rho_t = \pi_\theta(y_t \mid \cdot) / \pi_{\text{old}}(y_t \mid \cdot) and advantage A_t, PPO maximizes the clipped surrogate">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlhf/images/thumb/sphx_glr_plot_04_ppo_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlhf/plot_04_ppo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Proximal policy optimization (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ziegler, Stiennon, Wu, Brown, Radford, Amodei, Christiano and Irving optimized a language model against a learned reward while penalizing its divergence from the pretrained model \pi_{\text{ref}}:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlhf/images/thumb/sphx_glr_plot_05_kl_control_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlhf/plot_05_kl_control`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fine-tuning language models from human preferences (2019)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ouyang et al. fixed the pipeline that most aligned models still follow:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlhf/images/thumb/sphx_glr_plot_07_instructgpt_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlhf/plot_07_instructgpt`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">InstructGPT: the three-step recipe (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Gao, Schulman and Hilton trained a &quot;gold&quot; reward model to stand in for people and measured what happens to it as a policy optimizes a smaller proxy. With d = \sqrt{\mathrm{KL}(\pi \,\|\, \pi_{\text{ref}})}, the gold reward follows">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlhf/images/thumb/sphx_glr_plot_09_overoptimization_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlhf/plot_09_overoptimization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaling laws for reward model overoptimization (2022)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/alignment/rlhf/plot_02_reinforce
+   /api/gallery/alignment/rlhf/plot_04_ppo
+   /api/gallery/alignment/rlhf/plot_05_kl_control
+   /api/gallery/alignment/rlhf/plot_07_instructgpt
+   /api/gallery/alignment/rlhf/plot_09_overoptimization
+

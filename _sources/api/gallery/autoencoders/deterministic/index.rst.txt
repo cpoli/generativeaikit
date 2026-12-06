@@ -1,0 +1,88 @@
+
+
+.. _sphx_glr_api_gallery_autoencoders_deterministic:
+
+Deterministic autoencoders
+--------------------------
+
+Networks that squeeze data through a bottleneck and rebuild it: linear ones recover
+principal components, nonlinear ones bend the subspace, and denoising ones learn the
+score of the data.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bourlard and Kamp proved that a linear autoencoder trained on squared error gains nothing from a nonlinear hidden layer and finds exactly the principal subspace of the data. Baldi and Hornik (1989) showed the error surface has no other local minima. By Eckart and Young the best rank-k reconstruction error is">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/deterministic/images/thumb/sphx_glr_plot_03_linear_autoencoder_pca_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/deterministic/plot_03_linear_autoencoder_pca`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A linear autoencoder learns the principal subspace (1988)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kramer put nonlinear layers on both sides of the bottleneck: a mapping layer, a one-unit code, and a demapping layer,">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/deterministic/images/thumb/sphx_glr_plot_04_kramer_nonlinear_pca_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/deterministic/plot_04_kramer_nonlinear_pca`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Kramer's nonlinear PCA (1991)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Vincent, Larochelle, Bengio and Manzagol trained autoencoders to rebuild clean inputs from corrupted ones, which forces them to learn structure instead of the identity. For Gaussian noise the best denoiser is the posterior mean, and Tweedie&#x27;s formula ties it to the score of the noise-smoothed density (Vincent 2011):">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/deterministic/images/thumb/sphx_glr_plot_08_denoising_autoencoder_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/deterministic/plot_08_denoising_autoencoder`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Denoising autoencoders (2008)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/autoencoders/deterministic/plot_03_linear_autoencoder_pca
+   /api/gallery/autoencoders/deterministic/plot_04_kramer_nonlinear_pca
+   /api/gallery/autoencoders/deterministic/plot_08_denoising_autoencoder
+

@@ -1,0 +1,68 @@
+
+
+.. _sphx_glr_api_gallery_efficiency_serving:
+
+Serving
+-------
+
+A simulated inference server: paged KV-cache blocks and heavy-hitter cache eviction on synthetic request and attention traces.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The KV cache grows with every generated token. Zhang et al. observed that the attention mass of large trained models concentrates on a few heavy-hitter tokens, and that a token&#x27;s attention so far predicts its attention later. H2O keeps a fixed budget of k keys: the most recent ones plus those with the largest accumulated attention, evicting at step t">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/serving/images/thumb/sphx_glr_plot_17_h2o_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/serving/plot_17_h2o`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Heavy-Hitter Oracle (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A server batches many requests whose KV caches grow one token per step, and it cannot know the output lengths in advance. Reserving the maximum length for each request leaves most of the memory empty (internal fragmentation). Kwon et al. borrowed virtual memory from operating systems: the KV cache lives in fixed-size blocks that are allocated on demand and located through a per-sequence block table, so a sequence wastes less than one block:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/serving/images/thumb/sphx_glr_plot_18_paged_attention_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/serving/plot_18_paged_attention`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">PagedAttention (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/efficiency/serving/plot_17_h2o
+   /api/gallery/efficiency/serving/plot_18_paged_attention
+

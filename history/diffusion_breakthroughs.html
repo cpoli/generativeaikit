@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Diffusion models: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/diffusion_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.diffusion hub · History · Examples · Exercises · API reference “Creating noise from data is easy; creating data from noise is generative modeling.” – Yang Song et al., Score-based g..." />
+<meta name="description" content="generativeaikit.diffusion hub · History · Examples · Exercises · API reference “Creating noise from data is easy; creating data from noise is generative modeling.” – Yang Song et al., Score-based g..." />
+
+    <title>Diffusion models: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/diffusion_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/diffusion_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Multimodal models: breakthroughs" href="multimodal_breakthroughs.html" />
+    <link rel="prev" title="Normalizing flows: breakthroughs" href="flows_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Diffusion models: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="diffusion-models-breakthroughs">
+<h1>Diffusion models: breakthroughs<a class="headerlink" href="#diffusion-models-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/diffusion.html"><span class="doc">generativeaikit.diffusion hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/diffusion/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/diffusion.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/diffusion.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“Creating noise from data is easy; creating data from noise is generative modeling.”
+– Yang Song et al., <em>Score-based generative modeling through stochastic
+differential equations</em>, 2021</p>
+</div></blockquote>
+<p>A diffusion model destroys data with noise, step by step, until nothing but a Gaussian is
+left, and learns to run the destruction backwards. The mathematics was in place long before
+the models: Anderson showed in 1982 that a diffusion has a reverse-time diffusion whose
+drift needs only the <em>score</em> <span class="math notranslate nohighlight">\(\nabla_x \log p_t(x)\)</span>, and Hyvärinen (2005) and Vincent
+(2011) showed how to fit a score from samples without ever normalizing a density. Sohl-
+Dickstein’s 2015 paper put the pieces together as a latent-variable model with a
+variational bound; Song and Ermon’s noise-conditional networks (2019) and Ho’s DDPM (2020)
+made it work on images. What followed split three ways. <em>Faster sampling</em>: deterministic
+DDIM steps, the probability flow ODE, EDM’s second-order solver and Karras noise levels,
+then distillation and consistency models down to one or two network calls. <em>Control</em>:
+classifier guidance, then classifier-free guidance, the trick behind text-to-image models.
+<em>Scale and new data</em>: latent diffusion moved the work to an autoencoder’s latent space,
+diffusion transformers replaced the U-Net, and discrete and latent-space diffusion reached
+text, first as D3PM, then as masked diffusion language models (LLaDA) and continuous latent
+diffusion language models (Cola DLM).</p>
+<p>This chronology traces the ideas behind <a class="reference internal" href="../api/diffusion.html#module-generativeaikit.diffusion" title="generativeaikit.diffusion"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.diffusion</span></code></a>. The theory runs on a ring
+of eight 2D Gaussians, a <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.core.base.GaussianMixture" title="generativeaikit.diffusion.core.base.GaussianMixture"><code class="xref py py-class docutils literal notranslate"><span class="pre">GaussianMixture</span></code></a> whose noised
+density, score and denoiser are exact at every noise level, so every learned network and
+every sampler is compared with the truth: sample quality is a kernel MMD to fresh data and
+mode coverage is counted exactly. The image entries use 16x16 synthetic shapes and the text
+entries balanced bracket (Dyck) strings, with bundled checkpoints for anything that trains
+for more than a few seconds. Langevin’s equation itself belongs to physicskit; here it is
+only a sampler.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#reverse-time-diffusion" id="id1">1982 – Reverse-time diffusion</a></p></li>
+<li><p><a class="reference internal" href="#score-matching" id="id2">2005 – Score matching</a></p></li>
+<li><p><a class="reference internal" href="#denoising-score-matching" id="id3">2011 – Denoising score matching</a></p></li>
+<li><p><a class="reference internal" href="#diffusion-probabilistic-models" id="id4">2015 – Diffusion probabilistic models</a></p></li>
+<li><p><a class="reference internal" href="#noise-conditional-score-networks-and-annealed-langevin" id="id5">2019 – Noise-conditional score networks and annealed Langevin</a></p></li>
+<li><p><a class="reference internal" href="#denoising-diffusion-probabilistic-models" id="id6">2020 – Denoising diffusion probabilistic models</a></p></li>
+<li><p><a class="reference internal" href="#denoising-diffusion-implicit-models" id="id7">2020 – Denoising diffusion implicit models</a></p></li>
+<li><p><a class="reference internal" href="#score-based-generative-modeling-through-sdes" id="id8">2021 – Score-based generative modeling through SDEs</a></p></li>
+<li><p><a class="reference internal" href="#improved-ddpm" id="id9">2021 – Improved DDPM</a></p></li>
+<li><p><a class="reference internal" href="#classifier-guidance" id="id10">2021 – Classifier guidance</a></p></li>
+<li><p><a class="reference internal" href="#discrete-diffusion-d3pm" id="id11">2021 – Discrete diffusion (D3PM)</a></p></li>
+<li><p><a class="reference internal" href="#latent-diffusion-models" id="id12">2022 – Latent diffusion models</a></p></li>
+<li><p><a class="reference internal" href="#classifier-free-guidance" id="id13">2022 – Classifier-free guidance</a></p></li>
+<li><p><a class="reference internal" href="#elucidating-the-design-space-edm" id="id14">2022 – Elucidating the design space (EDM)</a></p></li>
+<li><p><a class="reference internal" href="#progressive-distillation" id="id15">2022 – Progressive distillation</a></p></li>
+<li><p><a class="reference internal" href="#diffusion-transformers" id="id16">2022 – Diffusion transformers</a></p></li>
+<li><p><a class="reference internal" href="#consistency-models" id="id17">2023 – Consistency models</a></p></li>
+<li><p><a class="reference internal" href="#large-language-diffusion-models-llada-check" id="id18">2025 – Large language diffusion models (LLaDA) [check]</a></p></li>
+<li><p><a class="reference internal" href="#continuous-latent-diffusion-language-models-cola-dlm-check" id="id19">2026 – Continuous latent diffusion language models (Cola DLM) [check]</a></p></li>
+</ul>
+</nav>
+<section id="reverse-time-diffusion">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">1982 – Reverse-time diffusion</a><a class="headerlink" href="#reverse-time-diffusion" title="Link to this heading">#</a></h2>
+<p>Brian Anderson showed that a diffusion <span class="math notranslate nohighlight">\(dx = f(x, t)\,dt + g(t)\,dw\)</span> run from the
+data to noise has a reverse-time counterpart, again a diffusion, that runs from noise back
+to the data and has the same marginals <span class="math notranslate nohighlight">\(p_t\)</span> at every time:</p>
+<div class="math notranslate nohighlight">
+\[dx = \big[f(x, t) - g(t)^2\,\nabla_x \log p_t(x)\big]\,dt + g(t)\,d\bar w .\]</div>
+<p>The only unknown is the score of the noised marginals. Every diffusion model since is a way
+of estimating that score and integrating this equation, or the deterministic flow that
+shares its marginals.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.sde.reverse_sde_sample" title="generativeaikit.diffusion.systems.sde.reverse_sde_sample"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.sde.reverse_sde_sample()</span></code></a> integrates the
+reverse SDE by Euler-Maruyama for a <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.core.base.VPSDE" title="generativeaikit.diffusion.core.base.VPSDE"><code class="xref py py-class docutils literal notranslate"><span class="pre">VPSDE</span></code></a> or
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.core.base.VESDE" title="generativeaikit.diffusion.core.base.VESDE"><code class="xref py py-class docutils literal notranslate"><span class="pre">VESDE</span></code></a>, with the ring’s exact score from
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.sde.mixture_score" title="generativeaikit.diffusion.systems.sde.mixture_score"><code class="xref py py-func docutils literal notranslate"><span class="pre">mixture_score()</span></code></a>. The example checks that dropping the
+score term leaves the forward drift run backwards, which does not recover the data.
+Anderson’s paper is about filtering and smoothing, not generation.</p>
+<p><em>References:</em> B. D. O. Anderson, “Reverse-time diffusion equation models”, <em>Stochastic
+Processes and their Applications</em> 12(3), 313-326 (1982),
+<a class="reference external" href="https://doi.org/10.1016/0304-4149(82)90051-5">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Anderson showed that a diffusion dx = f(x, t)\,dt + g(t)\,dw run forwards in time has a reverse-time process that is again a diffusion,"><img alt="" src="../_images/sphx_glr_plot_01_anderson_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/score/plot_01_anderson.html"><span class="doc">Anderson’s reverse-time SDE (1982)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Anderson's reverse-time SDE (1982)</div>
+</div></div></section>
+<section id="score-matching">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">2005 – Score matching</a><a class="headerlink" href="#score-matching" title="Link to this heading">#</a></h2>
+<p>Aapo Hyvärinen fitted unnormalized models by matching the model’s score
+<span class="math notranslate nohighlight">\(s_\theta = \nabla_x \log \tilde p_\theta\)</span> to the data’s. Integration by parts removes
+the unknown data score from the Fisher divergence:</p>
+<div class="math notranslate nohighlight">
+\[J(\theta) = \mathbb E_{p}\Big[\tfrac12 \|s_\theta(x)\|^2
++ \operatorname{tr} \nabla_x s_\theta(x)\Big] + \text{const}.\]</div>
+<p>The partition function never appears, because the score of <span class="math notranslate nohighlight">\(\tilde p_\theta / Z\)</span> does
+not depend on <span class="math notranslate nohighlight">\(Z\)</span>. For an exponential family with sufficient statistics
+<span class="math notranslate nohighlight">\(T(x)\)</span> the objective is quadratic in the parameters and has a closed-form minimizer.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.score_matching.ism_fit" title="generativeaikit.diffusion.systems.score_matching.ism_fit"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.score_matching.ism_fit()</span></code></a> solves implicit
+score matching in closed form for a polynomial log-density built from
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.score_matching.monomials" title="generativeaikit.diffusion.systems.score_matching.monomials"><code class="xref py py-func docutils literal notranslate"><span class="pre">monomials()</span></code></a>. On Gaussian data the degree-two
+fit equals maximum likelihood; on a bimodal density higher degrees lower the Fisher
+divergence. The trace term needs second derivatives, which is why it does not scale to
+neural networks and images.</p>
+<p><em>References:</em> A. Hyvärinen, “Estimation of non-normalized statistical models by score
+matching”, <em>Journal of Machine Learning Research</em> 6, 695-709 (2005),
+<a class="reference external" href="https://jmlr.org/papers/v6/hyvarinen05a.html">JMLR</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A density known up to its normalizer, p_\theta = \tilde p_\theta / Z(\theta), has a score \nabla \log \tilde p_\theta that does not involve Z. Hyvärinen fitted the score to data by minimizing the Fisher divergence, and integrated by parts to remove the unknown data score:"><img alt="" src="../_images/sphx_glr_plot_02_hyvarinen_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/score/plot_02_hyvarinen.html"><span class="doc">Hyvärinen’s score matching (2005)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hyvärinen's score matching (2005)</div>
+</div></div></section>
+<section id="denoising-score-matching">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">2011 – Denoising score matching</a><a class="headerlink" href="#denoising-score-matching" title="Link to this heading">#</a></h2>
+<p>Pascal Vincent showed that the score of a <em>noised</em> density can be learned without any
+derivatives of the model. Corrupt each sample, <span class="math notranslate nohighlight">\(\tilde x = x + \sigma \varepsilon\)</span>,
+and regress onto the score of the corruption kernel:</p>
+<div class="math notranslate nohighlight">
+\[\mathbb E_{x, \varepsilon}\Big\|s_\theta(\tilde x)
++ \frac{\tilde x - x}{\sigma^2}\Big\|^2,\]</div>
+<p>whose minimizer is <span class="math notranslate nohighlight">\(\nabla \log q_\sigma\)</span>, the score of the data convolved with
+<span class="math notranslate nohighlight">\(N(0, \sigma^2 I)\)</span>. The paper read this as the theory behind denoising autoencoders;
+it became the training loss of every diffusion model.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.score_matching.dsm_fit" title="generativeaikit.diffusion.systems.score_matching.dsm_fit"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.score_matching.dsm_fit()</span></code></a> solves the
+polynomial case by least squares, and
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.score_matching.dsm_loss" title="generativeaikit.diffusion.systems.score_matching.dsm_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">dsm_loss()</span></code></a> trains a
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.networks.ScoreMLP" title="generativeaikit.diffusion.systems.networks.ScoreMLP"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScoreMLP</span></code></a>. The example compares the learned score
+with the exact smoothed score of the mixture, whose relative error is under 15%.</p>
+<p><em>References:</em> P. Vincent, “A connection between score matching and denoising
+autoencoders”, <em>Neural Computation</em> 23(7), 1661-1674 (2011),
+<a class="reference external" href="https://doi.org/10.1162/NECO_a_00142">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Vincent connected denoising autoencoders to score matching. Corrupt the data with \tilde x = x + \sigma z and regress the model on the score of the corruption kernel:"><img alt="" src="../_images/sphx_glr_plot_03_vincent_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/score/plot_03_vincent.html"><span class="doc">Vincent’s denoising score matching (2011)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Vincent's denoising score matching (2011)</div>
+</div></div></section>
+<section id="diffusion-probabilistic-models">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">2015 – Diffusion probabilistic models</a><a class="headerlink" href="#diffusion-probabilistic-models" title="Link to this heading">#</a></h2>
+<p>Jascha Sohl-Dickstein, Eric Weiss, Niru Maheswaranathan and Surya Ganguli, borrowing from
+non-equilibrium thermodynamics, defined a generative model as the reverse of a fixed
+Markov chain that turns data into Gaussian noise. With small steps every reverse kernel is
+close to Gaussian, and the model’s negative log-likelihood is bounded by a sum of
+per-step KL divergences:</p>
+<div class="math notranslate nohighlight">
+\[-\log p_\theta(x_0) \le \mathbb E_q\Big[\mathrm{KL}(q(x_T \mid x_0) \,\|\, p(x_T))
++ \sum_{t &gt; 1} \mathrm{KL}(q(x_{t-1} \mid x_t, x_0) \,\|\, p_\theta(x_{t-1} \mid x_t))
+- \log p_\theta(x_0 \mid x_1)\Big].\]</div>
+<p>The bound tightens as the number of steps grows, the reason diffusion models take hundreds
+of them.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.bound.variational_bound" title="generativeaikit.diffusion.systems.bound.variational_bound"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.bound.variational_bound()</span></code></a> evaluates the
+bound term by term with the exact posterior mean of the mixture instead of a trained
+network, returning a <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.core.base.VariationalBound" title="generativeaikit.diffusion.core.base.VariationalBound"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalBound</span></code></a>. For Gaussian
+data it is tight to within 0.02 nats with the true reverse variance; on the ring it falls
+towards the true NLL as <span class="math notranslate nohighlight">\(T\)</span> grows.</p>
+<p><em>References:</em> J. Sohl-Dickstein, E. A. Weiss, N. Maheswaranathan and S. Ganguli, “Deep
+unsupervised learning using nonequilibrium thermodynamics”, <em>ICML</em> (2015),
+<a class="reference external" href="https://arxiv.org/abs/1503.03585">arXiv:1503.03585</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Deep Unsupervised Learning using Nonequilibrium Thermodynamics introduced diffusion models. A fixed forward Markov chain q(x_t \mid x_{t-1}) slowly destroys structure, and a learned reverse chain p_\theta(x_{t-1}\mid x_t) rebuilds it. The model is trained by a variational bound that splits into one KL divergence per step:"><img alt="" src="../_images/sphx_glr_plot_04_sohl_dickstein_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/sampling/plot_04_sohl_dickstein.html"><span class="doc">Sohl-Dickstein’s diffusion bound (2015)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Sohl-Dickstein's diffusion bound (2015)</div>
+</div></div></section>
+<section id="noise-conditional-score-networks-and-annealed-langevin">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">2019 – Noise-conditional score networks and annealed Langevin</a><a class="headerlink" href="#noise-conditional-score-networks-and-annealed-langevin" title="Link to this heading">#</a></h2>
+<p>Langevin dynamics, <span class="math notranslate nohighlight">\(x \leftarrow x + \tfrac{\epsilon}{2} \nabla \log p(x) +
+\sqrt\epsilon\, z\)</span>, samples from <span class="math notranslate nohighlight">\(p\)</span> given only its score. Yang Song and Stefano Ermon
+saw two reasons it fails on real data: the score is unreliable where there is no data, and
+the chain mixes between separated modes so slowly that their weights come out wrong. They
+trained one network on many noise levels <span class="math notranslate nohighlight">\(\sigma_1 &gt; \dots &gt; \sigma_L\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\mathcal L = \sum_i \sigma_i^2\, \mathbb E\Big\|s_\theta(\tilde x, \sigma_i)
++ \frac{\tilde x - x}{\sigma_i^2}\Big\|^2,\]</div>
+<p>and annealed: Langevin at the largest <span class="math notranslate nohighlight">\(\sigma\)</span> first, each level warm-starting the
+next. Large noise connects the modes; small noise sharpens them. Langevin’s equation as a
+model of Brownian motion is taught in
+<a class="reference external" href="https://cpoli.github.io/physicskit/history/statphys_breakthroughs.html#the-langevin-equation">physicskit</a>.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.langevin.langevin_sample" title="generativeaikit.diffusion.systems.langevin.langevin_sample"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.langevin.langevin_sample()</span></code></a> and
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.langevin.annealed_langevin" title="generativeaikit.diffusion.systems.langevin.annealed_langevin"><code class="xref py py-func docutils literal notranslate"><span class="pre">annealed_langevin()</span></code></a> take any score function, and
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.score_matching.ncsn_sigmas" title="generativeaikit.diffusion.systems.score_matching.ncsn_sigmas"><code class="xref py py-func docutils literal notranslate"><span class="pre">ncsn_sigmas()</span></code></a> gives the geometric levels. A
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.networks.ScoreMLP" title="generativeaikit.diffusion.systems.networks.ScoreMLP"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScoreMLP</span></code></a> on ten levels replaces the paper’s
+RefineNet. Even with the exact score, single-level Langevin from a skewed start keeps the
+wrong mode weights; the annealed learned sampler covers every mode to within 0.04.</p>
+<p><em>References:</em> Y. Song and S. Ermon, “Generative modeling by estimating gradients of the
+data distribution”, <em>NeurIPS</em> (2019),
+<a class="reference external" href="https://arxiv.org/abs/1907.05600">arXiv:1907.05600</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Langevin dynamics turns a score into a sampler:"><img alt="" src="../_images/sphx_glr_plot_05_ncsn_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/score/plot_05_ncsn.html"><span class="doc">Noise-conditional score networks and annealed Langevin (2019)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Noise-conditional score networks and annealed Langevin (2019)</div>
+</div></div></section>
+<section id="denoising-diffusion-probabilistic-models">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">2020 – Denoising diffusion probabilistic models</a><a class="headerlink" href="#denoising-diffusion-probabilistic-models" title="Link to this heading">#</a></h2>
+<p>Jonathan Ho, Ajay Jain and Pieter Abbeel made the 2015 model work on images. They used a
+fixed variance schedule <span class="math notranslate nohighlight">\(\beta_t\)</span> with
+<span class="math notranslate nohighlight">\(x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \varepsilon\)</span>, and
+parameterized the reverse mean through a noise predictor. Dropping the bound’s weights
+gives a plain regression:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal L_{\text{simple}} = \mathbb E_{t, x_0, \varepsilon}
+\big\|\varepsilon - \varepsilon_\theta(x_t, t)\big\|^2 .\]</div>
+<p>That loss is denoising score matching over all noise levels at once, since
+<span class="math notranslate nohighlight">\(\varepsilon_\theta = -\sqrt{1 - \bar\alpha_t}\, s_\theta\)</span>. Sampling is ancestral, one
+network call for each of the <span class="math notranslate nohighlight">\(T = 1000\)</span> steps.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.ddpm.ddpm_loss" title="generativeaikit.diffusion.systems.ddpm.ddpm_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.ddpm.ddpm_loss()</span></code></a> and
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.ddpm.ddpm_sample" title="generativeaikit.diffusion.systems.ddpm.ddpm_sample"><code class="xref py py-func docutils literal notranslate"><span class="pre">ddpm_sample()</span></code></a>, with schedules from
+<a class="reference internal" href="../api/diffusion.html#module-generativeaikit.diffusion.systems.schedules" title="generativeaikit.diffusion.systems.schedules"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.schedules</span></code></a>. A 69k-parameter
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.networks.ScoreMLP" title="generativeaikit.diffusion.systems.networks.ScoreMLP"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScoreMLP</span></code></a> replaces the U-Net. It is compared with
+the ring’s exact <span class="math notranslate nohighlight">\(\varepsilon^*\)</span> from
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.schedules.mixture_eps" title="generativeaikit.diffusion.systems.schedules.mixture_eps"><code class="xref py py-func docutils literal notranslate"><span class="pre">mixture_eps()</span></code></a>, and 200 steps replace 1000.</p>
+<p><em>References:</em> J. Ho, A. Jain and P. Abbeel, “Denoising diffusion probabilistic models”,
+<em>NeurIPS</em> (2020), <a class="reference external" href="https://arxiv.org/abs/2006.11239">arXiv:2006.11239</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Ho, Jain and Abbeel made Sohl-Dickstein&#x27;s model work by changing the parameterization. The forward process has the closed-form marginal x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1-\bar\alpha_t}\,\varepsilon. Instead of the reverse mean, a network predicts the noise \varepsilon, and the weighted bound reduces to plain regression:"><img alt="" src="../_images/sphx_glr_plot_06_ddpm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/sampling/plot_06_ddpm.html"><span class="doc">Denoising diffusion probabilistic models (2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Denoising diffusion probabilistic models (2020)</div>
+</div></div></section>
+<section id="denoising-diffusion-implicit-models">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2020 – Denoising diffusion implicit models</a><a class="headerlink" href="#denoising-diffusion-implicit-models" title="Link to this heading">#</a></h2>
+<p>Jiaming Song, Chenlin Meng and Stefano Ermon noticed that the DDPM loss depends only on the
+marginals <span class="math notranslate nohighlight">\(q(x_t \mid x_0)\)</span>, so a whole family of non-Markovian forward processes
+shares the same trained network. Their reverse step is</p>
+<div class="math notranslate nohighlight">
+\[x_{t-1} = \sqrt{\bar\alpha_{t-1}}\,\hat x_0
++ \sqrt{1 - \bar\alpha_{t-1} - \sigma_t^2}\,\varepsilon_\theta(x_t, t) + \sigma_t z,\]</div>
+<p>with <span class="math notranslate nohighlight">\(\sigma_t = 0\)</span> giving a deterministic sampler. It takes large steps along a
+subsequence of times, and run forwards it inverts an image to its latent noise.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.ddim.ddim_sample" title="generativeaikit.diffusion.systems.ddim.ddim_sample"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.ddim.ddim_sample()</span></code></a> with
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.ddim.ddim_sigma" title="generativeaikit.diffusion.systems.ddim.ddim_sigma"><code class="xref py py-func docutils literal notranslate"><span class="pre">ddim_sigma()</span></code></a> for the <code class="docutils literal notranslate"><span class="pre">eta</span></code> family,
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.schedules.respace" title="generativeaikit.diffusion.systems.schedules.respace"><code class="xref py py-func docutils literal notranslate"><span class="pre">respace()</span></code></a> for the subsequence, and
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.ddim.ddim_invert" title="generativeaikit.diffusion.systems.ddim.ddim_invert"><code class="xref py py-func docutils literal notranslate"><span class="pre">ddim_invert()</span></code></a>. The noise predictor is the exact
+<span class="math notranslate nohighlight">\(\varepsilon^*\)</span>. With it, DDIM and DDPM both reach an MMD under 0.01 at 10 steps (the
+paper’s large DDIM advantage comes from network error). The inversion round-trip error
+halves each time the number of steps doubles.</p>
+<p><em>References:</em> J. Song, C. Meng and S. Ermon, “Denoising diffusion implicit models”, <em>ICLR</em>
+(2021), <a class="reference external" href="https://arxiv.org/abs/2010.02502">arXiv:2010.02502</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Song, Meng and Ermon noticed that DDPM&#x27;s training loss only depends on the marginals q(x_t\mid x_0), so any process with those marginals can reuse the same network. They built a family of non-Markovian processes indexed by \eta:"><img alt="" src="../_images/sphx_glr_plot_07_ddim_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/sampling/plot_07_ddim.html"><span class="doc">Denoising diffusion implicit models (2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Denoising diffusion implicit models (2020)</div>
+</div></div></section>
+<section id="score-based-generative-modeling-through-sdes">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2021 – Score-based generative modeling through SDEs</a><a class="headerlink" href="#score-based-generative-modeling-through-sdes" title="Link to this heading">#</a></h2>
+<p>Yang Song, Jascha Sohl-Dickstein, Diederik Kingma, Abhishek Kumar, Stefano Ermon and Ben
+Poole unified NCSN and DDPM as discretizations of two SDEs, the variance-exploding and the
+variance-preserving, and reversed them with Anderson’s equation. They also found a
+deterministic <em>probability flow</em> ODE with the same marginals,</p>
+<div class="math notranslate nohighlight">
+\[\frac{dx}{dt} = f(x, t) - \tfrac12 g(t)^2\, \nabla_x \log p_t(x),\]</div>
+<p>which turns a diffusion model into a continuous normalizing flow with exact
+log-likelihoods. By the instantaneous change of variables,
+<span class="math notranslate nohighlight">\(\frac{d}{dt}\log p_t(x(t)) = -\nabla \cdot \big(\tfrac{dx}{dt}\big)\)</span>.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.sde.reverse_sde_sample" title="generativeaikit.diffusion.systems.sde.reverse_sde_sample"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.sde.reverse_sde_sample()</span></code></a>,
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.sde.probability_flow_sample" title="generativeaikit.diffusion.systems.sde.probability_flow_sample"><code class="xref py py-func docutils literal notranslate"><span class="pre">probability_flow_sample()</span></code></a> and
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.sde.ode_log_likelihood" title="generativeaikit.diffusion.systems.sde.ode_log_likelihood"><code class="xref py py-func docutils literal notranslate"><span class="pre">ode_log_likelihood()</span></code></a>, with an exact divergence from the
+mixture or the finite-difference default
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.sde.fd_divergence" title="generativeaikit.diffusion.systems.sde.fd_divergence"><code class="xref py py-func docutils literal notranslate"><span class="pre">fd_divergence()</span></code></a> (in place of the paper’s Hutchinson
+estimator). Both likelihoods are within 0.003 nats of the ring’s true log-density.</p>
+<p><em>References:</em> Y. Song, J. Sohl-Dickstein, D. P. Kingma, A. Kumar, S. Ermon and B. Poole,
+“Score-based generative modeling through stochastic differential equations”, <em>ICLR</em>
+(2021), <a class="reference external" href="https://arxiv.org/abs/2011.13456">arXiv:2011.13456</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Song, Sohl-Dickstein, Kingma, Kumar, Ermon and Poole unified NCSN and DDPM as two discretizations of a forward stochastic differential equation dx = f(x, t)\,dt + g(t)\,dw: the variance exploding SDE behind NCSN and the variance preserving SDE behind DDPM. Both are reversed by Anderson&#x27;s equation, and both share a deterministic probability flow ODE with the same marginals,"><img alt="" src="../_images/sphx_glr_plot_08_score_sde_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/sampling/plot_08_score_sde.html"><span class="doc">Score-based generative modeling through SDEs (2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Score-based generative modeling through SDEs (2021)</div>
+</div></div></section>
+<section id="improved-ddpm">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">2021 – Improved DDPM</a><a class="headerlink" href="#improved-ddpm" title="Link to this heading">#</a></h2>
+<p>Alex Nichol and Prafulla Dhariwal fixed two weaknesses of DDPM’s likelihood. The linear
+schedule wastes its last steps on almost pure noise, so they proposed a cosine schedule,
+<span class="math notranslate nohighlight">\(\bar\alpha_t = \cos^2\!\big(\tfrac{t/T + s}{1 + s}\cdot\tfrac\pi2\big)\)</span>. DDPM also
+fixed the reverse variance to <span class="math notranslate nohighlight">\(\beta_t\)</span> or <span class="math notranslate nohighlight">\(\tilde\beta_t\)</span>, which matters when
+there are few steps, so they learned an interpolation between the two:</p>
+<div class="math notranslate nohighlight">
+\[\Sigma_\theta(x_t, t) = \exp\big(v \log \beta_t + (1 - v) \log \tilde\beta_t\big).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.schedules.cosine_schedule" title="generativeaikit.diffusion.systems.schedules.cosine_schedule"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.schedules.cosine_schedule()</span></code></a> and
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.schedules.snr" title="generativeaikit.diffusion.systems.schedules.snr"><code class="xref py py-func docutils literal notranslate"><span class="pre">snr()</span></code></a>, plus
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.improved.interpolated_variance" title="generativeaikit.diffusion.systems.improved.interpolated_variance"><code class="xref py py-func docutils literal notranslate"><span class="pre">interpolated_variance()</span></code></a>. On Gaussian data the true
+reverse variance is known
+(<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.improved.gaussian_reverse_variance" title="generativeaikit.diffusion.systems.improved.gaussian_reverse_variance"><code class="xref py py-func docutils literal notranslate"><span class="pre">gaussian_reverse_variance()</span></code></a>), so the learned
+<span class="math notranslate nohighlight">\(v\)</span> is replaced by the exact optimum
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.improved.optimal_interpolation" title="generativeaikit.diffusion.systems.improved.optimal_interpolation"><code class="xref py py-func docutils literal notranslate"><span class="pre">optimal_interpolation()</span></code></a>. It gives the lowest bound
+at every number of steps. Under the linear schedule 17% of steps have an SNR below
+<span class="math notranslate nohighlight">\(10^{-3}\)</span>; under the cosine schedule 2% do.</p>
+<p><em>References:</em> A. Nichol and P. Dhariwal, “Improved denoising diffusion probabilistic
+models”, <em>ICML</em> (2021), <a class="reference external" href="https://arxiv.org/abs/2102.09672">arXiv:2102.09672</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Nichol and Dhariwal made two changes to DDPM that improve its log-likelihood and let it sample in fewer steps. First, a cosine schedule, \bar\alpha_t = f(t)/f(0) with f(t) = \cos^2\!\big(\tfrac{\pi}{2} \tfrac{t/T + s}{1 + s}\big), which destroys information gradually where the linear schedule wastes its last steps on pure noise. Second, a learned reverse variance that interpolates between the two fixed DDPM choices in log space,"><img alt="" src="../_images/sphx_glr_plot_09_improved_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/sampling/plot_09_improved.html"><span class="doc">Improved denoising diffusion probabilistic models (2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Improved denoising diffusion probabilistic models (2021)</div>
+</div></div></section>
+<section id="classifier-guidance">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">2021 – Classifier guidance</a><a class="headerlink" href="#classifier-guidance" title="Link to this heading">#</a></h2>
+<p>Prafulla Dhariwal and Alex Nichol showed that diffusion beats GANs on ImageNet, partly by
+steering the sampler with a classifier trained on noisy images. By Bayes’ rule the
+conditional score is the unconditional score plus a classifier gradient, and they scaled
+that gradient:</p>
+<div class="math notranslate nohighlight">
+\[\hat\varepsilon(x_t) = \varepsilon_\theta(x_t)
+- s \sqrt{1 - \bar\alpha_t}\; \nabla_{x_t} \log p_\phi(y \mid x_t).\]</div>
+<p>A scale <span class="math notranslate nohighlight">\(s &gt; 1\)</span> trades diversity for samples that look more like the class.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.guidance.classifier_guided_eps" title="generativeaikit.diffusion.systems.guidance.classifier_guided_eps"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.guidance.classifier_guided_eps()</span></code></a>, with the
+ring’s exact noisy-classifier gradient
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.guidance.exact_classifier_grad" title="generativeaikit.diffusion.systems.guidance.exact_classifier_grad"><code class="xref py py-func docutils literal notranslate"><span class="pre">exact_classifier_grad()</span></code></a> in place of a trained
+classifier (<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.guidance.classifier_loss" title="generativeaikit.diffusion.systems.guidance.classifier_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">classifier_loss()</span></code></a> and
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.guidance.classifier_grad" title="generativeaikit.diffusion.systems.guidance.classifier_grad"><code class="xref py py-func docutils literal notranslate"><span class="pre">classifier_grad()</span></code></a> train one). Asking for one mode,
+the fraction of samples landing in it rises from 0.12 unguided to 0.99 at <span class="math notranslate nohighlight">\(s = 1\)</span>.</p>
+<p><em>References:</em> P. Dhariwal and A. Nichol, “Diffusion models beat GANs on image synthesis”,
+<em>NeurIPS</em> (2021), <a class="reference external" href="https://arxiv.org/abs/2105.05233">arXiv:2105.05233</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Dhariwal and Nichol steered an unconditional diffusion model towards a class by adding the gradient of a classifier trained on noisy images. By Bayes&#x27; rule the conditional score is the unconditional score plus the classifier&#x27;s gradient; scaling that gradient by s samples from a sharpened distribution p(x)\,p(y \mid x)^s:"><img alt="" src="../_images/sphx_glr_plot_10_classifier_guidance_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/guidance/plot_10_classifier_guidance.html"><span class="doc">Classifier guidance (2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Classifier guidance (2021)</div>
+</div></div></section>
+<section id="discrete-diffusion-d3pm">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2021 – Discrete diffusion (D3PM)</a><a class="headerlink" href="#discrete-diffusion-d3pm" title="Link to this heading">#</a></h2>
+<p>Jacob Austin, Daniel Johnson, Jonathan Ho, Daniel Tarlow and Rianne van den Berg defined
+diffusion on categorical data through transition matrices. A one-hot token evolves as</p>
+<div class="math notranslate nohighlight">
+\[q(x_t \mid x_0) = \operatorname{Cat}(x_t;\ x_0 \bar Q_t), \qquad
+\bar Q_t = Q_1 \cdots Q_t,\]</div>
+<p>with a uniform, Gaussian-like or <em>absorbing</em> (mask) <span class="math notranslate nohighlight">\(Q_t\)</span>. A network predicts
+<span class="math notranslate nohighlight">\(p_\theta(x_0 \mid x_t)\)</span>, and the reverse step marginalizes the exact posterior over
+it. The absorbing process links diffusion to BERT-style masked language modelling, and it
+is where diffusion language models start.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.d3pm.uniform_process" title="generativeaikit.diffusion.systems.d3pm.uniform_process"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.d3pm.uniform_process()</span></code></a>,
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.d3pm.absorbing_process" title="generativeaikit.diffusion.systems.d3pm.absorbing_process"><code class="xref py py-func docutils literal notranslate"><span class="pre">absorbing_process()</span></code></a>,
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.d3pm.d3pm_loss" title="generativeaikit.diffusion.systems.d3pm.d3pm_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">d3pm_loss()</span></code></a> (the hybrid loss) and
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.d3pm.d3pm_sample" title="generativeaikit.diffusion.systems.d3pm.d3pm_sample"><code class="xref py py-func docutils literal notranslate"><span class="pre">d3pm_sample()</span></code></a>. A 19k-parameter
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.networks.TokenDenoiser" title="generativeaikit.diffusion.systems.networks.TokenDenoiser"><code class="xref py py-class docutils literal notranslate"><span class="pre">TokenDenoiser</span></code></a> from the <code class="docutils literal notranslate"><span class="pre">d3pm</span></code> checkpoint takes
+20 steps on Dyck strings, not text. About 43% of its samples are balanced, against none
+from a per-position factorized baseline.</p>
+<p><em>References:</em> J. Austin, D. D. Johnson, J. Ho, D. Tarlow and R. van den Berg, “Structured
+denoising diffusion models in discrete state-spaces”, <em>NeurIPS</em> (2021),
+<a class="reference external" href="https://arxiv.org/abs/2107.03006">arXiv:2107.03006</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Austin, Johnson, Ho, Tarlow and van den Berg carried diffusion over to discrete data. Each token is a one-hot row vector, and one forward step multiplies it by a transition matrix Q_t, so the marginal after t steps is again a matrix product,"><img alt="" src="../_images/sphx_glr_plot_11_d3pm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/text/plot_11_d3pm.html"><span class="doc">Discrete diffusion: D3PM (2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Discrete diffusion: D3PM (2021)</div>
+</div></div></section>
+<section id="latent-diffusion-models">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2022 – Latent diffusion models</a><a class="headerlink" href="#latent-diffusion-models" title="Link to this heading">#</a></h2>
+<p>Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser and Björn Ommer split image
+generation in two. An autoencoder, trained once, compresses images to a latent grid that
+keeps their perceptual content; diffusion runs on the latents:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal L_{\text{LDM}} = \mathbb E_{\mathcal E(x), \varepsilon, t}
+\big\|\varepsilon - \varepsilon_\theta(z_t, t, \tau(y))\big\|^2 .\]</div>
+<p>The expensive network sees far fewer dimensions, and cross-attention to a text encoder
+<span class="math notranslate nohighlight">\(\tau(y)\)</span> made the model the basis of Stable Diffusion.</p>
+<p><em>Implementation:</em> the <code class="docutils literal notranslate"><span class="pre">ldm</span></code> checkpoint holds a
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.networks.ConvAutoencoder" title="generativeaikit.diffusion.systems.networks.ConvAutoencoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConvAutoencoder</span></code></a> mapping 16x16x3 shapes to a
+4x4x4 latent (12 times fewer numbers) and a
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.networks.ScoreMLP" title="generativeaikit.diffusion.systems.networks.ScoreMLP"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScoreMLP</span></code></a> prior on the normalized latents. There
+is no perceptual or adversarial loss and no text conditioning. Sixteen samples take about
+0.01 s, against 0.9 s for the pixel-space U-Net.</p>
+<p><em>References:</em> R. Rombach, A. Blattmann, D. Lorenz, P. Esser and B. Ommer, “High-resolution
+image synthesis with latent diffusion models”, <em>CVPR</em> (2022),
+<a class="reference external" href="https://arxiv.org/abs/2112.10752">arXiv:2112.10752</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Rombach, Blattmann, Lorenz, Esser and Ommer moved diffusion out of pixel space. An autoencoder, trained once, compresses images to a small latent grid that keeps their perceptual content; the diffusion model runs on the latents, and the decoder renders the result:"><img alt="" src="../_images/sphx_glr_plot_12_ldm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/images/plot_12_ldm.html"><span class="doc">Latent diffusion models (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Latent diffusion models (2022)</div>
+</div></div></section>
+<section id="classifier-free-guidance">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2022 – Classifier-free guidance</a><a class="headerlink" href="#classifier-free-guidance" title="Link to this heading">#</a></h2>
+<p>Jonathan Ho and Tim Salimans removed the classifier. One network is trained both with and
+without the condition, by dropping the label with some probability, and sampling
+extrapolates from the unconditional prediction towards the conditional one:</p>
+<div class="math notranslate nohighlight">
+\[\hat\varepsilon = (1 + w)\, \varepsilon_\theta(x_t, y) - w\, \varepsilon_\theta(x_t, \varnothing).\]</div>
+<p>The implicit classifier <span class="math notranslate nohighlight">\(p(y \mid x_t) \propto p(x_t \mid y) / p(x_t)\)</span> is raised to
+the power <span class="math notranslate nohighlight">\(w\)</span>. Every text-to-image model since guides this way.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.guidance.cfg_eps" title="generativeaikit.diffusion.systems.guidance.cfg_eps"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.guidance.cfg_eps()</span></code></a>, with
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.ddpm.ddpm_loss" title="generativeaikit.diffusion.systems.ddpm.ddpm_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">ddpm_loss()</span></code></a>’s <code class="docutils literal notranslate"><span class="pre">p_uncond</span></code> and <code class="docutils literal notranslate"><span class="pre">null_class</span></code> for
+label dropout. A 70k-parameter <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.networks.ScoreMLP" title="generativeaikit.diffusion.systems.networks.ScoreMLP"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScoreMLP</span></code></a> trained
+in the example concentrates one ring mode as <span class="math notranslate nohighlight">\(w\)</span> grows. The <code class="docutils literal notranslate"><span class="pre">ddpm_shapes</span></code> U-Net
+checkpoint shows the same narrowing on images.</p>
+<p><em>References:</em> J. Ho and T. Salimans, “Classifier-free diffusion guidance”, <em>NeurIPS
+Workshop on Deep Generative Models</em> (2021, arXiv 2022),
+<a class="reference external" href="https://arxiv.org/abs/2207.12598">arXiv:2207.12598</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Ho and Salimans removed the separate classifier. One network is trained both with and without the label, by replacing the label with a null token a fraction of the time. At sampling time the two predictions are extrapolated,"><img alt="" src="../_images/sphx_glr_plot_13_cfg_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/guidance/plot_13_cfg.html"><span class="doc">Classifier-free guidance (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Classifier-free guidance (2022)</div>
+</div></div></section>
+<section id="elucidating-the-design-space-edm">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2022 – Elucidating the design space (EDM)</a><a class="headerlink" href="#elucidating-the-design-space-edm" title="Link to this heading">#</a></h2>
+<p>Tero Karras, Miika Aittala, Timo Aila and Samuli Laine separated the choices that earlier
+papers had tangled together. They wrote the ODE in terms of the noise level
+<span class="math notranslate nohighlight">\(\sigma\)</span>, preconditioned the network so its inputs and targets have unit variance,
+and spaced the levels as</p>
+<div class="math notranslate nohighlight">
+\[\sigma_i = \Big(\sigma_{\max}^{1/\rho}
++ \tfrac{i}{N - 1}\big(\sigma_{\min}^{1/\rho} - \sigma_{\max}^{1/\rho}\big)\Big)^\rho,
+\qquad \rho = 7,\]</div>
+<p>then sampled with Heun’s second-order method. State-of-the-art samples came in 35 network
+evaluations.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.edm.karras_sigmas" title="generativeaikit.diffusion.systems.edm.karras_sigmas"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.edm.karras_sigmas()</span></code></a>,
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.edm.edm_precondition" title="generativeaikit.diffusion.systems.edm.edm_precondition"><code class="xref py py-func docutils literal notranslate"><span class="pre">edm_precondition()</span></code></a>,
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.edm.edm_loss" title="generativeaikit.diffusion.systems.edm.edm_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">edm_loss()</span></code></a> and
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.edm.edm_sample" title="generativeaikit.diffusion.systems.edm.edm_sample"><code class="xref py py-func docutils literal notranslate"><span class="pre">edm_sample()</span></code></a> (Euler or Heun), with the ring’s exact
+denoiser as an oracle. Heun beats Euler only from about 31 evaluations, and Karras levels
+beat uniform ones throughout. A learned ScoreMLP reaches an MMD of 0.001 in 35 evaluations.
+Stochastic churn is left out.</p>
+<p><em>References:</em> T. Karras, M. Aittala, T. Aila and S. Laine, “Elucidating the design space of
+diffusion-based generative models”, <em>NeurIPS</em> (2022),
+<a class="reference external" href="https://arxiv.org/abs/2206.00364">arXiv:2206.00364</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Karras, Aittala, Aila and Laine separated the choices that earlier papers had tangled together. With x = y + \sigma n and a denoiser D(x, \sigma) the probability flow ODE becomes"><img alt="" src="../_images/sphx_glr_plot_14_edm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/fast/plot_14_edm.html"><span class="doc">Elucidating the design space of diffusion models (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Elucidating the design space of diffusion models (2022)</div>
+</div></div></section>
+<section id="progressive-distillation">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2022 – Progressive distillation</a><a class="headerlink" href="#progressive-distillation" title="Link to this heading">#</a></h2>
+<p>Tim Salimans and Jonathan Ho halved the number of sampling steps repeatedly. A student
+initialized from the teacher learns to match two deterministic teacher DDIM steps with one
+of its own. It then becomes the teacher for the next round:</p>
+<div class="math notranslate nohighlight">
+\[\tilde x = \frac{z_{t''} - (\sigma_{t''}/\sigma_t)\, z_t}
+{\alpha_{t''} - (\sigma_{t''}/\sigma_t)\, \alpha_t}, \qquad
+\mathcal L = w(\lambda_t)\, \big\|\tilde x - \hat x_\eta(z_t)\big\|^2 .\]</div>
+<p>Each round costs a fraction of the original training, and 8192 steps shrink to 4.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.distill.distillation_target" title="generativeaikit.diffusion.systems.distill.distillation_target"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.distill.distillation_target()</span></code></a>,
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.distill.distillation_loss" title="generativeaikit.diffusion.systems.distill.distillation_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">distillation_loss()</span></code></a> and
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.distill.denoiser_sample" title="generativeaikit.diffusion.systems.distill.denoiser_sample"><code class="xref py py-func docutils literal notranslate"><span class="pre">denoiser_sample()</span></code></a> on the cosine
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.distill.cosine_alpha_sigma" title="generativeaikit.diffusion.systems.distill.cosine_alpha_sigma"><code class="xref py py-func docutils literal notranslate"><span class="pre">cosine_alpha_sigma()</span></code></a>. The first teacher is the
+ring’s exact denoiser, and four rounds take 16 steps to 1. The one-step student’s MMD
+(about 0.015) is far below the exact one-step DDIM’s (1.1).</p>
+<p><em>References:</em> T. Salimans and J. Ho, “Progressive distillation for fast sampling of
+diffusion models”, <em>ICLR</em> (2022), <a class="reference external" href="https://arxiv.org/abs/2202.00512">arXiv:2202.00512</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Salimans and Ho halved the number of sampling steps again and again. A student, initialized from its teacher, learns to cover two of the teacher&#x27;s deterministic DDIM steps with one of its own. From (z_t, t) the teacher takes two steps of size 1/2N and lands on z_{t&#x27;&#x27;}; the student&#x27;s target is the clean-data prediction \tilde x for which a single DDIM step lands on the same point,"><img alt="" src="../_images/sphx_glr_plot_15_distillation_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/fast/plot_15_distillation.html"><span class="doc">Progressive distillation (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Progressive distillation (2022)</div>
+</div></div></section>
+<section id="diffusion-transformers">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2022 – Diffusion transformers</a><a class="headerlink" href="#diffusion-transformers" title="Link to this heading">#</a></h2>
+<p>William Peebles and Saining Xie replaced the U-Net with a vision transformer over patches
+of the latent image. The timestep and class condition each block through adaLN-Zero:
+scale, shift and gate are regressed from the conditioning vector <span class="math notranslate nohighlight">\(c\)</span>, and the gate
+starts at zero, so every block starts as the identity,</p>
+<div class="math notranslate nohighlight">
+\[h \leftarrow h + \alpha(c) \odot \operatorname{Attn}\big(\operatorname{LN}(h)
+(1 + \gamma(c)) + \beta(c)\big).\]</div>
+<p>Sample quality tracked the transformer’s compute, which gave diffusion the scaling
+behaviour of language models.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.networks.TinyDiT" title="generativeaikit.diffusion.systems.networks.TinyDiT"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.networks.TinyDiT</span></code></a> with 2x2 patches on
+16x16 pixel images (no latent space) from the <code class="docutils literal notranslate"><span class="pre">dit</span></code> checkpoint. Its held-out
+denoising loss (0.029) is half the U-Net’s (0.059), with twice the parameters.</p>
+<p><em>References:</em> W. Peebles and S. Xie, “Scalable diffusion models with transformers”, <em>ICCV</em>
+(2023), <a class="reference external" href="https://arxiv.org/abs/2212.09748">arXiv:2212.09748</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Peebles and Xie replaced the U-Net with a plain vision transformer. The (latent) image is cut into p \times p patches, each patch becomes a token, and the timestep and class condition every block through adaLN-Zero: a layer norm whose scale and shift, plus a gate on each residual branch, are regressed from the conditioning vector c and initialized so every block starts as the identity,"><img alt="" src="../_images/sphx_glr_plot_16_dit_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/images/plot_16_dit.html"><span class="doc">Diffusion transformers (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Diffusion transformers (2022)</div>
+</div></div></section>
+<section id="consistency-models">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2023 – Consistency models</a><a class="headerlink" href="#consistency-models" title="Link to this heading">#</a></h2>
+<p>Yang Song, Prafulla Dhariwal, Mark Chen and Ilya Sutskever trained a network that maps any
+point on a probability-flow trajectory straight to the trajectory’s origin. Its
+parameterization forces the boundary condition <span class="math notranslate nohighlight">\(f(x, \epsilon) = x\)</span>, and training
+makes adjacent points on a trajectory agree:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal L = \mathbb E\, d\big(f_\theta(x_{t_{n+1}}, t_{n+1}),\
+f_{\theta^-}(\hat x_{t_n}, t_n)\big),\]</div>
+<p>with <span class="math notranslate nohighlight">\(\theta^-\)</span> an exponential moving average. One evaluation gives a sample. A few
+more, alternating denoising with fresh noise, refine it.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.consistency.consistency_fn" title="generativeaikit.diffusion.systems.consistency.consistency_fn"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.consistency.consistency_fn()</span></code></a>,
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.consistency.consistency_loss" title="generativeaikit.diffusion.systems.consistency.consistency_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">consistency_loss()</span></code></a> (distillation from the exact
+ODE), <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.consistency.ema_update" title="generativeaikit.diffusion.systems.consistency.ema_update"><code class="xref py py-func docutils literal notranslate"><span class="pre">ema_update()</span></code></a> and
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.consistency.consistency_sample" title="generativeaikit.diffusion.systems.consistency.consistency_sample"><code class="xref py py-func docutils literal notranslate"><span class="pre">consistency_sample()</span></code></a> for multistep plans, with
+a squared-error metric in place of LPIPS. One step gives an MMD of 0.055 and three give
+0.007, against 0.1 for the exact ODE with three steps.</p>
+<p><em>References:</em> Y. Song, P. Dhariwal, M. Chen and I. Sutskever, “Consistency models”, <em>ICML</em>
+(2023), <a class="reference external" href="https://arxiv.org/abs/2303.01469">arXiv:2303.01469</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Song, Dhariwal, Chen and Sutskever trained a network to jump from any point of a probability flow trajectory straight to its end. A consistency function satisfies"><img alt="" src="../_images/sphx_glr_plot_17_consistency_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/fast/plot_17_consistency.html"><span class="doc">Consistency models (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Consistency models (2023)</div>
+</div></div></section>
+<section id="large-language-diffusion-models-llada-check">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2025 – Large language diffusion models (LLaDA) [check]</a><a class="headerlink" href="#large-language-diffusion-models-llada-check" title="Link to this heading">#</a></h2>
+<p>Shen Nie, Fengqi Zhu, Zebin You and colleagues trained an 8B-parameter masked diffusion
+language model from scratch, competitive with autoregressive models of the same size. A
+time <span class="math notranslate nohighlight">\(t \sim U(0, 1)\)</span> masks each token with probability <span class="math notranslate nohighlight">\(t\)</span>, and a
+bidirectional transformer with no time input predicts the masks under a likelihood bound:</p>
+<div class="math notranslate nohighlight">
+\[-\log p_\theta(x_0) \le -\mathbb E_{t, x_t}\Big[\frac1t \sum_i
+\mathbf 1[x_t^i = \mathrm M]\, \log p_\theta(x_0^i \mid x_t)\Big].\]</div>
+<p>Sampling unmasks a fully masked response over a fixed number of steps, re-masking the
+least confident predictions. The model does not suffer the “reversal curse” of
+left-to-right models.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.masked.masked_loss" title="generativeaikit.diffusion.systems.masked.masked_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.masked.masked_loss()</span></code></a> (with a prompt
+length for SFT) and <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.masked.llada_sample" title="generativeaikit.diffusion.systems.masked.llada_sample"><code class="xref py py-func docutils literal notranslate"><span class="pre">llada_sample()</span></code></a>, with
+low-confidence or random re-masking. An 18k-parameter
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.networks.TokenDenoiser" title="generativeaikit.diffusion.systems.networks.TokenDenoiser"><code class="xref py py-class docutils literal notranslate"><span class="pre">TokenDenoiser</span></code></a> from the <code class="docutils literal notranslate"><span class="pre">llada</span></code> checkpoint is
+trained on Dyck strings. At 12 steps low-confidence re-masking makes 80% of samples
+balanced, against 43% for random re-masking. Semi-autoregressive block sampling is left
+out.</p>
+<p><em>References:</em> S. Nie, F. Zhu, Z. You, X. Zhang, J. Ou, J. Hu, J. Zhou, Y. Lin, J.-R. Wen
+and C. Li, “Large language diffusion models”, <em>NeurIPS</em> (2025),
+<a class="reference external" href="https://arxiv.org/abs/2502.09992">arXiv:2502.09992</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Nie, Zhu, You and colleagues trained an 8B-parameter language model with no left-to-right factorization. A time t \sim U(0, 1) masks each token independently with probability t; a bidirectional transformer, with no time input, predicts the masked tokens, and the loss bounds the negative log-likelihood:"><img alt="" src="../_images/sphx_glr_plot_18_llada_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/text/plot_18_llada.html"><span class="doc">Masked diffusion language models: LLaDA (2025)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Masked diffusion language models: LLaDA (2025)</div>
+</div></div></section>
+<section id="continuous-latent-diffusion-language-models-cola-dlm-check">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">2026 – Continuous latent diffusion language models (Cola DLM) [check]</a><a class="headerlink" href="#continuous-latent-diffusion-language-models-cola-dlm-check" title="Link to this heading">#</a></h2>
+<p>Masked diffusion works on the tokens themselves. Cola DLM goes back to continuous Gaussian
+diffusion by changing the space: a text VAE encodes sequences into continuous latents, a
+diffusion prior (a block-causal DiT) models them, and the decoder maps sampled latents
+back to tokens,</p>
+<div class="math notranslate nohighlight">
+\[x \sim p_\psi(x \mid z_0), \qquad z_0 \sim p_\theta(z_0), \qquad
+\mathcal L_{\text{VAE}} = -\mathbb E_{q(z \mid x)} \log p_\psi(x \mid z)
++ \beta\, \mathrm{KL}\big(q(z \mid x) \,\|\, \mathcal N(0, I)\big).\]</div>
+<p>The text is generated as a whole, in a smooth space where image-diffusion tools apply
+unchanged.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.cola.vae_loss" title="generativeaikit.diffusion.systems.cola.vae_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.diffusion.systems.cola.vae_loss()</span></code></a>,
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.cola.encode_latents" title="generativeaikit.diffusion.systems.cola.encode_latents"><code class="xref py py-func docutils literal notranslate"><span class="pre">encode_latents()</span></code></a> and
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.cola.latent_sample" title="generativeaikit.diffusion.systems.cola.latent_sample"><code class="xref py py-func docutils literal notranslate"><span class="pre">latent_sample()</span></code></a>, with a
+<a class="reference internal" href="../api/diffusion.html#generativeaikit.diffusion.systems.networks.TextVAE" title="generativeaikit.diffusion.systems.networks.TextVAE"><code class="xref py py-class docutils literal notranslate"><span class="pre">TextVAE</span></code></a> and an MLP prior from the <code class="docutils literal notranslate"><span class="pre">cola</span></code>
+checkpoint. A sequence is one 16-dimensional latent block. The VAE reconstructs held-out
+strings exactly. Decoded prior samples are balanced 23% of the time, against 9% for
+Gaussian latents with matched moments. The block-causal structure is left out.</p>
+<p><em>References:</em> Guo, Zhao, Zhao et al., “Continuous latent diffusion language model” (2026),
+<a class="reference external" href="https://arxiv.org/abs/2605.06548">arXiv:2605.06548</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Masked diffusion works on the tokens themselves. Guo, Zhao, Zhao and colleagues&#x27; Cola DLM goes back to continuous Gaussian diffusion by changing the space: a text VAE encodes a sequence into a continuous latent, a diffusion prior models the latents, and the decoder turns a sampled latent back into tokens,"><img alt="" src="../_images/sphx_glr_plot_19_cola_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/diffusion/text/plot_19_cola.html"><span class="doc">Continuous latent diffusion language models: Cola DLM (2026)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Continuous latent diffusion language models: Cola DLM (2026)</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="flows_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Normalizing flows: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="multimodal_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Multimodal models: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reverse-time-diffusion">1982 – Reverse-time diffusion</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#score-matching">2005 – Score matching</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#denoising-score-matching">2011 – Denoising score matching</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diffusion-probabilistic-models">2015 – Diffusion probabilistic models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#noise-conditional-score-networks-and-annealed-langevin">2019 – Noise-conditional score networks and annealed Langevin</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#denoising-diffusion-probabilistic-models">2020 – Denoising diffusion probabilistic models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#denoising-diffusion-implicit-models">2020 – Denoising diffusion implicit models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#score-based-generative-modeling-through-sdes">2021 – Score-based generative modeling through SDEs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#improved-ddpm">2021 – Improved DDPM</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classifier-guidance">2021 – Classifier guidance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discrete-diffusion-d3pm">2021 – Discrete diffusion (D3PM)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#latent-diffusion-models">2022 – Latent diffusion models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classifier-free-guidance">2022 – Classifier-free guidance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elucidating-the-design-space-edm">2022 – Elucidating the design space (EDM)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#progressive-distillation">2022 – Progressive distillation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diffusion-transformers">2022 – Diffusion transformers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#consistency-models">2023 – Consistency models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#large-language-diffusion-models-llada-check">2025 – Large language diffusion models (LLaDA) [check]</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#continuous-latent-diffusion-language-models-cola-dlm-check">2026 – Continuous latent diffusion language models (Cola DLM) [check]</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/diffusion_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

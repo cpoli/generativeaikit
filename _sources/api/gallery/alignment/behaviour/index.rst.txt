@@ -1,0 +1,88 @@
+
+
+.. _sphx_glr_api_gallery_alignment_behaviour:
+
+Shaping behaviour
+-----------------
+
+What the pipeline teaches beyond a single task: instruction tuning across tasks, a
+rule-based constitution that labels its own preferences, and the sycophancy a preference
+model learns when people prefer being agreed with.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Wei et al. (FLAN) fine-tuned a pretrained model on many tasks, each phrased as a natural-language instruction, and found that it followed new instructions far better. The instruction is what lets one set of weights hold many input-output maps:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/behaviour/images/thumb/sphx_glr_plot_06_flan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/behaviour/plot_06_flan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Finetuned language models are zero-shot learners (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bai et al. replaced human harmlessness labels with a written constitution. A model critiques a response against a principle, revises it, and an AI labeller compares responses to train the preference model (RLAIF):">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/behaviour/images/thumb/sphx_glr_plot_08_constitutional_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/behaviour/plot_08_constitutional`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Constitutional AI: harmlessness from AI feedback (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Perez et al. found that larger RLHF models more often repeat a user&#x27;s stated view, and Sharma et al. traced it to human preference data that rewards agreement. If a learned reward mixes correctness with agreeing with the stated belief b,">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/behaviour/images/thumb/sphx_glr_plot_12_sycophancy_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/behaviour/plot_12_sycophancy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sycophancy in language models (2022--2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/alignment/behaviour/plot_06_flan
+   /api/gallery/alignment/behaviour/plot_08_constitutional
+   /api/gallery/alignment/behaviour/plot_12_sycophancy
+

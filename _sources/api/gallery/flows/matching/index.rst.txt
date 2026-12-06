@@ -1,0 +1,122 @@
+
+
+.. _sphx_glr_api_gallery_flows_matching:
+
+Simulation-free training of continuous flows
+--------------------------------------------
+
+Flow matching, rectified flow, stochastic interpolants, OT-CFM and logit-normal time sampling, compared by straightness and the number of steps they need.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Training a continuous flow by maximum likelihood means solving the ODE at every step. Yaron Lipman, Ricky Chen, Heli Ben-Hamu, Maximilian Nickel and Matt Le regressed the field directly on the velocity of a conditional path instead, with no solver in the loop:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/matching/images/thumb/sphx_glr_plot_14_flow_matching_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/matching/plot_14_flow_matching`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Flow matching (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Xingchao Liu, Chengyue Gong and Qiang Liu trained on straight lines, x_t = (1 - t) x_0 + t x_1 with target x_1 - x_0, and then reflowed: draw noise, push it through the learned ODE, and train a new field on those deterministic pairs.">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/matching/images/thumb/sphx_glr_plot_15_rectified_flow_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/matching/plot_15_rectified_flow`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Rectified flow (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Michael Albergo and Eric Vanden-Eijnden framed flow matching as a choice of interpolant between two densities, any path with the right endpoints, plus an optional latent noise that vanishes at both ends:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/matching/images/thumb/sphx_glr_plot_16_stochastic_interpolants_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/matching/plot_16_stochastic_interpolants`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Stochastic interpolants (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Alexander Tong and colleagues kept the straight-line path but changed which noise sample is paired with which data point. Within each minibatch they solve the assignment problem">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/matching/images/thumb/sphx_glr_plot_17_ot_cfm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/matching/plot_17_ot_cfm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Minibatch optimal-transport flow matching (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Patrick Esser and colleagues trained rectified flows for text-to-image models and compared ways of choosing the training time. Uniform t spends as much effort near the endpoints, where the target velocity is easy to predict (near t = 0 it is almost the data mean minus the noise), as in the middle. Their best sampler was logit-normal:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/matching/images/thumb/sphx_glr_plot_18_logit_normal_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/matching/plot_18_logit_normal`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Logit-normal timestep sampling (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/flows/matching/plot_14_flow_matching
+   /api/gallery/flows/matching/plot_15_rectified_flow
+   /api/gallery/flows/matching/plot_16_stochastic_interpolants
+   /api/gallery/flows/matching/plot_17_ot_cfm
+   /api/gallery/flows/matching/plot_18_logit_normal
+

@@ -1,0 +1,69 @@
+
+
+.. _sphx_glr_api_gallery_multimodal_captioning:
+
+Describing images
+-----------------
+
+Neural image captioning: an image vector that starts an LSTM, then soft attention over
+image regions before every word.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Vinyals et al. (2015) encode the image once with a CNN, feed that vector to an LSTM as its first input, then train the LSTM to maximise \sum_t \log p(S_t \mid I, S_{&lt;t}) over the caption words. Here a linear image encoder stands in for the CNN; the captions follow a fixed grammar, so each generated caption is scored attribute by attribute.">
+
+.. only:: html
+
+  .. image:: /api/gallery/multimodal/captioning/images/thumb/sphx_glr_plot_03_show_and_tell_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/multimodal/captioning/plot_03_show_and_tell`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2015 -- Show and Tell: an image vector starts the language model</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Xu et al. (2015) keep a grid of region vectors a_i instead of one image vector. Before each word the LSTM scores every region, e_{ti} = w^\top \tanh(W_a a_i + W_h h_{t-1}), and reads the context z_t = \sum_i \alpha_{ti} a_i with \alpha_t = \mathrm{softmax}(e_t). The weights show where the model looks: when it is about to name the colour, almost all of them sit on the shape.">
+
+.. only:: html
+
+  .. image:: /api/gallery/multimodal/captioning/images/thumb/sphx_glr_plot_04_show_attend_tell_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/multimodal/captioning/plot_04_show_attend_tell`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2015 -- Show, Attend and Tell: attention over image regions</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/multimodal/captioning/plot_03_show_and_tell
+   /api/gallery/multimodal/captioning/plot_04_show_attend_tell
+

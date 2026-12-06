@@ -1,0 +1,87 @@
+
+
+.. _sphx_glr_api_gallery_decoding_fast:
+
+Faster decoding
+---------------
+
+More than one token per expensive forward pass: speculative decoding, blockwise
+parallel decoding and Medusa heads, each checked against the model it accelerates.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Leviathan, Kalman and Matias (2022) and Chen et al. (2023) let a cheap draft model q propose \gamma tokens, which the target p checks in one parallel call. Draft token x is accepted with probability \min(1, p(x)/q(x)). On the first rejection a replacement is drawn from the residual">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/fast/images/thumb/sphx_glr_plot_10_speculative_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/fast/plot_10_speculative`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Speculative sampling (2022/23)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Stern, Shazeer and Uszkoreit added k proposal heads that guess the next k tokens at once. One parallel call of the base model then verifies the guesses, and the longest prefix that agrees with its greedy choices is kept:">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/fast/images/thumb/sphx_glr_plot_11_blockwise_parallel_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/fast/plot_11_blockwise_parallel`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Blockwise parallel decoding (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Cai et al. kept a single model and trained k small extra heads on its last hidden state h_t, head j predicting the token j + 1 steps ahead:">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/fast/images/thumb/sphx_glr_plot_12_medusa_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/fast/plot_12_medusa`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Medusa heads (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/decoding/fast/plot_10_speculative
+   /api/gallery/decoding/fast/plot_11_blockwise_parallel
+   /api/gallery/decoding/fast/plot_12_medusa
+

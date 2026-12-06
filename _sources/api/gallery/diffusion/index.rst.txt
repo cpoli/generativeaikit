@@ -1,0 +1,519 @@
+:orphan:
+
+generativeaikit.diffusion
+=========================
+
+Gallery examples for :mod:`generativeaikit.diffusion`, one per breakthrough on
+:doc:`/history/diffusion_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Fewer sampling steps
+--------------------
+
+EDM's preconditioning and its Heun sampler, progressive distillation, which halves the steps per round, and consistency models, which map any noise level straight to the data. Each method is measured against a many-step reference sampler on 2D data.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Karras, Aittala, Aila and Laine separated the choices that earlier papers had tangled together. With x = y + \sigma n and a denoiser D(x, \sigma) the probability flow ODE becomes">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/fast/images/thumb/sphx_glr_plot_14_edm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/fast/plot_14_edm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Elucidating the design space of diffusion models (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Salimans and Ho halved the number of sampling steps again and again. A student, initialized from its teacher, learns to cover two of the teacher&#x27;s deterministic DDIM steps with one of its own. From (z_t, t) the teacher takes two steps of size 1/2N and lands on z_{t&#x27;&#x27;}; the student&#x27;s target is the clean-data prediction \tilde x for which a single DDIM step lands on the same point,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/fast/images/thumb/sphx_glr_plot_15_distillation_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/fast/plot_15_distillation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Progressive distillation (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Song, Dhariwal, Chen and Sutskever trained a network to jump from any point of a probability flow trajectory straight to its end. A consistency function satisfies">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/fast/images/thumb/sphx_glr_plot_17_consistency_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/fast/plot_17_consistency`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Consistency models (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Guidance
+--------
+
+Guidance steers a diffusion model towards a class. Classifier guidance adds the gradient of a classifier's log-probability, and the scale trades diversity for fidelity. Classifier-free guidance extrapolates from an unconditional prediction to a conditional one and is shown on a 16x16 shapes U-Net.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dhariwal and Nichol steered an unconditional diffusion model towards a class by adding the gradient of a classifier trained on noisy images. By Bayes&#x27; rule the conditional score is the unconditional score plus the classifier&#x27;s gradient; scaling that gradient by s samples from a sharpened distribution p(x)\,p(y \mid x)^s:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/guidance/images/thumb/sphx_glr_plot_10_classifier_guidance_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/guidance/plot_10_classifier_guidance`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Classifier guidance (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ho and Salimans removed the separate classifier. One network is trained both with and without the label, by replacing the label with a null token a fraction of the time. At sampling time the two predictions are extrapolated,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/guidance/images/thumb/sphx_glr_plot_13_cfg_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/guidance/plot_13_cfg`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Classifier-free guidance (2022)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Image diffusion
+---------------
+
+Two architectures on 16x16 shapes, loaded from checkpoints: latent diffusion, which samples in the 4x4x4 code of a small convolutional autoencoder, and the diffusion transformer, a ViT over 2x2 patches that is conditioned by adaptive layer norm.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rombach, Blattmann, Lorenz, Esser and Ommer moved diffusion out of pixel space. An autoencoder, trained once, compresses images to a small latent grid that keeps their perceptual content; the diffusion model runs on the latents, and the decoder renders the result:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/images/images/thumb/sphx_glr_plot_12_ldm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/images/plot_12_ldm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Latent diffusion models (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Peebles and Xie replaced the U-Net with a plain vision transformer. The (latent) image is cut into p \times p patches, each patch becomes a token, and the timestep and class condition every block through adaLN-Zero: a layer norm whose scale and shift, plus a gate on each residual branch, are regressed from the conditioning vector c and initialized so every block starts as the identity,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/images/images/thumb/sphx_glr_plot_16_dit_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/images/plot_16_dit`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Diffusion transformers (2022)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Denoising diffusion samplers
+----------------------------
+
+The discrete-time view: the Sohl-Dickstein variational bound, DDPM ancestral sampling, deterministic DDIM and its inversion, the probability-flow ODE with exact likelihoods, and the learned variances of improved DDPM. Each sampler runs on the exact noise predictor of a 2D Gaussian mixture, so every error comes from the discretization alone.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Deep Unsupervised Learning using Nonequilibrium Thermodynamics introduced diffusion models. A fixed forward Markov chain q(x_t \mid x_{t-1}) slowly destroys structure, and a learned reverse chain p_\theta(x_{t-1}\mid x_t) rebuilds it. The model is trained by a variational bound that splits into one KL divergence per step:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/sampling/images/thumb/sphx_glr_plot_04_sohl_dickstein_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/sampling/plot_04_sohl_dickstein`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sohl-Dickstein's diffusion bound (2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ho, Jain and Abbeel made Sohl-Dickstein&#x27;s model work by changing the parameterization. The forward process has the closed-form marginal x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1-\bar\alpha_t}\,\varepsilon. Instead of the reverse mean, a network predicts the noise \varepsilon, and the weighted bound reduces to plain regression:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/sampling/images/thumb/sphx_glr_plot_06_ddpm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/sampling/plot_06_ddpm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Denoising diffusion probabilistic models (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Song, Meng and Ermon noticed that DDPM&#x27;s training loss only depends on the marginals q(x_t\mid x_0), so any process with those marginals can reuse the same network. They built a family of non-Markovian processes indexed by \eta:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/sampling/images/thumb/sphx_glr_plot_07_ddim_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/sampling/plot_07_ddim`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Denoising diffusion implicit models (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Song, Sohl-Dickstein, Kingma, Kumar, Ermon and Poole unified NCSN and DDPM as two discretizations of a forward stochastic differential equation dx = f(x, t)\,dt + g(t)\,dw: the variance exploding SDE behind NCSN and the variance preserving SDE behind DDPM. Both are reversed by Anderson&#x27;s equation, and both share a deterministic probability flow ODE with the same marginals,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/sampling/images/thumb/sphx_glr_plot_08_score_sde_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/sampling/plot_08_score_sde`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Score-based generative modeling through SDEs (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Nichol and Dhariwal made two changes to DDPM that improve its log-likelihood and let it sample in fewer steps. First, a cosine schedule, \bar\alpha_t = f(t)/f(0) with f(t) = \cos^2\!\big(\tfrac{\pi}{2} \tfrac{t/T + s}{1 + s}\big), which destroys information gradually where the linear schedule wastes its last steps on pure noise. Second, a learned reverse variance that interpolates between the two fixed DDPM choices in log space,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/sampling/images/thumb/sphx_glr_plot_09_improved_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/sampling/plot_09_improved`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Improved denoising diffusion probabilistic models (2021)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Scores and Langevin sampling
+----------------------------
+
+The score of a density is all a diffusion model learns. These examples start from Anderson's reverse-time SDE, fit scores by implicit and denoising score matching, and sample with annealed Langevin dynamics. All of them run on an eight-component Gaussian ring, whose exact score is known in closed form.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Anderson showed that a diffusion dx = f(x, t)\,dt + g(t)\,dw run forwards in time has a reverse-time process that is again a diffusion,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/score/images/thumb/sphx_glr_plot_01_anderson_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/score/plot_01_anderson`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Anderson's reverse-time SDE (1982)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A density known up to its normalizer, p_\theta = \tilde p_\theta / Z(\theta), has a score \nabla \log \tilde p_\theta that does not involve Z. Hyvärinen fitted the score to data by minimizing the Fisher divergence, and integrated by parts to remove the unknown data score:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/score/images/thumb/sphx_glr_plot_02_hyvarinen_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/score/plot_02_hyvarinen`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hyvärinen's score matching (2005)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Vincent connected denoising autoencoders to score matching. Corrupt the data with \tilde x = x + \sigma z and regress the model on the score of the corruption kernel:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/score/images/thumb/sphx_glr_plot_03_vincent_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/score/plot_03_vincent`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Vincent's denoising score matching (2011)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Langevin dynamics turns a score into a sampler:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/score/images/thumb/sphx_glr_plot_05_ncsn_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/score/plot_05_ncsn`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Noise-conditional score networks and annealed Langevin (2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Diffusion for text
+------------------
+
+Discrete and continuous diffusion on Dyck bracket strings, where validity is checked exactly. The examples are D3PM's absorbing-state corruption, LLaDA's masked diffusion with low-confidence remasking, and Cola, which runs diffusion in the latent space of a text VAE.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Austin, Johnson, Ho, Tarlow and van den Berg carried diffusion over to discrete data. Each token is a one-hot row vector, and one forward step multiplies it by a transition matrix Q_t, so the marginal after t steps is again a matrix product,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/text/images/thumb/sphx_glr_plot_11_d3pm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/text/plot_11_d3pm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Discrete diffusion: D3PM (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Nie, Zhu, You and colleagues trained an 8B-parameter language model with no left-to-right factorization. A time t \sim U(0, 1) masks each token independently with probability t; a bidirectional transformer, with no time input, predicts the masked tokens, and the loss bounds the negative log-likelihood:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/text/images/thumb/sphx_glr_plot_18_llada_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/text/plot_18_llada`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Masked diffusion language models: LLaDA (2025)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Masked diffusion works on the tokens themselves. Guo, Zhao, Zhao and colleagues&#x27; Cola DLM goes back to continuous Gaussian diffusion by changing the space: a text VAE encodes a sequence into a continuous latent, a diffusion prior models the latents, and the decoder turns a sampled latent back into tokens,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/text/images/thumb/sphx_glr_plot_19_cola_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/text/plot_19_cola`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Continuous latent diffusion language models: Cola DLM (2026)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/diffusion/fast/index.rst
+   /api/gallery/diffusion/guidance/index.rst
+   /api/gallery/diffusion/images/index.rst
+   /api/gallery/diffusion/sampling/index.rst
+   /api/gallery/diffusion/score/index.rst
+   /api/gallery/diffusion/text/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: diffusion_python.zip </api/gallery/diffusion/diffusion_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: diffusion_jupyter.zip </api/gallery/diffusion/diffusion_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

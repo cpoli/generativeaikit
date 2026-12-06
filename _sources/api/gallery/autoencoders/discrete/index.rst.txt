@@ -1,0 +1,70 @@
+
+
+.. _sphx_glr_api_gallery_autoencoders_discrete:
+
+Discrete latents
+----------------
+
+Vector quantisation gives an autoencoder a finite vocabulary of codes: the VQ-VAE with
+its straight-through gradient and codebook usage, and the two-level VQ-VAE-2 whose codes
+are modelled, and sampled, by a small autoregressive transformer prior.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Van den Oord, Vinyals and Kavukcuoglu replaced the Gaussian code of a VAE by the nearest of K learned codebook vectors, z_q = e_k with k = \arg\min_j \|z_e - e_j\|. The argmin has no gradient, so the decoder&#x27;s gradient is copied straight through to the encoder, and two extra terms train the codebook and keep the encoder committed to it:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/discrete/images/thumb/sphx_glr_plot_13_vq_vae_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/discrete/plot_13_vq_vae`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">VQ-VAE (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Razavi, van den Oord and Vinyals stacked two VQ levels: a top code for global structure and bottom codes, conditioned on it, for local detail. The autoencoder is trained first; then an autoregressive prior is fitted to the discrete codes, and new images are decoded from sampled codes:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/discrete/images/thumb/sphx_glr_plot_14_vq_vae_2_prior_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/discrete/plot_14_vq_vae_2_prior`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">VQ-VAE-2 and a learned code prior (2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/autoencoders/discrete/plot_13_vq_vae
+   /api/gallery/autoencoders/discrete/plot_14_vq_vae_2_prior
+

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Exercises: generativeaikit.decoding" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/exercises/decoding.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.decoding hub · History · Examples · Exercises · API reference Each problem comes from the exercise at the end of a gallery example. Try it in the example’s notebook first, then open..." />
+<meta name="description" content="generativeaikit.decoding hub · History · Examples · Exercises · API reference Each problem comes from the exercise at the end of a gallery example. Try it in the example’s notebook first, then open..." />
+
+    <title>Exercises: generativeaikit.decoding &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'exercises/decoding';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/exercises/decoding.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Exercises: generativeaikit.efficiency" href="efficiency.html" />
+    <link rel="prev" title="Exercises: generativeaikit.alignment" href="alignment.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural.html">Exercises: generativeaikit.neural</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams.html">Exercises: generativeaikit.ngrams</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens.html">Exercises: generativeaikit.tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention.html">Exercises: generativeaikit.attention</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent.html">Exercises: generativeaikit.recurrent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders.html">Exercises: generativeaikit.autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial.html">Exercises: generativeaikit.adversarial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows.html">Normalizing flows: exercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion.html">Exercises: generativeaikit.diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal.html">Exercises: generativeaikit.multimodal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining.html">Exercises: generativeaikit.pretraining</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling.html">Exercises: generativeaikit.scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment.html">Exercises: generativeaikit.alignment</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Exercises: generativeaikit.decoding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency.html">Exercises: generativeaikit.efficiency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning.html">Exercises: generativeaikit.reasoning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools.html">Exercises: generativeaikit.tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability.html">Exercises: generativeaikit.interpretability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">Exercises: generativeaikit.evaluation</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Exercises</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Exercises: generativeaikit.decoding</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="exercises-generativeaikit-decoding">
+<h1>Exercises: generativeaikit.decoding<a class="headerlink" href="#exercises-generativeaikit-decoding" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/decoding.html"><span class="doc">generativeaikit.decoding hub</span></a> · <a class="reference internal" href="../history/decoding_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/decoding/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="#"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/decoding.html"><span class="doc">API reference</span></a></p>
+</div>
+<p>Each problem comes from the exercise at the end of a gallery example. Try it
+in the example’s notebook first, then open the solution. Every solution is
+run by the documentation build, so its code is known to work. The problems
+follow the order of <a class="reference internal" href="../history/decoding_breakthroughs.html"><span class="doc">the history page</span></a>.</p>
+<section id="gumbel-max-the-distribution-of-the-maximum">
+<h2>1. Gumbel-max: the distribution of the maximum<a class="headerlink" href="#gumbel-max-the-distribution-of-the-maximum" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/decoding/sampling/plot_01_gumbel_max.html"><span class="doc">The Gumbel-max trick (1954)</span></a>.
+Show that <span class="math notranslate nohighlight">\(\max_i (\ell_i + G_i)\)</span> is itself Gumbel with location
+<span class="math notranslate nohighlight">\(\log \sum_i e^{\ell_i}\)</span>, and check its mean against
+<code class="docutils literal notranslate"><span class="pre">logsumexp(logits)</span> <span class="pre">+</span> <span class="pre">0.5772</span></code>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">For a standard Gumbel, <span class="math notranslate nohighlight">\(P(G \le g) = \exp(-e^{-g})\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[P\Big(\max_i (\ell_i + G_i) \le g\Big) = \prod_i \exp\big(-e^{\ell_i - g}\big)
+= \exp\Big(-e^{-(g - \log \sum_i e^{\ell_i})}\Big),\]</div>
+<p class="sd-card-text">a Gumbel with location <span class="math notranslate nohighlight">\(\log \sum_i e^{\ell_i}\)</span>, whose mean adds the
+Euler-Mascheroni constant <span class="math notranslate nohighlight">\(0.5772\)</span>.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">logits</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">logits</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">gumbel</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20000</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">m</span><span class="p">)),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="o">.</span><span class="n">reduce</span><span class="p">(</span><span class="n">logits</span><span class="p">))</span> <span class="o">+</span> <span class="mf">0.5772</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">(0.58, 0.58)</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="top-k-the-kept-tokens-are-renormalised">
+<h2>2. Top-k: the kept tokens are renormalised<a class="headerlink" href="#top-k-the-kept-tokens-are-renormalised" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/decoding/sampling/plot_02_top_k.html"><span class="doc">Top-k sampling (2018)</span></a>.
+Sample 2000 tokens from <code class="docutils literal notranslate"><span class="pre">top_k_filter(logits,</span> <span class="pre">3)</span></code> and use
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.sampling.chi_square_test" title="generativeaikit.decoding.systems.sampling.chi_square_test"><code class="xref py py-func docutils literal notranslate"><span class="pre">chi_square_test()</span></code></a> to show the kept tokens follow the
+renormalised distribution.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">logits</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">([</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kept</span> <span class="o">=</span> <span class="n">dec</span><span class="o">.</span><span class="n">top_k_filter</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">samples</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">dec</span><span class="o">.</span><span class="n">sample_categorical</span><span class="p">(</span><span class="n">kept</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2000</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">test</span> <span class="o">=</span> <span class="n">dec</span><span class="o">.</span><span class="n">chi_square_test</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">softmax</span><span class="p">(</span><span class="n">kept</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">test</span><span class="o">.</span><span class="n">observed</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[1007.0, 602.0, 391.0, 0.0, 0.0, 0.0]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">test</span><span class="o">.</span><span class="n">dof</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">p_value</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">(2, 0.45)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The three kept tokens have probabilities <span class="math notranslate nohighlight">\(0.4/0.8\)</span>, <span class="math notranslate nohighlight">\(0.25/0.8\)</span>
+and <span class="math notranslate nohighlight">\(0.15/0.8\)</span>, and the test only counts the cells with nonzero
+expectation, so it has two degrees of freedom. A p-value of 0.45 gives no
+reason to doubt the sampler.</p>
+</div>
+</details></section>
+<section id="viterbi-the-cost-of-exact-search">
+<h2>3. Viterbi: the cost of exact search<a class="headerlink" href="#viterbi-the-cost-of-exact-search" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/decoding/search/plot_06_viterbi.html"><span class="doc">The Viterbi algorithm (1967)</span></a>.
+Count the operations Viterbi performs on <span class="math notranslate nohighlight">\(T\)</span> rolls with <span class="math notranslate nohighlight">\(S\)</span>
+states and compare with brute force for <span class="math notranslate nohighlight">\(T = 300\)</span>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Each of the <span class="math notranslate nohighlight">\(T\)</span> steps maximises over <span class="math notranslate nohighlight">\(S\)</span> predecessors for each
+of <span class="math notranslate nohighlight">\(S\)</span> states, so Viterbi costs <span class="math notranslate nohighlight">\(T S^2\)</span> additions. Brute force
+scores all <span class="math notranslate nohighlight">\(S^T\)</span> paths, each in <span class="math notranslate nohighlight">\(T\)</span> steps.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">T</span><span class="p">,</span> <span class="n">S</span> <span class="o">=</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">T</span> <span class="o">*</span> <span class="n">S</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">S</span><span class="o">**</span><span class="n">T</span><span class="p">)</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span>
+<span class="go">(1200, '6.1e+92')</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Switching dice more often makes the hidden state harder to infer from a
+short run of sixes, so the accuracy falls towards that of always guessing
+“fair”.</p>
+</div>
+</details></section>
+<section id="beam-search-greedy-misses-width-2-finds-it">
+<h2>4. Beam search: greedy misses, width 2 finds it<a class="headerlink" href="#beam-search-greedy-misses-width-2-finds-it" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/decoding/search/plot_07_beam_search.html"><span class="doc">Beam search in Harpy (1976)</span></a>.
+Construct a two-step Markov model where greedy decoding misses the best
+sequence but a beam of width 2 finds it.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Make the most likely first token lead to a flat second step, and the
+second most likely one lead to a certain second step.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">lm</span> <span class="o">=</span> <span class="n">dec</span><span class="o">.</span><span class="n">MarkovLM</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]),</span>
+<span class="gp">... </span>    <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">]]),</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">score</span> <span class="o">=</span> <span class="n">dec</span><span class="o">.</span><span class="n">lm_scorer</span><span class="p">(</span><span class="n">lm</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">width</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">res</span> <span class="o">=</span> <span class="n">dec</span><span class="o">.</span><span class="n">beam_search</span><span class="p">(</span><span class="n">score</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">sequences</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">log_probs</span><span class="p">[</span><span class="mi">0</span><span class="p">])),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">1 [0, 0] 0.24</span>
+<span class="go">2 [1, 2] 0.4</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Greedy takes token 0 (0.6) and then at best 0.4, so 0.24. The beam also
+keeps token 1 (0.4), whose certain continuation gives 0.4.</p>
+</div>
+</details></section>
+<section id="gnmt-when-the-length-penalty-breaks-a-tie">
+<h2>5. GNMT: when the length penalty breaks a tie<a class="headerlink" href="#gnmt-when-the-length-penalty-breaks-a-tie" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/decoding/search/plot_08_length_penalty.html"><span class="doc">GNMT length and coverage penalties (2016)</span></a>.
+Find the <span class="math notranslate nohighlight">\(\alpha\)</span> at which two finished hypotheses, with log
+probabilities <span class="math notranslate nohighlight">\(-6\)</span> at length 4 and <span class="math notranslate nohighlight">\(-9\)</span> at length 10, tie.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The tie is <span class="math notranslate nohighlight">\(-6 \cdot 6^\alpha / 9^\alpha = -9 \cdot 6^\alpha / 15^\alpha\)</span>,
+so <span class="math notranslate nohighlight">\((15/9)^\alpha = 9/6\)</span> and
+<span class="math notranslate nohighlight">\(\alpha = \log 1.5 / \log(5/3) \approx 0.794\)</span>. Above it the longer
+hypothesis wins.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">15</span> <span class="o">/</span> <span class="mi">9</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">alpha</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">0.794</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="o">-</span><span class="mi">6</span> <span class="o">/</span> <span class="n">dec</span><span class="o">.</span><span class="n">length_penalty</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">alpha</span><span class="p">)</span> <span class="o">+</span> <span class="mi">9</span> <span class="o">/</span> <span class="n">dec</span><span class="o">.</span><span class="n">length_penalty</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">alpha</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-10</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="speculative-sampling-why-the-output-is-exact">
+<h2>6. Speculative sampling: why the output is exact<a class="headerlink" href="#speculative-sampling-why-the-output-is-exact" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/decoding/fast/plot_10_speculative.html"><span class="doc">Speculative sampling (2022/23)</span></a>.
+Show that <span class="math notranslate nohighlight">\(\min(1, p/q)\,q + \max(0, p - q) = p\)</span> token by token, and
+that the acceptance rate is <span class="math notranslate nohighlight">\(\sum_x \min(p(x), q(x))\)</span>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Token <span class="math notranslate nohighlight">\(x\)</span> is emitted either as an accepted draft, with probability
+<span class="math notranslate nohighlight">\(q(x) \min(1, p(x)/q(x)) = \min(p(x), q(x))\)</span>, or after a rejection
+from the residual. The rejection probability is
+<span class="math notranslate nohighlight">\(1 - \sum_x \min(p, q) = \sum_x \max(0, p - q)\)</span>, which cancels the
+residual’s normaliser, and <span class="math notranslate nohighlight">\(\min(p, q) + \max(0, p - q) = p\)</span>. Summing
+the first term over <span class="math notranslate nohighlight">\(x\)</span> gives the acceptance rate.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">dirichlet</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">5</span><span class="p">)),</span> <span class="n">rng</span><span class="o">.</span><span class="n">dirichlet</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span> <span class="o">/</span> <span class="n">q</span><span class="p">)</span> <span class="o">*</span> <span class="n">q</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="n">q</span><span class="p">),</span> <span class="n">p</span><span class="p">))</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">0.445</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="medusa-the-size-of-the-candidate-tree">
+<h2>7. Medusa: the size of the candidate tree<a class="headerlink" href="#medusa-the-size-of-the-candidate-tree" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/decoding/fast/plot_12_medusa.html"><span class="doc">Medusa heads (2024)</span></a>.
+Count the candidate continuations for <span class="math notranslate nohighlight">\(k\)</span> heads with <code class="docutils literal notranslate"><span class="pre">top</span></code>
+candidates each, and compare with the tokens accepted per call.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Every head contributes one of its <code class="docutils literal notranslate"><span class="pre">top</span></code> candidates, so the Cartesian
+product holds <span class="math notranslate nohighlight">\(\text{top}^k\)</span> paths, each of length <span class="math notranslate nohighlight">\(k\)</span>.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">top</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">top</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)]</span>
+<span class="go">[1, 4, 9]</span>
+</pre></div>
+</div>
+<p class="sd-card-text">With two heads the example accepts 1.78, 2.28 and 2.67 tokens per call: a
+ninefold larger tree adds less than one token, because the lower-ranked
+candidates of the later heads are rarely right. Medusa therefore prunes
+the tree to the most likely paths.</p>
+</div>
+</details></section>
+<section id="contrastive-decoding-the-two-limits-of-alpha">
+<h2>8. Contrastive decoding: the two limits of alpha<a class="headerlink" href="#contrastive-decoding-the-two-limits-of-alpha" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/decoding/control/plot_13_contrastive.html"><span class="doc">Contrastive decoding (2022)</span></a>.
+Show that <span class="math notranslate nohighlight">\(\alpha = 1\)</span> gives greedy decoding, and explain why
+<span class="math notranslate nohighlight">\(\alpha \to 0\)</span> lets in implausible tokens.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">With <span class="math notranslate nohighlight">\(\alpha = 1\)</span> only tokens with <span class="math notranslate nohighlight">\(p_{\text{exp}}(x) \ge
+\max_y p_{\text{exp}}(y)\)</span> survive, which is the expert’s arg max alone.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">expert</span><span class="p">,</span> <span class="n">amateur</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">6</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">dec</span><span class="o">.</span><span class="n">contrastive_logits</span><span class="p">(</span><span class="n">expert</span><span class="p">,</span> <span class="n">amateur</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">s</span><span class="p">))</span> <span class="o">==</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">expert</span><span class="p">))</span>
+<span class="go">(1, True)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">As <span class="math notranslate nohighlight">\(\alpha \to 0\)</span> every token is plausible, and a token both models
+find nearly impossible can still have the largest ratio
+<span class="math notranslate nohighlight">\(p_{\text{exp}} / p_{\text{ama}}\)</span>.</p>
+</div>
+</details></section>
+<section id="classifier-free-guidance-as-a-geometric-mixture">
+<h2>9. Classifier-free guidance as a geometric mixture<a class="headerlink" href="#classifier-free-guidance-as-a-geometric-mixture" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/decoding/control/plot_14_cfg.html"><span class="doc">Classifier-free guidance for language models (2023)</span></a>.
+Show that the CFG logits at scale <span class="math notranslate nohighlight">\(s\)</span> are those of the distribution
+proportional to <span class="math notranslate nohighlight">\(p(x \mid c)^s\, p(x)^{1 - s}\)</span>, and that <span class="math notranslate nohighlight">\(s = 0\)</span>
+gives the unconditional model.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><span class="math notranslate nohighlight">\(\log p(x) + s(\log p(x \mid c) - \log p(x)) = s \log p(x \mid c) +
+(1 - s) \log p(x)\)</span>, and the softmax removes the normaliser. At
+<span class="math notranslate nohighlight">\(s = 0\)</span> only <span class="math notranslate nohighlight">\(\log p(x)\)</span> remains.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cond</span><span class="p">,</span> <span class="n">uncond</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">dirichlet</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">5</span><span class="p">))),</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">dirichlet</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">softmax</span><span class="p">(</span><span class="n">dec</span><span class="o">.</span><span class="n">cfg_logits</span><span class="p">(</span><span class="n">cond</span><span class="p">,</span> <span class="n">uncond</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)),</span> <span class="n">softmax</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">cond</span> <span class="o">-</span> <span class="n">uncond</span><span class="p">)))</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">softmax</span><span class="p">(</span><span class="n">dec</span><span class="o">.</span><span class="n">cfg_logits</span><span class="p">(</span><span class="n">cond</span><span class="p">,</span> <span class="n">uncond</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)),</span> <span class="n">softmax</span><span class="p">(</span><span class="n">uncond</span><span class="p">)))</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="watermark-how-many-tokens-to-detect">
+<h2>10. Watermark: how many tokens to detect<a class="headerlink" href="#watermark-how-many-tokens-to-detect" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/decoding/control/plot_15_watermark.html"><span class="doc">A green-list watermark (2023)</span></a>.
+How many tokens does a watermark with green probability 0.75 per token need
+for an expected <span class="math notranslate nohighlight">\(z\)</span> of 4 at <span class="math notranslate nohighlight">\(\gamma = 0.5\)</span>?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The expected green count is <span class="math notranslate nohighlight">\(0.75\,T\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[z = \frac{(0.75 - 0.5) T}{\sqrt{T \cdot 0.25}} = 0.5 \sqrt{T} = 4
+\quad \Longrightarrow \quad T = 64.\]</div>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">T</span> <span class="o">=</span> <span class="mi">64</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">float</span><span class="p">((</span><span class="mf">0.75</span> <span class="o">*</span> <span class="n">T</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">T</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">T</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">))</span>
+<span class="go">4.0</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Halving the per-token advantage to 0.625 quadruples the length to 256.</p>
+</div>
+</details></section>
+<section id="grammar-constraints-a-signed-integer">
+<h2>11. Grammar constraints: a signed integer<a class="headerlink" href="#grammar-constraints-a-signed-integer" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/decoding/control/plot_16_grammar.html"><span class="doc">Grammar-constrained generation (2023)</span></a>.
+Write a regular expression for a signed integer with no leading zeros and
+list the tokens allowed in its start state.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">-?(0|[1-9][0-9]*)</span></code> still accepts <code class="docutils literal notranslate"><span class="pre">-0</span></code>. Putting the sign only on the
+nonzero branch excludes it.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">chars</span> <span class="o">=</span> <span class="s2">"0123456789-"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fsm</span> <span class="o">=</span> <span class="n">dec</span><span class="o">.</span><span class="n">compile_regex</span><span class="p">(</span><span class="s2">"0|-?[1-9][0-9]*"</span><span class="p">,</span> <span class="n">chars</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">fsm</span><span class="o">.</span><span class="n">accepts</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"0"</span><span class="p">,</span> <span class="s2">"-0"</span><span class="p">,</span> <span class="s2">"007"</span><span class="p">,</span> <span class="s2">"-120"</span><span class="p">)]</span>
+<span class="go">[True, False, False, True]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">index</span> <span class="o">=</span> <span class="n">dec</span><span class="o">.</span><span class="n">token_index</span><span class="p">(</span><span class="n">fsm</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">chars</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chars</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">allowed</span><span class="p">(</span><span class="mi">0</span><span class="p">)))</span>
+<span class="go">'0123456789-'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chars</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">allowed</span><span class="p">(</span><span class="n">fsm</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="s2">"0"</span><span class="p">))))</span>
+<span class="go">''</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chars</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">allowed</span><span class="p">(</span><span class="n">fsm</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="s2">"-"</span><span class="p">))))</span>
+<span class="go">'123456789'</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Every token is allowed at the start, nothing may follow a lone <code class="docutils literal notranslate"><span class="pre">0</span></code>, and a
+minus sign must be followed by a nonzero digit.</p>
+</div>
+</details></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="alignment.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Exercises: generativeaikit.alignment</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="efficiency.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Exercises: generativeaikit.efficiency</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gumbel-max-the-distribution-of-the-maximum">1. Gumbel-max: the distribution of the maximum</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#top-k-the-kept-tokens-are-renormalised">2. Top-k: the kept tokens are renormalised</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#viterbi-the-cost-of-exact-search">3. Viterbi: the cost of exact search</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beam-search-greedy-misses-width-2-finds-it">4. Beam search: greedy misses, width 2 finds it</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gnmt-when-the-length-penalty-breaks-a-tie">5. GNMT: when the length penalty breaks a tie</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#speculative-sampling-why-the-output-is-exact">6. Speculative sampling: why the output is exact</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#medusa-the-size-of-the-candidate-tree">7. Medusa: the size of the candidate tree</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contrastive-decoding-the-two-limits-of-alpha">8. Contrastive decoding: the two limits of alpha</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classifier-free-guidance-as-a-geometric-mixture">9. Classifier-free guidance as a geometric mixture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#watermark-how-many-tokens-to-detect">10. Watermark: how many tokens to detect</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grammar-constraints-a-signed-integer">11. Grammar constraints: a signed integer</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/exercises/decoding.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

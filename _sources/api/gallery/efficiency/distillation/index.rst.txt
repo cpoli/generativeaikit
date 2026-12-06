@@ -1,0 +1,68 @@
+
+
+.. _sphx_glr_api_gallery_efficiency_distillation:
+
+Distillation
+------------
+
+Compressing a model into a smaller one by imitating its outputs: MUNGE pseudo-data and soft targets at a temperature.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Buciluǎ, Caruana and Niculescu-Mizil compress a large ensemble into one small network by labelling a big unlabelled set with the ensemble and training the small model to mimic it. When no such set exists they make one: MUNGE takes each training example e with its nearest neighbour e&#x27; and, for each attribute with probability p, draws">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/distillation/images/thumb/sphx_glr_plot_04_munge_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/distillation/plot_04_munge`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Model compression with MUNGE (2006)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hinton, Vinyals and Dean train a small student on the teacher&#x27;s soft targets, the softmax of its logits v at a raised temperature T. The relative sizes of the wrong-class probabilities (&quot;a 2 looks more like a 3 than a 7&quot;) are the dark knowledge that hard labels throw away. The loss is">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/distillation/images/thumb/sphx_glr_plot_05_knowledge_distillation_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/distillation/plot_05_knowledge_distillation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Distilling the knowledge in a neural network (2015)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/efficiency/distillation/plot_04_munge
+   /api/gallery/efficiency/distillation/plot_05_knowledge_distillation
+

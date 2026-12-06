@@ -1,0 +1,104 @@
+
+
+.. _sphx_glr_api_gallery_flows_autoregressive:
+
+Autoregressive and spline flows
+-------------------------------
+
+MADE's masks, the MAF and IAF duality, and the rational-quadratic splines of neural spline flows.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Mathieu Germain, Karol Gregor, Iain Murray and Hugo Larochelle made one autoencoder compute every conditional of an autoregressive model at once. Give each hidden unit a degree m(k) and keep a weight only when it cannot carry information from a later input to an earlier output:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/autoregressive/images/thumb/sphx_glr_plot_03_made_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/autoregressive/plot_03_made`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">MADE (2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Diederik Kingma, Tim Salimans and colleagues turned MADE around. An IAF step maps noise to a sample with shift and scale computed from the noise that came before:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/autoregressive/images/thumb/sphx_glr_plot_06_iaf_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/autoregressive/plot_06_iaf`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inverse autoregressive flow (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="George Papamakarios, Theo Pavlakou and Iain Murray stacked MADEs into a flow for density estimation. Each layer normalizes a coordinate with a shift and scale computed from the data before it:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/autoregressive/images/thumb/sphx_glr_plot_07_maf_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/autoregressive/plot_07_maf`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Masked autoregressive flow (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Conor Durkan, Artur Bekasov, Iain Murray and George Papamakarios replaced the affine map inside a coupling with a monotone rational-quadratic spline. A network outputs K bin widths, K heights and K - 1 knot derivatives; inside bin k, with \xi = (x - x^k) / w^k and s_k = h^k / w^k,">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/autoregressive/images/thumb/sphx_glr_plot_12_neural_spline_flows_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/autoregressive/plot_12_neural_spline_flows`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Neural spline flows (2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/flows/autoregressive/plot_03_made
+   /api/gallery/flows/autoregressive/plot_06_iaf
+   /api/gallery/flows/autoregressive/plot_07_maf
+   /api/gallery/flows/autoregressive/plot_12_neural_spline_flows
+

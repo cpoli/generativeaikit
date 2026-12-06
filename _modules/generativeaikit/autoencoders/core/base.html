@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>generativeaikit.autoencoders.core.base &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/generativeaikit/autoencoders/core/base';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/_modules/generativeaikit/autoencoders/core/base.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">generativeaikit.autoencoders.core.base</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for generativeaikit.autoencoders.core.base</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Frozen result dataclasses shared by :mod:`generativeaikit.autoencoders`.</span>
+
+<span class="sd">Energy-based models (Boltzmann machines, RBMs, deep belief nets and Helmholtz machines)</span>
+<span class="sd">are frozen dataclasses of NumPy parameters: training returns a new model inside a result.</span>
+<span class="sd">Models trained with :mod:`generativeaikit.neural` (autoencoders, VAEs, VQ-VAEs and masked</span>
+<span class="sd">autoencoders) are :class:`~generativeaikit.neural.Module` objects; their training functions update</span>
+<span class="sd">the module in place and return the curves as a frozen record.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"AutoencoderTraining"</span><span class="p">,</span>
+    <span class="s2">"BarsDistribution"</span><span class="p">,</span>
+    <span class="s2">"BoltzmannMachine"</span><span class="p">,</span>
+    <span class="s2">"BoltzmannTraining"</span><span class="p">,</span>
+    <span class="s2">"DBN"</span><span class="p">,</span>
+    <span class="s2">"DBNTraining"</span><span class="p">,</span>
+    <span class="s2">"HelmholtzMachine"</span><span class="p">,</span>
+    <span class="s2">"HelmholtzTraining"</span><span class="p">,</span>
+    <span class="s2">"MAETraining"</span><span class="p">,</span>
+    <span class="s2">"PriorTraining"</span><span class="p">,</span>
+    <span class="s2">"RBM"</span><span class="p">,</span>
+    <span class="s2">"RBMGradient"</span><span class="p">,</span>
+    <span class="s2">"RBMTraining"</span><span class="p">,</span>
+    <span class="s2">"SpriteImages"</span><span class="p">,</span>
+    <span class="s2">"TopicSentences"</span><span class="p">,</span>
+    <span class="s2">"VAETraining"</span><span class="p">,</span>
+    <span class="s2">"VQTraining"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="n">IntArray</span> <span class="o">=</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">]</span>
+    <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span>
+<span class="k">else</span><span class="p">:</span>  <span class="c1"># Sphinx renders the annotations as numpy.ndarray, which intersphinx resolves.</span>
+    <span class="n">IntArray</span> <span class="o">=</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+
+
+<div class="viewcode-block" id="BoltzmannMachine">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.BoltzmannMachine">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BoltzmannMachine</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A Boltzmann machine over binary units, the visible ones first.</span>
+
+<span class="sd">    The energy of a joint state :math:`s \\in \\{0, 1\\}^n` is</span>
+<span class="sd">    :math:`E(s) = -\\tfrac12 s^\\top W s - b^\\top s`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    weights : numpy.ndarray</span>
+<span class="sd">        Symmetric ``(n, n)`` couplings with a zero diagonal; zero where ``mask`` is false.</span>
+<span class="sd">    bias : numpy.ndarray</span>
+<span class="sd">        The ``(n,)`` unit biases.</span>
+<span class="sd">    n_visible : int</span>
+<span class="sd">        The first ``n_visible`` units are visible, the rest hidden.</span>
+<span class="sd">    mask : numpy.ndarray</span>
+<span class="sd">        Symmetric boolean ``(n, n)`` connectivity; learning never touches a masked weight.</span>
+<span class="sd">    """</span>
+
+    <span class="n">weights</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">bias</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">n_visible</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">mask</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n_units</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The total number of units."""</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="BoltzmannTraining">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.BoltzmannTraining">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BoltzmannTraining</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The record of :func:`~generativeaikit.autoencoders.train_boltzmann`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    machine : BoltzmannMachine</span>
+<span class="sd">        The trained machine.</span>
+<span class="sd">    steps : numpy.ndarray</span>
+<span class="sd">        The steps at which ``log_likelihood`` was measured.</span>
+<span class="sd">    log_likelihood : numpy.ndarray</span>
+<span class="sd">        The exact mean log-likelihood of the data, in nats, at each logged step.</span>
+<span class="sd">    """</span>
+
+    <span class="n">machine</span><span class="p">:</span> <span class="n">BoltzmannMachine</span>
+    <span class="n">steps</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">log_likelihood</span><span class="p">:</span> <span class="n">FloatArray</span></div>
+
+
+
+<div class="viewcode-block" id="RBM">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.RBM">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RBM</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A restricted Boltzmann machine (harmonium): no visible-visible or hidden-hidden links.</span>
+
+<span class="sd">    :math:`E(v, h) = -v^\\top W h - b^\\top v - c^\\top h`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    weights : numpy.ndarray</span>
+<span class="sd">        The ``(n_visible, n_hidden)`` couplings :math:`W`.</span>
+<span class="sd">    visible_bias : numpy.ndarray</span>
+<span class="sd">        :math:`b`, shape ``(n_visible,)``.</span>
+<span class="sd">    hidden_bias : numpy.ndarray</span>
+<span class="sd">        :math:`c`, shape ``(n_hidden,)``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">weights</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">visible_bias</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">hidden_bias</span><span class="p">:</span> <span class="n">FloatArray</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n_visible</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The number of visible units."""</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">n_hidden</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The number of hidden units."""</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="RBMGradient">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.RBMGradient">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RBMGradient</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A log-likelihood gradient (ascent direction) for each :class:`RBM` parameter.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    weights, visible_bias, hidden_bias : numpy.ndarray</span>
+<span class="sd">        Shaped like the corresponding :class:`RBM` fields.</span>
+<span class="sd">    """</span>
+
+    <span class="n">weights</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">visible_bias</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">hidden_bias</span><span class="p">:</span> <span class="n">FloatArray</span></div>
+
+
+
+<div class="viewcode-block" id="RBMTraining">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.RBMTraining">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RBMTraining</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The record of :func:`~generativeaikit.autoencoders.train_rbm`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rbm : RBM</span>
+<span class="sd">        The trained machine.</span>
+<span class="sd">    steps : numpy.ndarray</span>
+<span class="sd">        The steps at which ``log_likelihood`` was measured.</span>
+<span class="sd">    log_likelihood : numpy.ndarray</span>
+<span class="sd">        The exact mean log-likelihood of the training data at each logged step, in nats.</span>
+<span class="sd">    """</span>
+
+    <span class="n">rbm</span><span class="p">:</span> <span class="n">RBM</span>
+    <span class="n">steps</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">log_likelihood</span><span class="p">:</span> <span class="n">FloatArray</span></div>
+
+
+
+<div class="viewcode-block" id="DBN">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.DBN">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DBN</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A deep belief net: a top RBM over directed sigmoid layers.</span>
+
+<span class="sd">    ``layers[0]`` connects the data to the first hidden layer, ``layers[-1]`` is the</span>
+<span class="sd">    undirected top RBM. The lower layers generate top-down with</span>
+<span class="sd">    :math:`p(h_{l-1} = 1 \\mid h_l) = \\sigma(W_l h_l + b_l)` and recognise bottom-up</span>
+<span class="sd">    with :math:`q(h_l = 1 \\mid h_{l-1}) = \\sigma(W_l^\\top h_{l-1} + c_l)`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    layers : tuple of RBM</span>
+<span class="sd">        One RBM per pair of adjacent layers, bottom first.</span>
+<span class="sd">    """</span>
+
+    <span class="n">layers</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">RBM</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="DBNTraining">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.DBNTraining">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DBNTraining</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The record of :func:`~generativeaikit.autoencoders.greedy_pretrain`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    dbn : DBN</span>
+<span class="sd">        The stacked net.</span>
+<span class="sd">    layer_curves : tuple of RBMTraining</span>
+<span class="sd">        The training record of each layer in turn, bottom first.</span>
+<span class="sd">    """</span>
+
+    <span class="n">dbn</span><span class="p">:</span> <span class="n">DBN</span>
+    <span class="n">layer_curves</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">RBMTraining</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="HelmholtzMachine">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.HelmholtzMachine">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">HelmholtzMachine</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A Helmholtz machine: a sigmoid belief net and its recognition net.</span>
+
+<span class="sd">    Layer sizes run bottom-up, ``sizes[0]`` being the data. The generative net has a</span>
+<span class="sd">    factorial top prior :math:`p(h_L = 1) = \\sigma(\\text{top_bias})` and</span>
+<span class="sd">    :math:`p(h_{l} = 1 \\mid h_{l+1}) = \\sigma(G_l h_{l+1} + g_l)`; the recognition net has</span>
+<span class="sd">    :math:`q(h_{l+1} = 1 \\mid h_l) = \\sigma(R_l h_l + r_l)`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    generative_weights : tuple of numpy.ndarray</span>
+<span class="sd">        :math:`G_l` of shape ``(sizes[l], sizes[l + 1])``.</span>
+<span class="sd">    generative_bias : tuple of numpy.ndarray</span>
+<span class="sd">        :math:`g_l` of shape ``(sizes[l],)``.</span>
+<span class="sd">    top_bias : numpy.ndarray</span>
+<span class="sd">        The logits of the top prior, shape ``(sizes[-1],)``.</span>
+<span class="sd">    recognition_weights : tuple of numpy.ndarray</span>
+<span class="sd">        :math:`R_l` of shape ``(sizes[l + 1], sizes[l])``.</span>
+<span class="sd">    recognition_bias : tuple of numpy.ndarray</span>
+<span class="sd">        :math:`r_l` of shape ``(sizes[l + 1],)``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">generative_weights</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">generative_bias</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">top_bias</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">recognition_weights</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">recognition_bias</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sizes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The layer sizes, data first."""</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">generative_weights</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span>
+            <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">top_bias</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+        <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="HelmholtzTraining">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.HelmholtzTraining">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">HelmholtzTraining</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The record of :func:`~generativeaikit.autoencoders.wake_sleep`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    machine : HelmholtzMachine</span>
+<span class="sd">        The trained machine.</span>
+<span class="sd">    steps : numpy.ndarray</span>
+<span class="sd">        The steps at which the divergence was measured.</span>
+<span class="sd">    kl_bits : numpy.ndarray</span>
+<span class="sd">        :math:`\\mathrm{KL}(p_\\text{data} \\,\\|\\, p_\\text{model})` in bits at each logged</span>
+<span class="sd">        step, computed exactly by enumeration.</span>
+<span class="sd">    """</span>
+
+    <span class="n">machine</span><span class="p">:</span> <span class="n">HelmholtzMachine</span>
+    <span class="n">steps</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">kl_bits</span><span class="p">:</span> <span class="n">FloatArray</span></div>
+
+
+
+<div class="viewcode-block" id="AutoencoderTraining">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.AutoencoderTraining">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AutoencoderTraining</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The loss curve of :func:`~generativeaikit.autoencoders.train_autoencoder`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    losses : numpy.ndarray</span>
+<span class="sd">        The minibatch loss at every step.</span>
+<span class="sd">    final_loss : float</span>
+<span class="sd">        The loss on the whole (clean) training set after training.</span>
+<span class="sd">    """</span>
+
+    <span class="n">losses</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">final_loss</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+
+<div class="viewcode-block" id="VAETraining">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.VAETraining">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">VAETraining</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The curves of :func:`~generativeaikit.autoencoders.train_vae` and</span>
+<span class="sd">    :func:`~generativeaikit.autoencoders.train_text_vae`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    losses : numpy.ndarray</span>
+<span class="sd">        The minibatch objective at every step (negative ELBO, or negative IWAE bound).</span>
+<span class="sd">    reconstruction : numpy.ndarray</span>
+<span class="sd">        The minibatch :math:`-\\mathbb{E}_q \\log p(x \\mid z)` at every step, in nats.</span>
+<span class="sd">    kl : numpy.ndarray</span>
+<span class="sd">        The minibatch :math:`\\mathrm{KL}(q(z \\mid x) \\,\\|\\, p(z))` at every step, in nats.</span>
+<span class="sd">    beta : numpy.ndarray</span>
+<span class="sd">        The KL weight used at every step.</span>
+<span class="sd">    """</span>
+
+    <span class="n">losses</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">reconstruction</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">kl</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">beta</span><span class="p">:</span> <span class="n">FloatArray</span></div>
+
+
+
+<div class="viewcode-block" id="VQTraining">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.VQTraining">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">VQTraining</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The curves of :func:`~generativeaikit.autoencoders.train_vqvae`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    losses : numpy.ndarray</span>
+<span class="sd">        The total minibatch loss at every step.</span>
+<span class="sd">    reconstruction : numpy.ndarray</span>
+<span class="sd">        The reconstruction term at every step.</span>
+<span class="sd">    perplexity : numpy.ndarray</span>
+<span class="sd">        The codebook perplexity of each minibatch: ``exp`` of the entropy of code usage.</span>
+<span class="sd">    usage : numpy.ndarray</span>
+<span class="sd">        How often each code is chosen on the whole training set after training,</span>
+<span class="sd">        shape ``(levels, codebook_size)``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">losses</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">reconstruction</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">perplexity</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">usage</span><span class="p">:</span> <span class="n">IntArray</span></div>
+
+
+
+<div class="viewcode-block" id="PriorTraining">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.PriorTraining">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PriorTraining</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The curve of :func:`~generativeaikit.autoencoders.train_code_prior`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    losses : numpy.ndarray</span>
+<span class="sd">        The minibatch cross-entropy in nats per code at every step.</span>
+<span class="sd">    nll : float</span>
+<span class="sd">        The mean negative log-likelihood of the training codes, in nats per image.</span>
+<span class="sd">    """</span>
+
+    <span class="n">losses</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">nll</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+
+<div class="viewcode-block" id="MAETraining">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.MAETraining">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MAETraining</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The curve of :func:`~generativeaikit.autoencoders.train_mae`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    losses : numpy.ndarray</span>
+<span class="sd">        The mean squared error on the masked patches of each minibatch.</span>
+<span class="sd">    mask_ratio : float</span>
+<span class="sd">        The fraction of patches hidden from the encoder.</span>
+<span class="sd">    """</span>
+
+    <span class="n">losses</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">mask_ratio</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+
+<div class="viewcode-block" id="BarsDistribution">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.BarsDistribution">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BarsDistribution</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The exact distribution of the bars problem of :func:`~generativeaikit.autoencoders.bars`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    patterns : numpy.ndarray</span>
+<span class="sd">        Every image with nonzero probability, flattened, shape ``(m, size * size)``.</span>
+<span class="sd">    probabilities : numpy.ndarray</span>
+<span class="sd">        Their probabilities, shape ``(m,)``, summing to one.</span>
+<span class="sd">    """</span>
+
+    <span class="n">patterns</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">probabilities</span><span class="p">:</span> <span class="n">FloatArray</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">entropy_bits</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The entropy of the distribution in bits, the best achievable code length."""</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">probabilities</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">p</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="SpriteImages">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.SpriteImages">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SpriteImages</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Images of one soft blob with three independent generating factors.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    images : numpy.ndarray</span>
+<span class="sd">        ``(n, size, size)`` grey images in ``[0, 1]``.</span>
+<span class="sd">    factors : numpy.ndarray</span>
+<span class="sd">        ``(n, 3)`` integer factor levels: column, row and scale, in that order.</span>
+<span class="sd">    levels : tuple of int</span>
+<span class="sd">        The number of levels of each factor.</span>
+<span class="sd">    """</span>
+
+    <span class="n">images</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">factors</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">levels</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="TopicSentences">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.TopicSentences">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TopicSentences</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Sentences generated from a few topics, each with its own vocabulary.</span>
+
+<span class="sd">    Token ``0`` is padding, ``1`` the start symbol and ``2`` the end symbol.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    tokens : numpy.ndarray</span>
+<span class="sd">        ``(n, length)`` token ids: start, words, end, then padding.</span>
+<span class="sd">    topics : numpy.ndarray</span>
+<span class="sd">        ``(n,)`` the topic of each sentence.</span>
+<span class="sd">    vocab : tuple of str</span>
+<span class="sd">        The token strings.</span>
+<span class="sd">    """</span>
+
+    <span class="n">tokens</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">topics</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">vocab</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+
+<div class="viewcode-block" id="TopicSentences.decode">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.core.base.TopicSentences.decode">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Render one sentence of token ids, dropping the special tokens."""</span>
+        <span class="k">return</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span> <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

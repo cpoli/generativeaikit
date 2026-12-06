@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>generativeaikit.ngrams.systems.smoothing &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/generativeaikit/ngrams/systems/smoothing';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/_modules/generativeaikit/ngrams/systems/smoothing.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">generativeaikit.ngrams.systems.smoothing</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for generativeaikit.ngrams.systems.smoothing</h1><div class="highlight"><pre>
+<span></span><span class="sa">r</span><span class="sd">"""Smoothing: how count-based n-gram models give probability to what they never saw.</span>
+
+<span class="sd">Every function fits an :class:`~generativeaikit.ngrams.core.base.NGramModel` from</span>
+<span class="sd">token ids. Interpolated models (additive, Jelinek-Mercer, Kneser-Ney) add a</span>
+<span class="sd">weighted lower-order estimate to every n-gram; back-off models (Good-Turing,</span>
+<span class="sd">Katz, stupid backoff) use the lower order only for n-grams they never saw.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="w"> </span><span class="kn">import</span> <span class="n">_validation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.ngrams.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FloatArray</span><span class="p">,</span>
+    <span class="n">GoodTuringEstimate</span><span class="p">,</span>
+    <span class="n">IntArray</span><span class="p">,</span>
+    <span class="n">ModelLevel</span><span class="p">,</span>
+    <span class="n">NGramCounts</span><span class="p">,</span>
+    <span class="n">NGramModel</span><span class="p">,</span>
+    <span class="n">NGramTable</span><span class="p">,</span>
+    <span class="n">SmoothingComparison</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.ngrams.systems.counts</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">context_lookup</span><span class="p">,</span>
+    <span class="n">context_stats</span><span class="p">,</span>
+    <span class="n">continuation_table</span><span class="p">,</span>
+    <span class="n">count_ngrams</span><span class="p">,</span>
+    <span class="n">encode_ngrams</span><span class="p">,</span>
+    <span class="n">lookup</span><span class="p">,</span>
+    <span class="n">windows</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.ngrams.systems.perplexity</span><span class="w"> </span><span class="kn">import</span> <span class="n">perplexity</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"SMOOTHING_METHODS"</span><span class="p">,</span>
+    <span class="s2">"additive"</span><span class="p">,</span>
+    <span class="s2">"compare_smoothing"</span><span class="p">,</span>
+    <span class="s2">"decode_ngrams"</span><span class="p">,</span>
+    <span class="s2">"good_turing"</span><span class="p">,</span>
+    <span class="s2">"good_turing_model"</span><span class="p">,</span>
+    <span class="s2">"jelinek_mercer"</span><span class="p">,</span>
+    <span class="s2">"katz"</span><span class="p">,</span>
+    <span class="s2">"kneser_ney"</span><span class="p">,</span>
+    <span class="s2">"kneser_ney_discounts"</span><span class="p">,</span>
+    <span class="s2">"maximum_likelihood"</span><span class="p">,</span>
+    <span class="s2">"stupid_backoff"</span><span class="p">,</span>
+    <span class="s2">"uniform"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<div class="viewcode-block" id="decode_ngrams">
+<a class="viewcode-back" href="../../../../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.decode_ngrams">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">decode_ngrams</span><span class="p">(</span><span class="n">keys</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IntArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Invert :func:`~generativeaikit.ngrams.systems.counts.encode_ngrams`: codes to ``(m, n)``</span>
+<span class="sd">    rows.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; decode_ngrams(np.array([12, 3]), 2, 10).tolist()</span>
+<span class="sd">    [[1, 2], [0, 3]]</span>
+<span class="sd">    """</span>
+    <span class="n">powers</span> <span class="o">=</span> <span class="n">vocab_size</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">//</span> <span class="n">powers</span><span class="p">)</span> <span class="o">%</span> <span class="n">vocab_size</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_context_totals</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">NGramTable</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">IntArray</span><span class="p">,</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">IntArray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Context codes, their totals, and each n-gram's context total (aligned with ``table``)."""</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="n">context_stats</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">stats</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span> <span class="n">stats</span><span class="o">.</span><span class="n">totals</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">totals</span><span class="p">,</span> <span class="n">stats</span><span class="o">.</span><span class="n">types</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_per_context</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">NGramTable</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Sum ``values`` (aligned with ``table.keys``) over each context."""</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">start</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">keys</span> <span class="o">//</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">return_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">reduceat</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span> <span class="k">if</span> <span class="n">start</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="uniform">
+<a class="viewcode-back" href="../../../../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.uniform">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">uniform</span><span class="p">(</span><span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NGramModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The uniform model, :math:`P(w) = 1/V`: perplexity exactly :math:`V`.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; uniform(4).prob(np.zeros((1, 0), dtype=np.int64), np.array([2])).tolist()</span>
+<span class="sd">    [0.25]</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">vocab_size</span><span class="p">,</span> <span class="s2">"vocab_size"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">NGramModel</span><span class="p">(</span><span class="s2">"uniform"</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="maximum_likelihood">
+<a class="viewcode-back" href="../../../../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.maximum_likelihood">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">maximum_likelihood</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NGramModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Relative frequencies :math:`c(hw)/c(h)`, falling to a shorter history only for unseen ones.</span>
+
+<span class="sd">    A context that was seen gives probability 0 to every word it was never</span>
+<span class="sd">    followed by, so the perplexity on new text is usually infinite; sampling</span>
+<span class="sd">    from it is Shannon's (1948) "book" method of producing approximations to</span>
+<span class="sd">    English.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; model = maximum_likelihood(np.array([0, 1, 0, 2]), 3, 2)</span>
+<span class="sd">    &gt;&gt;&gt; model.prob(np.array([[0], [0], [2]]), np.array([1, 0, 0])).tolist()</span>
+<span class="sd">    [0.5, 0.0, 0.5]</span>
+<span class="sd">    """</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">count_ngrams</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+    <span class="n">levels</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">ctx</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">per_gram</span> <span class="o">=</span> <span class="n">_context_totals</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+        <span class="n">levels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ModelLevel</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">counts</span> <span class="o">/</span> <span class="n">per_gram</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">size</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">NGramModel</span><span class="p">(</span><span class="s2">"maximum likelihood"</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">levels</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="additive">
+<a class="viewcode-back" href="../../../../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.additive">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">additive</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NGramModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Additive smoothing: :math:`P(w \mid h) = (c(hw) + k) / (c(h) + kV)`.</span>
+
+<span class="sd">    ``k = 1`` is Laplace's rule of succession; Chen and Goodman (1996) found</span>
+<span class="sd">    every fixed ``k`` far worse than the methods that use lower orders.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; model = additive(np.array([0, 1, 0, 1]), 3, 2)</span>
+<span class="sd">    &gt;&gt;&gt; model.prob(np.array([[0], [0]]), np.array([1, 2])).round(4).tolist()</span>
+<span class="sd">    [0.6, 0.2]</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">positive</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">)</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">count_ngrams</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">ctx</span><span class="p">,</span> <span class="n">totals</span><span class="p">,</span> <span class="n">per_gram</span> <span class="o">=</span> <span class="n">_context_totals</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+    <span class="n">level</span> <span class="o">=</span> <span class="n">ModelLevel</span><span class="p">(</span>
+        <span class="n">order</span><span class="p">,</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">counts</span> <span class="o">/</span> <span class="p">(</span><span class="n">per_gram</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="n">vocab_size</span><span class="p">),</span>
+        <span class="n">ctx</span><span class="p">,</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">vocab_size</span> <span class="o">/</span> <span class="p">(</span><span class="n">totals</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="n">vocab_size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">NGramModel</span><span class="p">(</span><span class="sa">f</span><span class="s2">"add-</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="p">(</span><span class="n">level</span><span class="p">,))</span></div>
+
+
+
+<div class="viewcode-block" id="good_turing">
+<a class="viewcode-back" href="../../../../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.good_turing">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">good_turing</span><span class="p">(</span><span class="n">counts</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.96</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GoodTuringEstimate</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Simple Good-Turing estimation of adjusted counts.</span>
+
+<span class="sd">    Turing's estimate :math:`r^* = (r + 1) N_{r+1} / N_r` is used while it</span>
+<span class="sd">    differs from the smoothed estimate by more than ``confidence`` standard</span>
+<span class="sd">    deviations; from then on the smoothed :math:`N_r` from a log-log line</span>
+<span class="sd">    through :math:`Z_r = N_r / \tfrac12 (r_{\text{next}} - r_{\text{prev}})` is</span>
+<span class="sd">    used. Unseen types get :math:`p_0 = N_1 / N` in total.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    counts</span>
+<span class="sd">        The count of every seen type (positive integers).</span>
+<span class="sd">    confidence</span>
+<span class="sd">        The switching threshold, in standard deviations.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ~generativeaikit.ngrams.core.base.GoodTuringEstimate</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        No type was seen exactly once (``p0`` would be 0) or fewer than two</span>
+<span class="sd">        distinct counts occur (no line can be fitted).</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    I. J. Good, "The population frequencies of species and the estimation of</span>
+<span class="sd">    population parameters", *Biometrika* 40(3-4), 237-264 (1953). W. A. Gale and</span>
+<span class="sd">    G. Sampson, "Good-Turing frequency estimation without tears", *J.</span>
+<span class="sd">    Quantitative Linguistics* 2(3), 217-237 (1995).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; est = good_turing(np.array([1, 1, 1, 2, 2, 3]))</span>
+<span class="sd">    &gt;&gt;&gt; round(est.p0, 4)</span>
+<span class="sd">    0.3</span>
+<span class="sd">    """</span>
+    <span class="n">arr</span> <span class="o">=</span> <span class="n">_validation</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="s2">"counts"</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"iu"</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">positive</span><span class="p">(</span><span class="n">confidence</span><span class="p">,</span> <span class="s2">"confidence"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">arr</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">arr</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"counts must be positive"</span><span class="p">)</span>
+    <span class="n">r</span><span class="p">,</span> <span class="n">n_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">arr</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="n">return_counts</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Good-Turing needs at least one type seen exactly once"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Good-Turing needs at least two distinct counts"</span><span class="p">)</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">r</span> <span class="o">*</span> <span class="n">n_r</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="n">prev</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mi">0</span><span class="p">],</span> <span class="n">r</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+    <span class="n">nxt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="p">[</span><span class="mi">2</span> <span class="o">*</span> <span class="n">r</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">prev</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]])</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">n_r</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">nxt</span> <span class="o">-</span> <span class="n">prev</span><span class="p">))</span>
+    <span class="n">slope</span><span class="p">,</span> <span class="n">intercept</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">z</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">smoothed</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">intercept</span> <span class="o">+</span> <span class="n">slope</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+
+    <span class="n">rf</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">lgt</span> <span class="o">=</span> <span class="p">(</span><span class="n">rf</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">smoothed</span><span class="p">(</span><span class="n">rf</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">smoothed</span><span class="p">(</span><span class="n">rf</span><span class="p">)</span>
+    <span class="n">n_next</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">r</span><span class="p">),</span> <span class="n">n_r</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">r</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)],</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">turing</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">n_next</span> <span class="o">/</span> <span class="n">n_r</span>
+    <span class="n">spread</span> <span class="o">=</span> <span class="n">confidence</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n_next</span> <span class="o">/</span> <span class="n">n_r</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">n_next</span> <span class="o">/</span> <span class="n">n_r</span><span class="p">))</span>
+    <span class="n">use_turing</span> <span class="o">=</span> <span class="p">(</span><span class="n">n_next</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">turing</span> <span class="o">-</span> <span class="n">lgt</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">spread</span><span class="p">)</span>
+    <span class="n">use_turing</span> <span class="o">&amp;=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumprod</span><span class="p">(</span><span class="n">use_turing</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>  <span class="c1"># once switched, stay smoothed</span>
+    <span class="n">r_star</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">use_turing</span><span class="p">,</span> <span class="n">turing</span><span class="p">,</span> <span class="n">lgt</span><span class="p">)</span>
+    <span class="n">p0</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">n_r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">N</span><span class="p">)</span>
+    <span class="n">r_star</span> <span class="o">=</span> <span class="n">r_star</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p0</span><span class="p">)</span> <span class="o">*</span> <span class="n">N</span> <span class="o">/</span> <span class="nb">float</span><span class="p">((</span><span class="n">n_r</span> <span class="o">*</span> <span class="n">r_star</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">GoodTuringEstimate</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">n_r</span><span class="p">,</span> <span class="n">r_star</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">slope</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">intercept</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="good_turing_model">
+<a class="viewcode-back" href="../../../../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.good_turing_model">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">good_turing_model</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NGramModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Good-Turing at one order: seen n-grams get :math:`r^*/c(h)`, unseen ones share the rest.</span>
+
+<span class="sd">    Each context :math:`h` gives its seen continuations</span>
+<span class="sd">    :math:`\min(r^*, r) / c(h)` (Simple Good-Turing on the counts of all</span>
+<span class="sd">    order-n n-grams) and spreads what is left uniformly over the words it never</span>
+<span class="sd">    saw. No lower order is used, which is why Katz's back-off was needed.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; ids = np.array([0, 1, 0, 1, 0, 2, 1, 1, 2, 0])</span>
+<span class="sd">    &gt;&gt;&gt; model = good_turing_model(ids, 3, 2)</span>
+<span class="sd">    &gt;&gt;&gt; h = np.zeros((3, 1), dtype=np.int64)</span>
+<span class="sd">    &gt;&gt;&gt; round(float(model.prob(h, np.arange(3)).sum()), 10)</span>
+<span class="sd">    1.0</span>
+<span class="sd">    """</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">count_ngrams</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">est</span> <span class="o">=</span> <span class="n">good_turing</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">counts</span><span class="p">)</span>
+    <span class="n">r_star</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">est</span><span class="o">.</span><span class="n">r_star</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">est</span><span class="o">.</span><span class="n">r</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">counts</span><span class="p">)],</span> <span class="n">table</span><span class="o">.</span><span class="n">counts</span><span class="p">)</span>
+    <span class="n">ctx</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">per_gram</span> <span class="o">=</span> <span class="n">_context_totals</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">r_star</span> <span class="o">/</span> <span class="n">per_gram</span>
+    <span class="n">left</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">_per_context</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">values</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">unseen</span> <span class="o">=</span> <span class="n">vocab_size</span> <span class="o">-</span> <span class="n">context_stats</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span><span class="o">.</span><span class="n">types</span>
+    <span class="n">alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">unseen</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">left</span> <span class="o">*</span> <span class="n">vocab_size</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">unseen</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">NGramModel</span><span class="p">(</span>
+        <span class="s2">"Good-Turing"</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="p">(</span><span class="n">ModelLevel</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">alpha</span><span class="p">),),</span> <span class="kc">True</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ml_terms</span><span class="p">(</span><span class="n">counts</span><span class="p">:</span> <span class="n">NGramCounts</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Maximum-likelihood :math:`c(hw)/c(h)` of every order for each row, and availability."""</span>
+    <span class="n">V</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">vocab_size</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">order</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)))</span>
+    <span class="n">avail</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">grams</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[:,</span> <span class="n">N</span> <span class="o">-</span> <span class="n">n</span> <span class="p">:]</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">lookup</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">encode_ngrams</span><span class="p">(</span><span class="n">grams</span><span class="p">,</span> <span class="n">V</span><span class="p">))</span>
+        <span class="n">totals</span> <span class="o">=</span> <span class="n">context_lookup</span><span class="p">(</span><span class="n">context_stats</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">V</span><span class="p">),</span> <span class="n">encode_ngrams</span><span class="p">(</span><span class="n">grams</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">V</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">avail</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">totals</span> <span class="o">&gt;</span> <span class="mi">0</span>
+        <span class="n">p</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">avail</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">totals</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">p</span><span class="p">,</span> <span class="n">avail</span>
+
+
+<div class="viewcode-block" id="jelinek_mercer">
+<a class="viewcode-back" href="../../../../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.jelinek_mercer">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">jelinek_mercer</span><span class="p">(</span>
+    <span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">heldout</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NGramModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Jelinek-Mercer interpolation with weights fitted by EM on held-out data.</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">       P_n(w \mid h) = \lambda_n \frac{c(hw)}{c(h)} + (1 - \lambda_n) P_{n-1}(w \mid h'),</span>
+
+<span class="sd">    with :math:`P_0 = 1/V` and the level skipped when :math:`c(h) = 0`. Counts</span>
+<span class="sd">    come from ``ids`` and the :math:`\lambda_n` maximize the likelihood of</span>
+<span class="sd">    ``heldout``. Jelinek and Mercer let :math:`\lambda` depend on buckets of</span>
+<span class="sd">    :math:`c(h)`; here there is one :math:`\lambda` per order.</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    F. Jelinek and R. L. Mercer, "Interpolated estimation of Markov source</span>
+<span class="sd">    parameters from sparse data", in *Pattern Recognition in Practice*,</span>
+<span class="sd">    E. S. Gelsema and L. N. Kanal (eds.), North-Holland, 381-397 (1980).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; ids = np.array([0, 1, 2] * 20)</span>
+<span class="sd">    &gt;&gt;&gt; model = jelinek_mercer(ids, np.array([0, 1, 2, 0, 2]), 3, 2)</span>
+<span class="sd">    &gt;&gt;&gt; bool(model.levels[1].weights[0] &lt; 0.5)</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">iterations</span><span class="p">,</span> <span class="s2">"iterations"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">count_ngrams</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+    <span class="n">held</span> <span class="o">=</span> <span class="n">_validation</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">heldout</span><span class="p">,</span> <span class="s2">"heldout"</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"iu"</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">windows</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">held</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="n">order</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"heldout must have at least `order` tokens"</span><span class="p">)</span>
+    <span class="n">P</span><span class="p">,</span> <span class="n">avail</span> <span class="o">=</span> <span class="n">_ml_terms</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="n">lam</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">iterations</span><span class="p">):</span>
+        <span class="n">levels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">order</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)))</span>  <span class="c1"># levels[n] = recursive p_n</span>
+        <span class="n">levels</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">vocab_size</span>
+        <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">mixed</span> <span class="o">=</span> <span class="n">lam</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">P</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">lam</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="n">levels</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="n">levels</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">avail</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">mixed</span><span class="p">,</span> <span class="n">levels</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
+        <span class="n">above</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>  <span class="c1"># product of (1 - lambda_m) over available m &gt; n</span>
+        <span class="n">new</span> <span class="o">=</span> <span class="n">lam</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">avail</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="n">generated</span> <span class="o">=</span> <span class="p">(</span><span class="n">lam</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">P</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">above</span> <span class="o">/</span> <span class="n">levels</span><span class="p">[</span><span class="n">order</span><span class="p">])[</span><span class="n">a</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+            <span class="n">reached</span> <span class="o">=</span> <span class="p">(</span><span class="n">levels</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">*</span> <span class="n">above</span> <span class="o">/</span> <span class="n">levels</span><span class="p">[</span><span class="n">order</span><span class="p">])[</span><span class="n">a</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">reached</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">new</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">generated</span> <span class="o">/</span> <span class="n">reached</span>
+            <span class="n">above</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">above</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">lam</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]),</span> <span class="n">above</span><span class="p">)</span>
+        <span class="n">lam</span> <span class="o">=</span> <span class="n">new</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">ctx</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">per_gram</span> <span class="o">=</span> <span class="n">_context_totals</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">ModelLevel</span><span class="p">(</span>
+                <span class="n">n</span><span class="p">,</span>
+                <span class="n">table</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span>
+                <span class="n">lam</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">table</span><span class="o">.</span><span class="n">counts</span> <span class="o">/</span> <span class="n">per_gram</span><span class="p">,</span>
+                <span class="n">ctx</span><span class="p">,</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">lam</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">NGramModel</span><span class="p">(</span><span class="s2">"Jelinek-Mercer"</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">out</span><span class="p">))</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_katz_discounts</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">NGramTable</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Katz's discount ratio :math:`d_r` for r = 0..k (index r); ``d_0`` is unused."""</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">counts_of_counts</span><span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">d</span>
+    <span class="n">big</span> <span class="o">=</span> <span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">n</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">star</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span><span class="p">[</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">n</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="k">if</span> <span class="n">n</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="n">ratio</span> <span class="o">=</span> <span class="p">(</span><span class="n">star</span> <span class="o">/</span> <span class="n">r</span> <span class="o">-</span> <span class="n">big</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">big</span><span class="p">)</span> <span class="k">if</span> <span class="n">big</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="n">d</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">ratio</span> <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">ratio</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="n">r</span>
+    <span class="k">return</span> <span class="n">d</span>
+
+
+<div class="viewcode-block" id="katz">
+<a class="viewcode-back" href="../../../../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.katz">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">katz</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NGramModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Katz back-off with Good-Turing discounts for counts up to ``k``.</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">       P(w \mid h) = \begin{cases} d_r\, r / c(h) &amp; r = c(hw) &gt; 0, \\</span>
+<span class="sd">       \alpha(h)\, P(w \mid h') &amp; r = 0, \end{cases}</span>
+<span class="sd">       \qquad d_r = \frac{r^*/r - (k+1) N_{k+1}/N_1}{1 - (k+1) N_{k+1}/N_1},</span>
+
+<span class="sd">    with :math:`d_r = 1` for :math:`r &gt; k` and :math:`\alpha(h)` chosen so each</span>
+<span class="sd">    distribution sums to 1. The unigram level backs off to the uniform</span>
+<span class="sd">    distribution. Where the Good-Turing ratio is outside :math:`(0, 1)` (too</span>
+<span class="sd">    few counts), :math:`d_r` falls back to absolute discounting by 0.5, and so</span>
+<span class="sd">    does every n-gram of a context whose n-grams were all seen more than</span>
+<span class="sd">    ``k`` times (it would otherwise leave nothing for unseen words).</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    S. M. Katz, "Estimation of probabilities from sparse data for the language</span>
+<span class="sd">    model component of a speech recognizer", *IEEE Trans. Acoustics, Speech,</span>
+<span class="sd">    and Signal Processing* 35(3), 400-401 (1987).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; ids = np.array([0, 1, 0, 1, 0, 2, 1, 1, 2, 0, 3, 1])</span>
+<span class="sd">    &gt;&gt;&gt; model = katz(ids, 4, 2)</span>
+<span class="sd">    &gt;&gt;&gt; h = np.full((4, 1), 2)</span>
+<span class="sd">    &gt;&gt;&gt; round(float(model.prob(h, np.arange(4)).sum()), 10)</span>
+<span class="sd">    1.0</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">count_ngrams</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+    <span class="n">levels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ModelLevel</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">_katz_discounts</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">counts</span>
+        <span class="n">ctx</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">per_gram</span> <span class="o">=</span> <span class="n">_context_totals</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+        <span class="n">types</span> <span class="o">=</span> <span class="n">context_stats</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span><span class="o">.</span><span class="n">types</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">r</span> <span class="o">&lt;=</span> <span class="n">k</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">k</span><span class="p">)],</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">r</span> <span class="o">/</span> <span class="n">per_gram</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">decode_ngrams</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+        <span class="n">lower</span> <span class="o">=</span> <span class="n">NGramModel</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">levels</span><span class="p">),</span> <span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">prob</span><span class="p">(</span><span class="n">rows</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">rows</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">lower_seen</span> <span class="o">=</span> <span class="n">_per_context</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">lower</span><span class="p">)</span>
+        <span class="n">full</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">lower_seen</span> <span class="o">&lt;=</span> <span class="mf">1e-12</span>
+        <span class="c1"># A context whose every n-gram is seen more than k times keeps no mass for</span>
+        <span class="c1"># unseen words; give it absolute discounting by 0.5 instead.</span>
+        <span class="n">stuck</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">_per_context</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">1e-12</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">full</span><span class="p">,</span> <span class="n">types</span><span class="p">)</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">stuck</span><span class="p">,</span> <span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="n">per_gram</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
+        <span class="n">seen</span> <span class="o">=</span> <span class="n">_per_context</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
+        <span class="n">alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">full</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">seen</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">full</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">lower_seen</span><span class="p">))</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">full</span><span class="p">,</span> <span class="n">seen</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">types</span><span class="p">)</span>
+        <span class="n">levels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ModelLevel</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span> <span class="n">values</span> <span class="o">/</span> <span class="n">scale</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">alpha</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">NGramModel</span><span class="p">(</span><span class="s2">"Katz"</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">levels</span><span class="p">),</span> <span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="kneser_ney_discounts">
+<a class="viewcode-back" href="../../../../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.kneser_ney_discounts">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">kneser_ney_discounts</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">NGramTable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Chen and Goodman's modified Kneser-Ney discounts :math:`(D_1, D_2, D_{3+})`.</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">       Y = \frac{N_1}{N_1 + 2 N_2}, \quad D_r = r - (r + 1)\, Y \frac{N_{r+1}}{N_r},</span>
+
+<span class="sd">    each clipped to :math:`[0, r]`; a missing :math:`N_r` gives :math:`D_r = Y r`.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from generativeaikit.ngrams import NGramTable</span>
+<span class="sd">    &gt;&gt;&gt; t = NGramTable(1, np.arange(7), np.array([1, 1, 1, 1, 2, 3, 4]))</span>
+<span class="sd">    &gt;&gt;&gt; kneser_ney_discounts(t).round(4).tolist()</span>
+<span class="sd">    [0.6667, 0.0, 0.3333]</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">counts_of_counts</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="n">n</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="k">if</span> <span class="n">n</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.5</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+        <span class="n">d</span><span class="p">[</span><span class="n">r</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">Y</span> <span class="o">*</span> <span class="n">n</span><span class="p">[</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">n</span><span class="p">[</span><span class="n">r</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">Y</span> <span class="o">*</span> <span class="n">r</span>
+    <span class="k">return</span> <span class="n">d</span></div>
+
+
+
+<div class="viewcode-block" id="kneser_ney">
+<a class="viewcode-back" href="../../../../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.kneser_ney">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">kneser_ney</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">modified</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NGramModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Interpolated Kneser-Ney smoothing (Chen and Goodman's modified form by default).</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">       P_n(w \mid h) = \frac{\max(c(hw) - D(c(hw)), 0)}{c(h)}</span>
+<span class="sd">       + \frac{D_1 N_1(h\bullet) + D_2 N_2(h\bullet) + D_{3+} N_{3+}(h\bullet)}{c(h)}</span>
+<span class="sd">         P_{n-1}(w \mid h'),</span>
+
+<span class="sd">    where every order below the highest counts *continuations*,</span>
+<span class="sd">    :math:`N_{1+}(\bullet\, h w)`, the number of distinct words seen before</span>
+<span class="sd">    :math:`hw`, instead of occurrences: a word that follows only one context</span>
+<span class="sd">    ("Francisco" after "San") gets a small unigram probability however</span>
+<span class="sd">    frequent it is. ``modified=False`` uses one discount</span>
+<span class="sd">    :math:`D = N_1 / (N_1 + 2 N_2)` per order, as Kneser and Ney did.</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    R. Kneser and H. Ney, "Improved backing-off for M-gram language modeling",</span>
+<span class="sd">    *Proc. ICASSP* 1, 181-184 (1995). S. F. Chen and J. Goodman, "An empirical</span>
+<span class="sd">    study of smoothing techniques for language modeling", *Proc. ACL*, 310-318</span>
+<span class="sd">    (1996).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; ids = np.array([0, 1, 0, 1, 0, 2, 1, 1, 2, 0, 3, 1])</span>
+<span class="sd">    &gt;&gt;&gt; model = kneser_ney(ids, 4, 3)</span>
+<span class="sd">    &gt;&gt;&gt; h = np.array([[0, 1]] * 4)</span>
+<span class="sd">    &gt;&gt;&gt; round(float(model.prob(h, np.arange(4)).sum()), 10)</span>
+<span class="sd">    1.0</span>
+<span class="sd">    """</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">count_ngrams</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+    <span class="n">levels</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="n">order</span><span class="p">:</span>
+            <span class="n">table</span> <span class="o">=</span> <span class="n">continuation_table</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">n</span><span class="p">],</span> <span class="n">vocab_size</span><span class="p">)</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">kneser_ney_discounts</span><span class="p">(</span><span class="n">table</span><span class="p">)</span> <span class="k">if</span> <span class="n">modified</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">_single_discount</span><span class="p">(</span><span class="n">table</span><span class="p">))</span>
+        <span class="n">stats</span> <span class="o">=</span> <span class="n">context_stats</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">counts</span>
+        <span class="n">per_gram</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">totals</span><span class="p">,</span> <span class="n">stats</span><span class="o">.</span><span class="n">types</span><span class="p">)</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">per_gram</span>
+        <span class="n">gamma</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">n1</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">n2</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">n3plus</span><span class="p">)</span> <span class="o">/</span> <span class="n">stats</span><span class="o">.</span><span class="n">totals</span>
+        <span class="n">levels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ModelLevel</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">stats</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span> <span class="n">gamma</span><span class="p">))</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"modified Kneser-Ney"</span> <span class="k">if</span> <span class="n">modified</span> <span class="k">else</span> <span class="s2">"Kneser-Ney"</span>
+    <span class="k">return</span> <span class="n">NGramModel</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">levels</span><span class="p">))</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_single_discount</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">NGramTable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Kneser and Ney's :math:`D = N_1 / (N_1 + 2 N_2)`, or 0.5 with no singletons."""</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">counts_of_counts</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">n</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span> <span class="k">if</span> <span class="n">n</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.5</span>
+
+
+<div class="viewcode-block" id="stupid_backoff">
+<a class="viewcode-back" href="../../../../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.stupid_backoff">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stupid_backoff</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NGramModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Brants et al.'s stupid backoff: relative frequencies and a fixed back-off factor.</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">       S(w \mid h) = \begin{cases} c(hw) / c(h) &amp; c(hw) &gt; 0, \\</span>
+<span class="sd">       \alpha\, S(w \mid h') &amp; \text{otherwise,} \end{cases}</span>
+
+<span class="sd">    down to :math:`\alpha / V` for a word never seen at all. The scores do not</span>
+<span class="sd">    sum to 1, so their "perplexity" is not a true one; normalize them over the</span>
+<span class="sd">    vocabulary to compare (see the gallery example).</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    T. Brants, A. C. Popat, P. Xu, F. J. Och and J. Dean, "Large language</span>
+<span class="sd">    models in machine translation", *Proc. EMNLP-CoNLL*, 858-867 (2007).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; model = stupid_backoff(np.array([0, 1, 0, 1]), 3, 2)</span>
+<span class="sd">    &gt;&gt;&gt; model.prob(np.array([[0], [0]]), np.array([1, 0])).round(4).tolist()</span>
+<span class="sd">    [1.0, 0.2]</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">probability</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="s2">"alpha"</span><span class="p">)</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">count_ngrams</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+    <span class="n">levels</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">order</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">ctx</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">per_gram</span> <span class="o">=</span> <span class="n">_context_totals</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+        <span class="n">levels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">ModelLevel</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">counts</span> <span class="o">/</span> <span class="n">per_gram</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">ctx</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">alpha</span><span class="p">),</span> <span class="n">alpha</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">NGramModel</span><span class="p">(</span><span class="s2">"stupid backoff"</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">levels</span><span class="p">),</span> <span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<span class="n">SMOOTHING_METHODS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">IntArray</span><span class="p">,</span> <span class="n">IntArray</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">NGramModel</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"add-one"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="n">additive</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">]),</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+    <span class="s2">"add-0.01"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="n">additive</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">]),</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">),</span>
+    <span class="s2">"Good-Turing"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="n">good_turing_model</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">]),</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span>
+    <span class="s2">"Jelinek-Mercer"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="n">jelinek_mercer</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span>
+    <span class="s2">"Katz"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="n">katz</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">]),</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span>
+    <span class="s2">"Kneser-Ney"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="n">kneser_ney</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">]),</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+    <span class="s2">"modified Kneser-Ney"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="n">kneser_ney</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">train</span><span class="p">,</span> <span class="n">held</span><span class="p">]),</span> <span class="n">V</span><span class="p">,</span> <span class="n">n</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+<span class="sd">"""dict: Name to ``fit(train, heldout, vocab_size, order)``; only Jelinek-Mercer uses heldout."""</span>
+
+
+<div class="viewcode-block" id="compare_smoothing">
+<a class="viewcode-back" href="../../../../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.compare_smoothing">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compare_smoothing</span><span class="p">(</span>
+    <span class="n">train</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span>
+    <span class="n">val</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span>
+    <span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">fractions</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,),</span>
+    <span class="n">methods</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">heldout_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SmoothingComparison</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Chen and Goodman's experiment: validation perplexity of each method against training size.</span>
+
+<span class="sd">    For each fraction, the first ``fraction`` of ``train`` is used; its last</span>
+<span class="sd">    ``heldout_fraction`` is held out for Jelinek-Mercer's weights, and the</span>
+<span class="sd">    other methods count it too. All methods score the same tokens of ``val``</span>
+<span class="sd">    (from position ``order - 1``).</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    S. F. Chen and J. Goodman, "An empirical study of smoothing techniques for</span>
+<span class="sd">    language modeling", *Proc. ACL*, 310-318 (1996).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; ids = np.array([0, 1, 2, 1, 0, 2, 2, 1, 0, 1, 1, 2, 0, 0, 1] * 4)</span>
+<span class="sd">    &gt;&gt;&gt; cmp = compare_smoothing(ids, ids[:20], 3, 2, methods=["add-one", "Katz"])</span>
+<span class="sd">    &gt;&gt;&gt; cmp.perplexity.shape</span>
+<span class="sd">    (2, 1)</span>
+<span class="sd">    """</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">SMOOTHING_METHODS</span><span class="p">)</span> <span class="k">if</span> <span class="n">methods</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">methods</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SMOOTHING_METHODS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown method </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; choose from </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">SMOOTHING_METHODS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">probability</span><span class="p">(</span><span class="n">heldout_fraction</span><span class="p">,</span> <span class="s2">"heldout_fraction"</span><span class="p">)</span>
+    <span class="n">sizes</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">pp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">fractions</span><span class="p">)))</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">frac</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fractions</span><span class="p">):</span>
+        <span class="n">_validation</span><span class="o">.</span><span class="n">probability</span><span class="p">(</span><span class="n">frac</span><span class="p">,</span> <span class="s2">"fraction"</span><span class="p">)</span>
+        <span class="n">part</span> <span class="o">=</span> <span class="n">train</span><span class="p">[:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">train</span><span class="p">)</span> <span class="o">*</span> <span class="n">frac</span><span class="p">)]</span>
+        <span class="n">cut</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">part</span><span class="p">)</span> <span class="o">-</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">part</span><span class="p">)</span> <span class="o">*</span> <span class="n">heldout_fraction</span><span class="p">)</span>
+        <span class="n">sizes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">part</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+            <span class="n">model</span> <span class="o">=</span> <span class="n">SMOOTHING_METHODS</span><span class="p">[</span><span class="n">name</span><span class="p">](</span><span class="n">part</span><span class="p">[:</span><span class="n">cut</span><span class="p">],</span> <span class="n">part</span><span class="p">[</span><span class="n">cut</span><span class="p">:],</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">order</span><span class="p">)</span>
+            <span class="n">pp</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">perplexity</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="n">order</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">SmoothingComparison</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">sizes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="n">pp</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

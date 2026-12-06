@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Neural networks: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/neural_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.neural hub · History · Examples · Exercises · API reference “We describe a new learning procedure, back-propagation, for networks of neurone-like units.” – Rumelhart, Hinton and Wil..." />
+<meta name="description" content="generativeaikit.neural hub · History · Examples · Exercises · API reference “We describe a new learning procedure, back-propagation, for networks of neurone-like units.” – Rumelhart, Hinton and Wil..." />
+
+    <title>Neural networks: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/neural_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/neural_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="N-gram language models: breakthroughs" href="ngrams_breakthroughs.html" />
+    <link rel="prev" title="History" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Neural networks: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="neural-networks-breakthroughs">
+<h1>Neural networks: breakthroughs<a class="headerlink" href="#neural-networks-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/neural.html"><span class="doc">generativeaikit.neural hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/neural/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/neural.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/neural.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“We describe a new learning procedure, back-propagation, for networks of
+neurone-like units.”
+– Rumelhart, Hinton and Williams, 1986</p>
+<p>“The ability to create useful new features distinguishes back-propagation
+from earlier, simpler methods such as the perceptron-convergence procedure.”
+– the same abstract</p>
+</div></blockquote>
+<p>Every model in generativeaikit is a neural network trained by gradient descent on
+<a class="reference internal" href="../api/neural.html#module-generativeaikit.neural" title="generativeaikit.neural"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.neural</span></code></a>, a few thousand lines of NumPy. This page follows the ideas that
+engine is made of. It starts with the logical neuron of 1943 and the learning rules of
+the perceptron era. Next come the limits Minsky and Papert proved for one layer, and
+the two halves of automatic differentiation, forward and reverse mode. Backpropagation
+then made hidden layers trainable, and universal approximation and convolution showed
+what those layers could represent.</p>
+<p>The second half is about depth. Hochreiter showed in 1991 why gradients vanish through
+many layers. The fixes arrived two decades later, and each is now a line in a modern
+training script: variance-preserving initialization, rectifiers, dropout, Adam, batch
+and layer normalization, residual connections, gradient checkpointing and decoupled
+weight decay.</p>
+<p>Each entry gives the problem, the method and its key equation, and links the code and
+a gallery example that reproduce it on a toy problem. The examples run in seconds:
+networks of at most a few tens of thousands of parameters trained on 2D points, 8x8
+digits or random inputs, never the original benchmarks. Mechanisms the engine does not
+ship (the perceptron rule, dual numbers, batch norm, checkpointing) live in
+<a class="reference internal" href="../api/neural.html#module-generativeaikit.neural.systems.history" title="generativeaikit.neural.systems.history"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.neural.systems.history</span></code></a>.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#mcculloch-and-pitts-s-threshold-neuron" id="id1">1943 – McCulloch and Pitts’s threshold neuron</a></p></li>
+<li><p><a class="reference internal" href="#rosenblatt-s-perceptron-and-its-convergence-theorem" id="id2">1958 – Rosenblatt’s perceptron and its convergence theorem</a></p></li>
+<li><p><a class="reference internal" href="#widrow-and-hoff-s-lms-rule-adaline" id="id3">1960 – Widrow and Hoff’s LMS rule (ADALINE)</a></p></li>
+<li><p><a class="reference internal" href="#wengert-s-forward-mode-automatic-differentiation" id="id4">1964 – Wengert’s forward-mode automatic differentiation</a></p></li>
+<li><p><a class="reference internal" href="#minsky-and-papert-a-single-layer-perceptron-cannot-learn-xor" id="id5">1969 – Minsky and Papert: a single-layer perceptron cannot learn XOR</a></p></li>
+<li><p><a class="reference internal" href="#linnainmaa-s-reverse-mode-differentiation" id="id6">1970 – Linnainmaa’s reverse-mode differentiation</a></p></li>
+<li><p><a class="reference internal" href="#rumelhart-hinton-and-williams-backpropagation-learns-hidden-representations" id="id7">1986 – Rumelhart, Hinton and Williams: backpropagation learns hidden representations</a></p></li>
+<li><p><a class="reference internal" href="#cybenko-s-universal-approximation-theorem" id="id8">1989 – Cybenko’s universal approximation theorem</a></p></li>
+<li><p><a class="reference internal" href="#lecun-s-convolutional-network-trained-by-backpropagation" id="id9">1989 – LeCun’s convolutional network trained by backpropagation</a></p></li>
+<li><p><a class="reference internal" href="#hochreiter-s-vanishing-gradients-diploma-thesis" id="id10">1991 – Hochreiter’s vanishing gradients (diploma thesis)</a></p></li>
+<li><p><a class="reference internal" href="#glorot-and-bengio-s-initialization" id="id11">2010 – Glorot and Bengio’s initialization</a></p></li>
+<li><p><a class="reference internal" href="#nair-and-hinton-s-rectified-linear-units" id="id12">2010 – Nair and Hinton’s rectified linear units</a></p></li>
+<li><p><a class="reference internal" href="#dropout-srivastava-et-al" id="id13">2014 – Dropout (Srivastava et al.)</a></p></li>
+<li><p><a class="reference internal" href="#adam-kingma-and-ba" id="id14">2014 – Adam (Kingma and Ba)</a></p></li>
+<li><p><a class="reference internal" href="#batch-normalization-ioffe-and-szegedy" id="id15">2015 – Batch normalization (Ioffe and Szegedy)</a></p></li>
+<li><p><a class="reference internal" href="#he-initialization-and-residual-networks" id="id16">2015 – He initialization and residual networks</a></p></li>
+<li><p><a class="reference internal" href="#layer-normalization-ba-kiros-and-hinton" id="id17">2016 – Layer normalization (Ba, Kiros and Hinton)</a></p></li>
+<li><p><a class="reference internal" href="#gradient-checkpointing-chen-et-al" id="id18">2016 – Gradient checkpointing (Chen et al.)</a></p></li>
+<li><p><a class="reference internal" href="#adamw-decoupled-weight-decay-loshchilov-and-hutter" id="id19">2017 – AdamW: decoupled weight decay (Loshchilov and Hutter)</a></p></li>
+</ul>
+</nav>
+<section id="mcculloch-and-pitts-s-threshold-neuron">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">1943 – McCulloch and Pitts’s threshold neuron</a><a class="headerlink" href="#mcculloch-and-pitts-s-threshold-neuron" title="Link to this heading">#</a></h2>
+<p>Warren McCulloch and Walter Pitts modelled a neuron as an all-or-none device. It fires
+when the weighted sum of its binary inputs reaches a threshold:</p>
+<div class="math notranslate nohighlight">
+\[y = \mathbf{1}\Big[\sum_i w_i x_i \ge \theta\Big].\]</div>
+<p>With suitable weights and thresholds, single units compute AND, OR and NOT, so networks
+of them compute any Boolean function, and with loops they can hold state. The weights
+were set by hand; nothing was learned yet. XOR needs two layers, because no single
+threshold separates <span class="math notranslate nohighlight">\(\{01, 10\}\)</span> from <span class="math notranslate nohighlight">\(\{00, 11\}\)</span>.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.threshold.threshold_unit" title="generativeaikit.neural.systems.history.threshold.threshold_unit"><code class="xref py py-func docutils literal notranslate"><span class="pre">threshold_unit()</span></code></a>,
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.threshold.gate" title="generativeaikit.neural.systems.history.threshold.gate"><code class="xref py py-func docutils literal notranslate"><span class="pre">gate()</span></code></a> and
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.threshold.xor_network" title="generativeaikit.neural.systems.history.threshold.xor_network"><code class="xref py py-func docutils literal notranslate"><span class="pre">xor_network()</span></code></a>, with hand-set weights in
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.threshold.GATES" title="generativeaikit.neural.systems.history.threshold.GATES"><code class="xref py py-data docutils literal notranslate"><span class="pre">GATES</span></code></a>. The original also had absolute inhibitory
+inputs, which a negative weight replaces here.</p>
+<p><em>References:</em> W. S. McCulloch and W. Pitts, “A logical calculus of the ideas immanent in
+nervous activity”, <em>Bulletin of Mathematical Biophysics</em> 5, 115–133, 1943.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A McCulloch-Pitts unit fires when the weighted sum of its binary inputs reaches a threshold:"><img alt="" src="../_images/sphx_glr_plot_01_threshold_logic_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/foundations/plot_01_threshold_logic.html"><span class="doc">McCulloch-Pitts threshold logic (1943)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">McCulloch-Pitts threshold logic (1943)</div>
+</div></div></section>
+<section id="rosenblatt-s-perceptron-and-its-convergence-theorem">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">1958 – Rosenblatt’s perceptron and its convergence theorem</a><a class="headerlink" href="#rosenblatt-s-perceptron-and-its-convergence-theorem" title="Link to this heading">#</a></h2>
+<p>Frank Rosenblatt made the threshold unit learn. After each mistake on an example
+<span class="math notranslate nohighlight">\((x, y)\)</span> with <span class="math notranslate nohighlight">\(y \in \{-1, +1\}\)</span>, the perceptron adds the example to its
+weights:</p>
+<div class="math notranslate nohighlight">
+\[w \leftarrow w + y\,x \quad \text{if } y\, w^\top x \le 0,
+\qquad \text{mistakes} \le \Big(\frac{R}{\gamma}\Big)^2.\]</div>
+<p>Novikoff proved the bound in 1962. If some unit vector separates the data with margin
+<span class="math notranslate nohighlight">\(\gamma\)</span> and every input has norm at most <span class="math notranslate nohighlight">\(R\)</span>, the rule makes at most
+<span class="math notranslate nohighlight">\((R/\gamma)^2\)</span> mistakes, in any order of presentation.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#module-generativeaikit.neural.systems.history.perceptron" title="generativeaikit.neural.systems.history.perceptron"><code class="xref py py-func docutils literal notranslate"><span class="pre">perceptron()</span></code></a> and
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.perceptron.novikoff_bound" title="generativeaikit.neural.systems.history.perceptron.novikoff_bound"><code class="xref py py-func docutils literal notranslate"><span class="pre">novikoff_bound()</span></code></a> on 2D points. The Mark I
+perceptron was a machine with random wiring from a 20x20 photocell retina; here it is
+one weight vector.</p>
+<p><em>References:</em> F. Rosenblatt, “The perceptron: a probabilistic model for information
+storage and organization in the brain”, <em>Psychological Review</em> 65 (6), 386–408, 1958;
+A. B. J. Novikoff, “On convergence proofs on perceptrons”, <em>Symposium on the
+Mathematical Theory of Automata</em>, 1962.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The perceptron learns its weights from examples. Whenever it misclassifies a sample (x, y) with y \in \{-1, +1\}, it moves the weights toward that sample:"><img alt="" src="../_images/sphx_glr_plot_02_perceptron_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/foundations/plot_02_perceptron.html"><span class="doc">Rosenblatt’s perceptron (1958)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Rosenblatt's perceptron (1958)</div>
+</div></div></section>
+<section id="widrow-and-hoff-s-lms-rule-adaline">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">1960 – Widrow and Hoff’s LMS rule (ADALINE)</a><a class="headerlink" href="#widrow-and-hoff-s-lms-rule-adaline" title="Link to this heading">#</a></h2>
+<p>Bernard Widrow and Ted Hoff’s ADALINE learned from the linear output before the
+threshold, not from the thresholded decision. Their rule is stochastic gradient descent
+on the squared error:</p>
+<div class="math notranslate nohighlight">
+\[w \leftarrow w + \eta\,(d - w^\top x)\,x.\]</div>
+<p>It is the first learning rule derived as a gradient. For a small enough step size it
+converges to the least-squares solution, and above a critical step size it diverges.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.perceptron.lms" title="generativeaikit.neural.systems.history.perceptron.lms"><code class="xref py py-func docutils literal notranslate"><span class="pre">lms()</span></code></a> against the closed form
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.perceptron.least_squares" title="generativeaikit.neural.systems.history.perceptron.least_squares"><code class="xref py py-func docutils literal notranslate"><span class="pre">least_squares()</span></code></a>. ADALINE was built from
+electrochemical memistors; here it is a NumPy loop.</p>
+<p><em>References:</em> B. Widrow and M. E. Hoff, “Adaptive switching circuits”, <em>IRE WESCON
+Convention Record</em>, part 4, 96–104, 1960.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Widrow and Hoff&#x27;s ADALINE learns from the error of the linear output before the threshold, e = d - (w^\top x + b). After every sample it takes a stochastic gradient step on e^2 / 2:"><img alt="" src="../_images/sphx_glr_plot_03_adaline_lms_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/foundations/plot_03_adaline_lms.html"><span class="doc">ADALINE and the LMS rule (1960)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">ADALINE and the LMS rule (1960)</div>
+</div></div></section>
+<section id="wengert-s-forward-mode-automatic-differentiation">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">1964 – Wengert’s forward-mode automatic differentiation</a><a class="headerlink" href="#wengert-s-forward-mode-automatic-differentiation" title="Link to this heading">#</a></h2>
+<p>R. E. Wengert wrote a program as a list of elementary assignments and carried each
+derivative along with its value, applying the chain rule one line at a time. This
+computes derivatives exactly, with neither symbolic algebra nor finite differences. In
+the language of dual numbers <span class="math notranslate nohighlight">\(a + b\varepsilon\)</span> with <span class="math notranslate nohighlight">\(\varepsilon^2 = 0\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[f(a + b\varepsilon) = f(a) + f'(a)\, b\,\varepsilon.\]</div>
+<p>One forward pass gives one directional derivative, so a gradient in <span class="math notranslate nohighlight">\(n\)</span> inputs
+costs <span class="math notranslate nohighlight">\(n\)</span> passes.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.forward_mode.Dual" title="generativeaikit.neural.systems.history.forward_mode.Dual"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dual</span></code></a>,
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.forward_mode.jvp" title="generativeaikit.neural.systems.history.forward_mode.jvp"><code class="xref py py-func docutils literal notranslate"><span class="pre">jvp()</span></code></a> and
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.forward_mode.forward_gradient" title="generativeaikit.neural.systems.history.forward_mode.forward_gradient"><code class="xref py py-func docutils literal notranslate"><span class="pre">forward_gradient()</span></code></a>. Wengert’s program generated
+the derivative code; here operator overloading propagates the duals.</p>
+<p><em>References:</em> R. E. Wengert, “A simple automatic derivative evaluation program”,
+<em>Communications of the ACM</em> 7 (8), 463–464, 1964.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Wengert wrote a program as a list of elementary steps and carried each step&#x27;s derivative alongside its value. A dual number v + \dot v\,\varepsilon with \varepsilon^2 = 0 does the same bookkeeping automatically:"><img alt="" src="../_images/sphx_glr_plot_04_forward_mode_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/foundations/plot_04_forward_mode.html"><span class="doc">Wengert’s forward-mode differentiation (1964)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Wengert's forward-mode differentiation (1964)</div>
+</div></div></section>
+<section id="minsky-and-papert-a-single-layer-perceptron-cannot-learn-xor">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">1969 – Minsky and Papert: a single-layer perceptron cannot learn XOR</a><a class="headerlink" href="#minsky-and-papert-a-single-layer-perceptron-cannot-learn-xor" title="Link to this heading">#</a></h2>
+<p>Marvin Minsky and Seymour Papert’s <em>Perceptrons</em> proved what single-layer perceptrons
+cannot compute. The simplest case is XOR. A single threshold unit would need</p>
+<div class="math notranslate nohighlight">
+\[0 &lt; \theta, \quad w_1 \ge \theta, \quad w_2 \ge \theta, \quad w_1 + w_2 &lt; \theta,\]</div>
+<p>and the last inequality contradicts the sum of the middle two. The book’s harder
+results were about predicates such as parity and connectedness, which need units that
+see the whole retina. Hidden layers remove the limit, but nobody yet knew how to train
+them.</p>
+<p><em>Implementation:</em> a grid search finds no single unit, the perceptron rule never
+converges, and a 2-4-2 tanh network from <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.layers.MLP" title="generativeaikit.neural.systems.layers.MLP"><code class="xref py py-class docutils literal notranslate"><span class="pre">MLP</span></code></a>, trained by
+backpropagation, solves XOR. The book’s order-<span class="math notranslate nohighlight">\(k\)</span> predicates are not reproduced.</p>
+<p><em>References:</em> M. Minsky and S. Papert, <em>Perceptrons: An Introduction to Computational
+Geometry</em>, MIT Press, 1969.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A single threshold unit draws one line through the input plane, so it can only split linearly separable classes. XOR is not linearly separable. If one unit computed it, its weights would have to satisfy"><img alt="" src="../_images/sphx_glr_plot_05_xor_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/foundations/plot_05_xor.html"><span class="doc">Minsky and Papert: XOR needs a hidden layer (1969)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Minsky and Papert: XOR needs a hidden layer (1969)</div>
+</div></div></section>
+<section id="linnainmaa-s-reverse-mode-differentiation">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">1970 – Linnainmaa’s reverse-mode differentiation</a><a class="headerlink" href="#linnainmaa-s-reverse-mode-differentiation" title="Link to this heading">#</a></h2>
+<p>Seppo Linnainmaa’s master’s thesis studied how rounding errors propagate through an
+algorithm. Along the way it gave the reverse mode of automatic differentiation: record
+the computation, then sweep it backwards and accumulate adjoints
+<span class="math notranslate nohighlight">\(\bar v = \partial L / \partial v\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\bar v_i = \sum_{j:\, i \to j} \bar v_j \,\frac{\partial v_j}{\partial v_i}.\]</div>
+<p>A single backward sweep gives the gradient with respect to every input at a few times
+the cost of one evaluation, however many inputs there are. Backpropagation is this
+algorithm applied to a network.</p>
+<p><em>Implementation:</em> the tape of <a class="reference internal" href="../api/neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a>, timed against
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.forward_mode.forward_gradient" title="generativeaikit.neural.systems.history.forward_mode.forward_gradient"><code class="xref py py-func docutils literal notranslate"><span class="pre">forward_gradient()</span></code></a> as the number of inputs grows.
+Linnainmaa’s thesis had FORTRAN code for scalar operations; the engine works on arrays.</p>
+<p><em>References:</em> S. Linnainmaa, “Algoritmin kumulatiivinen pyöristysvirhe yksittäisten
+pyöristysvirheiden Taylor-kehitelmänä” (The representation of the cumulative rounding
+error of an algorithm as a Taylor expansion of the local rounding errors), master’s
+thesis, University of Helsinki, 1970.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Linnainmaa&#x27;s master&#x27;s thesis described the reverse mode of automatic differentiation: record the computation, then sweep it backwards propagating adjoints \bar v = \partial L / \partial v,"><img alt="" src="../_images/sphx_glr_plot_06_reverse_mode_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/foundations/plot_06_reverse_mode.html"><span class="doc">Linnainmaa’s reverse mode (1970)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Linnainmaa's reverse mode (1970)</div>
+</div></div></section>
+<section id="rumelhart-hinton-and-williams-backpropagation-learns-hidden-representations">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">1986 – Rumelhart, Hinton and Williams: backpropagation learns hidden representations</a><a class="headerlink" href="#rumelhart-hinton-and-williams-backpropagation-learns-hidden-representations" title="Link to this heading">#</a></h2>
+<p>David Rumelhart, Geoffrey Hinton and Ronald Williams showed that reverse-mode gradients
+train networks with hidden layers, and that the hidden units then discover useful
+features of their own. The error signal moves backwards layer by layer:</p>
+<div class="math notranslate nohighlight">
+\[\delta^{(l)} = \big(W^{(l+1)} \delta^{(l+1)}\big) \odot \sigma'\big(z^{(l)}\big),
+\qquad \frac{\partial L}{\partial W^{(l)}} = h^{(l-1)} \delta^{(l)\top}.\]</div>
+<p>In their 8-3-8 encoder problem, eight one-hot patterns must pass through three hidden
+units. The network learns a code close to binary to get them through.</p>
+<p><em>Implementation:</em> an 8-3-8 sigmoid <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.layers.MLP" title="generativeaikit.neural.systems.layers.MLP"><code class="xref py py-class docutils literal notranslate"><span class="pre">MLP</span></code></a> with a softmax output,
+trained by <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.optim.Adam" title="generativeaikit.neural.systems.optim.Adam"><code class="xref py py-class docutils literal notranslate"><span class="pre">Adam</span></code></a>. The paper used a squared error and plain
+gradient descent with momentum.</p>
+<p><em>References:</em> D. E. Rumelhart, G. E. Hinton and R. J. Williams, “Learning
+representations by back-propagating errors”, <em>Nature</em> 323, 533–536, 1986.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Rumelhart, Hinton and Williams trained multilayer networks by propagating the error derivative backwards, layer by layer:"><img alt="" src="../_images/sphx_glr_plot_07_backprop_encoder_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/foundations/plot_07_backprop_encoder.html"><span class="doc">Backpropagation learns representations (1986)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Backpropagation learns representations (1986)</div>
+</div></div></section>
+<section id="cybenko-s-universal-approximation-theorem">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">1989 – Cybenko’s universal approximation theorem</a><a class="headerlink" href="#cybenko-s-universal-approximation-theorem" title="Link to this heading">#</a></h2>
+<p>George Cybenko proved that one hidden layer is enough in principle. Finite sums</p>
+<div class="math notranslate nohighlight">
+\[G(x) = \sum_{j=1}^{N} \alpha_j\, \sigma\big(w_j^\top x + b_j\big)\]</div>
+<p>are dense in the continuous functions on the unit cube, for any continuous sigmoidal
+<span class="math notranslate nohighlight">\(\sigma\)</span>. Hornik, Stinchcombe and White proved a similar result in the same year.
+The theorem says nothing about how large <span class="math notranslate nohighlight">\(N\)</span> must be or how to find the weights.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.universal.staircase" title="generativeaikit.neural.systems.history.universal.staircase"><code class="xref py py-func docutils literal notranslate"><span class="pre">staircase()</span></code></a> builds steep
+sigmoids into a staircase whose sup error falls like <span class="math notranslate nohighlight">\(1/N\)</span>, and trained 2-h-1
+networks fit a 2D bump on a 21x21 grid. The theorem is existential; both
+constructions are illustrations.</p>
+<p><em>References:</em> G. Cybenko, “Approximation by superpositions of a sigmoidal function”,
+<em>Mathematics of Control, Signals and Systems</em> 2, 303–314, 1989.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Cybenko proved that sums of sigmoids,"><img alt="" src="../_images/sphx_glr_plot_08_universal_approximation_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/foundations/plot_08_universal_approximation.html"><span class="doc">Universal approximation (Cybenko 1989)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Universal approximation (Cybenko 1989)</div>
+</div></div></section>
+<section id="lecun-s-convolutional-network-trained-by-backpropagation">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">1989 – LeCun’s convolutional network trained by backpropagation</a><a class="headerlink" href="#lecun-s-convolutional-network-trained-by-backpropagation" title="Link to this heading">#</a></h2>
+<p>Yann LeCun and colleagues at Bell Labs built the prior knowledge of images into the
+architecture. Each hidden unit sees only a small patch, and all units of a feature map
+share their weights, so the layer is a convolution:</p>
+<div class="math notranslate nohighlight">
+\[h_{c}[i, j] = \sigma\Big(b_c + \sum_{c'} \sum_{u, v} K_{c c'}[u, v]\,
+x_{c'}[i + u, j + v]\Big).\]</div>
+<p>Sharing cuts the number of free parameters and makes the features translation
+equivariant. Trained end to end by backpropagation, the network read handwritten ZIP
+codes from the US Postal Service.</p>
+<p><em>Implementation:</em> a small <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.layers.Conv2d" title="generativeaikit.neural.systems.layers.Conv2d"><code class="xref py py-class docutils literal notranslate"><span class="pre">Conv2d</span></code></a> network against a dense
+network with the same parameter count, on 200 synthetic 8x8 seven-segment
+<code class="docutils literal notranslate"><span class="pre">datasets.digits</span></code> at random offsets. The original read 16x16 scans of
+real ZIP codes.</p>
+<p><em>References:</em> Y. LeCun, B. Boser, J. S. Denker, D. Henderson, R. E. Howard, W. Hubbard
+and L. D. Jackel, “Backpropagation applied to handwritten zip code recognition”,
+<em>Neural Computation</em> 1 (4), 541–551, 1989.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="LeCun and colleagues trained a network with backpropagation to read handwritten zip codes. Its hidden units share weights across positions, so each feature map is a convolution of the image with one small kernel:"><img alt="" src="../_images/sphx_glr_plot_09_convolution_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/foundations/plot_09_convolution.html"><span class="doc">Convolutional networks read digits (LeCun et al. 1989)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Convolutional networks read digits (LeCun et al. 1989)</div>
+</div></div></section>
+<section id="hochreiter-s-vanishing-gradients-diploma-thesis">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">1991 – Hochreiter’s vanishing gradients (diploma thesis)</a><a class="headerlink" href="#hochreiter-s-vanishing-gradients-diploma-thesis" title="Link to this heading">#</a></h2>
+<p>Sepp Hochreiter’s diploma thesis, supervised by Jürgen Schmidhuber in Wilfried Brauer’s
+group at TU München, analysed why backpropagation through time fails on long sequences.
+The error signal reaching an early step or layer is a product of Jacobians,</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial L}{\partial h_k}
+= \Big(\prod_{l=k+1}^{n} W_l^\top \operatorname{diag}\sigma'(z_l)\Big)
+\frac{\partial L}{\partial h_n},\]</div>
+<p>so it shrinks or grows exponentially with the distance. The thesis was in German and
+little read at first. Bengio, Simard and Frasconi published a similar analysis in 1994,
+and the thesis led to the LSTM of 1997.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.depth.layer_gradient_norms" title="generativeaikit.neural.systems.history.depth.layer_gradient_norms"><code class="xref py py-func docutils literal notranslate"><span class="pre">layer_gradient_norms()</span></code></a> measures
+the gradient at every layer of fresh 2- to 20-layer feed-forward stacks with sigmoid,
+tanh and ReLU units. The thesis analysed recurrent networks unrolled in time.</p>
+<p><em>References:</em> S. Hochreiter, “Untersuchungen zu dynamischen neuronalen Netzen”, diploma
+thesis, Institut für Informatik, Technische Universität München, 1991.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hochreiter&#x27;s diploma thesis analysed why error signals die out when they are propagated through many steps of a recurrent network, or equivalently through many layers. The gradient that reaches layer k is a product of Jacobians,"><img alt="" src="../_images/sphx_glr_plot_10_vanishing_gradients_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_10_vanishing_gradients.html"><span class="doc">Vanishing gradients (Hochreiter 1991)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Vanishing gradients (Hochreiter 1991)</div>
+</div></div></section>
+<section id="glorot-and-bengio-s-initialization">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2010 – Glorot and Bengio’s initialization</a><a class="headerlink" href="#glorot-and-bengio-s-initialization" title="Link to this heading">#</a></h2>
+<p>Xavier Glorot and Yoshua Bengio tracked the variance of activations and gradients
+through deep networks at initialization. Activations keep their scale going forward if
+<span class="math notranslate nohighlight">\(n_\text{in} \operatorname{Var}(W) = 1\)</span>, and gradients keep theirs going backward
+if <span class="math notranslate nohighlight">\(n_\text{out} \operatorname{Var}(W) = 1\)</span>. Their compromise was</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{Var}(W) = \frac{2}{n_\text{in} + n_\text{out}}.\]</div>
+<p>Weights much smaller than this make the signal die out, and weights much larger make it
+explode or saturate the units.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.initialization.activation_scales" title="generativeaikit.neural.systems.history.initialization.activation_scales"><code class="xref py py-func docutils literal notranslate"><span class="pre">activation_scales()</span></code></a> on a 20-layer
+tanh stack, followed by training an 8-layer tanh network on two moons with each
+initialization. The engine’s <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.init.xavier_normal" title="generativeaikit.neural.systems.init.xavier_normal"><code class="xref py py-func docutils literal notranslate"><span class="pre">xavier_normal()</span></code></a> is the formula above.
+The paper trained 5-layer networks on Shapeset and CIFAR-10.</p>
+<p><em>References:</em> X. Glorot and Y. Bengio, “Understanding the difficulty of training deep
+feedforward neural networks”, <em>AISTATS</em>, PMLR 9, 249–256, 2010.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Glorot and Bengio tracked activations and gradients through deep tanh networks and found that the usual initialization, small uniform weights, shrinks both of them layer after layer. For a linear layer with fan-in n_\text{in} the forward pass keeps the variance when n_\text{in} \operatorname{Var}(W) = 1. The backward pass needs n_\text{out} \operatorname{Var}(W) = 1. Their compromise is"><img alt="" src="../_images/sphx_glr_plot_11_xavier_init_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_11_xavier_init.html"><span class="doc">Glorot and Bengio initialization (2010)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Glorot and Bengio initialization (2010)</div>
+</div></div></section>
+<section id="nair-and-hinton-s-rectified-linear-units">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2010 – Nair and Hinton’s rectified linear units</a><a class="headerlink" href="#nair-and-hinton-s-rectified-linear-units" title="Link to this heading">#</a></h2>
+<p>Vinod Nair and Geoffrey Hinton replaced the binary units of restricted Boltzmann
+machines with rectified linear units. A year later Glorot, Bordes and Bengio showed that
+deep supervised rectifier networks train without unsupervised pretraining. The
+rectifier</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{relu}(z) = \max(0, z), \qquad \operatorname{relu}'(z) = \mathbf{1}[z &gt; 0],\]</div>
+<p>passes the gradient unchanged through every active unit, so it does not saturate. It is
+exactly zero for about half of its inputs, which makes the representation sparse.</p>
+<p><em>Implementation:</em> the same 6-layer network on two spirals with sigmoid, tanh and ReLU
+units, measuring the fraction of exactly-zero activations. The 2010 paper used noisy
+rectified units in RBMs on NORB and faces.</p>
+<p><em>References:</em> V. Nair and G. E. Hinton, “Rectified linear units improve restricted
+Boltzmann machines”, <em>ICML</em>, 2010; X. Glorot, A. Bordes and Y. Bengio, “Deep sparse
+rectifier neural networks”, <em>AISTATS</em>, PMLR 15, 315–323, 2011.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Nair and Hinton used rectified linear units in restricted Boltzmann machines. Glorot, Bordes and Bengio then showed that deep supervised networks of rectifiers train well without unsupervised pretraining. The rectifier"><img alt="" src="../_images/sphx_glr_plot_12_relu_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_12_relu.html"><span class="doc">Rectified linear units (Nair and Hinton 2010; Glorot et al. 2011)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Rectified linear units (Nair and Hinton 2010; Glorot et al. 2011)</div>
+</div></div></section>
+<section id="dropout-srivastava-et-al">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2014 – Dropout (Srivastava et al.)</a><a class="headerlink" href="#dropout-srivastava-et-al" title="Link to this heading">#</a></h2>
+<p>Dropout, introduced by Hinton and colleagues in 2012 and analysed at length by
+Srivastava et al., removes each hidden unit with probability <span class="math notranslate nohighlight">\(p\)</span> at every
+training step. The survivors are rescaled so the expected activation is unchanged:</p>
+<div class="math notranslate nohighlight">
+\[\tilde h = \frac{m \odot h}{1 - p}, \qquad m_i \sim \operatorname{Bernoulli}(1 - p).\]</div>
+<p>Each step trains a different thinned network, and all of them share weights. At test
+time the full network approximates their geometric average, and units cannot rely on
+particular partners, so a large network overfits a small dataset less.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.layers.Dropout" title="generativeaikit.neural.systems.layers.Dropout"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dropout</span></code></a> (inverted dropout, scaled at training
+time) in a 2-128-128-2 ReLU network trained on 40 noisy two-moon points. The paper
+scaled the weights at test time instead and used max-norm constraints.</p>
+<p><em>References:</em> N. Srivastava, G. Hinton, A. Krizhevsky, I. Sutskever and R.
+Salakhutdinov, “Dropout: a simple way to prevent neural networks from overfitting”,
+<em>Journal of Machine Learning Research</em> 15, 1929–1958, 2014; G. E. Hinton et al.,
+“Improving neural networks by preventing co-adaptation of feature detectors”,
+arXiv:1207.0580, 2012.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Dropout zeroes each hidden unit with probability p at every training step and scales the survivors so the expected activation is unchanged:"><img alt="" src="../_images/sphx_glr_plot_13_dropout_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_13_dropout.html"><span class="doc">Dropout (Hinton et al. 2012; Srivastava et al. 2014)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Dropout (Hinton et al. 2012; Srivastava et al. 2014)</div>
+</div></div></section>
+<section id="adam-kingma-and-ba">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2014 – Adam (Kingma and Ba)</a><a class="headerlink" href="#adam-kingma-and-ba" title="Link to this heading">#</a></h2>
+<p>Diederik Kingma and Jimmy Ba combined momentum with a per-parameter step size taken from
+a running average of squared gradients, as in RMSProp. Both averages are corrected for
+their bias toward zero at the start:</p>
+<div class="math notranslate nohighlight">
+\[m_t = \beta_1 m_{t-1} + (1 - \beta_1) g_t, \quad
+v_t = \beta_2 v_{t-1} + (1 - \beta_2) g_t^2, \quad
+\theta_t = \theta_{t-1} - \eta\,
+\frac{m_t / (1 - \beta_1^t)}{\sqrt{v_t / (1 - \beta_2^t)} + \epsilon}.\]</div>
+<p>Each step is roughly <span class="math notranslate nohighlight">\(\eta\)</span> in size whatever the scale of the gradient, so one
+learning rate suits parameters whose gradients differ by orders of magnitude. With its
+default hyperparameters, Adam became the default optimizer of deep learning.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.optim.Adam" title="generativeaikit.neural.systems.optim.Adam"><code class="xref py py-class docutils literal notranslate"><span class="pre">Adam</span></code></a> against <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.optim.SGD" title="generativeaikit.neural.systems.optim.SGD"><code class="xref py py-class docutils literal notranslate"><span class="pre">SGD</span></code></a>, with
+and without momentum, on an ill-conditioned quadratic and a 4-layer network on two
+spirals. The paper’s convergence proof was later found to be flawed (Reddi et al. 2018).
+The optimizer is unchanged.</p>
+<p><em>References:</em> D. P. Kingma and J. Ba, “Adam: a method for stochastic optimization”,
+arXiv:1412.6980, 2014; <em>ICLR</em>, 2015.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Adam keeps exponential moving averages of the gradient and of its square, corrects their bias toward zero at the start and takes a step scaled per parameter:"><img alt="" src="../_images/sphx_glr_plot_14_adam_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_14_adam.html"><span class="doc">Adam (Kingma and Ba 2014)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Adam (Kingma and Ba 2014)</div>
+</div></div></section>
+<section id="batch-normalization-ioffe-and-szegedy">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2015 – Batch normalization (Ioffe and Szegedy)</a><a class="headerlink" href="#batch-normalization-ioffe-and-szegedy" title="Link to this heading">#</a></h2>
+<p>Sergey Ioffe and Christian Szegedy normalized every pre-activation over the mini-batch,
+then let the network rescale it:</p>
+<div class="math notranslate nohighlight">
+\[\hat z_i = \frac{z_i - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}, \qquad
+y_i = \gamma \hat z_i + \beta.\]</div>
+<p>Gradients flow through <span class="math notranslate nohighlight">\(\mu_B\)</span> and <span class="math notranslate nohighlight">\(\sigma_B^2\)</span> too. Each layer then sees
+inputs of a stable scale, which allows much higher learning rates and makes deep
+sigmoid networks trainable. At test time, running averages replace the batch
+statistics. The paper’s explanation, reducing “internal covariate shift”, has since been
+disputed (Santurkar et al. 2018), but the method stayed.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.batchnorm.BatchNorm1d" title="generativeaikit.neural.systems.history.batchnorm.BatchNorm1d"><code class="xref py py-class docutils literal notranslate"><span class="pre">BatchNorm1d</span></code></a> and
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.batchnorm.batch_norm" title="generativeaikit.neural.systems.history.batchnorm.batch_norm"><code class="xref py py-func docutils literal notranslate"><span class="pre">batch_norm()</span></code></a>, composed from engine operations,
+in an 8-layer sigmoid network on two spirals. The paper normalized convolutional
+Inception networks on ImageNet.</p>
+<p><em>References:</em> S. Ioffe and C. Szegedy, “Batch normalization: accelerating deep network
+training by reducing internal covariate shift”, <em>ICML</em>, PMLR 37, 448–456, 2015.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Batch normalization standardizes every pre-activation over the mini-batch, then lets the network undo it with a learned gain and bias:"><img alt="" src="../_images/sphx_glr_plot_15_batch_norm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_15_batch_norm.html"><span class="doc">Batch normalization (Ioffe and Szegedy 2015)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Batch normalization (Ioffe and Szegedy 2015)</div>
+</div></div></section>
+<section id="he-initialization-and-residual-networks">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2015 – He initialization and residual networks</a><a class="headerlink" href="#he-initialization-and-residual-networks" title="Link to this heading">#</a></h2>
+<p>Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun first corrected Glorot’s variance
+for rectifiers, which zero half their inputs: <span class="math notranslate nohighlight">\(\operatorname{Var}(W) = 2 /
+n_\text{in}\)</span>. Even so, plain networks with more layers trained worse. Their residual
+networks then made each block learn a correction to the identity:</p>
+<div class="math notranslate nohighlight">
+\[h_{l+1} = h_l + F(h_l), \qquad
+\frac{\partial h_{l+1}}{\partial h_l} = I + \frac{\partial F}{\partial h_l}.\]</div>
+<p>The identity path carries the gradient through every block unchanged. A 152-layer
+residual network won ImageNet 2015.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.init.he_normal" title="generativeaikit.neural.systems.init.he_normal"><code class="xref py py-func docutils literal notranslate"><span class="pre">he_normal()</span></code></a> in the ReLU stacks of the
+vanishing-gradient example, and the same depth sweep of
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.depth.layer_gradient_norms" title="generativeaikit.neural.systems.history.depth.layer_gradient_norms"><code class="xref py py-func docutils literal notranslate"><span class="pre">layer_gradient_norms()</span></code></a> with and without skip
+connections, plus a 16-layer sigmoid network on two spirals that trains only with skips.
+The paper’s blocks were convolutional, with batch norm and projection shortcuts.</p>
+<p><em>References:</em> K. He, X. Zhang, S. Ren and J. Sun, “Delving deep into rectifiers:
+surpassing human-level performance on ImageNet classification”, <em>ICCV</em>, 2015; K. He, X.
+Zhang, S. Ren and J. Sun, “Deep residual learning for image recognition”,
+arXiv:1512.03385, 2015; <em>CVPR</em>, 2016.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hochreiter&#x27;s diploma thesis analysed why error signals die out when they are propagated through many steps of a recurrent network, or equivalently through many layers. The gradient that reaches layer k is a product of Jacobians,"><img alt="" src="../_images/sphx_glr_plot_10_vanishing_gradients_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_10_vanishing_gradients.html"><span class="doc">Vanishing gradients (Hochreiter 1991)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Vanishing gradients (Hochreiter 1991)</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A residual block adds its input back to its output, so the layer only has to learn a correction:"><img alt="" src="../_images/sphx_glr_plot_16_resnet_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_16_resnet.html"><span class="doc">Residual networks (He et al. 2015)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Residual networks (He et al. 2015)</div>
+</div></div></section>
+<section id="layer-normalization-ba-kiros-and-hinton">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2016 – Layer normalization (Ba, Kiros and Hinton)</a><a class="headerlink" href="#layer-normalization-ba-kiros-and-hinton" title="Link to this heading">#</a></h2>
+<p>Jimmy Ba, Jamie Kiros and Geoffrey Hinton moved the normalization statistics from the
+batch to the features of one sample:</p>
+<div class="math notranslate nohighlight">
+\[\mu = \frac{1}{d}\sum_{j} z_j, \qquad
+\sigma^2 = \frac{1}{d}\sum_{j} (z_j - \mu)^2, \qquad
+y_j = \gamma_j \frac{z_j - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta_j.\]</div>
+<p>A sample’s output no longer depends on its batch. Training and test compute the same
+thing, a batch of one works, and recurrent networks can normalize at every time step.
+It became the normalization of the Transformer.</p>
+<p><em>Implementation:</em> the engine’s <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.layers.LayerNorm" title="generativeaikit.neural.systems.layers.LayerNorm"><code class="xref py py-class docutils literal notranslate"><span class="pre">LayerNorm</span></code></a> against
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.batchnorm.BatchNorm1d" title="generativeaikit.neural.systems.history.batchnorm.BatchNorm1d"><code class="xref py py-class docutils literal notranslate"><span class="pre">BatchNorm1d</span></code></a>: how one sample’s output varies with
+its batch, and 4-layer tanh networks trained with batches of 2, 8 and 64. The paper
+normalized recurrent networks on language and image-caption tasks.</p>
+<p><em>References:</em> J. L. Ba, J. R. Kiros and G. E. Hinton, “Layer normalization”,
+arXiv:1607.06450, 2016.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Layer normalization takes the statistics over the features of one sample instead of over the batch:"><img alt="" src="../_images/sphx_glr_plot_17_layer_norm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_17_layer_norm.html"><span class="doc">Layer normalization (Ba, Kiros and Hinton 2016)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Layer normalization (Ba, Kiros and Hinton 2016)</div>
+</div></div></section>
+<section id="gradient-checkpointing-chen-et-al">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2016 – Gradient checkpointing (Chen et al.)</a><a class="headerlink" href="#gradient-checkpointing-chen-et-al" title="Link to this heading">#</a></h2>
+<p>Tianqi Chen, Bing Xu, Chiyuan Zhang and Carlos Guestrin traded compute for memory. They
+stored only the inputs of <span class="math notranslate nohighlight">\(k\)</span> segments of an <span class="math notranslate nohighlight">\(n\)</span>-layer network and
+recomputed each segment during the backward pass:</p>
+<div class="math notranslate nohighlight">
+\[\text{memory} \approx k + \frac{n}{k}, \qquad
+\min_k \Big(k + \frac{n}{k}\Big) = 2\sqrt{n} \ \text{at}\ k = \sqrt{n},\]</div>
+<p>for one extra forward pass, and <span class="math notranslate nohighlight">\(O(\log n)\)</span> memory if segments are checkpointed
+recursively. The idea goes back to checkpointing in reverse-mode differentiation
+(Griewank 1992). Chen et al. brought it to deep learning frameworks.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.checkpoint.checkpointed_backward" title="generativeaikit.neural.systems.history.checkpoint.checkpointed_backward"><code class="xref py py-func docutils literal notranslate"><span class="pre">checkpointed_backward()</span></code></a> on a
+64-layer tanh network, counting stored activations and layer calls and checking that
+the gradients equal ordinary backpropagation. The paper rewrote MXNet’s computation
+graph; memory here is counted in activations, not bytes.</p>
+<p><em>References:</em> T. Chen, B. Xu, C. Zhang and C. Guestrin, “Training deep nets with
+sublinear memory cost”, arXiv:1604.06174, 2016.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Backpropagation through n layers normally keeps all n activations for the backward pass. Chen, Xu, Zhang and Guestrin store only the inputs of k segments and recompute each segment&#x27;s activations when the backward pass reaches it:"><img alt="" src="../_images/sphx_glr_plot_18_checkpointing_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_18_checkpointing.html"><span class="doc">Gradient checkpointing (Chen et al. 2016)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gradient checkpointing (Chen et al. 2016)</div>
+</div></div></section>
+<section id="adamw-decoupled-weight-decay-loshchilov-and-hutter">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">2017 – AdamW: decoupled weight decay (Loshchilov and Hutter)</a><a class="headerlink" href="#adamw-decoupled-weight-decay-loshchilov-and-hutter" title="Link to this heading">#</a></h2>
+<p>Ilya Loshchilov and Frank Hutter observed that L2 regularization and weight decay are
+the same for SGD but not for Adam. Inside Adam, the L2 gradient <span class="math notranslate nohighlight">\(\lambda\theta\)</span>
+is divided by <span class="math notranslate nohighlight">\(\sqrt{\hat v_t}\)</span> like every other gradient, so the effective decay
+of each weight depends on its gradient history. AdamW applies the decay outside the
+adaptive step:</p>
+<div class="math notranslate nohighlight">
+\[\theta_t = \theta_{t-1}
+- \eta \Big(\frac{\hat m_t}{\sqrt{\hat v_t} + \epsilon} + \lambda\,\theta_{t-1}\Big).\]</div>
+<p>The decay then acts at the rate <span class="math notranslate nohighlight">\(\lambda\)</span>, independently of the learning-rate
+adaptation. AdamW is the optimizer of nearly every Transformer since.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.optim.AdamW" title="generativeaikit.neural.systems.optim.AdamW"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdamW</span></code></a> against <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.optim.Adam" title="generativeaikit.neural.systems.optim.Adam"><code class="xref py py-class docutils literal notranslate"><span class="pre">Adam</span></code></a>
+with <code class="docutils literal notranslate"><span class="pre">weight_decay</span></code> on a weight that the loss ignores, and on a 2-32-32-2 network on
+two spirals over a range of <span class="math notranslate nohighlight">\(\lambda\)</span>. The paper also decoupled the schedule
+multiplier and tested on CIFAR-10 and ImageNet32.</p>
+<p><em>References:</em> I. Loshchilov and F. Hutter, “Decoupled weight decay regularization”,
+arXiv:1711.05101, 2017; <em>ICLR</em>, 2019.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="For SGD, adding \tfrac{\lambda}{2}\|\theta\|^2 to the loss and shrinking the weights by \eta\lambda\theta each step are the same thing. For Adam they are not: the L2 gradient \lambda\theta is divided by \sqrt{\hat v_t} like every other gradient, so weights with large gradients are barely regularized. AdamW takes the decay out of the adaptive step:"><img alt="" src="../_images/sphx_glr_plot_19_adamw_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_19_adamw.html"><span class="doc">Decoupled weight decay (Loshchilov and Hutter 2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Decoupled weight decay (Loshchilov and Hutter 2017)</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">History</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ngrams_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">N-gram language models: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mcculloch-and-pitts-s-threshold-neuron">1943 – McCulloch and Pitts’s threshold neuron</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rosenblatt-s-perceptron-and-its-convergence-theorem">1958 – Rosenblatt’s perceptron and its convergence theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#widrow-and-hoff-s-lms-rule-adaline">1960 – Widrow and Hoff’s LMS rule (ADALINE)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wengert-s-forward-mode-automatic-differentiation">1964 – Wengert’s forward-mode automatic differentiation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#minsky-and-papert-a-single-layer-perceptron-cannot-learn-xor">1969 – Minsky and Papert: a single-layer perceptron cannot learn XOR</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linnainmaa-s-reverse-mode-differentiation">1970 – Linnainmaa’s reverse-mode differentiation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rumelhart-hinton-and-williams-backpropagation-learns-hidden-representations">1986 – Rumelhart, Hinton and Williams: backpropagation learns hidden representations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cybenko-s-universal-approximation-theorem">1989 – Cybenko’s universal approximation theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecun-s-convolutional-network-trained-by-backpropagation">1989 – LeCun’s convolutional network trained by backpropagation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hochreiter-s-vanishing-gradients-diploma-thesis">1991 – Hochreiter’s vanishing gradients (diploma thesis)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#glorot-and-bengio-s-initialization">2010 – Glorot and Bengio’s initialization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nair-and-hinton-s-rectified-linear-units">2010 – Nair and Hinton’s rectified linear units</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dropout-srivastava-et-al">2014 – Dropout (Srivastava et al.)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adam-kingma-and-ba">2014 – Adam (Kingma and Ba)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-normalization-ioffe-and-szegedy">2015 – Batch normalization (Ioffe and Szegedy)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#he-initialization-and-residual-networks">2015 – He initialization and residual networks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#layer-normalization-ba-kiros-and-hinton">2016 – Layer normalization (Ba, Kiros and Hinton)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gradient-checkpointing-chen-et-al">2016 – Gradient checkpointing (Chen et al.)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adamw-decoupled-weight-decay-loshchilov-and-hutter">2017 – AdamW: decoupled weight decay (Loshchilov and Hutter)</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/neural_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

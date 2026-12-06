@@ -1,0 +1,87 @@
+
+
+.. _sphx_glr_api_gallery_ngrams_classes:
+
+Word associations, classes and embeddings
+-----------------------------------------
+
+Pointwise mutual information, Brown clusters and Bengio's neural
+probabilistic language model: sharing statistics between similar words.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kenneth Church and Patrick Hanks proposed measuring word association for lexicography with pointwise mutual information over a small window,">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/classes/images/thumb/sphx_glr_plot_09_church_hanks_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/classes/plot_09_church_hanks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Church and Hanks' association ratio (1990)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Peter Brown and colleagues at IBM grouped words into classes for a class bigram model P(w_t \mid w_{t-1}) = P(w_t \mid c_t)\, P(c_t \mid c_{t-1}). They merged classes greedily, each time choosing the merge that loses the least average mutual information between adjacent classes,">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/classes/images/thumb/sphx_glr_plot_11_brown_clusters_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/classes/plot_11_brown_clusters`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Brown clustering (1992)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Yoshua Bengio, Réjean Ducharme, Pascal Vincent and Christian Jauvin learned a vector C(w) for every word together with a network that predicts the next word from the vectors of the previous ones:">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/classes/images/thumb/sphx_glr_plot_14_bengio_nplm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/classes/plot_14_bengio_nplm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bengio's neural probabilistic language model (2003)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/ngrams/classes/plot_09_church_hanks
+   /api/gallery/ngrams/classes/plot_11_brown_clusters
+   /api/gallery/ngrams/classes/plot_14_bengio_nplm
+

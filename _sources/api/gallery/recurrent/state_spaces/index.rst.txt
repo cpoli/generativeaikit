@@ -1,0 +1,87 @@
+
+
+.. _sphx_glr_api_gallery_recurrent_state_spaces:
+
+State space models
+------------------
+
+HiPPO and S4, Mamba's selective scan and Mamba-2's state space duality: linear
+recurrences that are also convolutions or masked attention.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Gu and colleagues asked which linear system \dot c = A c + B f keeps the best polynomial summary of an input&#x27;s entire history. The HiPPO-LegS answer, with A_{nk} = -\sqrt{(2n+1)(2k+1)} below the diagonal and A_{nn} = -(n+1), holds Legendre coefficients of everything seen so far. S4 discretizes such a system,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/state_spaces/images/thumb/sphx_glr_plot_13_s4_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/state_spaces/plot_13_s4`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">HiPPO and S4: structured state spaces (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="S4&#x27;s matrices are the same at every step, so it cannot decide what to remember. Gu and Dao made the step size \Delta_t and the projections B_t, C_t functions of the input,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/state_spaces/images/thumb/sphx_glr_plot_16_mamba_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/state_spaces/plot_16_mamba`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Mamba: selective state spaces (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dao and Gu restricted Mamba&#x27;s state matrix to a scalar times the identity, h_t = a_t h_{t-1} + B_t^\top x_t, y_t = C_t h_t. Unrolled, the whole layer is one masked matrix product,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/state_spaces/images/thumb/sphx_glr_plot_17_mamba2_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/state_spaces/plot_17_mamba2`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Mamba-2: state space duality (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/recurrent/state_spaces/plot_13_s4
+   /api/gallery/recurrent/state_spaces/plot_16_mamba
+   /api/gallery/recurrent/state_spaces/plot_17_mamba2
+

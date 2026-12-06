@@ -1,0 +1,32 @@
+generativeaikit.diffusion: Diffusion models
+===========================================
+
+Score matching, DDPM, DDIM and SDE samplers, guidance, fast samplers, latent diffusion and DiT on exact 2D scores and shapes, and diffusion LMs on Dyck.
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: History
+      :link: /history/diffusion_breakthroughs
+      :link-type: doc
+
+      The breakthroughs behind this subpackage, linked to the implementation.
+
+   .. grid-item-card:: Examples
+      :link: /api/gallery/diffusion/index
+      :link-type: doc
+
+      The runnable example gallery.
+
+   .. grid-item-card:: Exercises
+      :link: /exercises/diffusion
+      :link-type: doc
+
+      Exercises with worked solutions.
+
+   .. grid-item-card:: API reference
+      :link: /api/diffusion
+      :link-type: doc
+
+      Every public class and function.
+

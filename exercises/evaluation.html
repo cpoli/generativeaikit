@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Exercises: generativeaikit.evaluation" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/exercises/evaluation.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.evaluation hub · History · Examples · Exercises · API reference Each problem comes from the exercise at the end of a gallery example. Try it in the example’s notebook first, then op..." />
+<meta name="description" content="generativeaikit.evaluation hub · History · Examples · Exercises · API reference Each problem comes from the exercise at the end of a gallery example. Try it in the example’s notebook first, then op..." />
+
+    <title>Exercises: generativeaikit.evaluation &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'exercises/evaluation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/exercises/evaluation.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Scope and model boundaries" href="../scope.html" />
+    <link rel="prev" title="Exercises: generativeaikit.interpretability" href="interpretability.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural.html">Exercises: generativeaikit.neural</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams.html">Exercises: generativeaikit.ngrams</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens.html">Exercises: generativeaikit.tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention.html">Exercises: generativeaikit.attention</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent.html">Exercises: generativeaikit.recurrent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders.html">Exercises: generativeaikit.autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial.html">Exercises: generativeaikit.adversarial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows.html">Normalizing flows: exercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion.html">Exercises: generativeaikit.diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal.html">Exercises: generativeaikit.multimodal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining.html">Exercises: generativeaikit.pretraining</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling.html">Exercises: generativeaikit.scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment.html">Exercises: generativeaikit.alignment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding.html">Exercises: generativeaikit.decoding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency.html">Exercises: generativeaikit.efficiency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning.html">Exercises: generativeaikit.reasoning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools.html">Exercises: generativeaikit.tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability.html">Exercises: generativeaikit.interpretability</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Exercises: generativeaikit.evaluation</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Exercises</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Exercises: generativeaikit.evaluation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="exercises-generativeaikit-evaluation">
+<h1>Exercises: generativeaikit.evaluation<a class="headerlink" href="#exercises-generativeaikit-evaluation" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/evaluation.html"><span class="doc">generativeaikit.evaluation hub</span></a> · <a class="reference internal" href="../history/evaluation_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/evaluation/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="#"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/evaluation.html"><span class="doc">API reference</span></a></p>
+</div>
+<p>Each problem comes from the exercise at the end of a gallery example. Try it
+in the example’s notebook first, then open the solution. Every solution is
+run by the documentation build’s doctests, so its code is known to work.</p>
+<p>The solutions share this setup:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">comb</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.evaluation.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">softmax</span><span class="p">,</span> <span class="n">words</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ev</span> <span class="o">=</span> <span class="n">generativeaikit</span><span class="o">.</span><span class="n">evaluation</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">train</span> <span class="o">=</span> <span class="n">generativeaikit</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">shakespeare</span><span class="p">(</span><span class="s2">"train"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">val</span> <span class="o">=</span> <span class="n">generativeaikit</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">shakespeare</span><span class="p">(</span><span class="s2">"val"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">alphabet</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">train</span> <span class="o">+</span> <span class="n">val</span><span class="p">)))</span>
+</pre></div>
+</div>
+<section id="text-metrics-a-word-error-rate-above-1">
+<h2>1. Text metrics: a word error rate above 1<a class="headerlink" href="#text-metrics-a-word-error-rate-above-1" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/text_metrics/plot_01_levenshtein_wer.html"><span class="doc">Levenshtein distance and word error rate (1966)</span></a>.
+WER can exceed 1. Construct a reference and hypothesis with WER = 2, and
+show that <code class="docutils literal notranslate"><span class="pre">word_error_rate</span></code> of two sentences pooled is not the mean of
+their individual rates.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">word_error_rate</span><span class="p">([</span><span class="s2">"to be"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"or not to be or not"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">rate</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">errors</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">reference_length</span>
+<span class="go">(2.0, 4, 2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">word_error_rate</span><span class="p">([</span><span class="s2">"the rest is silence"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"the rest silence"</span><span class="p">])</span><span class="o">.</span><span class="n">rate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pooled</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">word_error_rate</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="s2">"to be"</span><span class="p">,</span> <span class="s2">"the rest is silence"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"or not to be or not"</span><span class="p">,</span> <span class="s2">"the rest silence"</span><span class="p">]</span>
+<span class="gp">... </span><span class="p">)</span><span class="o">.</span><span class="n">rate</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">((</span><span class="n">r</span><span class="o">.</span><span class="n">rate</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">pooled</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">(1.125, 0.833)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">A two-word reference with four inserted words has four errors over a
+length of two. Insertions are not bounded by the reference length, so
+a hypothesis that babbles can score above 1. Pooling divides the total
+errors, 5, by the total reference length, 6, so long sentences count for
+more; averaging the per-sentence rates lets the short, badly recognised
+one dominate.</p>
+</div>
+</details></section>
+<section id="likelihood-comparing-perplexities-across-tokenizations">
+<h2>2. Likelihood: comparing perplexities across tokenizations<a class="headerlink" href="#likelihood-comparing-perplexities-across-tokenizations" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/likelihood/plot_02_perplexity.html"><span class="doc">Perplexity (1977)</span></a>. Fit a
+word unigram model on the training text and convert its word-level
+perplexity to a per-character perplexity that can sit on the plot.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tw</span><span class="p">,</span> <span class="n">vw</span> <span class="o">=</span> <span class="n">words</span><span class="p">(</span><span class="n">train</span><span class="p">),</span> <span class="n">words</span><span class="p">(</span><span class="n">val</span><span class="p">[:</span><span class="mi">20000</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">tw</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">N</span><span class="p">,</span> <span class="n">V</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tw</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">([(</span><span class="n">counts</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="n">V</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">vw</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word_ppl</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">perplexity</span><span class="p">(</span><span class="n">lp</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">chars_per_word</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">val</span><span class="p">[:</span><span class="mi">20000</span><span class="p">])</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">vw</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">word_ppl</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">chars_per_word</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">word_ppl</span> <span class="o">**</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">chars_per_word</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">(1272.9, 5.45, 3.72)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The total log-probability of the text is the same however it is counted,
+so the per-character perplexity is the word perplexity to the power
+<span class="math notranslate nohighlight">\(1/(\text{characters per word})\)</span>. The result, 3.7, looks better than
+any character n-gram on the plot, but it is not a fair comparison: the
+word model predicts lowercase words only and never pays for case,
+punctuation, spaces or newlines, which the character models must
+predict. Comparable perplexities need the same text to be predicted.</p>
+</div>
+</details></section>
+<section id="comparisons-the-elo-k-factor">
+<h2>3. Comparisons: the Elo K-factor<a class="headerlink" href="#comparisons-the-elo-k-factor" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/comparisons/plot_03_elo.html"><span class="doc">Elo ratings (1978)</span></a>. Rerun with
+<code class="docutils literal notranslate"><span class="pre">k=32</span></code> and <code class="docutils literal notranslate"><span class="pre">k=4</span></code>. Measure how far the final ratings sit from the targets
+and how quickly they get there. What does <span class="math notranslate nohighlight">\(K\)</span> trade off?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">skills</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.8</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">votes</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">simulate_votes</span><span class="p">(</span><span class="n">skills</span><span class="p">,</span> <span class="mi">6000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">target</span> <span class="o">=</span> <span class="mi">400</span> <span class="o">*</span> <span class="p">(</span><span class="n">skills</span> <span class="o">-</span> <span class="n">skills</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1000</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">32</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">err</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">elo_ratings</span><span class="p">(</span><span class="n">votes</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">history</span> <span class="o">-</span> <span class="n">target</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">err</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">err</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">)),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">err</span><span class="p">[</span><span class="mi">3000</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="go">4 20.4 710 26.5</span>
+<span class="go">8 38.6 352 38.5</span>
+<span class="go">32 78.7 73 77.2</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The columns are the final worst error, the first game at which every
+rating is within 100 points, and the average worst error over the second
+half. A large <span class="math notranslate nohighlight">\(K\)</span> reaches the right neighbourhood ten times faster
+but then jitters around it, because every game moves the ratings by up to
+<span class="math notranslate nohighlight">\(K\)</span>; a small <span class="math notranslate nohighlight">\(K\)</span> is slow but settles closer. It is the
+step size of a stochastic gradient method, with the same trade-off
+between speed and noise.</p>
+</div>
+</details></section>
+<section id="text-metrics-unsmoothed-sentence-bleu">
+<h2>4. Text metrics: unsmoothed sentence BLEU<a class="headerlink" href="#text-metrics-unsmoothed-sentence-bleu" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/text_metrics/plot_04_bleu.html"><span class="doc">BLEU (2002)</span></a>. Compute
+sentence-level BLEU without smoothing for the “reworded” system. Why is it
+zero, and what does Lin and Och’s add-one smoothing change?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">refs</span> <span class="o">=</span> <span class="p">[</span><span class="n">words</span><span class="p">(</span><span class="s2">"the quality of mercy is not strained"</span><span class="p">),</span>
+<span class="gp">... </span>        <span class="n">words</span><span class="p">(</span><span class="s2">"mercy is not a quality that is strained"</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cand</span> <span class="o">=</span> <span class="n">words</span><span class="p">(</span><span class="s2">"mercy is a quality not strained"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">plain</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">bleu</span><span class="p">([</span><span class="n">cand</span><span class="p">],</span> <span class="p">[</span><span class="n">refs</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">plain</span><span class="o">.</span><span class="n">score</span><span class="p">,</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">plain</span><span class="o">.</span><span class="n">precisions</span><span class="p">]</span>
+<span class="go">(0.0, [1.0, 0.6, 0.0, 0.0])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">bleu</span><span class="p">([</span><span class="n">cand</span><span class="p">],</span> <span class="p">[</span><span class="n">refs</span><span class="p">],</span> <span class="n">smooth</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">score</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">0.362</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Every word and three of the five bigrams appear in a reference, but no
+trigram does, so <span class="math notranslate nohighlight">\(p_3 = 0\)</span> and the geometric mean is zero however
+good the rest is. On a corpus some trigram nearly always matches, but a
+single sentence often has none. Add-one smoothing adds 1 to the matches
+and the totals for <span class="math notranslate nohighlight">\(n \ge 2\)</span>, so a missing order lowers the score
+instead of zeroing it.</p>
+</div>
+</details></section>
+<section id="text-metrics-rouge-and-paraphrase">
+<h2>5. Text metrics: ROUGE and paraphrase<a class="headerlink" href="#text-metrics-rouge-and-paraphrase" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/text_metrics/plot_05_rouge.html"><span class="doc">ROUGE (2004)</span></a>. Show that
+the paraphrase scores below the in-order candidate on every ROUGE variant,
+including recall-weighted ROUGE-L with a large <code class="docutils literal notranslate"><span class="pre">beta</span></code>, even though it is a
+fuller summary.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ref</span> <span class="o">=</span> <span class="n">words</span><span class="p">(</span><span class="s2">"brutus and cassius plot to kill caesar before he becomes king"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cands</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"in order"</span><span class="p">:</span> <span class="n">words</span><span class="p">(</span><span class="s2">"brutus and cassius kill caesar"</span><span class="p">),</span>
+<span class="gp">... </span>         <span class="s2">"paraphrase"</span><span class="p">:</span> <span class="n">words</span><span class="p">(</span><span class="s2">"the conspirators murder caesar to stop him becoming king"</span><span class="p">)}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cands</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">rouge_n</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">f</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">rouge_n</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">f</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+<span class="gp">... </span>          <span class="nb">round</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">rouge_l</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">ref</span><span class="p">)</span><span class="o">.</span><span class="n">f</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">rouge_l</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">f</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="go">in order 0.625 0.429 0.625 0.455</span>
+<span class="go">paraphrase 0.3 0.0 0.2 0.182</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The paraphrase mentions the motive (“to stop him becoming king”), which
+the in-order candidate leaves out, but “conspirators”, “murder” and
+“becoming” match nothing in the reference. ROUGE counts surface forms
+only, so synonyms and inflections earn nothing. Scoring meaning rather
+than strings needs a notion of similar words, which BERTScore takes from
+embeddings.</p>
+</div>
+</details></section>
+<section id="generative-a-degenerate-generator-with-a-perfect-inception-score">
+<h2>6. Generative: a degenerate generator with a perfect Inception Score<a class="headerlink" href="#generative-a-degenerate-generator-with-a-perfect-inception-score" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/generative/plot_06_inception_score.html"><span class="doc">Inception Score (2016)</span></a>.
+Build a generator that outputs only the six mixture means, with no variation
+at all, and show that it gets the maximum score.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">means</span> <span class="o">=</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">means</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">inception_score</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">class_posteriors</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">means</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="go">6.0</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Each output is classified with certainty and the classes are used
+equally, so <span class="math notranslate nohighlight">\(H(y) = \log 6\)</span> and <span class="math notranslate nohighlight">\(H(y \mid x) = 0\)</span>: the score
+is the maximum, 6. The generator has memorised six points and has no
+diversity within a class. The Inception Score cannot see this because it
+never compares samples with real data; FID, which compares covariances,
+would penalise it heavily.</p>
+</div>
+</details></section>
+<section id="likelihood-ece-and-the-number-of-bins">
+<h2>7. Likelihood: ECE and the number of bins<a class="headerlink" href="#likelihood-ece-and-the-number-of-bins" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/likelihood/plot_07_calibration.html"><span class="doc">Calibration and temperature scaling (2017)</span></a>. Compute
+the ECE for <code class="docutils literal notranslate"><span class="pre">bins</span></code> from 5 to 100 for the calibrated test set, and explain
+why it rises even though the model is calibrated by construction.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">test</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">synthetic_logits</span><span class="p">(</span><span class="mi">5000</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">softmax</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">logits</span> <span class="o">/</span> <span class="mf">2.5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">reliability_diagram</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">test</span><span class="o">.</span><span class="n">labels</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">ece</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">)]</span>
+<span class="go">[0.016, 0.018, 0.021, 0.032, 0.045]</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Dividing by the true factor 2.5 makes the probabilities exactly the
+ones the labels were drawn from, so the true calibration error is zero.
+The ECE is still positive because each bin’s accuracy is a sample mean
+with standard error about <span class="math notranslate nohighlight">\(\sqrt{p(1 - p)/|B_b|}\)</span>, and the absolute
+value turns that noise into a positive bias. More bins means fewer
+predictions per bin and more noise. The binned ECE is a biased estimator,
+and values from different bin counts or test-set sizes cannot be
+compared.</p>
+</div>
+</details></section>
+<section id="generative-the-small-sample-bias-of-fid">
+<h2>8. Generative: the small-sample bias of FID<a class="headerlink" href="#generative-the-small-sample-bias-of-fid" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/generative/plot_08_fid.html"><span class="doc">Fréchet Inception Distance (2017)</span></a>. Compute FID
+between two independent samples of the <em>same</em> distribution for 100, 300,
+1000 and 3000 samples. How does the bias scale?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">means</span><span class="p">,</span> <span class="n">net</span> <span class="o">=</span> <span class="mf">2.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="n">ev</span><span class="o">.</span><span class="n">random_projection</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">feats</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">seed</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">ev</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">ev</span><span class="o">.</span><span class="n">gaussian_mixture_features</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">means</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3000</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">ev</span><span class="o">.</span><span class="n">fid</span><span class="p">(</span><span class="n">feats</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span><span class="p">),</span> <span class="n">feats</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">s</span> <span class="o">+</span> <span class="mi">100</span><span class="p">))</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)])</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">f</span><span class="p">)))</span>
+<span class="go">100 0.743 74</span>
+<span class="go">300 0.202 61</span>
+<span class="go">1000 0.065 65</span>
+<span class="go">3000 0.019 58</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The true FID is zero, but the estimate is always positive and
+<span class="math notranslate nohighlight">\(n \cdot \mathrm{FID}\)</span> stays roughly constant, so the bias falls as
+<span class="math notranslate nohighlight">\(1/n\)</span>. Sampling noise in the means and covariances only ever adds
+distance. Scores computed from different sample sizes are therefore not
+comparable, which is why FID is reported at a fixed <span class="math notranslate nohighlight">\(n\)</span> (50,000
+for images) and why Chong and Forsyth proposed extrapolating it to
+<span class="math notranslate nohighlight">\(n \to \infty\)</span>.</p>
+</div>
+</details></section>
+<section id="generative-too-many-clusters-for-prd">
+<h2>9. Generative: too many clusters for PRD<a class="headerlink" href="#generative-too-many-clusters-for-prd" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/generative/plot_09_prd.html"><span class="doc">Precision and recall for distributions (2018)</span></a>. Vary the number
+of clusters from 5 to 60 for the “drops 3 modes” model. Why do the curves
+become unreliable when there are more clusters than the samples can fill?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">means</span><span class="p">,</span> <span class="n">net</span> <span class="o">=</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="n">ev</span><span class="o">.</span><span class="n">random_projection</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">feats</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">ev</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">ev</span><span class="o">.</span><span class="n">gaussian_mixture_features</span><span class="p">(</span><span class="mi">1500</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">real</span><span class="p">,</span> <span class="n">drop</span><span class="p">,</span> <span class="n">good</span> <span class="o">=</span> <span class="n">feats</span><span class="p">(</span><span class="n">means</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">feats</span><span class="p">(</span><span class="n">means</span><span class="p">[:</span><span class="mi">3</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="n">feats</span><span class="p">(</span><span class="n">means</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">d</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">prd_scores</span><span class="p">(</span><span class="n">real</span><span class="p">,</span> <span class="n">drop</span><span class="p">,</span> <span class="n">clusters</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">runs</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_angles</span><span class="o">=</span><span class="mi">301</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">g</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">prd_scores</span><span class="p">(</span><span class="n">real</span><span class="p">,</span> <span class="n">good</span><span class="p">,</span> <span class="n">clusters</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">runs</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_angles</span><span class="o">=</span><span class="mi">301</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">f_beta</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">f_beta</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">8</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">f_beta</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">5 0.67 0.98 ...</span>
+<span class="go">20 0.5 0.97 ...</span>
+<span class="go">60 0.5 0.95 0.98</span>
+</pre></div>
+</div>
+<p class="sd-card-text">With 5 clusters for 6 modes some clusters mix a kept mode with a dropped
+one, so the dropped mass is hidden and recall is overestimated (0.67
+instead of 0.5). From 20 clusters the modes are separated and recall is
+right. But each cluster’s frequency is estimated from fewer points, and
+with many clusters the two sets’ histograms differ by sampling noise
+alone: precision drifts down and even a perfect generator stops scoring
+1. The number of clusters should be large enough to separate the modes
+and small enough that each cluster holds many samples; Sajjadi et al.
+used 20 and averaged over 10 clusterings.</p>
+</div>
+</details></section>
+<section id="text-metrics-bertscore-with-idf-weights">
+<h2>10. Text metrics: BERTScore with IDF weights<a class="headerlink" href="#text-metrics-bertscore-with-idf-weights" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/text_metrics/plot_10_bertscore.html"><span class="doc">BERTScore (2019)</span></a>. Weight
+tokens by <code class="docutils literal notranslate"><span class="pre">ev.idf_weights</span></code> computed over the lines of the training text.
+How does down-weighting “the” and “is” change the F1 of the “lord”
+candidate?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">emb</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">cooccurrence_embeddings</span><span class="p">(</span><span class="n">train</span><span class="p">[:</span><span class="mi">300000</span><span class="p">],</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">idf</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">idf_weights</span><span class="p">([</span><span class="n">words</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">train</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ref</span><span class="p">,</span> <span class="n">cand</span> <span class="o">=</span> <span class="n">words</span><span class="p">(</span><span class="s2">"the king is dead"</span><span class="p">),</span> <span class="n">words</span><span class="p">(</span><span class="s2">"the lord is dead"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">bertscore</span><span class="p">(</span><span class="n">cand</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="n">emb</span><span class="p">)</span><span class="o">.</span><span class="n">f1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">bertscore</span><span class="p">(</span><span class="n">cand</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="n">emb</span><span class="p">,</span> <span class="n">idf</span><span class="p">)</span><span class="o">.</span><span class="n">f1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">(0.856, 0.831)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">idf</span><span class="p">[</span><span class="s2">"the"</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">idf</span><span class="p">[</span><span class="s2">"king"</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">idf</span><span class="p">[</span><span class="s2">"lord"</span><span class="p">],</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">(1.74, 4.44, 4.24)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Three of the four words match exactly and score 1 whatever the weights.
+IDF gives “the” and “is” small weights and “king” and “lord” large ones,
+so the one imperfect match, lord against king, carries more of the
+score and the F1 drops. This is the intended effect: content words
+decide whether two sentences mean the same thing, and IDF stops a
+sentence from scoring well by matching only function words.</p>
+</div>
+</details></section>
+<section id="likelihood-multiple-choice-with-equal-length-options">
+<h2>11. Likelihood: multiple choice with equal-length options<a class="headerlink" href="#likelihood-multiple-choice-with-equal-length-options" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/likelihood/plot_11_multiple_choice.html"><span class="doc">Multiple-choice benchmarks: MMLU (2020)</span></a>.
+Hold the option length fixed (<code class="docutils literal notranslate"><span class="pre">min_length</span> <span class="pre">=</span> <span class="pre">max_length</span> <span class="pre">=</span> <span class="pre">24</span></code>). Which
+scoring rules now agree, and why?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">fit_char_ngram</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">alphabet</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">qs</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">cloze_questions</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">min_length</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">res</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="n">ev</span><span class="o">.</span><span class="n">evaluate_multiple_choice</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">qs</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"sum"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"pmi"</span><span class="p">)}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">accuracy</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">res</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="go">{'sum': 0.59, 'mean': 0.59, 'pmi': 0.84}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">"sum"</span><span class="p">]</span><span class="o">.</span><span class="n">predictions</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">]</span><span class="o">.</span><span class="n">predictions</span><span class="p">))</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p class="sd-card-text">With every option 24 characters long, the mean is the sum divided by the
+same constant, so the two rules make identical choices. PMI still
+differs: it subtracts each option’s unconditional log-probability, which
+depends on the option’s content, not just its length. It still wins,
+because a continuation that is likely anywhere is not evidence that it
+follows this question.</p>
+</div>
+</details></section>
+<section id="comparisons-the-bias-of-plug-in-pass-k">
+<h2>12. Comparisons: the bias of plug-in pass&#64;k<a class="headerlink" href="#comparisons-the-bias-of-plug-in-pass-k" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/comparisons/plot_12_pass_at_k.html"><span class="doc">pass&#64;k for code generation (2021)</span></a>. For one
+problem with <span class="math notranslate nohighlight">\(p = 0.05\)</span> and <span class="math notranslate nohighlight">\(k = 10\)</span>, compute the expected
+plug-in estimate exactly for <span class="math notranslate nohighlight">\(n = 10, 20, 50, 200\)</span>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">10</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">**</span> <span class="n">k</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="go">0.4013</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">200</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">e</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">comb</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="o">*</span> <span class="n">p</span><span class="o">**</span><span class="n">c</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="o">*</span> <span class="n">ev</span><span class="o">.</span><span class="n">naive_pass_at_k</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+<span class="gp">... </span>            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="go">10 0.2831</span>
+<span class="go">20 0.3365</span>
+<span class="go">50 0.3739</span>
+<span class="go">200 0.3942</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The plug-in <span class="math notranslate nohighlight">\(1 - (1 - c/n)^k\)</span> is a concave function of the
+estimate <span class="math notranslate nohighlight">\(c/n\)</span>, so by Jensen’s inequality its expectation is below
+the true value. At <span class="math notranslate nohighlight">\(n = k = 10\)</span> it reports 0.28 for a true 0.40,
+and even 200 samples leave a gap of 0.007. The unbiased estimator has no
+gap at any <span class="math notranslate nohighlight">\(n \ge k\)</span>.</p>
+</div>
+</details></section>
+<section id="generative-mauve-s-scaling-constant">
+<h2>13. Generative: MAUVE’s scaling constant<a class="headerlink" href="#generative-mauve-s-scaling-constant" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/generative/plot_13_mauve.html"><span class="doc">MAUVE (2021)</span></a>. Recompute the
+six scores with <code class="docutils literal notranslate"><span class="pre">scaling</span></code> 1, 5 and 20 and check that the order is the
+same.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">means</span><span class="p">,</span> <span class="n">net</span> <span class="o">=</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">ev</span><span class="o">.</span><span class="n">random_projection</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">human</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">ev</span><span class="o">.</span><span class="n">gaussian_mixture_features</span><span class="p">(</span><span class="mi">2000</span><span class="p">,</span> <span class="n">means</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">model</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">r</span><span class="p">)</span> <span class="o">/</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="n">r</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">ev</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">ev</span><span class="o">.</span><span class="n">gaussian_mixture_features</span><span class="p">(</span><span class="mi">2000</span><span class="p">,</span> <span class="n">means</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hists</span> <span class="o">=</span> <span class="p">[</span><span class="n">ev</span><span class="o">.</span><span class="n">quantize</span><span class="p">(</span><span class="n">human</span><span class="p">,</span> <span class="n">model</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">clusters</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="n">ev</span><span class="o">.</span><span class="n">mauve</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">p</span><span class="p">,</span> <span class="n">h</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">scaling</span><span class="o">=</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">score</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">hists</span><span class="p">]</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)),</span> <span class="nb">round</span><span class="p">(</span><span class="n">scores</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">scores</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">1 True 1.0 0.96</span>
+<span class="go">5 True 0.98 0.57</span>
+<span class="go">20 True 0.77 0.02</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The constant <span class="math notranslate nohighlight">\(c\)</span> only rescales the KL divergences inside
+<span class="math notranslate nohighlight">\(e^{-c\,\mathrm{KL}}\)</span>, so a model with larger divergences scores
+lower for every <span class="math notranslate nohighlight">\(c\)</span>. A small <span class="math notranslate nohighlight">\(c\)</span> squeezes every score
+towards 1 and a large one towards 0; the value only sets the dynamic
+range. MAUVE numbers are comparable only with the same <span class="math notranslate nohighlight">\(c\)</span>,
+clustering and sample size.</p>
+</div>
+</details></section>
+<section id="comparisons-verbosity-bias-survives-swapping">
+<h2>14. Comparisons: verbosity bias survives swapping<a class="headerlink" href="#comparisons-verbosity-bias-survives-swapping" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/comparisons/plot_14_llm_judge.html"><span class="doc">LLM-as-a-judge and position bias (2023)</span></a>. Give the
+judge a bonus for the longer answer, where length is independent of
+quality, and show that swapping the order does <em>not</em> remove it.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">quality</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">3000</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">longer_a</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">3000</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">seen</span> <span class="o">=</span> <span class="n">quality</span> <span class="o">+</span> <span class="mf">1.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">longer_a</span><span class="p">,</span> <span class="o">~</span><span class="n">longer_a</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">judge_pairs</span><span class="p">(</span><span class="n">seen</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pref</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">debiased_preference</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">pref</span><span class="p">[</span><span class="n">longer_a</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">pref</span><span class="p">[</span><span class="o">~</span><span class="n">longer_a</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">(0.67, 0.33)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">quality</span><span class="p">[</span><span class="n">longer_a</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">quality</span><span class="p">[</span><span class="n">longer_a</span><span class="p">,</span> <span class="mi">1</span><span class="p">])),</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">0.5</span>
+</pre></div>
+</div>
+<p class="sd-card-text">A is truly better in half of the pairs where it is longer, yet even the
+debiased preference picks it two times in three. Swapping removes a bias
+attached to a <em>position</em>, because each answer appears in both positions.
+The length bonus is attached to the <em>answer</em> and moves with it, so both
+orders agree on the wrong verdict. Detecting it needs a controlled test,
+such as Zheng et al.’s “repetitive list” attack, where an answer is
+padded with no new content.</p>
+</div>
+</details></section>
+<section id="likelihood-min-k-with-a-higher-order-model">
+<h2>15. Likelihood: Min-K% with a higher-order model<a class="headerlink" href="#likelihood-min-k-with-a-higher-order-model" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/likelihood/plot_15_min_k_prob.html"><span class="doc">Detecting pretraining data with Min-K% Prob (2023)</span></a>. Raise
+the n-gram order to 6. Why does a model that memorises more make membership
+easier to detect?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">chunks</span> <span class="o">=</span> <span class="p">[</span><span class="n">train</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">32</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">32</span> <span class="o">*</span> <span class="mi">6000</span><span class="p">,</span> <span class="mi">32</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">is_seen</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">chunks</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">0.8</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">seen</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">chunks</span><span class="p">,</span> <span class="n">is_seen</span><span class="p">)</span> <span class="k">if</span> <span class="n">f</span><span class="p">][:</span><span class="mi">500</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unseen</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">chunks</span><span class="p">,</span> <span class="n">is_seen</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">f</span><span class="p">][:</span><span class="mi">500</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model_text</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">chunks</span><span class="p">,</span> <span class="n">is_seen</span><span class="p">)</span> <span class="k">if</span> <span class="n">f</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">m</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">fit_char_ngram</span><span class="p">(</span><span class="n">model_text</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">train</span><span class="p">))))</span>
+<span class="gp">... </span>    <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="n">ev</span><span class="o">.</span><span class="n">auroc</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">membership_scores</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">seen</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span> <span class="n">ev</span><span class="o">.</span><span class="n">membership_scores</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">unseen</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">))</span>
+<span class="gp">... </span>         <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"min_k"</span><span class="p">,</span> <span class="s2">"loss"</span><span class="p">)]</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">4 0.74 0.65</span>
+<span class="go">6 0.96 0.94</span>
+</pre></div>
+</div>
+<p class="sd-card-text">(500 passages per side, half of the example’s, to keep the doctest fast.)
+An order-6 model on 150,000 characters has seen most of its contexts
+only once, so it reproduces the training passages almost exactly and
+gives them far higher probability than new text. The gap between seen
+and unseen is the model’s overfitting, and membership inference measures
+it. Short passages are the fair test because a 32-character passage
+gives a few dozen tokens of evidence; a 400-character passage averages
+away the noise and is easy for any score, which hides the differences
+between methods.</p>
+</div>
+</details></section>
+<section id="comparisons-non-uniform-arena-sampling">
+<h2>16. Comparisons: non-uniform Arena sampling<a class="headerlink" href="#comparisons-non-uniform-arena-sampling" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/comparisons/plot_16_chatbot_arena.html"><span class="doc">Chatbot Arena and Bradley–Terry (2024)</span></a>.
+Simulate votes where most games are between the top two models, and show
+how the intervals change.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">skills</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">1.2</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.7</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">skills</span> <span class="o">=</span> <span class="n">skills</span> <span class="o">-</span> <span class="n">skills</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">uniform</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">simulate_votes</span><span class="p">(</span><span class="n">skills</span><span class="p">,</span> <span class="mi">4000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">top</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">simulate_votes</span><span class="p">(</span><span class="n">skills</span><span class="p">[</span><span class="mi">6</span><span class="p">:],</span> <span class="mi">3000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rest</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">simulate_votes</span><span class="p">(</span><span class="n">skills</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">skewed</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">uniform</span><span class="p">)(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">top</span><span class="o">.</span><span class="n">a</span> <span class="o">+</span> <span class="mi">6</span><span class="p">,</span> <span class="n">rest</span><span class="o">.</span><span class="n">a</span><span class="p">]),</span>
+<span class="gp">... </span>                       <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">top</span><span class="o">.</span><span class="n">b</span> <span class="o">+</span> <span class="mi">6</span><span class="p">,</span> <span class="n">rest</span><span class="o">.</span><span class="n">b</span><span class="p">]),</span>
+<span class="gp">... </span>                       <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">top</span><span class="o">.</span><span class="n">a_wins</span><span class="p">,</span> <span class="n">rest</span><span class="o">.</span><span class="n">a_wins</span><span class="p">]),</span> <span class="n">skills</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">votes</span> <span class="ow">in</span> <span class="p">(</span><span class="n">uniform</span><span class="p">,</span> <span class="n">skewed</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">boot</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">bootstrap_bradley_terry</span><span class="p">(</span><span class="n">votes</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">gap</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">boot</span><span class="o">.</span><span class="n">samples</span><span class="p">[:,</span> <span class="mi">7</span><span class="p">]</span> <span class="o">-</span> <span class="n">boot</span><span class="o">.</span><span class="n">samples</span><span class="p">[:,</span> <span class="mi">6</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="n">width</span> <span class="o">=</span> <span class="n">boot</span><span class="o">.</span><span class="n">upper</span> <span class="o">-</span> <span class="n">boot</span><span class="o">.</span><span class="n">lower</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">width</span><span class="p">[:</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="go">0.23 [-0.3, 0.01]</span>
+<span class="go">0.45 [0.03, 0.16]</span>
+</pre></div>
+</div>
+<p class="sd-card-text">With uniform pairs the six weaker models get intervals of width 0.23 and the
+interval for the gap between the top two includes zero: the leaderboard
+cannot tell them apart. Spending three quarters of the votes on that
+pair shrinks the gap’s interval to [0.03, 0.16], which excludes zero, but
+the other six models now have a quarter of the data and their intervals
+double, to 0.45 on average. The scores are centred to mean zero, so the uncertainty of the
+others also leaks into the top two’s individual intervals; what the extra
+votes buy is a precise <em>difference</em>. Arena samples pairs adaptively for
+exactly this reason.</p>
+</div>
+</details></section>
+<section id="comparisons-tinybenchmarks-for-a-stronger-model">
+<h2>17. Comparisons: tinyBenchmarks for a stronger model<a class="headerlink" href="#comparisons-tinybenchmarks-for-a-stronger-model" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/evaluation/comparisons/plot_17_tiny_benchmarks.html"><span class="doc">tinyBenchmarks (2024)</span></a>.
+Shift the held-out abilities by +2 (simulate them separately) and compare
+the p-IRT and random-subset errors again.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">simulate_responses</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fit</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">fit_irt</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">responses</span><span class="p">[:</span><span class="mi">40</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">theta</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">test</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">20</span><span class="p">,</span> <span class="mi">300</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">ev</span><span class="o">.</span><span class="n">irt_probabilities</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">discrimination</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">difficulty</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">truth</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">anchors</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">select_anchor_items</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">responses</span><span class="p">[:</span><span class="mi">40</span><span class="p">],</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">est</span> <span class="o">=</span> <span class="p">[</span><span class="n">ev</span><span class="o">.</span><span class="n">tiny_benchmark_estimate</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">anchors</span><span class="p">],</span> <span class="n">anchors</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">fit</span><span class="o">.</span><span class="n">discrimination</span><span class="p">,</span>
+<span class="gp">... </span>                                  <span class="n">fit</span><span class="o">.</span><span class="n">difficulty</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">test</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rand</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">anchors</span><span class="p">),</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">([</span><span class="n">e</span><span class="o">.</span><span class="n">p_irt</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">est</span><span class="p">]</span> <span class="o">-</span> <span class="n">truth</span><span class="p">))),</span> <span class="mi">3</span><span class="p">),</span>
+<span class="gp">... </span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">test</span><span class="p">[:,</span> <span class="n">rand</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">truth</span><span class="p">))),</span> <span class="mi">3</span><span class="p">),</span>
+<span class="gp">... </span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">truth</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">(0.067, 0.071, 0.79)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">p-IRT is now barely better than a random subset of the same size. The
+anchors were chosen as medoids of how the <em>old</em> models answered, which
+separates items around their abilities; for a model two standard
+deviations stronger, most anchors are easy items it always gets right,
+so they carry little information about its ability, and the ability
+estimate is shrunk towards the old models by the prior. Maia Polo et al.
+found the same in practice: the estimators are most reliable for models
+similar to those used to fit the IRT model, and they recommend refitting
+as new models arrive.</p>
+</div>
+</details></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="interpretability.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Exercises: generativeaikit.interpretability</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../scope.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Scope and model boundaries</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-metrics-a-word-error-rate-above-1">1. Text metrics: a word error rate above 1</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#likelihood-comparing-perplexities-across-tokenizations">2. Likelihood: comparing perplexities across tokenizations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparisons-the-elo-k-factor">3. Comparisons: the Elo K-factor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-metrics-unsmoothed-sentence-bleu">4. Text metrics: unsmoothed sentence BLEU</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-metrics-rouge-and-paraphrase">5. Text metrics: ROUGE and paraphrase</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generative-a-degenerate-generator-with-a-perfect-inception-score">6. Generative: a degenerate generator with a perfect Inception Score</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#likelihood-ece-and-the-number-of-bins">7. Likelihood: ECE and the number of bins</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generative-the-small-sample-bias-of-fid">8. Generative: the small-sample bias of FID</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generative-too-many-clusters-for-prd">9. Generative: too many clusters for PRD</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-metrics-bertscore-with-idf-weights">10. Text metrics: BERTScore with IDF weights</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#likelihood-multiple-choice-with-equal-length-options">11. Likelihood: multiple choice with equal-length options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparisons-the-bias-of-plug-in-pass-k">12. Comparisons: the bias of plug-in pass@k</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generative-mauve-s-scaling-constant">13. Generative: MAUVE’s scaling constant</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparisons-verbosity-bias-survives-swapping">14. Comparisons: verbosity bias survives swapping</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#likelihood-min-k-with-a-higher-order-model">15. Likelihood: Min-K% with a higher-order model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparisons-non-uniform-arena-sampling">16. Comparisons: non-uniform Arena sampling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparisons-tinybenchmarks-for-a-stronger-model">17. Comparisons: tinyBenchmarks for a stronger model</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/exercises/evaluation.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

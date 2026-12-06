@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Exercises: generativeaikit.tools" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/exercises/tools.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.tools hub · History · Examples · Exercises · API reference Each problem comes from the exercise at the end of a gallery example. Try it in the example’s notebook first, then open th..." />
+<meta name="description" content="generativeaikit.tools hub · History · Examples · Exercises · API reference Each problem comes from the exercise at the end of a gallery example. Try it in the example’s notebook first, then open th..." />
+
+    <title>Exercises: generativeaikit.tools &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'exercises/tools';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/exercises/tools.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Exercises: generativeaikit.interpretability" href="interpretability.html" />
+    <link rel="prev" title="Exercises: generativeaikit.reasoning" href="reasoning.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural.html">Exercises: generativeaikit.neural</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams.html">Exercises: generativeaikit.ngrams</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens.html">Exercises: generativeaikit.tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention.html">Exercises: generativeaikit.attention</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent.html">Exercises: generativeaikit.recurrent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders.html">Exercises: generativeaikit.autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial.html">Exercises: generativeaikit.adversarial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows.html">Normalizing flows: exercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion.html">Exercises: generativeaikit.diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal.html">Exercises: generativeaikit.multimodal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining.html">Exercises: generativeaikit.pretraining</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling.html">Exercises: generativeaikit.scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment.html">Exercises: generativeaikit.alignment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding.html">Exercises: generativeaikit.decoding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency.html">Exercises: generativeaikit.efficiency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning.html">Exercises: generativeaikit.reasoning</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Exercises: generativeaikit.tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability.html">Exercises: generativeaikit.interpretability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">Exercises: generativeaikit.evaluation</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Exercises</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Exercises: generativeaikit.tools</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="exercises-generativeaikit-tools">
+<h1>Exercises: generativeaikit.tools<a class="headerlink" href="#exercises-generativeaikit-tools" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/tools.html"><span class="doc">generativeaikit.tools hub</span></a> · <a class="reference internal" href="../history/tools_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/tools/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="#"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/tools.html"><span class="doc">API reference</span></a></p>
+</div>
+<p>Each problem comes from the exercise at the end of a gallery example. Try it
+in the example’s notebook first, then open the solution. Every solution is
+run by the documentation build, so its code is known to work. The problems
+follow the order of <a class="reference internal" href="../history/tools_breakthroughs.html"><span class="doc">the history page</span></a>.</p>
+<section id="tf-idf-a-one-word-query-ignores-its-idf">
+<h2>1. TF-IDF: a one-word query ignores its IDF<a class="headerlink" href="#tf-idf-a-one-word-query-ignores-its-idf" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/search/plot_01_tfidf.html"><span class="doc">Inverse document frequency and TF-IDF (1972)</span></a>.
+Show that for a one-word query, ranking by TF-IDF cosine is the same as ranking by
+<span class="math notranslate nohighlight">\(\operatorname{tf}_{t,d} / \lVert w_d \rVert\)</span>, so the IDF of the query word
+plays no part. Check it with <code class="docutils literal notranslate"><span class="pre">index.scores</span></code>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The query vector has a single non-zero entry <span class="math notranslate nohighlight">\(w_q = \mathrm{idf}_t\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[s(q, d) = \frac{\mathrm{idf}_t \cdot \mathrm{tf}_{t,d}\, \mathrm{idf}_t}
+{\mathrm{idf}_t\, \lVert w_d \rVert}
+= \mathrm{idf}_t\, \frac{\mathrm{tf}_{t,d}}{\lVert w_d \rVert}.\]</div>
+<p class="sd-card-text">The factor <span class="math notranslate nohighlight">\(\mathrm{idf}_t\)</span> is the same for every document and does not change
+the order. Only the document’s own length in weight space matters.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">terms</span> <span class="o">=</span> <span class="p">((</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">index</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">build_index</span><span class="p">(</span><span class="n">tl</span><span class="o">.</span><span class="n">Corpus</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">),</span> <span class="n">terms</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">scores</span><span class="p">([</span><span class="s2">"b"</span><span class="p">],</span> <span class="n">weighting</span><span class="o">=</span><span class="s2">"tf-idf"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">w</span> <span class="o">=</span> <span class="p">{</span><span class="n">t</span><span class="p">:</span> <span class="n">index</span><span class="o">.</span><span class="n">idf</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="s2">"abcd"</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">norms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">((</span><span class="n">d</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">*</span> <span class="n">w</span><span class="p">[</span><span class="n">t</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="s2">"abcd"</span><span class="p">))</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">d</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"b"</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">index</span><span class="o">.</span><span class="n">idf</span><span class="p">(</span><span class="s2">"b"</span><span class="p">)</span> <span class="o">*</span> <span class="n">tf</span> <span class="o">/</span> <span class="n">norms</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[0, 3, 2, 1]</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="bm25-at-the-ends-of-k-1">
+<h2>2. BM25 at the ends of <span class="math notranslate nohighlight">\(k_1\)</span><a class="headerlink" href="#bm25-at-the-ends-of-k-1" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/search/plot_02_bm25.html"><span class="doc">BM25 (1994)</span></a>.
+Show that as <span class="math notranslate nohighlight">\(k_1 \to \infty\)</span> with <span class="math notranslate nohighlight">\(b = 0\)</span>, BM25 ranks like the sum of
+<span class="math notranslate nohighlight">\(\operatorname{tf}\cdot\operatorname{idf}\)</span> over the query words, and that at
+<span class="math notranslate nohighlight">\(k_1 = 0\)</span> it ranks like the <code class="docutils literal notranslate"><span class="pre">&quot;idf&quot;</span></code> weighting (with BM25’s IDF).</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">With <span class="math notranslate nohighlight">\(b = 0\)</span> a term contributes
+<span class="math notranslate nohighlight">\(\mathrm{idf}\cdot \mathrm{tf}(k_1 + 1)/(\mathrm{tf} + k_1)\)</span>. As
+<span class="math notranslate nohighlight">\(k_1 \to \infty\)</span> the fraction tends to <span class="math notranslate nohighlight">\(\mathrm{tf}\)</span>, so there is no
+saturation. At <span class="math notranslate nohighlight">\(k_1 = 0\)</span> it is <span class="math notranslate nohighlight">\(\mathrm{tf}/\mathrm{tf} = 1\)</span> for every
+matched term, so only the IDFs of the matched words count.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">terms</span> <span class="o">=</span> <span class="p">((</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">index</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">build_index</span><span class="p">(</span><span class="n">tl</span><span class="o">.</span><span class="n">Corpus</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">),</span> <span class="n">terms</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">q</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">big</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">scores</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="s2">"bm25"</span><span class="p">,</span> <span class="n">k1</span><span class="o">=</span><span class="mf">1e6</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tfidf</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">*</span> <span class="n">index</span><span class="o">.</span><span class="n">idf</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="s2">"bm25"</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">big</span><span class="p">,</span> <span class="n">tfidf</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">zero</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">scores</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="s2">"bm25"</span><span class="p">,</span> <span class="n">k1</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">zero</span><span class="p">,</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">idf</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="s2">"bm25"</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">q</span> <span class="k">if</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">])</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="lsh-how-many-tables">
+<h2>3. LSH: how many tables?<a class="headerlink" href="#lsh-how-many-tables" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/search/plot_03_lsh.html"><span class="doc">Locality-sensitive hashing (1998)</span></a>.
+For a pair at angle <span class="math notranslate nohighlight">\(\theta\)</span>, write the probability that it shares a bucket in
+at least one of <span class="math notranslate nohighlight">\(L\)</span> tables of <span class="math notranslate nohighlight">\(b\)</span> bits, and find the <span class="math notranslate nohighlight">\(L\)</span> that gives
+90% for <span class="math notranslate nohighlight">\(\theta = \pi/4\)</span> and <span class="math notranslate nohighlight">\(b = 8\)</span>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">One bit agrees with probability <span class="math notranslate nohighlight">\(1 - \theta/\pi\)</span>. A bucket needs all
+<span class="math notranslate nohighlight">\(b\)</span> independent bits to agree, and the pair is a candidate unless all
+<span class="math notranslate nohighlight">\(L\)</span> tables miss:</p>
+<div class="math notranslate nohighlight">
+\[P = 1 - \big(1 - (1 - \theta/\pi)^b\big)^L, \qquad
+L \ge \frac{\ln 0.1}{\ln\big(1 - (1 - \theta/\pi)^b\big)}.\]</div>
+<p class="sd-card-text">For <span class="math notranslate nohighlight">\(\theta = \pi/4\)</span> one table succeeds with <span class="math notranslate nohighlight">\(0.75^8 \approx 0.10\)</span>, so
+about 22 tables are needed.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="mf">0.75</span><span class="o">**</span><span class="mi">8</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">L</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">L</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">**</span> <span class="n">L</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">(22, 0.902)</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="pq-asymmetric-against-symmetric-distances">
+<h2>4. PQ: asymmetric against symmetric distances<a class="headerlink" href="#pq-asymmetric-against-symmetric-distances" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/search/plot_04_pq.html"><span class="doc">Product quantization (2011)</span></a>.
+Show that the asymmetric distance never has a larger expected error than the
+symmetric one, which quantizes the query too, and measure both with
+<code class="docutils literal notranslate"><span class="pre">pq.decode(pq.encode(Q))</span></code>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Write <span class="math notranslate nohighlight">\(\hat x\)</span> for the reconstruction of <span class="math notranslate nohighlight">\(x\)</span>. The asymmetric distance
+<span class="math notranslate nohighlight">\(d(q, \hat x)\)</span> differs from the truth only by the database error
+<span class="math notranslate nohighlight">\(\lVert x - \hat x \rVert\)</span>, by the triangle inequality. The symmetric distance
+<span class="math notranslate nohighlight">\(d(\hat q, \hat x)\)</span> adds the query’s own error <span class="math notranslate nohighlight">\(\lVert q - \hat q \rVert\)</span>.
+The two errors are independent of each other, so their bounds add. Jégou et al.
+state the bound on the expected squared error the same way. The query is available
+in full at search time, and quantizing it only throws information away.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="p">,</span> <span class="n">Q</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">2000</span><span class="p">,</span> <span class="mi">16</span><span class="p">)),</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">16</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pq</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">ProductQuantizer</span><span class="p">(</span><span class="n">m</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">k_sub</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Xh</span><span class="p">,</span> <span class="n">Qh</span> <span class="o">=</span> <span class="n">pq</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">pq</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">X</span><span class="p">)),</span> <span class="n">pq</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">pq</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">Q</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">true</span> <span class="o">=</span> <span class="p">((</span><span class="n">Q</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">X</span><span class="p">[</span><span class="kc">None</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">adc</span> <span class="o">=</span> <span class="p">((</span><span class="n">Q</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">Xh</span><span class="p">[</span><span class="kc">None</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sdc</span> <span class="o">=</span> <span class="p">((</span><span class="n">Qh</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">Xh</span><span class="p">[</span><span class="kc">None</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">pq</span><span class="o">.</span><span class="n">distances</span><span class="p">(</span><span class="n">Q</span><span class="p">),</span> <span class="n">adc</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">adc</span> <span class="o">-</span> <span class="n">true</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">sdc</span> <span class="o">-</span> <span class="n">true</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="memory-networks-which-move-came-last">
+<h2>5. Memory networks: which move came last?<a class="headerlink" href="#memory-networks-which-move-came-last" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/memory/plot_05_memnn.html"><span class="doc">Memory networks (2015)</span></a>.
+Without position information, <em>where is mary?</em> cannot tell mary’s first move from
+her last. Find how <code class="docutils literal notranslate"><span class="pre">tl.MemN2N</span></code> breaks the tie, and show a story a bag-of-words
+memory without it must get wrong.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Each memory is the sum of its word embeddings plus a row of the temporal embedding
+<code class="docutils literal notranslate"><span class="pre">T[k]</span></code>, indexed by how many sentences ago it was written. Without that term the
+memories are a set: reversing the story leaves every attention score and the answer
+unchanged, so “mary moved kitchen” and “mary moved bathroom” cannot be ordered.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">task</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">story_task</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">hops</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">task</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">task</span><span class="o">.</span><span class="n">stories</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">3</span><span class="p">:</span><span class="mi">5</span><span class="p">]],</span> <span class="n">task</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">questions</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="go">(['mary moved kitchen', 'mary moved bathroom'], 'where is mary')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">MemN2N</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">vocab</span><span class="p">),</span> <span class="n">task</span><span class="o">.</span><span class="n">stories</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">stories</span><span class="p">[:</span><span class="mi">1</span><span class="p">],</span> <span class="n">task</span><span class="o">.</span><span class="n">questions</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">reverse</span> <span class="o">=</span> <span class="n">s</span><span class="p">[:,</span> <span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">model</span><span class="p">(</span><span class="n">reverse</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+<span class="go">False</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">emb</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">T</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">emb</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span><span class="p">[:]</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">model</span><span class="p">(</span><span class="n">reverse</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="hnsw-how-many-layers-per-node">
+<h2>6. HNSW: how many layers per node?<a class="headerlink" href="#hnsw-how-many-layers-per-node" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/search/plot_06_hnsw.html"><span class="doc">Hierarchical navigable small-world graphs (2016)</span></a>.
+Show that the expected number of layers a node joins is <span class="math notranslate nohighlight">\(1 + 1/(M - 1)\)</span> for
+<span class="math notranslate nohighlight">\(m_L = 1/\ln M\)</span>, and check it against <code class="docutils literal notranslate"><span class="pre">tl.hnsw_levels</span></code>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The top level is <span class="math notranslate nohighlight">\(\ell = \lfloor -\ln U / \ln M \rfloor\)</span>, so
+<span class="math notranslate nohighlight">\(P(\ell \ge j) = P(U \le M^{-j}) = M^{-j}\)</span>, a geometric tail. The number of
+layers joined is <span class="math notranslate nohighlight">\(\ell + 1\)</span>, with mean</p>
+<div class="math notranslate nohighlight">
+\[\mathbb E[\ell + 1] = \sum_{j \ge 0} P(\ell \ge j) = \sum_{j \ge 0} M^{-j}
+= \frac{M}{M - 1} = 1 + \frac{1}{M - 1}.\]</div>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">M</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">16</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">levels</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">hnsw_levels</span><span class="p">(</span><span class="mi">200_000</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">((</span><span class="n">levels</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">M</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">4 1.33 1.33</span>
+<span class="go">16 1.07 1.07</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="knn-lm-a-leaked-store-reaches-perplexity-1">
+<h2>7. kNN-LM: a leaked store reaches perplexity 1<a class="headerlink" href="#knn-lm-a-leaked-store-reaches-perplexity-1" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/augmented/plot_07_knn_lm.html"><span class="doc">kNN-LM: nearest neighbours for the next token (2020)</span></a>.
+Show that with <code class="docutils literal notranslate"><span class="pre">k=1</span></code> and the validation text itself in the store, the best mixture
+reaches perplexity 1 at <span class="math notranslate nohighlight">\(\lambda = 1\)</span>. Why do causal keys make this exact?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The query for position <span class="math notranslate nohighlight">\(t\)</span> is the hidden state of the prefix
+<span class="math notranslate nohighlight">\(x_{\le t}\)</span>, and the store holds exactly that key with the true next token as
+its value. The nearest key is at distance 0, so with <span class="math notranslate nohighlight">\(k = 1\)</span>,
+<span class="math notranslate nohighlight">\(p_{kNN}(y_t) = 1\)</span>, and <span class="math notranslate nohighlight">\(\lambda = 1\)</span> gives perplexity 1. Causality
+makes the match unique. A key depends only on its own prefix, so two positions
+share a key only if they share the prefix, and within a window a different first
+token separates them.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">gpt</span> <span class="o">=</span> <span class="n">generativeaikit</span><span class="o">.</span><span class="n">neural</span><span class="o">.</span><span class="n">TinyGPT</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">41</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ids</span><span class="p">[:</span><span class="mi">40</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>  <span class="c1"># every window opens with its own token</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">store</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">build_datastore</span><span class="p">(</span><span class="n">gpt</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">h</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">next_token_states</span><span class="p">(</span><span class="n">gpt</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">curve</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">interpolation_curve</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">tl</span><span class="o">.</span><span class="n">knn_probs</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">y</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">curve</span><span class="o">.</span><span class="n">perplexity</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">curve</span><span class="o">.</span><span class="n">perplexity</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="mi">10</span><span class="p">)</span>
+<span class="go">(True, 1.0)</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="dpr-why-bigger-batches-help">
+<h2>8. DPR: why bigger batches help<a class="headerlink" href="#dpr-why-bigger-batches-help" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/dense/plot_08_dpr.html"><span class="doc">Dense passage retrieval (2020)</span></a>.
+The in-batch loss gives each query <span class="math notranslate nohighlight">\(B - 1\)</span> negatives. Train with <code class="docutils literal notranslate"><span class="pre">batch=8</span></code>
+and <code class="docutils literal notranslate"><span class="pre">batch=128</span></code> for the same number of steps and compare success&#64;1; explain the
+difference in terms of the loss.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The loss is a <span class="math notranslate nohighlight">\(B\)</span>-way classification of the right passage. With <span class="math notranslate nohighlight">\(B = 8\)</span>
+the seven negatives are random passages, and most are easy to tell apart, so the
+loss is near zero long before the encoder separates near-duplicates. With
+<span class="math notranslate nohighlight">\(B = 128\)</span> each query meets many more passages, some of which share its words,
+and the gradient keeps pushing those apart. That is the test condition: retrieval
+ranks the query against all 200 held-out passages, not seven.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.tools.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">shakespeare_passages</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pairs</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">lexical_gap_pairs</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">shakespeare_passages</span><span class="p">(),</span> <span class="mi">1200</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">max_vocab</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">train</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">QueryPassagePairs</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">pairs</span><span class="o">.</span><span class="n">queries</span><span class="p">[:</span><span class="mi">1000</span><span class="p">],</span> <span class="n">pairs</span><span class="o">.</span><span class="n">passages</span><span class="p">[:</span><span class="mi">1000</span><span class="p">],</span> <span class="n">pairs</span><span class="o">.</span><span class="n">query_terms</span><span class="p">[:</span><span class="mi">1000</span><span class="p">],</span> <span class="n">pairs</span><span class="o">.</span><span class="n">n_vocab</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rate</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">B</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">128</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">model</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">DualEncoder</span><span class="p">(</span><span class="n">pairs</span><span class="o">.</span><span class="n">n_vocab</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">train_retriever</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">train</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">batch</span><span class="o">=</span><span class="n">B</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">res</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">dense_search</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">pairs</span><span class="o">.</span><span class="n">queries</span><span class="p">[</span><span class="mi">1000</span><span class="p">:],</span> <span class="n">pairs</span><span class="o">.</span><span class="n">passages</span><span class="p">[</span><span class="mi">1000</span><span class="p">:],</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">rate</span><span class="p">[</span><span class="n">B</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tl</span><span class="o">.</span><span class="n">success_at_k</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">ids</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,))</span><span class="o">.</span><span class="n">success</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">rate</span><span class="p">[</span><span class="mi">128</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">rate</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.15</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="rag-sequence-and-rag-token">
+<h2>9. RAG-sequence and RAG-token<a class="headerlink" href="#rag-sequence-and-rag-token" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/augmented/plot_09_rag.html"><span class="doc">RAG: retrieval-augmented generation (2020)</span></a>.
+Prove that with a single retrieved passage RAG-sequence and RAG-token agree, and that
+with identical passages they agree for any <span class="math notranslate nohighlight">\(K\)</span>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">With <span class="math notranslate nohighlight">\(K = 1\)</span> the prior is <span class="math notranslate nohighlight">\(p(z \mid x) = 1\)</span>, and both sums over
+<span class="math notranslate nohighlight">\(z\)</span> have one term, so both are <span class="math notranslate nohighlight">\(\prod_i p(y_i \mid x, z, y_{&lt;i})\)</span>. With
+<span class="math notranslate nohighlight">\(K\)</span> identical passages, every <span class="math notranslate nohighlight">\(z\)</span> gives the same token probabilities
+<span class="math notranslate nohighlight">\(q_i\)</span>, and the prior sums to one: the sequence form is
+<span class="math notranslate nohighlight">\(\sum_z p(z)\prod_i q_i = \prod_i q_i\)</span> and the token form is
+<span class="math notranslate nohighlight">\(\prod_i \sum_z p(z) q_i = \prod_i q_i\)</span>. For distinct passages they differ, and
+neither is always larger.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)))</span>  <span class="c1"># (examples, K, tokens)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">one</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">tl</span><span class="o">.</span><span class="n">rag_marginal</span><span class="p">(</span><span class="n">lp</span><span class="p">,</span> <span class="n">one</span><span class="p">,</span> <span class="s2">"sequence"</span><span class="p">),</span> <span class="n">tl</span><span class="o">.</span><span class="n">rag_marginal</span><span class="p">(</span><span class="n">lp</span><span class="p">,</span> <span class="n">one</span><span class="p">,</span> <span class="s2">"token"</span><span class="p">))</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">same</span><span class="p">,</span> <span class="n">prior</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">lp</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">tl</span><span class="o">.</span><span class="n">rag_marginal</span><span class="p">(</span><span class="n">same</span><span class="p">,</span> <span class="n">prior</span><span class="p">,</span> <span class="s2">"sequence"</span><span class="p">),</span> <span class="n">tl</span><span class="o">.</span><span class="n">rag_marginal</span><span class="p">(</span><span class="n">same</span><span class="p">,</span> <span class="n">prior</span><span class="p">,</span> <span class="s2">"token"</span><span class="p">)</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="colbert-the-cost-of-late-interaction">
+<h2>10. ColBERT: the cost of late interaction<a class="headerlink" href="#colbert-the-cost-of-late-interaction" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/dense/plot_10_colbert.html"><span class="doc">ColBERT: late interaction (2020)</span></a>.
+ColBERT stores one vector per passage token. For 200 passages of 32 tokens and
+<code class="docutils literal notranslate"><span class="pre">dim=16</span></code>, how many floats is that against DPR’s index? Count the multiply-adds per
+query for each.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">DPR stores one 16-vector per passage. ColBERT stores 32, so its index is 32 times
+larger. Scoring a query of <span class="math notranslate nohighlight">\(|q|\)</span> tokens against one passage costs DPR one dot
+product. ColBERT computes the <span class="math notranslate nohighlight">\(|q| \times 32\)</span> similarity matrix and then takes
+row maxima, so it costs <span class="math notranslate nohighlight">\(|q| \cdot 32\)</span> dot products. With the example’s
+four-word queries, that is 128 times DPR’s cost.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">passages</span><span class="p">,</span> <span class="n">tokens</span><span class="p">,</span> <span class="n">dim</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">4</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">passages</span> <span class="o">*</span> <span class="n">tokens</span> <span class="o">*</span> <span class="n">dim</span><span class="p">,</span> <span class="n">passages</span> <span class="o">*</span> <span class="n">dim</span>
+<span class="go">(102400, 3200)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">passages</span> <span class="o">*</span> <span class="n">q</span> <span class="o">*</span> <span class="n">tokens</span> <span class="o">*</span> <span class="n">dim</span><span class="p">,</span> <span class="n">passages</span> <span class="o">*</span> <span class="n">dim</span>
+<span class="go">(409600, 3200)</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="retro-how-much-do-neighbours-overlap">
+<h2>11. RETRO: how much do neighbours overlap?<a class="headerlink" href="#retro-how-much-do-neighbours-overlap" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/augmented/plot_11_retro.html"><span class="doc">RETRO: chunked cross-attention over neighbours (2021)</span></a>.
+Count the 8-gram overlap between each validation chunk and its first train-index
+neighbour, and bin the per-chunk perplexity gain by that overlap, as the paper does.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Borgeaud et al. found that most of RETRO’s gain on evaluation sets came from chunks
+with high overlap, where the neighbour nearly contains the answer. Here most
+honest neighbours share no 8-gram with their chunk. The few that do are where the
+copying model can gain, and the rest mislead it. To finish the exercise, take the
+per-chunk losses of the example’s <code class="docutils literal notranslate"><span class="pre">model</span></code> and group them by <code class="docutils literal notranslate"><span class="pre">overlap</span></code>.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.tools.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">shakespeare_ids</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span><span class="p">,</span> <span class="n">train_ids</span><span class="p">,</span> <span class="n">val_ids</span> <span class="o">=</span> <span class="n">shakespeare_ids</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">index</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">build_chunk_index</span><span class="p">(</span><span class="n">train_ids</span><span class="p">[:</span><span class="mi">200_000</span><span class="p">],</span> <span class="mi">16</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">chunks</span> <span class="o">=</span> <span class="n">val_ids</span><span class="p">[:</span><span class="mi">4800</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nbr</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">retrieve_chunks</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">chunks</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">first</span> <span class="o">=</span> <span class="n">index</span><span class="o">.</span><span class="n">neighbours</span><span class="p">(</span><span class="n">nbr</span><span class="p">)[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="mi">16</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">grams</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="p">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">8</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">7</span><span class="p">)}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">overlap</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">grams</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">grams</span><span class="p">(</span><span class="n">b</span><span class="p">))</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">chunks</span><span class="p">,</span> <span class="n">first</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">((</span><span class="n">overlap</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">overlap</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">)</span>
+<span class="go">(True, True)</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="react-then-cot-when-to-fall-back">
+<h2>12. ReAct then CoT: when to fall back<a class="headerlink" href="#react-then-cot-when-to-fall-back" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/agents/plot_12_react.html"><span class="doc">ReAct: reasoning and acting (2022)</span></a>.
+With <code class="docutils literal notranslate"><span class="pre">p_know</span> <span class="pre">=</span> <span class="pre">p</span></code> and a fraction <code class="docutils literal notranslate"><span class="pre">m</span></code> of people missing, derive the expected
+success of ReAct -&gt; CoT when ReAct always succeeds on people who are present.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">A question about <span class="math notranslate nohighlight">\(X\)</span> needs <span class="math notranslate nohighlight">\(X\)</span>’s row and their manager’s. Let <span class="math notranslate nohighlight">\(m\)</span>
+be the fraction of questions where one of the two is missing. ReAct answers the
+others and ends without an answer on these, and then chain of thought needs three
+remembered facts (the manager and both salaries). Each fact is right with
+probability <span class="math notranslate nohighlight">\(p\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[P(\text{success}) = (1 - m) + m\, p^3 .\]</div>
+<p class="sd-card-text">With <span class="math notranslate nohighlight">\(p = 0.6\)</span> CoT alone reaches only <span class="math notranslate nohighlight">\(0.216\)</span>. The fallback adds
+<span class="math notranslate nohighlight">\(m p^3\)</span> on top of ReAct. The simulation lands about 0.01 below the formula,
+because the memory is drawn once per person and the three facts are not independent
+across questions. With the example’s lower-cased names the tool misses more people,
+so <span class="math notranslate nohighlight">\(m\)</span> grows and the fallback matters more.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">company</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">random_company</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">qs</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">company_questions</span><span class="p">(</span><span class="n">company</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="n">lowercase</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">missing</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">company</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tools</span> <span class="o">=</span> <span class="n">company</span><span class="o">.</span><span class="n">tools</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">tl</span><span class="o">.</span><span class="n">react</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">tools</span><span class="p">)</span><span class="o">.</span><span class="n">success</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">qs</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span>
+<span class="gp">... </span>    <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">tl</span><span class="o">.</span><span class="n">react_then_cot</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">tools</span><span class="p">,</span> <span class="n">tl</span><span class="o">.</span><span class="n">ParametricMemory</span><span class="p">(</span><span class="n">company</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">))</span><span class="o">.</span><span class="n">success</span>
+<span class="gp">... </span>             <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">qs</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
+<span class="gp">... </span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">rate</span> <span class="o">-</span> <span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">+</span> <span class="n">m</span> <span class="o">*</span> <span class="mf">0.6</span><span class="o">**</span><span class="mi">3</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">0.03</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="toolformer-where-a-call-pays-off">
+<h2>13. Toolformer: where a call pays off<a class="headerlink" href="#toolformer-where-a-call-pays-off" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/agents/plot_13_toolformer.html"><span class="doc">Toolformer: a model that teaches itself to call tools (2023)</span></a>.
+With <code class="docutils literal notranslate"><span class="pre">decay</span> <span class="pre">=</span> <span class="pre">0</span></code>, write the gain of a call placed right after <code class="docutils literal notranslate"><span class="pre">=</span></code> in terms of the
+per-digit log-probabilities with and without the result. Why is a call placed after
+the last digit worth exactly zero?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">With weights all 1, the gain is the summed log-probability improvement over the
+continuation <span class="math notranslate nohighlight">\(c\)</span> (the digits and the final <code class="docutils literal notranslate"><span class="pre">.</span></code>):</p>
+<div class="math notranslate nohighlight">
+\[L^- - L^+ = \sum_{j} \Big(\log p\big(c_j \mid \mathrm{e}(c, r), x\big)
+- \log p\big(c_j \mid x\big)\Big),\]</div>
+<p class="sd-card-text">with <span class="math notranslate nohighlight">\(L^-\)</span> the better of no call and a call without its result. A call placed
+after the last digit sees only <code class="docutils literal notranslate"><span class="pre">.</span></code> follow. The result tells the model nothing it
+has not already written, so every way of writing the call predicts the <code class="docutils literal notranslate"><span class="pre">.</span></code>
+equally, and the gain is zero in expectation. Its weight vector is still all ones,
+so the zero comes from the predictions, not from the weights.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tl</span><span class="o">.</span><span class="n">call_weights</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">tl</span><span class="o">.</span><span class="n">call_weights</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">([1.0, 1.0, 1.0, 1.0], [1.0, 0.8, 0.6, 0.4, 0.2, 0.0, 0.0, 0.0])</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="reflexion-is-retrying-alone-geometric">
+<h2>14. Reflexion: is retrying alone geometric?<a class="headerlink" href="#reflexion-is-retrying-alone-geometric" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/agents/plot_14_reflexion.html"><span class="doc">Reflexion: verbal reinforcement (2023)</span></a>.
+If a retry without memory succeeds independently with probability <code class="docutils literal notranslate"><span class="pre">q</span></code>, what fraction
+is solved by trial <code class="docutils literal notranslate"><span class="pre">t</span></code>? Fit <code class="docutils literal notranslate"><span class="pre">q</span></code> to the memory-0 curve and compare.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Independent retries give <span class="math notranslate nohighlight">\(1 - (1 - q)^t\)</span>, which tends to 1. Fitting
+<span class="math notranslate nohighlight">\(q = 0.68\)</span> to the first trial overshoots from trial 2 on: the curve flattens
+near 0.92. The mazes are not alike. On some, the greedy walker fails on almost
+every attempt, so a retry is not a fresh coin. Memory helps exactly those mazes:
+it removes the dead ends that trap the walker every time.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">memory0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.68</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">,</span> <span class="mf">0.90</span><span class="p">,</span> <span class="mf">0.92</span><span class="p">,</span> <span class="mf">0.92</span><span class="p">,</span> <span class="mf">0.92</span><span class="p">,</span> <span class="mf">0.92</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">geometric</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">memory0</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">**</span> <span class="n">t</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">geometric</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()[:</span><span class="mi">4</span><span class="p">]</span>
+<span class="go">[0.68, 0.9, 0.97, 0.99]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">((</span><span class="n">geometric</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="o">&gt;</span> <span class="n">memory0</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="debate-iterate-the-recursion">
+<h2>15. Debate: iterate the recursion<a class="headerlink" href="#debate-iterate-the-recursion" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/agents/plot_15_debate.html"><span class="doc">Multi-agent debate (2023)</span></a>.
+For independent agents, iterate the recursion above for three rounds with
+<span class="math notranslate nohighlight">\(p = 0.4\)</span>, <span class="math notranslate nohighlight">\(v = 0.3\)</span> and two other agents, and compare with the curve.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="math notranslate nohighlight">
+\[a_{r+1} = a_r + (1 - a_r)\, v\, \big(1 - (1 - a_r)^2\big), \qquad a_0 = p.\]</div>
+<p class="sd-card-text">The recursion counts only verification and treats the agents as independent. The
+simulation also lets an unconvinced agent move to the plurality. That puts it above
+the recursion in the first two rounds. Later, agents who share a wrong answer hold
+each other there, which independent agents never do, and by round 3 the recursion
+is higher.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.4</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[0.4, 0.515, 0.626, 0.723]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sim</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">debate</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4000</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">p_correct</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">verify</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">accuracy</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">sim</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">:]))</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[True, True, False]</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="lost-in-the-middle-inverted">
+<h2>16. Lost in the middle, inverted<a class="headerlink" href="#lost-in-the-middle-inverted" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/memory/plot_16_lost_in_the_middle.html"><span class="doc">Lost in the middle (2023)</span></a>.
+The experiment isolates one candidate cause, the training distribution of relevant
+positions. Train with the inverted weights <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">tl.edge_weights(P,</span> <span class="pre">0.8)</span></code>, normalised
+(relevant pairs mostly in the middle), and predict the curve before you plot it.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The inverted weights put 61% of the training queries on the two middle pairs and 12%
+on the ends. If the training distribution is the cause, the U turns into an
+inverted U: the middle is now practised most and the ends least. A curve that stays
+U-shaped would point at the architecture instead, for example causal attention
+favouring recent tokens. Train with <code class="docutils literal notranslate"><span class="pre">tl.train_recall(task,</span> <span class="pre">1500)</span></code> as in the
+example to check.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">w</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">tl</span><span class="o">.</span><span class="n">edge_weights</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">w</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[0.061, 0.136, 0.303, 0.303, 0.136, 0.061]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">task</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">recall_at_positions</span><span class="p">(</span><span class="mi">2000</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">n_keys</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">n_values</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">query_index</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">0.55</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="generative-agents-how-much-importance">
+<h2>17. Generative agents: how much importance?<a class="headerlink" href="#generative-agents-how-much-importance" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tools/memory/plot_17_generative_agents.html"><span class="doc">Generative agents (2023)</span></a>.
+With recency alone, agents still hear the news but do not attend. Explain why from
+the scoring rule, and find the smallest importance weight <span class="math notranslate nohighlight">\(\beta\)</span> (with
+<span class="math notranslate nohighlight">\(\alpha = 1, \gamma = 0\)</span>) at which every agent attends.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">With <span class="math notranslate nohighlight">\(\beta = 0\)</span> the score is recency alone. Every step brings fresh filler,
+so by the end the news is older than the top <span class="math notranslate nohighlight">\(k\)</span> memories, and only an agent
+who heard it on the last step would attend. Importance is min-max normalised, so the
+news (importance 8) scores <span class="math notranslate nohighlight">\(\beta\)</span> against the filler’s near 0. It wins once
+<span class="math notranslate nohighlight">\(\beta\)</span> exceeds the recency gap between the news and the newest filler, which
+is small because recency decays as <span class="math notranslate nohighlight">\(0.995^{\Delta t}\)</span>. A sweep places the
+threshold between 0.05 and 0.07.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">beta</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.07</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">r</span> <span class="o">=</span> <span class="n">tl</span><span class="o">.</span><span class="n">village</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">attended</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">0.0 0.08</span>
+<span class="go">0.05 0.25</span>
+<span class="go">0.07 1.0</span>
+<span class="go">1.0 1.0</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="reasoning.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Exercises: generativeaikit.reasoning</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="interpretability.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Exercises: generativeaikit.interpretability</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tf-idf-a-one-word-query-ignores-its-idf">1. TF-IDF: a one-word query ignores its IDF</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bm25-at-the-ends-of-k-1">2. BM25 at the ends of <span class="math notranslate nohighlight">\(k_1\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lsh-how-many-tables">3. LSH: how many tables?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pq-asymmetric-against-symmetric-distances">4. PQ: asymmetric against symmetric distances</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-networks-which-move-came-last">5. Memory networks: which move came last?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hnsw-how-many-layers-per-node">6. HNSW: how many layers per node?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knn-lm-a-leaked-store-reaches-perplexity-1">7. kNN-LM: a leaked store reaches perplexity 1</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dpr-why-bigger-batches-help">8. DPR: why bigger batches help</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rag-sequence-and-rag-token">9. RAG-sequence and RAG-token</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#colbert-the-cost-of-late-interaction">10. ColBERT: the cost of late interaction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#retro-how-much-do-neighbours-overlap">11. RETRO: how much do neighbours overlap?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#react-then-cot-when-to-fall-back">12. ReAct then CoT: when to fall back</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#toolformer-where-a-call-pays-off">13. Toolformer: where a call pays off</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reflexion-is-retrying-alone-geometric">14. Reflexion: is retrying alone geometric?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#debate-iterate-the-recursion">15. Debate: iterate the recursion</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lost-in-the-middle-inverted">16. Lost in the middle, inverted</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generative-agents-how-much-importance">17. Generative agents: how much importance?</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/exercises/tools.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

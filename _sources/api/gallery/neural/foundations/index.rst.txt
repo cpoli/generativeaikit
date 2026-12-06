@@ -1,0 +1,195 @@
+
+
+.. _sphx_glr_api_gallery_neural_foundations:
+
+Foundations, 1943--1989
+-----------------------
+
+Threshold logic, the first learning rules, automatic differentiation, backpropagation,
+universal approximation and convolution.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A McCulloch-Pitts unit fires when the weighted sum of its binary inputs reaches a threshold:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_01_threshold_logic_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_01_threshold_logic`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">McCulloch-Pitts threshold logic (1943)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The perceptron learns its weights from examples. Whenever it misclassifies a sample (x, y) with y \in \{-1, +1\}, it moves the weights toward that sample:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_02_perceptron_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_02_perceptron`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Rosenblatt's perceptron (1958)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Widrow and Hoff&#x27;s ADALINE learns from the error of the linear output before the threshold, e = d - (w^\top x + b). After every sample it takes a stochastic gradient step on e^2 / 2:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_03_adaline_lms_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_03_adaline_lms`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ADALINE and the LMS rule (1960)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Wengert wrote a program as a list of elementary steps and carried each step&#x27;s derivative alongside its value. A dual number v + \dot v\,\varepsilon with \varepsilon^2 = 0 does the same bookkeeping automatically:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_04_forward_mode_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_04_forward_mode`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Wengert's forward-mode differentiation (1964)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A single threshold unit draws one line through the input plane, so it can only split linearly separable classes. XOR is not linearly separable. If one unit computed it, its weights would have to satisfy">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_05_xor_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_05_xor`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Minsky and Papert: XOR needs a hidden layer (1969)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Linnainmaa&#x27;s master&#x27;s thesis described the reverse mode of automatic differentiation: record the computation, then sweep it backwards propagating adjoints \bar v = \partial L / \partial v,">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_06_reverse_mode_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_06_reverse_mode`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Linnainmaa's reverse mode (1970)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rumelhart, Hinton and Williams trained multilayer networks by propagating the error derivative backwards, layer by layer:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_07_backprop_encoder_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_07_backprop_encoder`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Backpropagation learns representations (1986)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Cybenko proved that sums of sigmoids,">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_08_universal_approximation_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_08_universal_approximation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Universal approximation (Cybenko 1989)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LeCun and colleagues trained a network with backpropagation to read handwritten zip codes. Its hidden units share weights across positions, so each feature map is a convolution of the image with one small kernel:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_09_convolution_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_09_convolution`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Convolutional networks read digits (LeCun et al. 1989)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/neural/foundations/plot_01_threshold_logic
+   /api/gallery/neural/foundations/plot_02_perceptron
+   /api/gallery/neural/foundations/plot_03_adaline_lms
+   /api/gallery/neural/foundations/plot_04_forward_mode
+   /api/gallery/neural/foundations/plot_05_xor
+   /api/gallery/neural/foundations/plot_06_reverse_mode
+   /api/gallery/neural/foundations/plot_07_backprop_encoder
+   /api/gallery/neural/foundations/plot_08_universal_approximation
+   /api/gallery/neural/foundations/plot_09_convolution
+

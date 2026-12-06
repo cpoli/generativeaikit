@@ -1,0 +1,50 @@
+
+
+.. _sphx_glr_api_gallery_attention_streaming:
+
+Streaming
+---------
+
+Long-running generation with a bounded cache, and the attention sink that makes it work.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A model served on an endless stream must bound its key-value cache. The obvious bound, a sliding window of the last w tokens, fails as soon as the first token leaves the window. Xiao and colleagues found why: softmax weights sum to one, so a head with nothing to read parks its mass on a token every query can see, the first. Evicting that sink moves the parked mass onto real tokens. Keeping the first few keys beside the window (StreamingLLM) restores the model:">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/streaming/images/thumb/sphx_glr_plot_17_attention_sinks_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/streaming/plot_17_attention_sinks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Attention sinks (Xiao et al., 2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/attention/streaming/plot_17_attention_sinks
+

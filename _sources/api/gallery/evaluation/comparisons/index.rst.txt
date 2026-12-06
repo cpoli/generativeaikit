@@ -1,0 +1,124 @@
+
+
+.. _sphx_glr_api_gallery_evaluation_comparisons:
+
+Comparing models
+----------------
+
+Elo and Bradley–Terry ratings from pairwise votes, pass@k for code, LLM
+judges and their position bias, and item response theory for small
+benchmarks.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Arpad Elo rated chess players by a running update. Player A&#x27;s expected score against B follows a logistic curve in the rating gap, and after each game both ratings move towards the result,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/comparisons/images/thumb/sphx_glr_plot_03_elo_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/comparisons/plot_03_elo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Elo ratings (1978)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chen et al. evaluated Codex by functional correctness: sample code, run the unit tests and report pass@k, the chance that at least one of k samples passes. Drawing n \ge k samples of which c pass, the unbiased estimator is">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/comparisons/images/thumb/sphx_glr_plot_12_pass_at_k_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/comparisons/plot_12_pass_at_k`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">pass@k for code generation (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Zheng et al. used strong LLMs to grade chatbot answers pairwise (MT-Bench) and found the judges agreed with humans about as often as humans agree with each other, but favoured the answer shown first. Their remedy is to ask twice with the order swapped and count an inconsistent pair as a tie.">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/comparisons/images/thumb/sphx_glr_plot_14_llm_judge_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/comparisons/plot_14_llm_judge`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">LLM-as-a-judge and position bias (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chiang et al. crowdsourced anonymous pairwise votes between chatbots and ranked them with the Bradley–Terry model, fitted by maximum likelihood with bootstrap confidence intervals:">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/comparisons/images/thumb/sphx_glr_plot_16_chatbot_arena_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/comparisons/plot_16_chatbot_arena`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Chatbot Arena and Bradley–Terry (2024)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Polo et al. showed that a full LLM benchmark can be estimated from about a hundred well-chosen items. They fit a two-parameter item response theory (IRT) model on many models&#x27; results,">
+
+.. only:: html
+
+  .. image:: /api/gallery/evaluation/comparisons/images/thumb/sphx_glr_plot_17_tiny_benchmarks_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/evaluation/comparisons/plot_17_tiny_benchmarks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">tinyBenchmarks (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/evaluation/comparisons/plot_03_elo
+   /api/gallery/evaluation/comparisons/plot_12_pass_at_k
+   /api/gallery/evaluation/comparisons/plot_14_llm_judge
+   /api/gallery/evaluation/comparisons/plot_16_chatbot_arena
+   /api/gallery/evaluation/comparisons/plot_17_tiny_benchmarks
+

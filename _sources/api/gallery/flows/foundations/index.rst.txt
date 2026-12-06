@@ -1,0 +1,104 @@
+
+
+.. _sphx_glr_api_gallery_flows_foundations:
+
+Invertible layers and exact likelihoods
+---------------------------------------
+
+Iterative Gaussianization, NICE, RealNVP and Glow: maps whose inverse and Jacobian determinant are cheap by construction.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Scott Chen and Ramesh Gopinath turned any density into a standard normal one step at a time. Each step pushes every coordinate through its own CDF and the normal quantile, then rotates:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/foundations/images/thumb/sphx_glr_plot_01_gaussianization_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/foundations/plot_01_gaussianization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Iterative Gaussianization (2000)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Laurent Dinh, David Krueger and Yoshua Bengio split the input in two and shift one half by any network of the other:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/foundations/images/thumb/sphx_glr_plot_02_nice_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/foundations/plot_02_nice`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">NICE (2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Laurent Dinh, Jascha Sohl-Dickstein and Samy Bengio let the coupling scale as well as shift:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/foundations/images/thumb/sphx_glr_plot_05_realnvp_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/foundations/plot_05_realnvp`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">RealNVP (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Diederik Kingma and Prafulla Dhariwal built each step of a flow from three layers: an actnorm (a per-channel affine map initialized from data), an invertible 1 \times 1 convolution and an affine coupling. The convolution is a learned matrix W, parameterized by its LU decomposition so that the determinant is free:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/foundations/images/thumb/sphx_glr_plot_08_glow_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/foundations/plot_08_glow`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Glow (2018)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/flows/foundations/plot_01_gaussianization
+   /api/gallery/flows/foundations/plot_02_nice
+   /api/gallery/flows/foundations/plot_05_realnvp
+   /api/gallery/flows/foundations/plot_08_glow
+

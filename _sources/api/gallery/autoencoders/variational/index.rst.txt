@@ -1,0 +1,107 @@
+
+
+.. _sphx_glr_api_gallery_autoencoders_variational:
+
+Variational autoencoders
+------------------------
+
+Autoencoders read as latent variable models: the VAE and its evidence lower bound, the
+tighter importance-weighted bound, posterior collapse in a text VAE and the β-VAE's
+pressure towards disentangled codes. Each bound is checked against an exact or
+quadrature log-likelihood.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kingma and Welling (and, independently, Rezende, Mohamed and Wierstra) trained a latent variable model p_\theta(x \mid z) p(z) together with an encoder q_\phi(z \mid x) by maximising the evidence lower bound">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/variational/images/thumb/sphx_glr_plot_09_variational_autoencoder_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/variational/plot_09_variational_autoencoder`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Variational autoencoder (2013)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Burda, Grosse and Salakhutdinov tightened the ELBO by averaging k importance weights inside the logarithm:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/variational/images/thumb/sphx_glr_plot_10_importance_weighted_autoencoder_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/variational/plot_10_importance_weighted_autoencoder`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Importance-weighted autoencoder (2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bowman et al. put a VAE around an LSTM language model and found that the KL term went to zero: a strong autoregressive decoder models the sentence without the code, so the cheapest optimum sets q(z \mid x) = p(z). Their two remedies were to anneal the KL weight from 0 to 1 and to drop decoder input words, which forces the decoder to lean on z:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/variational/images/thumb/sphx_glr_plot_11_posterior_collapse_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/variational/plot_11_posterior_collapse`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Posterior collapse and KL annealing (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Higgins et al. weighted the KL term of the ELBO by \beta &gt; 1:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/variational/images/thumb/sphx_glr_plot_12_beta_vae_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/variational/plot_12_beta_vae`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">β-VAE (2017)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/autoencoders/variational/plot_09_variational_autoencoder
+   /api/gallery/autoencoders/variational/plot_10_importance_weighted_autoencoder
+   /api/gallery/autoencoders/variational/plot_11_posterior_collapse
+   /api/gallery/autoencoders/variational/plot_12_beta_vae
+

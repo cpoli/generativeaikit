@@ -1,0 +1,69 @@
+
+
+.. _sphx_glr_api_gallery_multimodal_audio:
+
+Audio
+-----
+
+Raw audio as a sequence: WaveNet's dilated causal convolutions over mu-law samples, and
+SoundStream's residual vector quantizer that turns audio into a few tokens per frame.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="WaveNet (van den Oord et al., 2016) factorises a waveform as p(x) = \prod_t p(x_t \mid x_{&lt;t}, h). The samples are mu-law quantised so each step is a softmax, and stacked dilated causal convolutions (dilations 1, 2, 4, ...) see an exponentially long past. A global condition h (here the tone class) enters every gate: z = \tanh(W_f  x + V_f h) \odot \sigma(W_g  x + V_g h).">
+
+.. only:: html
+
+  .. image:: /api/gallery/multimodal/audio/images/thumb/sphx_glr_plot_05_wavenet_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/multimodal/audio/plot_05_wavenet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2016 -- WaveNet: an autoregressive model of raw audio</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="SoundStream (Zeghidour et al., 2021) compresses audio into a few discrete tokens per frame with a residual vector quantizer: stage s quantizes what the earlier stages left over, r_{s+1} = r_s - q_s(r_s) with r_1 = x, and the decoder sums \hat x = \sum_s q_s(r_s). Each stage adds \log_2 K bits per frame, so one model covers many bitrates by dropping late stages. The codes are the audio tokens that later audio language models predict.">
+
+.. only:: html
+
+  .. image:: /api/gallery/multimodal/audio/images/thumb/sphx_glr_plot_12_soundstream_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/multimodal/audio/plot_12_soundstream`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2021 -- SoundStream: residual vector quantization of audio</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/multimodal/audio/plot_05_wavenet
+   /api/gallery/multimodal/audio/plot_12_soundstream
+

@@ -1,0 +1,58 @@
+
+:orphan:
+
+.. _sphx_glr_api_gallery_adversarial_images_sg_execution_times:
+
+
+Computation times
+=================
+**02:43.690** total execution time for 8 files **from api/gallery/adversarial/images**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_12_cyclegan.py` (``plot_12_cyclegan.py``)
+     - 00:40.582
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_16_stylegan.py` (``plot_16_stylegan.py``)
+     - 00:27.894
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_03_conditional_gan.py` (``plot_03_conditional_gan.py``)
+     - 00:21.824
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_04_dcgan.py` (``plot_04_dcgan.py``)
+     - 00:20.101
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_11_pix2pix.py` (``plot_11_pix2pix.py``)
+     - 00:19.193
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_13_progressive_growing.py` (``plot_13_progressive_growing.py``)
+     - 00:17.719
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_18_vqgan.py` (``plot_18_vqgan.py``)
+     - 00:15.732
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_17_truncation.py` (``plot_17_truncation.py``)
+     - 00:00.646
+     - 0.0

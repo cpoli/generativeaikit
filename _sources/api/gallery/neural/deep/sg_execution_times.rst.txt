@@ -1,0 +1,64 @@
+
+:orphan:
+
+.. _sphx_glr_api_gallery_neural_deep_sg_execution_times:
+
+
+Computation times
+=================
+**00:32.427** total execution time for 10 files **from api/gallery/neural/deep**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_17_layer_norm.py` (``plot_17_layer_norm.py``)
+     - 00:07.519
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_15_batch_norm.py` (``plot_15_batch_norm.py``)
+     - 00:05.134
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_16_resnet.py` (``plot_16_resnet.py``)
+     - 00:04.501
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_12_relu.py` (``plot_12_relu.py``)
+     - 00:03.467
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_13_dropout.py` (``plot_13_dropout.py``)
+     - 00:02.926
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_19_adamw.py` (``plot_19_adamw.py``)
+     - 00:02.921
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_11_xavier_init.py` (``plot_11_xavier_init.py``)
+     - 00:02.580
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_14_adam.py` (``plot_14_adam.py``)
+     - 00:01.740
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_10_vanishing_gradients.py` (``plot_10_vanishing_gradients.py``)
+     - 00:01.277
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_18_checkpointing.py` (``plot_18_checkpointing.py``)
+     - 00:00.361
+     - 0.0

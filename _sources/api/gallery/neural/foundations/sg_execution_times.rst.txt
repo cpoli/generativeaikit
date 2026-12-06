@@ -1,0 +1,61 @@
+
+:orphan:
+
+.. _sphx_glr_api_gallery_neural_foundations_sg_execution_times:
+
+
+Computation times
+=================
+**00:04.107** total execution time for 9 files **from api/gallery/neural/foundations**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_08_universal_approximation.py` (``plot_08_universal_approximation.py``)
+     - 00:00.991
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_09_convolution.py` (``plot_09_convolution.py``)
+     - 00:00.869
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_07_backprop_encoder.py` (``plot_07_backprop_encoder.py``)
+     - 00:00.602
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_03_adaline_lms.py` (``plot_03_adaline_lms.py``)
+     - 00:00.381
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_05_xor.py` (``plot_05_xor.py``)
+     - 00:00.337
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_04_forward_mode.py` (``plot_04_forward_mode.py``)
+     - 00:00.265
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_02_perceptron.py` (``plot_02_perceptron.py``)
+     - 00:00.262
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_06_reverse_mode.py` (``plot_06_reverse_mode.py``)
+     - 00:00.214
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_01_threshold_logic.py` (``plot_01_threshold_logic.py``)
+     - 00:00.187
+     - 0.0

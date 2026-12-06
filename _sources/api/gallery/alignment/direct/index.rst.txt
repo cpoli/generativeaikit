@@ -1,0 +1,87 @@
+
+
+.. _sphx_glr_api_gallery_alignment_direct:
+
+Direct preference optimization
+------------------------------
+
+Optimizing the policy on preferences without a reward model or sampling: DPO, IPO's
+bounded margin and KTO's unpaired, prospect-theoretic loss.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rafailov et al. noticed that the KL-regularized RLHF objective has a closed-form optimum, \pi^*(y \mid x) \propto \pi_{\text{ref}}(y \mid x)\, e^{r(x, y)/\beta}. Solving it for r and putting it into the Bradley-Terry likelihood removes both the reward model and the RL loop:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/direct/images/thumb/sphx_glr_plot_10_dpo_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/direct/plot_10_dpo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Direct preference optimization (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Azar et al. showed that DPO can overfit: when a preference is (nearly) deterministic, the Bradley-Terry likelihood is maximized only as the log-ratio margin h goes to infinity, whatever \beta. Their identity preference optimization (IPO) regresses the margin onto a finite target instead:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/direct/images/thumb/sphx_glr_plot_11_ipo_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/direct/plot_11_ipo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A general theoretical paradigm for learning from preferences: IPO (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ethayarajh et al. dropped the pairs. Kahneman-Tversky optimization (KTO) needs only a label per response, desirable or not, and values it against a reference point z_0 like a gain or a loss in prospect theory:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/direct/images/thumb/sphx_glr_plot_13_kto_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/direct/plot_13_kto`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">KTO: model alignment as prospect-theoretic optimization (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/alignment/direct/plot_10_dpo
+   /api/gallery/alignment/direct/plot_11_ipo
+   /api/gallery/alignment/direct/plot_13_kto
+

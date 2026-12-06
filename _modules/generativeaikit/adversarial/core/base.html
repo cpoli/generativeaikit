@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>generativeaikit.adversarial.core.base &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/generativeaikit/adversarial/core/base';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/_modules/generativeaikit/adversarial/core/base.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">generativeaikit.adversarial.core.base</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for generativeaikit.adversarial.core.base</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Frozen result dataclasses shared by :mod:`generativeaikit.adversarial`."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"CycleResult"</span><span class="p">,</span>
+    <span class="s2">"DivergenceEstimate"</span><span class="p">,</span>
+    <span class="s2">"GANResult"</span><span class="p">,</span>
+    <span class="s2">"GameTrajectory"</span><span class="p">,</span>
+    <span class="s2">"ModeCoverage"</span><span class="p">,</span>
+    <span class="s2">"PMResult"</span><span class="p">,</span>
+    <span class="s2">"ParallelLines"</span><span class="p">,</span>
+    <span class="s2">"ProgressiveResult"</span><span class="p">,</span>
+    <span class="s2">"SpectralNorm"</span><span class="p">,</span>
+    <span class="s2">"TranslationResult"</span><span class="p">,</span>
+    <span class="s2">"UnrolledGradient"</span><span class="p">,</span>
+    <span class="s2">"VQGANResult"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">Array</span> <span class="o">=</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span>
+<span class="n">IntArray</span> <span class="o">=</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="SpectralNorm">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.core.base.SpectralNorm">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SpectralNorm</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A power-iteration estimate of a matrix's largest singular value.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sigma : float</span>
+<span class="sd">        ``u^T W v`` after the last step.</span>
+<span class="sd">    u, v : ndarray</span>
+<span class="sd">        Unit left and right singular vector estimates.</span>
+<span class="sd">    history : ndarray</span>
+<span class="sd">        ``sigma`` after each step.</span>
+<span class="sd">    """</span>
+
+    <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">u</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">v</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">history</span><span class="p">:</span> <span class="n">Array</span></div>
+
+
+
+<div class="viewcode-block" id="GANResult">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.core.base.GANResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GANResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The record of one adversarial training run.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    d_losses, g_losses : ndarray</span>
+<span class="sd">        ``(steps,)`` discriminator and generator losses at every step.</span>
+<span class="sd">    snapshot_steps : ndarray</span>
+<span class="sd">        ``(S,)`` steps after which ``snapshots`` were taken.</span>
+<span class="sd">    snapshots : ndarray</span>
+<span class="sd">        ``(S, n, *data_shape)`` generator outputs on a fixed latent batch.</span>
+<span class="sd">    seconds : float</span>
+<span class="sd">        Wall-clock training time.</span>
+<span class="sd">    """</span>
+
+    <span class="n">d_losses</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">g_losses</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">snapshot_steps</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">snapshots</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">final_samples</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The last snapshot."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">snapshots</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ModeCoverage">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.core.base.ModeCoverage">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ModeCoverage</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""How many modes of a mixture a set of samples reaches (Metz et al. 2017, sec. 3.1).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    counts : ndarray</span>
+<span class="sd">        ``(k,)`` samples within ``threshold`` standard deviations of each mean.</span>
+<span class="sd">    covered : int</span>
+<span class="sd">        Modes holding at least ``min_fraction`` of their fair share ``n / k``.</span>
+<span class="sd">    high_quality : float</span>
+<span class="sd">        Fraction of samples within ``threshold`` standard deviations of some mean.</span>
+<span class="sd">    """</span>
+
+    <span class="n">counts</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">covered</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">high_quality</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+
+<div class="viewcode-block" id="UnrolledGradient">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.core.base.UnrolledGradient">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">UnrolledGradient</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The generator gradient through ``K`` unrolled discriminator steps.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    grads : tuple of ndarray</span>
+<span class="sd">        One gradient per generator parameter, in ``parameters()`` order.</span>
+<span class="sd">    surrogate_loss : float</span>
+<span class="sd">        The generator loss against the unrolled discriminator.</span>
+<span class="sd">    first_order : tuple of ndarray</span>
+<span class="sd">        The same gradient without the term through the unrolled steps.</span>
+<span class="sd">    """</span>
+
+    <span class="n">grads</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Array</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">surrogate_loss</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">first_order</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Array</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="DivergenceEstimate">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.core.base.DivergenceEstimate">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DivergenceEstimate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A variational lower bound on an f-divergence (Nguyen et al. 2010; Nowozin et al. 2016).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    divergence : str</span>
+<span class="sd">        Name of the f-divergence.</span>
+<span class="sd">    estimate : float</span>
+<span class="sd">        ``E_P[T] - E_Q[f*(T)]`` on held-out samples after training ``T``.</span>
+<span class="sd">    history : ndarray</span>
+<span class="sd">        The training-batch bound at every step.</span>
+<span class="sd">    """</span>
+
+    <span class="n">divergence</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">estimate</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">history</span><span class="p">:</span> <span class="n">Array</span></div>
+
+
+
+<div class="viewcode-block" id="GameTrajectory">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.core.base.GameTrajectory">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GameTrajectory</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A two-player game's parameters along an optimizer's path, and its local dynamics.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path : ndarray</span>
+<span class="sd">        ``(steps + 1, 2)``: the generator parameter, then the discriminator parameter.</span>
+<span class="sd">    eigenvalues : ndarray</span>
+<span class="sd">        Complex eigenvalues of the Jacobian of the continuous-time update field at the</span>
+<span class="sd">        equilibrium ``(0, 0)``; it is locally stable when every real part is negative.</span>
+<span class="sd">    """</span>
+
+    <span class="n">path</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">eigenvalues</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">distance</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Distance of every iterate to the equilibrium ``(0, 0)``."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]))</span></div>
+
+
+
+<div class="viewcode-block" id="ParallelLines">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.core.base.ParallelLines">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ParallelLines</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Divergences between two parallel line segments (Arjovsky et al. 2017, Example 1).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    theta : ndarray</span>
+<span class="sd">        Horizontal offsets of the second segment.</span>
+<span class="sd">    wasserstein, jensen_shannon, kl, total_variation : ndarray</span>
+<span class="sd">        Each distance at every offset (``kl`` is ``inf`` away from zero).</span>
+<span class="sd">    """</span>
+
+    <span class="n">theta</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">wasserstein</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">jensen_shannon</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">kl</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">total_variation</span><span class="p">:</span> <span class="n">Array</span></div>
+
+
+
+<div class="viewcode-block" id="PMResult">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.core.base.PMResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PMResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A predictability-minimization run (Schmidhuber 1992).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    codes : ndarray</span>
+<span class="sd">        ``(n, m)`` code units in ``(0, 1)`` on the evaluation inputs.</span>
+<span class="sd">    prediction_error : ndarray</span>
+<span class="sd">        ``(steps,)`` mean squared error of the predictors.</span>
+<span class="sd">    reconstruction_error : ndarray</span>
+<span class="sd">        ``(steps,)`` mean squared reconstruction error of the decoder.</span>
+<span class="sd">    """</span>
+
+    <span class="n">codes</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">prediction_error</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">reconstruction_error</span><span class="p">:</span> <span class="n">Array</span></div>
+
+
+
+<div class="viewcode-block" id="TranslationResult">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.core.base.TranslationResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TranslationResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A paired image-to-image training run (Isola et al. 2017).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    l1 : ndarray</span>
+<span class="sd">        ``(steps,)`` L1 distance between translation and target.</span>
+<span class="sd">    d_losses, g_losses : ndarray</span>
+<span class="sd">        ``(steps,)`` adversarial losses (zero when the GAN weight is zero).</span>
+<span class="sd">    outputs : ndarray</span>
+<span class="sd">        Translations of the evaluation inputs, ``(n, C, H, W)``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">l1</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">d_losses</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">g_losses</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">outputs</span><span class="p">:</span> <span class="n">Array</span></div>
+
+
+
+<div class="viewcode-block" id="CycleResult">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.core.base.CycleResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CycleResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""An unpaired CycleGAN run (Zhu et al. 2017).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cycle : ndarray</span>
+<span class="sd">        ``(steps,)`` cycle-consistency loss ``|F(G(x)) - x| + |G(F(y)) - y|``.</span>
+<span class="sd">    g_losses : ndarray</span>
+<span class="sd">        ``(steps,)`` adversarial losses of both generators.</span>
+<span class="sd">    translated : ndarray</span>
+<span class="sd">        ``G`` applied to the evaluation inputs of domain X.</span>
+<span class="sd">    reconstructed : ndarray</span>
+<span class="sd">        ``F(G(x))`` on the same inputs.</span>
+<span class="sd">    """</span>
+
+    <span class="n">cycle</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">g_losses</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">translated</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">reconstructed</span><span class="p">:</span> <span class="n">Array</span></div>
+
+
+
+<div class="viewcode-block" id="VQGANResult">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.core.base.VQGANResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">VQGANResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A vector-quantized autoencoder run, with or without the adversarial term.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    reconstruction : ndarray</span>
+<span class="sd">        ``(steps,)`` L1 reconstruction error.</span>
+<span class="sd">    codebook_usage : ndarray</span>
+<span class="sd">        ``(K,)`` how often each code is chosen on the evaluation inputs.</span>
+<span class="sd">    outputs : ndarray</span>
+<span class="sd">        Reconstructions of the evaluation inputs.</span>
+<span class="sd">    """</span>
+
+    <span class="n">reconstruction</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">codebook_usage</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">outputs</span><span class="p">:</span> <span class="n">Array</span></div>
+
+
+
+<div class="viewcode-block" id="ProgressiveResult">
+<a class="viewcode-back" href="../../../../api/adversarial.html#generativeaikit.adversarial.core.base.ProgressiveResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProgressiveResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A progressive-growing run (Karras et al. 2018).</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    d_losses, g_losses : ndarray</span>
+<span class="sd">        ``(steps,)`` losses over all phases.</span>
+<span class="sd">    resolution : ndarray</span>
+<span class="sd">        ``(steps,)`` side of the images trained at each step.</span>
+<span class="sd">    alpha : ndarray</span>
+<span class="sd">        ``(steps,)`` fade-in weight of the newest block (1 when stable).</span>
+<span class="sd">    samples : tuple of ndarray</span>
+<span class="sd">        Samples on a fixed latent batch at the end of each resolution's phase,</span>
+<span class="sd">        ``(n, C, r, r)`` for each ``r``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">d_losses</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">g_losses</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">resolution</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">samples</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Array</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

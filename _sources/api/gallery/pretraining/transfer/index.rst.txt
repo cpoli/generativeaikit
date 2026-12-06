@@ -1,0 +1,87 @@
+
+
+.. _sphx_glr_api_gallery_pretraining_transfer:
+
+Transfer
+--------
+
+Pretrain on raw text, then reuse the network for a labelled task: fine-tuning,
+linear probes and the recipes that keep the pretrained knowledge.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dai and Le trained a recurrent network as a language model on unlabelled text, then used its weights to start a supervised classifier. The pretrained start beat random initialization on every task they tried, most of all when labels were few. The pretraining loss is ordinary next-token cross-entropy,">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/transfer/images/thumb/sphx_glr_plot_01_pretrain_then_finetune_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/transfer/plot_01_pretrain_then_finetune`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Pretrain, then fine-tune (Dai and Le, 2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Howard and Ruder found that fine-tuning a pretrained language model on a small labelled set often wiped out what pretraining had taught it (catastrophic forgetting). ULMFiT has two fixes. Discriminative fine-tuning gives each layer its own learning rate, smaller towards the input, \eta^{l-1} = \eta^l / 2.6. The slanted triangular schedule rises linearly for the first 10% of steps and then decays linearly,">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/transfer/images/thumb/sphx_glr_plot_05_ulmfit_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/transfer/plot_05_ulmfit`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Discriminative fine-tuning and slanted triangular rates (ULMFiT, 2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Radford et al. pretrained a Transformer decoder as a language model and fine-tuned it with one new linear layer. They also tracked zero-shot heuristics during pretraining: tasks solved with the language model alone, with no labels at all. The heuristics improved steadily with pretraining, evidence that the generative objective was learning what the tasks need.">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/transfer/images/thumb/sphx_glr_plot_06_generative_pretraining_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/transfer/plot_06_generative_pretraining`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Generative pretraining and zero-shot behaviour (GPT, 2018)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/pretraining/transfer/plot_01_pretrain_then_finetune
+   /api/gallery/pretraining/transfer/plot_05_ulmfit
+   /api/gallery/pretraining/transfer/plot_06_generative_pretraining
+

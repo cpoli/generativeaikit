@@ -1,0 +1,176 @@
+
+
+.. _sphx_glr_api_gallery_adversarial_images:
+
+Image generators
+----------------
+
+Convolutional, conditional, image-to-image, progressive, style-based, truncated and vector-quantized generators on 8x8 digits and shapes.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Mehdi Mirza and Simon Osindero fed a label y to both players, so the generator learns a whole family of conditional distributions at once:">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/images/images/thumb/sphx_glr_plot_03_conditional_gan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/images/plot_03_conditional_gan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Conditional GANs (2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Alec Radford, Luke Metz and Soumith Chintala found a set of architecture rules under which convolutional GANs train reliably: no pooling (strided convolutions to downsample, learned upsampling to grow), batch normalization in both networks, ReLU in the generator and leaky ReLU in the discriminator, and Adam with \beta_1 = 0.5. The objective is still the non-saturating GAN loss,">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/images/images/thumb/sphx_glr_plot_04_dcgan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/images/plot_04_dcgan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">DCGAN: convolutional GANs that train (2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Phillip Isola, Jun-Yan Zhu, Tinghui Zhou and Alexei Efros turned many &quot;translate image A into image B&quot; problems (labels to photos, edges to objects, day to night) into a single recipe. A U-Net generator sees the input x and a PatchGAN discriminator judges pairs (x, y) patch by patch:">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/images/images/thumb/sphx_glr_plot_11_pix2pix_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/images/plot_11_pix2pix`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">pix2pix: image-to-image translation with a conditional GAN (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jun-Yan Zhu, Taesung Park, Phillip Isola and Alexei Efros removed pix2pix&#x27;s need for aligned pairs. Two generators G: X \to Y and F: Y \to X are trained against discriminators D_Y and D_X, and a cycle-consistency loss asks each round trip to return its input:">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/images/images/thumb/sphx_glr_plot_12_cyclegan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/images/plot_12_cyclegan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">CycleGAN: translation without pairs (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Tero Karras, Timo Aila, Samuli Laine and Jaakko Lehtinen trained GANs from 4x4 upwards, adding a block to both networks whenever the current resolution was learned. A new block is faded in: during the transition the output mixes the upsampled old image with the new block&#x27;s image,">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/images/images/thumb/sphx_glr_plot_13_progressive_growing_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/images/plot_13_progressive_growing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Progressive growing of GANs (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Tero Karras, Samuli Laine and Timo Aila moved the latent code out of the generator&#x27;s input. A mapping network turns z into an intermediate code w = f(z); synthesis starts from a learned constant, and before every convolution adaptive instance normalization re-styles each feature map x_i with a scale and bias computed from w,">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/images/images/thumb/sphx_glr_plot_16_stylegan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/images/plot_16_stylegan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">StyleGAN (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Andrew Brock, Jeff Donahue and Karen Simonyan trained BigGAN with z \sim \mathcal{N}(0, I) but sampled it from a truncated normal, resampling every entry with |z_i| &gt; a. A smaller threshold gives more typical, higher-quality and less varied images. StyleGAN&#x27;s version shrinks intermediate codes towards their mean \bar w,">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/images/images/thumb/sphx_glr_plot_17_truncation_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/images/plot_17_truncation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Truncation and the diversity-quality trade-off (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Patrick Esser, Robin Rombach and Björn Ommer combined a vector-quantized autoencoder with an adversarial loss. The encoder output \hat z at each position is replaced by its nearest codebook entry,">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/images/images/thumb/sphx_glr_plot_18_vqgan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/images/plot_18_vqgan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">VQGAN (2020)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/adversarial/images/plot_03_conditional_gan
+   /api/gallery/adversarial/images/plot_04_dcgan
+   /api/gallery/adversarial/images/plot_11_pix2pix
+   /api/gallery/adversarial/images/plot_12_cyclegan
+   /api/gallery/adversarial/images/plot_13_progressive_growing
+   /api/gallery/adversarial/images/plot_16_stylegan
+   /api/gallery/adversarial/images/plot_17_truncation
+   /api/gallery/adversarial/images/plot_18_vqgan
+

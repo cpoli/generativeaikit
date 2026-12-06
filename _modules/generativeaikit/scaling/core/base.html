@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>generativeaikit.scaling.core.base &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/generativeaikit/scaling/core/base';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/_modules/generativeaikit/scaling/core/base.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">generativeaikit.scaling.core.base</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for generativeaikit.scaling.core.base</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Frozen result dataclasses shared by :mod:`generativeaikit.scaling`.</span>
+
+<span class="sd">The fits carry their own closed forms: :class:`PowerLawFit` and :class:`ChinchillaFit`</span>
+<span class="sd">predict losses, and :class:`ChinchillaFit` also gives the compute-optimal allocation, so</span>
+<span class="sd">the examples fit once and then read every curve off the result.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.neural</span><span class="w"> </span><span class="kn">import</span> <span class="n">TinyGPT</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"AnswerScores"</span><span class="p">,</span>
+    <span class="s2">"ChinchillaBootstrap"</span><span class="p">,</span>
+    <span class="s2">"ChinchillaFit"</span><span class="p">,</span>
+    <span class="s2">"Corpus"</span><span class="p">,</span>
+    <span class="s2">"CortesFit"</span><span class="p">,</span>
+    <span class="s2">"DoubleDescentCurve"</span><span class="p">,</span>
+    <span class="s2">"GrokkingRun"</span><span class="p">,</span>
+    <span class="s2">"InferenceOptimal"</span><span class="p">,</span>
+    <span class="s2">"IsoFlopFit"</span><span class="p">,</span>
+    <span class="s2">"KaplanFit"</span><span class="p">,</span>
+    <span class="s2">"LMRun"</span><span class="p">,</span>
+    <span class="s2">"LearningCurve"</span><span class="p">,</span>
+    <span class="s2">"ManifoldScaling"</span><span class="p">,</span>
+    <span class="s2">"PowerLawFit"</span><span class="p">,</span>
+    <span class="s2">"RepetitionFit"</span><span class="p">,</span>
+    <span class="s2">"Sweep"</span><span class="p">,</span>
+    <span class="s2">"TransferFit"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">FloatArray</span> <span class="o">=</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span>
+<span class="n">IntArray</span> <span class="o">=</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">]</span>
+<span class="n">BoolArray</span> <span class="o">=</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="PowerLawFit">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.PowerLawFit">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PowerLawFit</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``L(x) = E + A x^(-alpha)``: a power law with an irreducible loss ``E``.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    E</span>
+<span class="sd">        The irreducible loss, the limit as ``x`` grows (0 for a pure power law).</span>
+<span class="sd">    A</span>
+<span class="sd">        The scale of the reducible part.</span>
+<span class="sd">    alpha</span>
+<span class="sd">        The exponent.</span>
+<span class="sd">    rmse</span>
+<span class="sd">        Root-mean-square error of the fit in ``log L``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; fit = PowerLawFit(1.0, 2.0, 0.5, 0.0)</span>
+<span class="sd">    &gt;&gt;&gt; float(fit.predict(4.0)), float(fit.reducible(4.0))</span>
+<span class="sd">    (2.0, 1.0)</span>
+<span class="sd">    """</span>
+
+    <span class="n">E</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">A</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">rmse</span><span class="p">:</span> <span class="nb">float</span>
+
+<div class="viewcode-block" id="PowerLawFit.predict">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.PowerLawFit.predict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``E + A x^(-alpha)``."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">E</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">reducible</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PowerLawFit.reducible">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.PowerLawFit.reducible">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reducible</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the reducible part ``A x^(-alpha)``."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">**</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PowerLawFit.inverse">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.PowerLawFit.inverse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inverse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">loss</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the ``x`` at which the fit reaches ``loss`` (``inf`` at or below ``E``)."""</span>
+        <span class="n">gap</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">E</span>
+        <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">/</span> <span class="n">gap</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">gap</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">))</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="KaplanFit">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.KaplanFit">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">KaplanFit</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Kaplan et al.'s ``L(N, D) = [(N_c / N)^(alpha_N / alpha_D) + D_c / D]^alpha_D``.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    N_c, D_c</span>
+<span class="sd">        The parameter and data scales.</span>
+<span class="sd">    alpha_N, alpha_D</span>
+<span class="sd">        The exponents of ``L(N)`` (``D`` infinite) and ``L(D)`` (``N`` infinite).</span>
+<span class="sd">    rmse</span>
+<span class="sd">        Root-mean-square error of the fit in ``log L``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; fit = KaplanFit(1.0, 1.0, 0.5, 0.5, 0.0)</span>
+<span class="sd">    &gt;&gt;&gt; float(fit.predict(1.0, 1.0)) == 2.0**0.5</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+
+    <span class="n">N_c</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">D_c</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">alpha_N</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">alpha_D</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">rmse</span><span class="p">:</span> <span class="nb">float</span>
+
+<div class="viewcode-block" id="KaplanFit.predict">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.KaplanFit.predict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">N</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">D</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``L(N, D)``."""</span>
+        <span class="n">N</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">ratio</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha_N</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha_D</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(((</span><span class="bp">self</span><span class="o">.</span><span class="n">N_c</span> <span class="o">/</span> <span class="n">N</span><span class="p">)</span> <span class="o">**</span> <span class="n">ratio</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">D_c</span> <span class="o">/</span> <span class="n">D</span><span class="p">)</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha_D</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="KaplanFit.loss_vs_params">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.KaplanFit.loss_vs_params">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">loss_vs_params</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">N</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``L(N) = (N_c / N)^alpha_N``, the limit of infinite data."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">N_c</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">))</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha_N</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="KaplanFit.loss_vs_data">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.KaplanFit.loss_vs_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">loss_vs_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">D</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``L(D) = (D_c / D)^alpha_D``, the limit of infinite parameters."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">D_c</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">))</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha_D</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ChinchillaFit">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.ChinchillaFit">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ChinchillaFit</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Hoffmann et al.'s parametric loss ``L(N, D) = E + A / N^alpha + B / D^beta``.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    E, A, B</span>
+<span class="sd">        The irreducible loss and the scales of the parameter and data terms.</span>
+<span class="sd">    alpha, beta</span>
+<span class="sd">        The parameter and data exponents.</span>
+<span class="sd">    loss</span>
+<span class="sd">        The final Huber objective of the fit, on ``log L``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; fit = ChinchillaFit(1.0, 1.0, 1.0, 0.5, 0.5, 0.0)</span>
+<span class="sd">    &gt;&gt;&gt; float(fit.predict(4.0, 4.0))</span>
+<span class="sd">    2.0</span>
+<span class="sd">    &gt;&gt;&gt; fit.a, fit.b</span>
+<span class="sd">    (0.5, 0.5)</span>
+<span class="sd">    """</span>
+
+    <span class="n">E</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">A</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">B</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">beta</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">loss</span><span class="p">:</span> <span class="nb">float</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">a</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``beta / (alpha + beta)``: the exponent of ``N_opt ∝ C^a``."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">beta</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">beta</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">b</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``alpha / (alpha + beta)``: the exponent of ``D_opt ∝ C^b``."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">beta</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">params</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``(E, A, B, alpha, beta)`` as an array."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">E</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">B</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">beta</span><span class="p">])</span>
+
+<div class="viewcode-block" id="ChinchillaFit.predict">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.ChinchillaFit.predict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">N</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">D</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``E + A N^(-alpha) + B D^(-beta)``."""</span>
+        <span class="n">N</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">E</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">*</span> <span class="n">N</span><span class="o">**-</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">B</span> <span class="o">*</span> <span class="n">D</span><span class="o">**-</span><span class="bp">self</span><span class="o">.</span><span class="n">beta</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ChinchillaFit.optimal">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.ChinchillaFit.optimal">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">optimal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">C</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return ``(N_opt, D_opt)`` minimizing the loss under ``C = 6 N D``.</span>
+
+<span class="sd">        ``N_opt = G (C / 6)^a`` and ``D_opt = (C / 6)^b / G`` with</span>
+<span class="sd">        ``G = (alpha A / (beta B))^(1 / (alpha + beta))`` (Hoffmann et al. 2022, eq. 4).</span>
+<span class="sd">        """</span>
+        <span class="n">C6</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">/</span> <span class="mf">6.0</span>
+        <span class="n">G</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">beta</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">B</span><span class="p">))</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">beta</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">G</span> <span class="o">*</span> <span class="n">C6</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">a</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">C6</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">/</span> <span class="n">G</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ChinchillaBootstrap">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.ChinchillaBootstrap">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ChinchillaBootstrap</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Bootstrap resamples of a :class:`ChinchillaFit`.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fit</span>
+<span class="sd">        The fit on all the runs.</span>
+<span class="sd">    samples : numpy.ndarray</span>
+<span class="sd">        ``(n_boot, 5)`` refitted ``(E, A, B, alpha, beta)``, one row per resample.</span>
+<span class="sd">    """</span>
+
+    <span class="n">fit</span><span class="p">:</span> <span class="n">ChinchillaFit</span>
+    <span class="n">samples</span><span class="p">:</span> <span class="n">FloatArray</span>
+
+    <span class="n">NAMES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"E"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"alpha"</span><span class="p">,</span> <span class="s2">"beta"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="ChinchillaBootstrap.values">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.ChinchillaBootstrap.values">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the resampled values of ``name``: a parameter, ``"a"`` or ``"b"``."""</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">samples</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"a"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">s</span><span class="p">[:,</span> <span class="mi">4</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="n">s</span><span class="p">[:,</span> <span class="mi">4</span><span class="p">]))</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"b"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">s</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="n">s</span><span class="p">[:,</span> <span class="mi">4</span><span class="p">]))</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">NAMES</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown parameter </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">s</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">NAMES</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">name</span><span class="p">)])</span></div>
+
+
+<div class="viewcode-block" id="ChinchillaBootstrap.interval">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.ChinchillaBootstrap.interval">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">interval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.8</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the central ``level`` percentile interval of ``name``."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;</span> <span class="n">level</span> <span class="o">&lt;</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"level must lie in (0, 1)"</span><span class="p">)</span>
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="n">name</span><span class="p">),</span> <span class="p">[(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">level</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">level</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">])</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">lo</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">hi</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="IsoFlopFit">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.IsoFlopFit">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IsoFlopFit</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Chinchilla's approach 2: the minimum of a parabola in ``log N`` per budget.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    budgets : numpy.ndarray</span>
+<span class="sd">        ``(K,)`` compute budgets ``C``.</span>
+<span class="sd">    N_opt, loss_opt : numpy.ndarray</span>
+<span class="sd">        ``(K,)`` loss-minimizing model sizes and their losses.</span>
+<span class="sd">    a</span>
+<span class="sd">        Exponent of ``N_opt ∝ C^a``, from a log-log line through ``N_opt``.</span>
+<span class="sd">    coefficients : numpy.ndarray</span>
+<span class="sd">        ``(K, 3)`` parabola coefficients in ``log N``, highest power first.</span>
+<span class="sd">    """</span>
+
+    <span class="n">budgets</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">N_opt</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">loss_opt</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">a</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">coefficients</span><span class="p">:</span> <span class="n">FloatArray</span></div>
+
+
+
+<div class="viewcode-block" id="Sweep">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.Sweep">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Sweep</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A table of training runs: the final validation loss of each ``(N, D)``.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    params : numpy.ndarray</span>
+<span class="sd">        ``(R,)`` non-embedding parameter counts ``N``.</span>
+<span class="sd">    tokens : numpy.ndarray</span>
+<span class="sd">        ``(R,)`` training tokens ``D``.</span>
+<span class="sd">    loss : numpy.ndarray</span>
+<span class="sd">        ``(R,)`` final validation losses, in nats per token.</span>
+<span class="sd">    budget : numpy.ndarray</span>
+<span class="sd">        ``(R,)`` the compute budget each run was planned for (``6 N D`` rounded to whole</span>
+<span class="sd">        steps), so isoFLOP slices can be grouped exactly.</span>
+<span class="sd">    head_params : numpy.ndarray</span>
+<span class="sd">        ``(R,)`` parameters of the tied output projection, ``d_model * vocab``: the</span>
+<span class="sd">        last-layer compute that Kaplan et al. left out (Porian et al. 2024).</span>
+<span class="sd">    """</span>
+
+    <span class="n">params</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">tokens</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">loss</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">budget</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">head_params</span><span class="p">:</span> <span class="n">FloatArray</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``6 N D`` with ``N`` the non-embedding parameters (Kaplan et al.)."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="mf">6.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_with_head</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``6 (N + d V) D``: the output projection's compute counted too."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="mf">6.0</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">head_params</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="Corpus">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.Corpus">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Corpus</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A token stream with a train/validation split.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name</span>
+<span class="sd">        ``"text"``, ``"image"``, ``"math"`` or ``"reversed"``.</span>
+<span class="sd">    train, val : numpy.ndarray</span>
+<span class="sd">        Token ids.</span>
+<span class="sd">    vocab_size</span>
+<span class="sd">        Size of the vocabulary.</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">train</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">val</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">vocab_size</span><span class="p">:</span> <span class="nb">int</span></div>
+
+
+
+<div class="viewcode-block" id="LearningCurve">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.LearningCurve">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LearningCurve</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Training and test error against the number of training examples.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sizes : numpy.ndarray</span>
+<span class="sd">        ``(K,)`` training-set sizes (or ``alpha = P / N`` for a perceptron).</span>
+<span class="sd">    train_error, test_error : numpy.ndarray</span>
+<span class="sd">        ``(K,)`` errors averaged over trials.</span>
+<span class="sd">    theory : numpy.ndarray or None</span>
+<span class="sd">        ``(K,)`` the closed-form test error where one exists, else ``None``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">sizes</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">train_error</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">test_error</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">theory</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="CortesFit">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.CortesFit">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CortesFit</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Cortes et al.'s joint fit: test ``a + b n^-alpha``, training ``a - c n^-beta``.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    asymptote</span>
+<span class="sd">        ``a``, the error both curves approach as ``n`` grows.</span>
+<span class="sd">    b, alpha</span>
+<span class="sd">        The test-error power law.</span>
+<span class="sd">    c, beta</span>
+<span class="sd">        The training-error power law.</span>
+<span class="sd">    """</span>
+
+    <span class="n">asymptote</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">b</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">c</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">beta</span><span class="p">:</span> <span class="nb">float</span>
+
+<div class="viewcode-block" id="CortesFit.test">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.CortesFit.test">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the fitted test error at ``n``."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">asymptote</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">**</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CortesFit.train">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.CortesFit.train">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the fitted training error at ``n``."""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">asymptote</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">**</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">beta</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DoubleDescentCurve">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.DoubleDescentCurve">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DoubleDescentCurve</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Train and test error of min-norm random-features regression against width.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    features : numpy.ndarray</span>
+<span class="sd">        ``(K,)`` numbers of random features ``p``.</span>
+<span class="sd">    train_error, test_error : numpy.ndarray</span>
+<span class="sd">        ``(K,)`` mean squared errors averaged over trials.</span>
+<span class="sd">    n_train</span>
+<span class="sd">        The number of training points: the interpolation threshold is ``p = n_train``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">features</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">train_error</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">test_error</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">n_train</span><span class="p">:</span> <span class="nb">int</span></div>
+
+
+
+<div class="viewcode-block" id="ManifoldScaling">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.ManifoldScaling">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ManifoldScaling</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Loss of a piecewise-linear model against its size on a ``d``-dimensional manifold.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    params : numpy.ndarray</span>
+<span class="sd">        ``(K,)`` parameter counts.</span>
+<span class="sd">    loss : numpy.ndarray</span>
+<span class="sd">        ``(K,)`` test mean squared errors.</span>
+<span class="sd">    dimension</span>
+<span class="sd">        The intrinsic dimension ``d`` of the data.</span>
+<span class="sd">    fit</span>
+<span class="sd">        A pure power law through ``(params, loss)``; Sharma and Kaplan predict</span>
+<span class="sd">        ``fit.alpha ≈ 4 / d``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">params</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">loss</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">dimension</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">fit</span><span class="p">:</span> <span class="n">PowerLawFit</span></div>
+
+
+
+<div class="viewcode-block" id="TransferFit">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.TransferFit">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TransferFit</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Hernandez et al.'s ``D_T = k D_F^alpha N^beta``: data transferred by pretraining.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    coefficient, alpha, beta</span>
+<span class="sd">        The fitted constant ``k`` and the fine-tuning-data and parameter exponents.</span>
+<span class="sd">    """</span>
+
+    <span class="n">coefficient</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">beta</span><span class="p">:</span> <span class="nb">float</span>
+
+<div class="viewcode-block" id="TransferFit.predict">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.TransferFit.predict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">D_F</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">N</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``k D_F^alpha N^beta``."""</span>
+        <span class="n">D_F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">D_F</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">N</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coefficient</span> <span class="o">*</span> <span class="n">D_F</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">*</span> <span class="n">N</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">beta</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="RepetitionFit">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.RepetitionFit">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RepetitionFit</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Muennighoff et al.'s decaying value of repeated data.</span>
+
+<span class="sd">    ``D' = U + U R* (1 - exp(-R / R*))`` with ``R = D / U - 1`` repetitions beyond the</span>
+<span class="sd">    first epoch.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    R_star</span>
+<span class="sd">        The repetition scale: after about ``R*`` repeats, more epochs add little.</span>
+<span class="sd">    rmse</span>
+<span class="sd">        Root-mean-square error in ``log L`` of the fresh-data curve evaluated at ``D'``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">R_star</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">rmse</span><span class="p">:</span> <span class="nb">float</span>
+
+<div class="viewcode-block" id="RepetitionFit.effective_tokens">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.RepetitionFit.effective_tokens">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">effective_tokens</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">unique</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">tokens</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``D'`` for ``unique`` tokens seen ``tokens / unique`` times in total."""</span>
+        <span class="n">U</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">unique</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">tokens</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">/</span> <span class="n">U</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">U</span> <span class="o">+</span> <span class="n">U</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">R_star</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">R</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">R_star</span><span class="p">)))</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="InferenceOptimal">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.InferenceOptimal">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InferenceOptimal</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Sardana and Frankle's cheapest model for a loss target and an inference demand.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    loss</span>
+<span class="sd">        The target loss.</span>
+<span class="sd">    inference_tokens</span>
+<span class="sd">        Tokens the model will generate over its lifetime.</span>
+<span class="sd">    N, D</span>
+<span class="sd">        The parameter count and training tokens minimizing total FLOPs.</span>
+<span class="sd">    train_flops, inference_flops</span>
+<span class="sd">        ``6 N D`` and ``2 N D_inf``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">loss</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">inference_tokens</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">N</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">D</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">train_flops</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">inference_flops</span><span class="p">:</span> <span class="nb">float</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">total_flops</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Training plus inference FLOPs."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">train_flops</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">inference_flops</span></div>
+
+
+
+<div class="viewcode-block" id="GrokkingRun">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.GrokkingRun">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">GrokkingRun</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Accuracy and loss curves of one modular-addition run.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    steps : numpy.ndarray</span>
+<span class="sd">        ``(K,)`` the evaluated steps.</span>
+<span class="sd">    train_acc, val_acc : numpy.ndarray</span>
+<span class="sd">        ``(K,)`` accuracies on the training and held-out pairs.</span>
+<span class="sd">    train_loss, val_loss : numpy.ndarray</span>
+<span class="sd">        ``(K,)`` cross-entropy losses.</span>
+<span class="sd">    weight_norm : numpy.ndarray</span>
+<span class="sd">        ``(K,)`` the global L2 norm of the parameters.</span>
+<span class="sd">    """</span>
+
+    <span class="n">steps</span><span class="p">:</span> <span class="n">IntArray</span>
+    <span class="n">train_acc</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">val_acc</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">train_loss</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">val_loss</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">weight_norm</span><span class="p">:</span> <span class="n">FloatArray</span>
+
+<div class="viewcode-block" id="GrokkingRun.first_step">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.GrokkingRun.first_step">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">first_step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">which</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.99</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the first evaluated step where ``which`` accuracy reaches ``threshold``.</span>
+
+<span class="sd">        Returns ``-1`` if it never does.</span>
+<span class="sd">        """</span>
+        <span class="n">acc</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"train"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">train_acc</span><span class="p">,</span> <span class="s2">"val"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">val_acc</span><span class="p">}[</span><span class="n">which</span><span class="p">]</span>
+        <span class="n">hits</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">acc</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">steps</span><span class="p">[</span><span class="n">hits</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span> <span class="k">if</span> <span class="n">hits</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="AnswerScores">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.AnswerScores">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AnswerScores</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Teacher-forced scores of a model on the answer tokens of arithmetic problems.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    prob : numpy.ndarray</span>
+<span class="sd">        ``(n, L)`` probability of the correct token at each answer position.</span>
+<span class="sd">    correct : numpy.ndarray</span>
+<span class="sd">        ``(n, L)`` whether the argmax is the correct token.</span>
+<span class="sd">    mask : numpy.ndarray</span>
+<span class="sd">        ``(n, L)`` which positions belong to the answer.</span>
+<span class="sd">    """</span>
+
+    <span class="n">prob</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">correct</span><span class="p">:</span> <span class="n">BoolArray</span>
+    <span class="n">mask</span><span class="p">:</span> <span class="n">BoolArray</span></div>
+
+
+
+<div class="viewcode-block" id="LMRun">
+<a class="viewcode-back" href="../../../../api/scaling.html#generativeaikit.scaling.core.base.LMRun">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LMRun</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One trained :class:`~generativeaikit.neural.TinyGPT` and the numbers a sweep keeps of it.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    model</span>
+<span class="sd">        The trained model.</span>
+<span class="sd">    train_loss : numpy.ndarray</span>
+<span class="sd">        ``(steps,)`` the training loss at every step.</span>
+<span class="sd">    val_loss</span>
+<span class="sd">        Final loss on the fixed validation windows, in nats per token.</span>
+<span class="sd">    params</span>
+<span class="sd">        Non-embedding parameters ``N``.</span>
+<span class="sd">    head_params</span>
+<span class="sd">        Parameters of the tied output projection, ``d_model * vocab``.</span>
+<span class="sd">    tokens</span>
+<span class="sd">        Training tokens ``D = steps * batch * context``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model</span><span class="p">:</span> <span class="n">TinyGPT</span>
+    <span class="n">train_loss</span><span class="p">:</span> <span class="n">FloatArray</span>
+    <span class="n">val_loss</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">params</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">head_params</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">tokens</span><span class="p">:</span> <span class="nb">int</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

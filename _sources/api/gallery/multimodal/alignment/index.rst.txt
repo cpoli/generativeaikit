@@ -1,0 +1,105 @@
+
+
+.. _sphx_glr_api_gallery_multimodal_alignment:
+
+Aligning images and words
+-------------------------
+
+Barnard's word-region translation, DeViSE's label-embedding space, and the
+contrastive image-text encoders CLIP and SigLIP.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An image is a &quot;sentence&quot; of region tokens (blobs, k-means clusters of patch colour and fill) and its caption is a sentence in another language. IBM Model 1&#x27;s EM learns a translation table t(w \mid b) from image-caption pairs with no region-level labels, and annotating a new image means summing the table rows of its blobs.">
+
+.. only:: html
+
+  .. image:: /api/gallery/multimodal/alignment/images/thumb/sphx_glr_plot_01_barnard_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/multimodal/alignment/plot_01_barnard`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2003 -- Words and pictures as translation (Barnard et al.)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="DeViSE (Frome et al., 2013) maps an image into a fixed embedding space of label words and ranks labels with a hinge loss. Because a label is a vector, not an output unit, the model can name a (colour, shape) label it never saw in training: its vector is built from words it did see. A softmax classifier can only name the classes it was trained on.">
+
+.. only:: html
+
+  .. image:: /api/gallery/multimodal/alignment/images/thumb/sphx_glr_plot_02_devise_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/multimodal/alignment/plot_02_devise`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2013 -- DeViSE: images in a word-embedding space</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="CLIP (Radford et al., 2021) trains an image encoder and a text encoder so that, in a batch of B pairs, each image&#x27;s most similar caption is its own: a symmetric softmax cross-entropy over the B \times B cosine similarity matrix. Retrieval is then a nearest-neighbour search, and it carries over to (colour, shape) combinations that were never paired in training.">
+
+.. only:: html
+
+  .. image:: /api/gallery/multimodal/alignment/images/thumb/sphx_glr_plot_10_clip_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/multimodal/alignment/plot_10_clip`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2021 -- CLIP: contrastive image-text pretraining</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="SigLIP (Zhai et al., 2023) replaces CLIP&#x27;s batch-wide softmax by an independent binary decision for every image-text pair, -\log \sigma(z_{ij}(t\, x_i \cdot y_j + b)) with z_{ij} = \pm 1. No normalization across the batch is needed, and the learned bias b starts strongly negative because almost every pair is a mismatch.">
+
+.. only:: html
+
+  .. image:: /api/gallery/multimodal/alignment/images/thumb/sphx_glr_plot_16_siglip_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/multimodal/alignment/plot_16_siglip`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2023 -- SigLIP: a sigmoid loss for image-text pairs</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/multimodal/alignment/plot_01_barnard
+   /api/gallery/multimodal/alignment/plot_02_devise
+   /api/gallery/multimodal/alignment/plot_10_clip
+   /api/gallery/multimodal/alignment/plot_16_siglip
+

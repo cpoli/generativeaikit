@@ -1,0 +1,122 @@
+
+
+.. _sphx_glr_api_gallery_efficiency_quantization:
+
+Quantization
+------------
+
+Integer grids, LLM.int8() outlier splitting, GPTQ, AWQ and ternary BitNet weights, swept over bits on the bundled Shakespeare TinyGPT.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jacob et al. mapped every real tensor to integers by an affine map with a real scale S and an integer zero point Z, chosen so that real zero is exactly representable:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/quantization/images/thumb/sphx_glr_plot_08_integer_quantization_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/quantization/plot_08_integer_quantization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Integer-only inference (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dettmers et al. found that transformers past about 6.7B parameters grow a few outlier features: hidden dimensions whose values reach 20 or more in nearly every layer. One absmax scale per token row is then set by the outlier, and every ordinary value rounds to zero. LLM.int8() splits the product by feature:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/quantization/images/thumb/sphx_glr_plot_13_llm_int8_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/quantization/plot_13_llm_int8`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">LLM.int8() (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frantar, Ashkboos, Hoefler and Alistarh quantized GPT-scale weights to 3-4 bits in one shot. Like Optimal Brain Surgeon, each rounding error is compensated by the weights not yet quantized; unlike OBS, the order is fixed, so one Cholesky factor U of H^{-1} = (2X^\top X + \lambda I)^{-1} serves every output and every step:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/quantization/images/thumb/sphx_glr_plot_15_gptq_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/quantization/plot_15_gptq`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">GPTQ (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lin et al. observed that the weights of about 1% of the input channels -- those with large activations -- carry most of a layer&#x27;s output. Rather than keep them in float, AWQ scales those channels up before rounding and divides the activations by the same factor, which leaves the float product unchanged:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/quantization/images/thumb/sphx_glr_plot_20_awq_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/quantization/plot_20_awq`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Activation-aware weight quantization (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ma et al. trained transformers whose every linear weight is -1, 0 or +1 times one per-tensor scale -- \log_2 3 \approx 1.58 bits -- with 8-bit absmax activations. The forward pass uses the ternary weights; the backward pass treats rounding as the identity (the straight-through estimator) and updates a latent float copy W:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/quantization/images/thumb/sphx_glr_plot_21_bitnet_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/quantization/plot_21_bitnet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">BitNet b1.58 (2024) [check]</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/efficiency/quantization/plot_08_integer_quantization
+   /api/gallery/efficiency/quantization/plot_13_llm_int8
+   /api/gallery/efficiency/quantization/plot_15_gptq
+   /api/gallery/efficiency/quantization/plot_20_awq
+   /api/gallery/efficiency/quantization/plot_21_bitnet
+

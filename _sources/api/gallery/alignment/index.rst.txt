@@ -1,0 +1,470 @@
+:orphan:
+
+generativeaikit.alignment
+=========================
+
+Gallery examples for :mod:`generativeaikit.alignment`, one per breakthrough on
+:doc:`/history/alignment_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Shaping behaviour
+-----------------
+
+What the pipeline teaches beyond a single task: instruction tuning across tasks, a
+rule-based constitution that labels its own preferences, and the sycophancy a preference
+model learns when people prefer being agreed with.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Wei et al. (FLAN) fine-tuned a pretrained model on many tasks, each phrased as a natural-language instruction, and found that it followed new instructions far better. The instruction is what lets one set of weights hold many input-output maps:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/behaviour/images/thumb/sphx_glr_plot_06_flan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/behaviour/plot_06_flan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Finetuned language models are zero-shot learners (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bai et al. replaced human harmlessness labels with a written constitution. A model critiques a response against a principle, revises it, and an AI labeller compares responses to train the preference model (RLAIF):">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/behaviour/images/thumb/sphx_glr_plot_08_constitutional_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/behaviour/plot_08_constitutional`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Constitutional AI: harmlessness from AI feedback (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Perez et al. found that larger RLHF models more often repeat a user&#x27;s stated view, and Sharma et al. traced it to human preference data that rewards agreement. If a learned reward mixes correctness with agreeing with the stated belief b,">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/behaviour/images/thumb/sphx_glr_plot_12_sycophancy_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/behaviour/plot_12_sycophancy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sycophancy in language models (2022--2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Direct preference optimization
+------------------------------
+
+Optimizing the policy on preferences without a reward model or sampling: DPO, IPO's
+bounded margin and KTO's unpaired, prospect-theoretic loss.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rafailov et al. noticed that the KL-regularized RLHF objective has a closed-form optimum, \pi^*(y \mid x) \propto \pi_{\text{ref}}(y \mid x)\, e^{r(x, y)/\beta}. Solving it for r and putting it into the Bradley-Terry likelihood removes both the reward model and the RL loop:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/direct/images/thumb/sphx_glr_plot_10_dpo_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/direct/plot_10_dpo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Direct preference optimization (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Azar et al. showed that DPO can overfit: when a preference is (nearly) deterministic, the Bradley-Terry likelihood is maximized only as the log-ratio margin h goes to infinity, whatever \beta. Their identity preference optimization (IPO) regresses the margin onto a finite target instead:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/direct/images/thumb/sphx_glr_plot_11_ipo_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/direct/plot_11_ipo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A general theoretical paradigm for learning from preferences: IPO (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ethayarajh et al. dropped the pairs. Kahneman-Tversky optimization (KTO) needs only a label per response, desirable or not, and values it against a reference point z_0 like a gain or a loss in prospect theory:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/direct/images/thumb/sphx_glr_plot_13_kto_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/direct/plot_13_kto`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">KTO: model alignment as prospect-theoretic optimization (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Preferences and reward models
+-----------------------------
+
+Turning pairwise comparisons into a scalar score: the Bradley-Terry model and its
+maximum-likelihood fit, then a reward model trained on a simulated human's preferences
+between the SFT policy's own answers.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bradley and Terry modelled a contest between items i and j by a hidden strength s per item,">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/preferences/images/thumb/sphx_glr_plot_01_bradley_terry_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/preferences/plot_01_bradley_terry`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bradley-Terry paired comparisons (1952)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Christiano, Leike, Brown, Martic, Legg and Amodei replaced a hand-written reward with one learned from a person&#x27;s choices between two behaviours. A network r_\phi(x, y) scores a response y to a prompt x, and Bradley-Terry turns score differences into the probability of each label:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/preferences/images/thumb/sphx_glr_plot_03_reward_model_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/preferences/plot_03_reward_model`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Deep RL from human preferences (2017)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Reinforcement learning from human feedback
+------------------------------------------
+
+The policy-gradient side of the pipeline: REINFORCE, PPO's clipped surrogate, the KL
+penalty against the reference model, the full InstructGPT recipe and the
+overoptimization of a learned reward measured against the hidden one.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Williams showed that a stochastic policy \pi_\theta can follow the gradient of its expected reward using only samples and their log-probabilities:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlhf/images/thumb/sphx_glr_plot_02_reinforce_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlhf/plot_02_reinforce`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">REINFORCE (1992)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Schulman, Wolski, Dhariwal, Radford and Klimov made it safe to take several gradient steps on one batch of samples. With the probability ratio \rho_t = \pi_\theta(y_t \mid \cdot) / \pi_{\text{old}}(y_t \mid \cdot) and advantage A_t, PPO maximizes the clipped surrogate">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlhf/images/thumb/sphx_glr_plot_04_ppo_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlhf/plot_04_ppo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Proximal policy optimization (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ziegler, Stiennon, Wu, Brown, Radford, Amodei, Christiano and Irving optimized a language model against a learned reward while penalizing its divergence from the pretrained model \pi_{\text{ref}}:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlhf/images/thumb/sphx_glr_plot_05_kl_control_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlhf/plot_05_kl_control`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fine-tuning language models from human preferences (2019)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ouyang et al. fixed the pipeline that most aligned models still follow:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlhf/images/thumb/sphx_glr_plot_07_instructgpt_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlhf/plot_07_instructgpt`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">InstructGPT: the three-step recipe (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Gao, Schulman and Hilton trained a &quot;gold&quot; reward model to stand in for people and measured what happens to it as a policy optimizes a smaller proxy. With d = \sqrt{\mathrm{KL}(\pi \,\|\, \pi_{\text{ref}})}, the gold reward follows">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlhf/images/thumb/sphx_glr_plot_09_overoptimization_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlhf/plot_09_overoptimization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaling laws for reward model overoptimization (2022)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Verifiable rewards
+------------------
+
+Reinforcement learning against a checker instead of a learned reward: GRPO's
+group-normalized advantages, RLVR, R1-Zero's longer reasoning from a base model, and
+self-distillation from the policy shown the answer.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Shao et al. (DeepSeekMath) dropped PPO&#x27;s value network. GRPO samples a group of G responses to each prompt and uses each one&#x27;s standing within its group as the advantage of every one of its tokens,">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlvr/images/thumb/sphx_glr_plot_14_grpo_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlvr/plot_14_grpo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Group relative policy optimization (2024)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lambert et al. (Tülu 3) trained on tasks whose answers can be checked, replacing the learned reward by a verifier:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlvr/images/thumb/sphx_glr_plot_15_rlvr_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlvr/plot_15_rlvr`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reinforcement learning with verifiable rewards (2024)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="DeepSeek-AI applied GRPO directly to a base model, without supervised fine-tuning, with only rule-based rewards: an accuracy reward and a format reward for thinking inside tags before answering,">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlvr/images/thumb/sphx_glr_plot_16_r1_zero_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlvr/plot_16_r1_zero`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">DeepSeek-R1-Zero: reasoning from pure reinforcement learning (2025)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Yang et al. combined RLVR with on-policy self-distillation (RLSD). The verifier sets the sign of each response&#x27;s update, as in GRPO, while the model itself, shown the reference answer as privileged information, acts as a teacher whose log-ratio to the student redistributes the credit across tokens:">
+
+.. only:: html
+
+  .. image:: /api/gallery/alignment/rlvr/images/thumb/sphx_glr_plot_17_rlsd_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/alignment/rlvr/plot_17_rlsd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Self-distilled RLVR (2026)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/alignment/behaviour/index.rst
+   /api/gallery/alignment/direct/index.rst
+   /api/gallery/alignment/preferences/index.rst
+   /api/gallery/alignment/rlhf/index.rst
+   /api/gallery/alignment/rlvr/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: alignment_python.zip </api/gallery/alignment/alignment_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: alignment_jupyter.zip </api/gallery/alignment/alignment_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

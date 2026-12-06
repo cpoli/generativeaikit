@@ -1,0 +1,105 @@
+
+
+.. _sphx_glr_api_gallery_decoding_search:
+
+Search
+------
+
+Looking for the most probable sequence instead of sampling one: Viterbi on a
+hidden Markov model, beam search, GNMT's length penalty and diverse beam search.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Andrew Viterbi decoded convolutional codes by dynamic programming. Applied to a hidden Markov model, it finds the single most probable state path in O(T S^2) instead of O(S^T):">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/search/images/thumb/sphx_glr_plot_06_viterbi_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/search/plot_06_viterbi`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The Viterbi algorithm (1967)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bruce Lowerre&#x27;s Harpy speech-recognition system at Carnegie Mellon could not afford a full Viterbi search over its network of word pronunciations. Instead it kept only the best few partial hypotheses at each step, the beam:">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/search/images/thumb/sphx_glr_plot_07_beam_search_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/search/plot_07_beam_search`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Beam search in Harpy (1976)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Beam search on raw log probability prefers short outputs, because every extra token can only lower the score. Wu et al.&#x27;s Google Neural Machine Translation system ranked finished hypotheses by">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/search/images/thumb/sphx_glr_plot_08_length_penalty_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/search/plot_08_length_penalty`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">GNMT length and coverage penalties (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The hypotheses in one beam usually differ only in their last few tokens. Vijayakumar et al. split the beam into G groups decoded in turn, and penalise group g for choosing tokens that earlier groups chose at the same step:">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/search/images/thumb/sphx_glr_plot_09_diverse_beam_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/search/plot_09_diverse_beam`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Diverse beam search (2016)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/decoding/search/plot_06_viterbi
+   /api/gallery/decoding/search/plot_07_beam_search
+   /api/gallery/decoding/search/plot_08_length_penalty
+   /api/gallery/decoding/search/plot_09_diverse_beam
+

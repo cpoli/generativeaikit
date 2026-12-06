@@ -1,0 +1,86 @@
+
+
+.. _sphx_glr_api_gallery_diffusion_fast:
+
+Fewer sampling steps
+--------------------
+
+EDM's preconditioning and its Heun sampler, progressive distillation, which halves the steps per round, and consistency models, which map any noise level straight to the data. Each method is measured against a many-step reference sampler on 2D data.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Karras, Aittala, Aila and Laine separated the choices that earlier papers had tangled together. With x = y + \sigma n and a denoiser D(x, \sigma) the probability flow ODE becomes">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/fast/images/thumb/sphx_glr_plot_14_edm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/fast/plot_14_edm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Elucidating the design space of diffusion models (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Salimans and Ho halved the number of sampling steps again and again. A student, initialized from its teacher, learns to cover two of the teacher&#x27;s deterministic DDIM steps with one of its own. From (z_t, t) the teacher takes two steps of size 1/2N and lands on z_{t&#x27;&#x27;}; the student&#x27;s target is the clean-data prediction \tilde x for which a single DDIM step lands on the same point,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/fast/images/thumb/sphx_glr_plot_15_distillation_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/fast/plot_15_distillation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Progressive distillation (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Song, Dhariwal, Chen and Sutskever trained a network to jump from any point of a probability flow trajectory straight to its end. A consistency function satisfies">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/fast/images/thumb/sphx_glr_plot_17_consistency_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/fast/plot_17_consistency`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Consistency models (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/diffusion/fast/plot_14_edm
+   /api/gallery/diffusion/fast/plot_15_distillation
+   /api/gallery/diffusion/fast/plot_17_consistency
+

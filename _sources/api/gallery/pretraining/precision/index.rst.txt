@@ -1,0 +1,51 @@
+
+
+.. _sphx_glr_api_gallery_pretraining_precision:
+
+Numerical precision
+-------------------
+
+Training in float16: what overflows, what underflows and how loss scaling
+fixes both.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Half-precision floats halve memory and run several times faster on tensor cores, but float16 has a narrow range: nothing below 2^{-24}\approx 6\times10^{-8} (it flushes to zero) and nothing above 65,504 (it overflows to inf). Micikevicius et al. kept a float32 master copy of the weights and multiplied the loss by a scale S before the backward pass, so the gradients land in float16&#x27;s range, then divided by S before the update:">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/precision/images/thumb/sphx_glr_plot_03_mixed_precision_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/precision/plot_03_mixed_precision`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Mixed precision and loss scaling (Micikevicius et al., 2017)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/pretraining/precision/plot_03_mixed_precision
+

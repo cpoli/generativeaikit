@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>generativeaikit.pretraining.systems.objectives &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/generativeaikit/pretraining/systems/objectives';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/_modules/generativeaikit/pretraining/systems/objectives.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">generativeaikit.pretraining.systems.objectives</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for generativeaikit.pretraining.systems.objectives</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Pretraining objectives: each is a data collator plus a loss on a shared Transformer.</span>
+
+<span class="sd">A collator turns windows of token ids ``(B, L)`` into an :class:`ObjectiveBatch` of model</span>
+<span class="sd">inputs and per-position targets; :func:`objective_loss` is the cross-entropy over the</span>
+<span class="sd">targets that are not :data:`~generativeaikit.pretraining.core.base.IGNORE`. ELECTRA and</span>
+<span class="sd">multi-token prediction need their own losses, :func:`electra_loss` and :func:`multi_token_loss`.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="w"> </span><span class="kn">import</span> <span class="n">_validation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="w"> </span><span class="kn">import</span> <span class="n">neural</span> <span class="k">as</span> <span class="n">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.pretraining.core.base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">IGNORE</span><span class="p">,</span>
+    <span class="n">IntArray</span><span class="p">,</span>
+    <span class="n">ObjectiveBatch</span><span class="p">,</span>
+    <span class="n">SpecialTokens</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.pretraining.systems.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">TinyTransformer</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"ElectraLoss"</span><span class="p">,</span>
+    <span class="s2">"causal_lm"</span><span class="p">,</span>
+    <span class="s2">"electra_loss"</span><span class="p">,</span>
+    <span class="s2">"fill_in_the_middle"</span><span class="p">,</span>
+    <span class="s2">"mask_tokens"</span><span class="p">,</span>
+    <span class="s2">"multi_token_loss"</span><span class="p">,</span>
+    <span class="s2">"multi_token_targets"</span><span class="p">,</span>
+    <span class="s2">"objective_loss"</span><span class="p">,</span>
+    <span class="s2">"random_spans"</span><span class="p">,</span>
+    <span class="s2">"span_corruption"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_windows</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">minimum</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IntArray</span><span class="p">:</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="s2">"ids"</span><span class="p">,</span> <span class="n">ndim</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"iu"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ids</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">minimum</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"windows need at least </span><span class="si">{</span><span class="n">minimum</span><span class="si">}</span><span class="s2"> tokens, not </span><span class="si">{</span><span class="n">ids</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ids</span>
+
+
+<div class="viewcode-block" id="causal_lm">
+<a class="viewcode-back" href="../../../../api/pretraining.html#generativeaikit.pretraining.systems.objectives.causal_lm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">causal_lm</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ObjectiveBatch</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Next-token prediction: inputs ``ids[:, :-1]``, targets ``ids[:, 1:]``.</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    A. Radford, K. Narasimhan, T. Salimans and I. Sutskever, "Improving language</span>
+<span class="sd">    understanding by generative pre-training", OpenAI, 2018, eq. 1.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; b = generativeaikit.pretraining.causal_lm(np.array([[1, 2, 3]]))</span>
+<span class="sd">    &gt;&gt;&gt; b.inputs.tolist(), b.targets.tolist()</span>
+<span class="sd">    ([[1, 2]], [[2, 3]])</span>
+<span class="sd">    """</span>
+    <span class="n">_windows</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ObjectiveBatch</span><span class="p">(</span><span class="n">ids</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">ids</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="mask_tokens">
+<a class="viewcode-back" href="../../../../api/pretraining.html#generativeaikit.pretraining.systems.objectives.mask_tokens">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mask_tokens</span><span class="p">(</span>
+    <span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span>
+    <span class="n">specials</span><span class="p">:</span> <span class="n">SpecialTokens</span><span class="p">,</span>
+    <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.15</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ObjectiveBatch</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""BERT's masked language model: choose ``rate`` of the positions to predict.</span>
+
+<span class="sd">    Of the chosen positions 80% become ``[MASK]``, 10% a random base token and 10% stay</span>
+<span class="sd">    unchanged; only chosen positions carry a target. At least one position per row is</span>
+<span class="sd">    chosen.</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    J. Devlin, M.-W. Chang, K. Lee and K. Toutanova, "BERT: pre-training of deep</span>
+<span class="sd">    bidirectional transformers for language understanding", *NAACL*, 2019, sec. 3.1.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; pt = generativeaikit.pretraining</span>
+<span class="sd">    &gt;&gt;&gt; b = pt.mask_tokens(np.arange(40).reshape(2, 20), pt.special_tokens(40), seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; int((b.targets != pt.IGNORE).sum()), b.inputs.shape</span>
+<span class="sd">    (6, (2, 20))</span>
+<span class="sd">    """</span>
+    <span class="n">_windows</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">probability</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span> <span class="s2">"rate"</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">B</span><span class="p">,</span> <span class="n">L</span> <span class="o">=</span> <span class="n">ids</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">rate</span> <span class="o">*</span> <span class="n">L</span><span class="p">))</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">B</span><span class="p">,</span> <span class="n">L</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">chosen</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">B</span><span class="p">,</span> <span class="n">L</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">put_along_axis</span><span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="n">order</span><span class="p">[:,</span> <span class="p">:</span><span class="n">k</span><span class="p">],</span> <span class="kc">True</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">B</span><span class="p">,</span> <span class="n">L</span><span class="p">))</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">ids</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">inputs</span><span class="p">[</span><span class="n">chosen</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span> <span class="o">&lt;</span> <span class="mf">0.8</span><span class="p">)]</span> <span class="o">=</span> <span class="n">specials</span><span class="o">.</span><span class="n">mask</span>
+    <span class="n">swap</span> <span class="o">=</span> <span class="n">chosen</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span> <span class="o">&gt;=</span> <span class="mf">0.8</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">u</span> <span class="o">&lt;</span> <span class="mf">0.9</span><span class="p">)</span>
+    <span class="n">inputs</span><span class="p">[</span><span class="n">swap</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">specials</span><span class="o">.</span><span class="n">base</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">swap</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">IGNORE</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ObjectiveBatch</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="random_spans">
+<a class="viewcode-back" href="../../../../api/pretraining.html#generativeaikit.pretraining.systems.objectives.random_spans">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">random_spans</span><span class="p">(</span><span class="n">length</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">noise</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_spans</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IntArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""T5's span layout: ``n_spans`` alternating clean and noise runs over ``length``.</span>
+
+<span class="sd">    Returns a boolean-valued 0/1 array with exactly ``noise`` ones in ``n_spans``</span>
+<span class="sd">    contiguous runs, each preceded by a clean run of at least one token; run lengths</span>
+<span class="sd">    are uniform random compositions (Raffel et al. 2020, ``random_spans_noise_mask``).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; m = generativeaikit.pretraining.random_spans(20, 6, 2, np.random.default_rng(0))</span>
+<span class="sd">    &gt;&gt;&gt; int(m.sum()), int((np.diff(m) == 1).sum())</span>
+<span class="sd">    (6, 2)</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">value</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">length</span><span class="p">,</span> <span class="s2">"length"</span><span class="p">),</span> <span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="s2">"noise"</span><span class="p">),</span> <span class="p">(</span><span class="n">n_spans</span><span class="p">,</span> <span class="s2">"n_spans"</span><span class="p">)]:</span>
+        <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">noise</span> <span class="o">&lt;</span> <span class="n">n_spans</span> <span class="ow">or</span> <span class="n">length</span> <span class="o">-</span> <span class="n">noise</span> <span class="o">&lt;</span> <span class="n">n_spans</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need at least one noise and one clean token per span"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compose</span><span class="p">(</span><span class="n">total</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IntArray</span><span class="p">:</span>
+        <span class="n">cuts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">total</span><span class="p">),</span> <span class="n">n_spans</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mi">0</span><span class="p">],</span> <span class="n">cuts</span><span class="p">,</span> <span class="p">[</span><span class="n">total</span><span class="p">]]))</span>
+
+    <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">at</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">clean</span><span class="p">,</span> <span class="n">noisy</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">compose</span><span class="p">(</span><span class="n">length</span> <span class="o">-</span> <span class="n">noise</span><span class="p">),</span> <span class="n">compose</span><span class="p">(</span><span class="n">noise</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">at</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">clean</span><span class="p">)</span>
+        <span class="n">mask</span><span class="p">[</span><span class="n">at</span> <span class="p">:</span> <span class="n">at</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">noisy</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">at</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">noisy</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">mask</span></div>
+
+
+
+<div class="viewcode-block" id="span_corruption">
+<a class="viewcode-back" href="../../../../api/pretraining.html#generativeaikit.pretraining.systems.objectives.span_corruption">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">span_corruption</span><span class="p">(</span>
+    <span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span>
+    <span class="n">specials</span><span class="p">:</span> <span class="n">SpecialTokens</span><span class="p">,</span>
+    <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.15</span><span class="p">,</span>
+    <span class="n">mean_span</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ObjectiveBatch</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""T5's span corruption, written for a decoder-only model as a prefix LM.</span>
+
+<span class="sd">    About ``rate`` of each window is cut into spans of mean length ``mean_span``. Each</span>
+<span class="sd">    span is replaced in the input by one sentinel; the target lists each sentinel with</span>
+<span class="sd">    the span it hides. The model reads ``corrupted + target`` causally and is scored</span>
+<span class="sd">    only on the target part, so every row has length ``L + 2 n_spans - 1``.</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    C. Raffel et al., "Exploring the limits of transfer learning with a unified</span>
+<span class="sd">    text-to-text transformer", *JMLR* 21, 2020, sec. 3.1.4 and 3.3.4.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; pt = generativeaikit.pretraining</span>
+<span class="sd">    &gt;&gt;&gt; s = pt.special_tokens(10, 4)</span>
+<span class="sd">    &gt;&gt;&gt; b = pt.span_corruption(np.arange(10).reshape(1, 10) % 10, s, 0.3, 3, seed=1)</span>
+<span class="sd">    &gt;&gt;&gt; b.inputs.shape, int((b.targets != pt.IGNORE).sum())</span>
+<span class="sd">    ((1, 11), 4)</span>
+<span class="sd">    """</span>
+    <span class="n">_windows</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">probability</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span> <span class="s2">"rate"</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">mean_span</span><span class="p">,</span> <span class="s2">"mean_span"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">B</span><span class="p">,</span> <span class="n">L</span> <span class="o">=</span> <span class="n">ids</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">noise</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">rate</span> <span class="o">*</span> <span class="n">L</span><span class="p">))</span>
+    <span class="n">n_spans</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">noise</span> <span class="o">/</span> <span class="n">mean_span</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">n_spans</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">specials</span><span class="o">.</span><span class="n">sentinels</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_spans</span><span class="si">}</span><span class="s2"> spans need more than </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">specials</span><span class="o">.</span><span class="n">sentinels</span><span class="p">)</span><span class="si">}</span><span class="s2"> sentinels"</span><span class="p">)</span>
+    <span class="n">rows</span><span class="p">,</span> <span class="n">prefix_len</span> <span class="o">=</span> <span class="p">[],</span> <span class="n">L</span> <span class="o">-</span> <span class="n">noise</span> <span class="o">+</span> <span class="n">n_spans</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">:</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">random_spans</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">noise</span><span class="p">,</span> <span class="n">n_spans</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">starts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">mask</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="kc">False</span><span class="p">],</span> <span class="n">mask</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]]))</span>
+        <span class="n">corrupted</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="n">span</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">L</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">starts</span><span class="p">:</span>
+                <span class="n">span</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">corrupted</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">specials</span><span class="o">.</span><span class="n">sentinels</span><span class="p">[</span><span class="n">span</span><span class="p">])</span>
+                <span class="n">target</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">specials</span><span class="o">.</span><span class="n">sentinels</span><span class="p">[</span><span class="n">span</span><span class="p">])</span>
+            <span class="p">(</span><span class="n">target</span> <span class="k">if</span> <span class="n">mask</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="k">else</span> <span class="n">corrupted</span><span class="p">)</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">t</span><span class="p">]))</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">corrupted</span> <span class="o">+</span> <span class="n">target</span><span class="p">)</span>
+    <span class="n">seq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="n">seq</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">targets</span><span class="p">[:,</span> <span class="p">:</span> <span class="n">prefix_len</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">IGNORE</span>
+    <span class="k">return</span> <span class="n">ObjectiveBatch</span><span class="p">(</span><span class="n">seq</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">targets</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="fill_in_the_middle">
+<a class="viewcode-back" href="../../../../api/pretraining.html#generativeaikit.pretraining.systems.objectives.fill_in_the_middle">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fill_in_the_middle</span><span class="p">(</span>
+    <span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span>
+    <span class="n">specials</span><span class="p">:</span> <span class="n">SpecialTokens</span><span class="p">,</span>
+    <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ObjectiveBatch</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Fill-in-the-middle: rearrange a ``rate`` of the rows as prefix, suffix, middle.</span>
+
+<span class="sd">    A transformed row takes the document ``d = ids[:L-3]``, cuts it at two uniform</span>
+<span class="sd">    points into ``(p, m, s)`` and becomes ``[PRE] p [SUF] s [MID] m`` (the PSM order);</span>
+<span class="sd">    the other rows stay ordinary left-to-right text. Both are then trained as a causal</span>
+<span class="sd">    LM on every token.</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    M. Bavarian et al., "Efficient training of language models to fill in the middle",</span>
+<span class="sd">    arXiv:2207.14255, 2022, sec. 3.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; pt = generativeaikit.pretraining</span>
+<span class="sd">    &gt;&gt;&gt; s = pt.special_tokens(10)</span>
+<span class="sd">    &gt;&gt;&gt; b = pt.fill_in_the_middle(np.arange(8).reshape(1, 8), s, rate=1.0, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; b.inputs.shape, bool(s.prefix == b.inputs[0, 0])</span>
+<span class="sd">    ((1, 7), True)</span>
+<span class="sd">    """</span>
+    <span class="n">_windows</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">probability</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span> <span class="s2">"rate"</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">seq</span> <span class="o">=</span> <span class="n">ids</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">L</span> <span class="o">=</span> <span class="n">ids</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">rate</span><span class="p">):</span>
+        <span class="n">doc</span> <span class="o">=</span> <span class="n">ids</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:</span> <span class="n">L</span> <span class="o">-</span> <span class="mi">3</span><span class="p">]</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+        <span class="n">seq</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
+            <span class="p">[[</span><span class="n">specials</span><span class="o">.</span><span class="n">prefix</span><span class="p">],</span> <span class="n">doc</span><span class="p">[:</span><span class="n">a</span><span class="p">],</span> <span class="p">[</span><span class="n">specials</span><span class="o">.</span><span class="n">suffix</span><span class="p">],</span> <span class="n">doc</span><span class="p">[</span><span class="n">b</span><span class="p">:],</span> <span class="p">[</span><span class="n">specials</span><span class="o">.</span><span class="n">middle</span><span class="p">],</span> <span class="n">doc</span><span class="p">[</span><span class="n">a</span><span class="p">:</span><span class="n">b</span><span class="p">]]</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">causal_lm</span><span class="p">(</span><span class="n">seq</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="multi_token_targets">
+<a class="viewcode-back" href="../../../../api/pretraining.html#generativeaikit.pretraining.systems.objectives.multi_token_targets">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">multi_token_targets</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ObjectiveBatch</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Targets ``(B, T, k)`` for ``k``-token prediction; column ``j`` is ``j+1`` ahead.</span>
+
+<span class="sd">    Inputs are ``ids[:, :-k]`` so every target exists.</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    F. Gloeckle, B. Youbi Idrissi, B. Rozière, D. Lopez-Paz and G. Synnaeve, "Better &amp;</span>
+<span class="sd">    faster large language models via multi-token prediction", *ICML*, 2024, eq. 2.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; b = generativeaikit.pretraining.multi_token_targets(np.array([[1, 2, 3, 4]]), 2)</span>
+<span class="sd">    &gt;&gt;&gt; b.inputs.tolist(), b.targets.tolist()</span>
+<span class="sd">    ([[1, 2]], [[[2, 3], [3, 4]]])</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">_windows</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">ids</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">k</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">ids</span><span class="p">[:,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">T</span><span class="p">]</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ObjectiveBatch</span><span class="p">(</span><span class="n">ids</span><span class="p">[:,</span> <span class="p">:</span><span class="n">T</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">targets</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="objective_loss">
+<a class="viewcode-back" href="../../../../api/pretraining.html#generativeaikit.pretraining.systems.objectives.objective_loss">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">objective_loss</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">,</span> <span class="n">batch</span><span class="p">:</span> <span class="n">ObjectiveBatch</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Mean cross-entropy of ``model(batch.inputs)`` over the targets not ``IGNORE``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; pt = generativeaikit.pretraining</span>
+<span class="sd">    &gt;&gt;&gt; m = pt.TinyTransformer(5, 8, 1, 2, 4, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; loss = pt.objective_loss(m, pt.causal_lm(np.array([[1, 2, 3, 4]])))</span>
+<span class="sd">    &gt;&gt;&gt; bool(abs(loss.item() - np.log(5)) &lt; 0.05)</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">batch</span><span class="o">.</span><span class="n">inputs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">nn</span><span class="o">.</span><span class="n">cross_entropy</span><span class="p">(</span>
+        <span class="n">logits</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">logits</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">batch</span><span class="o">.</span><span class="n">targets</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">ignore_index</span><span class="o">=</span><span class="n">IGNORE</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="multi_token_loss">
+<a class="viewcode-back" href="../../../../api/pretraining.html#generativeaikit.pretraining.systems.objectives.multi_token_loss">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">multi_token_loss</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">TinyTransformer</span><span class="p">,</span> <span class="n">batch</span><span class="p">:</span> <span class="n">ObjectiveBatch</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The cross-entropy of each head against its column of ``batch.targets``.</span>
+
+<span class="sd">    Train on their sum; the first is the ordinary next-token loss.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        The model has fewer heads than the targets have columns.</span>
+<span class="sd">    """</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">batch</span><span class="o">.</span><span class="n">targets</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">heads</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">k</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the model has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">heads</span><span class="p">)</span><span class="si">}</span><span class="s2"> heads, the targets </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">logits</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">all_heads</span><span class="p">(</span><span class="n">batch</span><span class="o">.</span><span class="n">inputs</span><span class="p">)[:</span><span class="n">k</span><span class="p">]):</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">cross_entropy</span><span class="p">(</span><span class="n">logits</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">logits</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">batch</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="ElectraLoss">
+<a class="viewcode-back" href="../../../../api/pretraining.html#generativeaikit.pretraining.systems.objectives.ElectraLoss">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ElectraLoss</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""ELECTRA's ``total = mlm + weight * detection`` and its parts.</span>
+
+<span class="sd">    ``replaced`` is the fraction of positions the generator's samples changed, and</span>
+<span class="sd">    ``detection_accuracy`` the discriminator's accuracy over all positions.</span>
+<span class="sd">    """</span>
+
+    <span class="n">total</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span>
+    <span class="n">mlm</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">detection</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">replaced</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">detection_accuracy</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+
+<div class="viewcode-block" id="electra_loss">
+<a class="viewcode-back" href="../../../../api/pretraining.html#generativeaikit.pretraining.systems.objectives.electra_loss">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">electra_loss</span><span class="p">(</span>
+    <span class="n">generator</span><span class="p">:</span> <span class="n">TinyTransformer</span><span class="p">,</span>
+    <span class="n">discriminator</span><span class="p">:</span> <span class="n">TinyTransformer</span><span class="p">,</span>
+    <span class="n">ids</span><span class="p">:</span> <span class="n">IntArray</span><span class="p">,</span>
+    <span class="n">specials</span><span class="p">:</span> <span class="n">SpecialTokens</span><span class="p">,</span>
+    <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.15</span><span class="p">,</span>
+    <span class="n">weight</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">50.0</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElectraLoss</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Replaced-token detection: a small MLM generator fills the masks, and a</span>
+<span class="sd">    discriminator says, at every position, whether the token is the original.</span>
+
+<span class="sd">    The sampled tokens are constants, so no gradient flows from the discriminator into</span>
+<span class="sd">    the generator (as in the paper). A sample equal to the original counts as original.</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">       \\mathcal{L} = \\mathcal{L}_{\\text{MLM}}(\\theta_G)</span>
+<span class="sd">       + \\lambda \\sum_t \\mathrm{BCE}\\bigl(D(\\tilde x)_t,\\ [\\tilde x_t \\neq x_t]\\bigr)</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    K. Clark, M.-T. Luong, Q. V. Le and C. D. Manning, "ELECTRA: pre-training text</span>
+<span class="sd">    encoders as discriminators rather than generators", *ICLR*, 2020, eq. 1.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        The discriminator does not have one output.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">discriminator</span><span class="o">.</span><span class="n">out</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the discriminator needs out=1"</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">positive</span><span class="p">(</span><span class="n">weight</span><span class="p">,</span> <span class="s2">"weight"</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="n">mask_tokens</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">specials</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+    <span class="n">chosen</span> <span class="o">=</span> <span class="n">batch</span><span class="o">.</span><span class="n">targets</span> <span class="o">!=</span> <span class="n">IGNORE</span>
+    <span class="n">logits</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">batch</span><span class="o">.</span><span class="n">inputs</span><span class="p">)</span>
+    <span class="n">mlm</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">cross_entropy</span><span class="p">(</span>
+        <span class="n">logits</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">logits</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">batch</span><span class="o">.</span><span class="n">targets</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">ignore_index</span><span class="o">=</span><span class="n">IGNORE</span>
+    <span class="p">)</span>
+    <span class="n">probs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span>
+        <span class="n">logits</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span> <span class="n">specials</span><span class="o">.</span><span class="n">base</span><span class="p">]</span> <span class="o">-</span> <span class="n">logits</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span> <span class="n">specials</span><span class="o">.</span><span class="n">base</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">probs</span> <span class="o">/=</span> <span class="n">probs</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">cum</span> <span class="o">=</span> <span class="n">probs</span><span class="p">[</span><span class="n">chosen</span><span class="p">]</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">samples</span> <span class="o">=</span> <span class="p">(</span><span class="n">cum</span> <span class="o">&lt;</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">cum</span><span class="p">),</span> <span class="mi">1</span><span class="p">)))</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">specials</span><span class="o">.</span><span class="n">base</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">corrupted</span> <span class="o">=</span> <span class="n">ids</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">corrupted</span><span class="p">[</span><span class="n">chosen</span><span class="p">]</span> <span class="o">=</span> <span class="n">samples</span>
+    <span class="n">replaced</span> <span class="o">=</span> <span class="p">(</span><span class="n">corrupted</span> <span class="o">!=</span> <span class="n">ids</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">corrupted</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">ids</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">detection</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">d</span><span class="p">))</span> <span class="o">*</span> <span class="n">replaced</span> <span class="o">+</span> <span class="n">nn</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="o">-</span><span class="n">d</span><span class="p">))</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">replaced</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">mlm</span> <span class="o">+</span> <span class="n">weight</span> <span class="o">*</span> <span class="n">detection</span>
+    <span class="n">accuracy</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">d</span><span class="o">.</span><span class="n">data</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">replaced</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">ElectraLoss</span><span class="p">(</span><span class="n">total</span><span class="p">,</span> <span class="n">mlm</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">detection</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="nb">float</span><span class="p">(</span><span class="n">replaced</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="n">accuracy</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

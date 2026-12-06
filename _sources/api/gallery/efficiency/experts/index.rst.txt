@@ -1,0 +1,86 @@
+
+
+.. _sphx_glr_api_gallery_efficiency_experts:
+
+Mixtures of experts
+-------------------
+
+From Jacobs' gated experts to noisy top-k routing and Switch layers: specialization, load balancing and expert capacity.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jacobs, Jordan, Nowlan and Hinton train several expert networks and a gating network together. The gate g(x) = \operatorname{softmax}(x W_g) picks how much each expert&#x27;s output o_i(x) counts, and the loss is the negative log-likelihood of a Gaussian mixture,">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/experts/images/thumb/sphx_glr_plot_02_jacobs_moe_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/experts/plot_02_jacobs_moe`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Adaptive mixtures of local experts (1991)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Shazeer and colleagues make a mixture of experts conditional: each token runs only the k experts with the largest noisy router logits,">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/experts/images/thumb/sphx_glr_plot_07_noisy_top_k_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/experts/plot_07_noisy_top_k`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sparsely-gated mixture of experts (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Fedus, Zoph and Shazeer route every token to a single expert (k = 1), which halves the router compute and communication of top-2 and still trains well. Each expert has a fixed capacity,">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/experts/images/thumb/sphx_glr_plot_12_switch_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/experts/plot_12_switch`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Switch Transformers (2021)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/efficiency/experts/plot_02_jacobs_moe
+   /api/gallery/efficiency/experts/plot_07_noisy_top_k
+   /api/gallery/efficiency/experts/plot_12_switch
+

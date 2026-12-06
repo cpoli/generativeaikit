@@ -1,0 +1,105 @@
+
+
+.. _sphx_glr_api_gallery_scaling_phenomena:
+
+Phenomena of scale
+------------------
+
+Grokking under weight decay, emergent abilities and the metric that makes them sharp,
+and test-time compute traded against model size.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Power, Burda, Edwards, Babuschkin and Misra trained small Transformers on tables of a binary operation, a \circ b \bmod p, with only part of the table for training. The networks memorized the training half quickly and then, long after, the validation accuracy jumped from chance to perfect. Weight decay was the strongest lever: without it the jump often never came. The curve is a scaling phenomenon in steps:">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/phenomena/images/thumb/sphx_glr_plot_10_grokking_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/phenomena/plot_10_grokking`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Grokking: generalization beyond overfitting on small algorithmic datasets (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Wei and colleagues collected tasks, from multi-digit arithmetic to word unscrambling, on which models of every size scored at chance until, at some scale, accuracy jumped. They called an ability emergent if it is">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/phenomena/images/thumb/sphx_glr_plot_11_wei_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/phenomena/plot_11_wei`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Emergent abilities of large language models (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Schaeffer, Miranda and Koyejo argued that many emergent abilities come from the metric, not the model. If a model gets each of L answer tokens right with probability p(N) that improves smoothly with size, exact match behaves like">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/phenomena/images/thumb/sphx_glr_plot_12_schaeffer_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/phenomena/plot_12_schaeffer`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Are emergent abilities of large language models a mirage? (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Snell, Lee, Xu and Kumar asked when it pays to spend compute at inference, sampling many answers and choosing among them, rather than training a larger model. With k samples of a model with N parameters, answering costs about">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/phenomena/images/thumb/sphx_glr_plot_16_snell_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/phenomena/plot_16_snell`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaling LLM test-time compute optimally can be more effective than scaling parameters (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/scaling/phenomena/plot_10_grokking
+   /api/gallery/scaling/phenomena/plot_11_wei
+   /api/gallery/scaling/phenomena/plot_12_schaeffer
+   /api/gallery/scaling/phenomena/plot_16_snell
+

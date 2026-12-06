@@ -1,0 +1,1036 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**35:22.448** total execution time for 334 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_api_gallery_attention_blocks_plot_16_glu_variants.py` (``../../examples/attention/blocks/plot_16_glu_variants.py``)
+     - 00:41.426
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_12_cyclegan.py` (``../../examples/adversarial/images/plot_12_cyclegan.py``)
+     - 00:40.582
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_blocks_plot_15_pre_layer_norm.py` (``../../examples/attention/blocks/plot_15_pre_layer_norm.py``)
+     - 00:34.021
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_training_plot_03_scratchpads.py` (``../../examples/reasoning/training/plot_03_scratchpads.py``)
+     - 00:33.853
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_training_plot_09_star.py` (``../../examples/reasoning/training/plot_09_star.py``)
+     - 00:33.223
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_objectives_plot_17_objectives_at_equal_compute.py` (``../../examples/pretraining/objectives/plot_17_objectives_at_equal_compute.py``)
+     - 00:32.923
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_continuous_plot_09_neural_ode.py` (``../../examples/flows/continuous/plot_09_neural_ode.py``)
+     - 00:29.829
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_matching_plot_17_ot_cfm.py` (``../../examples/flows/matching/plot_17_ot_cfm.py``)
+     - 00:29.570
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_efficiency_plot_13_latent_attention.py` (``../../examples/attention/efficiency/plot_13_latent_attention.py``)
+     - 00:29.508
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_16_stylegan.py` (``../../examples/adversarial/images/plot_16_stylegan.py``)
+     - 00:27.894
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_augmented_plot_09_rag.py` (``../../examples/tools/augmented/plot_09_rag.py``)
+     - 00:26.641
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_objectives_plot_08_span_corruption.py` (``../../examples/pretraining/objectives/plot_08_span_corruption.py``)
+     - 00:26.399
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_autoregressive_plot_12_neural_spline_flows.py` (``../../examples/flows/autoregressive/plot_12_neural_spline_flows.py``)
+     - 00:24.635
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_augmented_plot_11_retro.py` (``../../examples/tools/augmented/plot_11_retro.py``)
+     - 00:23.561
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_transfer_plot_05_ulmfit.py` (``../../examples/pretraining/transfer/plot_05_ulmfit.py``)
+     - 00:23.384
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_foundations_plot_01_additive_attention.py` (``../../examples/attention/foundations/plot_01_additive_attention.py``)
+     - 00:22.898
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_search_plot_07_beam_search.py` (``../../examples/decoding/search/plot_07_beam_search.py``)
+     - 00:22.714
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_objectives_plot_09_electra.py` (``../../examples/pretraining/objectives/plot_09_electra.py``)
+     - 00:22.604
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_efficiency_plot_10_sparse_transformers.py` (``../../examples/attention/efficiency/plot_10_sparse_transformers.py``)
+     - 00:22.522
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_foundations_plot_02_multiplicative_attention.py` (``../../examples/attention/foundations/plot_02_multiplicative_attention.py``)
+     - 00:22.469
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_augmented_plot_07_knn_lm.py` (``../../examples/tools/augmented/plot_07_knn_lm.py``)
+     - 00:22.214
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_03_conditional_gan.py` (``../../examples/adversarial/images/plot_03_conditional_gan.py``)
+     - 00:21.824
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_objectives_plot_07_masked_lm.py` (``../../examples/pretraining/objectives/plot_07_masked_lm.py``)
+     - 00:21.823
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_positions_plot_08_alibi.py` (``../../examples/attention/positions/plot_08_alibi.py``)
+     - 00:21.165
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_04_dcgan.py` (``../../examples/adversarial/images/plot_04_dcgan.py``)
+     - 00:20.101
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_foundations_plot_01_gaussianization.py` (``../../examples/flows/foundations/plot_01_gaussianization.py``)
+     - 00:19.523
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_continuous_plot_10_ffjord.py` (``../../examples/flows/continuous/plot_10_ffjord.py``)
+     - 00:19.497
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_11_pix2pix.py` (``../../examples/adversarial/images/plot_11_pix2pix.py``)
+     - 00:19.193
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_transfer_plot_01_pretrain_then_finetune.py` (``../../examples/pretraining/transfer/plot_01_pretrain_then_finetune.py``)
+     - 00:18.795
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_fast_plot_17_consistency.py` (``../../examples/diffusion/fast/plot_17_consistency.py``)
+     - 00:18.600
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_transfer_plot_06_generative_pretraining.py` (``../../examples/pretraining/transfer/plot_06_generative_pretraining.py``)
+     - 00:18.588
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_schedules_plot_15_wsd.py` (``../../examples/pretraining/schedules/plot_15_wsd.py``)
+     - 00:18.558
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_positions_plot_07_rotary_embeddings.py` (``../../examples/attention/positions/plot_07_rotary_embeddings.py``)
+     - 00:18.522
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_data_plot_10_memorization.py` (``../../examples/pretraining/data/plot_10_memorization.py``)
+     - 00:18.334
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_objectives_plot_14_multi_token_prediction.py` (``../../examples/pretraining/objectives/plot_14_multi_token_prediction.py``)
+     - 00:17.849
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_rlvr_plot_17_rlsd.py` (``../../examples/alignment/rlvr/plot_17_rlsd.py``)
+     - 00:17.835
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_13_progressive_growing.py` (``../../examples/adversarial/images/plot_13_progressive_growing.py``)
+     - 00:17.719
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_objectives_plot_12_fill_in_the_middle.py` (``../../examples/pretraining/objectives/plot_12_fill_in_the_middle.py``)
+     - 00:17.696
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_positions_plot_06_relative_positions.py` (``../../examples/attention/positions/plot_06_relative_positions.py``)
+     - 00:17.611
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_data_plot_13_doremi.py` (``../../examples/pretraining/data/plot_13_doremi.py``)
+     - 00:17.449
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_variational_plot_13_boltzmann_generators.py` (``../../examples/flows/variational/plot_13_boltzmann_generators.py``)
+     - 00:17.027
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_foundations_plot_04_multi_head.py` (``../../examples/attention/foundations/plot_04_multi_head.py``)
+     - 00:16.561
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_control_plot_15_watermark.py` (``../../examples/decoding/control/plot_15_watermark.py``)
+     - 00:16.465
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_fast_plot_15_distillation.py` (``../../examples/diffusion/fast/plot_15_distillation.py``)
+     - 00:16.148
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_preferences_plot_03_reward_model.py` (``../../examples/alignment/preferences/plot_03_reward_model.py``)
+     - 00:15.909
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_positions_plot_05_sinusoidal_positions.py` (``../../examples/attention/positions/plot_05_sinusoidal_positions.py``)
+     - 00:15.844
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_18_vqgan.py` (``../../examples/adversarial/images/plot_18_vqgan.py``)
+     - 00:15.732
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_variational_plot_11_posterior_collapse.py` (``../../examples/autoencoders/variational/plot_11_posterior_collapse.py``)
+     - 00:15.686
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_sampling_plot_02_top_k.py` (``../../examples/decoding/sampling/plot_02_top_k.py``)
+     - 00:15.533
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_positions_plot_09_position_interpolation.py` (``../../examples/attention/positions/plot_09_position_interpolation.py``)
+     - 00:15.098
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_rlhf_plot_05_kl_control.py` (``../../examples/alignment/rlhf/plot_05_kl_control.py``)
+     - 00:15.060
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_quantization_plot_21_bitnet.py` (``../../examples/efficiency/quantization/plot_21_bitnet.py``)
+     - 00:15.017
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_representations_plot_15_othello_world_model.py` (``../../examples/interpretability/representations/plot_15_othello_world_model.py``)
+     - 00:14.757
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_sampling_plot_05_min_p.py` (``../../examples/decoding/sampling/plot_05_min_p.py``)
+     - 00:14.725
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_sampling_plot_04_typical.py` (``../../examples/decoding/sampling/plot_04_typical.py``)
+     - 00:14.621
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_sampling_plot_03_nucleus.py` (``../../examples/decoding/sampling/plot_03_nucleus.py``)
+     - 00:14.318
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_direct_plot_11_ipo.py` (``../../examples/alignment/direct/plot_11_ipo.py``)
+     - 00:14.090
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_fast_plot_12_medusa.py` (``../../examples/decoding/fast/plot_12_medusa.py``)
+     - 00:13.886
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_embeddings_plot_08_fasttext.py` (``../../examples/tokens/embeddings/plot_08_fasttext.py``)
+     - 00:13.657
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_adaptation_plot_11_lora.py` (``../../examples/efficiency/adaptation/plot_11_lora.py``)
+     - 00:13.439
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_efficiency_plot_11_multi_query.py` (``../../examples/attention/efficiency/plot_11_multi_query.py``)
+     - 00:13.390
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_fast_plot_14_edm.py` (``../../examples/diffusion/fast/plot_14_edm.py``)
+     - 00:12.908
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_memory_plot_16_lost_in_the_middle.py` (``../../examples/tools/memory/plot_16_lost_in_the_middle.py``)
+     - 00:12.815
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_fast_plot_10_speculative.py` (``../../examples/decoding/fast/plot_10_speculative.py``)
+     - 00:12.657
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_control_plot_13_contrastive.py` (``../../examples/decoding/control/plot_13_contrastive.py``)
+     - 00:12.474
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_fast_plot_11_blockwise_parallel.py` (``../../examples/decoding/fast/plot_11_blockwise_parallel.py``)
+     - 00:12.308
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_guidance_plot_13_cfg.py` (``../../examples/diffusion/guidance/plot_13_cfg.py``)
+     - 00:12.142
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_conditioning_plot_08_film.py` (``../../examples/multimodal/conditioning/plot_08_film.py``)
+     - 00:11.903
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_search_plot_08_length_penalty.py` (``../../examples/decoding/search/plot_08_length_penalty.py``)
+     - 00:11.872
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_embeddings_plot_06_glove.py` (``../../examples/tokens/embeddings/plot_06_glove.py``)
+     - 00:11.816
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_rlvr_plot_15_rlvr.py` (``../../examples/alignment/rlvr/plot_15_rlvr.py``)
+     - 00:11.730
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_direct_plot_13_kto.py` (``../../examples/alignment/direct/plot_13_kto.py``)
+     - 00:11.703
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_efficiency_plot_12_grouped_query.py` (``../../examples/attention/efficiency/plot_12_grouped_query.py``)
+     - 00:11.677
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_search_plot_09_diverse_beam.py` (``../../examples/decoding/search/plot_09_diverse_beam.py``)
+     - 00:11.647
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_captioning_plot_04_show_attend_tell.py` (``../../examples/multimodal/captioning/plot_04_show_attend_tell.py``)
+     - 00:11.536
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_02_wordpiece.py` (``../../examples/tokens/subwords/plot_02_wordpiece.py``)
+     - 00:11.517
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_optim_plot_16_muon.py` (``../../examples/pretraining/optim/plot_16_muon.py``)
+     - 00:11.325
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_optim_plot_11_mup.py` (``../../examples/pretraining/optim/plot_11_mup.py``)
+     - 00:11.250
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_rlvr_plot_14_grpo.py` (``../../examples/alignment/rlvr/plot_14_grpo.py``)
+     - 00:11.192
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_continuous_plot_11_iresnet.py` (``../../examples/flows/continuous/plot_11_iresnet.py``)
+     - 00:11.106
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_sampling_plot_06_ddpm.py` (``../../examples/diffusion/sampling/plot_06_ddpm.py``)
+     - 00:11.021
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_rlvr_plot_16_r1_zero.py` (``../../examples/alignment/rlvr/plot_16_r1_zero.py``)
+     - 00:11.017
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_dynamics_plot_09_wgan_gp.py` (``../../examples/adversarial/dynamics/plot_09_wgan_gp.py``)
+     - 00:10.730
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_05_sentencepiece.py` (``../../examples/tokens/subwords/plot_05_sentencepiece.py``)
+     - 00:10.527
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_quantization_plot_13_llm_int8.py` (``../../examples/efficiency/quantization/plot_13_llm_int8.py``)
+     - 00:10.520
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_conditioning_plot_09_vit.py` (``../../examples/multimodal/conditioning/plot_09_vit.py``)
+     - 00:10.486
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_efficiency_plot_14_longformer.py` (``../../examples/attention/efficiency/plot_14_longformer.py``)
+     - 00:10.329
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_schedules_plot_04_large_batch_warmup.py` (``../../examples/pretraining/schedules/plot_04_large_batch_warmup.py``)
+     - 00:10.306
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_variational_plot_04_planar_flows.py` (``../../examples/flows/variational/plot_04_planar_flows.py``)
+     - 00:10.273
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_04_unigram_lm.py` (``../../examples/tokens/subwords/plot_04_unigram_lm.py``)
+     - 00:10.262
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_dynamics_plot_14_spectral_norm.py` (``../../examples/adversarial/dynamics/plot_14_spectral_norm.py``)
+     - 00:10.074
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_variational_plot_12_beta_vae.py` (``../../examples/autoencoders/variational/plot_12_beta_vae.py``)
+     - 00:09.660
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_score_plot_05_ncsn.py` (``../../examples/diffusion/score/plot_05_ncsn.py``)
+     - 00:09.643
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_foundations_plot_08_glow.py` (``../../examples/flows/foundations/plot_08_glow.py``)
+     - 00:09.328
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_dynamics_plot_06_minibatch_discrimination.py` (``../../examples/adversarial/dynamics/plot_06_minibatch_discrimination.py``)
+     - 00:09.253
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_rlhf_plot_07_instructgpt.py` (``../../examples/alignment/rlhf/plot_07_instructgpt.py``)
+     - 00:09.129
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_behaviour_plot_06_flan.py` (``../../examples/alignment/behaviour/plot_06_flan.py``)
+     - 00:08.822
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_smoothing_plot_15_hierarchical_pitman_yor.py` (``../../examples/ngrams/smoothing/plot_15_hierarchical_pitman_yor.py``)
+     - 00:08.702
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_dense_plot_10_colbert.py` (``../../examples/tools/dense/plot_10_colbert.py``)
+     - 00:08.597
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_masked_plot_15_masked_autoencoder.py` (``../../examples/autoencoders/masked/plot_15_masked_autoencoder.py``)
+     - 00:08.332
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_generation_plot_06_pixelcnn.py` (``../../examples/multimodal/generation/plot_06_pixelcnn.py``)
+     - 00:08.221
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_rlhf_plot_09_overoptimization.py` (``../../examples/alignment/rlhf/plot_09_overoptimization.py``)
+     - 00:08.133
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_generation_plot_17_chameleon.py` (``../../examples/multimodal/generation/plot_17_chameleon.py``)
+     - 00:08.079
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_generation_plot_11_dalle.py` (``../../examples/multimodal/generation/plot_11_dalle.py``)
+     - 00:07.951
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_generation_plot_07_gan_cls.py` (``../../examples/multimodal/generation/plot_07_gan_cls.py``)
+     - 00:07.644
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_17_layer_norm.py` (``../../examples/neural/deep/plot_17_layer_norm.py``)
+     - 00:07.519
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_foundations_plot_05_realnvp.py` (``../../examples/flows/foundations/plot_05_realnvp.py``)
+     - 00:07.485
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_pruning_plot_10_lottery_ticket.py` (``../../examples/efficiency/pruning/plot_10_lottery_ticket.py``)
+     - 00:06.973
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_adaptation_plot_19_qlora.py` (``../../examples/efficiency/adaptation/plot_19_qlora.py``)
+     - 00:06.659
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_search_plot_04_pq.py` (``../../examples/tools/search/plot_04_pq.py``)
+     - 00:06.288
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_rlhf_plot_04_ppo.py` (``../../examples/alignment/rlhf/plot_04_ppo.py``)
+     - 00:05.949
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_embeddings_plot_05_analogies.py` (``../../examples/tokens/embeddings/plot_05_analogies.py``)
+     - 00:05.831
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_gated_rnns_plot_06_lstm.py` (``../../examples/recurrent/gated_rnns/plot_06_lstm.py``)
+     - 00:05.803
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_bridges_plot_14_blip2.py` (``../../examples/multimodal/bridges/plot_14_blip2.py``)
+     - 00:05.692
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_alignment_plot_16_siglip.py` (``../../examples/multimodal/alignment/plot_16_siglip.py``)
+     - 00:05.687
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_embeddings_plot_04_word2vec.py` (``../../examples/tokens/embeddings/plot_04_word2vec.py``)
+     - 00:05.570
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_precision_plot_03_mixed_precision.py` (``../../examples/pretraining/precision/plot_03_mixed_precision.py``)
+     - 00:05.428
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_direct_plot_10_dpo.py` (``../../examples/alignment/direct/plot_10_dpo.py``)
+     - 00:05.401
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_embeddings_plot_07_debiasing.py` (``../../examples/tokens/embeddings/plot_07_debiasing.py``)
+     - 00:05.388
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_dynamics_plot_10_ttur.py` (``../../examples/adversarial/dynamics/plot_10_ttur.py``)
+     - 00:05.288
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_bridges_plot_15_llava.py` (``../../examples/multimodal/bridges/plot_15_llava.py``)
+     - 00:05.205
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_15_batch_norm.py` (``../../examples/neural/deep/plot_15_batch_norm.py``)
+     - 00:05.134
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_agents_plot_13_toolformer.py` (``../../examples/tools/agents/plot_13_toolformer.py``)
+     - 00:04.997
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_sampling_plot_07_ddim.py` (``../../examples/diffusion/sampling/plot_07_ddim.py``)
+     - 00:04.828
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_smoothing_plot_16_stupid_backoff.py` (``../../examples/ngrams/smoothing/plot_16_stupid_backoff.py``)
+     - 00:04.805
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_search_plot_06_hnsw.py` (``../../examples/tools/search/plot_06_hnsw.py``)
+     - 00:04.774
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_bridges_plot_13_flamingo.py` (``../../examples/multimodal/bridges/plot_13_flamingo.py``)
+     - 00:04.755
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_memory_plot_05_memnn.py` (``../../examples/tools/memory/plot_05_memnn.py``)
+     - 00:04.724
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_rlhf_plot_02_reinforce.py` (``../../examples/alignment/rlhf/plot_02_reinforce.py``)
+     - 00:04.570
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_16_resnet.py` (``../../examples/neural/deep/plot_16_resnet.py``)
+     - 00:04.501
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_01_gage_compression.py` (``../../examples/tokens/subwords/plot_01_gage_compression.py``)
+     - 00:04.478
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_compute_plot_09_chinchilla.py` (``../../examples/scaling/compute/plot_09_chinchilla.py``)
+     - 00:04.294
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_dynamics_plot_15_r1_dirac_gan.py` (``../../examples/adversarial/dynamics/plot_15_r1_dirac_gan.py``)
+     - 00:04.227
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_pretraining_schedules_plot_02_sgdr.py` (``../../examples/pretraining/schedules/plot_02_sgdr.py``)
+     - 00:04.185
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_sampling_plot_08_score_sde.py` (``../../examples/diffusion/sampling/plot_08_score_sde.py``)
+     - 00:04.162
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_captioning_plot_03_show_and_tell.py` (``../../examples/multimodal/captioning/plot_03_show_and_tell.py``)
+     - 00:03.990
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_behaviour_plot_08_constitutional.py` (``../../examples/alignment/behaviour/plot_08_constitutional.py``)
+     - 00:03.972
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_gated_rnns_plot_09_seq2seq.py` (``../../examples/recurrent/gated_rnns/plot_09_seq2seq.py``)
+     - 00:03.927
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_pruning_plot_03_optimal_brain_surgeon.py` (``../../examples/efficiency/pruning/plot_03_optimal_brain_surgeon.py``)
+     - 00:03.814
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_control_plot_16_grammar.py` (``../../examples/decoding/control/plot_16_grammar.py``)
+     - 00:03.736
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_score_plot_01_anderson.py` (``../../examples/diffusion/score/plot_01_anderson.py``)
+     - 00:03.725
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_autoregressive_plot_06_iaf.py` (``../../examples/flows/autoregressive/plot_06_iaf.py``)
+     - 00:03.704
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_matching_plot_14_flow_matching.py` (``../../examples/flows/matching/plot_14_flow_matching.py``)
+     - 00:03.700
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_search_plot_03_lsh.py` (``../../examples/tools/search/plot_03_lsh.py``)
+     - 00:03.581
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_03_sennrich_bpe.py` (``../../examples/tokens/subwords/plot_03_sennrich_bpe.py``)
+     - 00:03.557
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_theory_plot_01_seung_sompolinsky_tishby.py` (``../../examples/scaling/theory/plot_01_seung_sompolinsky_tishby.py``)
+     - 00:03.471
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_12_relu.py` (``../../examples/neural/deep/plot_12_relu.py``)
+     - 00:03.467
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_variational_plot_10_importance_weighted_autoencoder.py` (``../../examples/autoencoders/variational/plot_10_importance_weighted_autoencoder.py``)
+     - 00:03.464
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_pruning_plot_16_sparsegpt.py` (``../../examples/efficiency/pruning/plot_16_sparsegpt.py``)
+     - 00:03.405
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_search_plot_02_bm25.py` (``../../examples/tools/search/plot_02_bm25.py``)
+     - 00:03.316
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_gated_rnns_plot_08_gru.py` (``../../examples/recurrent/gated_rnns/plot_08_gru.py``)
+     - 00:03.272
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_images_plot_16_dit.py` (``../../examples/diffusion/images/plot_16_dit.py``)
+     - 00:03.176
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_06_byte_level_bpe.py` (``../../examples/tokens/subwords/plot_06_byte_level_bpe.py``)
+     - 00:03.159
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_variational_plot_09_variational_autoencoder.py` (``../../examples/autoencoders/variational/plot_09_variational_autoencoder.py``)
+     - 00:03.149
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_foundations_plot_02_nice.py` (``../../examples/flows/foundations/plot_02_nice.py``)
+     - 00:03.047
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_classes_plot_14_bengio_nplm.py` (``../../examples/ngrams/classes/plot_14_bengio_nplm.py``)
+     - 00:02.968
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_simple_rnns_plot_05_vanishing_gradients.py` (``../../examples/recurrent/simple_rnns/plot_05_vanishing_gradients.py``)
+     - 00:02.960
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_quantization_plot_20_awq.py` (``../../examples/efficiency/quantization/plot_20_awq.py``)
+     - 00:02.955
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_matching_plot_15_rectified_flow.py` (``../../examples/flows/matching/plot_15_rectified_flow.py``)
+     - 00:02.937
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_13_dropout.py` (``../../examples/neural/deep/plot_13_dropout.py``)
+     - 00:02.926
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_19_adamw.py` (``../../examples/neural/deep/plot_19_adamw.py``)
+     - 00:02.921
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_matching_plot_16_stochastic_interpolants.py` (``../../examples/flows/matching/plot_16_stochastic_interpolants.py``)
+     - 00:02.913
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_audio_plot_05_wavenet.py` (``../../examples/multimodal/audio/plot_05_wavenet.py``)
+     - 00:02.794
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_score_plot_03_vincent.py` (``../../examples/diffusion/score/plot_03_vincent.py``)
+     - 00:02.761
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_distillation_plot_05_knowledge_distillation.py` (``../../examples/efficiency/distillation/plot_05_knowledge_distillation.py``)
+     - 00:02.606
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_likelihood_plot_15_min_k_prob.py` (``../../examples/evaluation/likelihood/plot_15_min_k_prob.py``)
+     - 00:02.583
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_11_xavier_init.py` (``../../examples/neural/deep/plot_11_xavier_init.py``)
+     - 00:02.580
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_foundations_plot_02_gan.py` (``../../examples/adversarial/foundations/plot_02_gan.py``)
+     - 00:02.518
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_simple_rnns_plot_03_bptt.py` (``../../examples/recurrent/simple_rnns/plot_03_bptt.py``)
+     - 00:02.462
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_compute_plot_14_sardana_frankle.py` (``../../examples/scaling/compute/plot_14_sardana_frankle.py``)
+     - 00:02.394
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_verification_plot_07_self_consistency.py` (``../../examples/reasoning/verification/plot_07_self_consistency.py``)
+     - 00:02.363
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_quantization_plot_15_gptq.py` (``../../examples/efficiency/quantization/plot_15_gptq.py``)
+     - 00:02.319
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_discrete_plot_14_vq_vae_2_prior.py` (``../../examples/autoencoders/discrete/plot_14_vq_vae_2_prior.py``)
+     - 00:02.307
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_distillation_plot_04_munge.py` (``../../examples/efficiency/distillation/plot_04_munge.py``)
+     - 00:02.251
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_classes_plot_11_brown_clusters.py` (``../../examples/ngrams/classes/plot_11_brown_clusters.py``)
+     - 00:02.248
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_pruning_plot_01_optimal_brain_damage.py` (``../../examples/efficiency/pruning/plot_01_optimal_brain_damage.py``)
+     - 00:02.245
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_compute_plot_15_porian.py` (``../../examples/scaling/compute/plot_15_porian.py``)
+     - 00:02.224
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_quantization_plot_08_integer_quantization.py` (``../../examples/efficiency/quantization/plot_08_integer_quantization.py``)
+     - 00:02.137
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_attribution_plot_08_attention_explanation.py` (``../../examples/interpretability/attribution/plot_08_attention_explanation.py``)
+     - 00:02.022
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_simple_rnns_plot_07_rnnlm.py` (``../../examples/recurrent/simple_rnns/plot_07_rnnlm.py``)
+     - 00:01.987
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_verification_plot_12_process_reward.py` (``../../examples/reasoning/verification/plot_12_process_reward.py``)
+     - 00:01.941
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_dynamics_plot_07_unrolled_gan.py` (``../../examples/adversarial/dynamics/plot_07_unrolled_gan.py``)
+     - 00:01.885
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_14_adam.py` (``../../examples/neural/deep/plot_14_adam.py``)
+     - 00:01.740
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_autoregressive_plot_07_maf.py` (``../../examples/flows/autoregressive/plot_07_maf.py``)
+     - 00:01.733
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_alignment_plot_10_clip.py` (``../../examples/multimodal/alignment/plot_10_clip.py``)
+     - 00:01.650
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_pruning_plot_06_deep_compression.py` (``../../examples/efficiency/pruning/plot_06_deep_compression.py``)
+     - 00:01.622
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_score_plot_02_hyvarinen.py` (``../../examples/diffusion/score/plot_02_hyvarinen.py``)
+     - 00:01.603
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_09_glitch_tokens.py` (``../../examples/tokens/subwords/plot_09_glitch_tokens.py``)
+     - 00:01.597
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_verification_plot_04_verifiers.py` (``../../examples/reasoning/verification/plot_04_verifiers.py``)
+     - 00:01.575
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_text_plot_18_llada.py` (``../../examples/diffusion/text/plot_18_llada.py``)
+     - 00:01.476
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_serving_plot_17_h2o.py` (``../../examples/efficiency/serving/plot_17_h2o.py``)
+     - 00:01.457
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_foundations_plot_01_predictability_minimization.py` (``../../examples/adversarial/foundations/plot_01_predictability_minimization.py``)
+     - 00:01.457
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_likelihood_plot_11_multiple_choice.py` (``../../examples/evaluation/likelihood/plot_11_multiple_choice.py``)
+     - 00:01.367
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_prompting_plot_08_least_to_most.py` (``../../examples/reasoning/prompting/plot_08_least_to_most.py``)
+     - 00:01.350
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_simple_rnns_plot_02_elman.py` (``../../examples/recurrent/simple_rnns/plot_02_elman.py``)
+     - 00:01.316
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_10_vanishing_gradients.py` (``../../examples/neural/deep/plot_10_vanishing_gradients.py``)
+     - 00:01.277
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_theory_plot_02_cortes.py` (``../../examples/scaling/theory/plot_02_cortes.py``)
+     - 00:01.219
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_embeddings_plot_03_collobert_weston.py` (``../../examples/tokens/embeddings/plot_03_collobert_weston.py``)
+     - 00:01.203
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_smoothing_plot_08_katz_backoff.py` (``../../examples/ngrams/smoothing/plot_08_katz_backoff.py``)
+     - 00:01.193
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_sampling_plot_04_sohl_dickstein.py` (``../../examples/diffusion/sampling/plot_04_sohl_dickstein.py``)
+     - 00:01.192
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_likelihood_plot_02_perplexity.py` (``../../examples/evaluation/likelihood/plot_02_perplexity.py``)
+     - 00:01.190
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_smoothing_plot_07_jelinek_mercer.py` (``../../examples/ngrams/smoothing/plot_07_jelinek_mercer.py``)
+     - 00:01.175
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_07_bpe_dropout.py` (``../../examples/tokens/subwords/plot_07_bpe_dropout.py``)
+     - 00:01.143
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_images_plot_12_ldm.py` (``../../examples/diffusion/images/plot_12_ldm.py``)
+     - 00:01.128
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_features_plot_17_saes.py` (``../../examples/interpretability/features/plot_17_saes.py``)
+     - 00:01.105
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_search_plot_01_uct.py` (``../../examples/reasoning/search/plot_01_uct.py``)
+     - 00:01.103
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_matching_plot_18_logit_normal.py` (``../../examples/flows/matching/plot_18_logit_normal.py``)
+     - 00:01.098
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_theory_plot_04_double_descent.py` (``../../examples/scaling/theory/plot_04_double_descent.py``)
+     - 00:01.090
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_dynamics_plot_08_wgan.py` (``../../examples/adversarial/dynamics/plot_08_wgan.py``)
+     - 00:01.015
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_experts_plot_07_noisy_top_k.py` (``../../examples/efficiency/experts/plot_07_noisy_top_k.py``)
+     - 00:01.009
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_08_universal_approximation.py` (``../../examples/neural/foundations/plot_08_universal_approximation.py``)
+     - 00:00.991
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_deterministic_plot_08_denoising_autoencoder.py` (``../../examples/autoencoders/deterministic/plot_08_denoising_autoencoder.py``)
+     - 00:00.986
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_training_plot_15_coconut.py` (``../../examples/reasoning/training/plot_15_coconut.py``)
+     - 00:00.980
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_theory_plot_06_manifold.py` (``../../examples/scaling/theory/plot_06_manifold.py``)
+     - 00:00.972
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_smoothing_plot_12_kneser_ney.py` (``../../examples/ngrams/smoothing/plot_12_kneser_ney.py``)
+     - 00:00.957
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_foundations_plot_03_scaled_dot_product.py` (``../../examples/attention/foundations/plot_03_scaled_dot_product.py``)
+     - 00:00.949
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_embeddings_plot_02_lsa.py` (``../../examples/tokens/embeddings/plot_02_lsa.py``)
+     - 00:00.944
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_sampling_plot_01_gumbel_max.py` (``../../examples/decoding/sampling/plot_01_gumbel_max.py``)
+     - 00:00.937
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_features_plot_19_attribution_graphs.py` (``../../examples/interpretability/features/plot_19_attribution_graphs.py``)
+     - 00:00.934
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_search_plot_01_tfidf.py` (``../../examples/tools/search/plot_01_tfidf.py``)
+     - 00:00.907
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_smoothing_plot_05_good_turing.py` (``../../examples/ngrams/smoothing/plot_05_good_turing.py``)
+     - 00:00.886
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_09_convolution.py` (``../../examples/neural/foundations/plot_09_convolution.py``)
+     - 00:00.869
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_search_plot_11_tree_of_thoughts.py` (``../../examples/reasoning/search/plot_11_tree_of_thoughts.py``)
+     - 00:00.865
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_circuits_plot_14_ioi_patching.py` (``../../examples/interpretability/circuits/plot_14_ioi_patching.py``)
+     - 00:00.862
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_10_blt_patches.py` (``../../examples/tokens/subwords/plot_10_blt_patches.py``)
+     - 00:00.854
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_smoothing_plot_13_chen_goodman.py` (``../../examples/ngrams/smoothing/plot_13_chen_goodman.py``)
+     - 00:00.850
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_discrete_plot_13_vq_vae.py` (``../../examples/autoencoders/discrete/plot_13_vq_vae.py``)
+     - 00:00.835
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_energy_plot_06_contrastive_divergence.py` (``../../examples/autoencoders/energy/plot_06_contrastive_divergence.py``)
+     - 00:00.834
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_suffix_arrays_plot_17_infinigram.py` (``../../examples/ngrams/suffix_arrays/plot_17_infinigram.py``)
+     - 00:00.832
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_prompting_plot_02_few_shot.py` (``../../examples/reasoning/prompting/plot_02_few_shot.py``)
+     - 00:00.808
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_experts_plot_12_switch.py` (``../../examples/efficiency/experts/plot_12_switch.py``)
+     - 00:00.802
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_deterministic_plot_04_kramer_nonlinear_pca.py` (``../../examples/autoencoders/deterministic/plot_04_kramer_nonlinear_pca.py``)
+     - 00:00.796
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_representations_plot_09_logit_lens.py` (``../../examples/interpretability/representations/plot_09_logit_lens.py``)
+     - 00:00.764
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_foundations_plot_05_f_gan.py` (``../../examples/adversarial/foundations/plot_05_f_gan.py``)
+     - 00:00.763
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_08_byt5_bytes.py` (``../../examples/tokens/subwords/plot_08_byt5_bytes.py``)
+     - 00:00.724
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_circuits_plot_12_causal_tracing_rome.py` (``../../examples/interpretability/circuits/plot_12_causal_tracing_rome.py``)
+     - 00:00.707
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_dense_plot_08_dpr.py` (``../../examples/tools/dense/plot_08_dpr.py``)
+     - 00:00.707
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_representations_plot_07_tcav.py` (``../../examples/interpretability/representations/plot_07_tcav.py``)
+     - 00:00.673
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_control_plot_14_cfg.py` (``../../examples/decoding/control/plot_14_cfg.py``)
+     - 00:00.666
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_adversarial_images_plot_17_truncation.py` (``../../examples/adversarial/images/plot_17_truncation.py``)
+     - 00:00.646
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_text_plot_11_d3pm.py` (``../../examples/diffusion/text/plot_11_d3pm.py``)
+     - 00:00.643
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_suffix_arrays_plot_10_suffix_arrays.py` (``../../examples/ngrams/suffix_arrays/plot_10_suffix_arrays.py``)
+     - 00:00.616
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_prompting_plot_16_budget_forcing.py` (``../../examples/reasoning/prompting/plot_16_budget_forcing.py``)
+     - 00:00.603
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_07_backprop_encoder.py` (``../../examples/neural/foundations/plot_07_backprop_encoder.py``)
+     - 00:00.602
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_sampling_plot_09_improved.py` (``../../examples/diffusion/sampling/plot_09_improved.py``)
+     - 00:00.593
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_streaming_plot_17_attention_sinks.py` (``../../examples/attention/streaming/plot_17_attention_sinks.py``)
+     - 00:00.588
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_text_plot_19_cola.py` (``../../examples/diffusion/text/plot_19_cola.py``)
+     - 00:00.572
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_embeddings_plot_01_distributional.py` (``../../examples/tokens/embeddings/plot_01_distributional.py``)
+     - 00:00.526
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_flows_autoregressive_plot_03_made.py` (``../../examples/flows/autoregressive/plot_03_made.py``)
+     - 00:00.496
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_deterministic_plot_03_linear_autoencoder_pca.py` (``../../examples/autoencoders/deterministic/plot_03_linear_autoencoder_pca.py``)
+     - 00:00.488
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_energy_plot_02_harmonium.py` (``../../examples/autoencoders/energy/plot_02_harmonium.py``)
+     - 00:00.484
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_prompting_plot_05_chain_of_thought.py` (``../../examples/reasoning/prompting/plot_05_chain_of_thought.py``)
+     - 00:00.481
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_linear_memories_plot_19_titans.py` (``../../examples/recurrent/linear_memories/plot_19_titans.py``)
+     - 00:00.473
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_representations_plot_04_linear_probes.py` (``../../examples/interpretability/representations/plot_04_linear_probes.py``)
+     - 00:00.471
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_energy_plot_05_helmholtz_wake_sleep.py` (``../../examples/autoencoders/energy/plot_05_helmholtz_wake_sleep.py``)
+     - 00:00.471
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_information_plot_04_shannon_entropy.py` (``../../examples/ngrams/information/plot_04_shannon_entropy.py``)
+     - 00:00.468
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_alignment_plot_02_devise.py` (``../../examples/multimodal/alignment/plot_02_devise.py``)
+     - 00:00.450
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_features_plot_13_superposition.py` (``../../examples/interpretability/features/plot_13_superposition.py``)
+     - 00:00.450
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_circuits_plot_16_grokking.py` (``../../examples/interpretability/circuits/plot_16_grokking.py``)
+     - 00:00.442
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_diffusion_guidance_plot_10_classifier_guidance.py` (``../../examples/diffusion/guidance/plot_10_classifier_guidance.py``)
+     - 00:00.432
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_memory_plot_17_generative_agents.py` (``../../examples/tools/memory/plot_17_generative_agents.py``)
+     - 00:00.401
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_comparisons_plot_16_chatbot_arena.py` (``../../examples/evaluation/comparisons/plot_16_chatbot_arena.py``)
+     - 00:00.400
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_likelihood_plot_07_calibration.py` (``../../examples/evaluation/likelihood/plot_07_calibration.py``)
+     - 00:00.398
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_information_plot_03_zipf_law.py` (``../../examples/ngrams/information/plot_03_zipf_law.py``)
+     - 00:00.397
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_laws_plot_05_kaplan.py` (``../../examples/scaling/laws/plot_05_kaplan.py``)
+     - 00:00.396
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_energy_plot_01_boltzmann_encoder.py` (``../../examples/autoencoders/energy/plot_01_boltzmann_encoder.py``)
+     - 00:00.390
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_phenomena_plot_10_grokking.py` (``../../examples/scaling/phenomena/plot_10_grokking.py``)
+     - 00:00.388
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_experts_plot_02_jacobs_moe.py` (``../../examples/efficiency/experts/plot_02_jacobs_moe.py``)
+     - 00:00.382
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_03_adaline_lms.py` (``../../examples/neural/foundations/plot_03_adaline_lms.py``)
+     - 00:00.381
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_phenomena_plot_16_snell.py` (``../../examples/scaling/phenomena/plot_16_snell.py``)
+     - 00:00.372
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_18_checkpointing.py` (``../../examples/neural/deep/plot_18_checkpointing.py``)
+     - 00:00.361
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_prompting_plot_06_zero_shot_cot.py` (``../../examples/reasoning/prompting/plot_06_zero_shot_cot.py``)
+     - 00:00.360
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_linear_memories_plot_12_delta_rule.py` (``../../examples/recurrent/linear_memories/plot_12_delta_rule.py``)
+     - 00:00.354
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_circuits_plot_11_induction_heads.py` (``../../examples/interpretability/circuits/plot_11_induction_heads.py``)
+     - 00:00.353
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_information_plot_02_shannon_approximations.py` (``../../examples/ngrams/information/plot_02_shannon_approximations.py``)
+     - 00:00.348
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_linear_memories_plot_20_efla.py` (``../../examples/recurrent/linear_memories/plot_20_efla.py``)
+     - 00:00.346
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_linear_memories_plot_10_linear_attention.py` (``../../examples/recurrent/linear_memories/plot_10_linear_attention.py``)
+     - 00:00.346
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_05_xor.py` (``../../examples/neural/foundations/plot_05_xor.py``)
+     - 00:00.337
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_representations_plot_18_steering_vectors.py` (``../../examples/interpretability/representations/plot_18_steering_vectors.py``)
+     - 00:00.333
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_information_plot_06_perplexity.py` (``../../examples/ngrams/information/plot_06_perplexity.py``)
+     - 00:00.330
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_classes_plot_09_church_hanks.py` (``../../examples/ngrams/classes/plot_09_church_hanks.py``)
+     - 00:00.328
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_analysis_plot_13_unfaithful_cot.py` (``../../examples/reasoning/analysis/plot_13_unfaithful_cot.py``)
+     - 00:00.324
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_attention_plot_14_flash_attention.py` (``../../examples/efficiency/attention/plot_14_flash_attention.py``)
+     - 00:00.318
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_laws_plot_03_hestness.py` (``../../examples/scaling/laws/plot_03_hestness.py``)
+     - 00:00.313
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_generative_plot_09_prd.py` (``../../examples/evaluation/generative/plot_09_prd.py``)
+     - 00:00.312
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_audio_plot_12_soundstream.py` (``../../examples/multimodal/audio/plot_12_soundstream.py``)
+     - 00:00.305
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_laws_plot_08_hernandez.py` (``../../examples/scaling/laws/plot_08_hernandez.py``)
+     - 00:00.303
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_circuits_plot_10_circuits_framework.py` (``../../examples/interpretability/circuits/plot_10_circuits_framework.py``)
+     - 00:00.292
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_serving_plot_18_paged_attention.py` (``../../examples/efficiency/serving/plot_18_paged_attention.py``)
+     - 00:00.291
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_compute_plot_13_muennighoff.py` (``../../examples/scaling/compute/plot_13_muennighoff.py``)
+     - 00:00.290
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_multimodal_alignment_plot_01_barnard.py` (``../../examples/multimodal/alignment/plot_01_barnard.py``)
+     - 00:00.289
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_comparisons_plot_17_tiny_benchmarks.py` (``../../examples/evaluation/comparisons/plot_17_tiny_benchmarks.py``)
+     - 00:00.280
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_generative_plot_13_mauve.py` (``../../examples/evaluation/generative/plot_13_mauve.py``)
+     - 00:00.279
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_phenomena_plot_12_schaeffer.py` (``../../examples/scaling/phenomena/plot_12_schaeffer.py``)
+     - 00:00.277
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_04_forward_mode.py` (``../../examples/neural/foundations/plot_04_forward_mode.py``)
+     - 00:00.265
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_linear_memories_plot_15_retnet.py` (``../../examples/recurrent/linear_memories/plot_15_retnet.py``)
+     - 00:00.264
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_02_perceptron.py` (``../../examples/neural/foundations/plot_02_perceptron.py``)
+     - 00:00.262
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_attribution_plot_01_saliency.py` (``../../examples/interpretability/attribution/plot_01_saliency.py``)
+     - 00:00.237
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_attribution_plot_05_integrated_gradients.py` (``../../examples/interpretability/attribution/plot_05_integrated_gradients.py``)
+     - 00:00.231
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_laws_plot_07_henighan.py` (``../../examples/scaling/laws/plot_07_henighan.py``)
+     - 00:00.230
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_analysis_plot_10_icl_regression.py` (``../../examples/reasoning/analysis/plot_10_icl_regression.py``)
+     - 00:00.228
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_comparisons_plot_03_elo.py` (``../../examples/evaluation/comparisons/plot_03_elo.py``)
+     - 00:00.226
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_generative_plot_08_fid.py` (``../../examples/evaluation/generative/plot_08_fid.py``)
+     - 00:00.224
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_reasoning_analysis_plot_14_parity_expressivity.py` (``../../examples/reasoning/analysis/plot_14_parity_expressivity.py``)
+     - 00:00.216
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_06_reverse_mode.py` (``../../examples/neural/foundations/plot_06_reverse_mode.py``)
+     - 00:00.214
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_linear_memories_plot_18_deltanet.py` (``../../examples/recurrent/linear_memories/plot_18_deltanet.py``)
+     - 00:00.203
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_state_spaces_plot_17_mamba2.py` (``../../examples/recurrent/state_spaces/plot_17_mamba2.py``)
+     - 00:00.201
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_behaviour_plot_12_sycophancy.py` (``../../examples/alignment/behaviour/plot_12_sycophancy.py``)
+     - 00:00.196
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_linear_memories_plot_14_rwkv.py` (``../../examples/recurrent/linear_memories/plot_14_rwkv.py``)
+     - 00:00.192
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_state_spaces_plot_13_s4.py` (``../../examples/recurrent/state_spaces/plot_13_s4.py``)
+     - 00:00.190
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_01_threshold_logic.py` (``../../examples/neural/foundations/plot_01_threshold_logic.py``)
+     - 00:00.187
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_attribution_plot_02_occlusion_deconvnet.py` (``../../examples/interpretability/attribution/plot_02_occlusion_deconvnet.py``)
+     - 00:00.178
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_preferences_plot_01_bradley_terry.py` (``../../examples/alignment/preferences/plot_01_bradley_terry.py``)
+     - 00:00.176
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_memories_plot_04_fast_weights.py` (``../../examples/recurrent/memories/plot_04_fast_weights.py``)
+     - 00:00.169
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_memories_plot_11_modern_hopfield.py` (``../../examples/recurrent/memories/plot_11_modern_hopfield.py``)
+     - 00:00.168
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_generative_plot_06_inception_score.py` (``../../examples/evaluation/generative/plot_06_inception_score.py``)
+     - 00:00.158
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_agents_plot_15_debate.py` (``../../examples/tools/agents/plot_15_debate.py``)
+     - 00:00.157
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_agents_plot_14_reflexion.py` (``../../examples/tools/agents/plot_14_reflexion.py``)
+     - 00:00.149
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_autoencoders_energy_plot_07_deep_belief_net.py` (``../../examples/autoencoders/energy/plot_07_deep_belief_net.py``)
+     - 00:00.147
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_attribution_plot_03_lime.py` (``../../examples/interpretability/attribution/plot_03_lime.py``)
+     - 00:00.146
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_attribution_plot_06_shap.py` (``../../examples/interpretability/attribution/plot_06_shap.py``)
+     - 00:00.142
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_comparisons_plot_12_pass_at_k.py` (``../../examples/evaluation/comparisons/plot_12_pass_at_k.py``)
+     - 00:00.125
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_scaling_phenomena_plot_11_wei.py` (``../../examples/scaling/phenomena/plot_11_wei.py``)
+     - 00:00.121
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_text_metrics_plot_01_levenshtein_wer.py` (``../../examples/evaluation/text_metrics/plot_01_levenshtein_wer.py``)
+     - 00:00.106
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_efficiency_attention_plot_09_online_softmax.py` (``../../examples/efficiency/attention/plot_09_online_softmax.py``)
+     - 00:00.105
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tools_agents_plot_12_react.py` (``../../examples/tools/agents/plot_12_react.py``)
+     - 00:00.103
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_ngrams_information_plot_01_markov_chains.py` (``../../examples/ngrams/information/plot_01_markov_chains.py``)
+     - 00:00.096
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_decoding_search_plot_06_viterbi.py` (``../../examples/decoding/search/plot_06_viterbi.py``)
+     - 00:00.092
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_comparisons_plot_14_llm_judge.py` (``../../examples/evaluation/comparisons/plot_14_llm_judge.py``)
+     - 00:00.089
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_memories_plot_01_hopfield.py` (``../../examples/recurrent/memories/plot_01_hopfield.py``)
+     - 00:00.086
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_text_metrics_plot_05_rouge.py` (``../../examples/evaluation/text_metrics/plot_05_rouge.py``)
+     - 00:00.084
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_text_metrics_plot_10_bertscore.py` (``../../examples/evaluation/text_metrics/plot_10_bertscore.py``)
+     - 00:00.082
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_recurrent_state_spaces_plot_16_mamba.py` (``../../examples/recurrent/state_spaces/plot_16_mamba.py``)
+     - 00:00.071
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_evaluation_text_metrics_plot_04_bleu.py` (``../../examples/evaluation/text_metrics/plot_04_bleu.py``)
+     - 00:00.055
+     - 0.0

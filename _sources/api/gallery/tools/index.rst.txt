@@ -1,0 +1,473 @@
+:orphan:
+
+generativeaikit.tools
+=====================
+
+Gallery examples for :mod:`generativeaikit.tools`, one per breakthrough on
+:doc:`/history/tools_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Agents and tools
+----------------
+
+Scripted agents with simulated tools only: a toy company database for ReAct, a
+calculator that a TinyGPT learns to call (Toolformer), gridworld mazes for Reflexion
+and multiple-choice questions for multi-agent debate. Model output is parsed, never
+executed.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Yao et al. interleaved free-text thoughts with tool calls and observations,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/agents/images/thumb/sphx_glr_plot_12_react_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/agents/plot_12_react`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ReAct: reasoning and acting (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Schick et al. let a model propose API calls in its own training text, executed them, and kept a call only if its result made the following tokens easier to predict:">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/agents/images/thumb/sphx_glr_plot_13_toolformer_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/agents/plot_13_toolformer`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Toolformer: a model that teaches itself to call tools (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Shinn et al. let an agent that failed a task write a short reflection on why, and prepend the last few reflections to its next attempt. No weights change; the memory is text,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/agents/images/thumb/sphx_glr_plot_14_reflexion_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/agents/plot_14_reflexion`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reflexion: verbal reinforcement (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Du et al. had several model instances answer, read each other&#x27;s answers, and revise over a few rounds. Accuracy rose with rounds, beyond a single model&#x27;s majority vote. A simple model of why: each agent can check an answer with probability v, and adopts a verified one,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/agents/images/thumb/sphx_glr_plot_15_debate_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/agents/plot_15_debate`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multi-agent debate (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Retrieval-augmented language models
+-----------------------------------
+
+A TinyGPT next to a datastore of Shakespeare: kNN-LM mixes in the next tokens of its
+nearest contexts, RAG conditions on retrieved chunks and marginalises over them, and
+RETRO reads neighbours through chunked cross-attention. Each is scored by perplexity on
+``shakespeare('val')``.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Khandelwal et al. kept a trained language model frozen and stored, for every position of a text, the pair (hidden state, next token). At test time the hidden state looks up its k nearest keys, and their next tokens form a second distribution,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/augmented/images/thumb/sphx_glr_plot_07_knn_lm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/augmented/plot_07_knn_lm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">kNN-LM: nearest neighbours for the next token (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lewis et al. retrieved K passages z for an input x and let a generator condition on each one, marginalising the retriever out either once per sequence or at every token,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/augmented/images/thumb/sphx_glr_plot_09_rag_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/augmented/plot_09_rag`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">RAG: retrieval-augmented generation (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Borgeaud et al. split the input into chunks of m tokens, retrieved neighbours (chunk plus continuation) for each, and let the decoder cross-attend to the neighbours of the previous chunk only, which keeps it causal:">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/augmented/images/thumb/sphx_glr_plot_11_retro_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/augmented/plot_11_retro`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">RETRO: chunked cross-attention over neighbours (2021)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Dense retrieval
+---------------
+
+Retrievers trained on query-passage pairs instead of matching words: DPR's dual encoder
+and ColBERT's late interaction, on synthetic queries whose words are swapped for
+synonyms the passages never contain.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Karpukhin et al. replaced BM25 in open-domain question answering with two encoders, E_Q and E_P, scored by an inner product and trained so each question beats the other passages in its batch,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/dense/images/thumb/sphx_glr_plot_08_dpr_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/dense/plot_08_dpr`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dense passage retrieval (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Khattab and Zaharia kept one vector per token instead of pooling a passage into one. The score sums, over query tokens, the best match among the passage&#x27;s tokens,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/dense/images/thumb/sphx_glr_plot_10_colbert_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/dense/plot_10_colbert`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ColBERT: late interaction (2020)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Memory
+------
+
+Models that read from a store instead of their weights: end-to-end memory networks on
+bAbI-style stories, where in a context a transformer finds what it needs, and the
+memory stream of generative agents.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Weston, Chopra and Bordes gave a model an explicit memory of sentences to read from; Sukhbaatar et al. made the read a soft attention so it trains end to end. With memory vectors m_i, output vectors c_i and a question state u^1, each hop k computes">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/memory/images/thumb/sphx_glr_plot_05_memnn_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/memory/plot_05_memnn`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Memory networks (2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Liu et al. moved the one relevant document through a long prompt and found that language models used it best at the start or end of the context and worst in the middle: a U-shaped curve. Here a tiny transformer does associative recall,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/memory/images/thumb/sphx_glr_plot_16_lost_in_the_middle_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/memory/plot_16_lost_in_the_middle`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Lost in the middle (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Park et al. built a town of agents, each an LLM reading from a memory stream of observations. What an agent recalls for a situation is ranked by">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/memory/images/thumb/sphx_glr_plot_17_generative_agents_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/memory/plot_17_generative_agents`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Generative agents (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Sparse and approximate search
+-----------------------------
+
+Ranking Shakespeare passages for a query: term weighting from coordination matching to
+TF-IDF and BM25, then approximate nearest-neighbour indexes (LSH, product quantization,
+HNSW) scored by recall@10 against brute-force search.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Spärck Jones argued that a query word should count for less the more documents contain it. With N documents of which n_t contain term t, the weight is">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/search/images/thumb/sphx_glr_plot_01_tfidf_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/search/plot_01_tfidf`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inverse document frequency and TF-IDF (1972)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Robertson and Walker&#x27;s Okapi BM25 came out of the probabilistic relevance model. It saturates term frequency and normalises by document length,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/search/images/thumb/sphx_glr_plot_02_bm25_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/search/plot_02_bm25`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">BM25 (1994)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Indyk and Motwani made sublinear near-neighbour search possible with hash functions that collide more often for close points. Charikar&#x27;s random hyperplanes give one for the angle \theta between two vectors: a bit is the side of a random hyperplane, and">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/search/images/thumb/sphx_glr_plot_03_lsh_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/search/plot_03_lsh`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Locality-sensitive hashing (1998)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jégou, Douze and Schmid compressed vectors to a few bytes for search in memory. Split a vector into m sub-vectors, run k-means with k^ centroids in each block, and store the centroid indices: m \log_2 k^ bits. A query&#x27;s distance to a stored vector is a sum of table look-ups,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/search/images/thumb/sphx_glr_plot_04_pq_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/search/plot_04_pq`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Product quantization (2011)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Malkov and Yashunin&#x27;s HNSW is a proximity graph with skip-list layers. A node&#x27;s top layer is drawn as">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/search/images/thumb/sphx_glr_plot_06_hnsw_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/search/plot_06_hnsw`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hierarchical navigable small-world graphs (2016)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/tools/agents/index.rst
+   /api/gallery/tools/augmented/index.rst
+   /api/gallery/tools/dense/index.rst
+   /api/gallery/tools/memory/index.rst
+   /api/gallery/tools/search/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: tools_python.zip </api/gallery/tools/tools_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: tools_jupyter.zip </api/gallery/tools/tools_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

@@ -1,0 +1,87 @@
+
+
+.. _sphx_glr_api_gallery_recurrent_memories:
+
+Associative memories
+--------------------
+
+Hopfield's energy-descending network, Schmidhuber's fast weights and the modern
+Hopfield network: storing key-value pairs in a matrix, and how many fit.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="John Hopfield stored P patterns \xi^\mu \in \{\pm 1\}^N in the symmetric weights of a network of binary neurons by the Hebb rule,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/memories/images/thumb/sphx_glr_plot_01_hopfield_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/memories/plot_01_hopfield`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hopfield's associative memory (1982)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jürgen Schmidhuber let a slow network program the weights of a fast one. At each step the slow net emits a key k_t, a value v_t and a query q_t; the fast weight matrix adds their outer product and is read by the query,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/memories/images/thumb/sphx_glr_plot_04_fast_weights_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/memories/plot_04_fast_weights`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fast weights: a matrix written by outer products (1992)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ramsauer and colleagues replaced the quadratic Hopfield energy by a log-sum-exp over the stored patterns X (one per row),">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/memories/images/thumb/sphx_glr_plot_11_modern_hopfield_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/memories/plot_11_modern_hopfield`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hopfield networks is all you need (2020)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/recurrent/memories/plot_01_hopfield
+   /api/gallery/recurrent/memories/plot_04_fast_weights
+   /api/gallery/recurrent/memories/plot_11_modern_hopfield
+

@@ -1,0 +1,88 @@
+
+
+.. _sphx_glr_api_gallery_multimodal_bridges:
+
+Bridging frozen models
+----------------------
+
+A frozen vision encoder and a frozen language model, joined by a small trainable
+bridge: Flamingo's gated cross-attention, BLIP-2's Q-Former and LLaVA's linear projection.
+All three share one ViT and one caption LM trained beforehand; only the bridge learns.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Flamingo (Alayrac et al., 2022) keeps a pretrained vision encoder and language model frozen and inserts new cross-attention layers before each LM block, each scaled by a gate that starts at zero,">
+
+.. only:: html
+
+  .. image:: /api/gallery/multimodal/bridges/images/thumb/sphx_glr_plot_13_flamingo_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/multimodal/bridges/plot_13_flamingo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2022 -- Flamingo: gated cross-attention into a frozen LM</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="BLIP-2 (Li et al., 2023) bridges a frozen image encoder and a frozen LM with a Q-Former: a few learned queries Q cross-attend to the image features V and the result, projected to word-embedding width, is a short soft prompt,">
+
+.. only:: html
+
+  .. image:: /api/gallery/multimodal/bridges/images/thumb/sphx_glr_plot_14_blip2_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/multimodal/bridges/plot_14_blip2`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2023 -- BLIP-2: a Q-Former compresses the image</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LLaVA (Liu et al., 2023) shows how little a bridge needs to be: one linear map W sends every vision token v_j into the LM&#x27;s word-embedding space, and the projected tokens are prepended to the text,">
+
+.. only:: html
+
+  .. image:: /api/gallery/multimodal/bridges/images/thumb/sphx_glr_plot_15_llava_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/multimodal/bridges/plot_15_llava`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">2023 -- LLaVA: one linear projection</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/multimodal/bridges/plot_13_flamingo
+   /api/gallery/multimodal/bridges/plot_14_blip2
+   /api/gallery/multimodal/bridges/plot_15_llava
+

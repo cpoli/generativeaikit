@@ -1,0 +1,32 @@
+generativeaikit.reasoning: Reasoning
+====================================
+
+Scratchpads and chain of thought, self-consistency, search over intermediate steps and verifiers, on synthetic arithmetic and puzzles.
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: History
+      :link: /history/reasoning_breakthroughs
+      :link-type: doc
+
+      The breakthroughs behind this subpackage, linked to the implementation.
+
+   .. grid-item-card:: Examples
+      :link: /api/gallery/reasoning/index
+      :link-type: doc
+
+      The runnable example gallery.
+
+   .. grid-item-card:: Exercises
+      :link: /exercises/reasoning
+      :link-type: doc
+
+      Exercises with worked solutions.
+
+   .. grid-item-card:: API reference
+      :link: /api/reasoning
+      :link-type: doc
+
+      Every public class and function.
+

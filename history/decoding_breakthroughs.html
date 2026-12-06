@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Decoding: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/decoding_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.decoding hub · History · Examples · Exercises · API reference “Using likelihood as a decoding objective leads to text that is bland and strangely repetitive.” – A. Holtzman et al., ..." />
+<meta name="description" content="generativeaikit.decoding hub · History · Examples · Exercises · API reference “Using likelihood as a decoding objective leads to text that is bland and strangely repetitive.” – A. Holtzman et al., ..." />
+
+    <title>Decoding: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/decoding_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/decoding_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Efficiency: breakthroughs" href="efficiency_breakthroughs.html" />
+    <link rel="prev" title="Alignment: breakthroughs" href="alignment_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Decoding: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="decoding-breakthroughs">
+<h1>Decoding: breakthroughs<a class="headerlink" href="#decoding-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/decoding.html"><span class="doc">generativeaikit.decoding hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/decoding/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/decoding.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/decoding.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“Using likelihood as a decoding objective leads to text that is bland and
+strangely repetitive.”
+– A. Holtzman et al., <em>The Curious Case of Neural Text Degeneration</em>, 2019</p>
+</div></blockquote>
+<p>A language model gives a distribution over the next token, not a text. The
+decoder turns those distributions into a sequence, and its choices matter
+as much as the model’s. Two traditions meet here. <em>Search</em> treats decoding
+as finding the most probable sequence: exact dynamic programming for hidden
+Markov models in 1967, the pruned beam of speech recognition in 1976, and
+from 2016 the length penalties and diversity terms that neural translation
+needed. <em>Sampling</em> treats it as drawing a sequence that reads like human
+text: the Gumbel noise that turns an arg max into a sample, and between 2018
+and 2024 a series of truncation rules (top-<span class="math notranslate nohighlight">\(k\)</span>, nucleus, typical,
+min-<span class="math notranslate nohighlight">\(p\)</span>) that cut the unreliable tail. Since 2018 a third line has
+made decoding faster without changing its output, with proposal heads,
+draft models and extra heads verified in one call. A fourth controls what
+comes out: contrast with a weaker model, guidance towards the prompt, a
+hidden watermark and grammars that every output must satisfy.</p>
+<p>This chronology traces the ideas behind <a class="reference internal" href="../api/decoding.html#module-generativeaikit.decoding" title="generativeaikit.decoding"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.decoding</span></code></a>, from
+Gumbel’s extreme values of 1954 to min-<span class="math notranslate nohighlight">\(p\)</span> sampling of 2024.
+Throughout, a model supplies logits <span class="math notranslate nohighlight">\(\ell\)</span> over a vocabulary
+<span class="math notranslate nohighlight">\(V\)</span> and <span class="math notranslate nohighlight">\(p = \operatorname{softmax}(\ell)\)</span>; every sampler is a
+pure function of the logits and a seeded generator, and every search runs
+on a scorer that maps a prefix to next-token log probabilities. The models
+are a toy hidden Markov model, random Markov language models whose sequence
+distribution can be enumerated exactly, n-gram models, and a 30k-parameter
+character TinyGPT trained in seconds on the bundled Shakespeare corpus.
+Probability and information theory are taught in mathematicskit, and the
+models being decoded are built in <a class="reference internal" href="../api/ngrams.html#module-generativeaikit.ngrams" title="generativeaikit.ngrams"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.ngrams</span></code></a> and
+<a class="reference internal" href="../api/neural.html#module-generativeaikit.neural" title="generativeaikit.neural"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.neural</span></code></a>.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#gumbel-s-extreme-value-distribution-and-the-gumbel-max-trick" id="id1">1954 – Gumbel’s extreme-value distribution and the Gumbel-max trick</a></p></li>
+<li><p><a class="reference internal" href="#the-viterbi-algorithm" id="id2">1967 – The Viterbi algorithm</a></p></li>
+<li><p><a class="reference internal" href="#beam-search-in-harpy" id="id3">1976 – Beam search in Harpy</a></p></li>
+<li><p><a class="reference internal" href="#gnmt-length-and-coverage-penalties" id="id4">2016 – GNMT length and coverage penalties</a></p></li>
+<li><p><a class="reference internal" href="#diverse-beam-search" id="id5">2016 – Diverse beam search</a></p></li>
+<li><p><a class="reference internal" href="#top-k-sampling" id="id6">2018 – Top-k sampling</a></p></li>
+<li><p><a class="reference internal" href="#blockwise-parallel-decoding" id="id7">2018 – Blockwise parallel decoding</a></p></li>
+<li><p><a class="reference internal" href="#nucleus-sampling" id="id8">2019 – Nucleus sampling</a></p></li>
+<li><p><a class="reference internal" href="#locally-typical-sampling" id="id9">2022 – Locally typical sampling</a></p></li>
+<li><p><a class="reference internal" href="#contrastive-decoding" id="id10">2022 – Contrastive decoding</a></p></li>
+<li><p><a class="reference internal" href="#speculative-sampling" id="id11">2022 – Speculative sampling</a></p></li>
+<li><p><a class="reference internal" href="#a-green-list-watermark" id="id12">2023 – A green-list watermark</a></p></li>
+<li><p><a class="reference internal" href="#classifier-free-guidance-for-language-models" id="id13">2023 – Classifier-free guidance for language models</a></p></li>
+<li><p><a class="reference internal" href="#grammar-constrained-generation" id="id14">2023 – Grammar-constrained generation</a></p></li>
+<li><p><a class="reference internal" href="#medusa-heads" id="id15">2024 – Medusa heads</a></p></li>
+<li><p><a class="reference internal" href="#min-p-sampling" id="id16">2024 – Min-p sampling</a></p></li>
+</ul>
+</nav>
+<section id="gumbel-s-extreme-value-distribution-and-the-gumbel-max-trick">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">1954 – Gumbel’s extreme-value distribution and the Gumbel-max trick</a><a class="headerlink" href="#gumbel-s-extreme-value-distribution-and-the-gumbel-max-trick" title="Link to this heading">#</a></h2>
+<p>Emil Gumbel catalogued the limiting laws of maxima of many independent
+draws. One of them, the Gumbel distribution, has a property that decoding
+relies on: adding independent standard Gumbel noise to unnormalised logits
+and taking the arg max draws exactly from their softmax, with no normalising
+constant computed. Kool, van Hoof and Welling (2019) showed that keeping the
+top <span class="math notranslate nohighlight">\(k\)</span> perturbed logits samples <span class="math notranslate nohighlight">\(k\)</span> tokens without
+replacement, the basis of stochastic beam search.</p>
+<div class="math notranslate nohighlight">
+\[P\Big(\arg\max_i (\ell_i + G_i) = j\Big) = \frac{e^{\ell_j}}{\sum_i e^{\ell_i}},
+\qquad G_i = -\log(-\log U_i),\ U_i \sim \mathcal{U}(0, 1).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.sampling.gumbel_max" title="generativeaikit.decoding.systems.sampling.gumbel_max"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.sampling.gumbel_max()</span></code></a> and
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.sampling.gumbel_top_k" title="generativeaikit.decoding.systems.sampling.gumbel_top_k"><code class="xref py py-func docutils literal notranslate"><span class="pre">gumbel_top_k()</span></code></a> perturb a logit vector with a seeded
+generator, and <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.sampling.chi_square_test" title="generativeaikit.decoding.systems.sampling.chi_square_test"><code class="xref py py-func docutils literal notranslate"><span class="pre">chi_square_test()</span></code></a> compares their
+frequencies with the softmax and with the without-replacement law. Gumbel
+studied maxima, not sampling; the trick is the later reading used in machine
+learning.</p>
+<p><em>References:</em> E. J. Gumbel, <em>Statistical Theory of Extreme Values and Some Practical
+Applications</em>, National Bureau of Standards Applied Mathematics Series 33
+(1954); W. Kool, H. van Hoof and M. Welling, “Stochastic beams and where to
+find them”, ICML (2019), <a class="reference external" href="https://arxiv.org/abs/1903.06059">arXiv:1903.06059</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Emil Gumbel&#x27;s extreme-value distribution has a remarkable property: adding independent standard Gumbel noise G_i = -\log(-\log U_i) to logits \ell_i and taking the arg max draws from the softmax,"><img alt="" src="../_images/sphx_glr_plot_01_gumbel_max_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/sampling/plot_01_gumbel_max.html"><span class="doc">The Gumbel-max trick (1954)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The Gumbel-max trick (1954)</div>
+</div></div></section>
+<section id="the-viterbi-algorithm">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">1967 – The Viterbi algorithm</a><a class="headerlink" href="#the-viterbi-algorithm" title="Link to this heading">#</a></h2>
+<p>Andrew Viterbi decoded convolutional codes by dynamic programming. On a
+hidden Markov model with <span class="math notranslate nohighlight">\(S\)</span> states, the same recursion finds the most
+probable state path for <span class="math notranslate nohighlight">\(T\)</span> observations in <span class="math notranslate nohighlight">\(O(T S^2)\)</span> time
+instead of the <span class="math notranslate nohighlight">\(O(S^T)\)</span> of enumeration. It is exact search, the ideal
+that every approximate decoder below falls short of when the state space,
+such as all token prefixes, is too large.</p>
+<div class="math notranslate nohighlight">
+\[\delta_t(j) = \max_i \big[\delta_{t-1}(i) + \log A_{ij}\big] + \log B_j(o_t),
+\qquad \psi_t(j) = \arg\max_i \big[\delta_{t-1}(i) + \log A_{ij}\big].\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.search.casino_hmm" title="generativeaikit.decoding.systems.search.casino_hmm"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.search.casino_hmm()</span></code></a> builds the occasionally dishonest
+casino of Durbin et al. (a fair and a loaded die),
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.search.sample_hmm" title="generativeaikit.decoding.systems.search.sample_hmm"><code class="xref py py-func docutils literal notranslate"><span class="pre">sample_hmm()</span></code></a> rolls it, and
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.search.viterbi" title="generativeaikit.decoding.systems.search.viterbi"><code class="xref py py-func docutils literal notranslate"><span class="pre">viterbi()</span></code></a> decodes in log space, checked against brute
+force over all <span class="math notranslate nohighlight">\(2^{10}\)</span> paths with
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.search.path_log_prob" title="generativeaikit.decoding.systems.search.path_log_prob"><code class="xref py py-func docutils literal notranslate"><span class="pre">path_log_prob()</span></code></a>. The decoder is the textbook HMM form, not
+Viterbi’s trellis decoder for codes.</p>
+<p><em>References:</em> A. J. Viterbi, “Error bounds for convolutional codes and an asymptotically
+optimum decoding algorithm”, <em>IEEE Transactions on Information Theory</em> 13(2),
+260-269 (1967), <a class="reference external" href="https://doi.org/10.1109/TIT.1967.1054010">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Andrew Viterbi decoded convolutional codes by dynamic programming. Applied to a hidden Markov model, it finds the single most probable state path in O(T S^2) instead of O(S^T):"><img alt="" src="../_images/sphx_glr_plot_06_viterbi_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/search/plot_06_viterbi.html"><span class="doc">The Viterbi algorithm (1967)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The Viterbi algorithm (1967)</div>
+</div></div></section>
+<section id="beam-search-in-harpy">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">1976 – Beam search in Harpy</a><a class="headerlink" href="#beam-search-in-harpy" title="Link to this heading">#</a></h2>
+<p>Bruce Lowerre’s Harpy speech-recognition system at Carnegie Mellon
+compiled its grammar and pronunciations into one network, too large for a
+full Viterbi search. At each step Harpy kept only the partial hypotheses
+scoring close to the best, the <em>beam</em>, and discarded the rest. Width one is
+greedy decoding, and wider beams approach the exact arg max at a cost linear
+in the width. Neural machine translation took over the same search almost
+forty years later.</p>
+<div class="math notranslate nohighlight">
+\[B_t = \operatorname{top}_W \big\{ (y_{&lt;t}, y) : y_{&lt;t} \in B_{t-1},\ y \in V \big\}
+\quad \text{by} \quad \log p(y_{&lt;t}) + \log p(y \mid y_{&lt;t}).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.search.beam_search" title="generativeaikit.decoding.systems.search.beam_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.search.beam_search()</span></code></a> keeps a fixed number of
+hypotheses (Harpy pruned by a score threshold instead) over any scorer, such as
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.search.lm_scorer" title="generativeaikit.decoding.systems.search.lm_scorer"><code class="xref py py-func docutils literal notranslate"><span class="pre">lm_scorer()</span></code></a> for a language model, and stops once
+<code class="docutils literal notranslate"><span class="pre">beam_width</span></code> hypotheses have finished. The example compares it with
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.models.enumerate_sequences" title="generativeaikit.decoding.systems.models.enumerate_sequences"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.models.enumerate_sequences()</span></code></a> on random Markov language models from
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.models.random_markov_lm" title="generativeaikit.decoding.systems.models.random_markov_lm"><code class="xref py py-func docutils literal notranslate"><span class="pre">random_markov_lm()</span></code></a>.</p>
+<p><em>References:</em> B. T. Lowerre, <em>The HARPY Speech Recognition System</em>, PhD thesis,
+Carnegie Mellon University (1976).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Bruce Lowerre&#x27;s Harpy speech-recognition system at Carnegie Mellon could not afford a full Viterbi search over its network of word pronunciations. Instead it kept only the best few partial hypotheses at each step, the beam:"><img alt="" src="../_images/sphx_glr_plot_07_beam_search_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/search/plot_07_beam_search.html"><span class="doc">Beam search in Harpy (1976)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Beam search in Harpy (1976)</div>
+</div></div></section>
+<section id="gnmt-length-and-coverage-penalties">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">2016 – GNMT length and coverage penalties</a><a class="headerlink" href="#gnmt-length-and-coverage-penalties" title="Link to this heading">#</a></h2>
+<p>Every extra token can only lower a sequence’s log probability, so beam
+search on raw scores prefers short outputs, and in translation it drops
+parts of the source. Wu et al.’s Google Neural Machine Translation system
+divided the score of each finished hypothesis by a length penalty and added
+a coverage penalty that punishes source words the attention never
+covered.</p>
+<div class="math notranslate nohighlight">
+\[s(Y, X) = \frac{\log P(Y \mid X)}{\mathrm{lp}(Y)} + \mathrm{cp}(X; Y), \qquad
+\mathrm{lp}(Y) = \frac{(5 + |Y|)^\alpha}{6^\alpha}, \qquad
+\mathrm{cp}(X; Y) = \beta \sum_i \log \min\Big(\sum_j a_{ij}, 1\Big).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.search.length_penalty" title="generativeaikit.decoding.systems.search.length_penalty"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.search.length_penalty()</span></code></a>,
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.search.coverage_penalty" title="generativeaikit.decoding.systems.search.coverage_penalty"><code class="xref py py-func docutils literal notranslate"><span class="pre">coverage_penalty()</span></code></a> and <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.search.gnmt_score" title="generativeaikit.decoding.systems.search.gnmt_score"><code class="xref py py-func docutils literal notranslate"><span class="pre">gnmt_score()</span></code></a>
+implement the formulas, and <code class="docutils literal notranslate"><span class="pre">beam_search(...,</span> <span class="pre">length_penalty=alpha)</span></code>
+reranks finished hypotheses. With no translation model, the coverage penalty
+is only checked on a hand-made attention matrix.</p>
+<p><em>References:</em> Y. Wu et al., “Google’s neural machine translation system: bridging the
+gap between human and machine translation” (2016),
+<a class="reference external" href="https://arxiv.org/abs/1609.08144">arXiv:1609.08144</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Beam search on raw log probability prefers short outputs, because every extra token can only lower the score. Wu et al.&#x27;s Google Neural Machine Translation system ranked finished hypotheses by"><img alt="" src="../_images/sphx_glr_plot_08_length_penalty_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/search/plot_08_length_penalty.html"><span class="doc">GNMT length and coverage penalties (2016)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">GNMT length and coverage penalties (2016)</div>
+</div></div></section>
+<section id="diverse-beam-search">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">2016 – Diverse beam search</a><a class="headerlink" href="#diverse-beam-search" title="Link to this heading">#</a></h2>
+<p>The hypotheses in one beam usually share all but their last few tokens.
+Vijayakumar et al. split the beam into <span class="math notranslate nohighlight">\(G\)</span> groups decoded in turn, and
+penalised each group for choosing tokens that earlier groups chose at the
+same step. With <span class="math notranslate nohighlight">\(\lambda = 0\)</span> every group runs the same beam search;
+larger <span class="math notranslate nohighlight">\(\lambda\)</span> trades a little likelihood for different
+outputs.</p>
+<div class="math notranslate nohighlight">
+\[\log p(y \mid y_{&lt;t}) - \lambda \sum_{h &lt; g}
+\#\{\text{group } h \text{ chose } y \text{ at step } t\}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.search.diverse_beam_search" title="generativeaikit.decoding.systems.search.diverse_beam_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.search.diverse_beam_search()</span></code></a> uses the Hamming
+diversity term, and <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.generation.distinct_n" title="generativeaikit.decoding.systems.generation.distinct_n"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.generation.distinct_n()</span></code></a> counts distinct
+n-grams across the hypotheses of a Shakespeare TinyGPT.</p>
+<p><em>References:</em> A. K. Vijayakumar et al., “Diverse beam search: decoding diverse solutions
+from neural sequence models”, AAAI (2018),
+<a class="reference external" href="https://arxiv.org/abs/1610.02424">arXiv:1610.02424</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The hypotheses in one beam usually differ only in their last few tokens. Vijayakumar et al. split the beam into G groups decoded in turn, and penalise group g for choosing tokens that earlier groups chose at the same step:"><img alt="" src="../_images/sphx_glr_plot_09_diverse_beam_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/search/plot_09_diverse_beam.html"><span class="doc">Diverse beam search (2016)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Diverse beam search (2016)</div>
+</div></div></section>
+<section id="top-k-sampling">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">2018 – Top-k sampling</a><a class="headerlink" href="#top-k-sampling" title="Link to this heading">#</a></h2>
+<p>Greedy and beam decoding of open-ended text fall into repetitive loops,
+and pure sampling wanders into the long, unreliable tail of the
+distribution. For their hierarchical story generator, Fan, Lewis and
+Dauphin sampled each word from the <span class="math notranslate nohighlight">\(k\)</span> most likely ones only,
+renormalised.</p>
+<div class="math notranslate nohighlight">
+\[\tilde p(x) = \frac{p(x)\,[x \in V^{(k)}]}{\sum_{y \in V^{(k)}} p(y)}, \qquad
+V^{(k)} = \text{the } k \text{ most probable tokens}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.sampling.top_k_filter" title="generativeaikit.decoding.systems.sampling.top_k_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.sampling.top_k_filter()</span></code></a> masks logits and
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.sampling.sample_top_k" title="generativeaikit.decoding.systems.sampling.sample_top_k"><code class="xref py py-func docutils literal notranslate"><span class="pre">sample_top_k()</span></code></a> samples; the samplers are pure functions
+of logits and a generator, tested by chi-square.
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.generation.generate" title="generativeaikit.decoding.systems.generation.generate"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.generation.generate()</span></code></a> drives them on a character-level TinyGPT
+rather than a word-level story model.</p>
+<p><em>References:</em> A. Fan, M. Lewis and Y. Dauphin, “Hierarchical neural story generation”,
+ACL (2018), <a class="reference external" href="https://arxiv.org/abs/1805.04833">arXiv:1805.04833</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Fan, Lewis and Dauphin&#x27;s hierarchical story generator sampled each word from only the k most likely ones, renormalised:"><img alt="" src="../_images/sphx_glr_plot_02_top_k_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/sampling/plot_02_top_k.html"><span class="doc">Top-k sampling (2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Top-k sampling (2018)</div>
+</div></div></section>
+<section id="blockwise-parallel-decoding">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2018 – Blockwise parallel decoding</a><a class="headerlink" href="#blockwise-parallel-decoding" title="Link to this heading">#</a></h2>
+<p>Autoregressive decoding calls the model once per token. Stern, Shazeer and
+Uszkoreit added <span class="math notranslate nohighlight">\(k\)</span> proposal heads that guess the next <span class="math notranslate nohighlight">\(k\)</span> tokens
+at once. A single parallel call of the base model then checks the guesses
+and keeps the longest prefix that agrees with its own greedy choices, so the
+output is exactly greedy decoding and each call emits between 1 and
+<span class="math notranslate nohighlight">\(k + 1\)</span> tokens.</p>
+<div class="math notranslate nohighlight">
+\[\hat k = \max\{ j \le k : \hat y_{t+i} = \arg\max_y p(y \mid y_{&lt;t+i})
+\text{ for all } i \le j \}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.parallel.fit_lookahead" title="generativeaikit.decoding.systems.parallel.fit_lookahead"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.parallel.fit_lookahead()</span></code></a> builds the proposals as
+a <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.parallel.LookaheadTable" title="generativeaikit.decoding.systems.parallel.LookaheadTable"><code class="xref py py-class docutils literal notranslate"><span class="pre">LookaheadTable</span></code></a> of n-gram counts (the most frequent
+token <span class="math notranslate nohighlight">\(j\)</span> steps after the context) instead of trained heads, and
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.parallel.blockwise_parallel_decode" title="generativeaikit.decoding.systems.parallel.blockwise_parallel_decode"><code class="xref py py-func docutils literal notranslate"><span class="pre">blockwise_parallel_decode()</span></code></a> verifies them.</p>
+<p><em>References:</em> M. Stern, N. Shazeer and J. Uszkoreit, “Blockwise parallel decoding for deep
+autoregressive models”, NeurIPS (2018),
+<a class="reference external" href="https://arxiv.org/abs/1811.03115">arXiv:1811.03115</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Stern, Shazeer and Uszkoreit added k proposal heads that guess the next k tokens at once. One parallel call of the base model then verifies the guesses, and the longest prefix that agrees with its greedy choices is kept:"><img alt="" src="../_images/sphx_glr_plot_11_blockwise_parallel_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/fast/plot_11_blockwise_parallel.html"><span class="doc">Blockwise parallel decoding (2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Blockwise parallel decoding (2018)</div>
+</div></div></section>
+<section id="nucleus-sampling">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2019 – Nucleus sampling</a><a class="headerlink" href="#nucleus-sampling" title="Link to this heading">#</a></h2>
+<p>Holtzman, Buys, Du, Forbes and Choi named the problem <em>neural text
+degeneration</em> and pointed out that a fixed <span class="math notranslate nohighlight">\(k\)</span> is wrong both when the
+distribution is flat (it cuts plausible tokens) and when it is peaked (it
+admits junk). Nucleus or top-<span class="math notranslate nohighlight">\(p\)</span> sampling keeps the smallest set of
+tokens whose total probability reaches <span class="math notranslate nohighlight">\(p\)</span>, so the set grows when the
+model is unsure and shrinks when it is confident.</p>
+<div class="math notranslate nohighlight">
+\[V^{(p)} = \text{smallest } V' \subseteq V \text{ with } \sum_{x \in V'} p(x) \ge p .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.sampling.top_p_filter" title="generativeaikit.decoding.systems.sampling.top_p_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.sampling.top_p_filter()</span></code></a> and
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.sampling.sample_top_p" title="generativeaikit.decoding.systems.sampling.sample_top_p"><code class="xref py py-func docutils literal notranslate"><span class="pre">sample_top_p()</span></code></a>, compared on confident and unsure steps of
+a Shakespeare TinyGPT.</p>
+<p><em>References:</em> A. Holtzman, J. Buys, L. Du, M. Forbes and Y. Choi, “The curious case of
+neural text degeneration”, ICLR (2020),
+<a class="reference external" href="https://arxiv.org/abs/1904.09751">arXiv:1904.09751</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Holtzman, Buys, Du, Forbes and Choi pointed out that a fixed k is wrong for both a flat and a peaked distribution. Nucleus (top-p) sampling keeps the smallest set of tokens whose probability reaches p:"><img alt="" src="../_images/sphx_glr_plot_03_nucleus_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/sampling/plot_03_nucleus.html"><span class="doc">Nucleus sampling (2019)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Nucleus sampling (2019)</div>
+</div></div></section>
+<section id="locally-typical-sampling">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">2022 – Locally typical sampling</a><a class="headerlink" href="#locally-typical-sampling" title="Link to this heading">#</a></h2>
+<p>Meister, Pimentel, Wiher and Cotterell argued from information theory that
+human text keeps each word’s surprisal close to the expected surprisal.
+Typical sampling ranks tokens by the distance of their surprisal from the
+entropy and keeps the closest ones until their mass reaches <span class="math notranslate nohighlight">\(\tau\)</span>.
+Unlike top-<span class="math notranslate nohighlight">\(k\)</span> and top-<span class="math notranslate nohighlight">\(p\)</span>, it can drop the <em>most</em> likely token
+when that token is far more probable than typical.</p>
+<div class="math notranslate nohighlight">
+\[\big| -\log p(x) - H(p) \big|, \qquad H(p) = -\sum_y p(y) \log p(y).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.sampling.typical_filter" title="generativeaikit.decoding.systems.sampling.typical_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.sampling.typical_filter()</span></code></a> and
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.sampling.sample_typical" title="generativeaikit.decoding.systems.sampling.sample_typical"><code class="xref py py-func docutils literal notranslate"><span class="pre">sample_typical()</span></code></a>, on a hand-built distribution and a
+Shakespeare TinyGPT.</p>
+<p><em>References:</em> C. Meister, T. Pimentel, G. Wiher and R. Cotterell, “Locally typical
+sampling”, <em>Transactions of the ACL</em> 11 (2023),
+<a class="reference external" href="https://arxiv.org/abs/2202.00666">arXiv:2202.00666</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Meister, Pimentel, Wiher and Cotterell asked which tokens a human writer would pick. Their answer is the ones whose surprisal is close to the expected surprisal, the entropy H(p). They rank tokens by"><img alt="" src="../_images/sphx_glr_plot_04_typical_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/sampling/plot_04_typical.html"><span class="doc">Locally typical sampling (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Locally typical sampling (2022)</div>
+</div></div></section>
+<section id="contrastive-decoding">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">2022 – Contrastive decoding</a><a class="headerlink" href="#contrastive-decoding" title="Link to this heading">#</a></h2>
+<p>Li et al. observed that the failures of a large model, such as repetition
+and blandness, are even stronger in a small one. Contrastive decoding scores
+each token by how much more the <em>expert</em> likes it than the <em>amateur</em>,
+restricted to tokens the expert finds plausible, and searches greedily on
+that score. It avoids the loops of greedy decoding without any sampling.</p>
+<div class="math notranslate nohighlight">
+\[s(x) = \log p_{\text{exp}}(x) - \log p_{\text{ama}}(x), \qquad
+x \in \{x : p_{\text{exp}}(x) \ge \alpha \max_y p_{\text{exp}}(y)\}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.guidance.contrastive_logits" title="generativeaikit.decoding.systems.guidance.contrastive_logits"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.guidance.contrastive_logits()</span></code></a> and
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.guidance.contrastive_processor" title="generativeaikit.decoding.systems.guidance.contrastive_processor"><code class="xref py py-func docutils literal notranslate"><span class="pre">contrastive_processor()</span></code></a>, with a TinyGPT as the expert and
+a character bigram <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.models.NGramLM" title="generativeaikit.decoding.systems.models.NGramLM"><code class="xref py py-class docutils literal notranslate"><span class="pre">NGramLM</span></code></a> as the amateur, where Li et
+al. paired two sizes of the same model family.</p>
+<p><em>References:</em> X. L. Li et al., “Contrastive decoding: open-ended text generation as
+optimization”, ACL (2023),
+<a class="reference external" href="https://arxiv.org/abs/2210.15097">arXiv:2210.15097</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Li et al. observed that the failures of a large model, such as repetition and blandness, are even stronger in a small one. Contrastive decoding scores each token by how much more the expert likes it than the amateur, restricted to tokens the expert finds plausible:"><img alt="" src="../_images/sphx_glr_plot_13_contrastive_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/control/plot_13_contrastive.html"><span class="doc">Contrastive decoding (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Contrastive decoding (2022)</div>
+</div></div></section>
+<section id="speculative-sampling">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2022 – Speculative sampling</a><a class="headerlink" href="#speculative-sampling" title="Link to this heading">#</a></h2>
+<p>Leviathan, Kalman and Matias, and independently Chen et al. (2023), let a
+cheap draft model <span class="math notranslate nohighlight">\(q\)</span> propose <span class="math notranslate nohighlight">\(\gamma\)</span> tokens that the target
+<span class="math notranslate nohighlight">\(p\)</span> checks in one parallel call. A draft token <span class="math notranslate nohighlight">\(x\)</span> is accepted
+with probability <span class="math notranslate nohighlight">\(\min(1, p(x)/q(x))\)</span>, and on the first rejection a
+replacement is drawn from the residual, so the output follows <span class="math notranslate nohighlight">\(p\)</span>
+exactly. With a per-token acceptance rate <span class="math notranslate nohighlight">\(\alpha\)</span>, each target call
+yields <span class="math notranslate nohighlight">\((1 - \alpha^{\gamma + 1}) / (1 - \alpha)\)</span> tokens on average.</p>
+<div class="math notranslate nohighlight">
+\[p'(x) = \frac{\max\big(0, p(x) - q(x)\big)}{\sum_y \max\big(0, p(y) - q(y)\big)}, \qquad
+\alpha = \sum_x \min\big(p(x), q(x)\big).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.speculative.speculative_decode" title="generativeaikit.decoding.systems.speculative.speculative_decode"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.speculative.speculative_decode()</span></code></a> returns a
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.core.base.SpeculativeResult" title="generativeaikit.decoding.core.base.SpeculativeResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpeculativeResult</span></code></a> with the acceptance
+rate. <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.speculative.speculative_distribution" title="generativeaikit.decoding.systems.speculative.speculative_distribution"><code class="xref py py-func docutils literal notranslate"><span class="pre">speculative_distribution()</span></code></a> computes the exact
+output law, which matches <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.models.enumerate_sequences" title="generativeaikit.decoding.systems.models.enumerate_sequences"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.models.enumerate_sequences()</span></code></a> of the
+target. The target call is simulated per token, so the speed-up is counted
+in calls, not seconds.</p>
+<p><em>References:</em> Y. Leviathan, M. Kalman and Y. Matias, “Fast inference from transformers via
+speculative decoding”, ICML (2023),
+<a class="reference external" href="https://arxiv.org/abs/2211.17192">arXiv:2211.17192</a>; C. Chen et al.,
+“Accelerating large language model decoding with speculative sampling” (2023),
+<a class="reference external" href="https://arxiv.org/abs/2302.01318">arXiv:2302.01318</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Leviathan, Kalman and Matias (2022) and Chen et al. (2023) let a cheap draft model q propose \gamma tokens, which the target p checks in one parallel call. Draft token x is accepted with probability \min(1, p(x)/q(x)). On the first rejection a replacement is drawn from the residual"><img alt="" src="../_images/sphx_glr_plot_10_speculative_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/fast/plot_10_speculative.html"><span class="doc">Speculative sampling (2022/23)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Speculative sampling (2022/23)</div>
+</div></div></section>
+<section id="a-green-list-watermark">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2023 – A green-list watermark</a><a class="headerlink" href="#a-green-list-watermark" title="Link to this heading">#</a></h2>
+<p>Kirchenbauer et al. hash the previous token to split the vocabulary into a
+green fraction <span class="math notranslate nohighlight">\(\gamma\)</span> and a red rest, and add <span class="math notranslate nohighlight">\(\delta\)</span> to every
+green logit. Anyone holding the key counts the green tokens and computes a
+one-proportion z-score; unwatermarked text is green with probability
+<span class="math notranslate nohighlight">\(\gamma\)</span> per token, so its z-score is roughly standard normal.</p>
+<div class="math notranslate nohighlight">
+\[z = \frac{|s|_G - \gamma T}{\sqrt{T \gamma (1 - \gamma)}} .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.watermark.green_list" title="generativeaikit.decoding.systems.watermark.green_list"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.watermark.green_list()</span></code></a>,
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.watermark.watermark_processor" title="generativeaikit.decoding.systems.watermark.watermark_processor"><code class="xref py py-func docutils literal notranslate"><span class="pre">watermark_processor()</span></code></a> and
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.watermark.detect_watermark" title="generativeaikit.decoding.systems.watermark.detect_watermark"><code class="xref py py-func docutils literal notranslate"><span class="pre">detect_watermark()</span></code></a> (with <code class="docutils literal notranslate"><span class="pre">unique=True</span></code> scoring each
+distinct pair once, as the authors’ follow-up recommends), and
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.watermark.false_positive_rate" title="generativeaikit.decoding.systems.watermark.false_positive_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">false_positive_rate()</span></code></a> for the normal tail. The example
+measures the false positive rate on unwatermarked text and the cost in log
+probability. The hash is a seeded generator, not a cryptographic one.</p>
+<p><em>References:</em> J. Kirchenbauer et al., “A watermark for large language models”, ICML (2023),
+<a class="reference external" href="https://arxiv.org/abs/2301.10226">arXiv:2301.10226</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Kirchenbauer et al. hash the previous token to split the vocabulary into a &quot;green&quot; fraction \gamma and a red rest, and add \delta to every green logit. Anyone holding the key counts green tokens |s|_G in T scored tokens and computes"><img alt="" src="../_images/sphx_glr_plot_15_watermark_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/control/plot_15_watermark.html"><span class="doc">A green-list watermark (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">A green-list watermark (2023)</div>
+</div></div></section>
+<section id="classifier-free-guidance-for-language-models">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2023 – Classifier-free guidance for language models</a><a class="headerlink" href="#classifier-free-guidance-for-language-models" title="Link to this heading">#</a></h2>
+<p>Ho and Salimans steered diffusion models by extrapolating from an
+unconditional prediction towards a conditional one. Sanchez et al. applied
+the same rule to next-token logits, with the prompt as the condition. Scale
+<span class="math notranslate nohighlight">\(s = 1\)</span> is ordinary decoding and <span class="math notranslate nohighlight">\(s &gt; 1\)</span> follows the prompt more
+closely; a negative prompt replaces the unconditional term and steers away
+from it.</p>
+<div class="math notranslate nohighlight">
+\[\log \tilde p(x \mid c) = \log p(x) + s\,\big(\log p(x \mid c) - \log p(x)\big).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.guidance.cfg_logits" title="generativeaikit.decoding.systems.guidance.cfg_logits"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.guidance.cfg_logits()</span></code></a> and
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.guidance.cfg_processor" title="generativeaikit.decoding.systems.guidance.cfg_processor"><code class="xref py py-func docutils literal notranslate"><span class="pre">cfg_processor()</span></code></a>, on a
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.models.TopicLM" title="generativeaikit.decoding.systems.models.TopicLM"><code class="xref py py-class docutils literal notranslate"><span class="pre">TopicLM</span></code></a> (a mixture of Markov chains selected by a marker
+token) whose topic posterior is exact, instead of a pretrained model.</p>
+<p><em>References:</em> G. Sanchez et al., “Stay on topic with classifier-free guidance” (2023),
+<a class="reference external" href="https://arxiv.org/abs/2306.17806">arXiv:2306.17806</a>; J. Ho and
+T. Salimans, “Classifier-free diffusion guidance” (2022),
+<a class="reference external" href="https://arxiv.org/abs/2207.12598">arXiv:2207.12598</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Ho and Salimans steered diffusion models by extrapolating from an unconditional prediction toward a conditional one. Sanchez et al. applied the same rule to next-token logits, with the prompt as the condition:"><img alt="" src="../_images/sphx_glr_plot_14_cfg_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/control/plot_14_cfg.html"><span class="doc">Classifier-free guidance for language models (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Classifier-free guidance for language models (2023)</div>
+</div></div></section>
+<section id="grammar-constrained-generation">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2023 – Grammar-constrained generation</a><a class="headerlink" href="#grammar-constrained-generation" title="Link to this heading">#</a></h2>
+<p>Willard and Louf compiled a regular expression into a finite-state machine
+and precomputed, for every state, which vocabulary tokens keep the output
+inside the language. Masking the other logits then costs one table lookup
+per step, and every output parses by construction.</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{V}(q) = \{ v \in \mathcal{V} : \delta^*(q, v) \text{ is defined and can
+still reach an accepting state} \}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.grammar.compile_regex" title="generativeaikit.decoding.systems.grammar.compile_regex"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.grammar.compile_regex()</span></code></a> (Thompson’s NFA and
+the subset construction, written from scratch) returns an
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.core.base.FSM" title="generativeaikit.decoding.core.base.FSM"><code class="xref py py-class docutils literal notranslate"><span class="pre">FSM</span></code></a>, <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.grammar.token_index" title="generativeaikit.decoding.systems.grammar.token_index"><code class="xref py py-func docutils literal notranslate"><span class="pre">token_index()</span></code></a>
+builds the <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.core.base.TokenIndex" title="generativeaikit.decoding.core.base.TokenIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">TokenIndex</span></code></a>, and
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.grammar.grammar_processor" title="generativeaikit.decoding.systems.grammar.grammar_processor"><code class="xref py py-func docutils literal notranslate"><span class="pre">grammar_processor()</span></code></a> masks a TinyGPT trained on the
+<code class="docutils literal notranslate"><span class="pre">generativeaikit.datasets.arithmetic</span></code> problems described by
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.grammar.arithmetic_regex" title="generativeaikit.decoding.systems.grammar.arithmetic_regex"><code class="xref py py-func docutils literal notranslate"><span class="pre">arithmetic_regex()</span></code></a>. Tokens are single characters, so no
+multi-character token crosses a state boundary.</p>
+<p><em>References:</em> B. T. Willard and R. Louf, “Efficient guided generation for large language
+models” (2023), <a class="reference external" href="https://arxiv.org/abs/2307.09702">arXiv:2307.09702</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Willard and Louf compiled a regular expression to a finite-state machine and precomputed, for every state q, which vocabulary tokens keep the output inside the language:"><img alt="" src="../_images/sphx_glr_plot_16_grammar_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/control/plot_16_grammar.html"><span class="doc">Grammar-constrained generation (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Grammar-constrained generation (2023)</div>
+</div></div></section>
+<section id="medusa-heads">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2024 – Medusa heads</a><a class="headerlink" href="#medusa-heads" title="Link to this heading">#</a></h2>
+<p>Cai et al. avoided a separate draft model. They trained <span class="math notranslate nohighlight">\(k\)</span> small
+extra heads on the frozen model’s last hidden state, head <span class="math notranslate nohighlight">\(j\)</span>
+predicting the token <span class="math notranslate nohighlight">\(j + 1\)</span> steps ahead. The top candidates of each
+head form a tree of continuations that the base model verifies in one pass
+with tree attention, and greedy acceptance keeps the output equal to greedy
+decoding.</p>
+<div class="math notranslate nohighlight">
+\[p_j(y \mid h_t) = \operatorname{softmax}\big(W_{\text{out}}\,
+(h_t + \operatorname{SiLU}(W_j h_t))\big)_y .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.parallel.MedusaHeads" title="generativeaikit.decoding.systems.parallel.MedusaHeads"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.parallel.MedusaHeads</span></code></a>,
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.parallel.train_medusa" title="generativeaikit.decoding.systems.parallel.train_medusa"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_medusa()</span></code></a> (Medusa-1, frozen backbone) and
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.parallel.medusa_decode" title="generativeaikit.decoding.systems.parallel.medusa_decode"><code class="xref py py-func docutils literal notranslate"><span class="pre">medusa_decode()</span></code></a>, which verifies each candidate path in
+turn rather than with a tree attention mask.</p>
+<p><em>References:</em> T. Cai et al., “Medusa: simple LLM inference acceleration framework with
+multiple decoding heads”, ICML (2024),
+<a class="reference external" href="https://arxiv.org/abs/2401.10774">arXiv:2401.10774</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Cai et al. kept a single model and trained k small extra heads on its last hidden state h_t, head j predicting the token j + 1 steps ahead:"><img alt="" src="../_images/sphx_glr_plot_12_medusa_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/fast/plot_12_medusa.html"><span class="doc">Medusa heads (2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Medusa heads (2024)</div>
+</div></div></section>
+<section id="min-p-sampling">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2024 – Min-p sampling</a><a class="headerlink" href="#min-p-sampling" title="Link to this heading">#</a></h2>
+<p>Nguyen et al. made the truncation threshold proportional to the model’s
+confidence: a token is kept when its probability is at least a fixed fraction
+of the top token’s. A confident step keeps few tokens and an unsure one keeps
+many, and because the cut scales with the top probability, the kept set
+survives the high temperatures at which top-<span class="math notranslate nohighlight">\(p\)</span> admits the whole
+tail.</p>
+<div class="math notranslate nohighlight">
+\[V^{\min} = \{ x : p(x) \ge p_{\text{base}} \cdot \max_y p(y) \}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.sampling.min_p_filter" title="generativeaikit.decoding.systems.sampling.min_p_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.decoding.systems.sampling.min_p_filter()</span></code></a> and
+<a class="reference internal" href="../api/decoding.html#generativeaikit.decoding.systems.sampling.sample_min_p" title="generativeaikit.decoding.systems.sampling.sample_min_p"><code class="xref py py-func docutils literal notranslate"><span class="pre">sample_min_p()</span></code></a>, applied after temperature as in the
+paper, with samples scored under the untempered TinyGPT instead of by human
+raters or benchmarks.</p>
+<p><em>References:</em> N. N. Minh, A. Baker, C. Neo, A. Roush, A. Kirsch and R. Shwartz-Ziv,
+“Turning up the heat: min-p sampling for creative and coherent LLM outputs”,
+ICLR (2025), <a class="reference external" href="https://arxiv.org/abs/2407.01082">arXiv:2407.01082</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Nguyen, Baker, Neo, Roush, Kirsch and Shwartz-Ziv made the truncation threshold proportional to the model&#x27;s confidence:"><img alt="" src="../_images/sphx_glr_plot_05_min_p_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/decoding/sampling/plot_05_min_p.html"><span class="doc">Min-p sampling (2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Min-p sampling (2024)</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="alignment_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Alignment: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="efficiency_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Efficiency: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gumbel-s-extreme-value-distribution-and-the-gumbel-max-trick">1954 – Gumbel’s extreme-value distribution and the Gumbel-max trick</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-viterbi-algorithm">1967 – The Viterbi algorithm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beam-search-in-harpy">1976 – Beam search in Harpy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gnmt-length-and-coverage-penalties">2016 – GNMT length and coverage penalties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diverse-beam-search">2016 – Diverse beam search</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#top-k-sampling">2018 – Top-k sampling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#blockwise-parallel-decoding">2018 – Blockwise parallel decoding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nucleus-sampling">2019 – Nucleus sampling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#locally-typical-sampling">2022 – Locally typical sampling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contrastive-decoding">2022 – Contrastive decoding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#speculative-sampling">2022 – Speculative sampling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-green-list-watermark">2023 – A green-list watermark</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classifier-free-guidance-for-language-models">2023 – Classifier-free guidance for language models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grammar-constrained-generation">2023 – Grammar-constrained generation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#medusa-heads">2024 – Medusa heads</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#min-p-sampling">2024 – Min-p sampling</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/decoding_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

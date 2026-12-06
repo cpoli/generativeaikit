@@ -1,0 +1,477 @@
+:orphan:
+
+generativeaikit.interpretability
+================================
+
+Gallery examples for :mod:`generativeaikit.interpretability`, one per breakthrough on
+:doc:`/history/interpretability_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Attribution
+-----------
+
+Which inputs a prediction depends on: gradients, occlusion, local surrogates, Shapley
+values and path integrals on a small shape classifier, and whether attention weights
+explain a prediction.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="For an image classifier with class score S_c(I), Simonyan, Vedaldi and Zisserman read a first-order Taylor expansion around an image I_0,">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/attribution/images/thumb/sphx_glr_plot_01_saliency_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/attribution/plot_01_saliency`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Saliency maps (Simonyan, Vedaldi and Zisserman, 2013)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Zeiler and Fergus probed a convolutional network two ways. Occlusion slides a grey patch over the image and records how far the correct class score falls,">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/attribution/images/thumb/sphx_glr_plot_02_occlusion_deconvnet_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/attribution/plot_02_occlusion_deconvnet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Occlusion and the deconvnet (Zeiler and Fergus, 2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LIME explains one prediction of any black box f by fitting a simple model near it. Superpixels are switched on and off at random (z \in \{0, 1\}^m), the black box scores each perturbed image, and a weighted ridge regression on z is the explanation:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/attribution/images/thumb/sphx_glr_plot_03_lime_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/attribution/plot_03_lime`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">LIME: local surrogate models (Ribeiro, Singh and Guestrin, 2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sundararajan, Taly and Yan asked which axioms an attribution method should satisfy. Gradients fail sensitivity: a ReLU network can be flat at the input even where a feature changes the output. Their fix integrates the gradient along the straight path from a baseline x&#x27; to the input,">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/attribution/images/thumb/sphx_glr_plot_05_integrated_gradients_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/attribution/plot_05_integrated_gradients`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Integrated gradients (Sundararajan, Taly and Yan, 2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Shapley (1953) split the value of a cooperative game among its players as each player&#x27;s average marginal contribution over all orders of arrival:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/attribution/images/thumb/sphx_glr_plot_06_shap_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/attribution/plot_06_shap`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SHAP: Shapley values as explanations (Lundberg and Lee, 2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Attention weights look like an explanation: a distribution over the input tokens, read off for free. Jain and Wallace tested two things an explanation should satisfy. It should agree with other importance measures (they compared Kendall&#x27;s \tau against gradient importance), and different weights should give different predictions. They searched for adversarial attention \tilde a far from the model&#x27;s a that leaves the output alone,">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/attribution/images/thumb/sphx_glr_plot_08_attention_explanation_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/attribution/plot_08_attention_explanation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Attention is not explanation (Jain and Wallace, 2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Circuits
+--------
+
+Reverse engineering trained transformers: QK and OV circuits, induction heads, activation
+patching of the indirect-object task, causal tracing and fact editing, and the Fourier
+algorithm behind grokking.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An attention-only transformer is a sum of paths. With the attention patterns A^h held fixed, every head is linear in the residual stream, so the logits expand exactly into a direct path, one term per head and one per virtual head through two layers:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/circuits/images/thumb/sphx_glr_plot_10_circuits_framework_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/circuits/plot_10_circuits_framework`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A mathematical framework for transformer circuits (Elhage et al., 2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An induction head completes patterns: having seen ... A B ..., at the next A it attends to the B that followed it last time and copies it. It needs two heads in two layers. A previous-token head writes each token&#x27;s predecessor into its residual stream, and the induction head&#x27;s key reads that (K-composition), so the query A matches the position whose previous token was A:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/circuits/images/thumb/sphx_glr_plot_11_induction_heads_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/circuits/plot_11_induction_heads`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Induction heads (Olsson et al., 2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Where does a model store &quot;the Eiffel Tower is in Paris&quot;? Meng et al. answered with causal tracing. Run the prompt with the subject&#x27;s embeddings drowned in noise, so the answer&#x27;s probability collapses. Then restore one clean activation at a time and see which ones bring it back:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/circuits/images/thumb/sphx_glr_plot_12_causal_tracing_rome_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/circuits/plot_12_causal_tracing_rome`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Locating and editing factual associations (Meng et al., 2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In &quot;when Mary and John went to the store, John gave a drink to&quot;, a model should answer Mary, the indirect object (IO), not John, the repeated subject (S). Wang et al. found the circuit for this in GPT-2 small with activation patching. Run the model on a corrupted prompt, overwrite one activation with its value from the clean run, and see how much of the clean behaviour comes back:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/circuits/images/thumb/sphx_glr_plot_14_ioi_patching_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/circuits/plot_14_ioi_patching`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Activation patching and the IOI circuit (Wang et al., 2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A small network trained on half of all sums (a + b) \bmod p memorizes the training pairs almost at once, then, long after, under weight decay, generalizes: test accuracy jumps from chance to near 1. Nanda et al. reverse engineered the generalizing solution. The embedding writes each token as waves \cos(w_k a), \sin(w_k a) at a few key frequencies w_k = 2\pi k / p, and the network combines them with trigonometric identities into">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/circuits/images/thumb/sphx_glr_plot_16_grokking_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/circuits/plot_16_grokking`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Grokking and Fourier progress measures (Power et al., 2022; Nanda et al., 2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Features
+--------
+
+Many features in few dimensions: superposition in toy models, sparse autoencoders that
+pull the features back out, and attribution graphs built on transcoders.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Why do neurons respond to many unrelated things? Elhage et al. trained the smallest model that can show it: n features compressed into m &lt; n dimensions and read back,">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/features/images/thumb/sphx_glr_plot_13_superposition_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/features/plot_13_superposition`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Toy models of superposition (Elhage et al., 2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If a model stores more features than it has neurons (superposition), no single neuron is a feature. Bricken et al. and Cunningham et al. undid the compression with a sparse autoencoder (SAE) trained on the activations h. It is an overcomplete dictionary whose codes are pushed towards zero:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/features/images/thumb/sphx_glr_plot_17_saes_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/features/plot_17_saes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sparse autoencoders and monosemantic features (Bricken et al., 2023; Cunningham et al., 2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="SAEs find features but not how they connect. Ameisen et al. replace each MLP with a transcoder, a sparse dictionary trained to map the MLP&#x27;s input to its output. On one prompt they then freeze the attention patterns and norm scales and add the transcoder&#x27;s error as a constant. The replacement model reproduces the real one exactly and is linear in its leaves: token embeddings, active features and errors. Every node&#x27;s value then splits into edge weights, gradient times value,">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/features/images/thumb/sphx_glr_plot_19_attribution_graphs_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/features/plot_19_attribution_graphs`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Attribution graphs from transcoders (Ameisen et al., 2025)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Representations
+---------------
+
+What a hidden state encodes and how to use it: linear probes, concept vectors, the logit
+and tuned lens, a board state inside a game model, and steering vectors.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A probe asks what a layer makes linearly available. Freeze the network, read the activations h_\ell(x) at layer \ell and fit a softmax regression to a property y of the input:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/representations/images/thumb/sphx_glr_plot_04_linear_probes_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/representations/plot_04_linear_probes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Linear classifier probes (Alain and Bengio, 2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="TCAV asks whether a human concept matters to a class. Collect examples of the concept and random examples, read their activations at a layer and fit a linear classifier between them; its unit normal v_C is the concept activation vector. The concept&#x27;s sensitivity for an input is the directional derivative of the class logit along it, and the TCAV score is the fraction of the class&#x27;s inputs where it is positive:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/representations/images/thumb/sphx_glr_plot_07_tcav_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/representations/plot_07_tcav`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Testing with concept activation vectors (Kim et al., 2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A transformer adds to one residual stream, block after block, and decodes only the last one. The logit lens decodes every intermediate stream with the model&#x27;s own final norm and unembedding, to watch the prediction form:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/representations/images/thumb/sphx_glr_plot_09_logit_lens_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/representations/plot_09_logit_lens`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The logit lens and the tuned lens (nostalgebraist, 2020; Belrose et al., 2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A transformer trained only on move sequences never sees a board. Li et al. found the board could nevertheless be decoded from its activations, and Nanda et al. showed it is linear once squares are labelled relative to the player to move (mine, theirs, empty) instead of black and white. One probe per square s reads the residual stream h_\ell:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/representations/images/thumb/sphx_glr_plot_15_othello_world_model_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/representations/plot_15_othello_world_model`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">An emergent world model in Othello-GPT (Li et al., 2023; Nanda et al., 2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If a concept is a direction in the residual stream, adding that direction should switch the concept on. Activation addition takes the mean difference of activations between paired prompts that differ only in the concept and adds a multiple of it during a new run:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/representations/images/thumb/sphx_glr_plot_18_steering_vectors_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/representations/plot_18_steering_vectors`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Steering vectors and representation reading (Turner et al., 2023; Zou et al., 2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/interpretability/attribution/index.rst
+   /api/gallery/interpretability/circuits/index.rst
+   /api/gallery/interpretability/features/index.rst
+   /api/gallery/interpretability/representations/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: interpretability_python.zip </api/gallery/interpretability/interpretability_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: interpretability_jupyter.zip </api/gallery/interpretability/interpretability_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

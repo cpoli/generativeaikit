@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Attention and transformers: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/attention_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.attention hub · History · Examples · Exercises · API reference “We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with ..." />
+<meta name="description" content="generativeaikit.attention hub · History · Examples · Exercises · API reference “We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with ..." />
+
+    <title>Attention and transformers: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/attention_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/attention_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Recurrent networks: breakthroughs" href="recurrent_breakthroughs.html" />
+    <link rel="prev" title="Tokenization: breakthroughs" href="tokens_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Attention and transformers: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="attention-and-transformers-breakthroughs">
+<h1>Attention and transformers: breakthroughs<a class="headerlink" href="#attention-and-transformers-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/attention.html"><span class="doc">generativeaikit.attention hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/attention/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/attention.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/attention.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“We propose a new simple network architecture, the Transformer, based solely on
+attention mechanisms, dispensing with recurrence and convolutions entirely.”
+– Ashish Vaswani et al., 2017</p>
+</div></blockquote>
+<p>Attention began as a fix for one bottleneck: an RNN translator had to squeeze a whole
+sentence into one state, and in 2014 its decoder was allowed to look back at every
+encoder state instead. Three years later the transformer kept only the look-back:
+scaled dot products, many heads, and position vectors added to the input, because
+attention by itself cannot tell where a token sits.</p>
+<p>Most of what followed answers one of two questions. <em>Where is a token?</em> Relative
+offsets, rotations and linear biases replaced absolute positions, each promising to
+carry a model trained on short inputs to longer ones. <em>What does it cost?</em> Full
+attention compares every pair of tokens and caches every key and value, so sparse
+patterns, sliding windows, shared key-value heads, low-rank latents and attention
+sinks trade a little quality for memory. Pre-LN and gated feed-forward layers changed
+the block around attention.</p>
+<p>This chronology traces those ideas through <a class="reference internal" href="../api/attention.html#module-generativeaikit.attention" title="generativeaikit.attention"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.attention</span></code></a>. Every variant is a
+drop-in replacement for <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.attention.CausalSelfAttention" title="generativeaikit.neural.systems.attention.CausalSelfAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">CausalSelfAttention</span></code></a> inside one
+configurable <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.transformer.TransformerLM" title="generativeaikit.attention.systems.transformer.TransformerLM"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformerLM</span></code></a>, trained on
+<a class="reference internal" href="../api/neural.html#module-generativeaikit.neural" title="generativeaikit.neural"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.neural</span></code></a> with the copy, recall and Shakespeare data of
+<a class="reference internal" href="../api/datasets.html#module-generativeaikit.datasets" title="generativeaikit.datasets"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.datasets</span></code></a>. Each entry gives the key equation and links the code and a
+gallery example that reproduces the effect at tiny scale.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#additive-attention" id="id1">2014 – Additive attention</a></p></li>
+<li><p><a class="reference internal" href="#multiplicative-attention" id="id2">2015 – Multiplicative attention</a></p></li>
+<li><p><a class="reference internal" href="#scaled-dot-product-attention" id="id3">2017 – Scaled dot-product attention</a></p></li>
+<li><p><a class="reference internal" href="#multi-head-attention" id="id4">2017 – Multi-head attention</a></p></li>
+<li><p><a class="reference internal" href="#sinusoidal-positions" id="id5">2017 – Sinusoidal positions</a></p></li>
+<li><p><a class="reference internal" href="#relative-position-representations" id="id6">2018 – Relative position representations</a></p></li>
+<li><p><a class="reference internal" href="#sparse-transformers" id="id7">2019 – Sparse transformers</a></p></li>
+<li><p><a class="reference internal" href="#multi-query-attention" id="id8">2019 – Multi-query attention</a></p></li>
+<li><p><a class="reference internal" href="#pre-layer-normalization" id="id9">2020 – Pre-layer normalization</a></p></li>
+<li><p><a class="reference internal" href="#glu-variants-in-the-feed-forward-layer" id="id10">2020 – GLU variants in the feed-forward layer</a></p></li>
+<li><p><a class="reference internal" href="#longformer" id="id11">2020 – Longformer</a></p></li>
+<li><p><a class="reference internal" href="#rotary-position-embeddings" id="id12">2021 – Rotary position embeddings</a></p></li>
+<li><p><a class="reference internal" href="#alibi-attention-with-linear-biases" id="id13">2022 – ALiBi: attention with linear biases</a></p></li>
+<li><p><a class="reference internal" href="#grouped-query-attention" id="id14">2023 – Grouped-query attention</a></p></li>
+<li><p><a class="reference internal" href="#position-interpolation" id="id15">2023 – Position interpolation</a></p></li>
+<li><p><a class="reference internal" href="#attention-sinks" id="id16">2023 – Attention sinks</a></p></li>
+<li><p><a class="reference internal" href="#multi-head-latent-attention-check" id="id17">2024 – Multi-head latent attention [check]</a></p></li>
+</ul>
+</nav>
+<section id="additive-attention">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">2014 – Additive attention</a><a class="headerlink" href="#additive-attention" title="Link to this heading">#</a></h2>
+<p>An RNN encoder-decoder squeezes the whole source sentence into its final state, and
+its translations degrade with length. Bahdanau, Cho and Bengio let the decoder look
+back at every encoder state instead, scoring each with a one-hidden-layer network and
+reading a softmax-weighted average, so the alignment between source and target is
+learned with the translation:</p>
+<div class="math notranslate nohighlight">
+\[e_{ij} = v^\top \tanh(W s_{i-1} + U h_j), \qquad
+a_{ij} = \frac{\exp e_{ij}}{\sum_k \exp e_{ik}}, \qquad
+c_i = \sum_j a_{ij} h_j .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.classic.AdditiveAttention" title="generativeaikit.attention.systems.classic.AdditiveAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.classic.AdditiveAttention</span></code></a> inside the GRU
+encoder-decoder <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.classic.Seq2SeqAttention" title="generativeaikit.attention.systems.classic.Seq2SeqAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">Seq2SeqAttention</span></code></a>, on sequence reversal instead
+of English-French translation; the learned alignment is the anti-diagonal.</p>
+<p><em>References:</em> D. Bahdanau, K. Cho and Y. Bengio, “Neural machine translation by jointly
+learning to align and translate”, <em>ICLR</em> (2015),
+<a class="reference external" href="https://arxiv.org/abs/1409.0473">arXiv:1409.0473</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="An RNN encoder-decoder squeezes the whole source into its final state. Bahdanau, Cho and Bengio let the decoder look back instead: at output step i it scores every encoder state h_j with a one-hidden-layer network, takes a softmax, and reads the weighted average"><img alt="" src="../_images/sphx_glr_plot_01_additive_attention_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/foundations/plot_01_additive_attention.html"><span class="doc">Additive attention (Bahdanau et al., 2014)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Additive attention (Bahdanau et al., 2014)</div>
+</div></div></section>
+<section id="multiplicative-attention">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">2015 – Multiplicative attention</a><a class="headerlink" href="#multiplicative-attention" title="Link to this heading">#</a></h2>
+<p>Luong, Pham and Manning simplified the scorer to a product of the current decoder
+state with each encoder state, and added a location-only variant that predicts the
+alignment from the decoder state alone. The parameter-free dot score is the one the
+transformer kept:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{score}(h_t, \bar h_s) = h_t^\top \bar h_s, \quad
+h_t^\top W_a \bar h_s \quad\text{or}\quad (W_a h_t)_s, \qquad
+\tilde h_t = \tanh\left(W_c [c_t; h_t]\right).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.classic.MultiplicativeAttention" title="generativeaikit.attention.systems.classic.MultiplicativeAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.classic.MultiplicativeAttention</span></code></a> with the
+<code class="docutils literal notranslate"><span class="pre">&quot;dot&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;general&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;location&quot;</span></code> scores, in the same GRU model and reversal
+task as the previous entry.</p>
+<p><em>References:</em> M.-T. Luong, H. Pham and C. D. Manning, “Effective approaches to
+attention-based neural machine translation”, <em>EMNLP</em> (2015),
+<a class="reference external" href="https://arxiv.org/abs/1508.04025">arXiv:1508.04025</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Luong, Pham and Manning simplified Bahdanau&#x27;s scorer. The decoder first updates its state h_t, then scores the encoder states \bar h_s by a product:"><img alt="" src="../_images/sphx_glr_plot_02_multiplicative_attention_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/foundations/plot_02_multiplicative_attention.html"><span class="doc">Multiplicative attention (Luong et al., 2015)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Multiplicative attention (Luong et al., 2015)</div>
+</div></div></section>
+<section id="scaled-dot-product-attention">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">2017 – Scaled dot-product attention</a><a class="headerlink" href="#scaled-dot-product-attention" title="Link to this heading">#</a></h2>
+<p>The transformer scores every query against every key by a dot product divided by
+<span class="math notranslate nohighlight">\(\sqrt{d_k}\)</span>. With unit-variance entries a dot product has variance <span class="math notranslate nohighlight">\(d_k\)</span>;
+unscaled, wide heads saturate the softmax and its Jacobian, the only path for
+gradients, vanishes:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.self_attention.SelfAttention" title="generativeaikit.attention.systems.self_attention.SelfAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.self_attention.SelfAttention</span></code></a>, a drop-in
+replacement for <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.attention.CausalSelfAttention" title="generativeaikit.neural.systems.attention.CausalSelfAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">CausalSelfAttention</span></code></a>, and
+<a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.transformer.softmax_saturation" title="generativeaikit.attention.systems.transformer.softmax_saturation"><code class="xref py py-func docutils literal notranslate"><span class="pre">softmax_saturation()</span></code></a>, which measures the softmax collapse on
+random inputs rather than in a trained translation model.</p>
+<p><em>References:</em> A. Vaswani et al., “Attention is all you need”, <em>NeurIPS</em> (2017),
+<a class="reference external" href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The transformer scores every query against every key by a dot product and divides by \sqrt{d_k}:"><img alt="" src="../_images/sphx_glr_plot_03_scaled_dot_product_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/foundations/plot_03_scaled_dot_product.html"><span class="doc">Scaled dot-product attention (Vaswani et al., 2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Scaled dot-product attention (Vaswani et al., 2017)</div>
+</div></div></section>
+<section id="multi-head-attention">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">2017 – Multi-head attention</a><a class="headerlink" href="#multi-head-attention" title="Link to this heading">#</a></h2>
+<p>The same paper runs <span class="math notranslate nohighlight">\(h\)</span> attentions in parallel, each in a <span class="math notranslate nohighlight">\(d/h\)</span>
+subspace, and concatenates them. The parameter count does not depend on <span class="math notranslate nohighlight">\(h\)</span>,
+and the heads divide the work between them:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{MultiHead}(X) = [\mathrm{head}_1; \dots; \mathrm{head}_h] W^O, \qquad
+\mathrm{head}_i = \mathrm{Attention}(X W_i^Q, X W_i^K, X W_i^V).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.transformer.TransformerLM" title="generativeaikit.attention.systems.transformer.TransformerLM"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.transformer.TransformerLM</span></code></a> with 1, 2, 4 and 8
+heads on an 8-symbol copy task, and
+<a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.transformer.TransformerLM.attention_maps" title="generativeaikit.attention.systems.transformer.TransformerLM.attention_maps"><code class="xref py py-meth docutils literal notranslate"><span class="pre">attention_maps()</span></code></a> to find the head that does the
+lookup.</p>
+<p><em>References:</em> A. Vaswani et al., “Attention is all you need”, <em>NeurIPS</em> (2017),
+<a class="reference external" href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a>, sec. 3.2.2.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="One softmax gives each query one weighted average. Multi-head attention runs h smaller attentions in parallel, each in its own d_k = d/h subspace, and concatenates them:"><img alt="" src="../_images/sphx_glr_plot_04_multi_head_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/foundations/plot_04_multi_head.html"><span class="doc">Multi-head attention (Vaswani et al., 2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Multi-head attention (Vaswani et al., 2017)</div>
+</div></div></section>
+<section id="sinusoidal-positions">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">2017 – Sinusoidal positions</a><a class="headerlink" href="#sinusoidal-positions" title="Link to this heading">#</a></h2>
+<p>Attention is permutation-equivariant, so the transformer adds a position vector to
+each embedding: each pair of dimensions is a clock at its own frequency, and a shift by
+<span class="math notranslate nohighlight">\(k\)</span> is a fixed rotation, which the authors hoped would extrapolate to unseen
+lengths:</p>
+<div class="math notranslate nohighlight">
+\[PE_{p, 2i} = \sin\!\left(p / 10000^{2i/d}\right), \qquad
+PE_{p, 2i+1} = \cos\!\left(p / 10000^{2i/d}\right).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.extrapolation.position_model" title="generativeaikit.attention.systems.extrapolation.position_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.extrapolation.position_model()</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">&quot;sinusoidal&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;learned&quot;</span></code> positions, trained short and tested at twice the
+length on copy and recall with <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.transformer.loss_by_position" title="generativeaikit.attention.systems.transformer.loss_by_position"><code class="xref py py-func docutils literal notranslate"><span class="pre">loss_by_position()</span></code></a>. The
+sinusoids are scaled by <span class="math notranslate nohighlight">\(1/\sqrt{d}\)</span> so that they do not drown embeddings of
+standard deviation 0.02.</p>
+<p><em>References:</em> A. Vaswani et al., “Attention is all you need”, <em>NeurIPS</em> (2017),
+<a class="reference external" href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a>, sec. 3.5.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Attention is permutation-equivariant: shuffle the inputs and the outputs shuffle with them. The transformer adds a position vector to each token embedding,"><img alt="" src="../_images/sphx_glr_plot_05_sinusoidal_positions_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/positions/plot_05_sinusoidal_positions.html"><span class="doc">Sinusoidal positions (Vaswani et al., 2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Sinusoidal positions (Vaswani et al., 2017)</div>
+</div></div></section>
+<section id="relative-position-representations">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">2018 – Relative position representations</a><a class="headerlink" href="#relative-position-representations" title="Link to this heading">#</a></h2>
+<p>Shaw, Uszkoreit and Vaswani add a learned vector for each clipped offset to the keys,
+so attention sees “3 back” rather than “at 37”, and no input length produces an
+unseen embedding. A lookup farther than the clip distance becomes invisible:</p>
+<div class="math notranslate nohighlight">
+\[e_{ij} = \frac{q_i \cdot \left(k_j + a_{\mathrm{clip}(j - i, -K, K)}\right)}{\sqrt{d_k}} .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.positions.RelativeAttention" title="generativeaikit.attention.systems.positions.RelativeAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.positions.RelativeAttention</span></code></a> with key offsets
+only (no value offsets) and <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.positions.relative_buckets" title="generativeaikit.attention.systems.positions.relative_buckets"><code class="xref py py-func docutils literal notranslate"><span class="pre">relative_buckets()</span></code></a>, on copy and
+recall rather than translation.</p>
+<p><em>References:</em> P. Shaw, J. Uszkoreit and A. Vaswani, “Self-attention with relative position
+representations”, <em>NAACL</em> (2018),
+<a class="reference external" href="https://arxiv.org/abs/1803.02155">arXiv:1803.02155</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="What a token usually needs from position is not &quot;I am at 37&quot; but &quot;that key is 3 back&quot;. Shaw, Uszkoreit and Vaswani add a learned vector for each clipped offset to the keys:"><img alt="" src="../_images/sphx_glr_plot_06_relative_positions_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/positions/plot_06_relative_positions.html"><span class="doc">Relative positions (Shaw et al., 2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Relative positions (Shaw et al., 2018)</div>
+</div></div></section>
+<section id="sparse-transformers">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2019 – Sparse transformers</a><a class="headerlink" href="#sparse-transformers" title="Link to this heading">#</a></h2>
+<p>Child, Gray, Radford and Sutskever factorize full attention into heads that each
+keep about <span class="math notranslate nohighlight">\(\sqrt{n}\)</span> keys per query: a strided pattern of the last
+<span class="math notranslate nohighlight">\(\ell\)</span> keys and every <span class="math notranslate nohighlight">\(\ell\)</span>-th key, or a fixed pattern of blocks. Each
+layer costs <span class="math notranslate nohighlight">\(O(n\sqrt{n})\)</span> and two layers still connect every pair:</p>
+<div class="math notranslate nohighlight">
+\[A^{(1)}_i = \{ j : 0 \le i - j &lt; \ell \}, \qquad
+A^{(2)}_i = \{ j : (i - j) \bmod \ell = 0 \}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.sparse.strided_mask" title="generativeaikit.attention.systems.sparse.strided_mask"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.sparse.strided_mask()</span></code></a>,
+<a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.sparse.fixed_mask" title="generativeaikit.attention.systems.sparse.fixed_mask"><code class="xref py py-func docutils literal notranslate"><span class="pre">fixed_mask()</span></code></a> and <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.sparse.MaskedAttention" title="generativeaikit.attention.systems.sparse.MaskedAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaskedAttention</span></code></a>, with the
+union of both heads’ sets in every layer and dense masks rather than block-sparse
+kernels; <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.sparse.reachable" title="generativeaikit.attention.systems.sparse.reachable"><code class="xref py py-func docutils literal notranslate"><span class="pre">reachable()</span></code></a> checks the two-hop connectivity.</p>
+<p><em>References:</em> R. Child, S. Gray, A. Radford and I. Sutskever, “Generating long sequences with
+sparse transformers”, <a class="reference external" href="https://arxiv.org/abs/1904.10509">arXiv:1904.10509</a>
+(2019).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Full attention compares every query with every earlier key, O(n^2) pairs. Child, Gray, Radford and Sutskever factorize it into heads that each keep about \sqrt{n} keys per query. The strided pattern keeps the last \ell keys and every \ell-th key,"><img alt="" src="../_images/sphx_glr_plot_10_sparse_transformers_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/efficiency/plot_10_sparse_transformers.html"><span class="doc">Sparse transformers (Child et al., 2019)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Sparse transformers (Child et al., 2019)</div>
+</div></div></section>
+<section id="multi-query-attention">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2019 – Multi-query attention</a><a class="headerlink" href="#multi-query-attention" title="Link to this heading">#</a></h2>
+<p>At decode time a transformer re-reads every cached key and value, so memory
+bandwidth limits it. Shazeer keeps a query per head but shares one key head and one
+value head among all of them, dividing the cache by the number of heads:</p>
+<div class="math notranslate nohighlight">
+\[\text{head}_h = \operatorname{softmax}\!\left(\frac{Q_h K^\top}{\sqrt{d_k}}\right) V,
+\qquad K = X W_K, \; V = X W_V \text{ shared by every } h .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.kv.MultiQueryAttention" title="generativeaikit.attention.systems.kv.MultiQueryAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.kv.MultiQueryAttention</span></code></a> and
+<a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.kv.cache_bytes" title="generativeaikit.attention.systems.kv.cache_bytes"><code class="xref py py-func docutils literal notranslate"><span class="pre">cache_bytes()</span></code></a>, compared on associative recall with the MLP widened to
+equal parameter counts.</p>
+<p><em>References:</em> N. Shazeer, “Fast transformer decoding: one write-head is all you need”,
+<a class="reference external" href="https://arxiv.org/abs/1911.02150">arXiv:1911.02150</a> (2019).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Generating one token re-reads the cached keys and values of every earlier token, so at decode time memory bandwidth, not arithmetic, limits a transformer. Shazeer keeps a query per head but shares a single key head and value head among all of them,"><img alt="" src="../_images/sphx_glr_plot_11_multi_query_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/efficiency/plot_11_multi_query.html"><span class="doc">Multi-query attention (Shazeer, 2019)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Multi-query attention (Shazeer, 2019)</div>
+</div></div></section>
+<section id="pre-layer-normalization">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">2020 – Pre-layer normalization</a><a class="headerlink" href="#pre-layer-normalization" title="Link to this heading">#</a></h2>
+<p>The original transformer normalizes after each residual sum and needs a learning-rate
+warmup. Xiong and colleagues show that this post-LN placement gives uneven gradients
+across layers at initialization, and that moving the normalization inside the branch
+trains without warmup:</p>
+<div class="math notranslate nohighlight">
+\[x_{l+1} = x_l + F\!\left(\operatorname{LN}(x_l)\right)
+\quad\text{instead of}\quad x_{l+1} = \operatorname{LN}(x_l + F(x_l)).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.transformer.TransformerLM" title="generativeaikit.attention.systems.transformer.TransformerLM"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.transformer.TransformerLM</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">placement=&quot;pre&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;post&quot;</span></code> and <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.transformer.layer_grad_norms" title="generativeaikit.attention.systems.transformer.layer_grad_norms"><code class="xref py py-func docutils literal notranslate"><span class="pre">layer_grad_norms()</span></code></a>, a
+6-layer model on a copy task rather than translation and BERT.</p>
+<p><em>References:</em> R. Xiong et al., “On layer normalization in the transformer architecture”,
+<em>ICML</em> (2020), <a class="reference external" href="https://arxiv.org/abs/2002.04745">arXiv:2002.04745</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The original transformer normalizes after each residual sum (post-LN), x_{l+1} = \operatorname{LN}(x_l + F(x_l)), and needs a learning-rate warmup to train at all. Xiong and colleagues move the normalization inside the branch (pre-LN),"><img alt="" src="../_images/sphx_glr_plot_15_pre_layer_norm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/blocks/plot_15_pre_layer_norm.html"><span class="doc">Pre-LN transformers (Xiong et al., 2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Pre-LN transformers (Xiong et al., 2020)</div>
+</div></div></section>
+<section id="glu-variants-in-the-feed-forward-layer">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">2020 – GLU variants in the feed-forward layer</a><a class="headerlink" href="#glu-variants-in-the-feed-forward-layer" title="Link to this heading">#</a></h2>
+<p>Shazeer replaces the first projection of the feed-forward layer with a gated linear
+unit, the product of two projections, one through an activation. With the hidden width
+cut to <span class="math notranslate nohighlight">\(\tfrac83 d\)</span> to keep the parameter count, GEGLU and SwiGLU had the lowest
+perplexity:</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{FFN}_{\mathrm{GLU}}(x) = \bigl(\sigma(xW) \odot xV\bigr)W_2 .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.transformer.GatedMLP" title="generativeaikit.attention.systems.transformer.GatedMLP"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.transformer.GatedMLP</span></code></a> through the <code class="docutils literal notranslate"><span class="pre">mlp</span></code>
+argument of <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.transformer.TransformerLM" title="generativeaikit.attention.systems.transformer.TransformerLM"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformerLM</span></code></a>, in 2-layer character models of
+about 25k parameters trained on Shakespeare for 800 steps rather than T5 on C4.</p>
+<p><em>References:</em> N. Shazeer, “GLU variants improve transformer”,
+<a class="reference external" href="https://arxiv.org/abs/2002.05202">arXiv:2002.05202</a> (2020).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The transformer&#x27;s feed-forward layer is \max(0, xW_1)W_2. Shazeer replaces the first projection with a gated linear unit (Dauphin et al. 2017), the product of two projections, one passed through an activation \sigma:"><img alt="" src="../_images/sphx_glr_plot_16_glu_variants_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/blocks/plot_16_glu_variants.html"><span class="doc">GLU variants in the feed-forward layer (Shazeer, 2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">GLU variants in the feed-forward layer (Shazeer, 2020)</div>
+</div></div></section>
+<section id="longformer">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2020 – Longformer</a><a class="headerlink" href="#longformer" title="Link to this heading">#</a></h2>
+<p>Beltagy, Peters and Cohan combine a sliding window, linear in the length, with
+<em>global</em> attention on a few task-chosen tokens that attend to every position and are
+attended to by every position, so any two tokens are two hops apart:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A_i = \{ j : |i - j| &lt; w \} \cup G \cup
+\begin{cases} \{0, \dots, n - 1\} &amp; i \in G \\ \varnothing &amp; \text{otherwise.} \end{cases}\end{split}\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.sparse.sliding_window_mask" title="generativeaikit.attention.systems.sparse.sliding_window_mask"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.sparse.sliding_window_mask()</span></code></a> with its global
+tokens in a causal model, on a task whose first symbol must be repeated 15 positions
+later, instead of long-document question answering.</p>
+<p><em>References:</em> I. Beltagy, M. E. Peters and A. Cohan, “Longformer: the long-document
+transformer”, <a class="reference external" href="https://arxiv.org/abs/2004.05150">arXiv:2004.05150</a> (2020).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A sliding window lets each token attend to the w keys nearest to it: cost O(n w), linear in the length, and L layers see L (w - 1) tokens back. Beltagy, Peters and Cohan add global attention on a few task-chosen tokens (the classification token, or the question in question answering), which attend to every position and are attended to by every position,"><img alt="" src="../_images/sphx_glr_plot_14_longformer_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/efficiency/plot_14_longformer.html"><span class="doc">Longformer: sliding windows with global tokens (Beltagy et al., 2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Longformer: sliding windows with global tokens (Beltagy et al., 2020)</div>
+</div></div></section>
+<section id="rotary-position-embeddings">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2021 – Rotary position embeddings</a><a class="headerlink" href="#rotary-position-embeddings" title="Link to this heading">#</a></h2>
+<p>RoPE rotates each pair of query and key dimensions by an angle proportional to the
+position. Rotations compose, so the score depends on the offset alone, with no learned
+table:</p>
+<div class="math notranslate nohighlight">
+\[\langle R_m q, R_n k \rangle = \langle q, R_{n - m} k \rangle, \qquad
+\theta_i = 10000^{-2i/d}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.positions.RotaryAttention" title="generativeaikit.attention.systems.positions.RotaryAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.positions.RotaryAttention</span></code></a>,
+<a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.positions.rotary_angles" title="generativeaikit.attention.systems.positions.rotary_angles"><code class="xref py py-func docutils literal notranslate"><span class="pre">rotary_angles()</span></code></a> and <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.positions.apply_rotary" title="generativeaikit.attention.systems.positions.apply_rotary"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_rotary()</span></code></a>, trained
+short and tested long on copy and recall.</p>
+<p><em>References:</em> J. Su et al., “RoFormer: enhanced transformer with rotary position embedding”,
+<a class="reference external" href="https://arxiv.org/abs/2104.09864">arXiv:2104.09864</a> (2021); <em>Neurocomputing</em> 568
+(2024).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="RoPE encodes position by rotating queries and keys instead of adding vectors to the input. Each pair of dimensions (x_{2i}, x_{2i+1}) of a query or key at position m is rotated by the angle m\theta_i, with \theta_i = 10000^{-2i/d}. Rotations compose, so the score depends on the offset alone:"><img alt="" src="../_images/sphx_glr_plot_07_rotary_embeddings_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/positions/plot_07_rotary_embeddings.html"><span class="doc">Rotary position embeddings (Su et al., 2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Rotary position embeddings (Su et al., 2021)</div>
+</div></div></section>
+<section id="alibi-attention-with-linear-biases">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2022 – ALiBi: attention with linear biases</a><a class="headerlink" href="#alibi-attention-with-linear-biases" title="Link to this heading">#</a></h2>
+<p>Press, Smith and Lewis drop position embeddings and subtract a penalty proportional
+to distance from every logit, with a fixed geometric slope per head. A longer input
+only adds keys with larger penalties, so the models extrapolate:</p>
+<div class="math notranslate nohighlight">
+\[e_{ij} = \frac{q_i \cdot k_j}{\sqrt{d_k}} - m_h (i - j), \qquad m_h = 2^{-8h/H}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.positions.ALiBiAttention" title="generativeaikit.attention.systems.positions.ALiBiAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.positions.ALiBiAttention</span></code></a> and
+<a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.positions.alibi_slopes" title="generativeaikit.attention.systems.positions.alibi_slopes"><code class="xref py py-func docutils literal notranslate"><span class="pre">alibi_slopes()</span></code></a>, on recall trained with 4 pairs and tested up to 8
+rather than on WikiText-103.</p>
+<p><em>References:</em> O. Press, N. A. Smith and M. Lewis, “Train short, test long: attention with
+linear biases enables input length extrapolation”, <em>ICLR</em> (2022),
+<a class="reference external" href="https://arxiv.org/abs/2108.12409">arXiv:2108.12409</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="&quot;Train short, test long.&quot; Press, Smith and Lewis drop position embeddings altogether and subtract a penalty proportional to distance from every attention logit,"><img alt="" src="../_images/sphx_glr_plot_08_alibi_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/positions/plot_08_alibi.html"><span class="doc">ALiBi: attention with linear biases (Press et al., 2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">ALiBi: attention with linear biases (Press et al., 2022)</div>
+</div></div></section>
+<section id="grouped-query-attention">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2023 – Grouped-query attention</a><a class="headerlink" href="#grouped-query-attention" title="Link to this heading">#</a></h2>
+<p>Ainslie and colleagues interpolate between multi-head and multi-query attention:
+query heads in <span class="math notranslate nohighlight">\(G\)</span> groups share one key-value head each. A multi-head checkpoint
+is converted by mean-pooling each group’s key and value projections, then briefly
+uptrained:</p>
+<div class="math notranslate nohighlight">
+\[\text{head}_h = \operatorname{softmax}\!\left(
+\frac{Q_h K_{g(h)}^\top}{\sqrt{d_k}}\right) V_{g(h)}, \qquad
+g(h) = \left\lfloor \frac{h G}{H} \right\rfloor .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.kv.GroupedQueryAttention" title="generativeaikit.attention.systems.kv.GroupedQueryAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.kv.GroupedQueryAttention</span></code></a> and
+<a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.kv.mha_to_gqa" title="generativeaikit.attention.systems.kv.mha_to_gqa"><code class="xref py py-func docutils literal notranslate"><span class="pre">mha_to_gqa()</span></code></a>, converting a 4-head recall model to 4, 2 and 1 groups and
+uptraining for 10% of its steps rather than 5% of T5’s.</p>
+<p><em>References:</em> J. Ainslie et al., “GQA: training generalized multi-query transformer models
+from multi-head checkpoints”, <em>EMNLP</em> (2023),
+<a class="reference external" href="https://arxiv.org/abs/2305.13245">arXiv:2305.13245</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Multi-query attention shrinks the cache by the number of heads but can lose quality. Ainslie and colleagues interpolate: H query heads in G groups, each group sharing one key-value head,"><img alt="" src="../_images/sphx_glr_plot_12_grouped_query_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/efficiency/plot_12_grouped_query.html"><span class="doc">Grouped-query attention (Ainslie et al., 2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Grouped-query attention (Ainslie et al., 2023)</div>
+</div></div></section>
+<section id="position-interpolation">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2023 – Position interpolation</a><a class="headerlink" href="#position-interpolation" title="Link to this heading">#</a></h2>
+<p>To run a RoPE model beyond its trained length, Chen, Wong, Chen and Tian divide every
+position by the extension factor, so the long input reuses the trained range of angles,
+then fine-tune briefly; extrapolated attention scores can blow up while interpolated
+ones stay bounded:</p>
+<div class="math notranslate nohighlight">
+\[f'(x, m) = f\!\left(x, \frac{m}{s}\right), \qquad s = L'/L .\]</div>
+<p><em>Implementation:</em> the <code class="docutils literal notranslate"><span class="pre">scale</span></code> of <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.positions.RotaryAttention" title="generativeaikit.attention.systems.positions.RotaryAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.positions.RotaryAttention</span></code></a>,
+extending recall models from 10 to 18 tokens. At 1.8 times the trained length the
+result is mixed, as the example reports; the paper’s gain is at 16 times.</p>
+<p><em>References:</em> S. Chen, S. Wong, L. Chen and Y. Tian, “Extending context window of large
+language models via positional interpolation”,
+<a class="reference external" href="https://arxiv.org/abs/2306.15595">arXiv:2306.15595</a> (2023).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A RoPE model trained on L tokens has only seen rotation angles m\theta_i for m &lt; L. To run it on L&#x27; &gt; L tokens, Chen, Wong, Chen and Tian interpolate rather than extrapolate: divide every position by s = L&#x27;/L,"><img alt="" src="../_images/sphx_glr_plot_09_position_interpolation_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/positions/plot_09_position_interpolation.html"><span class="doc">Position interpolation (Chen et al., 2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Position interpolation (Chen et al., 2023)</div>
+</div></div></section>
+<section id="attention-sinks">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2023 – Attention sinks</a><a class="headerlink" href="#attention-sinks" title="Link to this heading">#</a></h2>
+<p>Xiao and colleagues found why a sliding-window cache fails once the first token
+leaves it: softmax weights sum to one, so heads with nothing to read park their mass on
+the first token. Keeping a few initial keys beside the window (StreamingLLM) restores
+the model:</p>
+<div class="math notranslate nohighlight">
+\[\text{visible}(i) = \{\, j \le i : i - j &lt; w \ \text{or}\ j &lt; s \,\}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.sinks.sink_mass" title="generativeaikit.attention.systems.sinks.sink_mass"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.sinks.sink_mass()</span></code></a>,
+<a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.sinks.streaming_mask" title="generativeaikit.attention.systems.sinks.streaming_mask"><code class="xref py py-func docutils literal notranslate"><span class="pre">streaming_mask()</span></code></a> and <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.sinks.sink_model" title="generativeaikit.attention.systems.sinks.sink_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">sink_model()</span></code></a>, an 85k-parameter
+character model trained with a start token and loaded from a checkpoint. Its sink is
+weak, so keeping it recovers only part of the windowed loss.</p>
+<p><em>References:</em> G. Xiao, Y. Tian, B. Chen, S. Han and M. Lewis, “Efficient streaming language
+models with attention sinks”, <em>ICLR</em> (2024),
+<a class="reference external" href="https://arxiv.org/abs/2309.17453">arXiv:2309.17453</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A model served on an endless stream must bound its key-value cache. The obvious bound, a sliding window of the last w tokens, fails as soon as the first token leaves the window. Xiao and colleagues found why: softmax weights sum to one, so a head with nothing to read parks its mass on a token every query can see, the first. Evicting that sink moves the parked mass onto real tokens. Keeping the first few keys beside the window (StreamingLLM) restores the model:"><img alt="" src="../_images/sphx_glr_plot_17_attention_sinks_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/streaming/plot_17_attention_sinks.html"><span class="doc">Attention sinks (Xiao et al., 2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Attention sinks (Xiao et al., 2023)</div>
+</div></div></section>
+<section id="multi-head-latent-attention-check">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2024 – Multi-head latent attention [check]</a><a class="headerlink" href="#multi-head-latent-attention-check" title="Link to this heading">#</a></h2>
+<p>DeepSeek-V2 caches one low-rank latent per token and rebuilds every head’s keys and
+values from it. With <span class="math notranslate nohighlight">\(d_c = 4 d_h\)</span> and a decoupled rotary key of width
+<span class="math notranslate nohighlight">\(d_h/2\)</span> (RoPE cannot pass through the absorbed up-projection), the cache is
+<span class="math notranslate nohighlight">\(\tfrac92 d_h\)</span> numbers per token and layer, that of GQA with 2.25 groups, and the
+paper reports quality above multi-head attention and a 93.3% smaller cache than
+DeepSeek 67B:</p>
+<div class="math notranslate nohighlight">
+\[c_t = W^{DKV} x_t \in \mathbb{R}^{d_c}, \qquad
+k_t = W^{UK} c_t, \quad v_t = W^{UV} c_t .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.kv.MultiHeadLatentAttention" title="generativeaikit.attention.systems.kv.MultiHeadLatentAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.attention.systems.kv.MultiHeadLatentAttention</span></code></a> and
+<a class="reference internal" href="../api/attention.html#generativeaikit.attention.systems.kv.LatentCache" title="generativeaikit.attention.systems.kv.LatentCache"><code class="xref py py-class docutils literal notranslate"><span class="pre">LatentCache</span></code></a>, without the decoupled rotary key (so with learned
+positions), compared with MHA, GQA and MQA at equal parameters on recall. At this
+tiny scale sharing heads keeps more quality per cache byte than the latent.</p>
+<p><em>References:</em> DeepSeek-AI, “DeepSeek-V2: a strong, economical, and efficient
+mixture-of-experts language model”,
+<a class="reference external" href="https://arxiv.org/abs/2405.04434">arXiv:2405.04434</a> (2024), sec. 2.1.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Grouped-query attention shrinks the cache by sharing heads. DeepSeek-V2 instead caches one low-rank latent per token and rebuilds every head&#x27;s keys and values from it,"><img alt="" src="../_images/sphx_glr_plot_13_latent_attention_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/attention/efficiency/plot_13_latent_attention.html"><span class="doc">Multi-head latent attention (DeepSeek-AI, 2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Multi-head latent attention (DeepSeek-AI, 2024)</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tokens_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Tokenization: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="recurrent_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Recurrent networks: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additive-attention">2014 – Additive attention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multiplicative-attention">2015 – Multiplicative attention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scaled-dot-product-attention">2017 – Scaled dot-product attention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-head-attention">2017 – Multi-head attention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sinusoidal-positions">2017 – Sinusoidal positions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#relative-position-representations">2018 – Relative position representations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sparse-transformers">2019 – Sparse transformers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-query-attention">2019 – Multi-query attention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-layer-normalization">2020 – Pre-layer normalization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#glu-variants-in-the-feed-forward-layer">2020 – GLU variants in the feed-forward layer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#longformer">2020 – Longformer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rotary-position-embeddings">2021 – Rotary position embeddings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alibi-attention-with-linear-biases">2022 – ALiBi: attention with linear biases</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grouped-query-attention">2023 – Grouped-query attention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#position-interpolation">2023 – Position interpolation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#attention-sinks">2023 – Attention sinks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-head-latent-attention-check">2024 – Multi-head latent attention [check]</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/attention_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

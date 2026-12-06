@@ -1,0 +1,32 @@
+generativeaikit.neural: Neural networks
+=======================================
+
+Tape-based autodiff, layers, optimizers, a seeded training loop and a reference TinyGPT: the engine every other domain trains with.
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: History
+      :link: /history/neural_breakthroughs
+      :link-type: doc
+
+      The breakthroughs behind this subpackage, linked to the implementation.
+
+   .. grid-item-card:: Examples
+      :link: /api/gallery/neural/index
+      :link-type: doc
+
+      The runnable example gallery.
+
+   .. grid-item-card:: Exercises
+      :link: /exercises/neural
+      :link-type: doc
+
+      Exercises with worked solutions.
+
+   .. grid-item-card:: API reference
+      :link: /api/neural
+      :link-type: doc
+
+      Every public class and function.
+

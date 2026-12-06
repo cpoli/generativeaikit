@@ -1,0 +1,87 @@
+
+
+.. _sphx_glr_api_gallery_pretraining_schedules:
+
+Learning-rate schedules
+-----------------------
+
+Warm restarts, warmup for large batches and warmup-stable-decay, all on the
+same character-level Shakespeare model.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Loshchilov and Hutter annealed the learning rate along half a cosine and then restarted it at the top, with each cycle T_\text{mult} times longer than the last:">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/schedules/images/thumb/sphx_glr_plot_02_sgdr_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/schedules/plot_02_sgdr`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cosine annealing with warm restarts (SGDR, 2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Goyal et al. trained ResNet-50 on ImageNet in one hour by growing the minibatch to 8,192 images. Two rules made it work. The linear scaling rule: multiply the batch by k, multiply the SGD learning rate by k. And gradual warmup: the scaled rate is too large for the first steps, while the weights are changing fast, so ramp up to it linearly,">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/schedules/images/thumb/sphx_glr_plot_04_large_batch_warmup_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/schedules/plot_04_large_batch_warmup`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Linear scaling and warmup for large batches (Goyal et al., 2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A cosine schedule needs the length of the run in advance: stop it early and the learning rate is still high, continue it and there is nothing left to decay. MiniCPM&#x27;s warmup-stable-decay (WSD) schedule warms up, holds the learning rate constant for as long as wanted, and cools down only at the end,">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/schedules/images/thumb/sphx_glr_plot_15_wsd_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/schedules/plot_15_wsd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Warmup-stable-decay schedules (Hu et al., 2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/pretraining/schedules/plot_02_sgdr
+   /api/gallery/pretraining/schedules/plot_04_large_batch_warmup
+   /api/gallery/pretraining/schedules/plot_15_wsd
+

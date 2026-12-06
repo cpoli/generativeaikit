@@ -1,0 +1,32 @@
+generativeaikit.scaling: Scaling laws
+=====================================
+
+Power laws in parameters, data and compute, compute-optimal allocation, and the curves fitted from sweeps of tiny models.
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: History
+      :link: /history/scaling_breakthroughs
+      :link-type: doc
+
+      The breakthroughs behind this subpackage, linked to the implementation.
+
+   .. grid-item-card:: Examples
+      :link: /api/gallery/scaling/index
+      :link-type: doc
+
+      The runnable example gallery.
+
+   .. grid-item-card:: Exercises
+      :link: /exercises/scaling
+      :link-type: doc
+
+      Exercises with worked solutions.
+
+   .. grid-item-card:: API reference
+      :link: /api/scaling
+      :link-type: doc
+
+      Every public class and function.
+

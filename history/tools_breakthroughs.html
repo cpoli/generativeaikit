@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Tool use and agents: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/tools_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.tools hub · History · Examples · Exercises · API reference “A language model can teach itself to use external tools via simple APIs.” – T. Schick et al., Toolformer, 2023 A language..." />
+<meta name="description" content="generativeaikit.tools hub · History · Examples · Exercises · API reference “A language model can teach itself to use external tools via simple APIs.” – T. Schick et al., Toolformer, 2023 A language..." />
+
+    <title>Tool use and agents: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/tools_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/tools_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Interpretability: breakthroughs" href="interpretability_breakthroughs.html" />
+    <link rel="prev" title="Reasoning: breakthroughs" href="reasoning_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Tool use and agents: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="tool-use-and-agents-breakthroughs">
+<h1>Tool use and agents: breakthroughs<a class="headerlink" href="#tool-use-and-agents-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/tools.html"><span class="doc">generativeaikit.tools hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/tools/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/tools.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/tools.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“A language model can teach itself to use external tools via simple APIs.”
+– T. Schick et al., <em>Toolformer</em>, 2023</p>
+</div></blockquote>
+<p>A language model stores what it learned in its weights, and it cannot look anything up.
+Most of this chapter is about giving it somewhere to look. The first line is
+<em>retrieval</em>. It began in libraries long before neural networks: term weighting in 1972
+and BM25 in 1994, then hashing, quantization and graphs that make nearest-neighbour
+search cheap at scale, then from 2020 learned dense encoders. The second line puts
+retrieval <em>inside</em> the model. Memory networks attend over stored sentences, kNN-LM
+mixes a datastore into the next-token distribution, RAG marginalises over retrieved
+passages and RETRO cross-attends to neighbour chunks. The third line, from 2022, makes
+the model an <em>agent</em>. It interleaves reasoning with tool calls, teaches itself when a
+call pays off, learns from its own failures in text, argues with peers and keeps a
+memory stream of its own. A coda measures how well a long context is actually used.</p>
+<p>This chronology traces the ideas behind <a class="reference internal" href="../api/tools.html#module-generativeaikit.tools" title="generativeaikit.tools"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.tools</span></code></a>, from Spärck Jones’s
+inverse document frequency in 1972 to generative agents in 2023. Under the scope rule
+every tool is simulated in-process: a calculator, a key-value store, a toy database
+and a gridworld. The corpus is the bundled Shakespeare, split into speeches, and
+model output is never executed. Each entry links to the code and to the gallery
+example that reproduces it.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#tf-idf-inverse-document-frequency" id="id1">1972 – TF-IDF: inverse document frequency</a></p></li>
+<li><p><a class="reference internal" href="#bm25-saturation-and-length-normalisation" id="id2">1994 – BM25: saturation and length normalisation</a></p></li>
+<li><p><a class="reference internal" href="#locality-sensitive-hashing" id="id3">1998 – Locality-sensitive hashing</a></p></li>
+<li><p><a class="reference internal" href="#product-quantization" id="id4">2011 – Product quantization</a></p></li>
+<li><p><a class="reference internal" href="#memory-networks" id="id5">2015 – Memory networks</a></p></li>
+<li><p><a class="reference internal" href="#hnsw-navigable-small-world-graphs" id="id6">2016 – HNSW: navigable small-world graphs</a></p></li>
+<li><p><a class="reference internal" href="#knn-lm-a-datastore-for-the-next-token" id="id7">2020 – kNN-LM: a datastore for the next token</a></p></li>
+<li><p><a class="reference internal" href="#dpr-dense-passage-retrieval" id="id8">2020 – DPR: dense passage retrieval</a></p></li>
+<li><p><a class="reference internal" href="#rag-retrieval-augmented-generation" id="id9">2020 – RAG: retrieval-augmented generation</a></p></li>
+<li><p><a class="reference internal" href="#colbert-late-interaction" id="id10">2020 – ColBERT: late interaction</a></p></li>
+<li><p><a class="reference internal" href="#retro-chunked-cross-attention" id="id11">2021 – RETRO: chunked cross-attention</a></p></li>
+<li><p><a class="reference internal" href="#react-reasoning-and-acting" id="id12">2022 – ReAct: reasoning and acting</a></p></li>
+<li><p><a class="reference internal" href="#toolformer-self-supervised-tool-calls" id="id13">2023 – Toolformer: self-supervised tool calls</a></p></li>
+<li><p><a class="reference internal" href="#reflexion-verbal-reinforcement" id="id14">2023 – Reflexion: verbal reinforcement</a></p></li>
+<li><p><a class="reference internal" href="#multi-agent-debate" id="id15">2023 – Multi-agent debate</a></p></li>
+<li><p><a class="reference internal" href="#lost-in-the-middle" id="id16">2023 – Lost in the middle</a></p></li>
+<li><p><a class="reference internal" href="#generative-agents" id="id17">2023 – Generative agents</a></p></li>
+</ul>
+</nav>
+<section id="tf-idf-inverse-document-frequency">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">1972 – TF-IDF: inverse document frequency</a><a class="headerlink" href="#tf-idf-inverse-document-frequency" title="Link to this heading">#</a></h2>
+<p>Spärck Jones argued that a term’s value for retrieval falls with the number of
+documents it occurs in. A word found everywhere tells you nothing. Weighting term
+frequency by that rarity, and ranking by the cosine of the weighted vectors (Salton’s
+vector space model), gave the baseline that ruled search for two decades:</p>
+<div class="math notranslate nohighlight">
+\[w_{t,d} = \mathrm{tf}_{t,d} \log\frac{N}{n_t}, \qquad
+s(q, d) = \frac{w_q^\top w_d}{\lVert w_q \rVert \lVert w_d \rVert}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.sparse.InvertedIndex" title="generativeaikit.tools.systems.sparse.InvertedIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.sparse.InvertedIndex</span></code></a> holds the
+postings lists in compressed sparse row form, and
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.sparse.sparse_search" title="generativeaikit.tools.systems.sparse.sparse_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.sparse.sparse_search()</span></code></a> scores with <code class="docutils literal notranslate"><span class="pre">weighting=&quot;tf-idf&quot;</span></code>,
+touching only the postings of the query terms. The documents are about 6000 Shakespeare
+speeches rather than a library catalogue.
+<em>References:</em> K. Spärck Jones, “A statistical interpretation of term specificity and
+its application in retrieval”, <em>Journal of Documentation</em> 28, 1972,
+<a class="reference external" href="https://doi.org/10.1108/eb026526">doi:10.1108/eb026526</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Spärck Jones argued that a query word should count for less the more documents contain it. With N documents of which n_t contain term t, the weight is"><img alt="" src="../_images/sphx_glr_plot_01_tfidf_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/search/plot_01_tfidf.html"><span class="doc">Inverse document frequency and TF-IDF (1972)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Inverse document frequency and TF-IDF (1972)</div>
+</div></div></section>
+<section id="bm25-saturation-and-length-normalisation">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">1994 – BM25: saturation and length normalisation</a><a class="headerlink" href="#bm25-saturation-and-length-normalisation" title="Link to this heading">#</a></h2>
+<p>Robertson and colleagues derived a ranking function from a probabilistic model of term
+occurrence. The second occurrence of a word adds less than the first, and long
+documents are discounted. Tuned at TREC as Okapi BM25, it remains the sparse baseline
+that dense retrievers are measured against:</p>
+<div class="math notranslate nohighlight">
+\[s(q, d) = \sum_{t \in q} \mathrm{idf}(t)\,
+\frac{\mathrm{tf}_{t,d} (k_1 + 1)}
+{\mathrm{tf}_{t,d} + k_1 \big(1 - b + b\,|d| / \overline{|d|}\big)}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.sparse.sparse_search" title="generativeaikit.tools.systems.sparse.sparse_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.sparse.sparse_search()</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">weighting=&quot;bm25&quot;</span></code> and Lucene’s always-positive IDF. The example compares it with the
+coordination, IDF and TF-IDF weightings by success&#64;k.
+<em>References:</em> S. E. Robertson et al., “Okapi at TREC-3”, 1994,
+<a class="reference external" href="https://trec.nist.gov/pubs/trec3/papers/city.ps.gz">NIST</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Robertson and Walker&#x27;s Okapi BM25 came out of the probabilistic relevance model. It saturates term frequency and normalises by document length,"><img alt="" src="../_images/sphx_glr_plot_02_bm25_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/search/plot_02_bm25.html"><span class="doc">BM25 (1994)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">BM25 (1994)</div>
+</div></div></section>
+<section id="locality-sensitive-hashing">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">1998 – Locality-sensitive hashing</a><a class="headerlink" href="#locality-sensitive-hashing" title="Link to this heading">#</a></h2>
+<p>Indyk and Motwani made approximate nearest-neighbour search sublinear with hash
+functions under which close points collide more often than far ones. Charikar’s
+random-hyperplane hash (2002) does this for the angle. One bit records which side of a
+random hyperplane a vector falls on, <span class="math notranslate nohighlight">\(b\)</span> bits form a bucket, and <span class="math notranslate nohighlight">\(L\)</span> tables
+give a point several chances to meet its neighbours:</p>
+<div class="math notranslate nohighlight">
+\[P\big[h(x) = h(y)\big] = 1 - \frac{\theta(x, y)}{\pi}, \qquad
+P[\text{candidate}] = 1 - \Big(1 - \big(1 - \tfrac{\theta}{\pi}\big)^{b}\Big)^{L}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.ann.HyperplaneLSH" title="generativeaikit.tools.systems.ann.HyperplaneLSH"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.ann.HyperplaneLSH</span></code></a> hashes 64-dimensional
+LSA vectors (<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.sparse.lsa" title="generativeaikit.tools.systems.sparse.lsa"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.sparse.lsa()</span></code></a>) and re-ranks the candidates
+exactly. Recall is measured against <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.ann.exact_search" title="generativeaikit.tools.systems.ann.exact_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.ann.exact_search()</span></code></a>.
+<em>References:</em> P. Indyk and R. Motwani, “Approximate nearest neighbors: towards removing
+the curse of dimensionality”, STOC 1998,
+<a class="reference external" href="https://doi.org/10.1145/276698.276876">doi:10.1145/276698.276876</a>; M. Charikar,
+“Similarity estimation techniques from rounding algorithms”, STOC 2002,
+<a class="reference external" href="https://doi.org/10.1145/509907.509965">doi:10.1145/509907.509965</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Indyk and Motwani made sublinear near-neighbour search possible with hash functions that collide more often for close points. Charikar&#x27;s random hyperplanes give one for the angle \theta between two vectors: a bit is the side of a random hyperplane, and"><img alt="" src="../_images/sphx_glr_plot_03_lsh_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/search/plot_03_lsh.html"><span class="doc">Locality-sensitive hashing (1998)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Locality-sensitive hashing (1998)</div>
+</div></div></section>
+<section id="product-quantization">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">2011 – Product quantization</a><a class="headerlink" href="#product-quantization" title="Link to this heading">#</a></h2>
+<p>Jégou, Douze and Schmid compressed each vector to a few bytes. They split it into
+<span class="math notranslate nohighlight">\(m\)</span> blocks, run k-means in each block, and store only the centroid indices. A
+query’s distance to every stored vector is then a sum of <span class="math notranslate nohighlight">\(m\)</span> table look-ups. The
+asymmetric version keeps the query exact:</p>
+<div class="math notranslate nohighlight">
+\[\lVert q - x \rVert^2 \approx \sum_{j=1}^{m}
+\big\lVert q^{(j)} - c^{(j)}_{i_j(x)} \big\rVert^2 .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.ann.ProductQuantizer" title="generativeaikit.tools.systems.ann.ProductQuantizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.ann.ProductQuantizer</span></code></a>, with codebooks
+from <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.ann.kmeans" title="generativeaikit.tools.systems.ann.kmeans"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.ann.kmeans()</span></code></a>. The example compares recall against
+bytes per vector on the LSA vectors.
+<em>References:</em> H. Jégou, M. Douze and C. Schmid, “Product quantization for nearest
+neighbor search”, <em>IEEE TPAMI</em> 33, 2011,
+<a class="reference external" href="https://doi.org/10.1109/TPAMI.2010.57">doi:10.1109/TPAMI.2010.57</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Jégou, Douze and Schmid compressed vectors to a few bytes for search in memory. Split a vector into m sub-vectors, run k-means with k^ centroids in each block, and store the centroid indices: m \log_2 k^ bits. A query&#x27;s distance to a stored vector is a sum of table look-ups,"><img alt="" src="../_images/sphx_glr_plot_04_pq_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/search/plot_04_pq.html"><span class="doc">Product quantization (2011)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Product quantization (2011)</div>
+</div></div></section>
+<section id="memory-networks">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">2015 – Memory networks</a><a class="headerlink" href="#memory-networks" title="Link to this heading">#</a></h2>
+<p>Weston, Chopra and Bordes gave a network an explicit memory of sentences, and
+Sukhbaatar et al. made reading it a soft attention trained end to end. Each <em>hop</em>
+attends over the memories and adds the result to the question state, so a question
+that needs two facts takes two hops:</p>
+<div class="math notranslate nohighlight">
+\[p_i = \operatorname{softmax}_i\big((u^k)^\top m_i\big), \qquad
+u^{k+1} = u^k + \sum_i p_i\, c_i .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.memnet.MemN2N" title="generativeaikit.tools.systems.memnet.MemN2N"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.memnet.MemN2N</span></code></a>, with adjacent weight
+tying and a learned temporal encoding, trained by
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.memnet.train_memn2n" title="generativeaikit.tools.systems.memnet.train_memn2n"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.memnet.train_memn2n()</span></code></a>. The stories come from
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.memnet.story_task" title="generativeaikit.tools.systems.memnet.story_task"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.memnet.story_task()</span></code></a>, a seeded rebuild of bAbI tasks 1 and 2.
+<em>References:</em> J. Weston, S. Chopra and A. Bordes, “Memory networks”,
+<a class="reference external" href="https://arxiv.org/abs/1410.3916">arXiv:1410.3916</a>; S. Sukhbaatar et al.,
+“End-to-end memory networks”, NeurIPS 2015,
+<a class="reference external" href="https://arxiv.org/abs/1503.08895">arXiv:1503.08895</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Weston, Chopra and Bordes gave a model an explicit memory of sentences to read from; Sukhbaatar et al. made the read a soft attention so it trains end to end. With memory vectors m_i, output vectors c_i and a question state u^1, each hop k computes"><img alt="" src="../_images/sphx_glr_plot_05_memnn_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/memory/plot_05_memnn.html"><span class="doc">Memory networks (2015)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Memory networks (2015)</div>
+</div></div></section>
+<section id="hnsw-navigable-small-world-graphs">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">2016 – HNSW: navigable small-world graphs</a><a class="headerlink" href="#hnsw-navigable-small-world-graphs" title="Link to this heading">#</a></h2>
+<p>Malkov and Yashunin built a hierarchy of proximity graphs. Each element joins the
+layers up to a random top level, a greedy search starts in the sparse upper layers,
+and it descends to the dense bottom layer. The search touches a logarithmic number of
+nodes, and HNSW became the default index of vector databases:</p>
+<div class="math notranslate nohighlight">
+\[\ell = \big\lfloor -\ln U \cdot m_L \big\rfloor, \quad U \sim \mathcal U(0, 1),
+\qquad m_L = 1 / \ln M .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.ann.HNSW" title="generativeaikit.tools.systems.ann.HNSW"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.ann.HNSW</span></code></a>, with the simple
+neighbour selection (the paper’s Algorithm 3, not the heuristic) and a search beam <code class="docutils literal notranslate"><span class="pre">ef</span></code>. The levels come from
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.ann.hnsw_levels" title="generativeaikit.tools.systems.ann.hnsw_levels"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.ann.hnsw_levels()</span></code></a>. Thousands of vectors stand in for
+billions.
+<em>References:</em> Y. A. Malkov and D. A. Yashunin, “Efficient and robust approximate
+nearest neighbor search using hierarchical navigable small world graphs”,
+<a class="reference external" href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Malkov and Yashunin&#x27;s HNSW is a proximity graph with skip-list layers. A node&#x27;s top layer is drawn as"><img alt="" src="../_images/sphx_glr_plot_06_hnsw_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/search/plot_06_hnsw.html"><span class="doc">Hierarchical navigable small-world graphs (2016)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hierarchical navigable small-world graphs (2016)</div>
+</div></div></section>
+<section id="knn-lm-a-datastore-for-the-next-token">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2020 – kNN-LM: a datastore for the next token</a><a class="headerlink" href="#knn-lm-a-datastore-for-the-next-token" title="Link to this heading">#</a></h2>
+<p>Khandelwal et al. kept a trained language model frozen and stored a pair (hidden
+state, next token) for every position of a text. At test time the nearest keys vote for
+the next token, and their vote is mixed with the model’s own distribution. Nothing is
+retrained, so memorising more text means adding rows to the store:</p>
+<div class="math notranslate nohighlight">
+\[p(y \mid x) = (1 - \lambda)\, p_{LM}(y \mid x)
++ \lambda \sum_{(k_i, v_i) \in \mathcal N(x)} [v_i = y]\,
+\frac{e^{-\lVert h(x) - k_i \rVert^2 / T}}{\sum_j e^{-\lVert h(x) - k_j \rVert^2 / T}} .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.retrieval_lm.build_datastore" title="generativeaikit.tools.systems.retrieval_lm.build_datastore"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.retrieval_lm.build_datastore()</span></code></a>,
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.retrieval_lm.knn_probs" title="generativeaikit.tools.systems.retrieval_lm.knn_probs"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.retrieval_lm.knn_probs()</span></code></a> and
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.retrieval_lm.interpolation_curve" title="generativeaikit.tools.systems.retrieval_lm.interpolation_curve"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.retrieval_lm.interpolation_curve()</span></code></a>. They sit next to a
+30k-parameter character TinyGPT, whose perplexity is measured on
+<code class="docutils literal notranslate"><span class="pre">shakespeare(&quot;val&quot;)</span></code>. The store has 64k keys rather than 103M.
+<em>References:</em> U. Khandelwal et al., “Generalization through memorization: nearest
+neighbor language models”, ICLR 2020,
+<a class="reference external" href="https://arxiv.org/abs/1911.00172">arXiv:1911.00172</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Khandelwal et al. kept a trained language model frozen and stored, for every position of a text, the pair (hidden state, next token). At test time the hidden state looks up its k nearest keys, and their next tokens form a second distribution,"><img alt="" src="../_images/sphx_glr_plot_07_knn_lm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/augmented/plot_07_knn_lm.html"><span class="doc">kNN-LM: nearest neighbours for the next token (2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">kNN-LM: nearest neighbours for the next token (2020)</div>
+</div></div></section>
+<section id="dpr-dense-passage-retrieval">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2020 – DPR: dense passage retrieval</a><a class="headerlink" href="#dpr-dense-passage-retrieval" title="Link to this heading">#</a></h2>
+<p>Karpukhin et al. replaced sparse term matching with two encoders trained so that a
+question’s vector lands near its passage’s. Every other passage in the batch serves as
+a free negative. Dense vectors bridge the <em>lexical gap</em>: a query and its passage need
+not share a word:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal L = -\log \frac{e^{E_Q(q)^\top E_P(p^+)}}
+{e^{E_Q(q)^\top E_P(p^+)} + \sum_{p^-} e^{E_Q(q)^\top E_P(p^-)}} .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.dense.DualEncoder" title="generativeaikit.tools.systems.dense.DualEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.dense.DualEncoder</span></code></a> (mean-pooled
+embeddings, without BERT) and <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.dense.in_batch_loss" title="generativeaikit.tools.systems.dense.in_batch_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.dense.in_batch_loss()</span></code></a>. They
+are trained on <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.dense.lexical_gap_pairs" title="generativeaikit.tools.systems.dense.lexical_gap_pairs"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.dense.lexical_gap_pairs()</span></code></a>, synthetic
+query-passage pairs whose words are partly swapped for synonyms.
+<em>References:</em> V. Karpukhin et al., “Dense passage retrieval for open-domain question
+answering”, EMNLP 2020, <a class="reference external" href="https://arxiv.org/abs/2004.04906">arXiv:2004.04906</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Karpukhin et al. replaced BM25 in open-domain question answering with two encoders, E_Q and E_P, scored by an inner product and trained so each question beats the other passages in its batch,"><img alt="" src="../_images/sphx_glr_plot_08_dpr_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/dense/plot_08_dpr.html"><span class="doc">Dense passage retrieval (2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Dense passage retrieval (2020)</div>
+</div></div></section>
+<section id="rag-retrieval-augmented-generation">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">2020 – RAG: retrieval-augmented generation</a><a class="headerlink" href="#rag-retrieval-augmented-generation" title="Link to this heading">#</a></h2>
+<p>Lewis et al. treated the retrieved passage as a latent variable and marginalised it
+out. <em>RAG-sequence</em> uses one passage for the whole answer. <em>RAG-token</em> lets each token
+draw on a different passage:</p>
+<div class="math notranslate nohighlight">
+\[p_{\text{seq}}(y \mid x) = \sum_z p(z \mid x) \prod_i p(y_i \mid x, z, y_{&lt;i}),
+\qquad
+p_{\text{tok}}(y \mid x) = \prod_i \sum_z p(z \mid x)\, p(y_i \mid x, z, y_{&lt;i}).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.retrieval_lm.rag_marginal" title="generativeaikit.tools.systems.retrieval_lm.rag_marginal"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.retrieval_lm.rag_marginal()</span></code></a>, with
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.retrieval_lm.rag_inputs" title="generativeaikit.tools.systems.retrieval_lm.rag_inputs"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.retrieval_lm.rag_inputs()</span></code></a> and
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.retrieval_lm.train_masked_lm" title="generativeaikit.tools.systems.retrieval_lm.train_masked_lm"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.retrieval_lm.train_masked_lm()</span></code></a> for a character TinyGPT
+reading retrieved 32-character Shakespeare chunks. The retriever is
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.retrieval_lm.retrieve_chunks" title="generativeaikit.tools.systems.retrieval_lm.retrieve_chunks"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.retrieval_lm.retrieve_chunks()</span></code></a> over hashed n-gram embeddings and
+stays frozen; the paper trains its query encoder.
+<em>References:</em> P. Lewis et al., “Retrieval-augmented generation for knowledge-intensive
+NLP tasks”, NeurIPS 2020, <a class="reference external" href="https://arxiv.org/abs/2005.11401">arXiv:2005.11401</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Lewis et al. retrieved K passages z for an input x and let a generator condition on each one, marginalising the retriever out either once per sequence or at every token,"><img alt="" src="../_images/sphx_glr_plot_09_rag_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/augmented/plot_09_rag.html"><span class="doc">RAG: retrieval-augmented generation (2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">RAG: retrieval-augmented generation (2020)</div>
+</div></div></section>
+<section id="colbert-late-interaction">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">2020 – ColBERT: late interaction</a><a class="headerlink" href="#colbert-late-interaction" title="Link to this heading">#</a></h2>
+<p>Khattab and Zaharia kept one vector per token instead of pooling each passage into
+one. A query token scores its best match among the passage’s tokens, so an exact word
+match stays a sharp signal. Passage vectors are still computed offline:</p>
+<div class="math notranslate nohighlight">
+\[s(q, p) = \sum_{i \in q} \max_{j \in p} E(q_i)^\top E(p_j) .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.dense.ColBERT" title="generativeaikit.tools.systems.dense.ColBERT"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.dense.ColBERT</span></code></a>, trained with the same
+in-batch loss and budget as the dual encoder, and searched by
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.dense.dense_search" title="generativeaikit.tools.systems.dense.dense_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.dense.dense_search()</span></code></a>.
+<em>References:</em> O. Khattab and M. Zaharia, “ColBERT: efficient and effective passage
+search via contextualized late interaction over BERT”, SIGIR 2020,
+<a class="reference external" href="https://arxiv.org/abs/2004.12832">arXiv:2004.12832</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Khattab and Zaharia kept one vector per token instead of pooling a passage into one. The score sums, over query tokens, the best match among the passage&#x27;s tokens,"><img alt="" src="../_images/sphx_glr_plot_10_colbert_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/dense/plot_10_colbert.html"><span class="doc">ColBERT: late interaction (2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">ColBERT: late interaction (2020)</div>
+</div></div></section>
+<section id="retro-chunked-cross-attention">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2021 – RETRO: chunked cross-attention</a><a class="headerlink" href="#retro-chunked-cross-attention" title="Link to this heading">#</a></h2>
+<p>Borgeaud et al. split the input into chunks and retrieved neighbours for each one from
+a trillion-token database. The decoder cross-attends only to the neighbours of the
+<em>previous</em> chunk, which keeps it causal. The paper’s own caution is leakage: much of
+the gain comes from neighbours that overlap the evaluation text:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{CCA}(H_u, E_{u-1}) = \operatorname{softmax}\!\Big(
+\frac{H_u W_Q (E_{u-1} W_K)^\top}{\sqrt d}\Big) E_{u-1} W_V .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.retrieval_lm.RETRO" title="generativeaikit.tools.systems.retrieval_lm.RETRO"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.retrieval_lm.RETRO</span></code></a> and
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.retrieval_lm.ChunkedCrossAttention" title="generativeaikit.tools.systems.retrieval_lm.ChunkedCrossAttention"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.retrieval_lm.ChunkedCrossAttention</span></code></a>. The chunk index is
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.retrieval_lm.build_chunk_index" title="generativeaikit.tools.systems.retrieval_lm.build_chunk_index"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.retrieval_lm.build_chunk_index()</span></code></a>, which uses hashed n-gram
+embeddings in place of frozen BERT. The model has 40k parameters, and the example
+compares a train-only index with a leaked one.
+<em>References:</em> S. Borgeaud et al., “Improving language models by retrieving from
+trillions of tokens”, ICML 2022, <a class="reference external" href="https://arxiv.org/abs/2112.04426">arXiv:2112.04426</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Borgeaud et al. split the input into chunks of m tokens, retrieved neighbours (chunk plus continuation) for each, and let the decoder cross-attend to the neighbours of the previous chunk only, which keeps it causal:"><img alt="" src="../_images/sphx_glr_plot_11_retro_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/augmented/plot_11_retro.html"><span class="doc">RETRO: chunked cross-attention over neighbours (2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">RETRO: chunked cross-attention over neighbours (2021)</div>
+</div></div></section>
+<section id="react-reasoning-and-acting">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2022 – ReAct: reasoning and acting</a><a class="headerlink" href="#react-reasoning-and-acting" title="Link to this heading">#</a></h2>
+<p>Yao et al. prompted a model to interleave a <em>thought</em>, an <em>action</em> against a tool and
+the <em>observation</em> it returns. Reasoning plans the next call, and the observations
+ground the reasoning, so the model hallucinates less than with chain of thought alone.
+When the tools fail, falling back to chain of thought does best:</p>
+<div class="math notranslate nohighlight">
+\[\tau = (t_1, a_1, o_1, \dots, t_n, a_n, o_n), \qquad
+o_i = \mathrm{tool}(a_i), \quad (t_{i+1}, a_{i+1}) \sim \pi(\cdot \mid q, \tau_{\le i}).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.agents.react" title="generativeaikit.tools.systems.agents.react"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.agents.react()</span></code></a>,
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.agents.chain_of_thought" title="generativeaikit.tools.systems.agents.chain_of_thought"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.agents.chain_of_thought()</span></code></a> and
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.agents.react_then_cot" title="generativeaikit.tools.systems.agents.react_then_cot"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.agents.react_then_cot()</span></code></a>. They are scripted policies over a
+simulated company database (<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.environments.ToolBox" title="generativeaikit.tools.systems.environments.ToolBox"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.environments.ToolBox</span></code></a>), and
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.agents.ParametricMemory" title="generativeaikit.tools.systems.agents.ParametricMemory"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.agents.ParametricMemory</span></code></a> stands in for what an LLM
+recalls.
+<em>References:</em> S. Yao et al., “ReAct: synergizing reasoning and acting in language
+models”, ICLR 2023, <a class="reference external" href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Yao et al. interleaved free-text thoughts with tool calls and observations,"><img alt="" src="../_images/sphx_glr_plot_12_react_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/agents/plot_12_react.html"><span class="doc">ReAct: reasoning and acting (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">ReAct: reasoning and acting (2022)</div>
+</div></div></section>
+<section id="toolformer-self-supervised-tool-calls">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2023 – Toolformer: self-supervised tool calls</a><a class="headerlink" href="#toolformer-self-supervised-tool-calls" title="Link to this heading">#</a></h2>
+<p>Schick et al. let a model annotate its own training text with API calls. A call is kept
+only when inserting it and its result lowers the loss of the following tokens by at
+least <span class="math notranslate nohighlight">\(\tau\)</span>. The model is then fine-tuned on the kept calls, and it learns when
+a tool pays off:</p>
+<div class="math notranslate nohighlight">
+\[L^- - L^+ \ge \tau, \qquad
+L^+ = -\sum_j w_{j}\, \log p\big(x_{i+j} \mid \mathrm{e}(c, r), x_{&lt; i+j}\big),
+\quad L^- = \min\big(L(\varepsilon), L(\mathrm{e}(c, \varepsilon))\big).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.toolformer.filter_calls" title="generativeaikit.tools.systems.toolformer.filter_calls"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.toolformer.filter_calls()</span></code></a>,
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.toolformer.augment" title="generativeaikit.tools.systems.toolformer.augment"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.toolformer.augment()</span></code></a> and
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.toolformer.generate_with_tool" title="generativeaikit.tools.systems.toolformer.generate_with_tool"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.toolformer.generate_with_tool()</span></code></a>. A 27k-parameter character
+TinyGPT learns three-digit addition with a calculator. Candidate positions are
+enumerated rather than sampled from the model.
+<em>References:</em> T. Schick et al., “Toolformer: language models can teach themselves to
+use tools”, NeurIPS 2023, <a class="reference external" href="https://arxiv.org/abs/2302.04761">arXiv:2302.04761</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Schick et al. let a model propose API calls in its own training text, executed them, and kept a call only if its result made the following tokens easier to predict:"><img alt="" src="../_images/sphx_glr_plot_13_toolformer_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/agents/plot_13_toolformer.html"><span class="doc">Toolformer: a model that teaches itself to call tools (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Toolformer: a model that teaches itself to call tools (2023)</div>
+</div></div></section>
+<section id="reflexion-verbal-reinforcement">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2023 – Reflexion: verbal reinforcement</a><a class="headerlink" href="#reflexion-verbal-reinforcement" title="Link to this heading">#</a></h2>
+<p>Shinn et al. had an agent that failed a task write a short reflection on why, and
+prepended its last few reflections to the next attempt. No weights change, because the
+memory is text, yet success rises over trials:</p>
+<div class="math notranslate nohighlight">
+\[\tau_{t+1} \sim \pi(\cdot \mid \text{task}, \mathrm{mem}_t), \qquad
+\mathrm{mem}_{t+1} = \big(\mathrm{mem}_t + [\mathrm{reflect}(\tau_t)]\big)_{-\Omega:} .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.agents.reflexion" title="generativeaikit.tools.systems.agents.reflexion"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.agents.reflexion()</span></code></a> on
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.environments.GridWorld" title="generativeaikit.tools.systems.environments.GridWorld"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.environments.GridWorld</span></code></a> mazes from
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.agents.random_maze" title="generativeaikit.tools.systems.agents.random_maze"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.agents.random_maze()</span></code></a>. The policy is a greedy walker, and a
+reflection is the list of dead ends it met, written from a template.
+<em>References:</em> N. Shinn et al., “Reflexion: language agents with verbal reinforcement
+learning”, NeurIPS 2023, <a class="reference external" href="https://arxiv.org/abs/2303.11366">arXiv:2303.11366</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Shinn et al. let an agent that failed a task write a short reflection on why, and prepend the last few reflections to its next attempt. No weights change; the memory is text,"><img alt="" src="../_images/sphx_glr_plot_14_reflexion_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/agents/plot_14_reflexion.html"><span class="doc">Reflexion: verbal reinforcement (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Reflexion: verbal reinforcement (2023)</div>
+</div></div></section>
+<section id="multi-agent-debate">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2023 – Multi-agent debate</a><a class="headerlink" href="#multi-agent-debate" title="Link to this heading">#</a></h2>
+<p>Du et al. had several model instances answer, read each other’s answers and revise
+over a few rounds, which raised accuracy on arithmetic and factual questions. The gain
+needs a correct answer to be recognisable once seen. It shrinks when the agents make
+the same mistakes:</p>
+<div class="math notranslate nohighlight">
+\[a_{r+1} = a_r + (1 - a_r)\, v\, \big(1 - (1 - a_r)^{n-1}\big)
+\quad \text{(independent agents, verification only)} .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.agents.debate" title="generativeaikit.tools.systems.agents.debate"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.agents.debate()</span></code></a> simulates the agents as
+answer distributions: a correct-answer probability, a verification probability and a
+shared “trap” answer that correlates their errors. No text is generated.
+<em>References:</em> Y. Du et al., “Improving factuality and reasoning in language models
+through multiagent debate”, ICML 2024,
+<a class="reference external" href="https://arxiv.org/abs/2305.14325">arXiv:2305.14325</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Du et al. had several model instances answer, read each other&#x27;s answers, and revise over a few rounds. Accuracy rose with rounds, beyond a single model&#x27;s majority vote. A simple model of why: each agent can check an answer with probability v, and adopts a verified one,"><img alt="" src="../_images/sphx_glr_plot_15_debate_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/agents/plot_15_debate.html"><span class="doc">Multi-agent debate (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Multi-agent debate (2023)</div>
+</div></div></section>
+<section id="lost-in-the-middle">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2023 – Lost in the middle</a><a class="headerlink" href="#lost-in-the-middle" title="Link to this heading">#</a></h2>
+<p>Liu et al. moved the relevant document through a long context and found a U-shaped
+curve. Models used information at the start and the end of their input far better
+than in the middle. The example tests one candidate cause, the training distribution
+of relevant positions:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{acc}(i) = P\big[\hat y = y \mid \text{relevant item at position } i\big],
+\qquad
+w_i \propto e^{-s \min(i,\, P - 1 - i)} .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.context.recall_at_positions" title="generativeaikit.tools.systems.context.recall_at_positions"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.context.recall_at_positions()</span></code></a>,
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.context.train_recall" title="generativeaikit.tools.systems.context.train_recall"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.context.train_recall()</span></code></a> and
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.context.position_curve" title="generativeaikit.tools.systems.context.position_curve"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.context.position_curve()</span></code></a>. A TinyGPT is trained on
+associative recall with the queried pair drawn from
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.context.edge_weights" title="generativeaikit.tools.systems.context.edge_weights"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.context.edge_weights()</span></code></a>, in place of multi-document question
+answering.
+<em>References:</em> N. F. Liu et al., “Lost in the middle: how language models use long
+contexts”, <em>TACL</em> 12, 2024, <a class="reference external" href="https://arxiv.org/abs/2307.03172">arXiv:2307.03172</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Liu et al. moved the one relevant document through a long prompt and found that language models used it best at the start or end of the context and worst in the middle: a U-shaped curve. Here a tiny transformer does associative recall,"><img alt="" src="../_images/sphx_glr_plot_16_lost_in_the_middle_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/memory/plot_16_lost_in_the_middle.html"><span class="doc">Lost in the middle (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Lost in the middle (2023)</div>
+</div></div></section>
+<section id="generative-agents">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2023 – Generative agents</a><a class="headerlink" href="#generative-agents" title="Link to this heading">#</a></h2>
+<p>Park et al. populated a village with agents. Each one keeps a <em>memory stream</em> of
+observations, retrieves memories by recency, importance and relevance, and writes
+reflections when important events pile up. One agent’s party invitation spread through
+the village by conversation alone:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{score}(m) = \alpha\, \mathrm{recency}(m) + \beta\, \mathrm{importance}(m)
++ \gamma\, \mathrm{relevance}(m, q) .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.agents.MemoryStream" title="generativeaikit.tools.systems.agents.MemoryStream"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.agents.MemoryStream</span></code></a> and
+<a class="reference internal" href="../api/tools.html#generativeaikit.tools.systems.agents.village" title="generativeaikit.tools.systems.agents.village"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.tools.systems.agents.village()</span></code></a>. Relevance is the cosine of hashed
+bag-of-words vectors, and reflections are templates rather than LLM summaries.
+<em>References:</em> J. S. Park et al., “Generative agents: interactive simulacra of human
+behavior”, UIST 2023, <a class="reference external" href="https://arxiv.org/abs/2304.03442">arXiv:2304.03442</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Park et al. built a town of agents, each an LLM reading from a memory stream of observations. What an agent recalls for a situation is ranked by"><img alt="" src="../_images/sphx_glr_plot_17_generative_agents_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/tools/memory/plot_17_generative_agents.html"><span class="doc">Generative agents (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Generative agents (2023)</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="reasoning_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Reasoning: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="interpretability_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Interpretability: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tf-idf-inverse-document-frequency">1972 – TF-IDF: inverse document frequency</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bm25-saturation-and-length-normalisation">1994 – BM25: saturation and length normalisation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#locality-sensitive-hashing">1998 – Locality-sensitive hashing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#product-quantization">2011 – Product quantization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-networks">2015 – Memory networks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hnsw-navigable-small-world-graphs">2016 – HNSW: navigable small-world graphs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knn-lm-a-datastore-for-the-next-token">2020 – kNN-LM: a datastore for the next token</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dpr-dense-passage-retrieval">2020 – DPR: dense passage retrieval</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rag-retrieval-augmented-generation">2020 – RAG: retrieval-augmented generation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#colbert-late-interaction">2020 – ColBERT: late interaction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#retro-chunked-cross-attention">2021 – RETRO: chunked cross-attention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#react-reasoning-and-acting">2022 – ReAct: reasoning and acting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#toolformer-self-supervised-tool-calls">2023 – Toolformer: self-supervised tool calls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reflexion-verbal-reinforcement">2023 – Reflexion: verbal reinforcement</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-agent-debate">2023 – Multi-agent debate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lost-in-the-middle">2023 – Lost in the middle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generative-agents">2023 – Generative agents</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/tools_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

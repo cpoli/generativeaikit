@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="N-gram language models: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/ngrams_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.ngrams hub · History · Examples · Exercises · API reference “It must be recognized that the notion ‘probability of a sentence’ is an entirely useless one, under any known interpreta..." />
+<meta name="description" content="generativeaikit.ngrams hub · History · Examples · Exercises · API reference “It must be recognized that the notion ‘probability of a sentence’ is an entirely useless one, under any known interpreta..." />
+
+    <title>N-gram language models: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/ngrams_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/ngrams_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Tokenization: breakthroughs" href="tokens_breakthroughs.html" />
+    <link rel="prev" title="Neural networks: breakthroughs" href="neural_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">N-gram language models: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="n-gram-language-models-breakthroughs">
+<h1>N-gram language models: breakthroughs<a class="headerlink" href="#n-gram-language-models-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/ngrams.html"><span class="doc">generativeaikit.ngrams hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/ngrams/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/ngrams.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/ngrams.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“It must be recognized that the notion ‘probability of a sentence’ is an
+entirely useless one, under any known interpretation of this term.”
+– Noam Chomsky, 1969</p>
+<p>“Every time I fire a linguist, the performance of the speech recognizer
+goes up.”
+– attributed to Frederick Jelinek, 1980s</p>
+</div></blockquote>
+<p>A language model gives a probability to every sequence of tokens. Written by
+the chain rule as <span class="math notranslate nohighlight">\(P(w_1 \dots w_T) = \prod_t P(w_t \mid w_1 \dots
+w_{t-1})\)</span>, it is a next-token predictor, the same object a transformer
+learns today. For most of the twentieth century the predictor was an
+<em>n-gram</em> model: the history is cut to its last <span class="math notranslate nohighlight">\(n - 1\)</span> tokens and the
+conditional probabilities are estimated from counts. Markov counted vowels
+in a poem in 1913. Shannon used letter and word n-grams to measure the
+information in English, and speech recognition at IBM turned them into an
+engineering discipline built on perplexity and held-out data.</p>
+<p>The central problem was never counting but <em>smoothing</em>: most n-grams that a
+model will meet were never seen in training, and the maximum-likelihood
+estimate gives them probability zero. Forty years of work, from Good and
+Turing’s estimate of the unseen mass to interpolated and modified
+Kneser-Ney, measured by Chen and Goodman’s comparison, answered it as well
+as counts can. The neural language model of 2003 replaced counts with
+learned embeddings. The Pitman-Yor process explained Kneser-Ney as Bayesian
+inference, and Google’s web-scale “stupid backoff” showed that data can beat
+cleverness. In 2024, suffix arrays over trillions of tokens brought back the
+n-gram with <span class="math notranslate nohighlight">\(n\)</span> unbounded.</p>
+<p>This chronology traces those ideas through <a class="reference internal" href="../api/ngrams.html#module-generativeaikit.ngrams" title="generativeaikit.ngrams"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.ngrams</span></code></a>. Each entry
+states the problem, gives the method and its key equation, and links the
+code and a gallery example that reproduce it. Every model is trained on
+<a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.shakespeare" title="generativeaikit.datasets.shakespeare"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.datasets.shakespeare()</span></code></a>, about 200,000 words, and every
+perplexity is measured on its validation split, so the methods can be
+compared directly. That corpus is small by the standards of the later
+entries, and several examples show where a method’s advantage needs more
+data than that.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#markov-s-chains-of-letters" id="id1">1913 – Markov’s chains of letters</a></p></li>
+<li><p><a class="reference internal" href="#shannon-s-approximations-to-english" id="id2">1948 – Shannon’s approximations to English</a></p></li>
+<li><p><a class="reference internal" href="#zipf-s-law" id="id3">1949 – Zipf’s law</a></p></li>
+<li><p><a class="reference internal" href="#shannon-s-entropy-of-english" id="id4">1951 – Shannon’s entropy of English</a></p></li>
+<li><p><a class="reference internal" href="#the-good-turing-estimate" id="id5">1953 – The Good-Turing estimate</a></p></li>
+<li><p><a class="reference internal" href="#perplexity" id="id6">1977 – Perplexity</a></p></li>
+<li><p><a class="reference internal" href="#jelinek-mercer-interpolation" id="id7">1980 – Jelinek-Mercer interpolation</a></p></li>
+<li><p><a class="reference internal" href="#katz-back-off" id="id8">1987 – Katz back-off</a></p></li>
+<li><p><a class="reference internal" href="#church-and-hanks-s-word-association-norms" id="id9">1990 – Church and Hanks’s word association norms</a></p></li>
+<li><p><a class="reference internal" href="#manber-and-myers-s-suffix-arrays" id="id10">1990 – Manber and Myers’s suffix arrays</a></p></li>
+<li><p><a class="reference internal" href="#brown-clustering" id="id11">1992 – Brown clustering</a></p></li>
+<li><p><a class="reference internal" href="#kneser-ney-smoothing" id="id12">1995 – Kneser-Ney smoothing</a></p></li>
+<li><p><a class="reference internal" href="#chen-and-goodman-s-empirical-study" id="id13">1998 – Chen and Goodman’s empirical study</a></p></li>
+<li><p><a class="reference internal" href="#bengio-s-neural-probabilistic-language-model" id="id14">2003 – Bengio’s neural probabilistic language model</a></p></li>
+<li><p><a class="reference internal" href="#the-hierarchical-pitman-yor-language-model" id="id15">2006 – The hierarchical Pitman-Yor language model</a></p></li>
+<li><p><a class="reference internal" href="#stupid-backoff" id="id16">2007 – Stupid backoff</a></p></li>
+<li><p><a class="reference internal" href="#infini-gram" id="id17">2024 – Infini-gram</a></p></li>
+</ul>
+</nav>
+<section id="markov-s-chains-of-letters">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">1913 – Markov’s chains of letters</a><a class="headerlink" href="#markov-s-chains-of-letters" title="Link to this heading">#</a></h2>
+<p>Andrey Markov wanted a real example of dependent trials, to show that the
+law of large numbers did not need independence. He took the first 20,000
+letters of Pushkin’s <em>Eugene Onegin</em>, labelled each a vowel or a consonant,
+and counted. A vowel followed a vowel far less often than it followed a
+consonant, so the letters were not independent, but the frequencies still
+settled down. This was the first use of what are now called Markov chains, a
+process whose next state depends only on the current one:</p>
+<div class="math notranslate nohighlight">
+\[P(x_{t+1} = j \mid x_t = i) = P_{ij},
+\qquad \pi = \pi P \;\text{(the stationary distribution).}\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.markov.vowel_consonant" title="generativeaikit.ngrams.systems.markov.vowel_consonant"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.markov.vowel_consonant()</span></code></a>
+labels the letters, <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.markov.markov_chain" title="generativeaikit.ngrams.systems.markov.markov_chain"><code class="xref py py-func docutils literal notranslate"><span class="pre">markov_chain()</span></code></a>
+counts the transitions and
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.markov.stationary_distribution" title="generativeaikit.ngrams.systems.markov.stationary_distribution"><code class="xref py py-func docutils literal notranslate"><span class="pre">stationary_distribution()</span></code></a> finds
+<span class="math notranslate nohighlight">\(\pi\)</span>. The example repeats Markov’s count on Shakespeare’s letters.</p>
+<p><em>References:</em> A. A. Markov, “An example of statistical investigation of the
+text <em>Eugene Onegin</em> concerning the connection of samples in chains”,
+<em>Bulletin de l’Académie Impériale des Sciences de St.-Pétersbourg</em> 7(3),
+153–162 (1913); English translation in <em>Science in Context</em> 19(4), 591–600
+(2006), <a class="reference external" href="https://doi.org/10.1017/S0269889706001074">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Andrey Markov counted the vowels and consonants in the first 20,000 letters of Pushkin&#x27;s Eugene Onegin to show that the law of large numbers holds for dependent variables. A vowel followed a vowel far less often than the overall vowel rate would predict: the next letter depends on the current one. The two-state chain he estimated was the first statistical model of text."><img alt="" src="../_images/sphx_glr_plot_01_markov_chains_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/information/plot_01_markov_chains.html"><span class="doc">Markov’s chains of letters (1913)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Markov's chains of letters (1913)</div>
+</div></div></section>
+<section id="shannon-s-approximations-to-english">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">1948 – Shannon’s approximations to English</a><a class="headerlink" href="#shannon-s-approximations-to-english" title="Link to this heading">#</a></h2>
+<p>To explain what a discrete information source is, Claude Shannon built a
+series of artificial ones. The zero-order approximation draws letters
+uniformly. The first-order one uses letter frequencies, and the higher
+orders draw each letter from its distribution given the previous one or two.
+Then he did the same with words. The samples look more and more like English
+as the order grows, and the word bigram’s sample has runs of four or five
+plausible words. In passing, this was the first generative language model,
+and its sampling rule is the one used by every model since:</p>
+<div class="math notranslate nohighlight">
+\[w_t \sim P(\,\cdot \mid w_{t-n+1} \dots w_{t-1}) = \frac{c(w_{t-n+1} \dots w_{t-1}\, \cdot\,)}{c(w_{t-n+1} \dots w_{t-1})}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.markov.generate" title="generativeaikit.ngrams.systems.markov.generate"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.markov.generate()</span></code></a> samples
+from any <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.core.base.LanguageModel" title="generativeaikit.ngrams.core.base.LanguageModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">LanguageModel</span></code></a>, here smoothed letter
+and word models from <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.kneser_ney" title="generativeaikit.ngrams.systems.smoothing.kneser_ney"><code class="xref py py-func docutils literal notranslate"><span class="pre">kneser_ney()</span></code></a>, so
+an unseen context backs off instead of stopping. Shannon drew his samples by
+hand from a book; the example draws them from Shakespeare’s statistics.</p>
+<p><em>References:</em> C. E. Shannon, “A mathematical theory of communication”,
+<em>Bell System Technical Journal</em> 27(3), 379–423 (1948),
+<a class="reference external" href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="In A Mathematical Theory of Communication Claude Shannon modelled a source of text as a Markov process and showed a ladder of approximations to English: random letters, letters with the right frequencies, then letters and words drawn from bigram and trigram statistics. Each step looked more like English, and each lowered the information per symbol."><img alt="" src="../_images/sphx_glr_plot_02_shannon_approximations_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/information/plot_02_shannon_approximations.html"><span class="doc">Shannon’s n-gram approximations to English (1948)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Shannon's n-gram approximations to English (1948)</div>
+</div></div></section>
+<section id="zipf-s-law">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">1949 – Zipf’s law</a><a class="headerlink" href="#zipf-s-law" title="Link to this heading">#</a></h2>
+<p>George Kingsley Zipf ranked the words of a text by frequency and found that
+the frequency is roughly inversely proportional to the rank: the second most
+common word occurs about half as often as the first, the tenth a tenth as
+often. He explained it by a “principle of least effort” between speaker and
+listener; the explanation has not lasted, but the law has, across languages
+and corpora. For language models it means the vocabulary has a long tail
+that never runs out. Half the word types occur once, and every new text
+brings words never seen before, the reason smoothing is needed at all:</p>
+<div class="math notranslate nohighlight">
+\[f_r \approx \frac{C}{r^{s}}, \quad s \approx 1,
+\qquad \log f_r = \log C - s \log r.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.zipf.rank_frequency" title="generativeaikit.ngrams.systems.zipf.rank_frequency"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.zipf.rank_frequency()</span></code></a> sorts
+the counts and <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.zipf.zipf_fit" title="generativeaikit.ngrams.systems.zipf.zipf_fit"><code class="xref py py-func docutils literal notranslate"><span class="pre">zipf_fit()</span></code></a> fits the line on
+log-log axes over a chosen range of ranks. The exercise measures the
+companion Heaps’ law, the growth of the vocabulary with the text length.</p>
+<p><em>References:</em> G. K. Zipf, <em>Human Behavior and the Principle of Least
+Effort</em>, Addison-Wesley (1949).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="George Kingsley Zipf observed that if words are ranked by frequency, the frequency of the word at rank r falls roughly as C / r^s with s \approx 1. A few words are very common and most are rare: however much text is counted, new words keep appearing. This long tail is why every n-gram model needs smoothing."><img alt="" src="../_images/sphx_glr_plot_03_zipf_law_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/information/plot_03_zipf_law.html"><span class="doc">Zipf’s law of word frequencies (1949)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Zipf's law of word frequencies (1949)</div>
+</div></div></section>
+<section id="shannon-s-entropy-of-english">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">1951 – Shannon’s entropy of English</a><a class="headerlink" href="#shannon-s-entropy-of-english" title="Link to this heading">#</a></h2>
+<p>How many bits does each letter of English really carry? Shannon computed the
+n-gram entropies <span class="math notranslate nohighlight">\(F_N\)</span> from letter statistics, which fall as the
+context grows: 4.14 bits for single letters, 3.56 for pairs and 3.3 for
+triples. Counts of longer contexts were out of reach, so he turned to people.
+A subject guessed each next letter of a passage until right, and the
+frequencies <span class="math notranslate nohighlight">\(q_i\)</span> with which the <em>i</em>-th guess was correct give both a
+lower and an upper bound on the entropy. His estimate was about one bit per
+letter for long contexts, and it stood as the target for language models for
+decades:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{i} i\,(q_i - q_{i+1}) \log_2 i \;\le\; H \;\le\; -\sum_i q_i \log_2 q_i.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.entropy.ngram_entropies" title="generativeaikit.ngrams.systems.entropy.ngram_entropies"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.entropy.ngram_entropies()</span></code></a>
+computes <span class="math notranslate nohighlight">\(F_N\)</span>. A smoothed letter model plays Shannon’s subject:
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.entropy.prediction_ranks" title="generativeaikit.ngrams.systems.entropy.prediction_ranks"><code class="xref py py-func docutils literal notranslate"><span class="pre">prediction_ranks()</span></code></a> records the rank of
+the true letter in the model’s guesses and
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.entropy.shannon_bounds" title="generativeaikit.ngrams.systems.entropy.shannon_bounds"><code class="xref py py-func docutils literal notranslate"><span class="pre">shannon_bounds()</span></code></a> turns the ranks into
+the two bounds. A model is a weaker guesser than a person, so the bounds sit
+above Shannon’s.</p>
+<p><em>References:</em> C. E. Shannon, “Prediction and entropy of printed English”,
+<em>Bell System Technical Journal</em> 30(1), 50–64 (1951),
+<a class="reference external" href="https://doi.org/10.1002/j.1538-7305.1951.tb01366.x">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="In Prediction and Entropy of Printed English Shannon estimated the entropy of English two ways. The n-gram entropies F_N fall as more context is used. A human subject guessing each letter of a text gives a sequence of guess ranks, and the rank frequencies bound the entropy from above and below; Shannon put English at about one bit per letter."><img alt="" src="../_images/sphx_glr_plot_04_shannon_entropy_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/information/plot_04_shannon_entropy.html"><span class="doc">Shannon’s entropy of printed English (1951)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Shannon's entropy of printed English (1951)</div>
+</div></div></section>
+<section id="the-good-turing-estimate">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">1953 – The Good-Turing estimate</a><a class="headerlink" href="#the-good-turing-estimate" title="Link to this heading">#</a></h2>
+<p>At Bletchley Park, Alan Turing needed the probability that the next German
+naval code group would be one not yet seen. His answer, worked out and
+published after the war by his assistant I. J. Good, is that the total
+probability of all unseen species is the fraction of observations that were
+species seen exactly once. More generally, an item seen <span class="math notranslate nohighlight">\(r\)</span> times
+should be treated as if seen <span class="math notranslate nohighlight">\(r^*\)</span> times. The raw <span class="math notranslate nohighlight">\(N_r\)</span>, the
+number of items seen <span class="math notranslate nohighlight">\(r\)</span> times, are noisy for large <span class="math notranslate nohighlight">\(r\)</span>, so Good
+smoothed them first; Gale and Sampson’s “simple Good-Turing” of 1995 fits a
+line to <span class="math notranslate nohighlight">\(\log N_r\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[P_0 = \frac{N_1}{N}, \qquad r^* = (r + 1)\,\frac{N_{r+1}}{N_r}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.good_turing" title="generativeaikit.ngrams.systems.smoothing.good_turing"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.smoothing.good_turing()</span></code></a>
+computes Gale and Sampson’s estimate and
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.good_turing_model" title="generativeaikit.ngrams.systems.smoothing.good_turing_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">good_turing_model()</span></code></a> turns it into a
+bigram model that backs off to the unigram for the unseen mass.</p>
+<p><em>References:</em> I. J. Good, “The population frequencies of species and the
+estimation of population parameters”, <em>Biometrika</em> 40(3–4), 237–264 (1953),
+<a class="reference external" href="https://doi.org/10.1093/biomet/40.3-4.237">DOI</a>; W. A. Gale and G.
+Sampson, “Good-Turing frequency estimation without tears”, <em>Journal of
+Quantitative Linguistics</em> 2(3), 217–237 (1995),
+<a class="reference external" href="https://doi.org/10.1080/09296179508590051">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="I. J. Good, building on wartime work with Alan Turing, estimated how often an event seen r times will really occur. With N_r the number of distinct events seen exactly r times in N observations, the adjusted count is"><img alt="" src="../_images/sphx_glr_plot_05_good_turing_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_05_good_turing.html"><span class="doc">Good-Turing frequency estimation (1953)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Good-Turing frequency estimation (1953)</div>
+</div></div></section>
+<section id="perplexity">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">1977 – Perplexity</a><a class="headerlink" href="#perplexity" title="Link to this heading">#</a></h2>
+<p>Speech recognition at IBM needed a way to say how hard a recognition task
+was, and whether a language model helped, without running the whole
+recognizer. Frederick Jelinek, Robert Mercer, Lalit Bahl and James Baker
+proposed perplexity: the exponential of the model’s cross-entropy on
+held-out text. A perplexity of 100 means the model is, on average, as
+uncertain as if it chose uniformly among 100 words. It became the standard
+score of language models, and it still is, though it is comparable only on
+the same vocabulary and the same test tokens:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{PP} = \exp\Bigl(-\frac{1}{T} \sum_{t=1}^{T} \ln P(w_t \mid h_t)\Bigr)
+= 2^{H}, \qquad H = \text{cross-entropy in bits}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.perplexity.perplexity" title="generativeaikit.ngrams.systems.perplexity.perplexity"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.perplexity.perplexity()</span></code></a>,
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.perplexity.cross_entropy" title="generativeaikit.ngrams.systems.perplexity.cross_entropy"><code class="xref py py-func docutils literal notranslate"><span class="pre">cross_entropy()</span></code></a> and
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.perplexity.log_probs" title="generativeaikit.ngrams.systems.perplexity.log_probs"><code class="xref py py-func docutils literal notranslate"><span class="pre">log_probs()</span></code></a> score any model;
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.perplexity.normalized_perplexity" title="generativeaikit.ngrams.systems.perplexity.normalized_perplexity"><code class="xref py py-func docutils literal notranslate"><span class="pre">normalized_perplexity()</span></code></a> first
+renormalizes models whose scores do not sum to one. The example compares
+maximum likelihood, add-one and Kneser-Ney models of orders 1 to 4.</p>
+<p><em>References:</em> F. Jelinek, R. L. Mercer, L. R. Bahl and J. K. Baker,
+“Perplexity – a measure of the difficulty of speech recognition tasks”,
+<em>Journal of the Acoustical Society of America</em> 62, S63 (1977),
+<a class="reference external" href="https://doi.org/10.1121/1.2016299">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Jelinek, Mercer, Bahl and Baker proposed perplexity as the measure of how hard a speech recognition task is for a given language model: the exponential of the cross-entropy on test text,"><img alt="" src="../_images/sphx_glr_plot_06_perplexity_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/information/plot_06_perplexity.html"><span class="doc">Perplexity (1977)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Perplexity (1977)</div>
+</div></div></section>
+<section id="jelinek-mercer-interpolation">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">1980 – Jelinek-Mercer interpolation</a><a class="headerlink" href="#jelinek-mercer-interpolation" title="Link to this heading">#</a></h2>
+<p>A trigram estimate is specific but unreliable, and a unigram estimate is
+reliable but vague. Jelinek and Mercer mixed them: the interpolated model is
+a weighted sum of the maximum-likelihood estimates of every order, defined
+recursively. The weights are not set by hand but fitted to <em>held-out</em> data by
+the EM algorithm, which can only raise the held-out likelihood. Fitting
+smoothing parameters on data the counts never saw became a habit of the
+field. Jelinek and Mercer also tied separate weights to buckets of context
+counts, so frequent contexts trust their own estimate more:</p>
+<div class="math notranslate nohighlight">
+\[P_{\text{JM}}(w \mid h) = \lambda\, P_{\text{ML}}(w \mid h)
++ (1 - \lambda)\, P_{\text{JM}}(w \mid h'),\]</div>
+<p>where <span class="math notranslate nohighlight">\(h'\)</span> is <span class="math notranslate nohighlight">\(h\)</span> without its oldest token.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.jelinek_mercer" title="generativeaikit.ngrams.systems.smoothing.jelinek_mercer"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.smoothing.jelinek_mercer()</span></code></a>
+fits one weight per order by EM on a held-out stream, from the
+maximum-likelihood levels of
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.maximum_likelihood" title="generativeaikit.ngrams.systems.smoothing.maximum_likelihood"><code class="xref py py-func docutils literal notranslate"><span class="pre">maximum_likelihood()</span></code></a>.
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.additive" title="generativeaikit.ngrams.systems.smoothing.additive"><code class="xref py py-func docutils literal notranslate"><span class="pre">additive()</span></code></a> gives the add-<span class="math notranslate nohighlight">\(k\)</span>
+baseline it replaced.</p>
+<p><em>References:</em> F. Jelinek and R. L. Mercer, “Interpolated estimation of
+Markov source parameters from sparse data”, in E. S. Gelsema and L. N. Kanal
+(eds.), <em>Pattern Recognition in Practice</em>, North-Holland, 381–397 (1980).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Frederick Jelinek and Robert Mercer mixed models of every order,"><img alt="" src="../_images/sphx_glr_plot_07_jelinek_mercer_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_07_jelinek_mercer.html"><span class="doc">Jelinek-Mercer interpolation (1980)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Jelinek-Mercer interpolation (1980)</div>
+</div></div></section>
+<section id="katz-back-off">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">1987 – Katz back-off</a><a class="headerlink" href="#katz-back-off" title="Link to this heading">#</a></h2>
+<p>Slava Katz combined Good-Turing with a hierarchy of orders. A seen n-gram
+keeps its count, discounted by Good-Turing for small counts and left alone
+for counts above <span class="math notranslate nohighlight">\(k \approx 5\)</span>, which are reliable. The mass freed by
+the discounts goes to the unseen n-grams, shared out in proportion to the
+lower-order model. Where interpolation always mixes the orders, back-off
+uses the lower order only when the higher one has nothing to say. Katz’s
+model was the standard in speech recognition for a decade:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}P_{\text{Katz}}(w \mid h) =
+\begin{cases}
+d_{c}\, \dfrac{c(h w)}{c(h)} &amp; c(h w) &gt; 0, \\[1ex]
+\alpha(h)\, P_{\text{Katz}}(w \mid h') &amp; \text{otherwise},
+\end{cases}\end{split}\]</div>
+<p>with <span class="math notranslate nohighlight">\(\alpha(h)\)</span> chosen so that the probabilities after <span class="math notranslate nohighlight">\(h\)</span> sum
+to one.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.katz" title="generativeaikit.ngrams.systems.smoothing.katz"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.smoothing.katz()</span></code></a> computes the
+discounts <span class="math notranslate nohighlight">\(d_c\)</span> from the counts of counts and the back-off weights
+from each context’s statistics, for any order.</p>
+<p><em>References:</em> S. M. Katz, “Estimation of probabilities from sparse data for
+the language model component of a speech recognizer”, <em>IEEE Transactions on
+Acoustics, Speech, and Signal Processing</em> 35(3), 400–401 (1987),
+<a class="reference external" href="https://doi.org/10.1109/TASSP.1987.1165125">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Slava Katz discounted the counts of rare n-grams with Good-Turing and gave the freed mass to the lower-order model, but only for words never seen after the context:"><img alt="" src="../_images/sphx_glr_plot_08_katz_backoff_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_08_katz_backoff.html"><span class="doc">Katz backoff (1987)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Katz backoff (1987)</div>
+</div></div></section>
+<section id="church-and-hanks-s-word-association-norms">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">1990 – Church and Hanks’s word association norms</a><a class="headerlink" href="#church-and-hanks-s-word-association-norms" title="Link to this heading">#</a></h2>
+<p>Psycholinguists measured word associations by asking people which word came
+to mind; lexicographers wanted the same from text. Kenneth Church and
+Patrick Hanks scored each ordered pair of words that occur within a few
+words of each other by their pointwise mutual information: how much more
+often they appear together than independence predicts. High-scoring pairs
+are collocations and fixed phrases (“ides of March”), and wider windows pick
+up topical associations. The same score, shifted, is what word2vec’s
+embeddings were later shown to factorize:</p>
+<div class="math notranslate nohighlight">
+\[I(x, y) = \log_2 \frac{P(x, y)}{P(x)\, P(y)}
+= \log_2 \frac{N\, f(x, y)}{f(x)\, f(y)}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.collocations.association_ratios" title="generativeaikit.ngrams.systems.collocations.association_ratios"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.collocations.association_ratios()</span></code></a>
+counts ordered pairs within a window and drops pairs seen fewer than
+<code class="docutils literal notranslate"><span class="pre">min_count</span></code> times, where the ratio is unstable.</p>
+<p><em>References:</em> K. W. Church and P. Hanks, “Word association norms, mutual
+information, and lexicography”, <em>Computational Linguistics</em> 16(1), 22–29
+(1990), <a class="reference external" href="https://aclanthology.org/J90-1003/">ACL Anthology</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Kenneth Church and Patrick Hanks proposed measuring word association for lexicography with pointwise mutual information over a small window,"><img alt="" src="../_images/sphx_glr_plot_09_church_hanks_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/classes/plot_09_church_hanks.html"><span class="doc">Church and Hanks’ association ratio (1990)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Church and Hanks' association ratio (1990)</div>
+</div></div></section>
+<section id="manber-and-myers-s-suffix-arrays">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">1990 – Manber and Myers’s suffix arrays</a><a class="headerlink" href="#manber-and-myers-s-suffix-arrays" title="Link to this heading">#</a></h2>
+<p>Suffix trees answer “where does this string occur?” in time proportional to
+its length, but they take many times the memory of the text. Udi Manber and
+Gene Myers kept only the sorted order of the suffixes: an array of
+<span class="math notranslate nohighlight">\(N\)</span> integers. All the occurrences of any pattern are then one
+contiguous block, found by binary search. They sorted the suffixes by
+<em>prefix doubling</em>, ranking them by their first <span class="math notranslate nohighlight">\(2^k\)</span> tokens in
+<span class="math notranslate nohighlight">\(\log N\)</span> rounds. Kasai and co-authors added the longest-common-prefix
+array in linear time in 2001, which turns the array into a tool for counting
+repeats:</p>
+<div class="math notranslate nohighlight">
+\[\text{rank}_{2k}(i) = \operatorname{rank}\bigl(\text{rank}_k(i),\, \text{rank}_k(i + k)\bigr),
+\qquad c(p) = \bigl|\{\, i : p \preceq \text{suffix}_{\text{SA}[i]} \,\}\bigr|.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.suffix_array.build_suffix_array" title="generativeaikit.ngrams.systems.suffix_array.build_suffix_array"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.suffix_array.build_suffix_array()</span></code></a>
+sorts by prefix doubling,
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.suffix_array.suffix_range" title="generativeaikit.ngrams.systems.suffix_array.suffix_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">suffix_range()</span></code></a> and
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.suffix_array.count_occurrences" title="generativeaikit.ngrams.systems.suffix_array.count_occurrences"><code class="xref py py-func docutils literal notranslate"><span class="pre">count_occurrences()</span></code></a> find the
+block of a phrase, and <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.suffix_array.lcp_array" title="generativeaikit.ngrams.systems.suffix_array.lcp_array"><code class="xref py py-func docutils literal notranslate"><span class="pre">lcp_array()</span></code></a>
+computes Kasai’s array.</p>
+<p><em>References:</em> U. Manber and G. Myers, “Suffix arrays: a new method for
+on-line string searches”, <em>Proceedings of the First ACM-SIAM Symposium on
+Discrete Algorithms</em>, 319–327 (1990); journal version in <em>SIAM Journal on
+Computing</em> 22(5), 935–948 (1993),
+<a class="reference external" href="https://doi.org/10.1137/0222058">DOI</a>; T. Kasai, G. Lee, H. Arimura,
+S. Arikawa and K. Park, “Linear-time longest-common-prefix computation in
+suffix arrays and its applications”, <em>CPM 2001</em>, LNCS 2089, 181–192,
+<a class="reference external" href="https://doi.org/10.1007/3-540-48194-X_17">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Udi Manber and Gene Myers introduced the suffix array: the starting positions of all suffixes of a text, sorted lexicographically. Every occurrence of a pattern then lies in one contiguous block, found by binary search in O(m \log N). They built it by prefix doubling: sort by the first k symbols, then use those ranks as keys to sort by the first 2k,"><img alt="" src="../_images/sphx_glr_plot_10_suffix_arrays_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/suffix_arrays/plot_10_suffix_arrays.html"><span class="doc">Manber and Myers’ suffix arrays (1990)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Manber and Myers' suffix arrays (1990)</div>
+</div></div></section>
+<section id="brown-clustering">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">1992 – Brown clustering</a><a class="headerlink" href="#brown-clustering" title="Link to this heading">#</a></h2>
+<p>A word bigram model over a vocabulary of <span class="math notranslate nohighlight">\(V\)</span> words has <span class="math notranslate nohighlight">\(V^2\)</span>
+parameters, most of them never seen. Peter Brown and colleagues at IBM
+grouped the words into classes and predicted through them. They chose the
+classes to keep as much as possible of the mutual information between
+adjacent classes, merging greedily the pair whose merge loses the least.
+The classes came out syntactic and semantic without any labels: days of the
+week, verbs of motion, determiners. The merge order is a binary tree, and
+its bit strings were standard features in taggers and parsers until word
+embeddings replaced them:</p>
+<div class="math notranslate nohighlight">
+\[P(w_t \mid w_{t-1}) = P(w_t \mid c_t)\, P(c_t \mid c_{t-1}),
+\qquad
+I(C_1; C_2) = \sum_{c, c'} p(c, c') \log_2 \frac{p(c, c')}{p_l(c)\, p_r(c')}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.brown.brown_clusters" title="generativeaikit.ngrams.systems.brown.brown_clusters"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.brown.brown_clusters()</span></code></a> runs
+the windowed algorithm, with
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.brown.merge_losses" title="generativeaikit.ngrams.systems.brown.merge_losses"><code class="xref py py-func docutils literal notranslate"><span class="pre">merge_losses()</span></code></a> scoring every candidate
+merge at once, and
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.brown.class_bigram_model" title="generativeaikit.ngrams.systems.brown.class_bigram_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">class_bigram_model()</span></code></a> builds the class
+model. The example clusters the 1000 most frequent words into 50 classes.</p>
+<p><em>References:</em> P. F. Brown, V. J. Della Pietra, P. V. deSouza, J. C. Lai and
+R. L. Mercer, “Class-based n-gram models of natural language”,
+<em>Computational Linguistics</em> 18(4), 467–479 (1992),
+<a class="reference external" href="https://aclanthology.org/J92-4003/">ACL Anthology</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Peter Brown and colleagues at IBM grouped words into classes for a class bigram model P(w_t \mid w_{t-1}) = P(w_t \mid c_t)\, P(c_t \mid c_{t-1}). They merged classes greedily, each time choosing the merge that loses the least average mutual information between adjacent classes,"><img alt="" src="../_images/sphx_glr_plot_11_brown_clusters_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/classes/plot_11_brown_clusters.html"><span class="doc">Brown clustering (1992)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Brown clustering (1992)</div>
+</div></div></section>
+<section id="kneser-ney-smoothing">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">1995 – Kneser-Ney smoothing</a><a class="headerlink" href="#kneser-ney-smoothing" title="Link to this heading">#</a></h2>
+<p>Reinhard Kneser and Hermann Ney noticed that the lower-order distribution in
+a back-off model is used only when the higher-order n-gram is unseen, so it
+should be built for that case. “Francisco” is frequent, but nearly always
+after “San”. After a new context it is unlikely, though its unigram
+frequency says otherwise. Kneser-Ney’s lower order counts how many
+different contexts a word follows, the <em>continuation</em> count, instead of how
+often it occurs. Combined with absolute discounting and interpolation, it
+became the best n-gram smoothing:</p>
+<div class="math notranslate nohighlight">
+\[P_{\text{KN}}(w \mid h) = \frac{\max(c(h w) - D, 0)}{c(h)}
++ \frac{D\, N_{1+}(h\, \bullet)}{c(h)}\, P_{\text{KN}}(w \mid h'),
+\qquad
+P_{\text{cont}}(w) = \frac{N_{1+}(\bullet\, w)}{N_{1+}(\bullet\, \bullet)}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.kneser_ney" title="generativeaikit.ngrams.systems.smoothing.kneser_ney"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.smoothing.kneser_ney()</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">modified=False</span></code> builds interpolated Kneser-Ney of any order from the
+continuation counts of <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.counts.continuation_table" title="generativeaikit.ngrams.systems.counts.continuation_table"><code class="xref py py-func docutils literal notranslate"><span class="pre">continuation_table()</span></code></a>.
+The example shows the frequent but context-bound words that the continuation
+count demotes.</p>
+<p><em>References:</em> R. Kneser and H. Ney, “Improved backing-off for M-gram
+language modeling”, <em>Proceedings of ICASSP 1995</em>, vol. 1, 181–184 (1995),
+<a class="reference external" href="https://doi.org/10.1109/ICASSP.1995.479394">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Reinhard Kneser and Hermann Ney noticed that the lower-order model is only used when the full context fails, so it should not predict how often a word occurs but in how many different contexts it occurs. Their lower order uses continuation counts N_{1+}(\bullet w), the number of distinct words seen before w, and an absolute discount D:"><img alt="" src="../_images/sphx_glr_plot_12_kneser_ney_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_12_kneser_ney.html"><span class="doc">Kneser-Ney smoothing (1995)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Kneser-Ney smoothing (1995)</div>
+</div></div></section>
+<section id="chen-and-goodman-s-empirical-study">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">1998 – Chen and Goodman’s empirical study</a><a class="headerlink" href="#chen-and-goodman-s-empirical-study" title="Link to this heading">#</a></h2>
+<p>By the mid-1990s there were a dozen smoothing methods and no fair comparison
+of them. Stanley Chen and Joshua Goodman compared them all on several
+corpora, over training sets from thousands to tens of millions of words.
+Interpolated Kneser-Ney won almost everywhere. They improved it further with
+<em>modified</em> Kneser-Ney, which uses three discounts, for n-grams seen once,
+twice and three or more times, estimated in closed form from the counts of
+counts. Their report settled the question for the n-gram era, and modified
+Kneser-Ney was the default of toolkits such as SRILM and KenLM:</p>
+<div class="math notranslate nohighlight">
+\[Y = \frac{N_1}{N_1 + 2 N_2}, \qquad
+D_1 = 1 - 2Y\frac{N_2}{N_1}, \quad
+D_2 = 2 - 3Y\frac{N_3}{N_2}, \quad
+D_{3+} = 3 - 4Y\frac{N_4}{N_3}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.kneser_ney_discounts" title="generativeaikit.ngrams.systems.smoothing.kneser_ney_discounts"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.smoothing.kneser_ney_discounts()</span></code></a>
+computes the three discounts and
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.compare_smoothing" title="generativeaikit.ngrams.systems.smoothing.compare_smoothing"><code class="xref py py-func docutils literal notranslate"><span class="pre">compare_smoothing()</span></code></a> repeats the
+study in miniature: every method in
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.SMOOTHING_METHODS" title="generativeaikit.ngrams.systems.smoothing.SMOOTHING_METHODS"><code class="xref py py-data docutils literal notranslate"><span class="pre">SMOOTHING_METHODS</span></code></a>, trained on
+growing fractions of Shakespeare and scored on the validation split.</p>
+<p><em>References:</em> S. F. Chen and J. Goodman, “An empirical study of smoothing
+techniques for language modeling”, <em>Proceedings of ACL 1996</em>, 310–318,
+<a class="reference external" href="https://aclanthology.org/P96-1041/">ACL Anthology</a>; extended as Technical
+Report TR-10-98, Harvard University (1998), and in <em>Computer Speech &amp;
+Language</em> 13(4), 359–394 (1999),
+<a class="reference external" href="https://doi.org/10.1006/csla.1999.0128">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Stanley Chen and Joshua Goodman compared every smoothing method of the day on corpora of many sizes and found interpolated Kneser-Ney best. Their modified version uses three discounts per order, for n-grams seen once, twice and three or more times, set from the counts of counts:"><img alt="" src="../_images/sphx_glr_plot_13_chen_goodman_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_13_chen_goodman.html"><span class="doc">Chen and Goodman’s modified Kneser-Ney (1996)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Chen and Goodman's modified Kneser-Ney (1996)</div>
+</div></div></section>
+<section id="bengio-s-neural-probabilistic-language-model">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2003 – Bengio’s neural probabilistic language model</a><a class="headerlink" href="#bengio-s-neural-probabilistic-language-model" title="Link to this heading">#</a></h2>
+<p>An n-gram model treats “cat” and “dog” as unrelated symbols, so what it
+learns about one never helps the other. Yoshua Bengio, Réjean Ducharme,
+Pascal Vincent and Christian Jauvin gave every word a learned vector, fed the
+vectors of the context through a small neural network, and trained the
+whole thing on the log-likelihood. Similar words get similar vectors, so a
+sentence never seen can still be likely if it resembles seen ones. The model
+beat the best n-grams on perplexity, and a mixture of the two beat both.
+Word embeddings, and every neural language model since, descend from it:</p>
+<div class="math notranslate nohighlight">
+\[x = \bigl[C(w_{t-1}), \dots, C(w_{t-n+1})\bigr], \qquad
+y = b + W x + U \tanh(d + H x), \qquad
+P(w_t \mid h) = \operatorname{softmax}(y)_{w_t}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.nplm.init_nplm" title="generativeaikit.ngrams.systems.nplm.init_nplm"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.nplm.init_nplm()</span></code></a> creates an
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.core.base.NPLM" title="generativeaikit.ngrams.core.base.NPLM"><code class="xref py py-class docutils literal notranslate"><span class="pre">NPLM</span></code></a>,
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.nplm.nplm_loss" title="generativeaikit.ngrams.systems.nplm.nplm_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">nplm_loss()</span></code></a> and
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.nplm.nplm_gradients" title="generativeaikit.ngrams.systems.nplm.nplm_gradients"><code class="xref py py-func docutils literal notranslate"><span class="pre">nplm_gradients()</span></code></a> are the hand-written
+forward and backward passes, checked against central differences from
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.utils.gradcheck.numerical_gradient" title="generativeaikit.ngrams.utils.gradcheck.numerical_gradient"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.utils.gradcheck.numerical_gradient()</span></code></a>, and
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.nplm.train_nplm" title="generativeaikit.ngrams.systems.nplm.train_nplm"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_nplm()</span></code></a> runs minibatch SGD. The
+example’s model has 82,056 parameters over a 1000-word vocabulary.</p>
+<p><em>References:</em> Y. Bengio, R. Ducharme, P. Vincent and C. Jauvin, “A neural
+probabilistic language model”, <em>Journal of Machine Learning Research</em> 3,
+1137–1155 (2003), <a class="reference external" href="https://www.jmlr.org/papers/v3/bengio03a.html">JMLR</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Yoshua Bengio, Réjean Ducharme, Pascal Vincent and Christian Jauvin learned a vector C(w) for every word together with a network that predicts the next word from the vectors of the previous ones:"><img alt="" src="../_images/sphx_glr_plot_14_bengio_nplm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/classes/plot_14_bengio_nplm.html"><span class="doc">Bengio’s neural probabilistic language model (2003)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Bengio's neural probabilistic language model (2003)</div>
+</div></div></section>
+<section id="the-hierarchical-pitman-yor-language-model">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2006 – The hierarchical Pitman-Yor language model</a><a class="headerlink" href="#the-hierarchical-pitman-yor-language-model" title="Link to this heading">#</a></h2>
+<p>Kneser-Ney worked, but nobody could say why its odd recipe of discounts and
+continuation counts was right. Yee Whye Teh gave it a Bayesian explanation.
+Each context has a Pitman-Yor process whose base distribution is that of the
+context one token shorter, a hierarchy down to the uniform distribution.
+The Pitman-Yor process produces the power-law frequencies of Zipf’s law. In
+its Chinese-restaurant representation, the predictive probability is
+interpolated Kneser-Ney when each word sits at one table per context, so
+Kneser-Ney is an approximate inference in this model. Teh’s Gibbs sampler
+over the seating beat it:</p>
+<div class="math notranslate nohighlight">
+\[P(w \mid u) = \frac{c_{uw} - d\, t_{uw}}{\theta + c_{u\cdot}}
++ \frac{\theta + d\, t_{u\cdot}}{\theta + c_{u\cdot}}\, P(w \mid \pi(u)).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.pitman_yor.hpylm" title="generativeaikit.ngrams.systems.pitman_yor.hpylm"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.pitman_yor.hpylm()</span></code></a> runs the
+Gibbs sampler over the seating arrangements, with Teh’s auxiliary-variable
+updates for the discounts <span class="math notranslate nohighlight">\(d\)</span> and strengths <span class="math notranslate nohighlight">\(\theta\)</span>, and
+returns the predictive model with its sampled hyperparameters.</p>
+<p><em>References:</em> Y. W. Teh, “A hierarchical Bayesian language model based on
+Pitman-Yor processes”, <em>Proceedings of COLING/ACL 2006</em>, 985–992 (2006),
+<a class="reference external" href="https://aclanthology.org/P06-1124/">ACL Anthology</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Yee Whye Teh showed that interpolated Kneser-Ney is an approximation to a Bayesian model. Each context&#x27;s next-word distribution G_h is drawn from a Pitman-Yor process whose base measure is the distribution of the shorter context,"><img alt="" src="../_images/sphx_glr_plot_15_hierarchical_pitman_yor_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_15_hierarchical_pitman_yor.html"><span class="doc">Hierarchical Pitman-Yor language models (2006)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hierarchical Pitman-Yor language models (2006)</div>
+</div></div></section>
+<section id="stupid-backoff">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2007 – Stupid backoff</a><a class="headerlink" href="#stupid-backoff" title="Link to this heading">#</a></h2>
+<p>Google’s machine translation system wanted language models trained on
+trillions of words of web text, spread over hundreds of machines. Computing
+Kneser-Ney’s normalizers at that scale was expensive. Thorsten Brants,
+Ashok Popat, Peng Xu, Franz Och and Jeffrey Dean dropped normalization
+altogether. A seen n-gram scores its relative frequency, and an unseen one
+backs off with a fixed factor of 0.4. The scores are not probabilities, but
+with enough data they translated as well as Kneser-Ney and kept improving
+as data grew, a lesson in scale that language modelling would learn again:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}S(w \mid h) =
+\begin{cases}
+\dfrac{c(h w)}{c(h)} &amp; c(h w) &gt; 0, \\[1ex]
+\alpha\, S(w \mid h') &amp; \text{otherwise},
+\end{cases}
+\qquad \alpha = 0.4, \quad S(w) = \frac{c(w)}{N}.\end{split}\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.stupid_backoff" title="generativeaikit.ngrams.systems.smoothing.stupid_backoff"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.smoothing.stupid_backoff()</span></code></a>
+builds the score and
+<a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.perplexity.normalized_perplexity" title="generativeaikit.ngrams.systems.perplexity.normalized_perplexity"><code class="xref py py-func docutils literal notranslate"><span class="pre">normalized_perplexity()</span></code></a> renormalizes
+it over the vocabulary so it can be compared with the other methods. On
+200,000 words it loses to Kneser-Ney: its advantage needs web-scale data.</p>
+<p><em>References:</em> T. Brants, A. C. Popat, P. Xu, F. J. Och and J. Dean, “Large
+language models in machine translation”, <em>Proceedings of EMNLP-CoNLL 2007</em>,
+858–867 (2007), <a class="reference external" href="https://aclanthology.org/D07-1090/">ACL Anthology</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Thorsten Brants and colleagues at Google trained 5-gram models on up to two trillion words. Normalized smoothing was too costly at that scale, so they used a score that is not a probability at all:"><img alt="" src="../_images/sphx_glr_plot_16_stupid_backoff_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_16_stupid_backoff.html"><span class="doc">Stupid backoff (2007)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Stupid backoff (2007)</div>
+</div></div></section>
+<section id="infini-gram">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2024 – Infini-gram</a><a class="headerlink" href="#infini-gram" title="Link to this heading">#</a></h2>
+<p>Neural models had long since replaced n-grams, but Jiacheng Liu, Sewon Min,
+Luke Zettlemoyer, Yejin Choi and Hannaneh Hajishirzi asked whether n-grams
+had simply been too short and trained on too little. They built suffix
+arrays over 1.4 trillion tokens (5 trillion in a later release), which count
+any n-gram in milliseconds. With them, the history need not be cut at all.
+The <span class="math notranslate nohighlight">\(\infty\)</span>-gram backs off from the whole history to its longest
+suffix that occurs in the corpus. Its argmax predicts the next token about
+47% of the time, and interpolating it with neural models cuts their
+perplexity by up to 73%:</p>
+<div class="math notranslate nohighlight">
+\[P_\infty(w \mid h) = \frac{c(h' w)}{c(h')}, \qquad
+h' = \text{the longest suffix of } h \text{ with } c(h') &gt; 0.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.suffix_array.infinigram" title="generativeaikit.ngrams.systems.suffix_array.infinigram"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.ngrams.systems.suffix_array.infinigram()</span></code></a>
+finds the effective <span class="math notranslate nohighlight">\(n\)</span> at every position by binary search in the
+suffix array and returns the <span class="math notranslate nohighlight">\(\infty\)</span>-gram’s probabilities and
+predictions. On Shakespeare the typical match is three tokens, long matches
+are rare but predict well, and interpolation helps a unigram model but not a
+4-gram Kneser-Ney model, which stands in for the neural model: the method’s
+gains need its corpus size.</p>
+<p><em>References:</em> J. Liu, S. Min, L. Zettlemoyer, Y. Choi and H. Hajishirzi,
+“Infini-gram: Scaling unbounded n-gram language models to a trillion
+tokens”, <em>Conference on Language Modeling (COLM)</em> (2024),
+<a class="reference external" href="https://arxiv.org/abs/2401.17377">arXiv:2401.17377</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Jiacheng Liu, Sewon Min, Luke Zettlemoyer, Yejin Choi and Hannaneh Hajishirzi built suffix arrays over trillions of tokens and revived the n-gram model with no limit on n. The \infty-gram backs off from the whole history to its longest suffix h&#x27; that occurs in the corpus,"><img alt="" src="../_images/sphx_glr_plot_17_infinigram_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/ngrams/suffix_arrays/plot_17_infinigram.html"><span class="doc">Infini-gram (2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Infini-gram (2024)</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="neural_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Neural networks: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tokens_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Tokenization: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#markov-s-chains-of-letters">1913 – Markov’s chains of letters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shannon-s-approximations-to-english">1948 – Shannon’s approximations to English</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zipf-s-law">1949 – Zipf’s law</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shannon-s-entropy-of-english">1951 – Shannon’s entropy of English</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-good-turing-estimate">1953 – The Good-Turing estimate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perplexity">1977 – Perplexity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jelinek-mercer-interpolation">1980 – Jelinek-Mercer interpolation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#katz-back-off">1987 – Katz back-off</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#church-and-hanks-s-word-association-norms">1990 – Church and Hanks’s word association norms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#manber-and-myers-s-suffix-arrays">1990 – Manber and Myers’s suffix arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#brown-clustering">1992 – Brown clustering</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kneser-ney-smoothing">1995 – Kneser-Ney smoothing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chen-and-goodman-s-empirical-study">1998 – Chen and Goodman’s empirical study</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bengio-s-neural-probabilistic-language-model">2003 – Bengio’s neural probabilistic language model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hierarchical-pitman-yor-language-model">2006 – The hierarchical Pitman-Yor language model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stupid-backoff">2007 – Stupid backoff</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#infini-gram">2024 – Infini-gram</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/ngrams_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

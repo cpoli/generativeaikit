@@ -1,0 +1,477 @@
+:orphan:
+
+generativeaikit.flows
+=====================
+
+Gallery examples for :mod:`generativeaikit.flows`, one per breakthrough on :doc:`/history/flows_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Autoregressive and spline flows
+-------------------------------
+
+MADE's masks, the MAF and IAF duality, and the rational-quadratic splines of neural spline flows.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Mathieu Germain, Karol Gregor, Iain Murray and Hugo Larochelle made one autoencoder compute every conditional of an autoregressive model at once. Give each hidden unit a degree m(k) and keep a weight only when it cannot carry information from a later input to an earlier output:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/autoregressive/images/thumb/sphx_glr_plot_03_made_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/autoregressive/plot_03_made`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">MADE (2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Diederik Kingma, Tim Salimans and colleagues turned MADE around. An IAF step maps noise to a sample with shift and scale computed from the noise that came before:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/autoregressive/images/thumb/sphx_glr_plot_06_iaf_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/autoregressive/plot_06_iaf`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inverse autoregressive flow (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="George Papamakarios, Theo Pavlakou and Iain Murray stacked MADEs into a flow for density estimation. Each layer normalizes a coordinate with a shift and scale computed from the data before it:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/autoregressive/images/thumb/sphx_glr_plot_07_maf_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/autoregressive/plot_07_maf`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Masked autoregressive flow (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Conor Durkan, Artur Bekasov, Iain Murray and George Papamakarios replaced the affine map inside a coupling with a monotone rational-quadratic spline. A network outputs K bin widths, K heights and K - 1 knot derivatives; inside bin k, with \xi = (x - x^k) / w^k and s_k = h^k / w^k,">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/autoregressive/images/thumb/sphx_glr_plot_12_neural_spline_flows_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/autoregressive/plot_12_neural_spline_flows`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Neural spline flows (2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Continuous-time and residual flows
+----------------------------------
+
+Neural ODEs, FFJORD's trace estimator and invertible residual networks.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ricky Chen, Yulia Rubanova, Jesse Bettencourt and David Duvenaud let a network define a velocity instead of a map. A sample moves along \dot x = f_\theta(x, t), and its log-density moves along the instantaneous change of variables:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/continuous/images/thumb/sphx_glr_plot_09_neural_ode_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/continuous/plot_09_neural_ode`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Neural ordinary differential equations (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The exact trace in a neural ODE costs one Jacobian column per dimension. Will Grathwohl, Ricky Chen, Jesse Bettencourt, Ilya Sutskever and David Duvenaud replaced it with Hutchinson&#x27;s (1989) estimator, which needs one vector-Jacobian or Jacobian-vector product:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/continuous/images/thumb/sphx_glr_plot_10_ffjord_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/continuous/plot_10_ffjord`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">FFJORD and Hutchinson's trace estimator (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jens Behrmann, Will Grathwohl, Ricky Chen, David Duvenaud and Jörn-Henrik Jacobsen showed that an ordinary residual block z = x + g(x) is invertible when g is a contraction, \operatorname{Lip}(g) &lt; 1. Spectral normalization enforces it, the inverse is the fixed point of x \leftarrow z - g(x), and the log-determinant is a power series:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/continuous/images/thumb/sphx_glr_plot_11_iresnet_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/continuous/plot_11_iresnet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Invertible residual networks (2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Invertible layers and exact likelihoods
+---------------------------------------
+
+Iterative Gaussianization, NICE, RealNVP and Glow: maps whose inverse and Jacobian determinant are cheap by construction.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Scott Chen and Ramesh Gopinath turned any density into a standard normal one step at a time. Each step pushes every coordinate through its own CDF and the normal quantile, then rotates:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/foundations/images/thumb/sphx_glr_plot_01_gaussianization_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/foundations/plot_01_gaussianization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Iterative Gaussianization (2000)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Laurent Dinh, David Krueger and Yoshua Bengio split the input in two and shift one half by any network of the other:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/foundations/images/thumb/sphx_glr_plot_02_nice_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/foundations/plot_02_nice`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">NICE (2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Laurent Dinh, Jascha Sohl-Dickstein and Samy Bengio let the coupling scale as well as shift:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/foundations/images/thumb/sphx_glr_plot_05_realnvp_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/foundations/plot_05_realnvp`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">RealNVP (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Diederik Kingma and Prafulla Dhariwal built each step of a flow from three layers: an actnorm (a per-channel affine map initialized from data), an invertible 1 \times 1 convolution and an affine coupling. The convolution is a learned matrix W, parameterized by its LU decomposition so that the determinant is free:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/foundations/images/thumb/sphx_glr_plot_08_glow_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/foundations/plot_08_glow`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Glow (2018)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Simulation-free training of continuous flows
+--------------------------------------------
+
+Flow matching, rectified flow, stochastic interpolants, OT-CFM and logit-normal time sampling, compared by straightness and the number of steps they need.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Training a continuous flow by maximum likelihood means solving the ODE at every step. Yaron Lipman, Ricky Chen, Heli Ben-Hamu, Maximilian Nickel and Matt Le regressed the field directly on the velocity of a conditional path instead, with no solver in the loop:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/matching/images/thumb/sphx_glr_plot_14_flow_matching_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/matching/plot_14_flow_matching`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Flow matching (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Xingchao Liu, Chengyue Gong and Qiang Liu trained on straight lines, x_t = (1 - t) x_0 + t x_1 with target x_1 - x_0, and then reflowed: draw noise, push it through the learned ODE, and train a new field on those deterministic pairs.">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/matching/images/thumb/sphx_glr_plot_15_rectified_flow_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/matching/plot_15_rectified_flow`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Rectified flow (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Michael Albergo and Eric Vanden-Eijnden framed flow matching as a choice of interpolant between two densities, any path with the right endpoints, plus an optional latent noise that vanishes at both ends:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/matching/images/thumb/sphx_glr_plot_16_stochastic_interpolants_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/matching/plot_16_stochastic_interpolants`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Stochastic interpolants (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Alexander Tong and colleagues kept the straight-line path but changed which noise sample is paired with which data point. Within each minibatch they solve the assignment problem">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/matching/images/thumb/sphx_glr_plot_17_ot_cfm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/matching/plot_17_ot_cfm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Minibatch optimal-transport flow matching (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Patrick Esser and colleagues trained rectified flows for text-to-image models and compared ways of choosing the training time. Uniform t spends as much effort near the endpoints, where the target velocity is easy to predict (near t = 0 it is almost the data mean minus the noise), as in the middle. Their best sampler was logit-normal:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/matching/images/thumb/sphx_glr_plot_18_logit_normal_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/matching/plot_18_logit_normal`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Logit-normal timestep sampling (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Flows fitted to an energy
+-------------------------
+
+Planar flows for variational inference and Boltzmann generators: training by the reverse KL divergence, with no data from the target.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Danilo Rezende and Shakir Mohamed proposed normalizing flows for variational inference: push a Gaussian through a chain of simple invertible maps and keep the density by the change of variables. Their planar map bends space along one hyperplane:">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/variational/images/thumb/sphx_glr_plot_04_planar_flows_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/variational/plot_04_planar_flows`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Planar flows (2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frank Noé, Simon Olsson, Jonas Köhler and Hao Wu trained a flow to sample a Boltzmann distribution p(x) \propto e^{-u(x)/kT} in one shot, instead of waiting for molecular dynamics to cross an energy barrier. The loss mixes maximum likelihood on configurations from one metastable state with the reverse KL divergence to the energy,">
+
+.. only:: html
+
+  .. image:: /api/gallery/flows/variational/images/thumb/sphx_glr_plot_13_boltzmann_generators_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/flows/variational/plot_13_boltzmann_generators`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Boltzmann generators (2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/flows/autoregressive/index.rst
+   /api/gallery/flows/continuous/index.rst
+   /api/gallery/flows/foundations/index.rst
+   /api/gallery/flows/matching/index.rst
+   /api/gallery/flows/variational/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: flows_python.zip </api/gallery/flows/flows_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: flows_jupyter.zip </api/gallery/flows/flows_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

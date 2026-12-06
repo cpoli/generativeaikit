@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Computation times" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/sg_execution_times.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="35:22.448 total execution time for 334 files from all galleries:,,, Example, Time, Mem (MB),,, GLU variants in the feed-forward layer (Shazeer, 2020)(../../examples/attention/blocks/plot_16_glu_var..." />
+<meta name="description" content="35:22.448 total execution time for 334 files from all galleries:,,, Example, Time, Mem (MB),,, GLU variants in the feed-forward layer (Shazeer, 2020)(../../examples/attention/blocks/plot_16_glu_var..." />
+
+    <title>Computation times &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'sg_execution_times';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/sg_execution_times.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Computation times</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="computation-times">
+<span id="sphx-glr-sg-execution-times"></span><h1>Computation times<a class="headerlink" href="#computation-times" title="Link to this heading">#</a></h1>
+<p><strong>35:22.448</strong> total execution time for 334 files <strong>from all galleries</strong>:</p>
+<div class="docutils container">
+<style scoped>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+</style>
+<script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script type="text/javascript" class="init">
+$(document).ready( function () {
+    $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+} );
+</script><div class="pst-scrollable-table-container"><table class="table table-striped sg-datatable">
+<thead>
+<tr class="row-odd"><th class="head"><p>Example</p></th>
+<th class="head"><p>Time</p></th>
+<th class="head"><p>Mem (MB)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/attention/blocks/plot_16_glu_variants.html#sphx-glr-api-gallery-attention-blocks-plot-16-glu-variants-py"><span class="std std-ref">GLU variants in the feed-forward layer (Shazeer, 2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/blocks/plot_16_glu_variants.py</span></code>)</p></td>
+<td><p>00:41.426</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/adversarial/images/plot_12_cyclegan.html#sphx-glr-api-gallery-adversarial-images-plot-12-cyclegan-py"><span class="std std-ref">CycleGAN: translation without pairs (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/images/plot_12_cyclegan.py</span></code>)</p></td>
+<td><p>00:40.582</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/attention/blocks/plot_15_pre_layer_norm.html#sphx-glr-api-gallery-attention-blocks-plot-15-pre-layer-norm-py"><span class="std std-ref">Pre-LN transformers (Xiong et al., 2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/blocks/plot_15_pre_layer_norm.py</span></code>)</p></td>
+<td><p>00:34.021</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/reasoning/training/plot_03_scratchpads.html#sphx-glr-api-gallery-reasoning-training-plot-03-scratchpads-py"><span class="std std-ref">Scratchpads (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/training/plot_03_scratchpads.py</span></code>)</p></td>
+<td><p>00:33.853</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/reasoning/training/plot_09_star.html#sphx-glr-api-gallery-reasoning-training-plot-09-star-py"><span class="std std-ref">STaR: the self-taught reasoner (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/training/plot_09_star.py</span></code>)</p></td>
+<td><p>00:33.223</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/pretraining/objectives/plot_17_objectives_at_equal_compute.html#sphx-glr-api-gallery-pretraining-objectives-plot-17-objectives-at-equal-compute-py"><span class="std std-ref">Six pretraining objectives at equal compute</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/objectives/plot_17_objectives_at_equal_compute.py</span></code>)</p></td>
+<td><p>00:32.923</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/flows/continuous/plot_09_neural_ode.html#sphx-glr-api-gallery-flows-continuous-plot-09-neural-ode-py"><span class="std std-ref">Neural ordinary differential equations (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/continuous/plot_09_neural_ode.py</span></code>)</p></td>
+<td><p>00:29.829</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/flows/matching/plot_17_ot_cfm.html#sphx-glr-api-gallery-flows-matching-plot-17-ot-cfm-py"><span class="std std-ref">Minibatch optimal-transport flow matching (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/matching/plot_17_ot_cfm.py</span></code>)</p></td>
+<td><p>00:29.570</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/attention/efficiency/plot_13_latent_attention.html#sphx-glr-api-gallery-attention-efficiency-plot-13-latent-attention-py"><span class="std std-ref">Multi-head latent attention (DeepSeek-AI, 2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/efficiency/plot_13_latent_attention.py</span></code>)</p></td>
+<td><p>00:29.508</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/adversarial/images/plot_16_stylegan.html#sphx-glr-api-gallery-adversarial-images-plot-16-stylegan-py"><span class="std std-ref">StyleGAN (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/images/plot_16_stylegan.py</span></code>)</p></td>
+<td><p>00:27.894</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tools/augmented/plot_09_rag.html#sphx-glr-api-gallery-tools-augmented-plot-09-rag-py"><span class="std std-ref">RAG: retrieval-augmented generation (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/augmented/plot_09_rag.py</span></code>)</p></td>
+<td><p>00:26.641</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/pretraining/objectives/plot_08_span_corruption.html#sphx-glr-api-gallery-pretraining-objectives-plot-08-span-corruption-py"><span class="std std-ref">Span corruption (T5, 2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/objectives/plot_08_span_corruption.py</span></code>)</p></td>
+<td><p>00:26.399</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/flows/autoregressive/plot_12_neural_spline_flows.html#sphx-glr-api-gallery-flows-autoregressive-plot-12-neural-spline-flows-py"><span class="std std-ref">Neural spline flows (2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/autoregressive/plot_12_neural_spline_flows.py</span></code>)</p></td>
+<td><p>00:24.635</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tools/augmented/plot_11_retro.html#sphx-glr-api-gallery-tools-augmented-plot-11-retro-py"><span class="std std-ref">RETRO: chunked cross-attention over neighbours (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/augmented/plot_11_retro.py</span></code>)</p></td>
+<td><p>00:23.561</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/pretraining/transfer/plot_05_ulmfit.html#sphx-glr-api-gallery-pretraining-transfer-plot-05-ulmfit-py"><span class="std std-ref">Discriminative fine-tuning and slanted triangular rates (ULMFiT, 2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/transfer/plot_05_ulmfit.py</span></code>)</p></td>
+<td><p>00:23.384</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/attention/foundations/plot_01_additive_attention.html#sphx-glr-api-gallery-attention-foundations-plot-01-additive-attention-py"><span class="std std-ref">Additive attention (Bahdanau et al., 2014)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/foundations/plot_01_additive_attention.py</span></code>)</p></td>
+<td><p>00:22.898</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/decoding/search/plot_07_beam_search.html#sphx-glr-api-gallery-decoding-search-plot-07-beam-search-py"><span class="std std-ref">Beam search in Harpy (1976)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/search/plot_07_beam_search.py</span></code>)</p></td>
+<td><p>00:22.714</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/pretraining/objectives/plot_09_electra.html#sphx-glr-api-gallery-pretraining-objectives-plot-09-electra-py"><span class="std std-ref">Replaced-token detection (ELECTRA, 2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/objectives/plot_09_electra.py</span></code>)</p></td>
+<td><p>00:22.604</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/attention/efficiency/plot_10_sparse_transformers.html#sphx-glr-api-gallery-attention-efficiency-plot-10-sparse-transformers-py"><span class="std std-ref">Sparse transformers (Child et al., 2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/efficiency/plot_10_sparse_transformers.py</span></code>)</p></td>
+<td><p>00:22.522</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/attention/foundations/plot_02_multiplicative_attention.html#sphx-glr-api-gallery-attention-foundations-plot-02-multiplicative-attention-py"><span class="std std-ref">Multiplicative attention (Luong et al., 2015)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/foundations/plot_02_multiplicative_attention.py</span></code>)</p></td>
+<td><p>00:22.469</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tools/augmented/plot_07_knn_lm.html#sphx-glr-api-gallery-tools-augmented-plot-07-knn-lm-py"><span class="std std-ref">kNN-LM: nearest neighbours for the next token (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/augmented/plot_07_knn_lm.py</span></code>)</p></td>
+<td><p>00:22.214</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/adversarial/images/plot_03_conditional_gan.html#sphx-glr-api-gallery-adversarial-images-plot-03-conditional-gan-py"><span class="std std-ref">Conditional GANs (2014)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/images/plot_03_conditional_gan.py</span></code>)</p></td>
+<td><p>00:21.824</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/pretraining/objectives/plot_07_masked_lm.html#sphx-glr-api-gallery-pretraining-objectives-plot-07-masked-lm-py"><span class="std std-ref">Masked language modelling (BERT, 2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/objectives/plot_07_masked_lm.py</span></code>)</p></td>
+<td><p>00:21.823</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/attention/positions/plot_08_alibi.html#sphx-glr-api-gallery-attention-positions-plot-08-alibi-py"><span class="std std-ref">ALiBi: attention with linear biases (Press et al., 2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/positions/plot_08_alibi.py</span></code>)</p></td>
+<td><p>00:21.165</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/adversarial/images/plot_04_dcgan.html#sphx-glr-api-gallery-adversarial-images-plot-04-dcgan-py"><span class="std std-ref">DCGAN: convolutional GANs that train (2015)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/images/plot_04_dcgan.py</span></code>)</p></td>
+<td><p>00:20.101</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/flows/foundations/plot_01_gaussianization.html#sphx-glr-api-gallery-flows-foundations-plot-01-gaussianization-py"><span class="std std-ref">Iterative Gaussianization (2000)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/foundations/plot_01_gaussianization.py</span></code>)</p></td>
+<td><p>00:19.523</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/flows/continuous/plot_10_ffjord.html#sphx-glr-api-gallery-flows-continuous-plot-10-ffjord-py"><span class="std std-ref">FFJORD and Hutchinson’s trace estimator (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/continuous/plot_10_ffjord.py</span></code>)</p></td>
+<td><p>00:19.497</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/adversarial/images/plot_11_pix2pix.html#sphx-glr-api-gallery-adversarial-images-plot-11-pix2pix-py"><span class="std std-ref">pix2pix: image-to-image translation with a conditional GAN (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/images/plot_11_pix2pix.py</span></code>)</p></td>
+<td><p>00:19.193</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/pretraining/transfer/plot_01_pretrain_then_finetune.html#sphx-glr-api-gallery-pretraining-transfer-plot-01-pretrain-then-finetune-py"><span class="std std-ref">Pretrain, then fine-tune (Dai and Le, 2015)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/transfer/plot_01_pretrain_then_finetune.py</span></code>)</p></td>
+<td><p>00:18.795</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/diffusion/fast/plot_17_consistency.html#sphx-glr-api-gallery-diffusion-fast-plot-17-consistency-py"><span class="std std-ref">Consistency models (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/fast/plot_17_consistency.py</span></code>)</p></td>
+<td><p>00:18.600</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/pretraining/transfer/plot_06_generative_pretraining.html#sphx-glr-api-gallery-pretraining-transfer-plot-06-generative-pretraining-py"><span class="std std-ref">Generative pretraining and zero-shot behaviour (GPT, 2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/transfer/plot_06_generative_pretraining.py</span></code>)</p></td>
+<td><p>00:18.588</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/pretraining/schedules/plot_15_wsd.html#sphx-glr-api-gallery-pretraining-schedules-plot-15-wsd-py"><span class="std std-ref">Warmup-stable-decay schedules (Hu et al., 2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/schedules/plot_15_wsd.py</span></code>)</p></td>
+<td><p>00:18.558</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/attention/positions/plot_07_rotary_embeddings.html#sphx-glr-api-gallery-attention-positions-plot-07-rotary-embeddings-py"><span class="std std-ref">Rotary position embeddings (Su et al., 2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/positions/plot_07_rotary_embeddings.py</span></code>)</p></td>
+<td><p>00:18.522</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/pretraining/data/plot_10_memorization.html#sphx-glr-api-gallery-pretraining-data-plot-10-memorization-py"><span class="std std-ref">Duplicated data and verbatim memorization (Carlini et al.; Lee et al., 2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/data/plot_10_memorization.py</span></code>)</p></td>
+<td><p>00:18.334</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/pretraining/objectives/plot_14_multi_token_prediction.html#sphx-glr-api-gallery-pretraining-objectives-plot-14-multi-token-prediction-py"><span class="std std-ref">Multi-token prediction (Gloeckle et al., 2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/objectives/plot_14_multi_token_prediction.py</span></code>)</p></td>
+<td><p>00:17.849</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/alignment/rlvr/plot_17_rlsd.html#sphx-glr-api-gallery-alignment-rlvr-plot-17-rlsd-py"><span class="std std-ref">Self-distilled RLVR (2026)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/rlvr/plot_17_rlsd.py</span></code>)</p></td>
+<td><p>00:17.835</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/adversarial/images/plot_13_progressive_growing.html#sphx-glr-api-gallery-adversarial-images-plot-13-progressive-growing-py"><span class="std std-ref">Progressive growing of GANs (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/images/plot_13_progressive_growing.py</span></code>)</p></td>
+<td><p>00:17.719</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/pretraining/objectives/plot_12_fill_in_the_middle.html#sphx-glr-api-gallery-pretraining-objectives-plot-12-fill-in-the-middle-py"><span class="std std-ref">Fill-in-the-middle (Bavarian et al., 2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/objectives/plot_12_fill_in_the_middle.py</span></code>)</p></td>
+<td><p>00:17.696</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/attention/positions/plot_06_relative_positions.html#sphx-glr-api-gallery-attention-positions-plot-06-relative-positions-py"><span class="std std-ref">Relative positions (Shaw et al., 2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/positions/plot_06_relative_positions.py</span></code>)</p></td>
+<td><p>00:17.611</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/pretraining/data/plot_13_doremi.html#sphx-glr-api-gallery-pretraining-data-plot-13-doremi-py"><span class="std std-ref">Domain reweighting with DoReMi (Xie et al., 2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/data/plot_13_doremi.py</span></code>)</p></td>
+<td><p>00:17.449</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/flows/variational/plot_13_boltzmann_generators.html#sphx-glr-api-gallery-flows-variational-plot-13-boltzmann-generators-py"><span class="std std-ref">Boltzmann generators (2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/variational/plot_13_boltzmann_generators.py</span></code>)</p></td>
+<td><p>00:17.027</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/attention/foundations/plot_04_multi_head.html#sphx-glr-api-gallery-attention-foundations-plot-04-multi-head-py"><span class="std std-ref">Multi-head attention (Vaswani et al., 2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/foundations/plot_04_multi_head.py</span></code>)</p></td>
+<td><p>00:16.561</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/decoding/control/plot_15_watermark.html#sphx-glr-api-gallery-decoding-control-plot-15-watermark-py"><span class="std std-ref">A green-list watermark (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/control/plot_15_watermark.py</span></code>)</p></td>
+<td><p>00:16.465</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/diffusion/fast/plot_15_distillation.html#sphx-glr-api-gallery-diffusion-fast-plot-15-distillation-py"><span class="std std-ref">Progressive distillation (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/fast/plot_15_distillation.py</span></code>)</p></td>
+<td><p>00:16.148</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/alignment/preferences/plot_03_reward_model.html#sphx-glr-api-gallery-alignment-preferences-plot-03-reward-model-py"><span class="std std-ref">Deep RL from human preferences (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/preferences/plot_03_reward_model.py</span></code>)</p></td>
+<td><p>00:15.909</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/attention/positions/plot_05_sinusoidal_positions.html#sphx-glr-api-gallery-attention-positions-plot-05-sinusoidal-positions-py"><span class="std std-ref">Sinusoidal positions (Vaswani et al., 2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/positions/plot_05_sinusoidal_positions.py</span></code>)</p></td>
+<td><p>00:15.844</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/adversarial/images/plot_18_vqgan.html#sphx-glr-api-gallery-adversarial-images-plot-18-vqgan-py"><span class="std std-ref">VQGAN (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/images/plot_18_vqgan.py</span></code>)</p></td>
+<td><p>00:15.732</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/autoencoders/variational/plot_11_posterior_collapse.html#sphx-glr-api-gallery-autoencoders-variational-plot-11-posterior-collapse-py"><span class="std std-ref">Posterior collapse and KL annealing (2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/variational/plot_11_posterior_collapse.py</span></code>)</p></td>
+<td><p>00:15.686</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/decoding/sampling/plot_02_top_k.html#sphx-glr-api-gallery-decoding-sampling-plot-02-top-k-py"><span class="std std-ref">Top-k sampling (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/sampling/plot_02_top_k.py</span></code>)</p></td>
+<td><p>00:15.533</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/attention/positions/plot_09_position_interpolation.html#sphx-glr-api-gallery-attention-positions-plot-09-position-interpolation-py"><span class="std std-ref">Position interpolation (Chen et al., 2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/positions/plot_09_position_interpolation.py</span></code>)</p></td>
+<td><p>00:15.098</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/alignment/rlhf/plot_05_kl_control.html#sphx-glr-api-gallery-alignment-rlhf-plot-05-kl-control-py"><span class="std std-ref">Fine-tuning language models from human preferences (2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/rlhf/plot_05_kl_control.py</span></code>)</p></td>
+<td><p>00:15.060</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/efficiency/quantization/plot_21_bitnet.html#sphx-glr-api-gallery-efficiency-quantization-plot-21-bitnet-py"><span class="std std-ref">BitNet b1.58 (2024) [check]</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/quantization/plot_21_bitnet.py</span></code>)</p></td>
+<td><p>00:15.017</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/interpretability/representations/plot_15_othello_world_model.html#sphx-glr-api-gallery-interpretability-representations-plot-15-othello-world-model-py"><span class="std std-ref">An emergent world model in Othello-GPT (Li et al., 2023; Nanda et al., 2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/representations/plot_15_othello_world_model.py</span></code>)</p></td>
+<td><p>00:14.757</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/decoding/sampling/plot_05_min_p.html#sphx-glr-api-gallery-decoding-sampling-plot-05-min-p-py"><span class="std std-ref">Min-p sampling (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/sampling/plot_05_min_p.py</span></code>)</p></td>
+<td><p>00:14.725</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/decoding/sampling/plot_04_typical.html#sphx-glr-api-gallery-decoding-sampling-plot-04-typical-py"><span class="std std-ref">Locally typical sampling (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/sampling/plot_04_typical.py</span></code>)</p></td>
+<td><p>00:14.621</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/decoding/sampling/plot_03_nucleus.html#sphx-glr-api-gallery-decoding-sampling-plot-03-nucleus-py"><span class="std std-ref">Nucleus sampling (2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/sampling/plot_03_nucleus.py</span></code>)</p></td>
+<td><p>00:14.318</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/alignment/direct/plot_11_ipo.html#sphx-glr-api-gallery-alignment-direct-plot-11-ipo-py"><span class="std std-ref">A general theoretical paradigm for learning from preferences: IPO (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/direct/plot_11_ipo.py</span></code>)</p></td>
+<td><p>00:14.090</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/decoding/fast/plot_12_medusa.html#sphx-glr-api-gallery-decoding-fast-plot-12-medusa-py"><span class="std std-ref">Medusa heads (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/fast/plot_12_medusa.py</span></code>)</p></td>
+<td><p>00:13.886</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tokens/embeddings/plot_08_fasttext.html#sphx-glr-api-gallery-tokens-embeddings-plot-08-fasttext-py"><span class="std std-ref">fastText subword vectors (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/embeddings/plot_08_fasttext.py</span></code>)</p></td>
+<td><p>00:13.657</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/efficiency/adaptation/plot_11_lora.html#sphx-glr-api-gallery-efficiency-adaptation-plot-11-lora-py"><span class="std std-ref">LoRA (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/adaptation/plot_11_lora.py</span></code>)</p></td>
+<td><p>00:13.439</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/attention/efficiency/plot_11_multi_query.html#sphx-glr-api-gallery-attention-efficiency-plot-11-multi-query-py"><span class="std std-ref">Multi-query attention (Shazeer, 2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/efficiency/plot_11_multi_query.py</span></code>)</p></td>
+<td><p>00:13.390</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/diffusion/fast/plot_14_edm.html#sphx-glr-api-gallery-diffusion-fast-plot-14-edm-py"><span class="std std-ref">Elucidating the design space of diffusion models (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/fast/plot_14_edm.py</span></code>)</p></td>
+<td><p>00:12.908</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tools/memory/plot_16_lost_in_the_middle.html#sphx-glr-api-gallery-tools-memory-plot-16-lost-in-the-middle-py"><span class="std std-ref">Lost in the middle (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/memory/plot_16_lost_in_the_middle.py</span></code>)</p></td>
+<td><p>00:12.815</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/decoding/fast/plot_10_speculative.html#sphx-glr-api-gallery-decoding-fast-plot-10-speculative-py"><span class="std std-ref">Speculative sampling (2022/23)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/fast/plot_10_speculative.py</span></code>)</p></td>
+<td><p>00:12.657</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/decoding/control/plot_13_contrastive.html#sphx-glr-api-gallery-decoding-control-plot-13-contrastive-py"><span class="std std-ref">Contrastive decoding (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/control/plot_13_contrastive.py</span></code>)</p></td>
+<td><p>00:12.474</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/decoding/fast/plot_11_blockwise_parallel.html#sphx-glr-api-gallery-decoding-fast-plot-11-blockwise-parallel-py"><span class="std std-ref">Blockwise parallel decoding (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/fast/plot_11_blockwise_parallel.py</span></code>)</p></td>
+<td><p>00:12.308</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/diffusion/guidance/plot_13_cfg.html#sphx-glr-api-gallery-diffusion-guidance-plot-13-cfg-py"><span class="std std-ref">Classifier-free guidance (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/guidance/plot_13_cfg.py</span></code>)</p></td>
+<td><p>00:12.142</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/multimodal/conditioning/plot_08_film.html#sphx-glr-api-gallery-multimodal-conditioning-plot-08-film-py"><span class="std std-ref">2017 – FiLM: feature-wise linear modulation</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/conditioning/plot_08_film.py</span></code>)</p></td>
+<td><p>00:11.903</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/decoding/search/plot_08_length_penalty.html#sphx-glr-api-gallery-decoding-search-plot-08-length-penalty-py"><span class="std std-ref">GNMT length and coverage penalties (2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/search/plot_08_length_penalty.py</span></code>)</p></td>
+<td><p>00:11.872</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tokens/embeddings/plot_06_glove.html#sphx-glr-api-gallery-tokens-embeddings-plot-06-glove-py"><span class="std std-ref">GloVe (2014)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/embeddings/plot_06_glove.py</span></code>)</p></td>
+<td><p>00:11.816</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/alignment/rlvr/plot_15_rlvr.html#sphx-glr-api-gallery-alignment-rlvr-plot-15-rlvr-py"><span class="std std-ref">Reinforcement learning with verifiable rewards (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/rlvr/plot_15_rlvr.py</span></code>)</p></td>
+<td><p>00:11.730</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/alignment/direct/plot_13_kto.html#sphx-glr-api-gallery-alignment-direct-plot-13-kto-py"><span class="std std-ref">KTO: model alignment as prospect-theoretic optimization (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/direct/plot_13_kto.py</span></code>)</p></td>
+<td><p>00:11.703</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/attention/efficiency/plot_12_grouped_query.html#sphx-glr-api-gallery-attention-efficiency-plot-12-grouped-query-py"><span class="std std-ref">Grouped-query attention (Ainslie et al., 2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/efficiency/plot_12_grouped_query.py</span></code>)</p></td>
+<td><p>00:11.677</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/decoding/search/plot_09_diverse_beam.html#sphx-glr-api-gallery-decoding-search-plot-09-diverse-beam-py"><span class="std std-ref">Diverse beam search (2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/search/plot_09_diverse_beam.py</span></code>)</p></td>
+<td><p>00:11.647</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/multimodal/captioning/plot_04_show_attend_tell.html#sphx-glr-api-gallery-multimodal-captioning-plot-04-show-attend-tell-py"><span class="std std-ref">2015 – Show, Attend and Tell: attention over image regions</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/captioning/plot_04_show_attend_tell.py</span></code>)</p></td>
+<td><p>00:11.536</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tokens/subwords/plot_02_wordpiece.html#sphx-glr-api-gallery-tokens-subwords-plot-02-wordpiece-py"><span class="std std-ref">WordPiece (2012)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/subwords/plot_02_wordpiece.py</span></code>)</p></td>
+<td><p>00:11.517</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/pretraining/optim/plot_16_muon.html#sphx-glr-api-gallery-pretraining-optim-plot-16-muon-py"><span class="std std-ref">Muon: orthogonalized momentum (Jordan et al., 2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/optim/plot_16_muon.py</span></code>)</p></td>
+<td><p>00:11.325</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/pretraining/optim/plot_11_mup.html#sphx-glr-api-gallery-pretraining-optim-plot-11-mup-py"><span class="std std-ref">Maximal-update parametrization (μP, Yang et al., 2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/optim/plot_11_mup.py</span></code>)</p></td>
+<td><p>00:11.250</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/alignment/rlvr/plot_14_grpo.html#sphx-glr-api-gallery-alignment-rlvr-plot-14-grpo-py"><span class="std std-ref">Group relative policy optimization (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/rlvr/plot_14_grpo.py</span></code>)</p></td>
+<td><p>00:11.192</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/flows/continuous/plot_11_iresnet.html#sphx-glr-api-gallery-flows-continuous-plot-11-iresnet-py"><span class="std std-ref">Invertible residual networks (2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/continuous/plot_11_iresnet.py</span></code>)</p></td>
+<td><p>00:11.106</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/diffusion/sampling/plot_06_ddpm.html#sphx-glr-api-gallery-diffusion-sampling-plot-06-ddpm-py"><span class="std std-ref">Denoising diffusion probabilistic models (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/sampling/plot_06_ddpm.py</span></code>)</p></td>
+<td><p>00:11.021</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/alignment/rlvr/plot_16_r1_zero.html#sphx-glr-api-gallery-alignment-rlvr-plot-16-r1-zero-py"><span class="std std-ref">DeepSeek-R1-Zero: reasoning from pure reinforcement learning (2025)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/rlvr/plot_16_r1_zero.py</span></code>)</p></td>
+<td><p>00:11.017</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/adversarial/dynamics/plot_09_wgan_gp.html#sphx-glr-api-gallery-adversarial-dynamics-plot-09-wgan-gp-py"><span class="std std-ref">WGAN with gradient penalty (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/dynamics/plot_09_wgan_gp.py</span></code>)</p></td>
+<td><p>00:10.730</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tokens/subwords/plot_05_sentencepiece.html#sphx-glr-api-gallery-tokens-subwords-plot-05-sentencepiece-py"><span class="std std-ref">SentencePiece (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/subwords/plot_05_sentencepiece.py</span></code>)</p></td>
+<td><p>00:10.527</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/efficiency/quantization/plot_13_llm_int8.html#sphx-glr-api-gallery-efficiency-quantization-plot-13-llm-int8-py"><span class="std std-ref">LLM.int8() (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/quantization/plot_13_llm_int8.py</span></code>)</p></td>
+<td><p>00:10.520</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/multimodal/conditioning/plot_09_vit.html#sphx-glr-api-gallery-multimodal-conditioning-plot-09-vit-py"><span class="std std-ref">2020 – ViT: an image is a sequence of patches</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/conditioning/plot_09_vit.py</span></code>)</p></td>
+<td><p>00:10.486</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/attention/efficiency/plot_14_longformer.html#sphx-glr-api-gallery-attention-efficiency-plot-14-longformer-py"><span class="std std-ref">Longformer: sliding windows with global tokens (Beltagy et al., 2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/efficiency/plot_14_longformer.py</span></code>)</p></td>
+<td><p>00:10.329</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/pretraining/schedules/plot_04_large_batch_warmup.html#sphx-glr-api-gallery-pretraining-schedules-plot-04-large-batch-warmup-py"><span class="std std-ref">Linear scaling and warmup for large batches (Goyal et al., 2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/schedules/plot_04_large_batch_warmup.py</span></code>)</p></td>
+<td><p>00:10.306</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/flows/variational/plot_04_planar_flows.html#sphx-glr-api-gallery-flows-variational-plot-04-planar-flows-py"><span class="std std-ref">Planar flows (2015)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/variational/plot_04_planar_flows.py</span></code>)</p></td>
+<td><p>00:10.273</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tokens/subwords/plot_04_unigram_lm.html#sphx-glr-api-gallery-tokens-subwords-plot-04-unigram-lm-py"><span class="std std-ref">Unigram language model and subword regularization (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/subwords/plot_04_unigram_lm.py</span></code>)</p></td>
+<td><p>00:10.262</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/adversarial/dynamics/plot_14_spectral_norm.html#sphx-glr-api-gallery-adversarial-dynamics-plot-14-spectral-norm-py"><span class="std std-ref">Spectral normalization (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/dynamics/plot_14_spectral_norm.py</span></code>)</p></td>
+<td><p>00:10.074</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/autoencoders/variational/plot_12_beta_vae.html#sphx-glr-api-gallery-autoencoders-variational-plot-12-beta-vae-py"><span class="std std-ref">β-VAE (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/variational/plot_12_beta_vae.py</span></code>)</p></td>
+<td><p>00:09.660</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/diffusion/score/plot_05_ncsn.html#sphx-glr-api-gallery-diffusion-score-plot-05-ncsn-py"><span class="std std-ref">Noise-conditional score networks and annealed Langevin (2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/score/plot_05_ncsn.py</span></code>)</p></td>
+<td><p>00:09.643</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/flows/foundations/plot_08_glow.html#sphx-glr-api-gallery-flows-foundations-plot-08-glow-py"><span class="std std-ref">Glow (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/foundations/plot_08_glow.py</span></code>)</p></td>
+<td><p>00:09.328</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/adversarial/dynamics/plot_06_minibatch_discrimination.html#sphx-glr-api-gallery-adversarial-dynamics-plot-06-minibatch-discrimination-py"><span class="std std-ref">Feature matching and minibatch discrimination (2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/dynamics/plot_06_minibatch_discrimination.py</span></code>)</p></td>
+<td><p>00:09.253</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/alignment/rlhf/plot_07_instructgpt.html#sphx-glr-api-gallery-alignment-rlhf-plot-07-instructgpt-py"><span class="std std-ref">InstructGPT: the three-step recipe (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/rlhf/plot_07_instructgpt.py</span></code>)</p></td>
+<td><p>00:09.129</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/alignment/behaviour/plot_06_flan.html#sphx-glr-api-gallery-alignment-behaviour-plot-06-flan-py"><span class="std std-ref">Finetuned language models are zero-shot learners (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/behaviour/plot_06_flan.py</span></code>)</p></td>
+<td><p>00:08.822</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/ngrams/smoothing/plot_15_hierarchical_pitman_yor.html#sphx-glr-api-gallery-ngrams-smoothing-plot-15-hierarchical-pitman-yor-py"><span class="std std-ref">Hierarchical Pitman-Yor language models (2006)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/smoothing/plot_15_hierarchical_pitman_yor.py</span></code>)</p></td>
+<td><p>00:08.702</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tools/dense/plot_10_colbert.html#sphx-glr-api-gallery-tools-dense-plot-10-colbert-py"><span class="std std-ref">ColBERT: late interaction (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/dense/plot_10_colbert.py</span></code>)</p></td>
+<td><p>00:08.597</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/autoencoders/masked/plot_15_masked_autoencoder.html#sphx-glr-api-gallery-autoencoders-masked-plot-15-masked-autoencoder-py"><span class="std std-ref">Masked autoencoder (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/masked/plot_15_masked_autoencoder.py</span></code>)</p></td>
+<td><p>00:08.332</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/multimodal/generation/plot_06_pixelcnn.html#sphx-glr-api-gallery-multimodal-generation-plot-06-pixelcnn-py"><span class="std std-ref">2016 – PixelCNN: images one pixel at a time</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/generation/plot_06_pixelcnn.py</span></code>)</p></td>
+<td><p>00:08.221</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/alignment/rlhf/plot_09_overoptimization.html#sphx-glr-api-gallery-alignment-rlhf-plot-09-overoptimization-py"><span class="std std-ref">Scaling laws for reward model overoptimization (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/rlhf/plot_09_overoptimization.py</span></code>)</p></td>
+<td><p>00:08.133</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/multimodal/generation/plot_17_chameleon.html#sphx-glr-api-gallery-multimodal-generation-plot-17-chameleon-py"><span class="std std-ref">2024 – Chameleon: early fusion in one mixed-modal vocabulary</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/generation/plot_17_chameleon.py</span></code>)</p></td>
+<td><p>00:08.079</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/multimodal/generation/plot_11_dalle.html#sphx-glr-api-gallery-multimodal-generation-plot-11-dalle-py"><span class="std std-ref">2021 – DALL·E: a transformer over text tokens then image tokens</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/generation/plot_11_dalle.py</span></code>)</p></td>
+<td><p>00:07.951</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/multimodal/generation/plot_07_gan_cls.html#sphx-glr-api-gallery-multimodal-generation-plot-07-gan-cls-py"><span class="std std-ref">2016 – Generative adversarial text-to-image synthesis</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/generation/plot_07_gan_cls.py</span></code>)</p></td>
+<td><p>00:07.644</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/neural/deep/plot_17_layer_norm.html#sphx-glr-api-gallery-neural-deep-plot-17-layer-norm-py"><span class="std std-ref">Layer normalization (Ba, Kiros and Hinton 2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/deep/plot_17_layer_norm.py</span></code>)</p></td>
+<td><p>00:07.519</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/flows/foundations/plot_05_realnvp.html#sphx-glr-api-gallery-flows-foundations-plot-05-realnvp-py"><span class="std std-ref">RealNVP (2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/foundations/plot_05_realnvp.py</span></code>)</p></td>
+<td><p>00:07.485</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/efficiency/pruning/plot_10_lottery_ticket.html#sphx-glr-api-gallery-efficiency-pruning-plot-10-lottery-ticket-py"><span class="std std-ref">The lottery ticket hypothesis (2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/pruning/plot_10_lottery_ticket.py</span></code>)</p></td>
+<td><p>00:06.973</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/efficiency/adaptation/plot_19_qlora.html#sphx-glr-api-gallery-efficiency-adaptation-plot-19-qlora-py"><span class="std std-ref">QLoRA and NormalFloat4 (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/adaptation/plot_19_qlora.py</span></code>)</p></td>
+<td><p>00:06.659</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tools/search/plot_04_pq.html#sphx-glr-api-gallery-tools-search-plot-04-pq-py"><span class="std std-ref">Product quantization (2011)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/search/plot_04_pq.py</span></code>)</p></td>
+<td><p>00:06.288</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/alignment/rlhf/plot_04_ppo.html#sphx-glr-api-gallery-alignment-rlhf-plot-04-ppo-py"><span class="std std-ref">Proximal policy optimization (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/rlhf/plot_04_ppo.py</span></code>)</p></td>
+<td><p>00:05.949</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tokens/embeddings/plot_05_analogies.html#sphx-glr-api-gallery-tokens-embeddings-plot-05-analogies-py"><span class="std std-ref">Linear regularities and analogies (2013)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/embeddings/plot_05_analogies.py</span></code>)</p></td>
+<td><p>00:05.831</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/recurrent/gated_rnns/plot_06_lstm.html#sphx-glr-api-gallery-recurrent-gated-rnns-plot-06-lstm-py"><span class="std std-ref">Long short-term memory (1997)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/gated_rnns/plot_06_lstm.py</span></code>)</p></td>
+<td><p>00:05.803</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/multimodal/bridges/plot_14_blip2.html#sphx-glr-api-gallery-multimodal-bridges-plot-14-blip2-py"><span class="std std-ref">2023 – BLIP-2: a Q-Former compresses the image</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/bridges/plot_14_blip2.py</span></code>)</p></td>
+<td><p>00:05.692</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/multimodal/alignment/plot_16_siglip.html#sphx-glr-api-gallery-multimodal-alignment-plot-16-siglip-py"><span class="std std-ref">2023 – SigLIP: a sigmoid loss for image-text pairs</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/alignment/plot_16_siglip.py</span></code>)</p></td>
+<td><p>00:05.687</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tokens/embeddings/plot_04_word2vec.html#sphx-glr-api-gallery-tokens-embeddings-plot-04-word2vec-py"><span class="std std-ref">word2vec (2013)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/embeddings/plot_04_word2vec.py</span></code>)</p></td>
+<td><p>00:05.570</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/pretraining/precision/plot_03_mixed_precision.html#sphx-glr-api-gallery-pretraining-precision-plot-03-mixed-precision-py"><span class="std std-ref">Mixed precision and loss scaling (Micikevicius et al., 2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/precision/plot_03_mixed_precision.py</span></code>)</p></td>
+<td><p>00:05.428</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/alignment/direct/plot_10_dpo.html#sphx-glr-api-gallery-alignment-direct-plot-10-dpo-py"><span class="std std-ref">Direct preference optimization (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/direct/plot_10_dpo.py</span></code>)</p></td>
+<td><p>00:05.401</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tokens/embeddings/plot_07_debiasing.html#sphx-glr-api-gallery-tokens-embeddings-plot-07-debiasing-py"><span class="std std-ref">Measuring and removing bias (2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/embeddings/plot_07_debiasing.py</span></code>)</p></td>
+<td><p>00:05.388</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/adversarial/dynamics/plot_10_ttur.html#sphx-glr-api-gallery-adversarial-dynamics-plot-10-ttur-py"><span class="std std-ref">Two time-scale update rule (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/dynamics/plot_10_ttur.py</span></code>)</p></td>
+<td><p>00:05.288</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/multimodal/bridges/plot_15_llava.html#sphx-glr-api-gallery-multimodal-bridges-plot-15-llava-py"><span class="std std-ref">2023 – LLaVA: one linear projection</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/bridges/plot_15_llava.py</span></code>)</p></td>
+<td><p>00:05.205</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/neural/deep/plot_15_batch_norm.html#sphx-glr-api-gallery-neural-deep-plot-15-batch-norm-py"><span class="std std-ref">Batch normalization (Ioffe and Szegedy 2015)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/deep/plot_15_batch_norm.py</span></code>)</p></td>
+<td><p>00:05.134</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tools/agents/plot_13_toolformer.html#sphx-glr-api-gallery-tools-agents-plot-13-toolformer-py"><span class="std std-ref">Toolformer: a model that teaches itself to call tools (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/agents/plot_13_toolformer.py</span></code>)</p></td>
+<td><p>00:04.997</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/diffusion/sampling/plot_07_ddim.html#sphx-glr-api-gallery-diffusion-sampling-plot-07-ddim-py"><span class="std std-ref">Denoising diffusion implicit models (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/sampling/plot_07_ddim.py</span></code>)</p></td>
+<td><p>00:04.828</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/ngrams/smoothing/plot_16_stupid_backoff.html#sphx-glr-api-gallery-ngrams-smoothing-plot-16-stupid-backoff-py"><span class="std std-ref">Stupid backoff (2007)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/smoothing/plot_16_stupid_backoff.py</span></code>)</p></td>
+<td><p>00:04.805</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tools/search/plot_06_hnsw.html#sphx-glr-api-gallery-tools-search-plot-06-hnsw-py"><span class="std std-ref">Hierarchical navigable small-world graphs (2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/search/plot_06_hnsw.py</span></code>)</p></td>
+<td><p>00:04.774</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/multimodal/bridges/plot_13_flamingo.html#sphx-glr-api-gallery-multimodal-bridges-plot-13-flamingo-py"><span class="std std-ref">2022 – Flamingo: gated cross-attention into a frozen LM</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/bridges/plot_13_flamingo.py</span></code>)</p></td>
+<td><p>00:04.755</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tools/memory/plot_05_memnn.html#sphx-glr-api-gallery-tools-memory-plot-05-memnn-py"><span class="std std-ref">Memory networks (2015)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/memory/plot_05_memnn.py</span></code>)</p></td>
+<td><p>00:04.724</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/alignment/rlhf/plot_02_reinforce.html#sphx-glr-api-gallery-alignment-rlhf-plot-02-reinforce-py"><span class="std std-ref">REINFORCE (1992)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/rlhf/plot_02_reinforce.py</span></code>)</p></td>
+<td><p>00:04.570</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/neural/deep/plot_16_resnet.html#sphx-glr-api-gallery-neural-deep-plot-16-resnet-py"><span class="std std-ref">Residual networks (He et al. 2015)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/deep/plot_16_resnet.py</span></code>)</p></td>
+<td><p>00:04.501</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tokens/subwords/plot_01_gage_compression.html#sphx-glr-api-gallery-tokens-subwords-plot-01-gage-compression-py"><span class="std std-ref">Gage’s byte pair encoding (1994)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/subwords/plot_01_gage_compression.py</span></code>)</p></td>
+<td><p>00:04.478</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/scaling/compute/plot_09_chinchilla.html#sphx-glr-api-gallery-scaling-compute-plot-09-chinchilla-py"><span class="std std-ref">Training compute-optimal large language models (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/compute/plot_09_chinchilla.py</span></code>)</p></td>
+<td><p>00:04.294</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/adversarial/dynamics/plot_15_r1_dirac_gan.html#sphx-glr-api-gallery-adversarial-dynamics-plot-15-r1-dirac-gan-py"><span class="std std-ref">R1 regularization and the Dirac-GAN (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/dynamics/plot_15_r1_dirac_gan.py</span></code>)</p></td>
+<td><p>00:04.227</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/pretraining/schedules/plot_02_sgdr.html#sphx-glr-api-gallery-pretraining-schedules-plot-02-sgdr-py"><span class="std std-ref">Cosine annealing with warm restarts (SGDR, 2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/pretraining/schedules/plot_02_sgdr.py</span></code>)</p></td>
+<td><p>00:04.185</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/diffusion/sampling/plot_08_score_sde.html#sphx-glr-api-gallery-diffusion-sampling-plot-08-score-sde-py"><span class="std std-ref">Score-based generative modeling through SDEs (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/sampling/plot_08_score_sde.py</span></code>)</p></td>
+<td><p>00:04.162</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/multimodal/captioning/plot_03_show_and_tell.html#sphx-glr-api-gallery-multimodal-captioning-plot-03-show-and-tell-py"><span class="std std-ref">2015 – Show and Tell: an image vector starts the language model</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/captioning/plot_03_show_and_tell.py</span></code>)</p></td>
+<td><p>00:03.990</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/alignment/behaviour/plot_08_constitutional.html#sphx-glr-api-gallery-alignment-behaviour-plot-08-constitutional-py"><span class="std std-ref">Constitutional AI: harmlessness from AI feedback (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/behaviour/plot_08_constitutional.py</span></code>)</p></td>
+<td><p>00:03.972</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/recurrent/gated_rnns/plot_09_seq2seq.html#sphx-glr-api-gallery-recurrent-gated-rnns-plot-09-seq2seq-py"><span class="std std-ref">Sequence to sequence learning (2014)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/gated_rnns/plot_09_seq2seq.py</span></code>)</p></td>
+<td><p>00:03.927</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/efficiency/pruning/plot_03_optimal_brain_surgeon.html#sphx-glr-api-gallery-efficiency-pruning-plot-03-optimal-brain-surgeon-py"><span class="std std-ref">Optimal Brain Surgeon (1993)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/pruning/plot_03_optimal_brain_surgeon.py</span></code>)</p></td>
+<td><p>00:03.814</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/decoding/control/plot_16_grammar.html#sphx-glr-api-gallery-decoding-control-plot-16-grammar-py"><span class="std std-ref">Grammar-constrained generation (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/control/plot_16_grammar.py</span></code>)</p></td>
+<td><p>00:03.736</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/diffusion/score/plot_01_anderson.html#sphx-glr-api-gallery-diffusion-score-plot-01-anderson-py"><span class="std std-ref">Anderson’s reverse-time SDE (1982)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/score/plot_01_anderson.py</span></code>)</p></td>
+<td><p>00:03.725</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/flows/autoregressive/plot_06_iaf.html#sphx-glr-api-gallery-flows-autoregressive-plot-06-iaf-py"><span class="std std-ref">Inverse autoregressive flow (2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/autoregressive/plot_06_iaf.py</span></code>)</p></td>
+<td><p>00:03.704</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/flows/matching/plot_14_flow_matching.html#sphx-glr-api-gallery-flows-matching-plot-14-flow-matching-py"><span class="std std-ref">Flow matching (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/matching/plot_14_flow_matching.py</span></code>)</p></td>
+<td><p>00:03.700</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tools/search/plot_03_lsh.html#sphx-glr-api-gallery-tools-search-plot-03-lsh-py"><span class="std std-ref">Locality-sensitive hashing (1998)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/search/plot_03_lsh.py</span></code>)</p></td>
+<td><p>00:03.581</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tokens/subwords/plot_03_sennrich_bpe.html#sphx-glr-api-gallery-tokens-subwords-plot-03-sennrich-bpe-py"><span class="std std-ref">Subword units for open vocabularies (2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/subwords/plot_03_sennrich_bpe.py</span></code>)</p></td>
+<td><p>00:03.557</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/scaling/theory/plot_01_seung_sompolinsky_tishby.html#sphx-glr-api-gallery-scaling-theory-plot-01-seung-sompolinsky-tishby-py"><span class="std std-ref">Statistical mechanics of learning (1992)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/theory/plot_01_seung_sompolinsky_tishby.py</span></code>)</p></td>
+<td><p>00:03.471</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/neural/deep/plot_12_relu.html#sphx-glr-api-gallery-neural-deep-plot-12-relu-py"><span class="std std-ref">Rectified linear units (Nair and Hinton 2010; Glorot et al. 2011)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/deep/plot_12_relu.py</span></code>)</p></td>
+<td><p>00:03.467</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/autoencoders/variational/plot_10_importance_weighted_autoencoder.html#sphx-glr-api-gallery-autoencoders-variational-plot-10-importance-weighted-autoencoder-py"><span class="std std-ref">Importance-weighted autoencoder (2015)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/variational/plot_10_importance_weighted_autoencoder.py</span></code>)</p></td>
+<td><p>00:03.464</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/efficiency/pruning/plot_16_sparsegpt.html#sphx-glr-api-gallery-efficiency-pruning-plot-16-sparsegpt-py"><span class="std std-ref">SparseGPT (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/pruning/plot_16_sparsegpt.py</span></code>)</p></td>
+<td><p>00:03.405</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tools/search/plot_02_bm25.html#sphx-glr-api-gallery-tools-search-plot-02-bm25-py"><span class="std std-ref">BM25 (1994)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/search/plot_02_bm25.py</span></code>)</p></td>
+<td><p>00:03.316</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/recurrent/gated_rnns/plot_08_gru.html#sphx-glr-api-gallery-recurrent-gated-rnns-plot-08-gru-py"><span class="std std-ref">The gated recurrent unit (2014)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/gated_rnns/plot_08_gru.py</span></code>)</p></td>
+<td><p>00:03.272</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/diffusion/images/plot_16_dit.html#sphx-glr-api-gallery-diffusion-images-plot-16-dit-py"><span class="std std-ref">Diffusion transformers (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/images/plot_16_dit.py</span></code>)</p></td>
+<td><p>00:03.176</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tokens/subwords/plot_06_byte_level_bpe.html#sphx-glr-api-gallery-tokens-subwords-plot-06-byte-level-bpe-py"><span class="std std-ref">Byte-level BPE (2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/subwords/plot_06_byte_level_bpe.py</span></code>)</p></td>
+<td><p>00:03.159</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/autoencoders/variational/plot_09_variational_autoencoder.html#sphx-glr-api-gallery-autoencoders-variational-plot-09-variational-autoencoder-py"><span class="std std-ref">Variational autoencoder (2013)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/variational/plot_09_variational_autoencoder.py</span></code>)</p></td>
+<td><p>00:03.149</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/flows/foundations/plot_02_nice.html#sphx-glr-api-gallery-flows-foundations-plot-02-nice-py"><span class="std std-ref">NICE (2014)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/foundations/plot_02_nice.py</span></code>)</p></td>
+<td><p>00:03.047</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/ngrams/classes/plot_14_bengio_nplm.html#sphx-glr-api-gallery-ngrams-classes-plot-14-bengio-nplm-py"><span class="std std-ref">Bengio’s neural probabilistic language model (2003)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/classes/plot_14_bengio_nplm.py</span></code>)</p></td>
+<td><p>00:02.968</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/recurrent/simple_rnns/plot_05_vanishing_gradients.html#sphx-glr-api-gallery-recurrent-simple-rnns-plot-05-vanishing-gradients-py"><span class="std std-ref">Learning long-term dependencies is difficult (1994)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/simple_rnns/plot_05_vanishing_gradients.py</span></code>)</p></td>
+<td><p>00:02.960</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/efficiency/quantization/plot_20_awq.html#sphx-glr-api-gallery-efficiency-quantization-plot-20-awq-py"><span class="std std-ref">Activation-aware weight quantization (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/quantization/plot_20_awq.py</span></code>)</p></td>
+<td><p>00:02.955</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/flows/matching/plot_15_rectified_flow.html#sphx-glr-api-gallery-flows-matching-plot-15-rectified-flow-py"><span class="std std-ref">Rectified flow (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/matching/plot_15_rectified_flow.py</span></code>)</p></td>
+<td><p>00:02.937</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/neural/deep/plot_13_dropout.html#sphx-glr-api-gallery-neural-deep-plot-13-dropout-py"><span class="std std-ref">Dropout (Hinton et al. 2012; Srivastava et al. 2014)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/deep/plot_13_dropout.py</span></code>)</p></td>
+<td><p>00:02.926</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/neural/deep/plot_19_adamw.html#sphx-glr-api-gallery-neural-deep-plot-19-adamw-py"><span class="std std-ref">Decoupled weight decay (Loshchilov and Hutter 2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/deep/plot_19_adamw.py</span></code>)</p></td>
+<td><p>00:02.921</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/flows/matching/plot_16_stochastic_interpolants.html#sphx-glr-api-gallery-flows-matching-plot-16-stochastic-interpolants-py"><span class="std std-ref">Stochastic interpolants (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/matching/plot_16_stochastic_interpolants.py</span></code>)</p></td>
+<td><p>00:02.913</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/multimodal/audio/plot_05_wavenet.html#sphx-glr-api-gallery-multimodal-audio-plot-05-wavenet-py"><span class="std std-ref">2016 – WaveNet: an autoregressive model of raw audio</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/audio/plot_05_wavenet.py</span></code>)</p></td>
+<td><p>00:02.794</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/diffusion/score/plot_03_vincent.html#sphx-glr-api-gallery-diffusion-score-plot-03-vincent-py"><span class="std std-ref">Vincent’s denoising score matching (2011)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/score/plot_03_vincent.py</span></code>)</p></td>
+<td><p>00:02.761</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/efficiency/distillation/plot_05_knowledge_distillation.html#sphx-glr-api-gallery-efficiency-distillation-plot-05-knowledge-distillation-py"><span class="std std-ref">Distilling the knowledge in a neural network (2015)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/distillation/plot_05_knowledge_distillation.py</span></code>)</p></td>
+<td><p>00:02.606</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/evaluation/likelihood/plot_15_min_k_prob.html#sphx-glr-api-gallery-evaluation-likelihood-plot-15-min-k-prob-py"><span class="std std-ref">Detecting pretraining data with Min-K% Prob (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/likelihood/plot_15_min_k_prob.py</span></code>)</p></td>
+<td><p>00:02.583</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/neural/deep/plot_11_xavier_init.html#sphx-glr-api-gallery-neural-deep-plot-11-xavier-init-py"><span class="std std-ref">Glorot and Bengio initialization (2010)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/deep/plot_11_xavier_init.py</span></code>)</p></td>
+<td><p>00:02.580</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/adversarial/foundations/plot_02_gan.html#sphx-glr-api-gallery-adversarial-foundations-plot-02-gan-py"><span class="std std-ref">Generative adversarial networks (2014)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/foundations/plot_02_gan.py</span></code>)</p></td>
+<td><p>00:02.518</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/recurrent/simple_rnns/plot_03_bptt.html#sphx-glr-api-gallery-recurrent-simple-rnns-plot-03-bptt-py"><span class="std std-ref">Backpropagation through time (1990)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/simple_rnns/plot_03_bptt.py</span></code>)</p></td>
+<td><p>00:02.462</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/scaling/compute/plot_14_sardana_frankle.html#sphx-glr-api-gallery-scaling-compute-plot-14-sardana-frankle-py"><span class="std std-ref">Beyond Chinchilla-optimal: accounting for inference (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/compute/plot_14_sardana_frankle.py</span></code>)</p></td>
+<td><p>00:02.394</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/reasoning/verification/plot_07_self_consistency.html#sphx-glr-api-gallery-reasoning-verification-plot-07-self-consistency-py"><span class="std std-ref">Self-consistency (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/verification/plot_07_self_consistency.py</span></code>)</p></td>
+<td><p>00:02.363</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/efficiency/quantization/plot_15_gptq.html#sphx-glr-api-gallery-efficiency-quantization-plot-15-gptq-py"><span class="std std-ref">GPTQ (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/quantization/plot_15_gptq.py</span></code>)</p></td>
+<td><p>00:02.319</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/autoencoders/discrete/plot_14_vq_vae_2_prior.html#sphx-glr-api-gallery-autoencoders-discrete-plot-14-vq-vae-2-prior-py"><span class="std std-ref">VQ-VAE-2 and a learned code prior (2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/discrete/plot_14_vq_vae_2_prior.py</span></code>)</p></td>
+<td><p>00:02.307</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/efficiency/distillation/plot_04_munge.html#sphx-glr-api-gallery-efficiency-distillation-plot-04-munge-py"><span class="std std-ref">Model compression with MUNGE (2006)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/distillation/plot_04_munge.py</span></code>)</p></td>
+<td><p>00:02.251</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/ngrams/classes/plot_11_brown_clusters.html#sphx-glr-api-gallery-ngrams-classes-plot-11-brown-clusters-py"><span class="std std-ref">Brown clustering (1992)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/classes/plot_11_brown_clusters.py</span></code>)</p></td>
+<td><p>00:02.248</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/efficiency/pruning/plot_01_optimal_brain_damage.html#sphx-glr-api-gallery-efficiency-pruning-plot-01-optimal-brain-damage-py"><span class="std std-ref">Optimal Brain Damage (1989)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/pruning/plot_01_optimal_brain_damage.py</span></code>)</p></td>
+<td><p>00:02.245</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/scaling/compute/plot_15_porian.html#sphx-glr-api-gallery-scaling-compute-plot-15-porian-py"><span class="std std-ref">Resolving discrepancies in compute-optimal scaling (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/compute/plot_15_porian.py</span></code>)</p></td>
+<td><p>00:02.224</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/efficiency/quantization/plot_08_integer_quantization.html#sphx-glr-api-gallery-efficiency-quantization-plot-08-integer-quantization-py"><span class="std std-ref">Integer-only inference (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/quantization/plot_08_integer_quantization.py</span></code>)</p></td>
+<td><p>00:02.137</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/interpretability/attribution/plot_08_attention_explanation.html#sphx-glr-api-gallery-interpretability-attribution-plot-08-attention-explanation-py"><span class="std std-ref">Attention is not explanation (Jain and Wallace, 2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/attribution/plot_08_attention_explanation.py</span></code>)</p></td>
+<td><p>00:02.022</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/recurrent/simple_rnns/plot_07_rnnlm.html#sphx-glr-api-gallery-recurrent-simple-rnns-plot-07-rnnlm-py"><span class="std std-ref">Recurrent neural network language models (2010)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/simple_rnns/plot_07_rnnlm.py</span></code>)</p></td>
+<td><p>00:01.987</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/reasoning/verification/plot_12_process_reward.html#sphx-glr-api-gallery-reasoning-verification-plot-12-process-reward-py"><span class="std std-ref">Process reward models (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/verification/plot_12_process_reward.py</span></code>)</p></td>
+<td><p>00:01.941</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/adversarial/dynamics/plot_07_unrolled_gan.html#sphx-glr-api-gallery-adversarial-dynamics-plot-07-unrolled-gan-py"><span class="std std-ref">Mode collapse and unrolled GANs (2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/dynamics/plot_07_unrolled_gan.py</span></code>)</p></td>
+<td><p>00:01.885</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/neural/deep/plot_14_adam.html#sphx-glr-api-gallery-neural-deep-plot-14-adam-py"><span class="std std-ref">Adam (Kingma and Ba 2014)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/deep/plot_14_adam.py</span></code>)</p></td>
+<td><p>00:01.740</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/flows/autoregressive/plot_07_maf.html#sphx-glr-api-gallery-flows-autoregressive-plot-07-maf-py"><span class="std std-ref">Masked autoregressive flow (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/autoregressive/plot_07_maf.py</span></code>)</p></td>
+<td><p>00:01.733</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/multimodal/alignment/plot_10_clip.html#sphx-glr-api-gallery-multimodal-alignment-plot-10-clip-py"><span class="std std-ref">2021 – CLIP: contrastive image-text pretraining</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/alignment/plot_10_clip.py</span></code>)</p></td>
+<td><p>00:01.650</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/efficiency/pruning/plot_06_deep_compression.html#sphx-glr-api-gallery-efficiency-pruning-plot-06-deep-compression-py"><span class="std std-ref">Deep compression (2015)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/pruning/plot_06_deep_compression.py</span></code>)</p></td>
+<td><p>00:01.622</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/diffusion/score/plot_02_hyvarinen.html#sphx-glr-api-gallery-diffusion-score-plot-02-hyvarinen-py"><span class="std std-ref">Hyvärinen’s score matching (2005)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/score/plot_02_hyvarinen.py</span></code>)</p></td>
+<td><p>00:01.603</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tokens/subwords/plot_09_glitch_tokens.html#sphx-glr-api-gallery-tokens-subwords-plot-09-glitch-tokens-py"><span class="std std-ref">Glitch tokens (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/subwords/plot_09_glitch_tokens.py</span></code>)</p></td>
+<td><p>00:01.597</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/reasoning/verification/plot_04_verifiers.html#sphx-glr-api-gallery-reasoning-verification-plot-04-verifiers-py"><span class="std std-ref">Training verifiers (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/verification/plot_04_verifiers.py</span></code>)</p></td>
+<td><p>00:01.575</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/diffusion/text/plot_18_llada.html#sphx-glr-api-gallery-diffusion-text-plot-18-llada-py"><span class="std std-ref">Masked diffusion language models: LLaDA (2025)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/text/plot_18_llada.py</span></code>)</p></td>
+<td><p>00:01.476</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/efficiency/serving/plot_17_h2o.html#sphx-glr-api-gallery-efficiency-serving-plot-17-h2o-py"><span class="std std-ref">Heavy-Hitter Oracle (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/serving/plot_17_h2o.py</span></code>)</p></td>
+<td><p>00:01.457</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/adversarial/foundations/plot_01_predictability_minimization.html#sphx-glr-api-gallery-adversarial-foundations-plot-01-predictability-minimization-py"><span class="std std-ref">Predictability minimization (1992)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/foundations/plot_01_predictability_minimization.py</span></code>)</p></td>
+<td><p>00:01.457</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/evaluation/likelihood/plot_11_multiple_choice.html#sphx-glr-api-gallery-evaluation-likelihood-plot-11-multiple-choice-py"><span class="std std-ref">Multiple-choice benchmarks: MMLU (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/likelihood/plot_11_multiple_choice.py</span></code>)</p></td>
+<td><p>00:01.367</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/reasoning/prompting/plot_08_least_to_most.html#sphx-glr-api-gallery-reasoning-prompting-plot-08-least-to-most-py"><span class="std std-ref">Least-to-most prompting (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/prompting/plot_08_least_to_most.py</span></code>)</p></td>
+<td><p>00:01.350</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/recurrent/simple_rnns/plot_02_elman.html#sphx-glr-api-gallery-recurrent-simple-rnns-plot-02-elman-py"><span class="std std-ref">Finding structure in time: the simple recurrent network (1990)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/simple_rnns/plot_02_elman.py</span></code>)</p></td>
+<td><p>00:01.316</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/neural/deep/plot_10_vanishing_gradients.html#sphx-glr-api-gallery-neural-deep-plot-10-vanishing-gradients-py"><span class="std std-ref">Vanishing gradients (Hochreiter 1991)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/deep/plot_10_vanishing_gradients.py</span></code>)</p></td>
+<td><p>00:01.277</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/scaling/theory/plot_02_cortes.html#sphx-glr-api-gallery-scaling-theory-plot-02-cortes-py"><span class="std std-ref">Learning curves: asymptotic values and rate of convergence (1993)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/theory/plot_02_cortes.py</span></code>)</p></td>
+<td><p>00:01.219</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tokens/embeddings/plot_03_collobert_weston.html#sphx-glr-api-gallery-tokens-embeddings-plot-03-collobert-weston-py"><span class="std std-ref">Collobert and Weston’s window ranker (2008)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/embeddings/plot_03_collobert_weston.py</span></code>)</p></td>
+<td><p>00:01.203</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/ngrams/smoothing/plot_08_katz_backoff.html#sphx-glr-api-gallery-ngrams-smoothing-plot-08-katz-backoff-py"><span class="std std-ref">Katz backoff (1987)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/smoothing/plot_08_katz_backoff.py</span></code>)</p></td>
+<td><p>00:01.193</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/diffusion/sampling/plot_04_sohl_dickstein.html#sphx-glr-api-gallery-diffusion-sampling-plot-04-sohl-dickstein-py"><span class="std std-ref">Sohl-Dickstein’s diffusion bound (2015)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/sampling/plot_04_sohl_dickstein.py</span></code>)</p></td>
+<td><p>00:01.192</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/evaluation/likelihood/plot_02_perplexity.html#sphx-glr-api-gallery-evaluation-likelihood-plot-02-perplexity-py"><span class="std std-ref">Perplexity (1977)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/likelihood/plot_02_perplexity.py</span></code>)</p></td>
+<td><p>00:01.190</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/ngrams/smoothing/plot_07_jelinek_mercer.html#sphx-glr-api-gallery-ngrams-smoothing-plot-07-jelinek-mercer-py"><span class="std std-ref">Jelinek-Mercer interpolation (1980)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/smoothing/plot_07_jelinek_mercer.py</span></code>)</p></td>
+<td><p>00:01.175</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tokens/subwords/plot_07_bpe_dropout.html#sphx-glr-api-gallery-tokens-subwords-plot-07-bpe-dropout-py"><span class="std std-ref">BPE-dropout (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/subwords/plot_07_bpe_dropout.py</span></code>)</p></td>
+<td><p>00:01.143</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/diffusion/images/plot_12_ldm.html#sphx-glr-api-gallery-diffusion-images-plot-12-ldm-py"><span class="std std-ref">Latent diffusion models (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/images/plot_12_ldm.py</span></code>)</p></td>
+<td><p>00:01.128</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/interpretability/features/plot_17_saes.html#sphx-glr-api-gallery-interpretability-features-plot-17-saes-py"><span class="std std-ref">Sparse autoencoders and monosemantic features (Bricken et al., 2023; Cunningham et al., 2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/features/plot_17_saes.py</span></code>)</p></td>
+<td><p>00:01.105</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/reasoning/search/plot_01_uct.html#sphx-glr-api-gallery-reasoning-search-plot-01-uct-py"><span class="std std-ref">UCT: bandits in a search tree (2006)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/search/plot_01_uct.py</span></code>)</p></td>
+<td><p>00:01.103</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/flows/matching/plot_18_logit_normal.html#sphx-glr-api-gallery-flows-matching-plot-18-logit-normal-py"><span class="std std-ref">Logit-normal timestep sampling (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/matching/plot_18_logit_normal.py</span></code>)</p></td>
+<td><p>00:01.098</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/scaling/theory/plot_04_double_descent.html#sphx-glr-api-gallery-scaling-theory-plot-04-double-descent-py"><span class="std std-ref">Double descent (2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/theory/plot_04_double_descent.py</span></code>)</p></td>
+<td><p>00:01.090</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/adversarial/dynamics/plot_08_wgan.html#sphx-glr-api-gallery-adversarial-dynamics-plot-08-wgan-py"><span class="std std-ref">Wasserstein GAN (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/dynamics/plot_08_wgan.py</span></code>)</p></td>
+<td><p>00:01.015</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/efficiency/experts/plot_07_noisy_top_k.html#sphx-glr-api-gallery-efficiency-experts-plot-07-noisy-top-k-py"><span class="std std-ref">Sparsely-gated mixture of experts (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/experts/plot_07_noisy_top_k.py</span></code>)</p></td>
+<td><p>00:01.009</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/neural/foundations/plot_08_universal_approximation.html#sphx-glr-api-gallery-neural-foundations-plot-08-universal-approximation-py"><span class="std std-ref">Universal approximation (Cybenko 1989)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/foundations/plot_08_universal_approximation.py</span></code>)</p></td>
+<td><p>00:00.991</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/autoencoders/deterministic/plot_08_denoising_autoencoder.html#sphx-glr-api-gallery-autoencoders-deterministic-plot-08-denoising-autoencoder-py"><span class="std std-ref">Denoising autoencoders (2008)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/deterministic/plot_08_denoising_autoencoder.py</span></code>)</p></td>
+<td><p>00:00.986</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/reasoning/training/plot_15_coconut.html#sphx-glr-api-gallery-reasoning-training-plot-15-coconut-py"><span class="std std-ref">Coconut: chains of continuous thought (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/training/plot_15_coconut.py</span></code>)</p></td>
+<td><p>00:00.980</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/scaling/theory/plot_06_manifold.html#sphx-glr-api-gallery-scaling-theory-plot-06-manifold-py"><span class="std std-ref">Scaling from the dimension of the data manifold (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/theory/plot_06_manifold.py</span></code>)</p></td>
+<td><p>00:00.972</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/ngrams/smoothing/plot_12_kneser_ney.html#sphx-glr-api-gallery-ngrams-smoothing-plot-12-kneser-ney-py"><span class="std std-ref">Kneser-Ney smoothing (1995)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/smoothing/plot_12_kneser_ney.py</span></code>)</p></td>
+<td><p>00:00.957</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/attention/foundations/plot_03_scaled_dot_product.html#sphx-glr-api-gallery-attention-foundations-plot-03-scaled-dot-product-py"><span class="std std-ref">Scaled dot-product attention (Vaswani et al., 2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/foundations/plot_03_scaled_dot_product.py</span></code>)</p></td>
+<td><p>00:00.949</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tokens/embeddings/plot_02_lsa.html#sphx-glr-api-gallery-tokens-embeddings-plot-02-lsa-py"><span class="std std-ref">Latent semantic analysis (1990)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/embeddings/plot_02_lsa.py</span></code>)</p></td>
+<td><p>00:00.944</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/decoding/sampling/plot_01_gumbel_max.html#sphx-glr-api-gallery-decoding-sampling-plot-01-gumbel-max-py"><span class="std std-ref">The Gumbel-max trick (1954)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/sampling/plot_01_gumbel_max.py</span></code>)</p></td>
+<td><p>00:00.937</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/interpretability/features/plot_19_attribution_graphs.html#sphx-glr-api-gallery-interpretability-features-plot-19-attribution-graphs-py"><span class="std std-ref">Attribution graphs from transcoders (Ameisen et al., 2025)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/features/plot_19_attribution_graphs.py</span></code>)</p></td>
+<td><p>00:00.934</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tools/search/plot_01_tfidf.html#sphx-glr-api-gallery-tools-search-plot-01-tfidf-py"><span class="std std-ref">Inverse document frequency and TF-IDF (1972)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/search/plot_01_tfidf.py</span></code>)</p></td>
+<td><p>00:00.907</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/ngrams/smoothing/plot_05_good_turing.html#sphx-glr-api-gallery-ngrams-smoothing-plot-05-good-turing-py"><span class="std std-ref">Good-Turing frequency estimation (1953)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/smoothing/plot_05_good_turing.py</span></code>)</p></td>
+<td><p>00:00.886</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/neural/foundations/plot_09_convolution.html#sphx-glr-api-gallery-neural-foundations-plot-09-convolution-py"><span class="std std-ref">Convolutional networks read digits (LeCun et al. 1989)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/foundations/plot_09_convolution.py</span></code>)</p></td>
+<td><p>00:00.869</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/reasoning/search/plot_11_tree_of_thoughts.html#sphx-glr-api-gallery-reasoning-search-plot-11-tree-of-thoughts-py"><span class="std std-ref">Tree of thoughts (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/search/plot_11_tree_of_thoughts.py</span></code>)</p></td>
+<td><p>00:00.865</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/interpretability/circuits/plot_14_ioi_patching.html#sphx-glr-api-gallery-interpretability-circuits-plot-14-ioi-patching-py"><span class="std std-ref">Activation patching and the IOI circuit (Wang et al., 2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/circuits/plot_14_ioi_patching.py</span></code>)</p></td>
+<td><p>00:00.862</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tokens/subwords/plot_10_blt_patches.html#sphx-glr-api-gallery-tokens-subwords-plot-10-blt-patches-py"><span class="std std-ref">Byte Latent Transformer patches (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/subwords/plot_10_blt_patches.py</span></code>)</p></td>
+<td><p>00:00.854</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/ngrams/smoothing/plot_13_chen_goodman.html#sphx-glr-api-gallery-ngrams-smoothing-plot-13-chen-goodman-py"><span class="std std-ref">Chen and Goodman’s modified Kneser-Ney (1996)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/smoothing/plot_13_chen_goodman.py</span></code>)</p></td>
+<td><p>00:00.850</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/autoencoders/discrete/plot_13_vq_vae.html#sphx-glr-api-gallery-autoencoders-discrete-plot-13-vq-vae-py"><span class="std std-ref">VQ-VAE (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/discrete/plot_13_vq_vae.py</span></code>)</p></td>
+<td><p>00:00.835</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/autoencoders/energy/plot_06_contrastive_divergence.html#sphx-glr-api-gallery-autoencoders-energy-plot-06-contrastive-divergence-py"><span class="std std-ref">Contrastive divergence (2002)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/energy/plot_06_contrastive_divergence.py</span></code>)</p></td>
+<td><p>00:00.834</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/ngrams/suffix_arrays/plot_17_infinigram.html#sphx-glr-api-gallery-ngrams-suffix-arrays-plot-17-infinigram-py"><span class="std std-ref">Infini-gram (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/suffix_arrays/plot_17_infinigram.py</span></code>)</p></td>
+<td><p>00:00.832</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/reasoning/prompting/plot_02_few_shot.html#sphx-glr-api-gallery-reasoning-prompting-plot-02-few-shot-py"><span class="std std-ref">Few-shot prompting (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/prompting/plot_02_few_shot.py</span></code>)</p></td>
+<td><p>00:00.808</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/efficiency/experts/plot_12_switch.html#sphx-glr-api-gallery-efficiency-experts-plot-12-switch-py"><span class="std std-ref">Switch Transformers (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/experts/plot_12_switch.py</span></code>)</p></td>
+<td><p>00:00.802</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/autoencoders/deterministic/plot_04_kramer_nonlinear_pca.html#sphx-glr-api-gallery-autoencoders-deterministic-plot-04-kramer-nonlinear-pca-py"><span class="std std-ref">Kramer’s nonlinear PCA (1991)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/deterministic/plot_04_kramer_nonlinear_pca.py</span></code>)</p></td>
+<td><p>00:00.796</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/interpretability/representations/plot_09_logit_lens.html#sphx-glr-api-gallery-interpretability-representations-plot-09-logit-lens-py"><span class="std std-ref">The logit lens and the tuned lens (nostalgebraist, 2020; Belrose et al., 2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/representations/plot_09_logit_lens.py</span></code>)</p></td>
+<td><p>00:00.764</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/adversarial/foundations/plot_05_f_gan.html#sphx-glr-api-gallery-adversarial-foundations-plot-05-f-gan-py"><span class="std std-ref">f-GAN: training samplers with any f-divergence (2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/foundations/plot_05_f_gan.py</span></code>)</p></td>
+<td><p>00:00.763</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tokens/subwords/plot_08_byt5_bytes.html#sphx-glr-api-gallery-tokens-subwords-plot-08-byt5-bytes-py"><span class="std std-ref">ByT5: token-free byte models (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/subwords/plot_08_byt5_bytes.py</span></code>)</p></td>
+<td><p>00:00.724</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/interpretability/circuits/plot_12_causal_tracing_rome.html#sphx-glr-api-gallery-interpretability-circuits-plot-12-causal-tracing-rome-py"><span class="std std-ref">Locating and editing factual associations (Meng et al., 2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/circuits/plot_12_causal_tracing_rome.py</span></code>)</p></td>
+<td><p>00:00.707</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tools/dense/plot_08_dpr.html#sphx-glr-api-gallery-tools-dense-plot-08-dpr-py"><span class="std std-ref">Dense passage retrieval (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/dense/plot_08_dpr.py</span></code>)</p></td>
+<td><p>00:00.707</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/interpretability/representations/plot_07_tcav.html#sphx-glr-api-gallery-interpretability-representations-plot-07-tcav-py"><span class="std std-ref">Testing with concept activation vectors (Kim et al., 2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/representations/plot_07_tcav.py</span></code>)</p></td>
+<td><p>00:00.673</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/decoding/control/plot_14_cfg.html#sphx-glr-api-gallery-decoding-control-plot-14-cfg-py"><span class="std std-ref">Classifier-free guidance for language models (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/control/plot_14_cfg.py</span></code>)</p></td>
+<td><p>00:00.666</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/adversarial/images/plot_17_truncation.html#sphx-glr-api-gallery-adversarial-images-plot-17-truncation-py"><span class="std std-ref">Truncation and the diversity-quality trade-off (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/adversarial/images/plot_17_truncation.py</span></code>)</p></td>
+<td><p>00:00.646</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/diffusion/text/plot_11_d3pm.html#sphx-glr-api-gallery-diffusion-text-plot-11-d3pm-py"><span class="std std-ref">Discrete diffusion: D3PM (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/text/plot_11_d3pm.py</span></code>)</p></td>
+<td><p>00:00.643</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/ngrams/suffix_arrays/plot_10_suffix_arrays.html#sphx-glr-api-gallery-ngrams-suffix-arrays-plot-10-suffix-arrays-py"><span class="std std-ref">Manber and Myers’ suffix arrays (1990)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/suffix_arrays/plot_10_suffix_arrays.py</span></code>)</p></td>
+<td><p>00:00.616</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/reasoning/prompting/plot_16_budget_forcing.html#sphx-glr-api-gallery-reasoning-prompting-plot-16-budget-forcing-py"><span class="std std-ref">Budget forcing (2025)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/prompting/plot_16_budget_forcing.py</span></code>)</p></td>
+<td><p>00:00.603</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/neural/foundations/plot_07_backprop_encoder.html#sphx-glr-api-gallery-neural-foundations-plot-07-backprop-encoder-py"><span class="std std-ref">Backpropagation learns representations (1986)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/foundations/plot_07_backprop_encoder.py</span></code>)</p></td>
+<td><p>00:00.602</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/diffusion/sampling/plot_09_improved.html#sphx-glr-api-gallery-diffusion-sampling-plot-09-improved-py"><span class="std std-ref">Improved denoising diffusion probabilistic models (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/sampling/plot_09_improved.py</span></code>)</p></td>
+<td><p>00:00.593</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/attention/streaming/plot_17_attention_sinks.html#sphx-glr-api-gallery-attention-streaming-plot-17-attention-sinks-py"><span class="std std-ref">Attention sinks (Xiao et al., 2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/attention/streaming/plot_17_attention_sinks.py</span></code>)</p></td>
+<td><p>00:00.588</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/diffusion/text/plot_19_cola.html#sphx-glr-api-gallery-diffusion-text-plot-19-cola-py"><span class="std std-ref">Continuous latent diffusion language models: Cola DLM (2026)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/text/plot_19_cola.py</span></code>)</p></td>
+<td><p>00:00.572</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tokens/embeddings/plot_01_distributional.html#sphx-glr-api-gallery-tokens-embeddings-plot-01-distributional-py"><span class="std std-ref">The distributional hypothesis (1954)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tokens/embeddings/plot_01_distributional.py</span></code>)</p></td>
+<td><p>00:00.526</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/flows/autoregressive/plot_03_made.html#sphx-glr-api-gallery-flows-autoregressive-plot-03-made-py"><span class="std std-ref">MADE (2015)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/flows/autoregressive/plot_03_made.py</span></code>)</p></td>
+<td><p>00:00.496</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/autoencoders/deterministic/plot_03_linear_autoencoder_pca.html#sphx-glr-api-gallery-autoencoders-deterministic-plot-03-linear-autoencoder-pca-py"><span class="std std-ref">A linear autoencoder learns the principal subspace (1988)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/deterministic/plot_03_linear_autoencoder_pca.py</span></code>)</p></td>
+<td><p>00:00.488</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/autoencoders/energy/plot_02_harmonium.html#sphx-glr-api-gallery-autoencoders-energy-plot-02-harmonium-py"><span class="std std-ref">The harmonium: a restricted Boltzmann machine (1986)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/energy/plot_02_harmonium.py</span></code>)</p></td>
+<td><p>00:00.484</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/reasoning/prompting/plot_05_chain_of_thought.html#sphx-glr-api-gallery-reasoning-prompting-plot-05-chain-of-thought-py"><span class="std std-ref">Chain-of-thought prompting (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/prompting/plot_05_chain_of_thought.py</span></code>)</p></td>
+<td><p>00:00.481</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/recurrent/linear_memories/plot_19_titans.html#sphx-glr-api-gallery-recurrent-linear-memories-plot-19-titans-py"><span class="std std-ref">Titans: learning to memorize at test time (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/linear_memories/plot_19_titans.py</span></code>)</p></td>
+<td><p>00:00.473</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/interpretability/representations/plot_04_linear_probes.html#sphx-glr-api-gallery-interpretability-representations-plot-04-linear-probes-py"><span class="std std-ref">Linear classifier probes (Alain and Bengio, 2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/representations/plot_04_linear_probes.py</span></code>)</p></td>
+<td><p>00:00.471</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/autoencoders/energy/plot_05_helmholtz_wake_sleep.html#sphx-glr-api-gallery-autoencoders-energy-plot-05-helmholtz-wake-sleep-py"><span class="std std-ref">The Helmholtz machine and wake-sleep (1995)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/energy/plot_05_helmholtz_wake_sleep.py</span></code>)</p></td>
+<td><p>00:00.471</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/ngrams/information/plot_04_shannon_entropy.html#sphx-glr-api-gallery-ngrams-information-plot-04-shannon-entropy-py"><span class="std std-ref">Shannon’s entropy of printed English (1951)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/information/plot_04_shannon_entropy.py</span></code>)</p></td>
+<td><p>00:00.468</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/multimodal/alignment/plot_02_devise.html#sphx-glr-api-gallery-multimodal-alignment-plot-02-devise-py"><span class="std std-ref">2013 – DeViSE: images in a word-embedding space</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/alignment/plot_02_devise.py</span></code>)</p></td>
+<td><p>00:00.450</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/interpretability/features/plot_13_superposition.html#sphx-glr-api-gallery-interpretability-features-plot-13-superposition-py"><span class="std std-ref">Toy models of superposition (Elhage et al., 2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/features/plot_13_superposition.py</span></code>)</p></td>
+<td><p>00:00.450</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/interpretability/circuits/plot_16_grokking.html#sphx-glr-api-gallery-interpretability-circuits-plot-16-grokking-py"><span class="std std-ref">Grokking and Fourier progress measures (Power et al., 2022; Nanda et al., 2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/circuits/plot_16_grokking.py</span></code>)</p></td>
+<td><p>00:00.442</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/diffusion/guidance/plot_10_classifier_guidance.html#sphx-glr-api-gallery-diffusion-guidance-plot-10-classifier-guidance-py"><span class="std std-ref">Classifier guidance (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/diffusion/guidance/plot_10_classifier_guidance.py</span></code>)</p></td>
+<td><p>00:00.432</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tools/memory/plot_17_generative_agents.html#sphx-glr-api-gallery-tools-memory-plot-17-generative-agents-py"><span class="std std-ref">Generative agents (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/memory/plot_17_generative_agents.py</span></code>)</p></td>
+<td><p>00:00.401</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/evaluation/comparisons/plot_16_chatbot_arena.html#sphx-glr-api-gallery-evaluation-comparisons-plot-16-chatbot-arena-py"><span class="std std-ref">Chatbot Arena and Bradley–Terry (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/comparisons/plot_16_chatbot_arena.py</span></code>)</p></td>
+<td><p>00:00.400</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/evaluation/likelihood/plot_07_calibration.html#sphx-glr-api-gallery-evaluation-likelihood-plot-07-calibration-py"><span class="std std-ref">Calibration and temperature scaling (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/likelihood/plot_07_calibration.py</span></code>)</p></td>
+<td><p>00:00.398</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/ngrams/information/plot_03_zipf_law.html#sphx-glr-api-gallery-ngrams-information-plot-03-zipf-law-py"><span class="std std-ref">Zipf’s law of word frequencies (1949)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/information/plot_03_zipf_law.py</span></code>)</p></td>
+<td><p>00:00.397</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/scaling/laws/plot_05_kaplan.html#sphx-glr-api-gallery-scaling-laws-plot-05-kaplan-py"><span class="std std-ref">Scaling laws for neural language models (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/laws/plot_05_kaplan.py</span></code>)</p></td>
+<td><p>00:00.396</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/autoencoders/energy/plot_01_boltzmann_encoder.html#sphx-glr-api-gallery-autoencoders-energy-plot-01-boltzmann-encoder-py"><span class="std std-ref">The Boltzmann machine learns the 4-2-4 encoder (1985)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/energy/plot_01_boltzmann_encoder.py</span></code>)</p></td>
+<td><p>00:00.390</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/scaling/phenomena/plot_10_grokking.html#sphx-glr-api-gallery-scaling-phenomena-plot-10-grokking-py"><span class="std std-ref">Grokking: generalization beyond overfitting on small algorithmic datasets (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/phenomena/plot_10_grokking.py</span></code>)</p></td>
+<td><p>00:00.388</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/efficiency/experts/plot_02_jacobs_moe.html#sphx-glr-api-gallery-efficiency-experts-plot-02-jacobs-moe-py"><span class="std std-ref">Adaptive mixtures of local experts (1991)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/experts/plot_02_jacobs_moe.py</span></code>)</p></td>
+<td><p>00:00.382</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/neural/foundations/plot_03_adaline_lms.html#sphx-glr-api-gallery-neural-foundations-plot-03-adaline-lms-py"><span class="std std-ref">ADALINE and the LMS rule (1960)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/foundations/plot_03_adaline_lms.py</span></code>)</p></td>
+<td><p>00:00.381</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/scaling/phenomena/plot_16_snell.html#sphx-glr-api-gallery-scaling-phenomena-plot-16-snell-py"><span class="std std-ref">Scaling LLM test-time compute optimally can be more effective than scaling parameters (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/phenomena/plot_16_snell.py</span></code>)</p></td>
+<td><p>00:00.372</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/neural/deep/plot_18_checkpointing.html#sphx-glr-api-gallery-neural-deep-plot-18-checkpointing-py"><span class="std std-ref">Gradient checkpointing (Chen et al. 2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/deep/plot_18_checkpointing.py</span></code>)</p></td>
+<td><p>00:00.361</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/reasoning/prompting/plot_06_zero_shot_cot.html#sphx-glr-api-gallery-reasoning-prompting-plot-06-zero-shot-cot-py"><span class="std std-ref">Zero-shot chain of thought (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/prompting/plot_06_zero_shot_cot.py</span></code>)</p></td>
+<td><p>00:00.360</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/recurrent/linear_memories/plot_12_delta_rule.html#sphx-glr-api-gallery-recurrent-linear-memories-plot-12-delta-rule-py"><span class="std std-ref">Linear transformers are secretly fast weight programmers (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/linear_memories/plot_12_delta_rule.py</span></code>)</p></td>
+<td><p>00:00.354</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/interpretability/circuits/plot_11_induction_heads.html#sphx-glr-api-gallery-interpretability-circuits-plot-11-induction-heads-py"><span class="std std-ref">Induction heads (Olsson et al., 2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/circuits/plot_11_induction_heads.py</span></code>)</p></td>
+<td><p>00:00.353</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/ngrams/information/plot_02_shannon_approximations.html#sphx-glr-api-gallery-ngrams-information-plot-02-shannon-approximations-py"><span class="std std-ref">Shannon’s n-gram approximations to English (1948)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/information/plot_02_shannon_approximations.py</span></code>)</p></td>
+<td><p>00:00.348</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/recurrent/linear_memories/plot_20_efla.html#sphx-glr-api-gallery-recurrent-linear-memories-plot-20-efla-py"><span class="std std-ref">Exact flow linear attention (2026)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/linear_memories/plot_20_efla.py</span></code>)</p></td>
+<td><p>00:00.346</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/recurrent/linear_memories/plot_10_linear_attention.html#sphx-glr-api-gallery-recurrent-linear-memories-plot-10-linear-attention-py"><span class="std std-ref">Transformers are RNNs: linear attention (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/linear_memories/plot_10_linear_attention.py</span></code>)</p></td>
+<td><p>00:00.346</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/neural/foundations/plot_05_xor.html#sphx-glr-api-gallery-neural-foundations-plot-05-xor-py"><span class="std std-ref">Minsky and Papert: XOR needs a hidden layer (1969)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/foundations/plot_05_xor.py</span></code>)</p></td>
+<td><p>00:00.337</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/interpretability/representations/plot_18_steering_vectors.html#sphx-glr-api-gallery-interpretability-representations-plot-18-steering-vectors-py"><span class="std std-ref">Steering vectors and representation reading (Turner et al., 2023; Zou et al., 2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/representations/plot_18_steering_vectors.py</span></code>)</p></td>
+<td><p>00:00.333</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/ngrams/information/plot_06_perplexity.html#sphx-glr-api-gallery-ngrams-information-plot-06-perplexity-py"><span class="std std-ref">Perplexity (1977)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/information/plot_06_perplexity.py</span></code>)</p></td>
+<td><p>00:00.330</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/ngrams/classes/plot_09_church_hanks.html#sphx-glr-api-gallery-ngrams-classes-plot-09-church-hanks-py"><span class="std std-ref">Church and Hanks’ association ratio (1990)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/classes/plot_09_church_hanks.py</span></code>)</p></td>
+<td><p>00:00.328</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/reasoning/analysis/plot_13_unfaithful_cot.html#sphx-glr-api-gallery-reasoning-analysis-plot-13-unfaithful-cot-py"><span class="std std-ref">Unfaithful chain of thought (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/analysis/plot_13_unfaithful_cot.py</span></code>)</p></td>
+<td><p>00:00.324</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/efficiency/attention/plot_14_flash_attention.html#sphx-glr-api-gallery-efficiency-attention-plot-14-flash-attention-py"><span class="std std-ref">FlashAttention (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/attention/plot_14_flash_attention.py</span></code>)</p></td>
+<td><p>00:00.318</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/scaling/laws/plot_03_hestness.html#sphx-glr-api-gallery-scaling-laws-plot-03-hestness-py"><span class="std std-ref">Deep learning scaling is predictable, empirically (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/laws/plot_03_hestness.py</span></code>)</p></td>
+<td><p>00:00.313</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/evaluation/generative/plot_09_prd.html#sphx-glr-api-gallery-evaluation-generative-plot-09-prd-py"><span class="std std-ref">Precision and recall for distributions (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/generative/plot_09_prd.py</span></code>)</p></td>
+<td><p>00:00.312</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/multimodal/audio/plot_12_soundstream.html#sphx-glr-api-gallery-multimodal-audio-plot-12-soundstream-py"><span class="std std-ref">2021 – SoundStream: residual vector quantization of audio</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/audio/plot_12_soundstream.py</span></code>)</p></td>
+<td><p>00:00.305</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/scaling/laws/plot_08_hernandez.html#sphx-glr-api-gallery-scaling-laws-plot-08-hernandez-py"><span class="std std-ref">Scaling laws for transfer (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/laws/plot_08_hernandez.py</span></code>)</p></td>
+<td><p>00:00.303</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/interpretability/circuits/plot_10_circuits_framework.html#sphx-glr-api-gallery-interpretability-circuits-plot-10-circuits-framework-py"><span class="std std-ref">A mathematical framework for transformer circuits (Elhage et al., 2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/circuits/plot_10_circuits_framework.py</span></code>)</p></td>
+<td><p>00:00.292</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/efficiency/serving/plot_18_paged_attention.html#sphx-glr-api-gallery-efficiency-serving-plot-18-paged-attention-py"><span class="std std-ref">PagedAttention (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/serving/plot_18_paged_attention.py</span></code>)</p></td>
+<td><p>00:00.291</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/scaling/compute/plot_13_muennighoff.html#sphx-glr-api-gallery-scaling-compute-plot-13-muennighoff-py"><span class="std std-ref">Scaling data-constrained language models (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/compute/plot_13_muennighoff.py</span></code>)</p></td>
+<td><p>00:00.290</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/multimodal/alignment/plot_01_barnard.html#sphx-glr-api-gallery-multimodal-alignment-plot-01-barnard-py"><span class="std std-ref">2003 – Words and pictures as translation (Barnard et al.)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/multimodal/alignment/plot_01_barnard.py</span></code>)</p></td>
+<td><p>00:00.289</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/evaluation/comparisons/plot_17_tiny_benchmarks.html#sphx-glr-api-gallery-evaluation-comparisons-plot-17-tiny-benchmarks-py"><span class="std std-ref">tinyBenchmarks (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/comparisons/plot_17_tiny_benchmarks.py</span></code>)</p></td>
+<td><p>00:00.280</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/evaluation/generative/plot_13_mauve.html#sphx-glr-api-gallery-evaluation-generative-plot-13-mauve-py"><span class="std std-ref">MAUVE (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/generative/plot_13_mauve.py</span></code>)</p></td>
+<td><p>00:00.279</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/scaling/phenomena/plot_12_schaeffer.html#sphx-glr-api-gallery-scaling-phenomena-plot-12-schaeffer-py"><span class="std std-ref">Are emergent abilities of large language models a mirage? (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/phenomena/plot_12_schaeffer.py</span></code>)</p></td>
+<td><p>00:00.277</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/neural/foundations/plot_04_forward_mode.html#sphx-glr-api-gallery-neural-foundations-plot-04-forward-mode-py"><span class="std std-ref">Wengert’s forward-mode differentiation (1964)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/foundations/plot_04_forward_mode.py</span></code>)</p></td>
+<td><p>00:00.265</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/recurrent/linear_memories/plot_15_retnet.html#sphx-glr-api-gallery-recurrent-linear-memories-plot-15-retnet-py"><span class="std std-ref">Retentive networks: one layer, three forms (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/linear_memories/plot_15_retnet.py</span></code>)</p></td>
+<td><p>00:00.264</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/neural/foundations/plot_02_perceptron.html#sphx-glr-api-gallery-neural-foundations-plot-02-perceptron-py"><span class="std std-ref">Rosenblatt’s perceptron (1958)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/foundations/plot_02_perceptron.py</span></code>)</p></td>
+<td><p>00:00.262</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/interpretability/attribution/plot_01_saliency.html#sphx-glr-api-gallery-interpretability-attribution-plot-01-saliency-py"><span class="std std-ref">Saliency maps (Simonyan, Vedaldi and Zisserman, 2013)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/attribution/plot_01_saliency.py</span></code>)</p></td>
+<td><p>00:00.237</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/interpretability/attribution/plot_05_integrated_gradients.html#sphx-glr-api-gallery-interpretability-attribution-plot-05-integrated-gradients-py"><span class="std std-ref">Integrated gradients (Sundararajan, Taly and Yan, 2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/attribution/plot_05_integrated_gradients.py</span></code>)</p></td>
+<td><p>00:00.231</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/scaling/laws/plot_07_henighan.html#sphx-glr-api-gallery-scaling-laws-plot-07-henighan-py"><span class="std std-ref">Scaling laws for autoregressive generative modeling (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/laws/plot_07_henighan.py</span></code>)</p></td>
+<td><p>00:00.230</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/reasoning/analysis/plot_10_icl_regression.html#sphx-glr-api-gallery-reasoning-analysis-plot-10-icl-regression-py"><span class="std std-ref">In-context learning as regression (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/analysis/plot_10_icl_regression.py</span></code>)</p></td>
+<td><p>00:00.228</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/evaluation/comparisons/plot_03_elo.html#sphx-glr-api-gallery-evaluation-comparisons-plot-03-elo-py"><span class="std std-ref">Elo ratings (1978)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/comparisons/plot_03_elo.py</span></code>)</p></td>
+<td><p>00:00.226</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/evaluation/generative/plot_08_fid.html#sphx-glr-api-gallery-evaluation-generative-plot-08-fid-py"><span class="std std-ref">Fréchet Inception Distance (2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/generative/plot_08_fid.py</span></code>)</p></td>
+<td><p>00:00.224</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/reasoning/analysis/plot_14_parity_expressivity.html#sphx-glr-api-gallery-reasoning-analysis-plot-14-parity-expressivity-py"><span class="std std-ref">The expressive power of chains of thought (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/reasoning/analysis/plot_14_parity_expressivity.py</span></code>)</p></td>
+<td><p>00:00.216</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/neural/foundations/plot_06_reverse_mode.html#sphx-glr-api-gallery-neural-foundations-plot-06-reverse-mode-py"><span class="std std-ref">Linnainmaa’s reverse mode (1970)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/foundations/plot_06_reverse_mode.py</span></code>)</p></td>
+<td><p>00:00.214</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/recurrent/linear_memories/plot_18_deltanet.html#sphx-glr-api-gallery-recurrent-linear-memories-plot-18-deltanet-py"><span class="std std-ref">Parallelizing the delta rule over sequence length (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/linear_memories/plot_18_deltanet.py</span></code>)</p></td>
+<td><p>00:00.203</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/recurrent/state_spaces/plot_17_mamba2.html#sphx-glr-api-gallery-recurrent-state-spaces-plot-17-mamba2-py"><span class="std std-ref">Mamba-2: state space duality (2024)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/state_spaces/plot_17_mamba2.py</span></code>)</p></td>
+<td><p>00:00.201</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/alignment/behaviour/plot_12_sycophancy.html#sphx-glr-api-gallery-alignment-behaviour-plot-12-sycophancy-py"><span class="std std-ref">Sycophancy in language models (2022–2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/behaviour/plot_12_sycophancy.py</span></code>)</p></td>
+<td><p>00:00.196</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/recurrent/linear_memories/plot_14_rwkv.html#sphx-glr-api-gallery-recurrent-linear-memories-plot-14-rwkv-py"><span class="std std-ref">RWKV: an RNN with a transformer’s training (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/linear_memories/plot_14_rwkv.py</span></code>)</p></td>
+<td><p>00:00.192</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/recurrent/state_spaces/plot_13_s4.html#sphx-glr-api-gallery-recurrent-state-spaces-plot-13-s4-py"><span class="std std-ref">HiPPO and S4: structured state spaces (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/state_spaces/plot_13_s4.py</span></code>)</p></td>
+<td><p>00:00.190</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/neural/foundations/plot_01_threshold_logic.html#sphx-glr-api-gallery-neural-foundations-plot-01-threshold-logic-py"><span class="std std-ref">McCulloch-Pitts threshold logic (1943)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/neural/foundations/plot_01_threshold_logic.py</span></code>)</p></td>
+<td><p>00:00.187</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/interpretability/attribution/plot_02_occlusion_deconvnet.html#sphx-glr-api-gallery-interpretability-attribution-plot-02-occlusion-deconvnet-py"><span class="std std-ref">Occlusion and the deconvnet (Zeiler and Fergus, 2014)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/attribution/plot_02_occlusion_deconvnet.py</span></code>)</p></td>
+<td><p>00:00.178</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/alignment/preferences/plot_01_bradley_terry.html#sphx-glr-api-gallery-alignment-preferences-plot-01-bradley-terry-py"><span class="std std-ref">Bradley-Terry paired comparisons (1952)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/alignment/preferences/plot_01_bradley_terry.py</span></code>)</p></td>
+<td><p>00:00.176</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/recurrent/memories/plot_04_fast_weights.html#sphx-glr-api-gallery-recurrent-memories-plot-04-fast-weights-py"><span class="std std-ref">Fast weights: a matrix written by outer products (1992)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/memories/plot_04_fast_weights.py</span></code>)</p></td>
+<td><p>00:00.169</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/recurrent/memories/plot_11_modern_hopfield.html#sphx-glr-api-gallery-recurrent-memories-plot-11-modern-hopfield-py"><span class="std std-ref">Hopfield networks is all you need (2020)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/memories/plot_11_modern_hopfield.py</span></code>)</p></td>
+<td><p>00:00.168</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/evaluation/generative/plot_06_inception_score.html#sphx-glr-api-gallery-evaluation-generative-plot-06-inception-score-py"><span class="std std-ref">Inception Score (2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/generative/plot_06_inception_score.py</span></code>)</p></td>
+<td><p>00:00.158</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/tools/agents/plot_15_debate.html#sphx-glr-api-gallery-tools-agents-plot-15-debate-py"><span class="std std-ref">Multi-agent debate (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/agents/plot_15_debate.py</span></code>)</p></td>
+<td><p>00:00.157</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tools/agents/plot_14_reflexion.html#sphx-glr-api-gallery-tools-agents-plot-14-reflexion-py"><span class="std std-ref">Reflexion: verbal reinforcement (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/agents/plot_14_reflexion.py</span></code>)</p></td>
+<td><p>00:00.149</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/autoencoders/energy/plot_07_deep_belief_net.html#sphx-glr-api-gallery-autoencoders-energy-plot-07-deep-belief-net-py"><span class="std std-ref">Deep belief nets and greedy layer-wise training (2006)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/autoencoders/energy/plot_07_deep_belief_net.py</span></code>)</p></td>
+<td><p>00:00.147</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/interpretability/attribution/plot_03_lime.html#sphx-glr-api-gallery-interpretability-attribution-plot-03-lime-py"><span class="std std-ref">LIME: local surrogate models (Ribeiro, Singh and Guestrin, 2016)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/attribution/plot_03_lime.py</span></code>)</p></td>
+<td><p>00:00.146</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/interpretability/attribution/plot_06_shap.html#sphx-glr-api-gallery-interpretability-attribution-plot-06-shap-py"><span class="std std-ref">SHAP: Shapley values as explanations (Lundberg and Lee, 2017)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/interpretability/attribution/plot_06_shap.py</span></code>)</p></td>
+<td><p>00:00.142</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/evaluation/comparisons/plot_12_pass_at_k.html#sphx-glr-api-gallery-evaluation-comparisons-plot-12-pass-at-k-py"><span class="std std-ref">pass&#64;k for code generation (2021)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/comparisons/plot_12_pass_at_k.py</span></code>)</p></td>
+<td><p>00:00.125</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/scaling/phenomena/plot_11_wei.html#sphx-glr-api-gallery-scaling-phenomena-plot-11-wei-py"><span class="std std-ref">Emergent abilities of large language models (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/scaling/phenomena/plot_11_wei.py</span></code>)</p></td>
+<td><p>00:00.121</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/evaluation/text_metrics/plot_01_levenshtein_wer.html#sphx-glr-api-gallery-evaluation-text-metrics-plot-01-levenshtein-wer-py"><span class="std std-ref">Levenshtein distance and word error rate (1966)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/text_metrics/plot_01_levenshtein_wer.py</span></code>)</p></td>
+<td><p>00:00.106</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/efficiency/attention/plot_09_online_softmax.html#sphx-glr-api-gallery-efficiency-attention-plot-09-online-softmax-py"><span class="std std-ref">Online normalizer for softmax (2018)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/efficiency/attention/plot_09_online_softmax.py</span></code>)</p></td>
+<td><p>00:00.105</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/tools/agents/plot_12_react.html#sphx-glr-api-gallery-tools-agents-plot-12-react-py"><span class="std std-ref">ReAct: reasoning and acting (2022)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/tools/agents/plot_12_react.py</span></code>)</p></td>
+<td><p>00:00.103</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/ngrams/information/plot_01_markov_chains.html#sphx-glr-api-gallery-ngrams-information-plot-01-markov-chains-py"><span class="std std-ref">Markov’s chains of letters (1913)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/ngrams/information/plot_01_markov_chains.py</span></code>)</p></td>
+<td><p>00:00.096</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/decoding/search/plot_06_viterbi.html#sphx-glr-api-gallery-decoding-search-plot-06-viterbi-py"><span class="std std-ref">The Viterbi algorithm (1967)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/decoding/search/plot_06_viterbi.py</span></code>)</p></td>
+<td><p>00:00.092</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/evaluation/comparisons/plot_14_llm_judge.html#sphx-glr-api-gallery-evaluation-comparisons-plot-14-llm-judge-py"><span class="std std-ref">LLM-as-a-judge and position bias (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/comparisons/plot_14_llm_judge.py</span></code>)</p></td>
+<td><p>00:00.089</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/recurrent/memories/plot_01_hopfield.html#sphx-glr-api-gallery-recurrent-memories-plot-01-hopfield-py"><span class="std std-ref">Hopfield’s associative memory (1982)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/memories/plot_01_hopfield.py</span></code>)</p></td>
+<td><p>00:00.086</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/evaluation/text_metrics/plot_05_rouge.html#sphx-glr-api-gallery-evaluation-text-metrics-plot-05-rouge-py"><span class="std std-ref">ROUGE (2004)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/text_metrics/plot_05_rouge.py</span></code>)</p></td>
+<td><p>00:00.084</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/evaluation/text_metrics/plot_10_bertscore.html#sphx-glr-api-gallery-evaluation-text-metrics-plot-10-bertscore-py"><span class="std std-ref">BERTScore (2019)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/text_metrics/plot_10_bertscore.py</span></code>)</p></td>
+<td><p>00:00.082</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/gallery/recurrent/state_spaces/plot_16_mamba.html#sphx-glr-api-gallery-recurrent-state-spaces-plot-16-mamba-py"><span class="std std-ref">Mamba: selective state spaces (2023)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/recurrent/state_spaces/plot_16_mamba.py</span></code>)</p></td>
+<td><p>00:00.071</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gallery/evaluation/text_metrics/plot_04_bleu.html#sphx-glr-api-gallery-evaluation-text-metrics-plot-04-bleu-py"><span class="std std-ref">BLEU (2002)</span></a> (<code class="docutils literal notranslate"><span class="pre">../../examples/evaluation/text_metrics/plot_04_bleu.py</span></code>)</p></td>
+<td><p>00:00.055</p></td>
+<td><p>0.0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/sg_execution_times.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

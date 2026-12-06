@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Multimodal models: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/multimodal_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.multimodal hub · History · Examples · Exercises · API reference “We present a neural network that learns visual concepts from natural language supervision.” – Radford et al., 2021 A..." />
+<meta name="description" content="generativeaikit.multimodal hub · History · Examples · Exercises · API reference “We present a neural network that learns visual concepts from natural language supervision.” – Radford et al., 2021 A..." />
+
+    <title>Multimodal models: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/multimodal_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/multimodal_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Pretraining: breakthroughs" href="pretraining_breakthroughs.html" />
+    <link rel="prev" title="Diffusion models: breakthroughs" href="diffusion_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Multimodal models: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="multimodal-models-breakthroughs">
+<h1>Multimodal models: breakthroughs<a class="headerlink" href="#multimodal-models-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/multimodal.html"><span class="doc">generativeaikit.multimodal hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/multimodal/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/multimodal.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/multimodal.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“We present a neural network that learns visual concepts from natural language
+supervision.”
+– Radford et al., 2021</p>
+</div></blockquote>
+<p>A multimodal model has to put two kinds of signal in one place. This page follows the
+three ways that has been done. The first is <em>alignment</em>: map images and words into one
+space, whether by translating image regions into words with EM (Barnard, 2003), by
+regressing images onto word vectors (DeViSE) or by training two encoders against each
+other on a batch of pairs (CLIP, SigLIP). The second is <em>conditioning</em>: one modality
+steers a network for the other, as a caption decoder reads image features (Show and
+Tell, Show, Attend and Tell), a question rescales a CNN’s feature maps (FiLM), or a
+caption conditions a generator (Reed’s GAN-CLS, conditional PixelCNN). The third is
+<em>tokens</em>: once images and sounds are sequences of discrete codes (PixelCNN and WaveNet
+generate them one value at a time; VQ-VAE and SoundStream’s residual quantizer make the
+codes), a single transformer can model text and image tokens together (DALL·E,
+Chameleon). Between them sit the bridges of 2022-2023 (Flamingo, BLIP-2, LLaVA), which
+leave a pretrained vision encoder and language model frozen and train only the
+connection, and the vision transformer that most of them use as the encoder.</p>
+<p>Every image is a synthetic 8x8 coloured shape from <code class="docutils literal notranslate"><span class="pre">generativeaikit.datasets.shapes</span></code>, with
+a caption of the fixed grammar “a {size} {colour} {shape} in the {position}”; every
+sound is a synthetic tone from <code class="docutils literal notranslate"><span class="pre">generativeaikit.datasets.tones</span></code>. Because the grammar is
+fixed, a generated caption is scored attribute by attribute, a generated image is read
+back by its colour and position, and four (colour, shape) combinations are held out of
+training so that every alignment model is tested on pairs it has never seen. The
+models have at most about 30k parameters and train in seconds; what they reproduce is
+the mechanism and the comparison each paper made, not its scale.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#barnard-et-al-matching-words-and-pictures" id="id1">2003 – Barnard et al.: matching words and pictures</a></p></li>
+<li><p><a class="reference internal" href="#devise-images-in-the-space-of-word-vectors" id="id2">2013 – DeViSE: images in the space of word vectors</a></p></li>
+<li><p><a class="reference internal" href="#show-and-tell-an-image-starts-the-caption-decoder" id="id3">2015 – Show and Tell: an image starts the caption decoder</a></p></li>
+<li><p><a class="reference internal" href="#show-attend-and-tell-looking-while-describing" id="id4">2015 – Show, Attend and Tell: looking while describing</a></p></li>
+<li><p><a class="reference internal" href="#wavenet-raw-audio-one-sample-at-a-time" id="id5">2016 – WaveNet: raw audio one sample at a time</a></p></li>
+<li><p><a class="reference internal" href="#pixelcnn-images-pixel-by-pixel-conditioned-on-text" id="id6">2016 – PixelCNN: images pixel by pixel, conditioned on text</a></p></li>
+<li><p><a class="reference internal" href="#reed-et-al-a-gan-that-reads-the-caption" id="id7">2016 – Reed et al.: a GAN that reads the caption</a></p></li>
+<li><p><a class="reference internal" href="#film-a-question-rescales-the-feature-maps" id="id8">2017 – FiLM: a question rescales the feature maps</a></p></li>
+<li><p><a class="reference internal" href="#vit-an-image-is-a-sequence-of-patches" id="id9">2020 – ViT: an image is a sequence of patches</a></p></li>
+<li><p><a class="reference internal" href="#clip-contrastive-language-image-pretraining" id="id10">2021 – CLIP: contrastive language-image pretraining</a></p></li>
+<li><p><a class="reference internal" href="#dalle-a-caption-then-image-tokens" id="id11">2021 – DALL·E: a caption, then image tokens</a></p></li>
+<li><p><a class="reference internal" href="#soundstream-residual-vector-quantization" id="id12">2021 – SoundStream: residual vector quantization</a></p></li>
+<li><p><a class="reference internal" href="#flamingo-gated-cross-attention-into-a-frozen-lm" id="id13">2022 – Flamingo: gated cross-attention into a frozen LM</a></p></li>
+<li><p><a class="reference internal" href="#blip-2-a-q-former-between-frozen-models" id="id14">2023 – BLIP-2: a Q-Former between frozen models</a></p></li>
+<li><p><a class="reference internal" href="#llava-one-linear-projection" id="id15">2023 – LLaVA: one linear projection</a></p></li>
+<li><p><a class="reference internal" href="#siglip-a-sigmoid-loss-for-image-text-pairs" id="id16">2023 – SigLIP: a sigmoid loss for image-text pairs</a></p></li>
+<li><p><a class="reference internal" href="#chameleon-early-fusion-in-one-vocabulary" id="id17">2024 – Chameleon: early fusion in one vocabulary</a></p></li>
+</ul>
+</nav>
+<section id="barnard-et-al-matching-words-and-pictures">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">2003 – Barnard et al.: matching words and pictures</a><a class="headerlink" href="#barnard-et-al-matching-words-and-pictures" title="Link to this heading">#</a></h2>
+<p>Barnard, Duygulu, de Freitas, Forsyth, Blei and Jordan treated image annotation as
+machine translation. Each image is segmented into regions, each region is quantized to
+one of <span class="math notranslate nohighlight">\(k\)</span> “blobs”, and a lexicon <span class="math notranslate nohighlight">\(t(w \mid b)\)</span> from blobs to words is
+learned with IBM Model 1 by EM, as if an image were a sentence in a visual language:</p>
+<div class="math notranslate nohighlight">
+\[p(w \mid \text{image}) = \frac{1}{|B| + 1} \sum_{b \in B \cup \{\varnothing\}} t(w \mid b).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.translation.segment_blobs" title="generativeaikit.multimodal.systems.translation.segment_blobs"><code class="xref py py-func docutils literal notranslate"><span class="pre">segment_blobs()</span></code></a> clusters
+foreground patches with k-means (fitted on all images, training and test), and
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.translation.ibm_model1" title="generativeaikit.multimodal.systems.translation.ibm_model1"><code class="xref py py-func docutils literal notranslate"><span class="pre">ibm_model1()</span></code></a> learns the
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.core.base.Lexicon" title="generativeaikit.multimodal.core.base.Lexicon"><code class="xref py py-class docutils literal notranslate"><span class="pre">Lexicon</span></code></a>; the log-likelihood rises at every EM step
+and <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.translation.annotate" title="generativeaikit.multimodal.systems.translation.annotate"><code class="xref py py-func docutils literal notranslate"><span class="pre">annotate()</span></code></a> names the colour of nearly every
+test image. Patch-level blobs replace the paper’s Normalized-Cuts regions.</p>
+<p><em>References:</em> K. Barnard, P. Duygulu, D. Forsyth, N. de Freitas, D. M. Blei and M. I.
+Jordan, “Matching words and pictures”, <em>Journal of Machine Learning Research</em> 3,
+1107–1135, 2003.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="An image is a &quot;sentence&quot; of region tokens (blobs, k-means clusters of patch colour and fill) and its caption is a sentence in another language. IBM Model 1&#x27;s EM learns a translation table t(w \mid b) from image-caption pairs with no region-level labels, and annotating a new image means summing the table rows of its blobs."><img alt="" src="../_images/sphx_glr_plot_01_barnard_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/alignment/plot_01_barnard.html"><span class="doc">2003 – Words and pictures as translation (Barnard et al.)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2003 -- Words and pictures as translation (Barnard et al.)</div>
+</div></div></section>
+<section id="devise-images-in-the-space-of-word-vectors">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">2013 – DeViSE: images in the space of word vectors</a><a class="headerlink" href="#devise-images-in-the-space-of-word-vectors" title="Link to this heading">#</a></h2>
+<p>Frome et al. trained an image model to predict the word vector <span class="math notranslate nohighlight">\(v_y\)</span> of its label
+instead of a one-hot class, with a hinge rank loss against the other labels’ vectors,</p>
+<div class="math notranslate nohighlight">
+\[L = \sum_{j \ne y} \max\bigl(0,\; m - v_y^\top M f(x) + v_j^\top M f(x)\bigr),\]</div>
+<p>so that an image of a class never seen in training can still land near that class’s
+word vector: zero-shot classification.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.contrastive.DeViSE" title="generativeaikit.multimodal.systems.contrastive.DeViSE"><code class="xref py py-class docutils literal notranslate"><span class="pre">DeViSE</span></code></a> and
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.contrastive.devise_loss" title="generativeaikit.multimodal.systems.contrastive.devise_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">devise_loss()</span></code></a>. A label’s vector is the sum
+of fixed random vectors of its colour and shape words
+(<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.contrastive.label_vectors" title="generativeaikit.multimodal.systems.contrastive.label_vectors"><code class="xref py py-func docutils literal notranslate"><span class="pre">label_vectors()</span></code></a>), standing in for
+word2vec; that is what lets a held-out “red circle” be reached from “red square” and
+“blue circle”. As in the paper, zero-shot accuracy is measured among the unseen labels.</p>
+<p><em>References:</em> A. Frome, G. S. Corrado, J. Shlens, S. Bengio, J. Dean, M. Ranzato and
+T. Mikolov, “DeViSE: a deep visual-semantic embedding model”, <em>NeurIPS</em>, 2013.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="DeViSE (Frome et al., 2013) maps an image into a fixed embedding space of label words and ranks labels with a hinge loss. Because a label is a vector, not an output unit, the model can name a (colour, shape) label it never saw in training: its vector is built from words it did see. A softmax classifier can only name the classes it was trained on."><img alt="" src="../_images/sphx_glr_plot_02_devise_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/alignment/plot_02_devise.html"><span class="doc">2013 – DeViSE: images in a word-embedding space</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2013 -- DeViSE: images in a word-embedding space</div>
+</div></div></section>
+<section id="show-and-tell-an-image-starts-the-caption-decoder">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">2015 – Show and Tell: an image starts the caption decoder</a><a class="headerlink" href="#show-and-tell-an-image-starts-the-caption-decoder" title="Link to this heading">#</a></h2>
+<p>Vinyals et al. fed a CNN’s image embedding to an LSTM as its first input and trained
+the pair end to end on the caption likelihood,</p>
+<div class="math notranslate nohighlight">
+\[\log p(S \mid I) = \sum_t \log p(S_t \mid I, S_0, \dots, S_{t-1}),\]</div>
+<p>turning captioning into translation from an image into a sentence.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.captioning.ShowAndTell" title="generativeaikit.multimodal.systems.captioning.ShowAndTell"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShowAndTell</span></code></a> and
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.captioning.train_captioner" title="generativeaikit.multimodal.systems.captioning.train_captioner"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_captioner()</span></code></a>, scored on held-out images
+by <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.pairs.attribute_scores" title="generativeaikit.multimodal.systems.pairs.attribute_scores"><code class="xref py py-func docutils literal notranslate"><span class="pre">attribute_scores()</span></code></a>. A linear image encoder
+stands in for the pretrained CNN and decoding is greedy, not beam search.</p>
+<p><em>References:</em> O. Vinyals, A. Toshev, S. Bengio and D. Erhan, “Show and tell: a neural
+image caption generator”, <em>CVPR</em>, 2015.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Vinyals et al. (2015) encode the image once with a CNN, feed that vector to an LSTM as its first input, then train the LSTM to maximise \sum_t \log p(S_t \mid I, S_{&lt;t}) over the caption words. Here a linear image encoder stands in for the CNN; the captions follow a fixed grammar, so each generated caption is scored attribute by attribute."><img alt="" src="../_images/sphx_glr_plot_03_show_and_tell_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/captioning/plot_03_show_and_tell.html"><span class="doc">2015 – Show and Tell: an image vector starts the language model</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2015 -- Show and Tell: an image vector starts the language model</div>
+</div></div></section>
+<section id="show-attend-and-tell-looking-while-describing">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">2015 – Show, Attend and Tell: looking while describing</a><a class="headerlink" href="#show-attend-and-tell-looking-while-describing" title="Link to this heading">#</a></h2>
+<p>Xu et al. kept the CNN’s grid of features and let the decoder attend over it at every
+word, so each word reads a weighted mix of image locations,</p>
+<div class="math notranslate nohighlight">
+\[\alpha_{t,i} = \operatorname{softmax}_i\bigl(f_\text{att}(a_i, h_{t-1})\bigr), \qquad
+z_t = \sum_i \alpha_{t,i}\, a_i .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.captioning.ShowAttendTell" title="generativeaikit.multimodal.systems.captioning.ShowAttendTell"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShowAttendTell</span></code></a> with
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.captioning.soft_attention" title="generativeaikit.multimodal.systems.captioning.soft_attention"><code class="xref py py-func docutils literal notranslate"><span class="pre">soft_attention()</span></code></a> over 2x2 patches. The
+example checks where the attention goes (on the shape’s patches before the colour word,
+far above uniform) rather than claiming a better caption score: on 8x8 images a single
+image vector already carries most of what the captions need.</p>
+<p><em>References:</em> K. Xu, J. Ba, R. Kiros, K. Cho, A. Courville, R. Salakhutdinov, R. Zemel
+and Y. Bengio, “Show, attend and tell: neural image caption generation with visual
+attention”, <em>ICML</em>, 2015.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Xu et al. (2015) keep a grid of region vectors a_i instead of one image vector. Before each word the LSTM scores every region, e_{ti} = w^\top \tanh(W_a a_i + W_h h_{t-1}), and reads the context z_t = \sum_i \alpha_{ti} a_i with \alpha_t = \mathrm{softmax}(e_t). The weights show where the model looks: when it is about to name the colour, almost all of them sit on the shape."><img alt="" src="../_images/sphx_glr_plot_04_show_attend_tell_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/captioning/plot_04_show_attend_tell.html"><span class="doc">2015 – Show, Attend and Tell: attention over image regions</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2015 -- Show, Attend and Tell: attention over image regions</div>
+</div></div></section>
+<section id="wavenet-raw-audio-one-sample-at-a-time">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">2016 – WaveNet: raw audio one sample at a time</a><a class="headerlink" href="#wavenet-raw-audio-one-sample-at-a-time" title="Link to this heading">#</a></h2>
+<p>van den Oord et al. modelled audio autoregressively with stacks of dilated causal
+convolutions, whose receptive field doubles with every layer, over 256 mu-law levels,</p>
+<div class="math notranslate nohighlight">
+\[p(x) = \prod_t p(x_t \mid x_1, \dots, x_{t-1}), \qquad
+f(x) = \operatorname{sign}(x)\frac{\ln(1 + \mu |x|)}{\ln(1 + \mu)},\]</div>
+<p>and conditioned the stack on a global label such as the speaker.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.wavenet.WaveNet" title="generativeaikit.multimodal.systems.wavenet.WaveNet"><code class="xref py py-class docutils literal notranslate"><span class="pre">WaveNet</span></code></a>,
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.wavenet.mu_law_encode" title="generativeaikit.multimodal.systems.wavenet.mu_law_encode"><code class="xref py py-func docutils literal notranslate"><span class="pre">mu_law_encode()</span></code></a> and
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.wavenet.receptive_field" title="generativeaikit.multimodal.systems.wavenet.receptive_field"><code class="xref py py-func docutils literal notranslate"><span class="pre">receptive_field()</span></code></a>, on four tones from
+<code class="docutils literal notranslate"><span class="pre">generativeaikit.datasets.tones</span></code> with 32 levels instead of 256. Started from the same
+prompt, each class label generates its own frequency, checked by the FFT peak.</p>
+<p><em>References:</em> A. van den Oord, S. Dieleman, H. Zen, K. Simonyan, O. Vinyals, A. Graves,
+N. Kalchbrenner, A. Senior and K. Kavukcuoglu, “WaveNet: a generative model for raw
+audio”, arXiv:1609.03499, 2016.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="WaveNet (van den Oord et al., 2016) factorises a waveform as p(x) = \prod_t p(x_t \mid x_{&lt;t}, h). The samples are mu-law quantised so each step is a softmax, and stacked dilated causal convolutions (dilations 1, 2, 4, ...) see an exponentially long past. A global condition h (here the tone class) enters every gate: z = \tanh(W_f  x + V_f h) \odot \sigma(W_g  x + V_g h)."><img alt="" src="../_images/sphx_glr_plot_05_wavenet_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/audio/plot_05_wavenet.html"><span class="doc">2016 – WaveNet: an autoregressive model of raw audio</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2016 -- WaveNet: an autoregressive model of raw audio</div>
+</div></div></section>
+<section id="pixelcnn-images-pixel-by-pixel-conditioned-on-text">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">2016 – PixelCNN: images pixel by pixel, conditioned on text</a><a class="headerlink" href="#pixelcnn-images-pixel-by-pixel-conditioned-on-text" title="Link to this heading">#</a></h2>
+<p>van den Oord et al. generated images in raster order with masked convolutions that see
+only earlier pixels, and added a conditioning vector <span class="math notranslate nohighlight">\(h\)</span> to every layer,</p>
+<div class="math notranslate nohighlight">
+\[p(x \mid h) = \prod_{i=1}^{n^2} p(x_i \mid x_1, \dots, x_{i-1}, h).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.pixelcnn.PixelCNN" title="generativeaikit.multimodal.systems.pixelcnn.PixelCNN"><code class="xref py py-class docutils literal notranslate"><span class="pre">PixelCNN</span></code></a> with type A and
+B masks (<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.pixelcnn.mask_offsets" title="generativeaikit.multimodal.systems.pixelcnn.mask_offsets"><code class="xref py py-func docutils literal notranslate"><span class="pre">mask_offsets()</span></code></a>) on binary
+silhouettes, not colour images, compared with independent pixels
+(<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.pixelcnn.independent_bits" title="generativeaikit.multimodal.systems.pixelcnn.independent_bits"><code class="xref py py-func docutils literal notranslate"><span class="pre">independent_bits()</span></code></a>): the unconditional model
+lowers the bits per pixel, the caption-conditioned one lowers them again, and its
+samples match their captions. There is no gated activation or two-stack blind-spot fix.</p>
+<p><em>References:</em> A. van den Oord, N. Kalchbrenner, O. Vinyals, L. Espeholt, A. Graves and
+K. Kavukcuoglu, “Conditional image generation with PixelCNN decoders”, <em>NeurIPS</em>, 2016.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="PixelCNN (van den Oord et al., 2016) writes an image as a product of per-pixel conditionals in raster order, p(x \mid h) = \prod_i p(x_i \mid x_{&lt;i}, h), and computes every conditional in one pass with convolutions masked so pixel i never sees itself or later pixels (mask A in the first layer, B after). The condition h, here one-hot shape, size and position, is added to every layer. Images are binary silhouettes, so the likelihood is in bits per pixel."><img alt="" src="../_images/sphx_glr_plot_06_pixelcnn_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/generation/plot_06_pixelcnn.html"><span class="doc">2016 – PixelCNN: images one pixel at a time</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2016 -- PixelCNN: images one pixel at a time</div>
+</div></div></section>
+<section id="reed-et-al-a-gan-that-reads-the-caption">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2016 – Reed et al.: a GAN that reads the caption</a><a class="headerlink" href="#reed-et-al-a-gan-that-reads-the-caption" title="Link to this heading">#</a></h2>
+<p>Reed et al. conditioned both halves of a GAN on a text embedding and made the
+discriminator matching-aware: besides real and generated images it sees real images
+with the wrong caption, labelled fake,</p>
+<div class="math notranslate nohighlight">
+\[L_D = -\log D(x, t) - \tfrac12\bigl[\log(1 - D(x, \hat t)) + \log(1 - D(G(z, t), t))\bigr].\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.gan_cls.TextGAN" title="generativeaikit.multimodal.systems.gan_cls.TextGAN"><code class="xref py py-class docutils literal notranslate"><span class="pre">TextGAN</span></code></a>,
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.gan_cls.gan_cls_loss" title="generativeaikit.multimodal.systems.gan_cls.gan_cls_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">gan_cls_loss()</span></code></a> and
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.gan_cls.train_text_gan" title="generativeaikit.multimodal.systems.gan_cls.train_text_gan"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_text_gan()</span></code></a>, built on the losses of
+<a class="reference internal" href="../api/adversarial.html#module-generativeaikit.adversarial" title="generativeaikit.adversarial"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.adversarial</span></code></a>. MLPs replace the DCGAN networks and a bag of words the
+char-CNN-RNN text encoder; <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.gan_cls.image_attributes" title="generativeaikit.multimodal.systems.gan_cls.image_attributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">image_attributes()</span></code></a>
+reads the colour back off each image, and only the matching-aware discriminator makes
+the generator follow it.</p>
+<p><em>References:</em> S. Reed, Z. Akata, X. Yan, L. Logeswaran, B. Schiele and H. Lee,
+“Generative adversarial text to image synthesis”, <em>ICML</em>, 2016.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Reed et al. (2016) condition both GAN players on the caption. Their matching-aware discriminator (GAN-CLS) sees three kinds of pairs, real image with right text, real image with wrong text, and fake image with right text, and must reject the last two:"><img alt="" src="../_images/sphx_glr_plot_07_gan_cls_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/generation/plot_07_gan_cls.html"><span class="doc">2016 – Generative adversarial text-to-image synthesis</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2016 -- Generative adversarial text-to-image synthesis</div>
+</div></div></section>
+<section id="film-a-question-rescales-the-feature-maps">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2017 – FiLM: a question rescales the feature maps</a><a class="headerlink" href="#film-a-question-rescales-the-feature-maps" title="Link to this heading">#</a></h2>
+<p>Perez et al. answered visual questions by letting the question predict a scale and a
+shift for every channel of every CNN layer,</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{FiLM}(F_c \mid q) = \gamma_c(q)\, F_c + \beta_c(q).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.film.FiLMNet" title="generativeaikit.multimodal.systems.film.FiLMNet"><code class="xref py py-class docutils literal notranslate"><span class="pre">FiLMNet</span></code></a> and
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.film.film" title="generativeaikit.multimodal.systems.film.film"><code class="xref py py-func docutils literal notranslate"><span class="pre">film()</span></code></a>, on yes/no questions from
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.film.make_questions" title="generativeaikit.multimodal.systems.film.make_questions"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_questions()</span></code></a> (“is it red?”, “is it in the top
+left?”), compared with concatenating the question and with ignoring it
+(<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.film.CONDITIONINGS" title="generativeaikit.multimodal.systems.film.CONDITIONINGS"><code class="xref py py-data docutils literal notranslate"><span class="pre">CONDITIONINGS</span></code></a>). The questions are one or two
+words, not CLEVR’s programs, and there is no GRU question encoder.</p>
+<p><em>References:</em> E. Perez, F. Strub, H. de Vries, V. Dumoulin and A. Courville, “FiLM:
+visual reasoning with a general conditioning layer”, arXiv:1709.07871, 2017 (<em>AAAI</em>,
+2018).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="FiLM (Perez et al., 2017) lets a question steer a vision network by scaling and shifting every feature map: a question encoder predicts (\gamma, \beta) per layer and channel, and the layer computes"><img alt="" src="../_images/sphx_glr_plot_08_film_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/conditioning/plot_08_film.html"><span class="doc">2017 – FiLM: feature-wise linear modulation</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2017 -- FiLM: feature-wise linear modulation</div>
+</div></div></section>
+<section id="vit-an-image-is-a-sequence-of-patches">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">2020 – ViT: an image is a sequence of patches</a><a class="headerlink" href="#vit-an-image-is-a-sequence-of-patches" title="Link to this heading">#</a></h2>
+<p>Dosovitskiy et al. cut an image into patches, embedded each linearly, prepended a
+<code class="docutils literal notranslate"><span class="pre">[CLS]</span></code> token, added learned positions and ran a plain transformer encoder,</p>
+<div class="math notranslate nohighlight">
+\[z_0 = [x_\text{cls};\, x_p^1 E;\, \dots;\, x_p^N E] + E_\text{pos}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.vit.ViT" title="generativeaikit.multimodal.systems.vit.ViT"><code class="xref py py-class docutils literal notranslate"><span class="pre">ViT</span></code></a>,
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.vit.patches" title="generativeaikit.multimodal.systems.vit.patches"><code class="xref py py-func docutils literal notranslate"><span class="pre">patches()</span></code></a> and
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.vit.train_vit" title="generativeaikit.multimodal.systems.vit.train_vit"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_vit()</span></code></a>, classifying all four caption
+attributes from <code class="docutils literal notranslate"><span class="pre">[CLS]</span></code>. Without <span class="math notranslate nohighlight">\(E_\text{pos}\)</span> the model cannot read position,
+and shuffling the patches leaves its answers unchanged. The paper’s point, that ViT
+beats CNNs only with very large pretraining data, cannot be shown at this size.</p>
+<p><em>References:</em> A. Dosovitskiy, L. Beyer, A. Kolesnikov, D. Weissenborn, X. Zhai, T.
+Unterthiner, M. Dehghani, M. Minderer, G. Heigold, S. Gelly, J. Uszkoreit and N.
+Houlsby, “An image is worth 16x16 words: transformers for image recognition at scale”,
+arXiv:2010.11929, 2020 (<em>ICLR</em>, 2021).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The vision transformer (Dosovitskiy et al., 2020) cuts an image into N patches, embeds each linearly, prepends a learned [CLS] token and adds learned positions,"><img alt="" src="../_images/sphx_glr_plot_09_vit_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/conditioning/plot_09_vit.html"><span class="doc">2020 – ViT: an image is a sequence of patches</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2020 -- ViT: an image is a sequence of patches</div>
+</div></div></section>
+<section id="clip-contrastive-language-image-pretraining">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">2021 – CLIP: contrastive language-image pretraining</a><a class="headerlink" href="#clip-contrastive-language-image-pretraining" title="Link to this heading">#</a></h2>
+<p>Radford et al. trained an image encoder and a text encoder together so that, in a batch
+of <span class="math notranslate nohighlight">\(N\)</span> pairs, each image picks out its own caption and each caption its own image,</p>
+<div class="math notranslate nohighlight">
+\[L = -\frac{1}{2N} \sum_i \Bigl[\log \frac{e^{s_{ii}/\tau}}{\sum_j e^{s_{ij}/\tau}}
+    + \log \frac{e^{s_{ii}/\tau}}{\sum_j e^{s_{ji}/\tau}}\Bigr],\]</div>
+<p>then classified zero-shot by embedding a caption for each class.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.contrastive.DualEncoder" title="generativeaikit.multimodal.systems.contrastive.DualEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">DualEncoder</span></code></a>,
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.contrastive.clip_loss" title="generativeaikit.multimodal.systems.contrastive.clip_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">clip_loss()</span></code></a> and
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.contrastive.retrieval_accuracy" title="generativeaikit.multimodal.systems.contrastive.retrieval_accuracy"><code class="xref py py-func docutils literal notranslate"><span class="pre">retrieval_accuracy()</span></code></a>, with an MLP image
+encoder and a bag-of-words text encoder; images of the held-out (colour, shape)
+combinations retrieve their caption among all candidates far above chance.</p>
+<p><em>References:</em> A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal, G.
+Sastry, A. Askell, P. Mishkin, J. Clark, G. Krueger and I. Sutskever, “Learning
+transferable visual models from natural language supervision”, <em>ICML</em>, 2021.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="CLIP (Radford et al., 2021) trains an image encoder and a text encoder so that, in a batch of B pairs, each image&#x27;s most similar caption is its own: a symmetric softmax cross-entropy over the B \times B cosine similarity matrix. Retrieval is then a nearest-neighbour search, and it carries over to (colour, shape) combinations that were never paired in training."><img alt="" src="../_images/sphx_glr_plot_10_clip_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/alignment/plot_10_clip.html"><span class="doc">2021 – CLIP: contrastive image-text pretraining</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2021 -- CLIP: contrastive image-text pretraining</div>
+</div></div></section>
+<section id="dalle-a-caption-then-image-tokens">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2021 – DALL·E: a caption, then image tokens</a><a class="headerlink" href="#dalle-a-caption-then-image-tokens" title="Link to this heading">#</a></h2>
+<p>Ramesh et al. compressed each image to a grid of discrete codes with a discrete VAE and
+trained one autoregressive transformer on the caption tokens followed by the image
+tokens,</p>
+<div class="math notranslate nohighlight">
+\[p(t, z) = \prod_i p(t_i \mid t_{&lt;i}) \prod_j p(z_j \mid t, z_{&lt;j}).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.tokenized.fit_image_tokenizer" title="generativeaikit.multimodal.systems.tokenized.fit_image_tokenizer"><code class="xref py py-func docutils literal notranslate"><span class="pre">fit_image_tokenizer()</span></code></a>
+trains a VQ-VAE from <a class="reference internal" href="../api/autoencoders.html#module-generativeaikit.autoencoders" title="generativeaikit.autoencoders"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.autoencoders</span></code></a> with 4 codes per image, and
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.tokenized.MixedModal" title="generativeaikit.multimodal.systems.tokenized.MixedModal"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedModal</span></code></a> is a <code class="docutils literal notranslate"><span class="pre">TinyGPT</span></code> over the
+caption words followed by the codes. Generated images have the caption’s colour, also
+for held-out combinations. There is no CLIP reranking of samples.</p>
+<p><em>References:</em> A. Ramesh, M. Pavlov, G. Goh, S. Gray, C. Voss, A. Radford, M. Chen and
+I. Sutskever, “Zero-shot text-to-image generation”, <em>ICML</em>, 2021.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="DALL·E (Ramesh et al., 2021) first trains a discrete autoencoder that turns an image into a grid of codebook indices, then trains one autoregressive transformer on the caption tokens followed by the image tokens, p(t, z) = \prod_i p(s_i \mid s_{&lt;i}) over s = (t_1, \dots, t_m, z_1, \dots, z_n). Drawing an image is continuing a caption. Here a VQ-VAE gives four tokens per 8x8 image and a two-layer TinyGPT models the sequence."><img alt="" src="../_images/sphx_glr_plot_11_dalle_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/generation/plot_11_dalle.html"><span class="doc">2021 – DALL·E: a transformer over text tokens then image tokens</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2021 -- DALL·E: a transformer over text tokens then image tokens</div>
+</div></div></section>
+<section id="soundstream-residual-vector-quantization">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2021 – SoundStream: residual vector quantization</a><a class="headerlink" href="#soundstream-residual-vector-quantization" title="Link to this heading">#</a></h2>
+<p>Zeghidour et al. built a neural audio codec whose bottleneck is a residual vector
+quantizer: each stage quantizes what the earlier stages left over,</p>
+<div class="math notranslate nohighlight">
+\[r_0 = x, \qquad q_s = Q_s(r_{s-1}), \qquad r_s = r_{s-1} - q_s, \qquad
+\hat x = \sum_s q_s,\]</div>
+<p>so dropping stages trades quality for bitrate in one model. Its codes later became the
+audio tokens of language models.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.rvq.fit_rvq" title="generativeaikit.multimodal.systems.rvq.fit_rvq"><code class="xref py py-func docutils literal notranslate"><span class="pre">fit_rvq()</span></code></a>,
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.rvq.rvq_encode" title="generativeaikit.multimodal.systems.rvq.rvq_encode"><code class="xref py py-func docutils literal notranslate"><span class="pre">rvq_encode()</span></code></a> and
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.rvq.snr_db" title="generativeaikit.multimodal.systems.rvq.snr_db"><code class="xref py py-func docutils literal notranslate"><span class="pre">snr_db()</span></code></a>, with k-means codebooks on raw frames of
+tones: there is no learned convolutional encoder, decoder or adversarial loss. Each
+stage adds <span class="math notranslate nohighlight">\(\log_2 K\)</span> bits per frame and raises the SNR.</p>
+<p><em>References:</em> N. Zeghidour, A. Luebs, A. Omran, J. Skoglund and M. Tagliasacchi,
+“SoundStream: an end-to-end neural audio codec”, <em>IEEE/ACM Transactions on Audio,
+Speech, and Language Processing</em> 30, 495–507, 2022 (arXiv:2107.03312, 2021).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="SoundStream (Zeghidour et al., 2021) compresses audio into a few discrete tokens per frame with a residual vector quantizer: stage s quantizes what the earlier stages left over, r_{s+1} = r_s - q_s(r_s) with r_1 = x, and the decoder sums \hat x = \sum_s q_s(r_s). Each stage adds \log_2 K bits per frame, so one model covers many bitrates by dropping late stages. The codes are the audio tokens that later audio language models predict."><img alt="" src="../_images/sphx_glr_plot_12_soundstream_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/audio/plot_12_soundstream.html"><span class="doc">2021 – SoundStream: residual vector quantization of audio</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2021 -- SoundStream: residual vector quantization of audio</div>
+</div></div></section>
+<section id="flamingo-gated-cross-attention-into-a-frozen-lm">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2022 – Flamingo: gated cross-attention into a frozen LM</a><a class="headerlink" href="#flamingo-gated-cross-attention-into-a-frozen-lm" title="Link to this heading">#</a></h2>
+<p>Alayrac et al. kept a pretrained vision encoder and language model frozen and inserted
+new cross-attention layers before the LM blocks, each behind a tanh gate that starts at
+zero,</p>
+<div class="math notranslate nohighlight">
+\[x \leftarrow x + \tanh(\alpha)\, \mathrm{XAttn}(x, V), \qquad \alpha_0 = 0,\]</div>
+<p>so training starts from exactly the frozen LM.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.bridges.Flamingo" title="generativeaikit.multimodal.systems.bridges.Flamingo"><code class="xref py py-class docutils literal notranslate"><span class="pre">Flamingo</span></code></a> and
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.bridges.train_bridge" title="generativeaikit.multimodal.systems.bridges.train_bridge"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_bridge()</span></code></a> over a frozen
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.vit.ViT" title="generativeaikit.multimodal.systems.vit.ViT"><code class="xref py py-class docutils literal notranslate"><span class="pre">ViT</span></code></a> and a frozen caption LM from
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.bridges.caption_lm" title="generativeaikit.multimodal.systems.bridges.caption_lm"><code class="xref py py-func docutils literal notranslate"><span class="pre">caption_lm()</span></code></a>. The LM is pretrained on captions
+with only some words kept (<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.bridges.keywords" title="generativeaikit.multimodal.systems.bridges.keywords"><code class="xref py py-func docutils literal notranslate"><span class="pre">keywords()</span></code></a>), so it
+knows the grammar but must guess the attributes; the example checks that closed gates
+reproduce it exactly and that the trained bridge beats it. There is no Perceiver
+resampler or interleaved few-shot prompting.</p>
+<p><em>References:</em> J.-B. Alayrac, J. Donahue, P. Luc, A. Miech et al., “Flamingo: a visual
+language model for few-shot learning”, <em>NeurIPS</em>, 2022.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Flamingo (Alayrac et al., 2022) keeps a pretrained vision encoder and language model frozen and inserts new cross-attention layers before each LM block, each scaled by a gate that starts at zero,"><img alt="" src="../_images/sphx_glr_plot_13_flamingo_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/bridges/plot_13_flamingo.html"><span class="doc">2022 – Flamingo: gated cross-attention into a frozen LM</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2022 -- Flamingo: gated cross-attention into a frozen LM</div>
+</div></div></section>
+<section id="blip-2-a-q-former-between-frozen-models">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2023 – BLIP-2: a Q-Former between frozen models</a><a class="headerlink" href="#blip-2-a-q-former-between-frozen-models" title="Link to this heading">#</a></h2>
+<p>Li et al. bridged a frozen image encoder and a frozen LLM with a Q-Former: a few learned
+queries cross-attend to the image features and become a short soft prompt,</p>
+<div class="math notranslate nohighlight">
+\[P = W\, \mathrm{FFN}\bigl(Q + \mathrm{XAttn}(Q, V)\bigr) \in \mathbb{R}^{m \times d}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.bridges.BLIP2" title="generativeaikit.multimodal.systems.bridges.BLIP2"><code class="xref py py-class docutils literal notranslate"><span class="pre">BLIP2</span></code></a> with two queries in
+one layer, trained only on the captioning loss: the paper’s first stage of contrastive,
+matching and grounded-generation objectives is skipped. The same frozen ViT and LM as
+Flamingo.</p>
+<p><em>References:</em> J. Li, D. Li, S. Savarese and S. Hoi, “BLIP-2: bootstrapping
+language-image pre-training with frozen image encoders and large language models”,
+<em>ICML</em>, 2023.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="BLIP-2 (Li et al., 2023) bridges a frozen image encoder and a frozen LM with a Q-Former: a few learned queries Q cross-attend to the image features V and the result, projected to word-embedding width, is a short soft prompt,"><img alt="" src="../_images/sphx_glr_plot_14_blip2_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/bridges/plot_14_blip2.html"><span class="doc">2023 – BLIP-2: a Q-Former compresses the image</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2023 -- BLIP-2: a Q-Former compresses the image</div>
+</div></div></section>
+<section id="llava-one-linear-projection">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2023 – LLaVA: one linear projection</a><a class="headerlink" href="#llava-one-linear-projection" title="Link to this heading">#</a></h2>
+<p>Liu et al. showed how little the bridge needs: a linear map sends every vision token
+into the LM’s word-embedding space, and the projected tokens are prepended to the text,</p>
+<div class="math notranslate nohighlight">
+\[[W v_1, \dots, W v_N, e(w_1), \dots, e(w_T)] \to \mathrm{LM}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.bridges.LLaVA" title="generativeaikit.multimodal.systems.bridges.LLaVA"><code class="xref py py-class docutils literal notranslate"><span class="pre">LLaVA</span></code></a>, the first stage
+only (the projection trained with both models frozen); the second stage, instruction
+tuning on generated conversations, has no counterpart here. With under 1k trainable
+parameters it is the weakest of the three bridges but still beats the text-only LM on
+every attribute.</p>
+<p><em>References:</em> H. Liu, C. Li, Q. Wu and Y. J. Lee, “Visual instruction tuning”,
+<em>NeurIPS</em>, 2023.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="LLaVA (Liu et al., 2023) shows how little a bridge needs to be: one linear map W sends every vision token v_j into the LM&#x27;s word-embedding space, and the projected tokens are prepended to the text,"><img alt="" src="../_images/sphx_glr_plot_15_llava_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/bridges/plot_15_llava.html"><span class="doc">2023 – LLaVA: one linear projection</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2023 -- LLaVA: one linear projection</div>
+</div></div></section>
+<section id="siglip-a-sigmoid-loss-for-image-text-pairs">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2023 – SigLIP: a sigmoid loss for image-text pairs</a><a class="headerlink" href="#siglip-a-sigmoid-loss-for-image-text-pairs" title="Link to this heading">#</a></h2>
+<p>Zhai et al. replaced CLIP’s batch softmax by an independent binary decision for every
+image-caption pair, with a learned temperature <span class="math notranslate nohighlight">\(t\)</span> and bias <span class="math notranslate nohighlight">\(b\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}L = -\frac{1}{N} \sum_{i,j} \log \sigma\bigl(z_{ij}(t\, s_{ij} + b)\bigr), \qquad
+z_{ij} = \begin{cases} 1 &amp; i = j \\ -1 &amp; i \ne j, \end{cases}\end{split}\]</div>
+<p>which needs no normalization over the batch and works with small batches.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.contrastive.siglip_loss" title="generativeaikit.multimodal.systems.contrastive.siglip_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">siglip_loss()</span></code></a> with the
+same <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.contrastive.DualEncoder" title="generativeaikit.multimodal.systems.contrastive.DualEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">DualEncoder</span></code></a> as CLIP, compared with
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.contrastive.clip_loss" title="generativeaikit.multimodal.systems.contrastive.clip_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">clip_loss()</span></code></a> at several batch sizes on the
+held-out combinations.</p>
+<p><em>References:</em> X. Zhai, B. Mustafa, A. Kolesnikov and L. Beyer, “Sigmoid loss for
+language image pre-training”, <em>ICCV</em>, 2023.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="SigLIP (Zhai et al., 2023) replaces CLIP&#x27;s batch-wide softmax by an independent binary decision for every image-text pair, -\log \sigma(z_{ij}(t\, x_i \cdot y_j + b)) with z_{ij} = \pm 1. No normalization across the batch is needed, and the learned bias b starts strongly negative because almost every pair is a mismatch."><img alt="" src="../_images/sphx_glr_plot_16_siglip_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/alignment/plot_16_siglip.html"><span class="doc">2023 – SigLIP: a sigmoid loss for image-text pairs</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2023 -- SigLIP: a sigmoid loss for image-text pairs</div>
+</div></div></section>
+<section id="chameleon-early-fusion-in-one-vocabulary">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2024 – Chameleon: early fusion in one vocabulary</a><a class="headerlink" href="#chameleon-early-fusion-in-one-vocabulary" title="Link to this heading">#</a></h2>
+<p>The Chameleon Team at Meta trained one transformer from scratch on interleaved text and
+image tokens drawn from a single shared vocabulary, so that the model reads and writes
+either modality in any order,</p>
+<div class="math notranslate nohighlight">
+\[p(x_1, \dots, x_T) = \prod_t p(x_t \mid x_{&lt;t}), \qquad
+x_t \in V_\text{text} \cup V_\text{image}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.tokenized.MixedModal" title="generativeaikit.multimodal.systems.tokenized.MixedModal"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedModal</span></code></a> and
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.tokenized.train_mixed_modal" title="generativeaikit.multimodal.systems.tokenized.train_mixed_modal"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_mixed_modal()</span></code></a>, trained on both
+<a class="reference internal" href="../api/multimodal.html#generativeaikit.multimodal.systems.tokenized.ORDERS" title="generativeaikit.multimodal.systems.tokenized.ORDERS"><code class="xref py py-data docutils literal notranslate"><span class="pre">ORDERS</span></code></a> (caption then image, image then
+caption) at once: one model both draws from captions and captions images. Images are 4
+VQ tokens; the paper’s QK-norm and other stability changes are not needed at this size.</p>
+<p><em>References:</em> Chameleon Team, “Chameleon: mixed-modal early-fusion foundation models”,
+arXiv:2405.09818, May 2024.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Chameleon (Chameleon Team, 2024) tokenizes images into discrete codes and puts them in the same vocabulary as text, so one transformer reads and writes any interleaving of the two: p(s) = \prod_i p(s_i \mid s_{&lt;i}) with each s_i a word or an image code. Trained on both orders, caption-then-image and image-then-caption, the same weights both draw and describe. Fusion is early: there is no separate image encoder or bridge, only tokens."><img alt="" src="../_images/sphx_glr_plot_17_chameleon_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/multimodal/generation/plot_17_chameleon.html"><span class="doc">2024 – Chameleon: early fusion in one mixed-modal vocabulary</span></a></p>
+  <div class="sphx-glr-thumbnail-title">2024 -- Chameleon: early fusion in one mixed-modal vocabulary</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="diffusion_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Diffusion models: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="pretraining_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Pretraining: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#barnard-et-al-matching-words-and-pictures">2003 – Barnard et al.: matching words and pictures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#devise-images-in-the-space-of-word-vectors">2013 – DeViSE: images in the space of word vectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#show-and-tell-an-image-starts-the-caption-decoder">2015 – Show and Tell: an image starts the caption decoder</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#show-attend-and-tell-looking-while-describing">2015 – Show, Attend and Tell: looking while describing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wavenet-raw-audio-one-sample-at-a-time">2016 – WaveNet: raw audio one sample at a time</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pixelcnn-images-pixel-by-pixel-conditioned-on-text">2016 – PixelCNN: images pixel by pixel, conditioned on text</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reed-et-al-a-gan-that-reads-the-caption">2016 – Reed et al.: a GAN that reads the caption</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#film-a-question-rescales-the-feature-maps">2017 – FiLM: a question rescales the feature maps</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vit-an-image-is-a-sequence-of-patches">2020 – ViT: an image is a sequence of patches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#clip-contrastive-language-image-pretraining">2021 – CLIP: contrastive language-image pretraining</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dalle-a-caption-then-image-tokens">2021 – DALL·E: a caption, then image tokens</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soundstream-residual-vector-quantization">2021 – SoundStream: residual vector quantization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flamingo-gated-cross-attention-into-a-frozen-lm">2022 – Flamingo: gated cross-attention into a frozen LM</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#blip-2-a-q-former-between-frozen-models">2023 – BLIP-2: a Q-Former between frozen models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llava-one-linear-projection">2023 – LLaVA: one linear projection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#siglip-a-sigmoid-loss-for-image-text-pairs">2023 – SigLIP: a sigmoid loss for image-text pairs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chameleon-early-fusion-in-one-vocabulary">2024 – Chameleon: early fusion in one vocabulary</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/multimodal_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

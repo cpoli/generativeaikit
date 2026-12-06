@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Interpretability: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/interpretability_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.interpretability hub · History · Examples · Exercises · API reference “Mechanistic interpretability, the attempt to reverse engineer the detailed computations performed by transform..." />
+<meta name="description" content="generativeaikit.interpretability hub · History · Examples · Exercises · API reference “Mechanistic interpretability, the attempt to reverse engineer the detailed computations performed by transform..." />
+
+    <title>Interpretability: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/interpretability_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/interpretability_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Evaluation: breakthroughs" href="evaluation_breakthroughs.html" />
+    <link rel="prev" title="Tool use and agents: breakthroughs" href="tools_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Interpretability: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="interpretability-breakthroughs">
+<h1>Interpretability: breakthroughs<a class="headerlink" href="#interpretability-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/interpretability.html"><span class="doc">generativeaikit.interpretability hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/interpretability/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/interpretability.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/interpretability.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“Mechanistic interpretability, the attempt to reverse engineer the detailed
+computations performed by transformers, similar to how a programmer might try to
+reverse engineer complicated binaries into human-readable source code.”
+– Elhage et al., 2021</p>
+</div></blockquote>
+<p>Interpretability asks why a trained network gives the answer it gives. This page follows
+two lines of work. The first explains a single <em>output</em>: it assigns credit for one
+prediction to the input, through gradients (saliency, integrated gradients),
+perturbations (occlusion, LIME), cooperative game theory (SHAP) or human concepts
+(TCAV). It ends with a warning that a plausible heat map, attention included, is not
+always a faithful one.</p>
+<p>The second line explains the <em>mechanism</em>. Probes and the logit lens read what the
+intermediate layers represent. The transformer-circuits framework and induction heads
+read whole algorithms off the weights. Activation patching, causal tracing and ROME
+find where a behaviour lives and rewrite it there. Superposition explains why single
+neurons are hard to read, and sparse autoencoders, transcoders and attribution graphs
+undo it, so that a prompt’s computation can be drawn as a graph of features.</p>
+<p>Each entry links the code and a gallery example. The models are tiny: an MLP that
+classifies 8x8 shape images, and transformers of one to three layers trained on
+induction sequences, indirect-object prompts, 6x6 Othello and a table of 48 synthetic
+facts. At that size the exact checks are possible: Kernel SHAP against the exact
+Shapley values, completeness of integrated gradients, an SAE against the known feature
+directions, an attribution graph that reproduces the model’s logit to 1e-8. The
+mechanisms the papers found in large models are not always the ones a tiny model
+learns. Where they differ, the entries say so.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#simonyan-vedaldi-and-zisserman-s-saliency-maps" id="id1">2013 – Simonyan, Vedaldi and Zisserman’s saliency maps</a></p></li>
+<li><p><a class="reference internal" href="#zeiler-and-fergus-s-occlusion-and-the-deconvnet" id="id2">2014 – Zeiler and Fergus’s occlusion and the deconvnet</a></p></li>
+<li><p><a class="reference internal" href="#ribeiro-singh-and-guestrin-s-lime" id="id3">2016 – Ribeiro, Singh and Guestrin’s LIME</a></p></li>
+<li><p><a class="reference internal" href="#alain-and-bengio-s-linear-classifier-probes" id="id4">2016 – Alain and Bengio’s linear classifier probes</a></p></li>
+<li><p><a class="reference internal" href="#sundararajan-taly-and-yan-s-integrated-gradients" id="id5">2017 – Sundararajan, Taly and Yan’s integrated gradients</a></p></li>
+<li><p><a class="reference internal" href="#lundberg-and-lee-s-shap" id="id6">2017 – Lundberg and Lee’s SHAP</a></p></li>
+<li><p><a class="reference internal" href="#kim-et-al-s-testing-with-concept-activation-vectors" id="id7">2018 – Kim et al.’s testing with concept activation vectors</a></p></li>
+<li><p><a class="reference internal" href="#jain-and-wallace-attention-is-not-explanation" id="id8">2019 – Jain and Wallace: attention is not explanation</a></p></li>
+<li><p><a class="reference internal" href="#nostalgebraist-s-logit-lens" id="id9">2020 – nostalgebraist’s logit lens</a></p></li>
+<li><p><a class="reference internal" href="#elhage-et-al-s-mathematical-framework-for-transformer-circuits" id="id10">2021 – Elhage et al.’s mathematical framework for transformer circuits</a></p></li>
+<li><p><a class="reference internal" href="#olsson-et-al-s-induction-heads" id="id11">2022 – Olsson et al.’s induction heads</a></p></li>
+<li><p><a class="reference internal" href="#meng-et-al-s-causal-tracing-and-rome" id="id12">2022 – Meng et al.’s causal tracing and ROME</a></p></li>
+<li><p><a class="reference internal" href="#elhage-et-al-s-toy-models-of-superposition" id="id13">2022 – Elhage et al.’s toy models of superposition</a></p></li>
+<li><p><a class="reference internal" href="#wang-et-al-s-indirect-object-circuit-and-activation-patching" id="id14">2022 – Wang et al.’s indirect-object circuit and activation patching</a></p></li>
+<li><p><a class="reference internal" href="#li-et-al-s-world-model-inside-othello-gpt" id="id15">2022 – Li et al.’s world model inside Othello-GPT</a></p></li>
+<li><p><a class="reference internal" href="#nanda-et-al-s-progress-measures-for-grokking" id="id16">2023 – Nanda et al.’s progress measures for grokking</a></p></li>
+<li><p><a class="reference internal" href="#bricken-et-al-and-cunningham-et-al-s-sparse-autoencoders" id="id17">2023 – Bricken et al. and Cunningham et al.’s sparse autoencoders</a></p></li>
+<li><p><a class="reference internal" href="#turner-et-al-and-zou-et-al-s-steering-vectors" id="id18">2023 – Turner et al. and Zou et al.’s steering vectors</a></p></li>
+<li><p><a class="reference internal" href="#ameisen-et-al-s-attribution-graphs-from-transcoders" id="id19">2025 – Ameisen et al.’s attribution graphs from transcoders</a></p></li>
+</ul>
+</nav>
+<section id="simonyan-vedaldi-and-zisserman-s-saliency-maps">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">2013 – Simonyan, Vedaldi and Zisserman’s saliency maps</a><a class="headerlink" href="#simonyan-vedaldi-and-zisserman-s-saliency-maps" title="Link to this heading">#</a></h2>
+<p>A class score <span class="math notranslate nohighlight">\(S_c(x)\)</span> is locally linear in the image, so its gradient ranks the
+pixels by how much a small change would move the score:</p>
+<div class="math notranslate nohighlight">
+\[S_c(x) \approx w^\top x + b, \qquad w = \frac{\partial S_c}{\partial x}\Big|_{x_0},
+\qquad M_{ij} = \max_{\text{channel}} |w_{ij,\text{channel}}|.\]</div>
+<p>One backward pass gives the map. The paper also maximized <span class="math notranslate nohighlight">\(S_c(x) - \lambda
+\lVert x \rVert^2\)</span> over the input to visualise what a class looks like to the network.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.attribution.saliency" title="generativeaikit.interpretability.systems.attribution.saliency"><code class="xref py py-func docutils literal notranslate"><span class="pre">saliency()</span></code></a> and
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.attribution.input_gradient" title="generativeaikit.interpretability.systems.attribution.input_gradient"><code class="xref py py-func docutils literal notranslate"><span class="pre">input_gradient()</span></code></a> on a ReLU MLP
+<span class="math notranslate nohighlight">\(192 \to 32 \to 4\)</span> that classifies the shape of 8x8 coloured images, not an
+ImageNet ConvNet. The gradient is checked against finite differences.</p>
+<p><em>References:</em> K. Simonyan, A. Vedaldi and A. Zisserman, “Deep inside convolutional
+networks: visualising image classification models and saliency maps”, arXiv:1312.6034,
+2013.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="For an image classifier with class score S_c(I), Simonyan, Vedaldi and Zisserman read a first-order Taylor expansion around an image I_0,"><img alt="" src="../_images/sphx_glr_plot_01_saliency_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/attribution/plot_01_saliency.html"><span class="doc">Saliency maps (Simonyan, Vedaldi and Zisserman, 2013)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Saliency maps (Simonyan, Vedaldi and Zisserman, 2013)</div>
+</div></div></section>
+<section id="zeiler-and-fergus-s-occlusion-and-the-deconvnet">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">2014 – Zeiler and Fergus’s occlusion and the deconvnet</a><a class="headerlink" href="#zeiler-and-fergus-s-occlusion-and-the-deconvnet" title="Link to this heading">#</a></h2>
+<p>Gradients are local. Occlusion measures the effect of removing a part outright: slide
+a grey patch over the image and record the drop in the class score,</p>
+<div class="math notranslate nohighlight">
+\[O_{ij} = S_c(x) - S_c\bigl(x \odot (1 - m_{ij}) + g\, m_{ij}\bigr),\]</div>
+<p>where <span class="math notranslate nohighlight">\(m_{ij}\)</span> is the patch at <span class="math notranslate nohighlight">\((i, j)\)</span>. The <em>deconvnet</em> maps a unit’s
+activation back to pixel space with the same weights, but passes the signal through a
+ReLU on the way back instead of masking it by the forward pass.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.attribution.occlusion" title="generativeaikit.interpretability.systems.attribution.occlusion"><code class="xref py py-func docutils literal notranslate"><span class="pre">occlusion()</span></code></a> and
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.attribution.deconvnet" title="generativeaikit.interpretability.systems.attribution.deconvnet"><code class="xref py py-func docutils literal notranslate"><span class="pre">deconvnet()</span></code></a> on the same shape
+classifier, with 16 patches per 8x8 image. Hiding the most salient patches lowers the
+logit more than twice as much as hiding random ones.</p>
+<p><em>References:</em> M. D. Zeiler and R. Fergus, “Visualizing and understanding convolutional
+networks”, <em>ECCV</em>, 818–833, 2014.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Zeiler and Fergus probed a convolutional network two ways. Occlusion slides a grey patch over the image and records how far the correct class score falls,"><img alt="" src="../_images/sphx_glr_plot_02_occlusion_deconvnet_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/attribution/plot_02_occlusion_deconvnet.html"><span class="doc">Occlusion and the deconvnet (Zeiler and Fergus, 2014)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Occlusion and the deconvnet (Zeiler and Fergus, 2014)</div>
+</div></div></section>
+<section id="ribeiro-singh-and-guestrin-s-lime">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">2016 – Ribeiro, Singh and Guestrin’s LIME</a><a class="headerlink" href="#ribeiro-singh-and-guestrin-s-lime" title="Link to this heading">#</a></h2>
+<p>LIME explains one prediction by fitting an interpretable model near it. Sample binary
+masks <span class="math notranslate nohighlight">\(z\)</span> over superpixels, query the model on the masked inputs, and fit a
+weighted linear model that is simple and locally faithful:</p>
+<div class="math notranslate nohighlight">
+\[\xi(x) = \arg\min_{g \in G} \sum_z \pi_x(z)\,\bigl(f(h_x(z)) - g(z)\bigr)^2
++ \Omega(g),
+\qquad \pi_x(z) = \exp\!\bigl(-D(\mathbf 1, z)^2 / \sigma^2\bigr).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.surrogates.lime" title="generativeaikit.interpretability.systems.surrogates.lime"><code class="xref py py-func docutils literal notranslate"><span class="pre">lime()</span></code></a> with the
+four quadrants of an 8x8 image as superpixels and a ridge surrogate. With only 16
+coalitions the surrogate can be compared with the exact Shapley values of the same
+game.</p>
+<p><em>References:</em> M. T. Ribeiro, S. Singh and C. Guestrin, “‘Why should I trust you?’:
+explaining the predictions of any classifier”, <em>KDD</em>, 1135–1144, 2016.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="LIME explains one prediction of any black box f by fitting a simple model near it. Superpixels are switched on and off at random (z \in \{0, 1\}^m), the black box scores each perturbed image, and a weighted ridge regression on z is the explanation:"><img alt="" src="../_images/sphx_glr_plot_03_lime_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/attribution/plot_03_lime.html"><span class="doc">LIME: local surrogate models (Ribeiro, Singh and Guestrin, 2016)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">LIME: local surrogate models (Ribeiro, Singh and Guestrin, 2016)</div>
+</div></div></section>
+<section id="alain-and-bengio-s-linear-classifier-probes">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">2016 – Alain and Bengio’s linear classifier probes</a><a class="headerlink" href="#alain-and-bengio-s-linear-classifier-probes" title="Link to this heading">#</a></h2>
+<p>To ask what a layer represents, freeze the network and train a linear classifier on
+its activations <span class="math notranslate nohighlight">\(h_\ell(x)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\hat y = \mathrm{softmax}(W h_\ell(x) + b), \qquad
+\min_{W, b}\; \mathbb E\bigl[-\log \hat y_{y}\bigr].\]</div>
+<p>A property that a linear probe can read is linearly available to the next layer. The
+probe’s accuracy across layers shows where it becomes available. A probe can also read
+what the network never uses, so accuracy shows presence, not use.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.probes.train_probe" title="generativeaikit.interpretability.systems.probes.train_probe"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_probe()</span></code></a> and
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.probes.probe_accuracy" title="generativeaikit.interpretability.systems.probes.probe_accuracy"><code class="xref py py-func docutils literal notranslate"><span class="pre">probe_accuracy()</span></code></a> on the shape classifier’s
+pixels and hidden layer, probing the shape it was trained on and the colour it was not,
+instead of the paper’s Inception and MNIST models.</p>
+<p><em>References:</em> G. Alain and Y. Bengio, “Understanding intermediate layers using linear
+classifier probes”, arXiv:1610.01644, 2016.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A probe asks what a layer makes linearly available. Freeze the network, read the activations h_\ell(x) at layer \ell and fit a softmax regression to a property y of the input:"><img alt="" src="../_images/sphx_glr_plot_04_linear_probes_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/representations/plot_04_linear_probes.html"><span class="doc">Linear classifier probes (Alain and Bengio, 2016)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Linear classifier probes (Alain and Bengio, 2016)</div>
+</div></div></section>
+<section id="sundararajan-taly-and-yan-s-integrated-gradients">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">2017 – Sundararajan, Taly and Yan’s integrated gradients</a><a class="headerlink" href="#sundararajan-taly-and-yan-s-integrated-gradients" title="Link to this heading">#</a></h2>
+<p>Gradients saturate: a pixel that matters can have zero gradient at the input.
+Integrated gradients average the gradient along the straight path from a baseline
+<span class="math notranslate nohighlight">\(x'\)</span> to the input,</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{IG}_i(x) = (x_i - x'_i) \int_0^1
+\frac{\partial F\bigl(x' + \alpha (x - x')\bigr)}{\partial x_i}\, d\alpha,
+\qquad \sum_i \mathrm{IG}_i(x) = F(x) - F(x').\]</div>
+<p>It is the unique path method that satisfies the paper’s axioms of sensitivity,
+implementation invariance, completeness and symmetry.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.attribution.integrated_gradients" title="generativeaikit.interpretability.systems.attribution.integrated_gradients"><code class="xref py py-func docutils literal notranslate"><span class="pre">integrated_gradients()</span></code></a>
+with a midpoint rule on the shape classifier and a black baseline. The completeness
+error shrinks as the number of steps grows, and the example measures that.</p>
+<p><em>References:</em> M. Sundararajan, A. Taly and Q. Yan, “Axiomatic attribution for deep
+networks”, <em>ICML</em>, 3319–3328, 2017.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Sundararajan, Taly and Yan asked which axioms an attribution method should satisfy. Gradients fail sensitivity: a ReLU network can be flat at the input even where a feature changes the output. Their fix integrates the gradient along the straight path from a baseline x&#x27; to the input,"><img alt="" src="../_images/sphx_glr_plot_05_integrated_gradients_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/attribution/plot_05_integrated_gradients.html"><span class="doc">Integrated gradients (Sundararajan, Taly and Yan, 2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Integrated gradients (Sundararajan, Taly and Yan, 2017)</div>
+</div></div></section>
+<section id="lundberg-and-lee-s-shap">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">2017 – Lundberg and Lee’s SHAP</a><a class="headerlink" href="#lundberg-and-lee-s-shap" title="Link to this heading">#</a></h2>
+<p>Shapley (1953) gave the unique fair split of a coalition game’s payoff among its
+players: average each player’s marginal contribution over every order of arrival,</p>
+<div class="math notranslate nohighlight">
+\[\phi_i = \sum_{S \subseteq N \setminus \{i\}}
+\frac{|S|!\,(n - |S| - 1)!}{n!}\,\bigl(v(S \cup \{i\}) - v(S)\bigr).\]</div>
+<p>Lundberg and Lee treated the features as players and the model output as the payoff.
+They showed that a weighted linear regression with the <em>Shapley kernel</em>
+<span class="math notranslate nohighlight">\(\pi(S) = (n-1) / \bigl(\binom{n}{|S|} |S| (n - |S|)\bigr)\)</span> recovers the
+<span class="math notranslate nohighlight">\(\phi_i\)</span> (Kernel SHAP).</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.surrogates.exact_shapley" title="generativeaikit.interpretability.systems.surrogates.exact_shapley"><code class="xref py py-func docutils literal notranslate"><span class="pre">exact_shapley()</span></code></a> and
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.surrogates.kernel_shap" title="generativeaikit.interpretability.systems.surrogates.kernel_shap"><code class="xref py py-func docutils literal notranslate"><span class="pre">kernel_shap()</span></code></a> with four image
+quadrants as players. <span class="math notranslate nohighlight">\(v(S)\)</span> is the class logit with the other quadrants blacked
+out. Kernel SHAP on all 16 coalitions equals the exact values, and both satisfy
+efficiency, <span class="math notranslate nohighlight">\(\sum_i \phi_i = v(N) - v(\varnothing)\)</span>.</p>
+<p><em>References:</em> S. M. Lundberg and S.-I. Lee, “A unified approach to interpreting model
+predictions”, <em>NeurIPS</em>, 4765–4774, 2017; L. S. Shapley, “A value for n-person games”,
+<em>Contributions to the Theory of Games II</em>, 307–317, 1953.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Shapley (1953) split the value of a cooperative game among its players as each player&#x27;s average marginal contribution over all orders of arrival:"><img alt="" src="../_images/sphx_glr_plot_06_shap_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/attribution/plot_06_shap.html"><span class="doc">SHAP: Shapley values as explanations (Lundberg and Lee, 2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">SHAP: Shapley values as explanations (Lundberg and Lee, 2017)</div>
+</div></div></section>
+<section id="kim-et-al-s-testing-with-concept-activation-vectors">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2018 – Kim et al.’s testing with concept activation vectors</a><a class="headerlink" href="#kim-et-al-s-testing-with-concept-activation-vectors" title="Link to this heading">#</a></h2>
+<p>TCAV asks whether a human concept, given only by examples, matters to a class. A linear
+classifier separates the layer-<span class="math notranslate nohighlight">\(\ell\)</span> activations of concept examples from random
+ones. Its normal is the <em>concept activation vector</em> <span class="math notranslate nohighlight">\(v_C\)</span>. The score is the
+fraction of class inputs whose logit increases along it:</p>
+<div class="math notranslate nohighlight">
+\[S_{C,k}(x) = \nabla h_{k}\bigl(f_\ell(x)\bigr) \cdot v_C, \qquad
+\mathrm{TCAV}_{C,k} = \frac{|\{x \in X_k : S_{C,k}(x) &gt; 0\}|}{|X_k|}.\]</div>
+<p>The test is repeated against many random sets and compared with random-vs-random CAVs.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.concepts.concept_activation_vector" title="generativeaikit.interpretability.systems.concepts.concept_activation_vector"><code class="xref py py-func docutils literal notranslate"><span class="pre">concept_activation_vector()</span></code></a>
+and <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.concepts.tcav" title="generativeaikit.interpretability.systems.concepts.tcav"><code class="xref py py-func docutils literal notranslate"><span class="pre">tcav()</span></code></a> on the shape classifier’s
+hidden layer, with concepts built from shape images rather than photographs of
+stripes. The spread of random-vs-random scores stands in for the paper’s t-test.</p>
+<p><em>References:</em> B. Kim, M. Wattenberg, J. Gilmer, C. Cai, J. Wexler, F. Viegas and
+R. Sayres, “Interpretability beyond feature attribution: quantitative testing with
+concept activation vectors (TCAV)”, <em>ICML</em>, 2668–2677, 2018.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="TCAV asks whether a human concept matters to a class. Collect examples of the concept and random examples, read their activations at a layer and fit a linear classifier between them; its unit normal v_C is the concept activation vector. The concept&#x27;s sensitivity for an input is the directional derivative of the class logit along it, and the TCAV score is the fraction of the class&#x27;s inputs where it is positive:"><img alt="" src="../_images/sphx_glr_plot_07_tcav_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/representations/plot_07_tcav.html"><span class="doc">Testing with concept activation vectors (Kim et al., 2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Testing with concept activation vectors (Kim et al., 2018)</div>
+</div></div></section>
+<section id="jain-and-wallace-attention-is-not-explanation">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2019 – Jain and Wallace: attention is not explanation</a><a class="headerlink" href="#jain-and-wallace-attention-is-not-explanation" title="Link to this heading">#</a></h2>
+<p>If attention explained a prediction, it should agree with other importance measures,
+and changing it should change the output. Jain and Wallace found that neither holds
+reliably. Attention correlated weakly with gradient importance, and <em>adversarial</em>
+attention distributions, far from the original, left the output almost unchanged:</p>
+<div class="math notranslate nohighlight">
+\[\max_{\tilde\alpha}\; \mathrm{JSD}(\alpha, \tilde\alpha)
+\quad \text{s.t.} \quad |\hat y(\tilde\alpha) - \hat y(\alpha)| \le \epsilon .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.attention.train_attention_classifier" title="generativeaikit.interpretability.systems.attention.train_attention_classifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_attention_classifier()</span></code></a>,
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.attention.kendall_tau" title="generativeaikit.interpretability.systems.attention.kendall_tau"><code class="xref py py-func docutils literal notranslate"><span class="pre">kendall_tau()</span></code></a>,
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.attention.permutation_change" title="generativeaikit.interpretability.systems.attention.permutation_change"><code class="xref py py-func docutils literal notranslate"><span class="pre">permutation_change()</span></code></a> and
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.attention.adversarial_attention" title="generativeaikit.interpretability.systems.attention.adversarial_attention"><code class="xref py py-func docutils literal notranslate"><span class="pre">adversarial_attention()</span></code></a> on a one-layer
+additive-attention classifier of 12-token synthetic sequences instead of a BiLSTM on
+text classification datasets.</p>
+<p><em>References:</em> S. Jain and B. C. Wallace, “Attention is not explanation”, <em>NAACL</em>,
+3543–3556, 2019.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Attention weights look like an explanation: a distribution over the input tokens, read off for free. Jain and Wallace tested two things an explanation should satisfy. It should agree with other importance measures (they compared Kendall&#x27;s \tau against gradient importance), and different weights should give different predictions. They searched for adversarial attention \tilde a far from the model&#x27;s a that leaves the output alone,"><img alt="" src="../_images/sphx_glr_plot_08_attention_explanation_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/attribution/plot_08_attention_explanation.html"><span class="doc">Attention is not explanation (Jain and Wallace, 2019)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Attention is not explanation (Jain and Wallace, 2019)</div>
+</div></div></section>
+<section id="nostalgebraist-s-logit-lens">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">2020 – nostalgebraist’s logit lens</a><a class="headerlink" href="#nostalgebraist-s-logit-lens" title="Link to this heading">#</a></h2>
+<p>A transformer’s residual stream lives in one space from the first layer to the last,
+so the final unembedding can be applied at any layer to see what the model “would
+predict” if it stopped there:</p>
+<div class="math notranslate nohighlight">
+\[\text{logits}_\ell = \mathrm{LN}(h_\ell)\, W_U, \qquad
+\text{tuned: } \text{logits}_\ell = \mathrm{LN}(A_\ell h_\ell + b_\ell)\, W_U .\]</div>
+<p>The logit lens is often biased in early layers. Belrose et al. (2023) trained one
+affine <em>translator</em> per layer to minimise the KL divergence to the final output
+(the tuned lens). Its predictions are smoother and more faithful.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.probes.logit_lens" title="generativeaikit.interpretability.systems.probes.logit_lens"><code class="xref py py-func docutils literal notranslate"><span class="pre">logit_lens()</span></code></a>,
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.probes.fit_tuned_lens" title="generativeaikit.interpretability.systems.probes.fit_tuned_lens"><code class="xref py py-func docutils literal notranslate"><span class="pre">fit_tuned_lens()</span></code></a> and
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.probes.tuned_lens" title="generativeaikit.interpretability.systems.probes.tuned_lens"><code class="xref py py-func docutils literal notranslate"><span class="pre">tuned_lens()</span></code></a> on the bundled 3-layer
+Othello transformer, scored by whether the top move is legal, instead of GPT-2.</p>
+<p><em>References:</em> nostalgebraist, “interpreting GPT: the logit lens”, LessWrong, 2020;
+N. Belrose, Z. Furman, L. Smith, D. Halawi, I. Ostrovsky, L. McKinney, S. Biderman
+and J. Steinhardt, “Eliciting latent predictions from transformers with the tuned
+lens”, arXiv:2303.08112, 2023.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A transformer adds to one residual stream, block after block, and decodes only the last one. The logit lens decodes every intermediate stream with the model&#x27;s own final norm and unembedding, to watch the prediction form:"><img alt="" src="../_images/sphx_glr_plot_09_logit_lens_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/representations/plot_09_logit_lens.html"><span class="doc">The logit lens and the tuned lens (nostalgebraist, 2020; Belrose et al., 2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The logit lens and the tuned lens (nostalgebraist, 2020; Belrose et al., 2023)</div>
+</div></div></section>
+<section id="elhage-et-al-s-mathematical-framework-for-transformer-circuits">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">2021 – Elhage et al.’s mathematical framework for transformer circuits</a><a class="headerlink" href="#elhage-et-al-s-mathematical-framework-for-transformer-circuits" title="Link to this heading">#</a></h2>
+<p>An attention-only transformer is a sum of paths through the residual stream. Each
+head factors into a <em>QK circuit</em>, which decides where to attend, and an <em>OV circuit</em>,
+which decides what to move:</p>
+<div class="math notranslate nohighlight">
+\[W_E^\top W_Q^{h\top} W_K^h W_E \quad \text{(QK)}, \qquad
+W_U W_O^h W_V^h W_E \quad \text{(OV)}.\]</div>
+<p>Heads in later layers <em>compose</em> with earlier ones through their queries, keys or
+values, and the Frobenius-norm composition score measures how much. A head that
+copies has an OV circuit with positive eigenvalues.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.circuits.qk_circuit" title="generativeaikit.interpretability.systems.circuits.qk_circuit"><code class="xref py py-func docutils literal notranslate"><span class="pre">qk_circuit()</span></code></a>,
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.circuits.ov_circuit" title="generativeaikit.interpretability.systems.circuits.ov_circuit"><code class="xref py py-func docutils literal notranslate"><span class="pre">ov_circuit()</span></code></a>,
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.circuits.copying_score" title="generativeaikit.interpretability.systems.circuits.copying_score"><code class="xref py py-func docutils literal notranslate"><span class="pre">copying_score()</span></code></a> and
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.circuits.composition_scores" title="generativeaikit.interpretability.systems.circuits.composition_scores"><code class="xref py py-func docutils literal notranslate"><span class="pre">composition_scores()</span></code></a> on the bundled
+2-layer, 4-head attention-only transformer, with a randomly initialised copy as the
+baseline for every score.</p>
+<p><em>References:</em> N. Elhage, N. Nanda, C. Olsson et al., “A mathematical framework for
+transformer circuits”, Transformer Circuits Thread, 2021.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="An attention-only transformer is a sum of paths. With the attention patterns A^h held fixed, every head is linear in the residual stream, so the logits expand exactly into a direct path, one term per head and one per virtual head through two layers:"><img alt="" src="../_images/sphx_glr_plot_10_circuits_framework_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/circuits/plot_10_circuits_framework.html"><span class="doc">A mathematical framework for transformer circuits (Elhage et al., 2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">A mathematical framework for transformer circuits (Elhage et al., 2021)</div>
+</div></div></section>
+<section id="olsson-et-al-s-induction-heads">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2022 – Olsson et al.’s induction heads</a><a class="headerlink" href="#olsson-et-al-s-induction-heads" title="Link to this heading">#</a></h2>
+<p>An induction head completes <code class="docutils literal notranslate"><span class="pre">[A][B]</span> <span class="pre">...</span> <span class="pre">[A]</span> <span class="pre">-&gt;</span> <span class="pre">[B]</span></code>. A previous-token head writes
+“the token before me was A” into each position. The induction head’s query, the
+current A, then matches that key through K-composition and copies the B that
+follows:</p>
+<div class="math notranslate nohighlight">
+\[\text{induction score}_h = \frac{1}{|T|}\sum_{t \in T} A^h_{t,\, t - L + 1},\]</div>
+<p>where <span class="math notranslate nohighlight">\(L\)</span> is the length of the repeated block. Olsson et al. tied the heads’
+formation to a sudden drop in loss and to in-context learning.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.circuits.induction_scores" title="generativeaikit.interpretability.systems.circuits.induction_scores"><code class="xref py py-func docutils literal notranslate"><span class="pre">induction_scores()</span></code></a>,
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.circuits.previous_token_scores" title="generativeaikit.interpretability.systems.circuits.previous_token_scores"><code class="xref py py-func docutils literal notranslate"><span class="pre">previous_token_scores()</span></code></a> on the same
+2-layer model trained on <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.tasks.repeated_tokens" title="generativeaikit.interpretability.systems.tasks.repeated_tokens"><code class="xref py py-func docutils literal notranslate"><span class="pre">repeated_tokens()</span></code></a>.
+One layer-0 previous-token head feeds three layer-1 induction heads, and the second
+copy of a repeated block is predicted with over 75% accuracy against 1/16 by chance.</p>
+<p><em>References:</em> C. Olsson, N. Elhage, N. Nanda et al., “In-context learning and induction
+heads”, Transformer Circuits Thread, 2022.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="An induction head completes patterns: having seen ... A B ..., at the next A it attends to the B that followed it last time and copies it. It needs two heads in two layers. A previous-token head writes each token&#x27;s predecessor into its residual stream, and the induction head&#x27;s key reads that (K-composition), so the query A matches the position whose previous token was A:"><img alt="" src="../_images/sphx_glr_plot_11_induction_heads_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/circuits/plot_11_induction_heads.html"><span class="doc">Induction heads (Olsson et al., 2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Induction heads (Olsson et al., 2022)</div>
+</div></div></section>
+<section id="meng-et-al-s-causal-tracing-and-rome">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2022 – Meng et al.’s causal tracing and ROME</a><a class="headerlink" href="#meng-et-al-s-causal-tracing-and-rome" title="Link to this heading">#</a></h2>
+<p>Causal tracing locates a fact by corrupting the subject’s embeddings with noise and
+restoring one clean activation at a time. ROME then treats an MLP’s output matrix as
+a key-value memory and inserts a new fact with a rank-one update:</p>
+<div class="math notranslate nohighlight">
+\[W' = W + \frac{(C^{-1} k_*)\,(v_* - W k_*)^\top}{(C^{-1} k_*)^\top k_*},
+\qquad C = \mathbb E[k k^\top].\]</div>
+<p>In GPT-J the trace pointed to mid-layer MLPs at the subject’s last token.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.patching.causal_trace" title="generativeaikit.interpretability.systems.patching.causal_trace"><code class="xref py py-func docutils literal notranslate"><span class="pre">causal_trace()</span></code></a>,
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.editing.mlp_keys" title="generativeaikit.interpretability.systems.editing.mlp_keys"><code class="xref py py-func docutils literal notranslate"><span class="pre">mlp_keys()</span></code></a> and
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.editing.rome_edit" title="generativeaikit.interpretability.systems.editing.rome_edit"><code class="xref py py-func docutils literal notranslate"><span class="pre">rome_edit()</span></code></a> on a 2-layer transformer
+trained on 48 synthetic facts (<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.tasks.facts" title="generativeaikit.interpretability.systems.tasks.facts"><code class="xref py py-func docutils literal notranslate"><span class="pre">facts()</span></code></a>).
+The tiny model recalls at the last token, after attention has moved the subject
+there, so the edit works best at that site: 12 of 12 edits take there, against 7 of
+12 at the subject.</p>
+<p><em>References:</em> K. Meng, D. Bau, A. Andonian and Y. Belinkov, “Locating and editing
+factual associations in GPT”, <em>NeurIPS</em>, 2022.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Where does a model store &quot;the Eiffel Tower is in Paris&quot;? Meng et al. answered with causal tracing. Run the prompt with the subject&#x27;s embeddings drowned in noise, so the answer&#x27;s probability collapses. Then restore one clean activation at a time and see which ones bring it back:"><img alt="" src="../_images/sphx_glr_plot_12_causal_tracing_rome_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/circuits/plot_12_causal_tracing_rome.html"><span class="doc">Locating and editing factual associations (Meng et al., 2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Locating and editing factual associations (Meng et al., 2022)</div>
+</div></div></section>
+<section id="elhage-et-al-s-toy-models-of-superposition">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2022 – Elhage et al.’s toy models of superposition</a><a class="headerlink" href="#elhage-et-al-s-toy-models-of-superposition" title="Link to this heading">#</a></h2>
+<p>Compress <span class="math notranslate nohighlight">\(n\)</span> sparse features into <span class="math notranslate nohighlight">\(m &lt; n\)</span> dimensions and read them back
+through a ReLU. When the features are sparse, the model stores more of them than it
+has dimensions, arranged in regular geometries:</p>
+<div class="math notranslate nohighlight">
+\[x' = \mathrm{ReLU}(W^\top W x + b), \qquad
+D_i = \frac{\lVert W_i \rVert^2}{\sum_j (\hat W_i \cdot W_j)^2}.\]</div>
+<p>The feature dimensionality <span class="math notranslate nohighlight">\(D_i\)</span> jumps between discrete values as the sparsity
+grows: 1/2 for antipodal pairs, 2/5 for a pentagon.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.superposition.train_toy_model" title="generativeaikit.interpretability.systems.superposition.train_toy_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_toy_model()</span></code></a>
+and <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.superposition.feature_dimensionality" title="generativeaikit.interpretability.systems.superposition.feature_dimensionality"><code class="xref py py-func docutils literal notranslate"><span class="pre">feature_dimensionality()</span></code></a>.
+Five features in two dimensions go from dense sharing, through antipodal pairs at
+sparsity 0.7, to a regular pentagon from 0.9. A 20-feature, 5-dimensional model keeps
+13 features.</p>
+<p><em>References:</em> N. Elhage, T. Hume, C. Olsson et al., “Toy models of superposition”,
+Transformer Circuits Thread, 2022.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Why do neurons respond to many unrelated things? Elhage et al. trained the smallest model that can show it: n features compressed into m &lt; n dimensions and read back,"><img alt="" src="../_images/sphx_glr_plot_13_superposition_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/features/plot_13_superposition.html"><span class="doc">Toy models of superposition (Elhage et al., 2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Toy models of superposition (Elhage et al., 2022)</div>
+</div></div></section>
+<section id="wang-et-al-s-indirect-object-circuit-and-activation-patching">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2022 – Wang et al.’s indirect-object circuit and activation patching</a><a class="headerlink" href="#wang-et-al-s-indirect-object-circuit-and-activation-patching" title="Link to this heading">#</a></h2>
+<p>In “When Mary and John went to the store, John gave a drink to”, GPT-2 small predicts
+Mary. Wang et al. found the circuit by <em>activation patching</em>: run a corrupted prompt,
+copy in one activation from the clean run, and measure how much of the logit
+difference comes back:</p>
+<div class="math notranslate nohighlight">
+\[\text{effect}(a) = \frac{\mathrm{LD}(\text{corrupt};\, a \leftarrow a_\text{clean})
+- \mathrm{LD}(\text{corrupt})}{\mathrm{LD}(\text{clean}) - \mathrm{LD}(\text{corrupt})},
+\qquad \mathrm{LD} = \text{logit}_{IO} - \text{logit}_{S}.\]</div>
+<p>They found 26 heads in seven classes, among them duplicate-token, S-inhibition and
+name-mover heads.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.patching.patch_scan" title="generativeaikit.interpretability.systems.patching.patch_scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">patch_scan()</span></code></a>,
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.patching.patch_heads" title="generativeaikit.interpretability.systems.patching.patch_heads"><code class="xref py py-func docutils literal notranslate"><span class="pre">patch_heads()</span></code></a> and
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.patching.logit_difference" title="generativeaikit.interpretability.systems.patching.logit_difference"><code class="xref py py-func docutils literal notranslate"><span class="pre">logit_difference()</span></code></a> on a 2-layer, 4-head
+transformer trained on 14-token prompts over 8 names
+(<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.tasks.ioi_prompts" title="generativeaikit.interpretability.systems.tasks.ioi_prompts"><code class="xref py py-func docutils literal notranslate"><span class="pre">ioi_prompts()</span></code></a>). The tiny model’s circuit
+is spread over several heads, and the patching scan finds where the information
+moves rather than a set of named head classes.</p>
+<p><em>References:</em> K. Wang, A. Variengien, A. Conmy, B. Shlegeris and J. Steinhardt,
+“Interpretability in the wild: a circuit for indirect object identification in GPT-2
+small”, arXiv:2211.00593, 2022.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="In &quot;when Mary and John went to the store, John gave a drink to&quot;, a model should answer Mary, the indirect object (IO), not John, the repeated subject (S). Wang et al. found the circuit for this in GPT-2 small with activation patching. Run the model on a corrupted prompt, overwrite one activation with its value from the clean run, and see how much of the clean behaviour comes back:"><img alt="" src="../_images/sphx_glr_plot_14_ioi_patching_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/circuits/plot_14_ioi_patching.html"><span class="doc">Activation patching and the IOI circuit (Wang et al., 2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Activation patching and the IOI circuit (Wang et al., 2022)</div>
+</div></div></section>
+<section id="li-et-al-s-world-model-inside-othello-gpt">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2022 – Li et al.’s world model inside Othello-GPT</a><a class="headerlink" href="#li-et-al-s-world-model-inside-othello-gpt" title="Link to this heading">#</a></h2>
+<p>A transformer trained only to predict legal Othello moves, from move sequences alone,
+learns a representation of the board. Li et al. read it with nonlinear probes and
+showed that editing it changes the predicted moves. Nanda et al. (2023) then read it
+<em>linearly</em>, once the board is coded as “mine” and “theirs” relative to the player to
+move:</p>
+<div class="math notranslate nohighlight">
+\[\hat b_{s} = \mathrm{softmax}(W_s h_\ell + c_s), \qquad
+b_s \in \{\text{empty}, \text{mine}, \text{theirs}\}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.probes.train_probe" title="generativeaikit.interpretability.systems.probes.train_probe"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_probe()</span></code></a> on the
+residual streams (<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.probes.residual_streams" title="generativeaikit.interpretability.systems.probes.residual_streams"><code class="xref py py-func docutils literal notranslate"><span class="pre">residual_streams()</span></code></a>) of
+a 3-layer, width-32 transformer trained on 6x6 games
+(<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.tasks.othello_task" title="generativeaikit.interpretability.systems.tasks.othello_task"><code class="xref py py-func docutils literal notranslate"><span class="pre">othello_task()</span></code></a>), not 8-layer Othello-GPT.
+A randomly initialised copy is the control, since the embeddings already show which
+squares were played. The trained model’s world model is partial: occupancy decodes
+with over 90% accuracy, but mine-versus-theirs barely beats the majority class.</p>
+<p><em>References:</em> K. Li, A. K. Hopkins, D. Bau, F. Viégas, H. Pfister and M. Wattenberg,
+“Emergent world representations: exploring a sequence model trained on a synthetic
+task”, <em>ICLR</em>, 2023 (arXiv:2210.13382, 2022); N. Nanda, A. Lee and M. Wattenberg,
+“Emergent linear representations in world models of self-supervised sequence models”,
+<em>BlackboxNLP</em>, 2023.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A transformer trained only on move sequences never sees a board. Li et al. found the board could nevertheless be decoded from its activations, and Nanda et al. showed it is linear once squares are labelled relative to the player to move (mine, theirs, empty) instead of black and white. One probe per square s reads the residual stream h_\ell:"><img alt="" src="../_images/sphx_glr_plot_15_othello_world_model_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/representations/plot_15_othello_world_model.html"><span class="doc">An emergent world model in Othello-GPT (Li et al., 2023; Nanda et al., 2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">An emergent world model in Othello-GPT (Li et al., 2023; Nanda et al., 2023)</div>
+</div></div></section>
+<section id="nanda-et-al-s-progress-measures-for-grokking">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2023 – Nanda et al.’s progress measures for grokking</a><a class="headerlink" href="#nanda-et-al-s-progress-measures-for-grokking" title="Link to this heading">#</a></h2>
+<p>A network trained on modular addition first memorizes and much later generalizes
+(<em>grokking</em>, Power et al. 2022). Nanda et al. reverse-engineered the solution: the
+embeddings use a few key frequencies <span class="math notranslate nohighlight">\(w_k = 2\pi k / p\)</span>, and the logits are a
+sum of cosines,</p>
+<div class="math notranslate nohighlight">
+\[\text{logit}(c \mid a, b) \approx \sum_{k \in K} \alpha_k
+\cos\bigl(w_k (a + b - c)\bigr).\]</div>
+<p>The <em>restricted loss</em> (only the key frequencies kept) and the <em>excluded loss</em> (key
+frequencies removed) are progress measures. They change smoothly long before test
+accuracy jumps.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.grokking.train_grokking" title="generativeaikit.interpretability.systems.grokking.train_grokking"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_grokking()</span></code></a>,
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.grokking.fourier_norms" title="generativeaikit.interpretability.systems.grokking.fourier_norms"><code class="xref py py-func docutils literal notranslate"><span class="pre">fourier_norms()</span></code></a>,
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.grokking.key_frequencies" title="generativeaikit.interpretability.systems.grokking.key_frequencies"><code class="xref py py-func docutils literal notranslate"><span class="pre">key_frequencies()</span></code></a>,
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.grokking.restricted_logits" title="generativeaikit.interpretability.systems.grokking.restricted_logits"><code class="xref py py-func docutils literal notranslate"><span class="pre">restricted_logits()</span></code></a> and
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.grokking.excluded_logits" title="generativeaikit.interpretability.systems.grokking.excluded_logits"><code class="xref py py-func docutils literal notranslate"><span class="pre">excluded_logits()</span></code></a> on a 7k-parameter
+MLP with <span class="math notranslate nohighlight">\(p = 31\)</span>, instead of the paper’s one-layer transformer with
+<span class="math notranslate nohighlight">\(p = 113\)</span>.</p>
+<p><em>References:</em> N. Nanda, L. Chan, T. Lieberum, J. Smith and J. Steinhardt, “Progress
+measures for grokking via mechanistic interpretability”, <em>ICLR</em>, 2023; A. Power,
+Y. Burda, H. Edwards, I. Babuschkin and V. Misra, “Grokking: generalization beyond
+overfitting on small algorithmic datasets”, arXiv:2201.02177, 2022.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A small network trained on half of all sums (a + b) \bmod p memorizes the training pairs almost at once, then, long after, under weight decay, generalizes: test accuracy jumps from chance to near 1. Nanda et al. reverse engineered the generalizing solution. The embedding writes each token as waves \cos(w_k a), \sin(w_k a) at a few key frequencies w_k = 2\pi k / p, and the network combines them with trigonometric identities into"><img alt="" src="../_images/sphx_glr_plot_16_grokking_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/circuits/plot_16_grokking.html"><span class="doc">Grokking and Fourier progress measures (Power et al., 2022; Nanda et al., 2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Grokking and Fourier progress measures (Power et al., 2022; Nanda et al., 2023)</div>
+</div></div></section>
+<section id="bricken-et-al-and-cunningham-et-al-s-sparse-autoencoders">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2023 – Bricken et al. and Cunningham et al.’s sparse autoencoders</a><a class="headerlink" href="#bricken-et-al-and-cunningham-et-al-s-sparse-autoencoders" title="Link to this heading">#</a></h2>
+<p>If features are in superposition, an overcomplete dictionary with sparse codes can
+pull them apart. A sparse autoencoder trained on activations <span class="math notranslate nohighlight">\(h\)</span> minimises</p>
+<div class="math notranslate nohighlight">
+\[\lVert h - f W_\text{dec} - b_\text{dec} \rVert^2 + \lambda \lVert f \rVert_1,
+\qquad f = \mathrm{ReLU}(h W_\text{enc} + b_\text{enc}),\]</div>
+<p>with unit-norm decoder rows. Its latents were far more monosemantic than neurons in a
+one-layer transformer (Bricken et al.) and in Pythia (Cunningham et al.).</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.dictionaries.train_dictionary" title="generativeaikit.interpretability.systems.dictionaries.train_dictionary"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_dictionary()</span></code></a>,
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.dictionaries.dictionary_stats" title="generativeaikit.interpretability.systems.dictionaries.dictionary_stats"><code class="xref py py-func docutils literal notranslate"><span class="pre">dictionary_stats()</span></code></a> and
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.dictionaries.max_cosine" title="generativeaikit.interpretability.systems.dictionaries.max_cosine"><code class="xref py py-func docutils literal notranslate"><span class="pre">max_cosine()</span></code></a> on the hidden states of
+the 20-feature superposition model, whose true features are known. A 16-latent SAE
+recovers all 13 represented features with cosine above 0.99. With a weak penalty it
+reconstructs better but recovers only one.</p>
+<p><em>References:</em> T. Bricken, A. Templeton, J. Batson et al., “Towards monosemanticity:
+decomposing language models with dictionary learning”, Transformer Circuits Thread,
+2023; H. Cunningham, A. Ewart, L. Riggs, R. Huben and L. Sharkey, “Sparse autoencoders
+find highly interpretable features in language models”, arXiv:2309.08600, 2023.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="If a model stores more features than it has neurons (superposition), no single neuron is a feature. Bricken et al. and Cunningham et al. undid the compression with a sparse autoencoder (SAE) trained on the activations h. It is an overcomplete dictionary whose codes are pushed towards zero:"><img alt="" src="../_images/sphx_glr_plot_17_saes_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/features/plot_17_saes.html"><span class="doc">Sparse autoencoders and monosemantic features (Bricken et al., 2023; Cunningham et al., 2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Sparse autoencoders and monosemantic features (Bricken et al., 2023; Cunningham et al., 2023)</div>
+</div></div></section>
+<section id="turner-et-al-and-zou-et-al-s-steering-vectors">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2023 – Turner et al. and Zou et al.’s steering vectors</a><a class="headerlink" href="#turner-et-al-and-zou-et-al-s-steering-vectors" title="Link to this heading">#</a></h2>
+<p>Concepts often lie along directions of the residual stream, so adding a direction
+steers the model. Turner et al. took it from one contrast pair (activation addition),
+and Zou et al. from the top principal direction of many differences (representation
+engineering), which also <em>reads</em> the concept:</p>
+<div class="math notranslate nohighlight">
+\[v = h_\ell(x^+) - h_\ell(x^-), \qquad
+h_\ell \leftarrow h_\ell + \alpha v, \qquad
+\text{read}(x) = h_\ell(x) \cdot \hat v .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.editing.steering_vector" title="generativeaikit.interpretability.systems.editing.steering_vector"><code class="xref py py-func docutils literal notranslate"><span class="pre">steering_vector()</span></code></a>,
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.editing.reading_vector" title="generativeaikit.interpretability.systems.editing.reading_vector"><code class="xref py py-func docutils literal notranslate"><span class="pre">reading_vector()</span></code></a> and
+<a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.editing.add_vector_hook" title="generativeaikit.interpretability.systems.editing.add_vector_hook"><code class="xref py py-func docutils literal notranslate"><span class="pre">add_vector_hook()</span></code></a> on the IOI
+transformer, with the indirect object’s name as the concept, instead of sentiment or
+honesty in a large chat model.</p>
+<p><em>References:</em> A. M. Turner, L. Thiergart, G. Leech, D. Udell, J. J. Vazquez,
+U. Mini and M. MacDiarmid, “Steering language models with activation engineering”,
+arXiv:2308.10248, 2023; A. Zou, L. Phan, S. Chen et al., “Representation engineering:
+a top-down approach to AI transparency”, arXiv:2310.01405, 2023.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="If a concept is a direction in the residual stream, adding that direction should switch the concept on. Activation addition takes the mean difference of activations between paired prompts that differ only in the concept and adds a multiple of it during a new run:"><img alt="" src="../_images/sphx_glr_plot_18_steering_vectors_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/representations/plot_18_steering_vectors.html"><span class="doc">Steering vectors and representation reading (Turner et al., 2023; Zou et al., 2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Steering vectors and representation reading (Turner et al., 2023; Zou et al., 2023)</div>
+</div></div></section>
+<section id="ameisen-et-al-s-attribution-graphs-from-transcoders">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">2025 – Ameisen et al.’s attribution graphs from transcoders</a><a class="headerlink" href="#ameisen-et-al-s-attribution-graphs-from-transcoders" title="Link to this heading">#</a></h2>
+<p>A <em>transcoder</em> is a sparse dictionary trained to map an MLP’s input to its output.
+Replace each MLP with one, freeze the attention patterns and normalisation scales for
+one prompt, and add each transcoder’s error as a constant. The resulting <em>replacement
+model</em> reproduces the prompt’s output exactly and is linear in its leaves. Each node’s
+value then splits into edges, and influence sums over paths:</p>
+<div class="math notranslate nohighlight">
+\[v_\text{node} = v_\text{node}(\mathbf 0) + \sum_{s}
+\frac{\partial v_\text{node}}{\partial a_s}\, a_s,
+\qquad
+\text{influence} = \bigl[(I - \hat A)^{-1} - I\bigr]_{\text{logit}} .\]</div>
+<p>Pruned by influence, the graph is a readable picture of the computation on that
+prompt.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.dictionaries.attribution_graph" title="generativeaikit.interpretability.systems.dictionaries.attribution_graph"><code class="xref py py-func docutils literal notranslate"><span class="pre">attribution_graph()</span></code></a>
+and <a class="reference internal" href="../api/interpretability.html#generativeaikit.interpretability.systems.dictionaries.graph_influence" title="generativeaikit.interpretability.systems.dictionaries.graph_influence"><code class="xref py py-func docutils literal notranslate"><span class="pre">graph_influence()</span></code></a> with two
+64-latent per-layer transcoders on the facts transformer. The paper uses
+cross-layer transcoders on Claude 3.5 Haiku. The graph’s logit equals the model’s to
+1e-8, and a fact’s subject features are shared with the same subject’s other fact.</p>
+<p><em>References:</em> E. Ameisen, J. Lindsey, A. Pearce et al., “Circuit tracing: revealing
+computational graphs in language models”, Transformer Circuits Thread, 2025.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="SAEs find features but not how they connect. Ameisen et al. replace each MLP with a transcoder, a sparse dictionary trained to map the MLP&#x27;s input to its output. On one prompt they then freeze the attention patterns and norm scales and add the transcoder&#x27;s error as a constant. The replacement model reproduces the real one exactly and is linear in its leaves: token embeddings, active features and errors. Every node&#x27;s value then splits into edge weights, gradient times value,"><img alt="" src="../_images/sphx_glr_plot_19_attribution_graphs_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/interpretability/features/plot_19_attribution_graphs.html"><span class="doc">Attribution graphs from transcoders (Ameisen et al., 2025)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Attribution graphs from transcoders (Ameisen et al., 2025)</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tools_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Tool use and agents: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="evaluation_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Evaluation: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simonyan-vedaldi-and-zisserman-s-saliency-maps">2013 – Simonyan, Vedaldi and Zisserman’s saliency maps</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zeiler-and-fergus-s-occlusion-and-the-deconvnet">2014 – Zeiler and Fergus’s occlusion and the deconvnet</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ribeiro-singh-and-guestrin-s-lime">2016 – Ribeiro, Singh and Guestrin’s LIME</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alain-and-bengio-s-linear-classifier-probes">2016 – Alain and Bengio’s linear classifier probes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sundararajan-taly-and-yan-s-integrated-gradients">2017 – Sundararajan, Taly and Yan’s integrated gradients</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lundberg-and-lee-s-shap">2017 – Lundberg and Lee’s SHAP</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kim-et-al-s-testing-with-concept-activation-vectors">2018 – Kim et al.’s testing with concept activation vectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jain-and-wallace-attention-is-not-explanation">2019 – Jain and Wallace: attention is not explanation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nostalgebraist-s-logit-lens">2020 – nostalgebraist’s logit lens</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elhage-et-al-s-mathematical-framework-for-transformer-circuits">2021 – Elhage et al.’s mathematical framework for transformer circuits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#olsson-et-al-s-induction-heads">2022 – Olsson et al.’s induction heads</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meng-et-al-s-causal-tracing-and-rome">2022 – Meng et al.’s causal tracing and ROME</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elhage-et-al-s-toy-models-of-superposition">2022 – Elhage et al.’s toy models of superposition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wang-et-al-s-indirect-object-circuit-and-activation-patching">2022 – Wang et al.’s indirect-object circuit and activation patching</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#li-et-al-s-world-model-inside-othello-gpt">2022 – Li et al.’s world model inside Othello-GPT</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nanda-et-al-s-progress-measures-for-grokking">2023 – Nanda et al.’s progress measures for grokking</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bricken-et-al-and-cunningham-et-al-s-sparse-autoencoders">2023 – Bricken et al. and Cunningham et al.’s sparse autoencoders</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#turner-et-al-and-zou-et-al-s-steering-vectors">2023 – Turner et al. and Zou et al.’s steering vectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ameisen-et-al-s-attribution-graphs-from-transcoders">2025 – Ameisen et al.’s attribution graphs from transcoders</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/interpretability_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

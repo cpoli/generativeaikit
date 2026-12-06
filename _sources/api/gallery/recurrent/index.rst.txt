@@ -1,0 +1,518 @@
+:orphan:
+
+generativeaikit.recurrent
+=========================
+
+Gallery examples for :mod:`generativeaikit.recurrent`, one per breakthrough on
+:doc:`/history/recurrent_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Gated recurrent networks
+------------------------
+
+The LSTM's protected cell, the GRU and the encoder-decoder: gates that keep a
+gradient alive over long gaps, and sequence-to-sequence learning.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hochreiter and Schmidhuber gave the recurrent unit a cell c_t that is changed only additively, through multiplicative gates:">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/gated_rnns/images/thumb/sphx_glr_plot_06_lstm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/gated_rnns/plot_06_lstm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Long short-term memory (1997)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Cho and colleagues simplified the LSTM to two gates and no separate cell. An update gate z_t interpolates between the old state and a candidate, and a reset gate r_t decides how much of the old state the candidate sees:">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/gated_rnns/images/thumb/sphx_glr_plot_08_gru_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/gated_rnns/plot_08_gru`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The gated recurrent unit (2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sutskever, Vinyals and Le encoded a source sentence into the final state of one LSTM and decoded the translation from it with another, trained end to end on">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/gated_rnns/images/thumb/sphx_glr_plot_09_seq2seq_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/gated_rnns/plot_09_seq2seq`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sequence to sequence learning (2014)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Linear attention and the delta rule
+-----------------------------------
+
+Linear attention, RWKV, retention, DeltaNet, Titans and exact flow linear attention:
+each is a matrix memory with a recurrent form and a parallel or chunked form, compared
+with softmax attention on associative recall.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Katharopoulos and colleagues replaced the softmax similarity by a kernel \phi(q)\cdot\phi(k) with \phi = \operatorname{elu} + 1. Causal attention then factors through a running state,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_10_linear_attention_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_10_linear_attention`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Transformers are RNNs: linear attention (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Schlag, Irie and Schmidhuber showed that linear attention is Schmidhuber&#x27;s 1992 fast weight memory, and that its additive write cannot overwrite a stored association. They replaced it by the delta rule of Widrow and Hoff: read what the key currently retrieves, and write only the error,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_12_delta_rule_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_12_delta_rule`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Linear transformers are secretly fast weight programmers (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Peng and colleagues built a language model whose time mixing is a weighted average of past values with a learned per-channel decay w and a bonus u for the current token,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_14_rwkv_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_14_rwkv`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">RWKV: an RNN with a transformer's training (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sun and colleagues gave linear attention an exponential decay \gamma and wrote it three ways that give identical outputs:">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_15_retnet_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_15_retnet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Retentive networks: one layer, three forms (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The delta rule of 2021 was a strictly sequential loop. Yang and colleagues showed that the product of its Householder-like transitions I - \beta_t k_t^\top k_t inside a chunk has a compact WY form, so each chunk can be done with matrix products and only the chunk-to-chunk state is sequential. Gated DeltaNet (Yang, Kautz and Hatamizadeh, 2025) adds a decay \alpha_t that forgets everything a little,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_18_deltanet_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_18_deltanet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Parallelizing the delta rule over sequence length (2024)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Behrouz, Zhong and Mirrokni treat the memory as a model \mathcal M trained while it reads. Each token gives an associative loss \ell_t = \tfrac12\lVert \mathcal M(k_t) - v_t\rVert^2; its gradient is the surprise, accumulated with momentum \eta and applied with a forgetting gate \alpha,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_19_titans_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_19_titans`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Titans: learning to memorize at test time (2024)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lei, Zhang and Poria read the delta rule as one explicit Euler step of the gradient flow \dot S = -k^\top(kS - v) of the associative loss. That flow is linear and rank one, so it can be integrated exactly for a time \beta:">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/linear_memories/images/thumb/sphx_glr_plot_20_efla_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/linear_memories/plot_20_efla`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Exact flow linear attention (2026)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Associative memories
+--------------------
+
+Hopfield's energy-descending network, Schmidhuber's fast weights and the modern
+Hopfield network: storing key-value pairs in a matrix, and how many fit.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="John Hopfield stored P patterns \xi^\mu \in \{\pm 1\}^N in the symmetric weights of a network of binary neurons by the Hebb rule,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/memories/images/thumb/sphx_glr_plot_01_hopfield_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/memories/plot_01_hopfield`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hopfield's associative memory (1982)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jürgen Schmidhuber let a slow network program the weights of a fast one. At each step the slow net emits a key k_t, a value v_t and a query q_t; the fast weight matrix adds their outer product and is read by the query,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/memories/images/thumb/sphx_glr_plot_04_fast_weights_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/memories/plot_04_fast_weights`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fast weights: a matrix written by outer products (1992)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ramsauer and colleagues replaced the quadratic Hopfield energy by a log-sum-exp over the stored patterns X (one per row),">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/memories/images/thumb/sphx_glr_plot_11_modern_hopfield_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/memories/plot_11_modern_hopfield`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hopfield networks is all you need (2020)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Simple recurrent networks
+-------------------------
+
+Elman's network, backpropagation through time, the vanishing gradient and the first
+recurrent language models: what a single tanh state can and cannot learn.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jeffrey Elman fed a network its own previous hidden state as an extra input,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/simple_rnns/images/thumb/sphx_glr_plot_02_elman_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/simple_rnns/plot_02_elman`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Finding structure in time: the simple recurrent network (1990)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Paul Werbos unrolled a recurrent network over its input into a deep feed-forward network with shared weights, and summed the gradients of every copy. For h_t = \tanh(a_t) with a_t = x_t W_x + h_{t-1} W_h + b, the error on the pre-activations flows backward as">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/simple_rnns/images/thumb/sphx_glr_plot_03_bptt_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/simple_rnns/plot_03_bptt`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Backpropagation through time (1990)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bengio, Simard and Frasconi proved a dilemma for any recurrent network. To store a bit robustly against noise, the state must sit in an attractor where the Jacobian \partial h_t / \partial h_{t-1} = \operatorname{diag}(1 - h_t^2)\, W_h^\top contracts; but then the gradient through \ell steps,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/simple_rnns/images/thumb/sphx_glr_plot_05_vanishing_gradients_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/simple_rnns/plot_05_vanishing_gradients`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Learning long-term dependencies is difficult (1994)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Tomáš Mikolov and colleagues trained an Elman network to predict the next word of real text and beat the best smoothed n-gram models of the day in perplexity,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/simple_rnns/images/thumb/sphx_glr_plot_07_rnnlm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/simple_rnns/plot_07_rnnlm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Recurrent neural network language models (2010)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+State space models
+------------------
+
+HiPPO and S4, Mamba's selective scan and Mamba-2's state space duality: linear
+recurrences that are also convolutions or masked attention.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Gu and colleagues asked which linear system \dot c = A c + B f keeps the best polynomial summary of an input&#x27;s entire history. The HiPPO-LegS answer, with A_{nk} = -\sqrt{(2n+1)(2k+1)} below the diagonal and A_{nn} = -(n+1), holds Legendre coefficients of everything seen so far. S4 discretizes such a system,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/state_spaces/images/thumb/sphx_glr_plot_13_s4_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/state_spaces/plot_13_s4`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">HiPPO and S4: structured state spaces (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="S4&#x27;s matrices are the same at every step, so it cannot decide what to remember. Gu and Dao made the step size \Delta_t and the projections B_t, C_t functions of the input,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/state_spaces/images/thumb/sphx_glr_plot_16_mamba_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/state_spaces/plot_16_mamba`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Mamba: selective state spaces (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dao and Gu restricted Mamba&#x27;s state matrix to a scalar times the identity, h_t = a_t h_{t-1} + B_t^\top x_t, y_t = C_t h_t. Unrolled, the whole layer is one masked matrix product,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/state_spaces/images/thumb/sphx_glr_plot_17_mamba2_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/state_spaces/plot_17_mamba2`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Mamba-2: state space duality (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/recurrent/gated_rnns/index.rst
+   /api/gallery/recurrent/linear_memories/index.rst
+   /api/gallery/recurrent/memories/index.rst
+   /api/gallery/recurrent/simple_rnns/index.rst
+   /api/gallery/recurrent/state_spaces/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: recurrent_python.zip </api/gallery/recurrent/recurrent_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: recurrent_jupyter.zip </api/gallery/recurrent/recurrent_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

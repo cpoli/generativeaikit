@@ -1,0 +1,88 @@
+
+
+.. _sphx_glr_api_gallery_tools_memory:
+
+Memory
+------
+
+Models that read from a store instead of their weights: end-to-end memory networks on
+bAbI-style stories, where in a context a transformer finds what it needs, and the
+memory stream of generative agents.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Weston, Chopra and Bordes gave a model an explicit memory of sentences to read from; Sukhbaatar et al. made the read a soft attention so it trains end to end. With memory vectors m_i, output vectors c_i and a question state u^1, each hop k computes">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/memory/images/thumb/sphx_glr_plot_05_memnn_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/memory/plot_05_memnn`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Memory networks (2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Liu et al. moved the one relevant document through a long prompt and found that language models used it best at the start or end of the context and worst in the middle: a U-shaped curve. Here a tiny transformer does associative recall,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/memory/images/thumb/sphx_glr_plot_16_lost_in_the_middle_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/memory/plot_16_lost_in_the_middle`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Lost in the middle (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Park et al. built a town of agents, each an LLM reading from a memory stream of observations. What an agent recalls for a situation is ranked by">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/memory/images/thumb/sphx_glr_plot_17_generative_agents_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/memory/plot_17_generative_agents`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Generative agents (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/tools/memory/plot_05_memnn
+   /api/gallery/tools/memory/plot_16_lost_in_the_middle
+   /api/gallery/tools/memory/plot_17_generative_agents
+

@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Recurrent networks: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/recurrent_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.recurrent hub · History · Examples · Exercises · API reference “Time is clearly important in cognition. It is inextricably bound up with many behaviors (such as language) which expr..." />
+<meta name="description" content="generativeaikit.recurrent hub · History · Examples · Exercises · API reference “Time is clearly important in cognition. It is inextricably bound up with many behaviors (such as language) which expr..." />
+
+    <title>Recurrent networks: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/recurrent_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/recurrent_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Autoencoders: breakthroughs" href="autoencoders_breakthroughs.html" />
+    <link rel="prev" title="Attention and transformers: breakthroughs" href="attention_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Recurrent networks: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="recurrent-networks-breakthroughs">
+<h1>Recurrent networks: breakthroughs<a class="headerlink" href="#recurrent-networks-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/recurrent.html"><span class="doc">generativeaikit.recurrent hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/recurrent/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/recurrent.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/recurrent.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“Time is clearly important in cognition. It is inextricably bound up with many
+behaviors (such as language) which express themselves as temporal sequences.”
+– Jeffrey L. Elman, 1990</p>
+</div></blockquote>
+<p>A recurrent network reads a sequence one token at a time and carries everything it
+has seen in a fixed-size state. That state is a <em>memory</em>: Hopfield’s 1982 network
+stored patterns in a weight matrix, and the fast weights of 1992 wrote key-value
+pairs into a matrix by outer products. Elman and Werbos turned the state into a
+learned representation trained by backpropagation through time, and Bengio,
+Simard and Frasconi proved why it was so hard to train over long gaps. The LSTM’s
+additive cell, the GRU and the encoder-decoder made recurrent networks the standard
+sequence model until the transformer replaced them in 2017.</p>
+<p>The transformer’s cost grows with the square of the sequence length and its cache
+grows without bound. From 2020 the field came back to recurrence with a new
+understanding: causal linear attention <em>is</em> an RNN whose state is the fast-weight
+matrix, and a softmax read of a key-value memory <em>is</em> a modern Hopfield update.
+The delta rule, retention, RWKV, structured and selective state spaces, DeltaNet,
+Titans and exact flow linear attention are all ways of writing to and decaying that
+matrix, and each one has a parallel form for training and a recurrent form for
+inference that give the same numbers.</p>
+<p>This chronology traces those ideas through <a class="reference internal" href="../api/recurrent.html#module-generativeaikit.recurrent" title="generativeaikit.recurrent"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.recurrent</span></code></a>. Each entry gives
+the method and its key equation and links the code and a gallery example that
+reproduces it. The gated networks are trained with <a class="reference internal" href="../api/neural.html#module-generativeaikit.neural" title="generativeaikit.neural"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.neural</span></code></a>. The linear
+memories are plain NumPy, checked form against form, and compared with softmax
+attention on the associative-recall and induction tasks of <a class="reference internal" href="../api/datasets.html#module-generativeaikit.datasets" title="generativeaikit.datasets"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.datasets</span></code></a>.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#hopfield-s-associative-memory" id="id1">1982 – Hopfield’s associative memory</a></p></li>
+<li><p><a class="reference internal" href="#elman-s-simple-recurrent-network" id="id2">1990 – Elman’s simple recurrent network</a></p></li>
+<li><p><a class="reference internal" href="#werbos-s-backpropagation-through-time" id="id3">1990 – Werbos’s backpropagation through time</a></p></li>
+<li><p><a class="reference internal" href="#schmidhuber-s-fast-weight-programmers" id="id4">1992 – Schmidhuber’s fast weight programmers</a></p></li>
+<li><p><a class="reference internal" href="#long-term-dependencies-are-hard-to-learn" id="id5">1994 – Long-term dependencies are hard to learn</a></p></li>
+<li><p><a class="reference internal" href="#long-short-term-memory" id="id6">1997 – Long short-term memory</a></p></li>
+<li><p><a class="reference internal" href="#recurrent-neural-network-language-models" id="id7">2010 – Recurrent neural network language models</a></p></li>
+<li><p><a class="reference internal" href="#the-gru-and-the-encoder-decoder" id="id8">2014 – The GRU and the encoder-decoder</a></p></li>
+<li><p><a class="reference internal" href="#sequence-to-sequence-learning" id="id9">2014 – Sequence to sequence learning</a></p></li>
+<li><p><a class="reference internal" href="#transformers-are-rnns-linear-attention" id="id10">2020 – Transformers are RNNs: linear attention</a></p></li>
+<li><p><a class="reference internal" href="#modern-hopfield-networks-are-attention" id="id11">2020 – Modern Hopfield networks are attention</a></p></li>
+<li><p><a class="reference internal" href="#linear-transformers-are-fast-weight-programmers-the-delta-rule" id="id12">2021 – Linear transformers are fast weight programmers: the delta rule</a></p></li>
+<li><p><a class="reference internal" href="#hippo-and-s4-structured-state-spaces" id="id13">2021 – HiPPO and S4: structured state spaces</a></p></li>
+<li><p><a class="reference internal" href="#rwkv" id="id14">2023 – RWKV</a></p></li>
+<li><p><a class="reference internal" href="#retentive-networks" id="id15">2023 – Retentive networks</a></p></li>
+<li><p><a class="reference internal" href="#mamba-selective-state-spaces" id="id16">2023 – Mamba: selective state spaces</a></p></li>
+<li><p><a class="reference internal" href="#mamba-2-and-state-space-duality" id="id17">2024 – Mamba-2 and state space duality</a></p></li>
+<li><p><a class="reference internal" href="#parallel-and-gated-deltanet" id="id18">2024 – Parallel and gated DeltaNet</a></p></li>
+<li><p><a class="reference internal" href="#titans-learning-to-memorize-at-test-time" id="id19">2024 – Titans: learning to memorize at test time</a></p></li>
+<li><p><a class="reference internal" href="#exact-flow-linear-attention" id="id20">2026 – Exact flow linear attention</a></p></li>
+</ul>
+</nav>
+<section id="hopfield-s-associative-memory">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">1982 – Hopfield’s associative memory</a><a class="headerlink" href="#hopfield-s-associative-memory" title="Link to this heading">#</a></h2>
+<p>John Hopfield showed that a network of binary neurons with symmetric weights has an
+energy that asynchronous updates never raise. Patterns stored by the Hebb rule are
+local minima of that energy, so a corrupted cue rolls downhill to the nearest stored
+pattern. About <span class="math notranslate nohighlight">\(0.138N\)</span> random patterns fit in <span class="math notranslate nohighlight">\(N\)</span> neurons:</p>
+<div class="math notranslate nohighlight">
+\[W = \frac1N \sum_\mu \xi^\mu \xi^{\mu\top} - \frac PN I, \qquad
+s_i \leftarrow \operatorname{sign}\Big(\sum_j W_{ij} s_j\Big), \qquad
+E = -\tfrac12 s^\top W s .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.hopfield.hebbian" title="generativeaikit.recurrent.systems.hopfield.hebbian"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.hopfield.hebbian()</span></code></a>,
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.hopfield.hopfield_recall" title="generativeaikit.recurrent.systems.hopfield.hopfield_recall"><code class="xref py py-func docutils literal notranslate"><span class="pre">hopfield_recall()</span></code></a> and
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.hopfield.capacity_curve" title="generativeaikit.recurrent.systems.hopfield.capacity_curve"><code class="xref py py-func docutils literal notranslate"><span class="pre">capacity_curve()</span></code></a>.</p>
+<p><em>References:</em> J. J. Hopfield, “Neural networks and physical systems with emergent
+collective computational abilities”, <em>PNAS</em> 79(8), 2554–2558 (1982),
+<a class="reference external" href="https://doi.org/10.1073/pnas.79.8.2554">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="John Hopfield stored P patterns \xi^\mu \in \{\pm 1\}^N in the symmetric weights of a network of binary neurons by the Hebb rule,"><img alt="" src="../_images/sphx_glr_plot_01_hopfield_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/memories/plot_01_hopfield.html"><span class="doc">Hopfield’s associative memory (1982)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hopfield's associative memory (1982)</div>
+</div></div></section>
+<section id="elman-s-simple-recurrent-network">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">1990 – Elman’s simple recurrent network</a><a class="headerlink" href="#elman-s-simple-recurrent-network" title="Link to this heading">#</a></h2>
+<p>Jeffrey Elman copied the hidden layer into “context units” that feed back as input
+at the next step, so the network has to discover the structure of time for itself.
+Trained to predict the next letter of a stream of words, its error rises at word
+boundaries and falls inside words:</p>
+<div class="math notranslate nohighlight">
+\[h_t = \tanh(W_x x_t + W_h h_{t-1} + b), \qquad \hat y_t = \operatorname{softmax}(W_y h_t).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.rnn.ElmanCell" title="generativeaikit.recurrent.systems.rnn.ElmanCell"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.rnn.ElmanCell</span></code></a> and
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.rnn.RecurrentNet" title="generativeaikit.recurrent.systems.rnn.RecurrentNet"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecurrentNet</span></code></a>, trained with
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.rnn.sequence_loss" title="generativeaikit.recurrent.systems.rnn.sequence_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">sequence_loss()</span></code></a>.</p>
+<p><em>References:</em> J. L. Elman, “Finding structure in time”, <em>Cognitive Science</em> 14(2),
+179–211 (1990), <a class="reference external" href="https://doi.org/10.1207/s15516709cog1402_1">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Jeffrey Elman fed a network its own previous hidden state as an extra input,"><img alt="" src="../_images/sphx_glr_plot_02_elman_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/simple_rnns/plot_02_elman.html"><span class="doc">Finding structure in time: the simple recurrent network (1990)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Finding structure in time: the simple recurrent network (1990)</div>
+</div></div></section>
+<section id="werbos-s-backpropagation-through-time">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">1990 – Werbos’s backpropagation through time</a><a class="headerlink" href="#werbos-s-backpropagation-through-time" title="Link to this heading">#</a></h2>
+<p>Paul Werbos unrolled the recurrence into a deep feed-forward network with shared
+weights and ran the chain rule backwards through it. The error at step <span class="math notranslate nohighlight">\(t\)</span>
+collects the local loss and the error passed back from step <span class="math notranslate nohighlight">\(t+1\)</span>; truncating
+that backward pass after <span class="math notranslate nohighlight">\(k\)</span> steps trades exactness for memory:</p>
+<div class="math notranslate nohighlight">
+\[g_t = \Big(\frac{\partial L_t}{\partial h_t} + g_{t+1} W_h^\top\Big) \odot (1 - h_t^2),
+\qquad \frac{\partial L}{\partial W_h} = \sum_t h_{t-1}^\top g_t .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.through_time.bptt" title="generativeaikit.recurrent.systems.through_time.bptt"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.through_time.bptt()</span></code></a> writes the
+gradients by hand, with an optional truncation, and
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.through_time.train_bptt" title="generativeaikit.recurrent.systems.through_time.train_bptt"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_bptt()</span></code></a> trains with them.</p>
+<p><em>References:</em> P. J. Werbos, “Backpropagation through time: what it does and how to
+do it”, <em>Proceedings of the IEEE</em> 78(10), 1550–1560 (1990),
+<a class="reference external" href="https://doi.org/10.1109/5.58337">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Paul Werbos unrolled a recurrent network over its input into a deep feed-forward network with shared weights, and summed the gradients of every copy. For h_t = \tanh(a_t) with a_t = x_t W_x + h_{t-1} W_h + b, the error on the pre-activations flows backward as"><img alt="" src="../_images/sphx_glr_plot_03_bptt_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/simple_rnns/plot_03_bptt.html"><span class="doc">Backpropagation through time (1990)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Backpropagation through time (1990)</div>
+</div></div></section>
+<section id="schmidhuber-s-fast-weight-programmers">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">1992 – Schmidhuber’s fast weight programmers</a><a class="headerlink" href="#schmidhuber-s-fast-weight-programmers" title="Link to this heading">#</a></h2>
+<p>Jürgen Schmidhuber let one network program the weights of another: a slow network
+emits a key and a value at every step, and their outer product is added to a fast
+weight matrix that the next queries read. This is causal linear attention with no
+normalization, 28 years early:</p>
+<div class="math notranslate nohighlight">
+\[W_t = W_{t-1} + v_t k_t^\top, \qquad y_t = W_t q_t .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.linear_attention.fast_weights" title="generativeaikit.recurrent.systems.linear_attention.fast_weights"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.linear_attention.fast_weights()</span></code></a>;
+recall against softmax attention by
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.recall.recall_vs_pairs" title="generativeaikit.recurrent.systems.recall.recall_vs_pairs"><code class="xref py py-func docutils literal notranslate"><span class="pre">recall_vs_pairs()</span></code></a>.</p>
+<p><em>References:</em> J. Schmidhuber, “Learning to control fast-weight memories: an
+alternative to dynamic recurrent networks”, <em>Neural Computation</em> 4(1), 131–139
+(1992), <a class="reference external" href="https://doi.org/10.1162/neco.1992.4.1.131">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Jürgen Schmidhuber let a slow network program the weights of a fast one. At each step the slow net emits a key k_t, a value v_t and a query q_t; the fast weight matrix adds their outer product and is read by the query,"><img alt="" src="../_images/sphx_glr_plot_04_fast_weights_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/memories/plot_04_fast_weights.html"><span class="doc">Fast weights: a matrix written by outer products (1992)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Fast weights: a matrix written by outer products (1992)</div>
+</div></div></section>
+<section id="long-term-dependencies-are-hard-to-learn">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">1994 – Long-term dependencies are hard to learn</a><a class="headerlink" href="#long-term-dependencies-are-hard-to-learn" title="Link to this heading">#</a></h2>
+<p>Bengio, Simard and Frasconi proved that a recurrent network that stores a bit
+robustly must have contracting dynamics, and then the gradient from a distant step
+shrinks exponentially: the Jacobian product is bounded by the norm of <span class="math notranslate nohighlight">\(W_h\)</span>
+raised to the lag. (Hochreiter had found the same in his 1991 thesis.)</p>
+<div class="math notranslate nohighlight">
+\[\Big\lVert \frac{\partial h_T}{\partial h_t} \Big\rVert
+= \Big\lVert \prod_{s=t+1}^{T} \operatorname{diag}(1 - h_s^2) W_h^\top \Big\rVert
+\le \lVert W_h \rVert^{T-t}.\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.gradient_flow.rnn_jacobian_flow" title="generativeaikit.recurrent.systems.gradient_flow.rnn_jacobian_flow"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.gradient_flow.rnn_jacobian_flow()</span></code></a>
+and <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.gradient_flow.state_gradient_flow" title="generativeaikit.recurrent.systems.gradient_flow.state_gradient_flow"><code class="xref py py-func docutils literal notranslate"><span class="pre">state_gradient_flow()</span></code></a>; the latch
+task is <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.utils.tasks.latch_task" title="generativeaikit.recurrent.utils.tasks.latch_task"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.utils.tasks.latch_task()</span></code></a>.</p>
+<p><em>References:</em> Y. Bengio, P. Simard and P. Frasconi, “Learning long-term dependencies
+with gradient descent is difficult”, <em>IEEE Transactions on Neural Networks</em> 5(2),
+157–166 (1994), <a class="reference external" href="https://doi.org/10.1109/72.279181">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Bengio, Simard and Frasconi proved a dilemma for any recurrent network. To store a bit robustly against noise, the state must sit in an attractor where the Jacobian \partial h_t / \partial h_{t-1} = \operatorname{diag}(1 - h_t^2)\, W_h^\top contracts; but then the gradient through \ell steps,"><img alt="" src="../_images/sphx_glr_plot_05_vanishing_gradients_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/simple_rnns/plot_05_vanishing_gradients.html"><span class="doc">Learning long-term dependencies is difficult (1994)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Learning long-term dependencies is difficult (1994)</div>
+</div></div></section>
+<section id="long-short-term-memory">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">1997 – Long short-term memory</a><a class="headerlink" href="#long-short-term-memory" title="Link to this heading">#</a></h2>
+<p>Hochreiter and Schmidhuber gave the unit a cell that changes only additively, behind
+multiplicative gates. When the forget gate is near one the error flows back through
+the cell unchanged, the “constant error carousel”, and the network bridges gaps of
+hundreds of steps:</p>
+<div class="math notranslate nohighlight">
+\[c_t = f_t \odot c_{t-1} + i_t \odot g_t, \qquad h_t = o_t \odot \tanh(c_t).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.rnn.RecurrentNet" title="generativeaikit.recurrent.systems.rnn.RecurrentNet"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.rnn.RecurrentNet</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">kind=&quot;lstm&quot;</span></code>, built on the LSTM cell of <a class="reference internal" href="../api/neural.html#module-generativeaikit.neural" title="generativeaikit.neural"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.neural</span></code></a>. The example opens
+the carousel with a forget-gate bias of 5 and solves a 50-step latch that the Elman
+network and the default LSTM cannot.</p>
+<p><em>References:</em> S. Hochreiter and J. Schmidhuber, “Long short-term memory”, <em>Neural
+Computation</em> 9(8), 1735–1780 (1997),
+<a class="reference external" href="https://doi.org/10.1162/neco.1997.9.8.1735">DOI</a>; F. A. Gers, J. Schmidhuber and
+F. Cummins, “Learning to forget: continual prediction with LSTM”, <em>Neural
+Computation</em> 12(10), 2451–2471 (2000),
+<a class="reference external" href="https://doi.org/10.1162/089976600300015015">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hochreiter and Schmidhuber gave the recurrent unit a cell c_t that is changed only additively, through multiplicative gates:"><img alt="" src="../_images/sphx_glr_plot_06_lstm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/gated_rnns/plot_06_lstm.html"><span class="doc">Long short-term memory (1997)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Long short-term memory (1997)</div>
+</div></div></section>
+<section id="recurrent-neural-network-language-models">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2010 – Recurrent neural network language models</a><a class="headerlink" href="#recurrent-neural-network-language-models" title="Link to this heading">#</a></h2>
+<p>Mikolov and colleagues trained an Elman network as a language model and cut the
+perplexity of the best n-gram models on speech-recognition text by about half when
+combined with them. The hidden state carries an unbounded history in place of the
+n-gram’s last <span class="math notranslate nohighlight">\(n - 1\)</span> words:</p>
+<div class="math notranslate nohighlight">
+\[P(w_{t+1} \mid w_{\le t}) = \operatorname{softmax}(W_y h_t), \qquad
+\mathrm{PPL} = \exp\Big(-\frac1T \sum_t \log P(w_{t+1} \mid w_{\le t})\Big).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.rnn.RecurrentNet" title="generativeaikit.recurrent.systems.rnn.RecurrentNet"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.rnn.RecurrentNet</span></code></a> with
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.rnn.sequence_loss" title="generativeaikit.recurrent.systems.rnn.sequence_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">sequence_loss()</span></code></a>; the example compares it with a
+bigram model on character-level Shakespeare.</p>
+<p><em>References:</em> T. Mikolov, M. Karafiát, L. Burget, J. Černocký and S. Khudanpur,
+“Recurrent neural network based language model”, <em>Interspeech 2010</em>, 1045–1048,
+<a class="reference external" href="https://doi.org/10.21437/Interspeech.2010-343">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Tomáš Mikolov and colleagues trained an Elman network to predict the next word of real text and beat the best smoothed n-gram models of the day in perplexity,"><img alt="" src="../_images/sphx_glr_plot_07_rnnlm_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/simple_rnns/plot_07_rnnlm.html"><span class="doc">Recurrent neural network language models (2010)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Recurrent neural network language models (2010)</div>
+</div></div></section>
+<section id="the-gru-and-the-encoder-decoder">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2014 – The GRU and the encoder-decoder</a><a class="headerlink" href="#the-gru-and-the-encoder-decoder" title="Link to this heading">#</a></h2>
+<p>Cho and colleagues encoded a phrase into a vector with one recurrent network and
+decoded it with another, and for it they designed a simpler gated unit with an
+update gate and a reset gate and no separate cell:</p>
+<div class="math notranslate nohighlight">
+\[\tilde h_t = \tanh\big(W x_t + U (r_t \odot h_{t-1})\big), \qquad
+h_t = z_t \odot h_{t-1} + (1 - z_t) \odot \tilde h_t .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.rnn.Seq2Seq" title="generativeaikit.recurrent.systems.rnn.Seq2Seq"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.rnn.Seq2Seq</span></code></a> with <code class="docutils literal notranslate"><span class="pre">kind=&quot;gru&quot;</span></code>;
+the example reverses sequences and beats an Elman encoder-decoder with more
+parameters.</p>
+<p><em>References:</em> K. Cho, B. van Merriënboer, C. Gulcehre, D. Bahdanau, F. Bougares,
+H. Schwenk and Y. Bengio, “Learning phrase representations using RNN encoder-decoder
+for statistical machine translation”, <em>EMNLP 2014</em>, 1724–1734,
+<a class="reference external" href="https://doi.org/10.3115/v1/D14-1179">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Cho and colleagues simplified the LSTM to two gates and no separate cell. An update gate z_t interpolates between the old state and a candidate, and a reset gate r_t decides how much of the old state the candidate sees:"><img alt="" src="../_images/sphx_glr_plot_08_gru_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/gated_rnns/plot_08_gru.html"><span class="doc">The gated recurrent unit (2014)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The gated recurrent unit (2014)</div>
+</div></div></section>
+<section id="sequence-to-sequence-learning">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">2014 – Sequence to sequence learning</a><a class="headerlink" href="#sequence-to-sequence-learning" title="Link to this heading">#</a></h2>
+<p>Sutskever, Vinyals and Le scaled the encoder-decoder to deep LSTMs and matched
+phrase-based translation on WMT’14 English to French. Reading the source <em>reversed</em>
+put the first target words next to their source words and raised the BLEU score by
+almost five points:</p>
+<div class="math notranslate nohighlight">
+\[p(y_1, \dots, y_{T'} \mid x_1, \dots, x_T)
+= \prod_{t=1}^{T'} p(y_t \mid v, y_1, \dots, y_{t-1}).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.rnn.Seq2Seq" title="generativeaikit.recurrent.systems.rnn.Seq2Seq"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.rnn.Seq2Seq</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">reverse_source=True</span></code>.</p>
+<p><em>References:</em> I. Sutskever, O. Vinyals and Q. V. Le, “Sequence to sequence learning
+with neural networks”, <em>NeurIPS 2014</em>,
+<a class="reference external" href="https://arxiv.org/abs/1409.3215">arXiv:1409.3215</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Sutskever, Vinyals and Le encoded a source sentence into the final state of one LSTM and decoded the translation from it with another, trained end to end on"><img alt="" src="../_images/sphx_glr_plot_09_seq2seq_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/gated_rnns/plot_09_seq2seq.html"><span class="doc">Sequence to sequence learning (2014)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Sequence to sequence learning (2014)</div>
+</div></div></section>
+<section id="transformers-are-rnns-linear-attention">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">2020 – Transformers are RNNs: linear attention</a><a class="headerlink" href="#transformers-are-rnns-linear-attention" title="Link to this heading">#</a></h2>
+<p>Katharopoulos and colleagues replaced the softmax kernel <span class="math notranslate nohighlight">\(\exp(q^\top k)\)</span> with
+a product of feature maps. The sum over keys then factors, and causal attention
+becomes a recurrence on a <span class="math notranslate nohighlight">\(d_k \times d_v\)</span> state with constant cost per token:</p>
+<div class="math notranslate nohighlight">
+\[S_t = S_{t-1} + \phi(k_t)^\top v_t, \quad z_t = z_{t-1} + \phi(k_t), \quad
+y_t = \frac{\phi(q_t) S_t}{\phi(q_t) z_t^\top}, \qquad \phi(x) = \operatorname{elu}(x) + 1 .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.linear_attention.linear_attention_recurrent" title="generativeaikit.recurrent.systems.linear_attention.linear_attention_recurrent"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.linear_attention.linear_attention_recurrent()</span></code></a>
+and <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.linear_attention.linear_attention_parallel" title="generativeaikit.recurrent.systems.linear_attention.linear_attention_parallel"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_attention_parallel()</span></code></a>,
+tested equal, with <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.linear_attention.softmax_attention" title="generativeaikit.recurrent.systems.linear_attention.softmax_attention"><code class="xref py py-func docutils literal notranslate"><span class="pre">softmax_attention()</span></code></a>
+for comparison.</p>
+<p><em>References:</em> A. Katharopoulos, A. Vyas, N. Pappas and F. Fleuret, “Transformers are
+RNNs: fast autoregressive transformers with linear attention”, <em>ICML 2020</em>,
+<a class="reference external" href="https://arxiv.org/abs/2006.16236">arXiv:2006.16236</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Katharopoulos and colleagues replaced the softmax similarity by a kernel \phi(q)\cdot\phi(k) with \phi = \operatorname{elu} + 1. Causal attention then factors through a running state,"><img alt="" src="../_images/sphx_glr_plot_10_linear_attention_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/linear_memories/plot_10_linear_attention.html"><span class="doc">Transformers are RNNs: linear attention (2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Transformers are RNNs: linear attention (2020)</div>
+</div></div></section>
+<section id="modern-hopfield-networks-are-attention">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2020 – Modern Hopfield networks are attention</a><a class="headerlink" href="#modern-hopfield-networks-are-attention" title="Link to this heading">#</a></h2>
+<p>Ramsauer and colleagues gave the Hopfield network continuous states and a
+log-sum-exp energy. Its update rule is one step of softmax attention with the stored
+patterns as keys and values; it retrieves in one step and stores exponentially many
+patterns:</p>
+<div class="math notranslate nohighlight">
+\[E(\xi) = -\beta^{-1} \log \sum_\mu e^{\beta x_\mu^\top \xi} + \tfrac12 \xi^\top \xi,
+\qquad \xi^{\text{new}} = X^\top \operatorname{softmax}(\beta X \xi).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.hopfield.modern_update" title="generativeaikit.recurrent.systems.hopfield.modern_update"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.hopfield.modern_update()</span></code></a>,
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.hopfield.modern_retrieve" title="generativeaikit.recurrent.systems.hopfield.modern_retrieve"><code class="xref py py-func docutils literal notranslate"><span class="pre">modern_retrieve()</span></code></a> and
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.hopfield.modern_energy" title="generativeaikit.recurrent.systems.hopfield.modern_energy"><code class="xref py py-func docutils literal notranslate"><span class="pre">modern_energy()</span></code></a>.</p>
+<p><em>References:</em> H. Ramsauer, B. Schäfl, J. Lehner, P. Seidl, M. Widrich, T. Adler,
+L. Gruber, M. Holzleitner, M. Pavlović, G. K. Sandve, V. Greiff, D. Kreil, M. Kopp,
+G. Klambauer, J. Brandstetter and S. Hochreiter, “Hopfield networks is all you need”,
+<em>ICLR 2021</em>, <a class="reference external" href="https://arxiv.org/abs/2008.02217">arXiv:2008.02217</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Ramsauer and colleagues replaced the quadratic Hopfield energy by a log-sum-exp over the stored patterns X (one per row),"><img alt="" src="../_images/sphx_glr_plot_11_modern_hopfield_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/memories/plot_11_modern_hopfield.html"><span class="doc">Hopfield networks is all you need (2020)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Hopfield networks is all you need (2020)</div>
+</div></div></section>
+<section id="linear-transformers-are-fast-weight-programmers-the-delta-rule">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2021 – Linear transformers are fast weight programmers: the delta rule</a><a class="headerlink" href="#linear-transformers-are-fast-weight-programmers-the-delta-rule" title="Link to this heading">#</a></h2>
+<p>Schlag, Irie and Schmidhuber showed that linear attention is a fast weight
+programmer, and that its purely additive writes cannot overwrite an association.
+They replaced the write with the delta rule, which first reads the value stored at
+the key and then writes only the correction:</p>
+<div class="math notranslate nohighlight">
+\[S_t = S_{t-1} + \beta_t\, k_t^\top \big(v_t - k_t S_{t-1}\big).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.delta.delta_rule_recurrent" title="generativeaikit.recurrent.systems.delta.delta_rule_recurrent"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.delta.delta_rule_recurrent()</span></code></a>;
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.recall.memory_read" title="generativeaikit.recurrent.systems.recall.memory_read"><code class="xref py py-func docutils literal notranslate"><span class="pre">memory_read()</span></code></a> compares the additive and delta
+memories.</p>
+<p><em>References:</em> I. Schlag, K. Irie and J. Schmidhuber, “Linear transformers are
+secretly fast weight programmers”, <em>ICML 2021</em>,
+<a class="reference external" href="https://arxiv.org/abs/2102.11174">arXiv:2102.11174</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Schlag, Irie and Schmidhuber showed that linear attention is Schmidhuber&#x27;s 1992 fast weight memory, and that its additive write cannot overwrite a stored association. They replaced it by the delta rule of Widrow and Hoff: read what the key currently retrieves, and write only the error,"><img alt="" src="../_images/sphx_glr_plot_12_delta_rule_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/linear_memories/plot_12_delta_rule.html"><span class="doc">Linear transformers are secretly fast weight programmers (2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Linear transformers are secretly fast weight programmers (2021)</div>
+</div></div></section>
+<section id="hippo-and-s4-structured-state-spaces">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2021 – HiPPO and S4: structured state spaces</a><a class="headerlink" href="#hippo-and-s4-structured-state-spaces" title="Link to this heading">#</a></h2>
+<p>Gu and colleagues derived a state matrix, HiPPO-LegS, whose state holds the
+coefficients of the input’s history in a basis of Legendre polynomials. S4
+discretized the continuous system and computed it either as a recurrence or as one
+long convolution with a kernel that can be precomputed:</p>
+<div class="math notranslate nohighlight">
+\[\dot h = A h + B u, \quad y = C h, \qquad
+\bar K = (C\bar B, C\bar A\bar B, C\bar A^2\bar B, \dots), \quad y = \bar K * u .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.ssm.hippo_legs" title="generativeaikit.recurrent.systems.ssm.hippo_legs"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.ssm.hippo_legs()</span></code></a>,
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.ssm.discretize_bilinear" title="generativeaikit.recurrent.systems.ssm.discretize_bilinear"><code class="xref py py-func docutils literal notranslate"><span class="pre">discretize_bilinear()</span></code></a>,
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.ssm.ssm_recurrent" title="generativeaikit.recurrent.systems.ssm.ssm_recurrent"><code class="xref py py-func docutils literal notranslate"><span class="pre">ssm_recurrent()</span></code></a> and
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.ssm.ssm_convolution" title="generativeaikit.recurrent.systems.ssm.ssm_convolution"><code class="xref py py-func docutils literal notranslate"><span class="pre">ssm_convolution()</span></code></a>, tested equal.</p>
+<p><em>References:</em> A. Gu, T. Dao, S. Ermon, A. Rudra and C. Ré, “HiPPO: recurrent memory
+with optimal polynomial projections”, <em>NeurIPS 2020</em>,
+<a class="reference external" href="https://arxiv.org/abs/2008.07669">arXiv:2008.07669</a>; A. Gu, K. Goel and C. Ré,
+“Efficiently modeling long sequences with structured state spaces”, <em>ICLR 2022</em>,
+<a class="reference external" href="https://arxiv.org/abs/2111.00396">arXiv:2111.00396</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Gu and colleagues asked which linear system \dot c = A c + B f keeps the best polynomial summary of an input&#x27;s entire history. The HiPPO-LegS answer, with A_{nk} = -\sqrt{(2n+1)(2k+1)} below the diagonal and A_{nn} = -(n+1), holds Legendre coefficients of everything seen so far. S4 discretizes such a system,"><img alt="" src="../_images/sphx_glr_plot_13_s4_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/state_spaces/plot_13_s4.html"><span class="doc">HiPPO and S4: structured state spaces (2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">HiPPO and S4: structured state spaces (2021)</div>
+</div></div></section>
+<section id="rwkv">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2023 – RWKV</a><a class="headerlink" href="#rwkv" title="Link to this heading">#</a></h2>
+<p>Peng and colleagues built a large language model from a recurrence that trains like
+a transformer. Its WKV operator is attention with an exponential decay <span class="math notranslate nohighlight">\(w\)</span> per
+channel and a bonus <span class="math notranslate nohighlight">\(u\)</span> for the current token, kept stable by tracking the
+largest exponent:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{wkv}_t = \frac{\sum_{i&lt;t} e^{-(t-1-i)w + k_i} v_i + e^{u + k_t} v_t}
+{\sum_{i&lt;t} e^{-(t-1-i)w + k_i} + e^{u + k_t}} .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.rwkv.wkv_recurrent" title="generativeaikit.recurrent.systems.rwkv.wkv_recurrent"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.rwkv.wkv_recurrent()</span></code></a> and
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.rwkv.wkv_parallel" title="generativeaikit.recurrent.systems.rwkv.wkv_parallel"><code class="xref py py-func docutils literal notranslate"><span class="pre">wkv_parallel()</span></code></a>, tested equal.</p>
+<p><em>References:</em> B. Peng, E. Alcaide, Q. Anthony et al., “RWKV: reinventing RNNs for
+the transformer era”, <em>Findings of EMNLP 2023</em>,
+<a class="reference external" href="https://arxiv.org/abs/2305.13048">arXiv:2305.13048</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Peng and colleagues built a language model whose time mixing is a weighted average of past values with a learned per-channel decay w and a bonus u for the current token,"><img alt="" src="../_images/sphx_glr_plot_14_rwkv_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/linear_memories/plot_14_rwkv.html"><span class="doc">RWKV: an RNN with a transformer’s training (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">RWKV: an RNN with a transformer's training (2023)</div>
+</div></div></section>
+<section id="retentive-networks">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2023 – Retentive networks</a><a class="headerlink" href="#retentive-networks" title="Link to this heading">#</a></h2>
+<p>Sun and colleagues added a fixed decay <span class="math notranslate nohighlight">\(\gamma\)</span> to linear attention and wrote
+the same layer three ways: parallel for training, recurrent for inference, and
+chunkwise, parallel inside chunks and recurrent across them, for long sequences.
+Each head has its own decay, <span class="math notranslate nohighlight">\(\gamma_h = 1 - 2^{-5-h}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[S_n = \gamma S_{n-1} + k_n^\top v_n, \quad o_n = q_n S_n, \qquad
+O = (Q K^\top \odot D) V, \quad D_{nm} = \gamma^{n-m} [n \ge m].\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.retention.retention_recurrent" title="generativeaikit.recurrent.systems.retention.retention_recurrent"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.retention.retention_recurrent()</span></code></a>,
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.retention.retention_parallel" title="generativeaikit.recurrent.systems.retention.retention_parallel"><code class="xref py py-func docutils literal notranslate"><span class="pre">retention_parallel()</span></code></a> and
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.retention.retention_chunkwise" title="generativeaikit.recurrent.systems.retention.retention_chunkwise"><code class="xref py py-func docutils literal notranslate"><span class="pre">retention_chunkwise()</span></code></a>, tested equal.</p>
+<p><em>References:</em> Y. Sun, L. Dong, S. Huang, S. Ma, Y. Xia, J. Xue, J. Wang and F. Wei,
+“Retentive network: a successor to transformer for large language models”,
+<a class="reference external" href="https://arxiv.org/abs/2307.08621">arXiv:2307.08621</a> (2023).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Sun and colleagues gave linear attention an exponential decay \gamma and wrote it three ways that give identical outputs:"><img alt="" src="../_images/sphx_glr_plot_15_retnet_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/linear_memories/plot_15_retnet.html"><span class="doc">Retentive networks: one layer, three forms (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Retentive networks: one layer, three forms (2023)</div>
+</div></div></section>
+<section id="mamba-selective-state-spaces">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2023 – Mamba: selective state spaces</a><a class="headerlink" href="#mamba-selective-state-spaces" title="Link to this heading">#</a></h2>
+<p>Gu and Dao made the step size and the input and output matrices of a diagonal state
+space functions of the current token. The model can then choose to ignore an input
+or to reset its state, which a time-invariant convolution cannot, at the price of a
+scan in place of a convolution:</p>
+<div class="math notranslate nohighlight">
+\[h_t = e^{\Delta_t A} h_{t-1} + \Delta_t B_t x_t, \qquad y_t = C_t h_t,
+\qquad \Delta_t = \operatorname{softplus}(w^\top x_t + b).\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.mamba.selective_scan" title="generativeaikit.recurrent.systems.mamba.selective_scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.mamba.selective_scan()</span></code></a> is a plain
+NumPy loop and <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.mamba.selective_scan_parallel" title="generativeaikit.recurrent.systems.mamba.selective_scan_parallel"><code class="xref py py-func docutils literal notranslate"><span class="pre">selective_scan_parallel()</span></code></a> uses
+the associative <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.mamba.associative_scan" title="generativeaikit.recurrent.systems.mamba.associative_scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">associative_scan()</span></code></a>; they are
+tested equal.</p>
+<p><em>References:</em> A. Gu and T. Dao, “Mamba: linear-time sequence modeling with selective
+state spaces”, <a class="reference external" href="https://arxiv.org/abs/2312.00752">arXiv:2312.00752</a> (2023).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="S4&#x27;s matrices are the same at every step, so it cannot decide what to remember. Gu and Dao made the step size \Delta_t and the projections B_t, C_t functions of the input,"><img alt="" src="../_images/sphx_glr_plot_16_mamba_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/state_spaces/plot_16_mamba.html"><span class="doc">Mamba: selective state spaces (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Mamba: selective state spaces (2023)</div>
+</div></div></section>
+<section id="mamba-2-and-state-space-duality">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2024 – Mamba-2 and state space duality</a><a class="headerlink" href="#mamba-2-and-state-space-duality" title="Link to this heading">#</a></h2>
+<p>Dao and Gu restricted the state matrix to a scalar per step and showed that the
+selective state space is then exactly a masked attention, with a mask of cumulative
+decays. The quadratic form, the recurrence and a chunked algorithm between them are
+the same layer; with a constant decay it is retention:</p>
+<div class="math notranslate nohighlight">
+\[h_t = a_t h_{t-1} + B_t^\top x_t, \quad y_t = C_t h_t, \qquad
+Y = (L \odot C B^\top) X, \quad L_{ts} = a_{s+1} \cdots a_t .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.ssd.ssd_recurrent" title="generativeaikit.recurrent.systems.ssd.ssd_recurrent"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.ssd.ssd_recurrent()</span></code></a>,
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.ssd.ssd_quadratic" title="generativeaikit.recurrent.systems.ssd.ssd_quadratic"><code class="xref py py-func docutils literal notranslate"><span class="pre">ssd_quadratic()</span></code></a> and
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.ssd.ssd_chunked" title="generativeaikit.recurrent.systems.ssd.ssd_chunked"><code class="xref py py-func docutils literal notranslate"><span class="pre">ssd_chunked()</span></code></a>, tested equal, with the mask from
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.ssd.segsum_mask" title="generativeaikit.recurrent.systems.ssd.segsum_mask"><code class="xref py py-func docutils literal notranslate"><span class="pre">segsum_mask()</span></code></a>.</p>
+<p><em>References:</em> T. Dao and A. Gu, “Transformers are SSMs: generalized models and
+efficient algorithms through structured state space duality”, <em>ICML 2024</em>,
+<a class="reference external" href="https://arxiv.org/abs/2405.21060">arXiv:2405.21060</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Dao and Gu restricted Mamba&#x27;s state matrix to a scalar times the identity, h_t = a_t h_{t-1} + B_t^\top x_t, y_t = C_t h_t. Unrolled, the whole layer is one masked matrix product,"><img alt="" src="../_images/sphx_glr_plot_17_mamba2_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/state_spaces/plot_17_mamba2.html"><span class="doc">Mamba-2: state space duality (2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Mamba-2: state space duality (2024)</div>
+</div></div></section>
+<section id="parallel-and-gated-deltanet">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2024 – Parallel and gated DeltaNet</a><a class="headerlink" href="#parallel-and-gated-deltanet" title="Link to this heading">#</a></h2>
+<p>The delta rule’s state depends on itself through <span class="math notranslate nohighlight">\(k_t S_{t-1}\)</span>, so it looked
+inherently sequential. Yang and colleagues wrote a chunk of delta updates as a
+product of Householder-like matrices and used the WY representation to compute it
+with matrix products. Gated DeltaNet then added Mamba-2’s decay so the memory can
+also forget:</p>
+<div class="math notranslate nohighlight">
+\[S_t = \alpha_t \big(I - \beta_t k_t^\top k_t\big) S_{t-1} + \beta_t k_t^\top v_t .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.delta.delta_rule_chunked" title="generativeaikit.recurrent.systems.delta.delta_rule_chunked"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.delta.delta_rule_chunked()</span></code></a> and
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.delta.gated_delta_chunked" title="generativeaikit.recurrent.systems.delta.gated_delta_chunked"><code class="xref py py-func docutils literal notranslate"><span class="pre">gated_delta_chunked()</span></code></a>, tested equal to
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.delta.delta_rule_recurrent" title="generativeaikit.recurrent.systems.delta.delta_rule_recurrent"><code class="xref py py-func docutils literal notranslate"><span class="pre">delta_rule_recurrent()</span></code></a> and
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.delta.gated_delta_recurrent" title="generativeaikit.recurrent.systems.delta.gated_delta_recurrent"><code class="xref py py-func docutils literal notranslate"><span class="pre">gated_delta_recurrent()</span></code></a>; the example compares
+every memory on <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.recall.induction_vs_length" title="generativeaikit.recurrent.systems.recall.induction_vs_length"><code class="xref py py-func docutils literal notranslate"><span class="pre">induction_vs_length()</span></code></a>.</p>
+<p><em>References:</em> S. Yang, B. Wang, Y. Zhang, Y. Shen and Y. Kim, “Parallelizing linear
+transformers with the delta rule over sequence length”, <em>NeurIPS 2024</em>,
+<a class="reference external" href="https://arxiv.org/abs/2406.06484">arXiv:2406.06484</a>; S. Yang, J. Kautz and
+A. Hatamizadeh, “Gated delta networks: improving Mamba2 with delta rule”, <em>ICLR
+2025</em>, <a class="reference external" href="https://arxiv.org/abs/2412.06464">arXiv:2412.06464</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The delta rule of 2021 was a strictly sequential loop. Yang and colleagues showed that the product of its Householder-like transitions I - \beta_t k_t^\top k_t inside a chunk has a compact WY form, so each chunk can be done with matrix products and only the chunk-to-chunk state is sequential. Gated DeltaNet (Yang, Kautz and Hatamizadeh, 2025) adds a decay \alpha_t that forgets everything a little,"><img alt="" src="../_images/sphx_glr_plot_18_deltanet_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/linear_memories/plot_18_deltanet.html"><span class="doc">Parallelizing the delta rule over sequence length (2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Parallelizing the delta rule over sequence length (2024)</div>
+</div></div></section>
+<section id="titans-learning-to-memorize-at-test-time">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">2024 – Titans: learning to memorize at test time</a><a class="headerlink" href="#titans-learning-to-memorize-at-test-time" title="Link to this heading">#</a></h2>
+<p>Behrouz, Zhong and Mirrokni treated the memory as a model trained by gradient
+descent while it reads. The gradient of the associative loss is the token’s
+“surprise”; it is accumulated with momentum and applied with a forgetting gate, and
+the memory can be a small MLP rather than a matrix:</p>
+<div class="math notranslate nohighlight">
+\[S_t = \eta_t S_{t-1} - \theta_t \nabla \ell(\mathcal M_{t-1}; k_t, v_t), \qquad
+\mathcal M_t = (1 - \alpha_t)\mathcal M_{t-1} + S_t .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.titans.titans_linear" title="generativeaikit.recurrent.systems.titans.titans_linear"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.titans.titans_linear()</span></code></a>, which with
+<span class="math notranslate nohighlight">\(\eta = 0\)</span> and <span class="math notranslate nohighlight">\(\theta = 1\)</span> is the delta rule, and
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.titans.titans_mlp" title="generativeaikit.recurrent.systems.titans.titans_mlp"><code class="xref py py-func docutils literal notranslate"><span class="pre">titans_mlp()</span></code></a>.</p>
+<p><em>References:</em> A. Behrouz, P. Zhong and V. Mirrokni, “Titans: learning to memorize at
+test time”, <em>NeurIPS 2025</em>, <a class="reference external" href="https://arxiv.org/abs/2501.00663">arXiv:2501.00663</a>
+(submitted December 2024).</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Behrouz, Zhong and Mirrokni treat the memory as a model \mathcal M trained while it reads. Each token gives an associative loss \ell_t = \tfrac12\lVert \mathcal M(k_t) - v_t\rVert^2; its gradient is the surprise, accumulated with momentum \eta and applied with a forgetting gate \alpha,"><img alt="" src="../_images/sphx_glr_plot_19_titans_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/linear_memories/plot_19_titans.html"><span class="doc">Titans: learning to memorize at test time (2024)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Titans: learning to memorize at test time (2024)</div>
+</div></div></section>
+<section id="exact-flow-linear-attention">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">2026 – Exact flow linear attention</a><a class="headerlink" href="#exact-flow-linear-attention" title="Link to this heading">#</a></h2>
+<p>Lei, Zhang and Poria read the delta rule as one explicit Euler step of the gradient
+flow of the associative loss. The flow is linear and rank one, so it integrates in
+closed form: the step size <span class="math notranslate nohighlight">\(\beta\)</span> becomes a time, and the update can no
+longer overshoot when keys are large:</p>
+<div class="math notranslate nohighlight">
+\[S_t = S_{t-1} + \frac{1 - e^{-\beta_t \lambda_t}}{\lambda_t}\, k_t^\top
+\big(v_t - k_t S_{t-1}\big), \qquad \lambda_t = \lVert k_t \rVert^2 .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.delta.efla_recurrent" title="generativeaikit.recurrent.systems.delta.efla_recurrent"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.recurrent.systems.delta.efla_recurrent()</span></code></a> and
+<a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.delta.efla_chunked" title="generativeaikit.recurrent.systems.delta.efla_chunked"><code class="xref py py-func docutils literal notranslate"><span class="pre">efla_chunked()</span></code></a>, tested equal, with the step
+from <a class="reference internal" href="../api/recurrent.html#generativeaikit.recurrent.systems.delta.efla_rate" title="generativeaikit.recurrent.systems.delta.efla_rate"><code class="xref py py-func docutils literal notranslate"><span class="pre">efla_rate()</span></code></a>.</p>
+<p><em>References:</em> J. Lei, D. Zhang and S. Poria, “Exact flow linear attention: exact
+solution from continuous-time dynamics”, <em>NeurIPS 2026</em> (spotlight),
+<a class="reference external" href="https://arxiv.org/abs/2512.12602">arXiv:2512.12602</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Lei, Zhang and Poria read the delta rule as one explicit Euler step of the gradient flow \dot S = -k^\top(kS - v) of the associative loss. That flow is linear and rank one, so it can be integrated exactly for a time \beta:"><img alt="" src="../_images/sphx_glr_plot_20_efla_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/recurrent/linear_memories/plot_20_efla.html"><span class="doc">Exact flow linear attention (2026)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Exact flow linear attention (2026)</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="attention_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Attention and transformers: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="autoencoders_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Autoencoders: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hopfield-s-associative-memory">1982 – Hopfield’s associative memory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#elman-s-simple-recurrent-network">1990 – Elman’s simple recurrent network</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#werbos-s-backpropagation-through-time">1990 – Werbos’s backpropagation through time</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#schmidhuber-s-fast-weight-programmers">1992 – Schmidhuber’s fast weight programmers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#long-term-dependencies-are-hard-to-learn">1994 – Long-term dependencies are hard to learn</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#long-short-term-memory">1997 – Long short-term memory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recurrent-neural-network-language-models">2010 – Recurrent neural network language models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-gru-and-the-encoder-decoder">2014 – The GRU and the encoder-decoder</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence-to-sequence-learning">2014 – Sequence to sequence learning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transformers-are-rnns-linear-attention">2020 – Transformers are RNNs: linear attention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modern-hopfield-networks-are-attention">2020 – Modern Hopfield networks are attention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-transformers-are-fast-weight-programmers-the-delta-rule">2021 – Linear transformers are fast weight programmers: the delta rule</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hippo-and-s4-structured-state-spaces">2021 – HiPPO and S4: structured state spaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rwkv">2023 – RWKV</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#retentive-networks">2023 – Retentive networks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mamba-selective-state-spaces">2023 – Mamba: selective state spaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mamba-2-and-state-space-duality">2024 – Mamba-2 and state space duality</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parallel-and-gated-deltanet">2024 – Parallel and gated DeltaNet</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#titans-learning-to-memorize-at-test-time">2024 – Titans: learning to memorize at test time</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exact-flow-linear-attention">2026 – Exact flow linear attention</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/recurrent_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

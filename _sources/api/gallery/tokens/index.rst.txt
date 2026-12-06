@@ -1,0 +1,408 @@
+:orphan:
+
+generativeaikit.tokens
+======================
+
+Gallery examples for :mod:`generativeaikit.tokens`, one per breakthrough on
+:doc:`/history/tokens_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Word embeddings
+---------------
+
+Static word vectors learned from co-occurrence, from counting contexts to
+predicting them, and what their geometry encodes.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Zellig Harris argued that words which occur in the same environments tend to have similar meanings: their distribution is evidence of their meaning. A direct way to act on this is to describe each word by the contexts it occurs in. Count co-occurrences c(w, c) within a small window, then keep only the associations that are stronger than chance, the positive pointwise mutual information">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_01_distributional_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_01_distributional`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The distributional hypothesis (1954)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Scott Deerwester, Susan Dumais and colleagues indexed documents by a term-document matrix X and found that a truncated SVD">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_02_lsa_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_02_lsa`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Latent semantic analysis (1990)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ronan Collobert and Jason Weston trained word vectors as the first layer of one network shared across NLP tasks. The unsupervised part needs no labels: a small network f scores a window of words, and a real window s must beat the same window with its centre word replaced by a random word w, by a margin,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_03_collobert_weston_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_03_collobert_weston`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Collobert and Weston's window ranker (2008)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Tomas Mikolov and colleagues dropped the hidden layer: skip-gram with negative sampling trains two tables, word vectors v_w and context vectors u_c, so that a logistic classifier separates the observed (word, context) pairs from k random ones,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_04_word2vec_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_04_word2vec`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">word2vec (2013)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Mikolov, Yih and Zweig noticed that relations show up as roughly constant offsets between word vectors, so &quot;a is to b as c is to ?&quot; can be answered by vector arithmetic (3CosAdd),">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_05_analogies_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_05_analogies`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Linear regularities and analogies (2013)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jeffrey Pennington, Richard Socher and Christopher Manning argued that ratios of co-occurrence probabilities carry meaning, and fitted vectors directly to the log counts by weighted least squares,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_06_glove_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_06_glove`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">GloVe (2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Tolga Bolukbasi and colleagues showed that word vectors learn the social associations of their corpus: in news embeddings &quot;man is to computer programmer as woman is to homemaker&quot;. They estimate a gender direction g as the top principal component of defining-pair differences (he - she, man - woman, ...), measure the bias of a word as |\cos(w, g)|, and neutralize words that should carry no such component,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_07_debiasing_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_07_debiasing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measuring and removing bias (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Piotr Bojanowski, Edouard Grave, Armand Joulin and Tomas Mikolov represented a word as the sum of vectors for its character n-grams, with &lt; and &gt; marking the word boundary,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/embeddings/images/thumb/sphx_glr_plot_08_fasttext_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/embeddings/plot_08_fasttext`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">fastText subword vectors (2017)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Subword tokenizers and bytes
+----------------------------
+
+From byte pair compression to the tokenizers of modern language models, and
+the byte-level models that try to do without a vocabulary.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Philip Gage proposed byte pair encoding as a small, fast compressor: find the most frequent pair of adjacent bytes, replace every occurrence with a byte that does not occur in the data, record the substitution in a table, and repeat until no byte is free or no pair repeats. Decompression undoes the table in reverse order. Two decades later the same greedy loop, run on characters instead of free bytes, became the subword tokenizer of most language models.">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/subwords/images/thumb/sphx_glr_plot_01_gage_compression_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/subwords/plot_01_gage_compression`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gage's byte pair encoding (1994)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Mike Schuster and Kaisuke Nakajima needed a fixed vocabulary for Japanese and Korean voice search, where words are not separated by spaces and the character set is large. Their WordPiece model grows a vocabulary by merging the pair of units that most increases the likelihood of the training data under a unigram model, which amounts to the score">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/subwords/images/thumb/sphx_glr_plot_02_wordpiece_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/subwords/plot_02_wordpiece`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">WordPiece (2012)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Neural translation systems of 2015 had a fixed word list of about 50k entries; everything else became &lt;unk&gt;. Rico Sennrich, Barry Haddow and Alexandra Birch reused Gage&#x27;s compression loop on characters within words: start from single characters (the last one marked &lt;/w&gt;), repeatedly merge the most frequent adjacent pair">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/subwords/images/thumb/sphx_glr_plot_03_sennrich_bpe_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/subwords/plot_03_sennrich_bpe`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Subword units for open vocabularies (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Taku Kudo replaced BPE&#x27;s greedy merges with a probabilistic model: each piece x has a probability p(x), a segmentation \mathbf{x} = (x_1, \dots, x_m) of a word has probability">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/subwords/images/thumb/sphx_glr_plot_04_unigram_lm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/subwords/plot_04_unigram_lm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Unigram language model and subword regularization (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Taku Kudo and John Richardson made tokenization language independent by dropping the word splitter. SentencePiece treats the input as a raw stream of characters, turns each space into the visible meta symbol ▁ (U+2581) attached to the following word, and trains BPE or a unigram model on that stream. Decoding is then a lossless string operation,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/subwords/images/thumb/sphx_glr_plot_05_sentencepiece_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/subwords/plot_05_sentencepiece`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SentencePiece (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="GPT-2 needed one tokenizer for all of the web: any script, emoji or binary junk, without &lt;unk&gt;. Alec Radford and colleagues ran BPE over UTF-8 bytes instead of characters. The base vocabulary is the 256 byte values, so">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/subwords/images/thumb/sphx_glr_plot_06_byte_level_bpe_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/subwords/plot_06_byte_level_bpe`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Byte-level BPE (2019)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="BPE is deterministic: a word always gets the same segmentation, so a model never sees how its pieces compose. Ivan Provilkov, Dmitrii Emelianenko and Elena Voita kept the merge table but skipped each applicable merge with probability p at every step of encoding,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/subwords/images/thumb/sphx_glr_plot_07_bpe_dropout_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/subwords/plot_07_bpe_dropout`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">BPE-dropout (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Linting Xue and colleagues asked whether a tokenizer is needed at all. ByT5 feeds raw UTF-8 bytes to a standard Transformer, with a vocabulary of 256 bytes plus three specials. The price is length: a sequence is L_{\text{bytes}} long instead of">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/subwords/images/thumb/sphx_glr_plot_08_byt5_bytes_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/subwords/plot_08_byt5_bytes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ByT5: token-free byte models (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In 2023 users found that GPT-2/3 tokens such as &quot; SolidGoldMagikarp&quot; made the models misbehave. The tokenizer had been trained on data containing a Reddit username many times, but the model&#x27;s training data did not contain it, so its embedding row never received a data gradient. Sander Land and Max Bartolo (2024) turned this into a detection method: an unused row is shaped only by weight decay and by the shared softmax gradient, so after removing the mean \bar{u} of the unembedding rows, unused tokens point the same way. Score each token by">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/subwords/images/thumb/sphx_glr_plot_09_glitch_tokens_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/subwords/plot_09_glitch_tokens`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Glitch tokens (2024)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Artidoro Pagnoni and colleagues at Meta kept ByT5&#x27;s bytes but grouped them into variable-length patches decided by a small byte language model. A new patch starts where the next byte is hard to predict, where its entropy">
+
+.. only:: html
+
+  .. image:: /api/gallery/tokens/subwords/images/thumb/sphx_glr_plot_10_blt_patches_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tokens/subwords/plot_10_blt_patches`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Byte Latent Transformer patches (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/tokens/embeddings/index.rst
+   /api/gallery/tokens/subwords/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: tokens_python.zip </api/gallery/tokens/tokens_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: tokens_jupyter.zip </api/gallery/tokens/tokens_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

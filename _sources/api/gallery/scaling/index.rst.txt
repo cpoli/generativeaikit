@@ -1,0 +1,426 @@
+:orphan:
+
+generativeaikit.scaling
+=======================
+
+Gallery examples for :mod:`generativeaikit.scaling`, one per breakthrough on
+:doc:`/history/scaling_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Spending compute
+----------------
+
+IsoFLOP curves and the compute-optimal allocation, its bootstrap uncertainty, repeated
+data, inference-aware sizing and the last-layer compute that reconciles Kaplan with
+Chinchilla, all from one checkpointed sweep.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hoffmann and colleagues at DeepMind trained over 400 models and asked how a compute budget C \approx 6ND should be split between parameters and tokens. Their approach 2 fits a parabola to each isoFLOP slice and reads off its minimum; approach 3 fits one surface to every run,">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/compute/images/thumb/sphx_glr_plot_09_chinchilla_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/compute/plot_09_chinchilla`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Training compute-optimal large language models (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Muennighoff and colleagues asked what happens when the unique text runs out and a model must see the same tokens again. They found that a few epochs are almost as good as fresh data and that the value of further repeats decays exponentially: U unique tokens seen for R = D/U - 1 extra epochs are worth">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/compute/images/thumb/sphx_glr_plot_13_muennighoff_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/compute/plot_13_muennighoff`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaling data-constrained language models (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chinchilla minimises training compute alone. Sardana and Frankle added the cost of serving the model, 2N FLOPs for each of D_{\mathrm{inf}} inference tokens, and asked which (N, D) reaches a target loss \ell most cheaply over its lifetime:">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/compute/images/thumb/sphx_glr_plot_14_sardana_frankle_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/compute/plot_14_sardana_frankle`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Beyond Chinchilla-optimal: accounting for inference (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kaplan et al. found N_{\mathrm{opt}} \propto C^{0.73}; Chinchilla found C^{0.5}. Porian and colleagues reproduced both and traced most of the gap to three choices in Kaplan&#x27;s setup, the first being the compute count itself: Kaplan&#x27;s N leaves out the output projection, whose d_{\mathrm{model}} \cdot V parameters are a large share of a small model,">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/compute/images/thumb/sphx_glr_plot_15_porian_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/compute/plot_15_porian`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Resolving discrepancies in compute-optimal scaling (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Power laws of language models
+-----------------------------
+
+Loss against data, parameters, modality and fine-tuning data, fitted to loss tables of
+tiny Shakespeare, pixel and arithmetic models that ship as checkpoints.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hestness and colleagues at Baidu trained models on growing slices of their data for translation, language modelling, image classification and speech, tuning the model size at every slice, and found the same three regions each time: a small-data region near guessing, a power-law region">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/laws/images/thumb/sphx_glr_plot_03_hestness_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/laws/plot_03_hestness`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Deep learning scaling is predictable, empirically (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kaplan and colleagues at OpenAI trained Transformers from 768 to 1.5 billion non-embedding parameters on up to 23 billion tokens and found that one formula covers both the model-limited and the data-limited regime,">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/laws/images/thumb/sphx_glr_plot_05_kaplan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/laws/plot_05_kaplan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaling laws for neural language models (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Henighan and colleagues at OpenAI asked whether Kaplan&#x27;s power laws were a fact about English or about autoregressive models. They trained the same Transformers on images, video, multimodal pairs and mathematics and found, for every modality,">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/laws/images/thumb/sphx_glr_plot_07_henighan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/laws/plot_07_henighan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaling laws for autoregressive generative modeling (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hernandez and colleagues pretrained Transformers on English text, fine-tuned them on Python code, and asked how many code tokens the pretraining was worth. If a model fine-tuned on D_F tokens reaches the loss that training from scratch reaches with D_E tokens, the effective data transferred is D_T = D_E - D_F, and across sizes and data they found">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/laws/images/thumb/sphx_glr_plot_08_hernandez_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/laws/plot_08_hernandez`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaling laws for transfer (2021)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Phenomena of scale
+------------------
+
+Grokking under weight decay, emergent abilities and the metric that makes them sharp,
+and test-time compute traded against model size.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Power, Burda, Edwards, Babuschkin and Misra trained small Transformers on tables of a binary operation, a \circ b \bmod p, with only part of the table for training. The networks memorized the training half quickly and then, long after, the validation accuracy jumped from chance to perfect. Weight decay was the strongest lever: without it the jump often never came. The curve is a scaling phenomenon in steps:">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/phenomena/images/thumb/sphx_glr_plot_10_grokking_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/phenomena/plot_10_grokking`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Grokking: generalization beyond overfitting on small algorithmic datasets (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Wei and colleagues collected tasks, from multi-digit arithmetic to word unscrambling, on which models of every size scored at chance until, at some scale, accuracy jumped. They called an ability emergent if it is">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/phenomena/images/thumb/sphx_glr_plot_11_wei_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/phenomena/plot_11_wei`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Emergent abilities of large language models (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Schaeffer, Miranda and Koyejo argued that many emergent abilities come from the metric, not the model. If a model gets each of L answer tokens right with probability p(N) that improves smoothly with size, exact match behaves like">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/phenomena/images/thumb/sphx_glr_plot_12_schaeffer_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/phenomena/plot_12_schaeffer`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Are emergent abilities of large language models a mirage? (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Snell, Lee, Xu and Kumar asked when it pays to spend compute at inference, sampling many answers and choosing among them, rather than training a larger model. With k samples of a model with N parameters, answering costs about">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/phenomena/images/thumb/sphx_glr_plot_16_snell_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/phenomena/plot_16_snell`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaling LLM test-time compute optimally can be more effective than scaling parameters (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Learning curves in theory
+-------------------------
+
+Before language models: the statistical mechanics of a perceptron, classifier error
+extrapolated from small samples, double descent past the interpolation threshold, and
+the exponent set by the dimension of the data manifold. All run live.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Seung, Sompolinsky and Tishby computed the generalization error of a perceptron that learns a teacher perceptron from P random examples in N dimensions. In the thermodynamic limit the error depends only on the load \alpha = P / N, and for the Hebb rule w = \sum_\mu y_\mu x_\mu it has a closed form,">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/theory/images/thumb/sphx_glr_plot_01_seung_sompolinsky_tishby_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/theory/plot_01_seung_sompolinsky_tishby`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Statistical mechanics of learning (1992)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Cortes, Jackel, Solla, Vapnik and Denker wanted to know how good a classifier would be with far more data, without collecting it. Their observation: the training error rises towards the large-data error a while the test error falls towards it, both as power laws,">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/theory/images/thumb/sphx_glr_plot_02_cortes_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/theory/plot_02_cortes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Learning curves: asymptotic values and rate of convergence (1993)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Belkin, Hsu, Ma and Mandal reconciled the textbook U-shaped bias-variance curve with the practice of training ever-larger networks. Past the interpolation threshold, where the model first fits the training data exactly, the test error falls again. For regression on p random features \phi(x) = \mathrm{relu}(Wx)/\sqrt p with the minimum-norm solution">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/theory/images/thumb/sphx_glr_plot_04_double_descent_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/theory/plot_04_double_descent`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Double descent (2019)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sharma and Kaplan asked where the exponents come from. A model with N parameters that carves a d-dimensional data manifold into regions and is accurate to second order inside each one has regions of size s \propto N^{-1/d}, so its squared error scales as s^4:">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/theory/images/thumb/sphx_glr_plot_06_manifold_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/theory/plot_06_manifold`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaling from the dimension of the data manifold (2020)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/scaling/compute/index.rst
+   /api/gallery/scaling/laws/index.rst
+   /api/gallery/scaling/phenomena/index.rst
+   /api/gallery/scaling/theory/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: scaling_python.zip </api/gallery/scaling/scaling_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: scaling_jupyter.zip </api/gallery/scaling/scaling_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

@@ -1,0 +1,68 @@
+
+
+.. _sphx_glr_api_gallery_diffusion_images:
+
+Image diffusion
+---------------
+
+Two architectures on 16x16 shapes, loaded from checkpoints: latent diffusion, which samples in the 4x4x4 code of a small convolutional autoencoder, and the diffusion transformer, a ViT over 2x2 patches that is conditioned by adaptive layer norm.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rombach, Blattmann, Lorenz, Esser and Ommer moved diffusion out of pixel space. An autoencoder, trained once, compresses images to a small latent grid that keeps their perceptual content; the diffusion model runs on the latents, and the decoder renders the result:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/images/images/thumb/sphx_glr_plot_12_ldm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/images/plot_12_ldm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Latent diffusion models (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Peebles and Xie replaced the U-Net with a plain vision transformer. The (latent) image is cut into p \times p patches, each patch becomes a token, and the timestep and class condition every block through adaLN-Zero: a layer norm whose scale and shift, plus a gate on each residual branch, are regressed from the conditioning vector c and initialized so every block starts as the identity,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/images/images/thumb/sphx_glr_plot_16_dit_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/images/plot_16_dit`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Diffusion transformers (2022)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/diffusion/images/plot_12_ldm
+   /api/gallery/diffusion/images/plot_16_dit
+

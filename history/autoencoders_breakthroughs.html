@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Autoencoders: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/autoencoders_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.autoencoders hub · History · Examples · Exercises · API reference “High-dimensional data can be converted to low-dimensional codes by training a multilayer neural network with a sma..." />
+<meta name="description" content="generativeaikit.autoencoders hub · History · Examples · Exercises · API reference “High-dimensional data can be converted to low-dimensional codes by training a multilayer neural network with a sma..." />
+
+    <title>Autoencoders: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/autoencoders_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/autoencoders_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Adversarial networks: breakthroughs" href="adversarial_breakthroughs.html" />
+    <link rel="prev" title="Recurrent networks: breakthroughs" href="recurrent_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency_breakthroughs.html">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Autoencoders: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="autoencoders-breakthroughs">
+<h1>Autoencoders: breakthroughs<a class="headerlink" href="#autoencoders-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/autoencoders.html"><span class="doc">generativeaikit.autoencoders hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/autoencoders/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/autoencoders.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/autoencoders.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“High-dimensional data can be converted to low-dimensional codes by training a
+multilayer neural network with a small central layer to reconstruct
+high-dimensional input vectors.”
+– Hinton and Salakhutdinov, 2006</p>
+</div></blockquote>
+<p>An autoencoder learns a code by trying to reproduce its input through a bottleneck.
+This page follows two lines of work that kept crossing. The first is energy-based: the
+Boltzmann machine of 1985 learned hidden codes as the states of stochastic units, the
+restricted Boltzmann machine made it tractable, and contrastive divergence and the deep
+belief net of 2006 made it practical, with the Helmholtz machine’s wake-sleep rule as
+the first recognition network trained beside a generative one. The second is
+deterministic: a linear autoencoder recovers principal components, a nonlinear one
+bends them, and a denoising one learns the score of the data.</p>
+<p>The two lines meet in the variational autoencoder of 2013, a recognition network and a
+generative network trained on one bound. Its descendants tighten the bound (IWAE),
+diagnose its failure on text (posterior collapse), trade rate against distortion
+(beta-VAE), and replace the Gaussian code by a discrete one (VQ-VAE, VQ-VAE-2) that an
+autoregressive prior can model. The masked autoencoder of 2021 brings the idea to
+transformers as a pretraining task.</p>
+<p>Each entry links the code and a gallery example. The models are tiny: Boltzmann
+machines and RBMs small enough that the partition function is an exact sum, VAEs on
+8x8 seven-segment digits, a sentence VAE on a four-topic synthetic language, all with
+at most a few tens of thousands of parameters and run in seconds. That scale is what
+makes the exact checks possible; it also means some effects of the papers (the
+benefit of depth, a hierarchy of codes, disentanglement) do not appear, and the entries
+say so.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#ackley-hinton-and-sejnowski-s-boltzmann-machine" id="id1">1985 – Ackley, Hinton and Sejnowski’s Boltzmann machine</a></p></li>
+<li><p><a class="reference internal" href="#smolensky-s-harmonium-the-restricted-boltzmann-machine" id="id2">1986 – Smolensky’s harmonium, the restricted Boltzmann machine</a></p></li>
+<li><p><a class="reference internal" href="#bourlard-and-kamp-a-linear-autoencoder-is-pca" id="id3">1988 – Bourlard and Kamp: a linear autoencoder is PCA</a></p></li>
+<li><p><a class="reference internal" href="#kramer-s-nonlinear-pca" id="id4">1991 – Kramer’s nonlinear PCA</a></p></li>
+<li><p><a class="reference internal" href="#hinton-dayan-frey-and-neal-s-wake-sleep-algorithm" id="id5">1995 – Hinton, Dayan, Frey and Neal’s wake-sleep algorithm</a></p></li>
+<li><p><a class="reference internal" href="#hinton-s-contrastive-divergence" id="id6">2002 – Hinton’s contrastive divergence</a></p></li>
+<li><p><a class="reference internal" href="#hinton-osindero-and-teh-s-deep-belief-net" id="id7">2006 – Hinton, Osindero and Teh’s deep belief net</a></p></li>
+<li><p><a class="reference internal" href="#vincent-larochelle-bengio-and-manzagol-s-denoising-autoencoder" id="id8">2008 – Vincent, Larochelle, Bengio and Manzagol’s denoising autoencoder</a></p></li>
+<li><p><a class="reference internal" href="#kingma-and-welling-s-variational-autoencoder" id="id9">2013 – Kingma and Welling’s variational autoencoder</a></p></li>
+<li><p><a class="reference internal" href="#burda-grosse-and-salakhutdinov-s-importance-weighted-autoencoder" id="id10">2015 – Burda, Grosse and Salakhutdinov’s importance-weighted autoencoder</a></p></li>
+<li><p><a class="reference internal" href="#bowman-and-colleagues-posterior-collapse-in-a-sentence-vae" id="id11">2016 – Bowman and colleagues: posterior collapse in a sentence VAE</a></p></li>
+<li><p><a class="reference internal" href="#higgins-and-colleagues-beta-vae" id="id12">2017 – Higgins and colleagues’ beta-VAE</a></p></li>
+<li><p><a class="reference internal" href="#van-den-oord-vinyals-and-kavukcuoglu-s-vq-vae" id="id13">2017 – van den Oord, Vinyals and Kavukcuoglu’s VQ-VAE</a></p></li>
+<li><p><a class="reference internal" href="#razavi-van-den-oord-and-vinyals-s-vq-vae-2" id="id14">2019 – Razavi, van den Oord and Vinyals’s VQ-VAE-2</a></p></li>
+<li><p><a class="reference internal" href="#he-and-colleagues-masked-autoencoder" id="id15">2021 – He and colleagues’ masked autoencoder</a></p></li>
+</ul>
+</nav>
+<section id="ackley-hinton-and-sejnowski-s-boltzmann-machine">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">1985 – Ackley, Hinton and Sejnowski’s Boltzmann machine</a><a class="headerlink" href="#ackley-hinton-and-sejnowski-s-boltzmann-machine" title="Link to this heading">#</a></h2>
+<p>A Boltzmann machine is a network of symmetric, stochastic binary units with energy
+<span class="math notranslate nohighlight">\(E(s) = -\tfrac12 s^\top W s - b^\top s\)</span> and distribution
+<span class="math notranslate nohighlight">\(p(s) \propto e^{-E(s)}\)</span>. Clamping the visible units to data and letting the
+hidden ones settle, then letting all of them run free, gives the learning rule</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial \log p(v)}{\partial W_{ij}}
+= \langle s_i s_j \rangle_{\text{data}} - \langle s_i s_j \rangle_{\text{model}}.\]</div>
+<p>Both terms are local correlations, so the rule needs no backward pass. The paper’s
+showcase was the <em>encoder problem</em>: two groups of visible units joined only through a
+few hidden ones, which must invent a binary code to pass each pattern across.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.boltzmann.boltzmann_machine" title="generativeaikit.autoencoders.systems.boltzmann.boltzmann_machine"><code class="xref py py-func docutils literal notranslate"><span class="pre">boltzmann_machine()</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.boltzmann.train_boltzmann" title="generativeaikit.autoencoders.systems.boltzmann.train_boltzmann"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_boltzmann()</span></code></a> and
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.boltzmann.conditional_marginals" title="generativeaikit.autoencoders.systems.boltzmann.conditional_marginals"><code class="xref py py-func docutils literal notranslate"><span class="pre">conditional_marginals()</span></code></a>, with the 4-2-4
+connectivity of <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.boltzmann.encoder_mask" title="generativeaikit.autoencoders.systems.boltzmann.encoder_mask"><code class="xref py py-func docutils literal notranslate"><span class="pre">encoder_mask()</span></code></a>. With 10
+units both expectations are exact sums over <span class="math notranslate nohighlight">\(2^{10}\)</span> states rather than the
+paper’s simulated annealing, so the log-likelihood can be checked against its optimum
+<span class="math notranslate nohighlight">\(\log \tfrac14\)</span>.</p>
+<p><em>References:</em> D. H. Ackley, G. E. Hinton and T. J. Sejnowski, “A learning algorithm
+for Boltzmann machines”, <em>Cognitive Science</em> 9 (1), 147–169, 1985.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Ackley, Hinton and Sejnowski gave a network of stochastic binary units an energy and a Boltzmann distribution,"><img alt="" src="../_images/sphx_glr_plot_01_boltzmann_encoder_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/energy/plot_01_boltzmann_encoder.html"><span class="doc">The Boltzmann machine learns the 4-2-4 encoder (1985)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The Boltzmann machine learns the 4-2-4 encoder (1985)</div>
+</div></div></section>
+<section id="smolensky-s-harmonium-the-restricted-boltzmann-machine">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">1986 – Smolensky’s harmonium, the restricted Boltzmann machine</a><a class="headerlink" href="#smolensky-s-harmonium-the-restricted-boltzmann-machine" title="Link to this heading">#</a></h2>
+<p>Removing the visible-visible and hidden-hidden links leaves a bipartite graph in which
+the hidden units are independent given the visible ones, and vice versa. Summing the
+hidden units out gives a closed-form free energy:</p>
+<div class="math notranslate nohighlight">
+\[E(v, h) = -v^\top W h - b^\top v - c^\top h, \qquad
+F(v) = -b^\top v - \sum_j \log\big(1 + e^{c_j + v^\top W_{:j}}\big),\]</div>
+<p>with <span class="math notranslate nohighlight">\(p(v) = e^{-F(v)} / Z\)</span>. Gibbs sampling alternates whole layers, and the
+data term of the gradient needs no sampling at all. Smolensky called it the harmonium;
+the name restricted Boltzmann machine came later.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.core.base.RBM" title="generativeaikit.autoencoders.core.base.RBM"><code class="xref py py-class docutils literal notranslate"><span class="pre">RBM</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.rbm.rbm_free_energy" title="generativeaikit.autoencoders.systems.rbm.rbm_free_energy"><code class="xref py py-func docutils literal notranslate"><span class="pre">rbm_free_energy()</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.rbm.rbm_log_partition" title="generativeaikit.autoencoders.systems.rbm.rbm_log_partition"><code class="xref py py-func docutils literal notranslate"><span class="pre">rbm_log_partition()</span></code></a> and
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.rbm.train_rbm" title="generativeaikit.autoencoders.systems.rbm.train_rbm"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_rbm()</span></code></a> with the exact gradient, on the 30
+4x4 bars-and-stripes images. <span class="math notranslate nohighlight">\(Z\)</span> is a sum over the smaller layer, so the
+probabilities of all <span class="math notranslate nohighlight">\(2^{16}\)</span> images are checked to sum to one.</p>
+<p><em>References:</em> P. Smolensky, “Information processing in dynamical systems: foundations
+of harmony theory”, in D. E. Rumelhart and J. L. McClelland (eds.), <em>Parallel
+Distributed Processing</em>, vol. 1, ch. 6, MIT Press, 1986.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Smolensky&#x27;s harmonium removes the links inside each layer, leaving a bipartite graph of visible units v and hidden units h:"><img alt="" src="../_images/sphx_glr_plot_02_harmonium_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/energy/plot_02_harmonium.html"><span class="doc">The harmonium: a restricted Boltzmann machine (1986)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The harmonium: a restricted Boltzmann machine (1986)</div>
+</div></div></section>
+<section id="bourlard-and-kamp-a-linear-autoencoder-is-pca">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">1988 – Bourlard and Kamp: a linear autoencoder is PCA</a><a class="headerlink" href="#bourlard-and-kamp-a-linear-autoencoder-is-pca" title="Link to this heading">#</a></h2>
+<p>A network <span class="math notranslate nohighlight">\(x \mapsto D E x\)</span> with a <span class="math notranslate nohighlight">\(k\)</span>-unit linear bottleneck, trained on
+squared error, can do no better than the best rank-<span class="math notranslate nohighlight">\(k\)</span> approximation of the
+data. By the Eckart–Young theorem that is the projection onto the top <span class="math notranslate nohighlight">\(k\)</span>
+principal components:</p>
+<div class="math notranslate nohighlight">
+\[\min_{D, E} \sum_n \|x_n - D E x_n\|^2 = \sum_{i &gt; k} \sigma_i^2,
+\qquad \operatorname{span}(D) = \operatorname{span}(u_1, \ldots, u_k).\]</div>
+<p>Baldi and Hornik showed in 1989 that every other critical point is a saddle, so
+gradient descent finds this subspace. It finds the subspace, not the components: any
+invertible <span class="math notranslate nohighlight">\(k \times k\)</span> mixing of the code is just as good.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.autoencoder.Autoencoder" title="generativeaikit.autoencoders.systems.autoencoder.Autoencoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">Autoencoder</span></code></a> and
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.autoencoder.train_autoencoder" title="generativeaikit.autoencoders.systems.autoencoder.train_autoencoder"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_autoencoder()</span></code></a>, compared with an
+SVD through the principal angles of <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.utils.linalg.principal_angles" title="generativeaikit.autoencoders.utils.linalg.principal_angles"><code class="xref py py-func docutils literal notranslate"><span class="pre">principal_angles()</span></code></a>.
+The paper also allowed nonlinear hidden units and showed they do not help; here only
+the linear case is trained.</p>
+<p><em>References:</em> H. Bourlard and Y. Kamp, “Auto-association by multilayer perceptrons and
+singular value decomposition”, <em>Biological Cybernetics</em> 59, 291–294, 1988; P. Baldi
+and K. Hornik, “Neural networks and principal component analysis: learning from
+examples without local minima”, <em>Neural Networks</em> 2 (1), 53–58, 1989.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Bourlard and Kamp proved that a linear autoencoder trained on squared error gains nothing from a nonlinear hidden layer and finds exactly the principal subspace of the data. Baldi and Hornik (1989) showed the error surface has no other local minima. By Eckart and Young the best rank-k reconstruction error is"><img alt="" src="../_images/sphx_glr_plot_03_linear_autoencoder_pca_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/deterministic/plot_03_linear_autoencoder_pca.html"><span class="doc">A linear autoencoder learns the principal subspace (1988)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">A linear autoencoder learns the principal subspace (1988)</div>
+</div></div></section>
+<section id="kramer-s-nonlinear-pca">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">1991 – Kramer’s nonlinear PCA</a><a class="headerlink" href="#kramer-s-nonlinear-pca" title="Link to this heading">#</a></h2>
+<p>Since a linear bottleneck can only find a flat subspace, Kramer added nonlinear
+<em>mapping</em> layers on both sides of it. The encoder <span class="math notranslate nohighlight">\(G\)</span> and decoder <span class="math notranslate nohighlight">\(H\)</span> are
+each a hidden layer of sigmoid units, and the bottleneck is a curve or surface fitted
+to the data:</p>
+<div class="math notranslate nohighlight">
+\[\min_{G, H} \sum_n \|x_n - H(G(x_n))\|^2, \qquad
+G: \mathbb R^d \to \mathbb R^k, \; H: \mathbb R^k \to \mathbb R^d.\]</div>
+<p>Without the mapping layers a nonlinear bottleneck alone adds nothing; with them, a
+one-unit code can follow a curved one-dimensional manifold.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.autoencoder.Autoencoder" title="generativeaikit.autoencoders.systems.autoencoder.Autoencoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">Autoencoder</span></code></a> with
+sizes <code class="docutils literal notranslate"><span class="pre">(2,</span> <span class="pre">16,</span> <span class="pre">1)</span></code> on points along an arc, against a <code class="docutils literal notranslate"><span class="pre">(2,</span> <span class="pre">1)</span></code> linear model. Kramer
+used process-engineering data and a five-layer network trained with conjugate
+gradients; here one hidden layer of <code class="docutils literal notranslate"><span class="pre">tanh</span></code> units and Adam.</p>
+<p><em>References:</em> M. A. Kramer, “Nonlinear principal component analysis using
+autoassociative neural networks”, <em>AIChE Journal</em> 37 (2), 233–243, 1991.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Kramer put nonlinear layers on both sides of the bottleneck: a mapping layer, a one-unit code, and a demapping layer,"><img alt="" src="../_images/sphx_glr_plot_04_kramer_nonlinear_pca_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/deterministic/plot_04_kramer_nonlinear_pca.html"><span class="doc">Kramer’s nonlinear PCA (1991)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Kramer's nonlinear PCA (1991)</div>
+</div></div></section>
+<section id="hinton-dayan-frey-and-neal-s-wake-sleep-algorithm">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">1995 – Hinton, Dayan, Frey and Neal’s wake-sleep algorithm</a><a class="headerlink" href="#hinton-dayan-frey-and-neal-s-wake-sleep-algorithm" title="Link to this heading">#</a></h2>
+<p>The Helmholtz machine pairs a top-down generative network <span class="math notranslate nohighlight">\(p(v, h)\)</span> with a
+bottom-up recognition network <span class="math notranslate nohighlight">\(q(h \mid v)\)</span>. In the <em>wake</em> phase the recognition
+net infers codes for data and the generative net learns to produce the data from them.
+In the <em>sleep</em> phase the generative net dreams <span class="math notranslate nohighlight">\((h, v)\)</span> pairs and the
+recognition net learns to invert them. Both updates are local delta rules:</p>
+<div class="math notranslate nohighlight">
+\[\text{wake: } \max_\theta\, \mathbb E_{q(h\mid v)} \log p_\theta(v, h), \qquad
+\text{sleep: } \max_\phi\, \mathbb E_{p(h, v)} \log q_\phi(h \mid v).\]</div>
+<p>The wake phase climbs the free-energy bound on <span class="math notranslate nohighlight">\(\log p(v)\)</span>; the sleep phase
+minimizes the KL divergence in the wrong direction, so the pair has no single objective.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.helmholtz.init_helmholtz" title="generativeaikit.autoencoders.systems.helmholtz.init_helmholtz"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_helmholtz()</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.helmholtz.wake_sleep" title="generativeaikit.autoencoders.systems.helmholtz.wake_sleep"><code class="xref py py-func docutils literal notranslate"><span class="pre">wake_sleep()</span></code></a> and
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.helmholtz.helmholtz_log_likelihood" title="generativeaikit.autoencoders.systems.helmholtz.helmholtz_log_likelihood"><code class="xref py py-func docutils literal notranslate"><span class="pre">helmholtz_log_likelihood()</span></code></a> on the 3x3
+bars of the paper. With 7 latent units the exact KL from the data distribution is
+tracked in bits, which the paper reported only for small cases.</p>
+<p><em>References:</em> G. E. Hinton, P. Dayan, B. J. Frey and R. M. Neal, “The wake-sleep
+algorithm for unsupervised neural networks”, <em>Science</em> 268 (5214), 1158–1161, 1995;
+P. Dayan, G. E. Hinton, R. M. Neal and R. S. Zemel, “The Helmholtz machine”, <em>Neural
+Computation</em> 7 (5), 889–904, 1995.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Dayan, Hinton, Neal and Zemel paired a top-down generative net p with a bottom-up recognition net q and trained both with local delta rules. In the wake phase q infers causes of real data and p learns to regenerate them; in the sleep phase p dreams and q learns to invert the dreams:"><img alt="" src="../_images/sphx_glr_plot_05_helmholtz_wake_sleep_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/energy/plot_05_helmholtz_wake_sleep.html"><span class="doc">The Helmholtz machine and wake-sleep (1995)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The Helmholtz machine and wake-sleep (1995)</div>
+</div></div></section>
+<section id="hinton-s-contrastive-divergence">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">2002 – Hinton’s contrastive divergence</a><a class="headerlink" href="#hinton-s-contrastive-divergence" title="Link to this heading">#</a></h2>
+<p>The model term of the RBM gradient needs equilibrium samples, which Gibbs sampling
+reaches slowly. Contrastive divergence starts the chain at the data and stops after
+<span class="math notranslate nohighlight">\(k\)</span> steps:</p>
+<div class="math notranslate nohighlight">
+\[\Delta W \propto \langle v h^\top \rangle_{\text{data}} - \langle v h^\top \rangle_k,
+\qquad
+\mathrm{CD}_k = \mathrm{KL}(p_0 \,\|\, p_\infty) - \mathrm{KL}(p_k \,\|\, p_\infty).\]</div>
+<p>The update is biased and follows no objective exactly, yet CD-1 trains RBMs well.
+Persistent CD (Tieleman, 2008) keeps one set of chains running across updates instead
+of restarting them at the data.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.rbm.rbm_cd_gradient" title="generativeaikit.autoencoders.systems.rbm.rbm_cd_gradient"><code class="xref py py-func docutils literal notranslate"><span class="pre">rbm_cd_gradient()</span></code></a> against
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.rbm.rbm_exact_gradient" title="generativeaikit.autoencoders.systems.rbm.rbm_exact_gradient"><code class="xref py py-func docutils literal notranslate"><span class="pre">rbm_exact_gradient()</span></code></a>, and
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.rbm.train_rbm" title="generativeaikit.autoencoders.systems.rbm.train_rbm"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_rbm()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">method=&quot;exact&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cd&quot;</span></code>
+and <code class="docutils literal notranslate"><span class="pre">&quot;pcd&quot;</span></code>. The bias is measured exactly on a strongly coupled RBM, which the paper
+could only argue for.</p>
+<p><em>References:</em> G. E. Hinton, “Training products of experts by minimizing contrastive
+divergence”, <em>Neural Computation</em> 14 (8), 1771–1800, 2002; T. Tieleman, “Training
+restricted Boltzmann machines using approximations to the likelihood gradient”,
+<em>ICML</em>, 2008.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The model term of the RBM gradient needs samples from the equilibrium distribution, which Gibbs sampling reaches only slowly. Hinton&#x27;s contrastive divergence starts the chain at the data and stops after k steps:"><img alt="" src="../_images/sphx_glr_plot_06_contrastive_divergence_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/energy/plot_06_contrastive_divergence.html"><span class="doc">Contrastive divergence (2002)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Contrastive divergence (2002)</div>
+</div></div></section>
+<section id="hinton-osindero-and-teh-s-deep-belief-net">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2006 – Hinton, Osindero and Teh’s deep belief net</a><a class="headerlink" href="#hinton-osindero-and-teh-s-deep-belief-net" title="Link to this heading">#</a></h2>
+<p>Train an RBM, freeze it, and train a second RBM on the hidden activities of the first.
+Initialized as the transpose of the first, the second RBM leaves the model unchanged;
+any improvement in it raises a variational lower bound on the data log-likelihood:</p>
+<div class="math notranslate nohighlight">
+\[\log p(v) \ge \mathbb E_{q(h \mid v)}\big[\log p(h) + \log p(v \mid h)\big]
++ H\big(q(h \mid v)\big).\]</div>
+<p>Stacking layers this way pretrained the deep autoencoders of Hinton and Salakhutdinov,
+which were then fine-tuned by backpropagation and revived interest in deep networks.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.core.base.DBN" title="generativeaikit.autoencoders.core.base.DBN"><code class="xref py py-class docutils literal notranslate"><span class="pre">DBN</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.dbn.transpose_rbm" title="generativeaikit.autoencoders.systems.dbn.transpose_rbm"><code class="xref py py-func docutils literal notranslate"><span class="pre">transpose_rbm()</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.dbn.greedy_pretrain" title="generativeaikit.autoencoders.systems.dbn.greedy_pretrain"><code class="xref py py-func docutils literal notranslate"><span class="pre">greedy_pretrain()</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.dbn.dbn_variational_bound" title="generativeaikit.autoencoders.systems.dbn.dbn_variational_bound"><code class="xref py py-func docutils literal notranslate"><span class="pre">dbn_variational_bound()</span></code></a> and
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.dbn.dbn_log_likelihood" title="generativeaikit.autoencoders.systems.dbn.dbn_log_likelihood"><code class="xref py py-func docutils literal notranslate"><span class="pre">dbn_log_likelihood()</span></code></a>, two layers on 3x3 bars and
+stripes, small enough that the bound and the exact likelihood are both computed. The
+paper’s MNIST network and up-down fine-tuning are not reproduced.</p>
+<p><em>References:</em> G. E. Hinton, S. Osindero and Y.-W. Teh, “A fast learning algorithm for
+deep belief nets”, <em>Neural Computation</em> 18 (7), 1527–1554, 2006; G. E. Hinton and
+R. R. Salakhutdinov, “Reducing the dimensionality of data with neural networks”,
+<em>Science</em> 313 (5786), 504–507, 2006.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hinton, Osindero and Teh stacked RBMs. Train one RBM on the data, then a second on the hidden activities of the first. The new layer replaces the first RBM&#x27;s prior over h, and the variational bound on the log-likelihood,"><img alt="" src="../_images/sphx_glr_plot_07_deep_belief_net_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/energy/plot_07_deep_belief_net.html"><span class="doc">Deep belief nets and greedy layer-wise training (2006)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Deep belief nets and greedy layer-wise training (2006)</div>
+</div></div></section>
+<section id="vincent-larochelle-bengio-and-manzagol-s-denoising-autoencoder">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2008 – Vincent, Larochelle, Bengio and Manzagol’s denoising autoencoder</a><a class="headerlink" href="#vincent-larochelle-bengio-and-manzagol-s-denoising-autoencoder" title="Link to this heading">#</a></h2>
+<p>An overcomplete autoencoder can copy its input. Corrupting the input and asking for the
+clean version rules that out and forces the code to capture structure. For Gaussian
+noise of scale <span class="math notranslate nohighlight">\(\sigma\)</span>, Vincent showed in 2011 that the optimal denoiser points
+along the score of the smoothed density:</p>
+<div class="math notranslate nohighlight">
+\[r^*(\tilde x) = \tilde x + \sigma^2 \nabla_{\tilde x} \log p_\sigma(\tilde x),
+\qquad p_\sigma = p * \mathcal N(0, \sigma^2 I).\]</div>
+<p>This link between denoising and score matching is the root of score-based diffusion
+models.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.autoencoder.corrupt" title="generativeaikit.autoencoders.systems.autoencoder.corrupt"><code class="xref py py-func docutils literal notranslate"><span class="pre">corrupt()</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.autoencoder.optimal_linear_denoiser" title="generativeaikit.autoencoders.systems.autoencoder.optimal_linear_denoiser"><code class="xref py py-func docutils literal notranslate"><span class="pre">optimal_linear_denoiser()</span></code></a> (the Wiener
+filter a linear denoiser must learn) and
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.autoencoder.denoising_score" title="generativeaikit.autoencoders.systems.autoencoder.denoising_score"><code class="xref py py-func docutils literal notranslate"><span class="pre">denoising_score()</span></code></a>, checked against the
+exact score of a Gaussian mixture. The paper used masking noise on images and stacked
+the layers; here Gaussian noise on 2-d and 3-d points.</p>
+<p><em>References:</em> P. Vincent, H. Larochelle, Y. Bengio and P.-A. Manzagol, “Extracting and
+composing robust features with denoising autoencoders”, <em>ICML</em>, 2008; P. Vincent, “A
+connection between score matching and denoising autoencoders”, <em>Neural Computation</em> 23
+(7), 1661–1674, 2011.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Vincent, Larochelle, Bengio and Manzagol trained autoencoders to rebuild clean inputs from corrupted ones, which forces them to learn structure instead of the identity. For Gaussian noise the best denoiser is the posterior mean, and Tweedie&#x27;s formula ties it to the score of the noise-smoothed density (Vincent 2011):"><img alt="" src="../_images/sphx_glr_plot_08_denoising_autoencoder_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/deterministic/plot_08_denoising_autoencoder.html"><span class="doc">Denoising autoencoders (2008)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Denoising autoencoders (2008)</div>
+</div></div></section>
+<section id="kingma-and-welling-s-variational-autoencoder">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">2013 – Kingma and Welling’s variational autoencoder</a><a class="headerlink" href="#kingma-and-welling-s-variational-autoencoder" title="Link to this heading">#</a></h2>
+<p>A VAE trains an encoder <span class="math notranslate nohighlight">\(q_\phi(z \mid x)\)</span> and a decoder <span class="math notranslate nohighlight">\(p_\theta(x \mid z)\)</span>
+together on the evidence lower bound. Writing the Gaussian sample as
+<span class="math notranslate nohighlight">\(z = \mu + \sigma \odot \epsilon\)</span> with <span class="math notranslate nohighlight">\(\epsilon \sim \mathcal N(0, I)\)</span> (the
+<em>reparameterization trick</em>) moves the randomness out of the way of the gradient:</p>
+<div class="math notranslate nohighlight">
+\[\log p(x) \ge \mathcal L(x)
+= \mathbb E_{\epsilon}\big[\log p_\theta(x \mid \mu + \sigma \odot \epsilon)\big]
+- \mathrm{KL}\big(q_\phi(z \mid x) \,\|\, \mathcal N(0, I)\big).\]</div>
+<p>The gap is <span class="math notranslate nohighlight">\(\mathrm{KL}(q_\phi(z \mid x) \,\|\, p(z \mid x))\)</span>. Rezende, Mohamed
+and Wierstra published the same idea independently a few months later.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vae.VAE" title="generativeaikit.autoencoders.systems.vae.VAE"><code class="xref py py-class docutils literal notranslate"><span class="pre">VAE</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vae.reparameterize" title="generativeaikit.autoencoders.systems.vae.reparameterize"><code class="xref py py-func docutils literal notranslate"><span class="pre">reparameterize()</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vae.elbo" title="generativeaikit.autoencoders.systems.vae.elbo"><code class="xref py py-func docutils literal notranslate"><span class="pre">elbo()</span></code></a> and
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vae.train_vae" title="generativeaikit.autoencoders.systems.vae.train_vae"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_vae()</span></code></a>. The bound is tested against the
+exact log-likelihood of a linear-Gaussian model and of a Bernoulli model with a 1-d
+latent integrated by quadrature; the paper’s MNIST and Frey faces are replaced by
+seven-segment digits.</p>
+<p><em>References:</em> D. P. Kingma and M. Welling, “Auto-encoding variational Bayes”,
+<em>ICLR</em>, 2014, arXiv:1312.6114; D. J. Rezende, S. Mohamed and D. Wierstra, “Stochastic
+backpropagation and approximate inference in deep generative models”, <em>ICML</em>, 2014.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Kingma and Welling (and, independently, Rezende, Mohamed and Wierstra) trained a latent variable model p_\theta(x \mid z) p(z) together with an encoder q_\phi(z \mid x) by maximising the evidence lower bound"><img alt="" src="../_images/sphx_glr_plot_09_variational_autoencoder_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/variational/plot_09_variational_autoencoder.html"><span class="doc">Variational autoencoder (2013)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Variational autoencoder (2013)</div>
+</div></div></section>
+<section id="burda-grosse-and-salakhutdinov-s-importance-weighted-autoencoder">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">2015 – Burda, Grosse and Salakhutdinov’s importance-weighted autoencoder</a><a class="headerlink" href="#burda-grosse-and-salakhutdinov-s-importance-weighted-autoencoder" title="Link to this heading">#</a></h2>
+<p>Averaging <span class="math notranslate nohighlight">\(k\)</span> importance weights inside the logarithm gives a family of bounds
+that tighten monotonically towards the log-likelihood:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal L_k(x) = \mathbb E\Big[\log \frac1k \sum_{i=1}^k
+\frac{p(x, z_i)}{q(z_i \mid x)}\Big],
+\qquad \mathcal L_1 \le \mathcal L_k \le \mathcal L_{k+1} \le \log p(x).\]</div>
+<p>Training on <span class="math notranslate nohighlight">\(\mathcal L_k\)</span> rather than the ELBO lets the encoder spread its mass
+more widely, since a sample that explains the data badly is outvoted rather than
+penalized. The model improves; the ELBO, measured afterwards, often gets worse.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vae.iwae_bound" title="generativeaikit.autoencoders.systems.vae.iwae_bound"><code class="xref py py-func docutils literal notranslate"><span class="pre">iwae_bound()</span></code></a> and
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vae.train_vae" title="generativeaikit.autoencoders.systems.vae.train_vae"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_vae()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">k</span></code>. The monotone bounds are
+checked against an exact log-likelihood; the paper’s two-stochastic-layer models are
+replaced by a one-layer VAE.</p>
+<p><em>References:</em> Y. Burda, R. Grosse and R. Salakhutdinov, “Importance weighted
+autoencoders”, <em>ICLR</em>, 2016, arXiv:1509.00519.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Burda, Grosse and Salakhutdinov tightened the ELBO by averaging k importance weights inside the logarithm:"><img alt="" src="../_images/sphx_glr_plot_10_importance_weighted_autoencoder_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/variational/plot_10_importance_weighted_autoencoder.html"><span class="doc">Importance-weighted autoencoder (2015)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Importance-weighted autoencoder (2015)</div>
+</div></div></section>
+<section id="bowman-and-colleagues-posterior-collapse-in-a-sentence-vae">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2016 – Bowman and colleagues: posterior collapse in a sentence VAE</a><a class="headerlink" href="#bowman-and-colleagues-posterior-collapse-in-a-sentence-vae" title="Link to this heading">#</a></h2>
+<p>With an autoregressive LSTM decoder, a VAE for sentences learns to ignore its code: the
+decoder models the text alone, the KL term falls to zero, and <span class="math notranslate nohighlight">\(q(z \mid x)\)</span>
+becomes the prior. Bowman et al. countered it with <em>KL annealing</em>, a weight
+<span class="math notranslate nohighlight">\(\beta_t\)</span> that ramps from 0 to 1, and <em>word dropout</em>, which weakens the decoder by
+hiding some of its previous words:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal L_t = \mathbb E_q[\log p(x \mid z)]
+- \beta_t\, \mathrm{KL}(q(z \mid x) \,\|\, p(z)), \qquad
+\beta_t = \min(1, t / T).\]</div>
+<p>The KL term at the end of training is the number of nats the code carries about the
+sentence; a collapsed model has close to none.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.text_vae.TextVAE" title="generativeaikit.autoencoders.systems.text_vae.TextVAE"><code class="xref py py-class docutils literal notranslate"><span class="pre">TextVAE</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.text_vae.train_text_vae" title="generativeaikit.autoencoders.systems.text_vae.train_text_vae"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_text_vae()</span></code></a> and
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vae.kl_annealing" title="generativeaikit.autoencoders.systems.vae.kl_annealing"><code class="xref py py-func docutils literal notranslate"><span class="pre">kl_annealing()</span></code></a>, on the four-topic synthetic
+language of <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.utils.data.topic_sentences" title="generativeaikit.autoencoders.utils.data.topic_sentences"><code class="xref py py-func docutils literal notranslate"><span class="pre">topic_sentences()</span></code></a>. The topic gives a
+known <span class="math notranslate nohighlight">\(\log 4\)</span> nats to carry, and whether greedy decoding recovers it measures
+collapse directly. GRU encoder and decoder instead of LSTMs.</p>
+<p><em>References:</em> S. R. Bowman, L. Vilnis, O. Vinyals, A. M. Dai, R. Jozefowicz and S.
+Bengio, “Generating sentences from a continuous space”, <em>CoNLL</em>, 2016,
+arXiv:1511.06349.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Bowman et al. put a VAE around an LSTM language model and found that the KL term went to zero: a strong autoregressive decoder models the sentence without the code, so the cheapest optimum sets q(z \mid x) = p(z). Their two remedies were to anneal the KL weight from 0 to 1 and to drop decoder input words, which forces the decoder to lean on z:"><img alt="" src="../_images/sphx_glr_plot_11_posterior_collapse_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/variational/plot_11_posterior_collapse.html"><span class="doc">Posterior collapse and KL annealing (2016)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Posterior collapse and KL annealing (2016)</div>
+</div></div></section>
+<section id="higgins-and-colleagues-beta-vae">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2017 – Higgins and colleagues’ beta-VAE</a><a class="headerlink" href="#higgins-and-colleagues-beta-vae" title="Link to this heading">#</a></h2>
+<p>Weighting the KL term by <span class="math notranslate nohighlight">\(\beta &gt; 1\)</span> limits how much information the code can
+carry and, Higgins et al. argued, pushes each latent unit to encode one independent
+factor of variation:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal L_\beta = \mathbb E_q[\log p(x \mid z)]
+- \beta\, \mathrm{KL}(q(z \mid x) \,\|\, \mathcal N(0, I)).\]</div>
+<p>Read as rate (the KL) against distortion (the reconstruction), <span class="math notranslate nohighlight">\(\beta\)</span> picks a
+point on a rate-distortion curve. Locatello et al. showed in 2019 that disentanglement
+cannot be identified without inductive biases, and that random seeds matter about as
+much as <span class="math notranslate nohighlight">\(\beta\)</span>.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vae.train_vae" title="generativeaikit.autoencoders.systems.vae.train_vae"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_vae()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">beta</span></code>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vae.active_units" title="generativeaikit.autoencoders.systems.vae.active_units"><code class="xref py py-func docutils literal notranslate"><span class="pre">active_units()</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.beta_vae.latent_traversal" title="generativeaikit.autoencoders.systems.beta_vae.latent_traversal"><code class="xref py py-func docutils literal notranslate"><span class="pre">latent_traversal()</span></code></a> and the paper’s
+classifier metric <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.beta_vae.disentanglement_score" title="generativeaikit.autoencoders.systems.beta_vae.disentanglement_score"><code class="xref py py-func docutils literal notranslate"><span class="pre">disentanglement_score()</span></code></a>
+on synthetic sprites with four known factors. At this scale <span class="math notranslate nohighlight">\(\beta\)</span> shows the
+rate-distortion trade-off cleanly, but its effect on the disentanglement score is
+smaller than the spread across seeds, in line with Locatello et al. rather than the
+original claim.</p>
+<p><em>References:</em> I. Higgins, L. Matthey, A. Pal, C. Burgess, X. Glorot, M. Botvinick, S.
+Mohamed and A. Lerchner, “beta-VAE: learning basic visual concepts with a constrained
+variational framework”, <em>ICLR</em>, 2017; F. Locatello et al., “Challenging common
+assumptions in the unsupervised learning of disentangled representations”, <em>ICML</em>,
+2019.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Higgins et al. weighted the KL term of the ELBO by \beta &gt; 1:"><img alt="" src="../_images/sphx_glr_plot_12_beta_vae_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/variational/plot_12_beta_vae.html"><span class="doc">β-VAE (2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">β-VAE (2017)</div>
+</div></div></section>
+<section id="van-den-oord-vinyals-and-kavukcuoglu-s-vq-vae">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2017 – van den Oord, Vinyals and Kavukcuoglu’s VQ-VAE</a><a class="headerlink" href="#van-den-oord-vinyals-and-kavukcuoglu-s-vq-vae" title="Link to this heading">#</a></h2>
+<p>The VQ-VAE replaces the Gaussian code by the nearest of <span class="math notranslate nohighlight">\(K\)</span> learned codebook
+vectors. The argmin has no gradient, so the decoder’s gradient is copied <em>straight
+through</em> to the encoder, and two extra terms train the codebook and commit the encoder
+to it:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal L = \|x - D(z_e + \mathrm{sg}[z_q - z_e])\|^2
++ \|\mathrm{sg}[z_e] - e_k\|^2 + \beta\, \|z_e - \mathrm{sg}[e_k]\|^2,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathrm{sg}\)</span> stops the gradient. A discrete code avoids posterior collapse
+by construction and gives a sequence of tokens that an autoregressive model can learn.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vq.VectorQuantizer" title="generativeaikit.autoencoders.systems.vq.VectorQuantizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">VectorQuantizer</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vq.straight_through" title="generativeaikit.autoencoders.systems.vq.straight_through"><code class="xref py py-func docutils literal notranslate"><span class="pre">straight_through()</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vq.VQVAE" title="generativeaikit.autoencoders.systems.vq.VQVAE"><code class="xref py py-class docutils literal notranslate"><span class="pre">VQVAE</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vq.train_vqvae" title="generativeaikit.autoencoders.systems.vq.train_vqvae"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_vqvae()</span></code></a> and
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vq.codebook_perplexity" title="generativeaikit.autoencoders.systems.vq.codebook_perplexity"><code class="xref py py-func docutils literal notranslate"><span class="pre">codebook_perplexity()</span></code></a>. An MLP encoder emits four
+code vectors per digit; the paper’s convolutional encoders, PixelCNN prior and audio
+experiments are out of scope.</p>
+<p><em>References:</em> A. van den Oord, O. Vinyals and K. Kavukcuoglu, “Neural discrete
+representation learning”, <em>NeurIPS</em>, 2017, arXiv:1711.00937.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Van den Oord, Vinyals and Kavukcuoglu replaced the Gaussian code of a VAE by the nearest of K learned codebook vectors, z_q = e_k with k = \arg\min_j \|z_e - e_j\|. The argmin has no gradient, so the decoder&#x27;s gradient is copied straight through to the encoder, and two extra terms train the codebook and keep the encoder committed to it:"><img alt="" src="../_images/sphx_glr_plot_13_vq_vae_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/discrete/plot_13_vq_vae.html"><span class="doc">VQ-VAE (2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">VQ-VAE (2017)</div>
+</div></div></section>
+<section id="razavi-van-den-oord-and-vinyals-s-vq-vae-2">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2019 – Razavi, van den Oord and Vinyals’s VQ-VAE-2</a><a class="headerlink" href="#razavi-van-den-oord-and-vinyals-s-vq-vae-2" title="Link to this heading">#</a></h2>
+<p>VQ-VAE-2 quantizes at two scales: a top code for global structure and a bottom code,
+conditioned on it, for detail. Images are generated by sampling codes from learned
+autoregressive priors and decoding them:</p>
+<div class="math notranslate nohighlight">
+\[p(x) \approx \sum_{t, b} p(x \mid b, t)\, p(b \mid t)\, p(t), \qquad
+p(t) = \prod_i p(t_i \mid t_{&lt;i}).\]</div>
+<p>A prior’s negative log-likelihood per code is at least the entropy of the code
+distribution it models, and at most <span class="math notranslate nohighlight">\(\log K\)</span> for a uniform guess.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.vq.HierarchicalVQVAE" title="generativeaikit.autoencoders.systems.vq.HierarchicalVQVAE"><code class="xref py py-class docutils literal notranslate"><span class="pre">HierarchicalVQVAE</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.prior.code_prior" title="generativeaikit.autoencoders.systems.prior.code_prior"><code class="xref py py-func docutils literal notranslate"><span class="pre">code_prior()</span></code></a> (a small
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.gpt.TinyGPT" title="generativeaikit.neural.systems.gpt.TinyGPT"><code class="xref py py-class docutils literal notranslate"><span class="pre">TinyGPT</span></code></a> over the codes),
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.prior.train_code_prior" title="generativeaikit.autoencoders.systems.prior.train_code_prior"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_code_prior()</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.prior.code_log_likelihood" title="generativeaikit.autoencoders.systems.prior.code_log_likelihood"><code class="xref py py-func docutils literal notranslate"><span class="pre">code_log_likelihood()</span></code></a> and
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.prior.sample_codes" title="generativeaikit.autoencoders.systems.prior.sample_codes"><code class="xref py py-func docutils literal notranslate"><span class="pre">sample_codes()</span></code></a>. One prior models the top and
+bottom codes as one sequence, in place of the paper’s PixelCNN priors. At 8x8 the
+hierarchy brings no measurable gain over a flat code; it is shown as a mechanism.</p>
+<p><em>References:</em> A. Razavi, A. van den Oord and O. Vinyals, “Generating diverse
+high-fidelity images with VQ-VAE-2”, <em>NeurIPS</em>, 2019, arXiv:1906.00446.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Razavi, van den Oord and Vinyals stacked two VQ levels: a top code for global structure and bottom codes, conditioned on it, for local detail. The autoencoder is trained first; then an autoregressive prior is fitted to the discrete codes, and new images are decoded from sampled codes:"><img alt="" src="../_images/sphx_glr_plot_14_vq_vae_2_prior_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/discrete/plot_14_vq_vae_2_prior.html"><span class="doc">VQ-VAE-2 and a learned code prior (2019)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">VQ-VAE-2 and a learned code prior (2019)</div>
+</div></div></section>
+<section id="he-and-colleagues-masked-autoencoder">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2021 – He and colleagues’ masked autoencoder</a><a class="headerlink" href="#he-and-colleagues-masked-autoencoder" title="Link to this heading">#</a></h2>
+<p>A masked autoencoder cuts an image into patches, hides a random 75% of them, and
+reconstructs the hidden pixels. The encoder, a vision transformer, sees only the
+visible patches; a light decoder receives their encodings plus a shared mask token at
+every hidden position. The loss counts the hidden patches only:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal L = \frac{1}{|M|\, p^2} \sum_{i \in M} \|\hat x_i - x_i\|^2,
+\qquad |M| = \lfloor r N \rfloor.\]</div>
+<p>Encoding a quarter of the patches makes pretraining about three times cheaper, and the
+high ratio makes the task hard enough that the encoder learns features useful after
+fine-tuning.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.mae.MAE" title="generativeaikit.autoencoders.systems.mae.MAE"><code class="xref py py-class docutils literal notranslate"><span class="pre">MAE</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.mae.patchify" title="generativeaikit.autoencoders.systems.mae.patchify"><code class="xref py py-func docutils literal notranslate"><span class="pre">patchify()</span></code></a>,
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.mae.random_masking" title="generativeaikit.autoencoders.systems.mae.random_masking"><code class="xref py py-func docutils literal notranslate"><span class="pre">random_masking()</span></code></a> and
+<a class="reference internal" href="../api/autoencoders.html#generativeaikit.autoencoders.systems.mae.train_mae" title="generativeaikit.autoencoders.systems.mae.train_mae"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_mae()</span></code></a>, on 8x8 digits cut into 16 patches
+with one-layer encoder and decoder. Fine-tuning and linear probing on ImageNet are not
+reproduced; the example compares models trained at different mask ratios instead.</p>
+<p><em>References:</em> K. He, X. Chen, S. Xie, Y. Li, P. Dollár and R. Girshick, “Masked
+autoencoders are scalable vision learners”, <em>CVPR</em>, 2022, arXiv:2111.06377.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="He, Chen, Xie, Li, Dollár and Girshick cut an image into patches, hid a large random fraction of them, and trained a transformer to reconstruct the hidden pixels. The encoder sees only the visible patches; a small decoder receives their encodings plus a shared mask token at every hidden position. The loss counts the hidden patches only:"><img alt="" src="../_images/sphx_glr_plot_15_masked_autoencoder_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/autoencoders/masked/plot_15_masked_autoencoder.html"><span class="doc">Masked autoencoder (2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Masked autoencoder (2021)</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="recurrent_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Recurrent networks: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="adversarial_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Adversarial networks: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ackley-hinton-and-sejnowski-s-boltzmann-machine">1985 – Ackley, Hinton and Sejnowski’s Boltzmann machine</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#smolensky-s-harmonium-the-restricted-boltzmann-machine">1986 – Smolensky’s harmonium, the restricted Boltzmann machine</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bourlard-and-kamp-a-linear-autoencoder-is-pca">1988 – Bourlard and Kamp: a linear autoencoder is PCA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kramer-s-nonlinear-pca">1991 – Kramer’s nonlinear PCA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hinton-dayan-frey-and-neal-s-wake-sleep-algorithm">1995 – Hinton, Dayan, Frey and Neal’s wake-sleep algorithm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hinton-s-contrastive-divergence">2002 – Hinton’s contrastive divergence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hinton-osindero-and-teh-s-deep-belief-net">2006 – Hinton, Osindero and Teh’s deep belief net</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vincent-larochelle-bengio-and-manzagol-s-denoising-autoencoder">2008 – Vincent, Larochelle, Bengio and Manzagol’s denoising autoencoder</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kingma-and-welling-s-variational-autoencoder">2013 – Kingma and Welling’s variational autoencoder</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#burda-grosse-and-salakhutdinov-s-importance-weighted-autoencoder">2015 – Burda, Grosse and Salakhutdinov’s importance-weighted autoencoder</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bowman-and-colleagues-posterior-collapse-in-a-sentence-vae">2016 – Bowman and colleagues: posterior collapse in a sentence VAE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#higgins-and-colleagues-beta-vae">2017 – Higgins and colleagues’ beta-VAE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#van-den-oord-vinyals-and-kavukcuoglu-s-vq-vae">2017 – van den Oord, Vinyals and Kavukcuoglu’s VQ-VAE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#razavi-van-den-oord-and-vinyals-s-vq-vae-2">2019 – Razavi, van den Oord and Vinyals’s VQ-VAE-2</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#he-and-colleagues-masked-autoencoder">2021 – He and colleagues’ masked autoencoder</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/autoencoders_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

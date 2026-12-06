@@ -1,0 +1,158 @@
+
+
+.. _sphx_glr_api_gallery_adversarial_dynamics:
+
+Training dynamics on 2D mixtures
+--------------------------------
+
+Mode collapse and its fixes, Wasserstein critics, gradient penalties, two time scales, spectral normalization and R1, each trained in seconds on a ring of Gaussians.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Tim Salimans and colleagues proposed two fixes for a generator that collapses onto one mode. Feature matching replaces the generator loss with a match of the discriminator&#x27;s hidden features f, \| \mathbb{E}_x f(x) - \mathbb{E}_z f(G(z)) \|^2. Minibatch discrimination lets the discriminator compare samples within a batch: rows M_i = f(x_i) T \in \mathbb{R}^{B \times C} give features">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/dynamics/images/thumb/sphx_glr_plot_06_minibatch_discrimination_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/dynamics/plot_06_minibatch_discrimination`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Feature matching and minibatch discrimination (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When the discriminator is slow, the generator can put all its mass on the one mode the discriminator currently likes best. The discriminator then learns to reject that mode, and the generator hops to another: the game cycles instead of converging. Luke Metz and colleagues proposed letting the generator look ahead: it minimizes the loss after K simulated discriminator steps,">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/dynamics/images/thumb/sphx_glr_plot_07_unrolled_gan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/dynamics/plot_07_unrolled_gan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Mode collapse and unrolled GANs (2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Martin Arjovsky, Soumith Chintala and Léon Bottou pointed out that the Jensen-Shannon divergence a GAN minimizes is flat when the two distributions have disjoint supports, so the generator gets no useful gradient. The earth mover&#x27;s distance moves smoothly instead. By Kantorovich-Rubinstein duality,">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/dynamics/images/thumb/sphx_glr_plot_08_wgan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/dynamics/plot_08_wgan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Wasserstein GAN (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ishaan Gulrajani and colleagues replaced weight clipping, which pushes the critic&#x27;s weights to \pm c and the critic towards very simple functions, with a soft constraint. The optimal critic has gradient norm 1 almost everywhere on lines between real and generated points, so they penalize deviations there:">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/dynamics/images/thumb/sphx_glr_plot_09_wgan_gp_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/dynamics/plot_09_wgan_gp`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">WGAN with gradient penalty (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Martin Heusel and colleagues proved that a GAN trained by stochastic gradients converges to a local Nash equilibrium if the discriminator learns on a faster time scale than the generator, and recommended separate learning rates (TTUR). The smallest game that shows why is the quadratic">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/dynamics/images/thumb/sphx_glr_plot_10_ttur_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/dynamics/plot_10_ttur`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Two time-scale update rule (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Takeru Miyato and colleagues made a discriminator Lipschitz by dividing every weight matrix by its largest singular value. A leaky-ReLU network f = W_L \circ \phi \circ \dots \circ \phi \circ W_1 then satisfies">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/dynamics/images/thumb/sphx_glr_plot_14_spectral_norm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/dynamics/plot_14_spectral_norm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Spectral normalization (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lars Mescheder, Andreas Geiger and Sebastian Nowozin asked which GAN training methods actually converge, using the smallest possible example. The data is a point mass at 0, the generator a point mass at \theta and the discriminator D(x) = \psi x. With f(t) = -\log(1 + e^{-t}) the game is L(\theta, \psi) = f(\psi \theta) + f(0), and the gradient field at the equilibrium (0, 0) has Jacobian">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/dynamics/images/thumb/sphx_glr_plot_15_r1_dirac_gan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/dynamics/plot_15_r1_dirac_gan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">R1 regularization and the Dirac-GAN (2018)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/adversarial/dynamics/plot_06_minibatch_discrimination
+   /api/gallery/adversarial/dynamics/plot_07_unrolled_gan
+   /api/gallery/adversarial/dynamics/plot_08_wgan
+   /api/gallery/adversarial/dynamics/plot_09_wgan_gp
+   /api/gallery/adversarial/dynamics/plot_10_ttur
+   /api/gallery/adversarial/dynamics/plot_14_spectral_norm
+   /api/gallery/adversarial/dynamics/plot_15_r1_dirac_gan
+

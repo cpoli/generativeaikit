@@ -1,0 +1,106 @@
+
+
+.. _sphx_glr_api_gallery_attention_foundations:
+
+Foundations
+-----------
+
+From an RNN decoder that learns where to look, to scaled dot-product attention with many
+heads: additive and multiplicative alignment, the ``1 / sqrt(d)`` scale and multi-head
+attention.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An RNN encoder-decoder squeezes the whole source into its final state. Bahdanau, Cho and Bengio let the decoder look back instead: at output step i it scores every encoder state h_j with a one-hidden-layer network, takes a softmax, and reads the weighted average">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/foundations/images/thumb/sphx_glr_plot_01_additive_attention_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/foundations/plot_01_additive_attention`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Additive attention (Bahdanau et al., 2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Luong, Pham and Manning simplified Bahdanau&#x27;s scorer. The decoder first updates its state h_t, then scores the encoder states \bar h_s by a product:">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/foundations/images/thumb/sphx_glr_plot_02_multiplicative_attention_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/foundations/plot_02_multiplicative_attention`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multiplicative attention (Luong et al., 2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The transformer scores every query against every key by a dot product and divides by \sqrt{d_k}:">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/foundations/images/thumb/sphx_glr_plot_03_scaled_dot_product_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/foundations/plot_03_scaled_dot_product`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaled dot-product attention (Vaswani et al., 2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="One softmax gives each query one weighted average. Multi-head attention runs h smaller attentions in parallel, each in its own d_k = d/h subspace, and concatenates them:">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/foundations/images/thumb/sphx_glr_plot_04_multi_head_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/foundations/plot_04_multi_head`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multi-head attention (Vaswani et al., 2017)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/attention/foundations/plot_01_additive_attention
+   /api/gallery/attention/foundations/plot_02_multiplicative_attention
+   /api/gallery/attention/foundations/plot_03_scaled_dot_product
+   /api/gallery/attention/foundations/plot_04_multi_head
+

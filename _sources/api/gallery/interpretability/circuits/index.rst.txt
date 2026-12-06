@@ -1,0 +1,124 @@
+
+
+.. _sphx_glr_api_gallery_interpretability_circuits:
+
+Circuits
+--------
+
+Reverse engineering trained transformers: QK and OV circuits, induction heads, activation
+patching of the indirect-object task, causal tracing and fact editing, and the Fourier
+algorithm behind grokking.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An attention-only transformer is a sum of paths. With the attention patterns A^h held fixed, every head is linear in the residual stream, so the logits expand exactly into a direct path, one term per head and one per virtual head through two layers:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/circuits/images/thumb/sphx_glr_plot_10_circuits_framework_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/circuits/plot_10_circuits_framework`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A mathematical framework for transformer circuits (Elhage et al., 2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An induction head completes patterns: having seen ... A B ..., at the next A it attends to the B that followed it last time and copies it. It needs two heads in two layers. A previous-token head writes each token&#x27;s predecessor into its residual stream, and the induction head&#x27;s key reads that (K-composition), so the query A matches the position whose previous token was A:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/circuits/images/thumb/sphx_glr_plot_11_induction_heads_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/circuits/plot_11_induction_heads`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Induction heads (Olsson et al., 2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Where does a model store &quot;the Eiffel Tower is in Paris&quot;? Meng et al. answered with causal tracing. Run the prompt with the subject&#x27;s embeddings drowned in noise, so the answer&#x27;s probability collapses. Then restore one clean activation at a time and see which ones bring it back:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/circuits/images/thumb/sphx_glr_plot_12_causal_tracing_rome_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/circuits/plot_12_causal_tracing_rome`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Locating and editing factual associations (Meng et al., 2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In &quot;when Mary and John went to the store, John gave a drink to&quot;, a model should answer Mary, the indirect object (IO), not John, the repeated subject (S). Wang et al. found the circuit for this in GPT-2 small with activation patching. Run the model on a corrupted prompt, overwrite one activation with its value from the clean run, and see how much of the clean behaviour comes back:">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/circuits/images/thumb/sphx_glr_plot_14_ioi_patching_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/circuits/plot_14_ioi_patching`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Activation patching and the IOI circuit (Wang et al., 2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A small network trained on half of all sums (a + b) \bmod p memorizes the training pairs almost at once, then, long after, under weight decay, generalizes: test accuracy jumps from chance to near 1. Nanda et al. reverse engineered the generalizing solution. The embedding writes each token as waves \cos(w_k a), \sin(w_k a) at a few key frequencies w_k = 2\pi k / p, and the network combines them with trigonometric identities into">
+
+.. only:: html
+
+  .. image:: /api/gallery/interpretability/circuits/images/thumb/sphx_glr_plot_16_grokking_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/interpretability/circuits/plot_16_grokking`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Grokking and Fourier progress measures (Power et al., 2022; Nanda et al., 2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/interpretability/circuits/plot_10_circuits_framework
+   /api/gallery/interpretability/circuits/plot_11_induction_heads
+   /api/gallery/interpretability/circuits/plot_12_causal_tracing_rome
+   /api/gallery/interpretability/circuits/plot_14_ioi_patching
+   /api/gallery/interpretability/circuits/plot_16_grokking
+

@@ -1,0 +1,68 @@
+
+
+.. _sphx_glr_api_gallery_efficiency_adaptation:
+
+Parameter-efficient fine-tuning
+-------------------------------
+
+LoRA adapters and QLoRA's frozen 4-bit NormalFloat base, with a rank sweep against full fine-tuning.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hu et al. froze the pretrained weights and trained only a low-rank update:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/adaptation/images/thumb/sphx_glr_plot_11_lora_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/adaptation/plot_11_lora`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">LoRA (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dettmers et al. stored the frozen base weights of a LoRA model in 4 bits. Pretrained weights are close to normal, so instead of 16 evenly spaced levels NF4 puts one level at each of 16 equal-mass quantiles of \mathcal N(0, 1), rescaled to [-1, 1] and applied blockwise after dividing by the block&#x27;s absmax:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/adaptation/images/thumb/sphx_glr_plot_19_qlora_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/adaptation/plot_19_qlora`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">QLoRA and NormalFloat4 (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/efficiency/adaptation/plot_11_lora
+   /api/gallery/efficiency/adaptation/plot_19_qlora
+

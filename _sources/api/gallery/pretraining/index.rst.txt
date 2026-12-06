@@ -1,0 +1,491 @@
+:orphan:
+
+generativeaikit.pretraining
+===========================
+
+Gallery examples for :mod:`generativeaikit.pretraining`, one per breakthrough on
+:doc:`/history/pretraining_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Training data
+-------------
+
+What the data does to the model: duplicated passages and memorization, and
+learned mixtures of domains.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Web corpora repeat themselves: boilerplate, mirrored pages, licences. Carlini et al. (2021) showed that a language model can be prompted to emit training text verbatim, and Kandpal, Lee et al. found that extraction depends steeply on how many times a sequence was duplicated. Lee et al. (2022) removed every repeated substring of at least 50 tokens (ExactSubstr) and found that the deduplicated models emit memorized text about ten times less often, and train no worse.">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/data/images/thumb/sphx_glr_plot_10_memorization_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/data/plot_10_memorization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Duplicated data and verbatim memorization (Carlini et al.; Lee et al., 2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A pretraining corpus is a mixture of domains (web, books, code, …), and the mixture weights are usually set by hand. Xie et al. learned them with a small proxy model. First train a reference model on the uniform mixture. Then train the proxy with Group DRO: at every step, measure each domain&#x27;s excess loss over the reference and move the weights towards the domains where the proxy lags most,">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/data/images/thumb/sphx_glr_plot_13_doremi_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/data/plot_13_doremi`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Domain reweighting with DoReMi (Xie et al., 2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Pretraining objectives
+----------------------
+
+Each objective is a data collator plus a loss over one shared small
+Transformer, so they can be compared at equal compute.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A left-to-right language model sees only the past. Devlin et al. wanted an encoder that reads both directions at once, which next-token prediction cannot train (each token would see itself). They masked 15% of the tokens and predicted only those:">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/objectives/images/thumb/sphx_glr_plot_07_masked_lm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/objectives/plot_07_masked_lm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Masked language modelling (BERT, 2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Raffel et al. compared pretraining objectives in one text-to-text framework and settled on span corruption: drop about 15% of the tokens in contiguous spans, replace each span with one sentinel, and train the model to output the sentinels followed by what they hide::">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/objectives/images/thumb/sphx_glr_plot_08_span_corruption_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/objectives/plot_08_span_corruption`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Span corruption (T5, 2019)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A masked language model learns from only the 15% of positions it masks. Clark et al. trained a small MLM generator to fill the masks with samples, and a discriminator to say, at every position, whether the token is the original one:">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/objectives/images/thumb/sphx_glr_plot_09_electra_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/objectives/plot_09_electra`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Replaced-token detection (ELECTRA, 2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A left-to-right model cannot fill a gap: it never sees what comes after. Bavarian et al. kept the causal LM and only rearranged the data. Cut a document into prefix, middle and suffix, move the middle to the end, and mark the parts with three new tokens (the PSM order):">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/objectives/images/thumb/sphx_glr_plot_12_fill_in_the_middle_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/objectives/plot_12_fill_in_the_middle`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fill-in-the-middle (Bavarian et al., 2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Next-token prediction asks for one token per position. Gloeckle et al. put n output heads on one shared trunk, head j predicting the token j steps ahead, and trained on the sum of their losses:">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/objectives/images/thumb/sphx_glr_plot_14_multi_token_prediction_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/objectives/plot_14_multi_token_prediction`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multi-token prediction (Gloeckle et al., 2024)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The objectives in this gallery differ only in the collator, the function that turns a window of text into inputs and targets, and in the loss read off the output. Causal LM predicts every next token; masked LM (BERT) the 15% hidden ones; span corruption (T5) the dropped spans behind sentinels; fill-in-the-middle a moved middle; multi-token prediction four tokens ahead; ELECTRA asks which tokens a small generator replaced. Each fits the same template,">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/objectives/images/thumb/sphx_glr_plot_17_objectives_at_equal_compute_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/objectives/plot_17_objectives_at_equal_compute`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Six pretraining objectives at equal compute</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Parametrization and optimizers
+------------------------------
+
+Hyperparameters that transfer across width, and an optimizer that
+orthogonalizes its updates.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Tuning the learning rate of a big model is expensive, and in the standard parametrization (SP) the best rate moves as the model widens, so a rate tuned on a small model does not transfer. Yang et al. rescaled the initialisation and the per-layer Adam learning rates with the width n so that every layer&#x27;s update stays the same size as n grows. For Adam, relative to a base width n_0:">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/optim/images/thumb/sphx_glr_plot_11_mup_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/optim/plot_11_mup`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Maximal-update parametrization (μP, Yang et al., 2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The gradient of a weight matrix is usually close to low rank: a few directions dominate and the rest barely move. Muon takes the momentum M of each hidden weight matrix and replaces it by the nearest semi-orthogonal matrix, so every direction gets the same step:">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/optim/images/thumb/sphx_glr_plot_16_muon_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/optim/plot_16_muon`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Muon: orthogonalized momentum (Jordan et al., 2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Numerical precision
+-------------------
+
+Training in float16: what overflows, what underflows and how loss scaling
+fixes both.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Half-precision floats halve memory and run several times faster on tensor cores, but float16 has a narrow range: nothing below 2^{-24}\approx 6\times10^{-8} (it flushes to zero) and nothing above 65,504 (it overflows to inf). Micikevicius et al. kept a float32 master copy of the weights and multiplied the loss by a scale S before the backward pass, so the gradients land in float16&#x27;s range, then divided by S before the update:">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/precision/images/thumb/sphx_glr_plot_03_mixed_precision_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/precision/plot_03_mixed_precision`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Mixed precision and loss scaling (Micikevicius et al., 2017)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Learning-rate schedules
+-----------------------
+
+Warm restarts, warmup for large batches and warmup-stable-decay, all on the
+same character-level Shakespeare model.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Loshchilov and Hutter annealed the learning rate along half a cosine and then restarted it at the top, with each cycle T_\text{mult} times longer than the last:">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/schedules/images/thumb/sphx_glr_plot_02_sgdr_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/schedules/plot_02_sgdr`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cosine annealing with warm restarts (SGDR, 2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Goyal et al. trained ResNet-50 on ImageNet in one hour by growing the minibatch to 8,192 images. Two rules made it work. The linear scaling rule: multiply the batch by k, multiply the SGD learning rate by k. And gradual warmup: the scaled rate is too large for the first steps, while the weights are changing fast, so ramp up to it linearly,">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/schedules/images/thumb/sphx_glr_plot_04_large_batch_warmup_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/schedules/plot_04_large_batch_warmup`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Linear scaling and warmup for large batches (Goyal et al., 2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A cosine schedule needs the length of the run in advance: stop it early and the learning rate is still high, continue it and there is nothing left to decay. MiniCPM&#x27;s warmup-stable-decay (WSD) schedule warms up, holds the learning rate constant for as long as wanted, and cools down only at the end,">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/schedules/images/thumb/sphx_glr_plot_15_wsd_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/schedules/plot_15_wsd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Warmup-stable-decay schedules (Hu et al., 2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Transfer
+--------
+
+Pretrain on raw text, then reuse the network for a labelled task: fine-tuning,
+linear probes and the recipes that keep the pretrained knowledge.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dai and Le trained a recurrent network as a language model on unlabelled text, then used its weights to start a supervised classifier. The pretrained start beat random initialization on every task they tried, most of all when labels were few. The pretraining loss is ordinary next-token cross-entropy,">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/transfer/images/thumb/sphx_glr_plot_01_pretrain_then_finetune_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/transfer/plot_01_pretrain_then_finetune`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Pretrain, then fine-tune (Dai and Le, 2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Howard and Ruder found that fine-tuning a pretrained language model on a small labelled set often wiped out what pretraining had taught it (catastrophic forgetting). ULMFiT has two fixes. Discriminative fine-tuning gives each layer its own learning rate, smaller towards the input, \eta^{l-1} = \eta^l / 2.6. The slanted triangular schedule rises linearly for the first 10% of steps and then decays linearly,">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/transfer/images/thumb/sphx_glr_plot_05_ulmfit_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/transfer/plot_05_ulmfit`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Discriminative fine-tuning and slanted triangular rates (ULMFiT, 2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Radford et al. pretrained a Transformer decoder as a language model and fine-tuned it with one new linear layer. They also tracked zero-shot heuristics during pretraining: tasks solved with the language model alone, with no labels at all. The heuristics improved steadily with pretraining, evidence that the generative objective was learning what the tasks need.">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/transfer/images/thumb/sphx_glr_plot_06_generative_pretraining_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/transfer/plot_06_generative_pretraining`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Generative pretraining and zero-shot behaviour (GPT, 2018)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/pretraining/data/index.rst
+   /api/gallery/pretraining/objectives/index.rst
+   /api/gallery/pretraining/optim/index.rst
+   /api/gallery/pretraining/precision/index.rst
+   /api/gallery/pretraining/schedules/index.rst
+   /api/gallery/pretraining/transfer/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: pretraining_python.zip </api/gallery/pretraining/pretraining_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: pretraining_jupyter.zip </api/gallery/pretraining/pretraining_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

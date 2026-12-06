@@ -1,0 +1,104 @@
+
+
+.. _sphx_glr_api_gallery_diffusion_score:
+
+Scores and Langevin sampling
+----------------------------
+
+The score of a density is all a diffusion model learns. These examples start from Anderson's reverse-time SDE, fit scores by implicit and denoising score matching, and sample with annealed Langevin dynamics. All of them run on an eight-component Gaussian ring, whose exact score is known in closed form.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Anderson showed that a diffusion dx = f(x, t)\,dt + g(t)\,dw run forwards in time has a reverse-time process that is again a diffusion,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/score/images/thumb/sphx_glr_plot_01_anderson_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/score/plot_01_anderson`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Anderson's reverse-time SDE (1982)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A density known up to its normalizer, p_\theta = \tilde p_\theta / Z(\theta), has a score \nabla \log \tilde p_\theta that does not involve Z. Hyvärinen fitted the score to data by minimizing the Fisher divergence, and integrated by parts to remove the unknown data score:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/score/images/thumb/sphx_glr_plot_02_hyvarinen_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/score/plot_02_hyvarinen`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hyvärinen's score matching (2005)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Vincent connected denoising autoencoders to score matching. Corrupt the data with \tilde x = x + \sigma z and regress the model on the score of the corruption kernel:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/score/images/thumb/sphx_glr_plot_03_vincent_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/score/plot_03_vincent`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Vincent's denoising score matching (2011)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Langevin dynamics turns a score into a sampler:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/score/images/thumb/sphx_glr_plot_05_ncsn_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/score/plot_05_ncsn`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Noise-conditional score networks and annealed Langevin (2019)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/diffusion/score/plot_01_anderson
+   /api/gallery/diffusion/score/plot_02_hyvarinen
+   /api/gallery/diffusion/score/plot_03_vincent
+   /api/gallery/diffusion/score/plot_05_ncsn
+

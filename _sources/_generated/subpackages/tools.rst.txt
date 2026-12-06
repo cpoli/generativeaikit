@@ -1,0 +1,32 @@
+generativeaikit.tools: Tool use and agents
+==========================================
+
+Retrieval, simulated calculators, key-value stores and toy databases, and agent loops acting in a gridworld, all offline.
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: History
+      :link: /history/tools_breakthroughs
+      :link-type: doc
+
+      The breakthroughs behind this subpackage, linked to the implementation.
+
+   .. grid-item-card:: Examples
+      :link: /api/gallery/tools/index
+      :link-type: doc
+
+      The runnable example gallery.
+
+   .. grid-item-card:: Exercises
+      :link: /exercises/tools
+      :link-type: doc
+
+      Exercises with worked solutions.
+
+   .. grid-item-card:: API reference
+      :link: /api/tools
+      :link-type: doc
+
+      Every public class and function.
+

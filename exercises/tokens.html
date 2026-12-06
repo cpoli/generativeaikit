@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Exercises: generativeaikit.tokens" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/exercises/tokens.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.tokens hub · History · Examples · Exercises · API reference Each problem comes from the exercise at the end of a gallery example. Try it in the example’s notebook first, then open t..." />
+<meta name="description" content="generativeaikit.tokens hub · History · Examples · Exercises · API reference Each problem comes from the exercise at the end of a gallery example. Try it in the example’s notebook first, then open t..." />
+
+    <title>Exercises: generativeaikit.tokens &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'exercises/tokens';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/exercises/tokens.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Exercises: generativeaikit.attention" href="attention.html" />
+    <link rel="prev" title="Exercises: generativeaikit.ngrams" href="ngrams.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural.html">Exercises: generativeaikit.neural</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams.html">Exercises: generativeaikit.ngrams</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Exercises: generativeaikit.tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention.html">Exercises: generativeaikit.attention</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent.html">Exercises: generativeaikit.recurrent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders.html">Exercises: generativeaikit.autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial.html">Exercises: generativeaikit.adversarial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows.html">Normalizing flows: exercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion.html">Exercises: generativeaikit.diffusion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal.html">Exercises: generativeaikit.multimodal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining.html">Exercises: generativeaikit.pretraining</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling.html">Exercises: generativeaikit.scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment.html">Exercises: generativeaikit.alignment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding.html">Exercises: generativeaikit.decoding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="efficiency.html">Exercises: generativeaikit.efficiency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning.html">Exercises: generativeaikit.reasoning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools.html">Exercises: generativeaikit.tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability.html">Exercises: generativeaikit.interpretability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">Exercises: generativeaikit.evaluation</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Exercises</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Exercises: generativeaikit.tokens</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="exercises-generativeaikit-tokens">
+<h1>Exercises: generativeaikit.tokens<a class="headerlink" href="#exercises-generativeaikit-tokens" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/tokens.html"><span class="doc">generativeaikit.tokens hub</span></a> · <a class="reference internal" href="../history/tokens_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/tokens/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="#"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/tokens.html"><span class="doc">API reference</span></a></p>
+</div>
+<p>Each problem comes from the exercise at the end of a gallery example. Try it
+in the example’s notebook first, then open the solution. Every solution is
+run by the documentation build, so its code is known to work. The problems
+follow the order of <a class="reference internal" href="../history/tokens_breakthroughs.html"><span class="doc">the history page</span></a>.</p>
+<section id="distributional-semantics-the-window-size">
+<h2>1. Distributional semantics: the window size<a class="headerlink" href="#distributional-semantics-the-window-size" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tokens/embeddings/plot_01_distributional.html"><span class="doc">The distributional hypothesis (1954)</span></a>.
+Rebuild the PPMI vectors with windows of 1, 2, 5 and 10 words. How does the
+ratio of within-group to between-group cosine (pronouns against body parts)
+change, and what happens to the neighbours of <code class="docutils literal notranslate"><span class="pre">&quot;love&quot;</span></code>?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"he"</span><span class="p">,</span> <span class="s2">"she"</span><span class="p">,</span> <span class="s2">"him"</span><span class="p">,</span> <span class="s2">"her"</span><span class="p">,</span> <span class="s2">"they"</span><span class="p">,</span> <span class="s2">"hand"</span><span class="p">,</span> <span class="s2">"eye"</span><span class="p">,</span> <span class="s2">"heart"</span><span class="p">,</span> <span class="s2">"head"</span><span class="p">,</span> <span class="s2">"face"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">group</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">//</span> <span class="mi">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">same</span> <span class="o">=</span> <span class="p">(</span><span class="n">group</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">==</span> <span class="n">group</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">diff</span> <span class="o">=</span> <span class="n">group</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">!=</span> <span class="n">group</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">ratio</span><span class="p">(</span><span class="n">emb</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">U</span> <span class="o">=</span> <span class="n">emb</span><span class="o">.</span><span class="n">unit</span><span class="p">()[[</span><span class="n">emb</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span><span class="p">]]</span>
+<span class="gp">... </span>    <span class="n">M</span> <span class="o">=</span> <span class="n">U</span> <span class="o">@</span> <span class="n">U</span><span class="o">.</span><span class="n">T</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">M</span><span class="p">[</span><span class="n">same</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">M</span><span class="p">[</span><span class="n">diff</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">embs</span> <span class="o">=</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="n">tk</span><span class="o">.</span><span class="n">ppmi_embeddings</span><span class="p">(</span><span class="n">tokens</span><span class="p">,</span> <span class="n">vocab</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">)}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">ratio</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">embs</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+<span class="go">[2.11, 1.52, 1.29, 1.27]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">embs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="s2">"love"</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+<span class="go">['wit', 'picture', 'pains', 'skill', 'see']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">embs</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="s2">"love"</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+<span class="go">['for', 'me', 'but', 'i', 'that']</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Narrow windows separate the groups best. A window of one word sees mostly
+syntax (what precedes and follows), so pronouns cluster with pronouns,
+and the neighbours of “love” are nouns used in the same frames (“my
+love”, “your wit”). Wide windows mix in the whole sentence, so every
+vector drifts towards the frequent function words, and with this little
+data the neighbours of “love” become “for”, “me”, “but”: the topical
+similarity that wide windows are meant to capture needs far more text
+than one corpus provides.</p>
+</div>
+</details></section>
+<section id="latent-semantic-analysis-what-the-weighting-does">
+<h2>2. Latent semantic analysis: what the weighting does<a class="headerlink" href="#latent-semantic-analysis-what-the-weighting-does" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tokens/embeddings/plot_02_lsa.html"><span class="doc">Latent semantic analysis (1990)</span></a>.
+Compare the nearest neighbours of <code class="docutils literal notranslate"><span class="pre">&quot;brutus&quot;</span></code> without the log-entropy
+weighting, and at <span class="math notranslate nohighlight">\(k = 10\)</span>. What does the weighting remove?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">documents</span> <span class="o">=</span> <span class="p">[</span><span class="n">tokens</span><span class="p">[</span><span class="n">i</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">300</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">),</span> <span class="mi">300</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">term_document</span><span class="p">(</span><span class="n">documents</span><span class="p">,</span> <span class="n">vocab</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">near</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">tk</span><span class="o">.</span><span class="n">lsa</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">vocab</span><span class="o">.</span><span class="n">words</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">nearest</span><span class="p">(</span><span class="s2">"brutus"</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">near</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="go">['cassius', 'roman', 'marcus', 'lucilius', 'lucius']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">near</span><span class="p">(</span><span class="n">tk</span><span class="o">.</span><span class="n">log_entropy</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="mi">50</span><span class="p">)</span>
+<span class="go">['cassius', 'roman', 'rome', 'romans', 'caesar']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">near</span><span class="p">(</span><span class="n">tk</span><span class="o">.</span><span class="n">log_entropy</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="mi">10</span><span class="p">)</span>
+<span class="go">['cassius', 'caesar', 'lucius', 'antony', 'ides']</span>
+</pre></div>
+</div>
+<p class="sd-card-text">All three lists come from <em>Julius Caesar</em>, because LSA groups words by
+the documents they share. Raw counts let a few very frequent words
+dominate each document vector; log-entropy damps counts with the
+logarithm and gives words spread evenly over all documents (“the”,
+“and”) a weight near zero, so the remaining dimensions are about topics,
+and the neighbours become the play’s setting (“rome”, “romans”,
+“caesar”). With only 10 dimensions each dimension is roughly one play,
+so the neighbours are simply the play’s prominent names.</p>
+</div>
+</details></section>
+<section id="gage-s-byte-pair-encoding-blocks-against-one-table">
+<h2>3. Gage’s byte pair encoding: blocks against one table<a class="headerlink" href="#gage-s-byte-pair-encoding-blocks-against-one-table" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tokens/subwords/plot_01_gage_compression.html"><span class="doc">Gage’s byte pair encoding (1994)</span></a>.
+Compress the 30 kB of text in 2 kB blocks, each with its own table, and
+compare the total ratio with the single-block one.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">text</span> <span class="o">=</span> <span class="n">S</span><span class="p">[:</span><span class="mi">30_000</span><span class="p">]</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">data</span><span class="p">)</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">table</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">tk</span><span class="o">.</span><span class="n">bpe_compress</span><span class="p">(</span><span class="n">text</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">0.532</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">blocks</span> <span class="o">=</span> <span class="p">[</span><span class="n">tk</span><span class="o">.</span><span class="n">bpe_compress</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="n">i</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">2048</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="mi">2048</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
+<span class="go">0.714</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The single block wins clearly. A small block does have more free bytes,
+but the pairs that pay off (“e “, “th”, “the “) are the same in every
+block, so the tables repeat them fifteen times, and a pair must occur at
+least four times <em>within</em> a block to save anything. Gage chose small
+blocks for memory and speed, not for ratio.</p>
+</div>
+</details></section>
+<section id="sennrich-s-subword-units-the-end-of-word-marker">
+<h2>4. Sennrich’s subword units: the end-of-word marker<a class="headerlink" href="#sennrich-s-subword-units-the-end-of-word-marker" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tokens/subwords/plot_03_sennrich_bpe.html"><span class="doc">Subword units for open vocabularies (2016)</span></a>.
+Train without the end-of-word marker (<code class="docutils literal notranslate"><span class="pre">end_of_word=&quot;&quot;</span></code>). Does the number
+of validation tokens go up or down, and what is lost?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">with_marker</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">train_bpe</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="mi">1500</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">without</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">train_bpe</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="mi">1500</span><span class="p">,</span> <span class="n">end_of_word</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">with_marker</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">val</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="n">without</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">val</span><span class="p">))</span>
+<span class="go">(11156, 10764)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">with_marker</span><span class="o">.</span><span class="n">tokens</span><span class="p">(</span><span class="s2">"the these"</span><span class="p">)</span>
+<span class="go">['the&lt;/w&gt;', ' &lt;/w&gt;', 'these&lt;/w&gt;']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">without</span><span class="o">.</span><span class="n">tokens</span><span class="p">(</span><span class="s2">"the these"</span><span class="p">)</span>
+<span class="go">['the', ' ', 'these']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">without</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">without</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"the these"</span><span class="p">))</span>
+<span class="go">'the these'</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The count goes down by about 4%. With the marker, “the” at the end of a
+word and “the” at the start of “these” are different symbols, so the
+merge budget is split between word-final and word-internal copies of the
+same string. Without it, one piece serves both, which is more compact.
+What is lost is the information that a piece ends a word: here decoding
+still works because the whitespace pre-tokenizer keeps the spaces as
+tokens, but a model reading the ids can no longer tell “the” the word
+from “the” the prefix.</p>
+</div>
+</details></section>
+<section id="analogies-3cosmul">
+<h2>5. Analogies: 3CosMul<a class="headerlink" href="#analogies-3cosmul" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tokens/embeddings/plot_05_analogies.html"><span class="doc">Linear regularities and analogies (2013)</span></a>.
+Replace 3CosAdd with Levy and Goldberg’s 3CosMul,
+<span class="math notranslate nohighlight">\(\cos(d,b)\cos(d,c) / (\cos(d,a) + \varepsilon)\)</span>, on cosines shifted
+to <span class="math notranslate nohighlight">\([0, 1]\)</span>, for the PPMI vectors. Do the ranks improve?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">emb</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">ppmi_embeddings</span><span class="p">(</span><span class="n">tokens</span><span class="p">,</span> <span class="n">vocab</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">U</span> <span class="o">=</span> <span class="n">emb</span><span class="o">.</span><span class="n">unit</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">questions</span> <span class="o">=</span> <span class="p">[</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="s2">"king"</span><span class="p">,</span> <span class="s2">"queen"</span><span class="p">,</span> <span class="s2">"man"</span><span class="p">,</span> <span class="s2">"woman"</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="s2">"he"</span><span class="p">,</span> <span class="s2">"his"</span><span class="p">,</span> <span class="s2">"she"</span><span class="p">,</span> <span class="s2">"her"</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="s2">"he"</span><span class="p">,</span> <span class="s2">"him"</span><span class="p">,</span> <span class="s2">"she"</span><span class="p">,</span> <span class="s2">"her"</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="s2">"lord"</span><span class="p">,</span> <span class="s2">"lady"</span><span class="p">,</span> <span class="s2">"sir"</span><span class="p">,</span> <span class="s2">"madam"</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="s2">"brother"</span><span class="p">,</span> <span class="s2">"sister"</span><span class="p">,</span> <span class="s2">"son"</span><span class="p">,</span> <span class="s2">"daughter"</span><span class="p">),</span>
+<span class="gp">... </span>    <span class="p">(</span><span class="s2">"king"</span><span class="p">,</span> <span class="s2">"queen"</span><span class="p">,</span> <span class="s2">"lord"</span><span class="p">,</span> <span class="s2">"lady"</span><span class="p">),</span>
+<span class="gp">... </span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">cos</span><span class="p">(</span><span class="n">w</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="p">(</span><span class="n">U</span> <span class="o">@</span> <span class="n">U</span><span class="p">[</span><span class="n">emb</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">w</span><span class="p">)]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">rank_mul</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">score</span> <span class="o">=</span> <span class="n">cos</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1e-3</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">score</span><span class="p">[[</span><span class="n">emb</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">emb</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="n">emb</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">c</span><span class="p">)]]</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="nb">int</span><span class="p">((</span><span class="n">score</span> <span class="o">&gt;</span> <span class="n">score</span><span class="p">[</span><span class="n">emb</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">d</span><span class="p">)])</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">tk</span><span class="o">.</span><span class="n">analogy_rank</span><span class="p">(</span><span class="n">emb</span><span class="p">,</span> <span class="o">*</span><span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">questions</span><span class="p">]</span>
+<span class="go">[4, 4, 4, 30, 7, 16]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">rank_mul</span><span class="p">(</span><span class="o">*</span><span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">questions</span><span class="p">]</span>
+<span class="go">[6, 4, 4, 31, 8, 19]</span>
+</pre></div>
+</div>
+<p class="sd-card-text">No: the ranks are the same or slightly worse. 3CosMul helps when one
+similarity term dominates the sum, typically a candidate very close to
+<span class="math notranslate nohighlight">\(c\)</span> alone. Sparse PPMI vectors of 3000 dimensions have small,
+similar cosines for most pairs, so after shifting to <span class="math notranslate nohighlight">\([0, 1]\)</span>
+every factor is close to <span class="math notranslate nohighlight">\(1/2\)</span> and the product orders the
+candidates almost as the sum does.</p>
+</div>
+</details></section>
+<section id="sentencepiece-detokenizing-without-the-meta-symbol">
+<h2>6. SentencePiece: detokenizing without the meta symbol<a class="headerlink" href="#sentencepiece-detokenizing-without-the-meta-symbol" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tokens/subwords/plot_05_sentencepiece.html"><span class="doc">SentencePiece (2018)</span></a>.
+Write a <code class="docutils literal notranslate"><span class="pre">detokenize</span></code> for the whitespace BPE tokens that rebuilds the text
+from the token strings alone. Which rules does it need that SentencePiece’s
+<code class="docutils literal notranslate"><span class="pre">▁</span></code> replacement does not?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpe</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">train_bpe</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="mi">1500</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">detokenize</span><span class="p">(</span><span class="n">pieces</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pieces</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"&lt;/w&gt;"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bpe</span><span class="o">.</span><span class="n">tokens</span><span class="p">(</span><span class="s2">"Now is the winter"</span><span class="p">)</span>
+<span class="go">['Now&lt;/w&gt;', ' &lt;/w&gt;', 'is&lt;/w&gt;', ' &lt;/w&gt;', 'the&lt;/w&gt;', ' &lt;/w&gt;', 'win', 'ter&lt;/w&gt;']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">detokenize</span><span class="p">(</span><span class="n">bpe</span><span class="o">.</span><span class="n">tokens</span><span class="p">(</span><span class="n">val</span><span class="p">[:</span><span class="mi">2000</span><span class="p">]))</span> <span class="o">==</span> <span class="n">val</span><span class="p">[:</span><span class="mi">2000</span><span class="p">]</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p class="sd-card-text">It works only because this pre-tokenizer keeps every space and newline
+as a token of its own, so the rule is “drop the markers”. The usual
+word-level setup throws the whitespace away and keeps only the words;
+then <code class="docutils literal notranslate"><span class="pre">detokenize</span></code> must guess the spacing from the markers (insert a
+space after every <code class="docutils literal notranslate"><span class="pre">&lt;/w&gt;</span></code>) and cannot recover double spaces, newlines
+or a word glued to punctuation. SentencePiece needs neither convention:
+the space is an ordinary symbol inside the pieces, so concatenating and
+replacing <code class="docutils literal notranslate"><span class="pre">▁</span></code> by a space is exact for any input.</p>
+</div>
+</details></section>
+<section id="byte-level-bpe-the-cost-of-other-scripts">
+<h2>7. Byte-level BPE: the cost of other scripts<a class="headerlink" href="#byte-level-bpe-the-cost-of-other-scripts" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tokens/subwords/plot_06_byte_level_bpe.html"><span class="doc">Byte-level BPE (2019)</span></a>.
+Count the tokens a Greek line takes against an English line. What does that
+imply for a model trained mostly on English?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bb</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">train_byte_bpe</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">en</span> <span class="o">=</span> <span class="s2">"The quality of mercy is not strained"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">gr</span> <span class="o">=</span> <span class="s2">"Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">tk</span><span class="o">.</span><span class="n">bytes_per_token</span><span class="p">(</span><span class="n">bb</span><span class="p">,</span> <span class="n">en</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">tk</span><span class="o">.</span><span class="n">bytes_per_token</span><span class="p">(</span><span class="n">bb</span><span class="p">,</span> <span class="n">gr</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">(2.57, 1.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bb</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">en</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bb</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">gr</span><span class="p">))</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">gr</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">(0.39, 1.96)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The merges were learned on English, so not one of them applies to Greek:
+every byte is its own token, and each Greek letter costs two or three
+tokens, five times as many tokens per character as English. A model
+trained mostly on English therefore sees less Greek per context window,
+pays more compute and money per sentence, and has to learn letters from
+byte pairs. Byte-level BPE makes every language <em>encodable</em>, not equally
+cheap.</p>
+</div>
+</details></section>
+<section id="byt5-the-price-of-bytes">
+<h2>8. ByT5: the price of bytes<a class="headerlink" href="#byt5-the-price-of-bytes" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tokens/subwords/plot_08_byt5_bytes.html"><span class="doc">ByT5: token-free byte models (2022)</span></a>.
+Assuming self-attention costs <span class="math notranslate nohighlight">\(O(L^2)\)</span>, how much more attention
+compute does a byte model spend than a byte-level BPE model with 2000
+tokens on the validation text?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">bytes_per_token</span><span class="p">(</span><span class="n">tk</span><span class="o">.</span><span class="n">train_byte_bpe</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="mi">2000</span><span class="p">),</span> <span class="n">val</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">(2.52, 6.3)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Byte sequences are <span class="math notranslate nohighlight">\(r = 2.5\)</span> times longer, so full attention costs
+about <span class="math notranslate nohighlight">\(r^2 \approx 6\)</span> times more, while the feed-forward layers
+cost only <span class="math notranslate nohighlight">\(r\)</span> times more. With a local window of <span class="math notranslate nohighlight">\(w\)</span> bytes
+the attention cost becomes <span class="math notranslate nohighlight">\(O(L w)\)</span>, linear in length, which
+removes the quadratic part of the penalty. ByT5 instead kept full
+attention and moved layers into the encoder, which reads the long byte
+sequence once, and away from the decoder, which runs at every step.</p>
+</div>
+</details></section>
+<section id="glitch-tokens-ranking-by-norm">
+<h2>9. Glitch tokens: ranking by norm<a class="headerlink" href="#glitch-tokens-ranking-by-norm" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tokens/subwords/plot_09_glitch_tokens.html"><span class="doc">Glitch tokens (2024)</span></a>.
+Rank the tokens by input-embedding norm instead of the unembedding score.
+What precision does that give, and do rare but seen tokens get in the way?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">model_data</span> <span class="o">=</span> <span class="n">S</span><span class="p">[:</span><span class="mi">100_000</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tok</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">train_byte_bpe</span><span class="p">(</span><span class="n">model_data</span> <span class="o">+</span> <span class="s2">" xqzzyvault SolidGoldMagikarp"</span> <span class="o">*</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">model_data</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">counts</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">train_counts</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unused</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">counts</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">truth</span> <span class="o">=</span> <span class="n">unused</span><span class="p">[</span><span class="n">unused</span> <span class="o">&gt;=</span> <span class="mi">32</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">train_bigram_lm</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">report</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">glitch_report</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">counts</span><span class="p">,</span> <span class="n">unused</span><span class="p">[</span><span class="n">unused</span> <span class="o">&lt;</span> <span class="mi">32</span><span class="p">],</span> <span class="n">k</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">candidates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">order</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">embedding_norms</span><span class="p">[</span><span class="n">candidates</span><span class="p">])]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">order</span><span class="p">[:</span><span class="mi">20</span><span class="p">],</span> <span class="n">truth</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="n">report</span><span class="o">.</span><span class="n">precision</span><span class="p">(</span><span class="n">truth</span><span class="p">)</span>
+<span class="go">(1.0, 1.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">first_seen</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">truth</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">first_seen</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">counts</span><span class="p">[</span><span class="n">order</span><span class="p">[</span><span class="n">first_seen</span><span class="p">]])</span>
+<span class="go">(122, 285)</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Here the norm is as good as the unembedding score: the 122 smallest
+norms all belong to unused tokens, and the first seen token in the
+ranking occurs 285 times. In the toy, weight decay is the only force on
+an unused row, so its norm decays steadily, while every seen token
+receives gradient. Land and Bartolo found norms less reliable in real
+models, where rare tokens seen a handful of times keep near-initial
+norms too, and where some models do not decay embeddings at all, so a
+norm ranking mixes rare tokens with untrained ones. The training counts
+are also unknown there, which is why the paper prefers the unembedding
+direction and then verifies candidates by prompting.</p>
+</div>
+</details></section>
+<section id="the-byte-latent-transformer-global-against-relative-patches">
+<h2>10. The Byte Latent Transformer: global against relative patches<a class="headerlink" href="#the-byte-latent-transformer-global-against-relative-patches" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/tokens/subwords/plot_10_blt_patches.html"><span class="doc">Byte Latent Transformer patches (2024)</span></a>.
+Use the relative rule and pick <span class="math notranslate nohighlight">\(\theta_r\)</span> so the mean patch size
+matches the global rule at 3.5 bits. Which rule starts more patches at a
+word boundary?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">val</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">fit_byte_ngram</span><span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">order</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">stats</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">at_word</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="n">data</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="sa">b</span><span class="s2">" </span><span class="se">\n</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">starts</span><span class="p">[</span><span class="mi">1</span><span class="p">:]])</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">starts</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">at_word</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stats</span><span class="p">(</span><span class="n">tk</span><span class="o">.</span><span class="n">entropy_patches</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="go">(2.3, 0.4)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">stats</span><span class="p">(</span><span class="n">tk</span><span class="o">.</span><span class="n">entropy_patches</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">relative</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)]</span>
+<span class="go">[(2.34, 0.37), (2.69, 0.41)]</span>
+</pre></div>
+</div>
+<p class="sd-card-text">At <span class="math notranslate nohighlight">\(\theta_r = 0.25\)</span> both rules give patches of about 2.3 bytes,
+and the global rule starts slightly more of them at a word boundary (40%
+against 37%). The first letter of a word is where the next byte is
+hardest to predict, which is the point both rules pick up. The relative
+rule also fires inside words wherever the entropy jumps after a
+confident stretch, so at equal patch size it is no better at keeping
+words whole; its advantage in the paper is robustness to a drifting
+entropy level across long, varied inputs, which one Shakespeare excerpt
+does not test.</p>
+</div>
+</details></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ngrams.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Exercises: generativeaikit.ngrams</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="attention.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Exercises: generativeaikit.attention</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distributional-semantics-the-window-size">1. Distributional semantics: the window size</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#latent-semantic-analysis-what-the-weighting-does">2. Latent semantic analysis: what the weighting does</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gage-s-byte-pair-encoding-blocks-against-one-table">3. Gage’s byte pair encoding: blocks against one table</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sennrich-s-subword-units-the-end-of-word-marker">4. Sennrich’s subword units: the end-of-word marker</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analogies-3cosmul">5. Analogies: 3CosMul</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sentencepiece-detokenizing-without-the-meta-symbol">6. SentencePiece: detokenizing without the meta symbol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#byte-level-bpe-the-cost-of-other-scripts">7. Byte-level BPE: the cost of other scripts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#byt5-the-price-of-bytes">8. ByT5: the price of bytes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#glitch-tokens-ranking-by-norm">9. Glitch tokens: ranking by norm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-byte-latent-transformer-global-against-relative-patches">10. The Byte Latent Transformer: global against relative patches</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/exercises/tokens.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

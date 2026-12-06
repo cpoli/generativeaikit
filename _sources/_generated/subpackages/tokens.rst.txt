@@ -1,0 +1,32 @@
+generativeaikit.tokens: Tokenization
+====================================
+
+Characters, words, byte-pair encoding, WordPiece and unigram tokenizers, and word embeddings learned from co-occurrence.
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: History
+      :link: /history/tokens_breakthroughs
+      :link-type: doc
+
+      The breakthroughs behind this subpackage, linked to the implementation.
+
+   .. grid-item-card:: Examples
+      :link: /api/gallery/tokens/index
+      :link-type: doc
+
+      The runnable example gallery.
+
+   .. grid-item-card:: Exercises
+      :link: /exercises/tokens
+      :link-type: doc
+
+      Exercises with worked solutions.
+
+   .. grid-item-card:: API reference
+      :link: /api/tokens
+      :link-type: doc
+
+      Every public class and function.
+

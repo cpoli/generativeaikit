@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Efficiency: breakthroughs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/history/efficiency_breakthroughs.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="generativeaikit.efficiency hub · History · Examples · Exercises · API reference “By removing unimportant weights from a network, several improvements can be expected: better generalization, fewer t..." />
+<meta name="description" content="generativeaikit.efficiency hub · History · Examples · Exercises · API reference “By removing unimportant weights from a network, several improvements can be expected: better generalization, fewer t..." />
+
+    <title>Efficiency: breakthroughs &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'history/efficiency_breakthroughs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/history/efficiency_breakthroughs.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reasoning: breakthroughs" href="reasoning_breakthroughs.html" />
+    <link rel="prev" title="Decoding: breakthroughs" href="decoding_breakthroughs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="neural_breakthroughs.html">Neural networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ngrams_breakthroughs.html">N-gram language models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens_breakthroughs.html">Tokenization: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="attention_breakthroughs.html">Attention and transformers: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent_breakthroughs.html">Recurrent networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoencoders_breakthroughs.html">Autoencoders: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adversarial_breakthroughs.html">Adversarial networks: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flows_breakthroughs.html">Normalizing flows: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diffusion_breakthroughs.html">Diffusion models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multimodal_breakthroughs.html">Multimodal models: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pretraining_breakthroughs.html">Pretraining: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scaling_breakthroughs.html">Scaling laws: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="alignment_breakthroughs.html">Alignment: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="decoding_breakthroughs.html">Decoding: breakthroughs</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Efficiency: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reasoning_breakthroughs.html">Reasoning: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools_breakthroughs.html">Tool use and agents: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpretability_breakthroughs.html">Interpretability: breakthroughs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation_breakthroughs.html">Evaluation: breakthroughs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">History</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Efficiency: breakthroughs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="efficiency-breakthroughs">
+<h1>Efficiency: breakthroughs<a class="headerlink" href="#efficiency-breakthroughs" title="Link to this heading">#</a></h1>
+<div class="subpkg-nav docutils container">
+<p><a class="reference internal" href="../_generated/subpackages/efficiency.html"><span class="doc">generativeaikit.efficiency hub</span></a> · <a class="reference internal" href="#"><span class="doc">History</span></a> · <a class="reference internal" href="../api/gallery/efficiency/index.html"><span class="doc">Examples</span></a> · <a class="reference internal" href="../exercises/efficiency.html"><span class="doc">Exercises</span></a> · <a class="reference internal" href="../api/efficiency.html"><span class="doc">API reference</span></a></p>
+</div>
+<blockquote class="epigraph">
+<div><p>“By removing unimportant weights from a network, several improvements can be expected:
+better generalization, fewer training examples required, and improved speed of
+learning and/or classification.”
+– Yann LeCun, John Denker and Sara Solla, <em>Optimal Brain Damage</em>, 1989</p>
+</div></blockquote>
+<p>A trained network is larger than the function it computes needs, and every efficiency
+method is a way of exploiting that slack. Five lines of work run through this page.
+<em>Pruning</em> removes weights: LeCun’s second-order saliency (1989) and Hassibi’s Optimal Brain
+Surgeon (1993) chose which, Han’s deep compression (2015) chained pruning with weight
+sharing and Huffman coding, Frankle and Carbin’s lottery tickets (2019) showed the sparse
+network could have been trained from the start, and SparseGPT (2023) brought one-shot OBS to
+large models. <em>Quantization</em> stores fewer bits: integer-only inference (2018), LLM.int8()’s
+outlier split (2022), GPTQ’s Hessian-aware rounding (2022), AWQ’s activation-aware scaling
+(2023), and finally BitNet b1.58 (2024), which trains ternary weights from scratch.
+<em>Distillation</em> moves a function into a smaller model, from Bucila’s MUNGE pseudo-data (2006)
+to Hinton’s temperature-softened targets (2015). <em>Conditional computation</em> routes each input
+to a few experts, from Jacobs’ adaptive mixtures (1991) to the noisy top-k gate (2017) and the
+Switch Transformer (2021). <em>Adaptation and serving</em> cut the cost of using a model: LoRA (2021)
+and QLoRA (2023) train only a low-rank update, the online softmax (2018) and FlashAttention
+(2022) compute attention without materializing it, H2O (2023) evicts cache entries, and
+PagedAttention (2023) allocates the KV cache in pages.</p>
+<p>This chronology traces the ideas behind <a class="reference internal" href="../api/efficiency.html#module-generativeaikit.efficiency" title="generativeaikit.efficiency"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.efficiency</span></code></a>. Everything runs on tiny
+models: a character-level <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.gpt.TinyGPT" title="generativeaikit.neural.systems.gpt.TinyGPT"><code class="xref py py-class docutils literal notranslate"><span class="pre">TinyGPT</span></code></a> on the bundled Shakespeare corpus
+(with a checkpoint), small MLPs on synthetic points and seven-segment digits, and simulated
+memory hierarchies and request traces. Each example measures the method against a baseline
+(perplexity, layer error, accuracy, memory traffic or throughput) and checks the mechanism
+against a closed form or a brute-force computation. Wall-clock speed-ups on real hardware
+are not reproduced; the counts that cause them are.</p>
+<nav class="contents local" id="timeline">
+<p class="topic-title">Timeline</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#optimal-brain-damage" id="id1">1989 – Optimal Brain Damage</a></p></li>
+<li><p><a class="reference internal" href="#adaptive-mixtures-of-local-experts" id="id2">1991 – Adaptive mixtures of local experts</a></p></li>
+<li><p><a class="reference internal" href="#optimal-brain-surgeon" id="id3">1993 – Optimal Brain Surgeon</a></p></li>
+<li><p><a class="reference internal" href="#model-compression-with-munge" id="id4">2006 – Model compression with MUNGE</a></p></li>
+<li><p><a class="reference internal" href="#distilling-the-knowledge-in-a-neural-network" id="id5">2015 – Distilling the knowledge in a neural network</a></p></li>
+<li><p><a class="reference internal" href="#deep-compression" id="id6">2015 – Deep compression</a></p></li>
+<li><p><a class="reference internal" href="#sparsely-gated-mixture-of-experts" id="id7">2017 – Sparsely-gated mixture of experts</a></p></li>
+<li><p><a class="reference internal" href="#integer-only-inference" id="id8">2018 – Integer-only inference</a></p></li>
+<li><p><a class="reference internal" href="#online-normalizer-for-softmax" id="id9">2018 – Online normalizer for softmax</a></p></li>
+<li><p><a class="reference internal" href="#the-lottery-ticket-hypothesis" id="id10">2019 – The lottery ticket hypothesis</a></p></li>
+<li><p><a class="reference internal" href="#lora" id="id11">2021 – LoRA</a></p></li>
+<li><p><a class="reference internal" href="#switch-transformers" id="id12">2021 – Switch Transformers</a></p></li>
+<li><p><a class="reference internal" href="#llm-int8" id="id13">2022 – LLM.int8()</a></p></li>
+<li><p><a class="reference internal" href="#flashattention" id="id14">2022 – FlashAttention</a></p></li>
+<li><p><a class="reference internal" href="#gptq" id="id15">2022 – GPTQ</a></p></li>
+<li><p><a class="reference internal" href="#sparsegpt" id="id16">2023 – SparseGPT</a></p></li>
+<li><p><a class="reference internal" href="#heavy-hitter-oracle" id="id17">2023 – Heavy-Hitter Oracle</a></p></li>
+<li><p><a class="reference internal" href="#pagedattention" id="id18">2023 – PagedAttention</a></p></li>
+<li><p><a class="reference internal" href="#qlora" id="id19">2023 – QLoRA</a></p></li>
+<li><p><a class="reference internal" href="#activation-aware-weight-quantization" id="id20">2023 – Activation-aware weight quantization</a></p></li>
+<li><p><a class="reference internal" href="#bitnet-b1-58-check" id="id21">2024 – BitNet b1.58 [check]</a></p></li>
+</ul>
+</nav>
+<section id="optimal-brain-damage">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">1989 – Optimal Brain Damage</a><a class="headerlink" href="#optimal-brain-damage" title="Link to this heading">#</a></h2>
+<p>LeCun, Denker and Solla ranked weights by the increase in loss their removal causes, using a
+second-order Taylor expansion around a minimum with a diagonal Hessian:</p>
+<div class="math notranslate nohighlight">
+\[\delta L \approx \tfrac12 \sum_i h_{ii}\, \delta w_i^2, \qquad
+s_i = \tfrac12 h_{ii} w_i^2 .\]</div>
+<p>Weights with the smallest saliency <span class="math notranslate nohighlight">\(s_i\)</span> are deleted. At a minimum the gradient term
+vanishes, and the diagonal approximation ignores how removing one weight changes the cost of
+removing another.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.pruning.obd_prune" title="generativeaikit.efficiency.systems.pruning.obd_prune"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.pruning.obd_prune()</span></code></a> computes the diagonal
+from a layer’s calibration inputs (the Gauss-Newton Hessian of the layer’s squared error) and
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.pruning.magnitude_prune" title="generativeaikit.efficiency.systems.pruning.magnitude_prune"><code class="xref py py-func docutils literal notranslate"><span class="pre">magnitude_prune()</span></code></a> is the baseline. The example prunes
+every linear layer of the TinyGPT checkpoint and checks that with orthogonal inputs, where
+the diagonal Hessian is exact, the layer error equals the summed saliencies. The paper
+retrains after pruning; that is left as the exercise.</p>
+<p><em>References:</em> Y. LeCun, J. S. Denker and S. A. Solla, “Optimal Brain Damage”, <em>Advances in
+Neural Information Processing Systems</em> 2 (1989),
+<a class="reference external" href="https://papers.nips.cc/paper/1989/hash/6c9882bbac1c7093bd25041881277658-Abstract.html">NeurIPS</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="LeCun, Denker and Solla ranked weights by the increase in loss their removal would cause, from a second-order Taylor expansion with a diagonal Hessian:"><img alt="" src="../_images/sphx_glr_plot_01_optimal_brain_damage_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/pruning/plot_01_optimal_brain_damage.html"><span class="doc">Optimal Brain Damage (1989)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Optimal Brain Damage (1989)</div>
+</div></div></section>
+<section id="adaptive-mixtures-of-local-experts">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">1991 – Adaptive mixtures of local experts</a><a class="headerlink" href="#adaptive-mixtures-of-local-experts" title="Link to this heading">#</a></h2>
+<p>Jacobs, Jordan, Nowlan and Hinton trained several expert networks and a softmax gate that
+picks among them. Their competitive loss is the negative log-likelihood of a mixture of
+Gaussians, so each expert is pulled towards the cases it already explains best:</p>
+<div class="math notranslate nohighlight">
+\[E = -\log \sum_i g_i\, e^{-\frac12 \lVert d - o_i \rVert^2}, \qquad
+\frac{\partial E}{\partial o_i} = -h_i\,(d - o_i) .\]</div>
+<p>The posterior responsibility <span class="math notranslate nohighlight">\(h_i\)</span> replaces the gate in the expert’s gradient, which is
+what makes the experts specialize rather than cooperate.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.moe.MixtureOfExperts" title="generativeaikit.efficiency.systems.moe.MixtureOfExperts"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.moe.MixtureOfExperts</span></code></a> has linear experts
+and a linear softmax gate. The example fits a piecewise-linear target with a jump, where each
+region ends up owned by one expert, and checks the bias gradients against
+<span class="math notranslate nohighlight">\(h_i (o_i - d)/N\)</span>.</p>
+<p><em>References:</em> R. A. Jacobs, M. I. Jordan, S. J. Nowlan and G. E. Hinton, “Adaptive mixtures
+of local experts”, <em>Neural Computation</em> 3(1), 79-87 (1991),
+<a class="reference external" href="https://doi.org/10.1162/neco.1991.3.1.79">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Jacobs, Jordan, Nowlan and Hinton train several expert networks and a gating network together. The gate g(x) = \operatorname{softmax}(x W_g) picks how much each expert&#x27;s output o_i(x) counts, and the loss is the negative log-likelihood of a Gaussian mixture,"><img alt="" src="../_images/sphx_glr_plot_02_jacobs_moe_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/experts/plot_02_jacobs_moe.html"><span class="doc">Adaptive mixtures of local experts (1991)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Adaptive mixtures of local experts (1991)</div>
+</div></div></section>
+<section id="optimal-brain-surgeon">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">1993 – Optimal Brain Surgeon</a><a class="headerlink" href="#optimal-brain-surgeon" title="Link to this heading">#</a></h2>
+<p>Hassibi and Stork kept the full Hessian. Removing weight <span class="math notranslate nohighlight">\(q\)</span> is a constrained
+minimization whose solution also updates every other weight to compensate:</p>
+<div class="math notranslate nohighlight">
+\[L_q = \frac{w_q^2}{2\,[H^{-1}]_{qq}}, \qquad
+\delta w = -\frac{w_q}{[H^{-1}]_{qq}}\, H^{-1} e_q .\]</div>
+<p>After each removal the inverse Hessian is updated by a rank-one downdate, so a sequence of
+removals costs one inverse.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.pruning.obs_prune" title="generativeaikit.efficiency.systems.pruning.obs_prune"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.pruning.obs_prune()</span></code></a> applies OBS to each
+output row of a linear layer, with the layer Hessian <span class="math notranslate nohighlight">\(X^\top X\)</span> from
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.utils.modules.record_inputs" title="generativeaikit.efficiency.utils.modules.record_inputs"><code class="xref py py-func docutils literal notranslate"><span class="pre">record_inputs()</span></code></a>. The example compares layer error and
+perplexity with OBD and magnitude pruning, and checks one step against a brute-force
+least-squares refit.</p>
+<p><em>References:</em> B. Hassibi and D. G. Stork, “Second order derivatives for network pruning:
+Optimal Brain Surgeon”, <em>Advances in Neural Information Processing Systems</em> 5 (1993),
+<a class="reference external" href="https://papers.nips.cc/paper/1992/hash/303ed4c69846ab36c2904d3ba8573050-Abstract.html">NeurIPS</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hassibi and Stork kept the full inverse Hessian. Removing weight q under the constraint e_q^\top \delta w + w_q = 0 gives the saliency and the update of every other weight in closed form:"><img alt="" src="../_images/sphx_glr_plot_03_optimal_brain_surgeon_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/pruning/plot_03_optimal_brain_surgeon.html"><span class="doc">Optimal Brain Surgeon (1993)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Optimal Brain Surgeon (1993)</div>
+</div></div></section>
+<section id="model-compression-with-munge">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">2006 – Model compression with MUNGE</a><a class="headerlink" href="#model-compression-with-munge" title="Link to this heading">#</a></h2>
+<p>Bucila, Caruana and Niculescu-Mizil compressed an ensemble into one small network by labelling
+a large synthetic transfer set with the ensemble. MUNGE makes the transfer set: for each
+example <span class="math notranslate nohighlight">\(e\)</span> and its nearest neighbour <span class="math notranslate nohighlight">\(e'\)</span>, each attribute is, with probability
+<span class="math notranslate nohighlight">\(p\)</span>, resampled around the neighbour’s value:</p>
+<div class="math notranslate nohighlight">
+\[e_a \leftarrow \mathcal N\!\big(e'_a,\ |e_a - e'_a| / s\big), \qquad
+e'_a \leftarrow \mathcal N\!\big(e_a,\ |e_a - e'_a| / s\big) .\]</div>
+<p>The pseudo-data stays near the data manifold, where the student needs to match the teacher.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.distillation.munge" title="generativeaikit.efficiency.systems.distillation.munge"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.distillation.munge()</span></code></a> handles continuous
+attributes only. The example distils a five-MLP ensemble on moons lifted to ten dimensions
+into a 210-parameter MLP and compares fidelity with training on the hard labels and on
+uniform pseudo-data.</p>
+<p><em>References:</em> C. Bucila, R. Caruana and A. Niculescu-Mizil, “Model compression”, <em>Proc. 12th
+ACM SIGKDD</em> (2006), <a class="reference external" href="https://doi.org/10.1145/1150402.1150464">DOI</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Buciluǎ, Caruana and Niculescu-Mizil compress a large ensemble into one small network by labelling a big unlabelled set with the ensemble and training the small model to mimic it. When no such set exists they make one: MUNGE takes each training example e with its nearest neighbour e&#x27; and, for each attribute with probability p, draws"><img alt="" src="../_images/sphx_glr_plot_04_munge_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/distillation/plot_04_munge.html"><span class="doc">Model compression with MUNGE (2006)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Model compression with MUNGE (2006)</div>
+</div></div></section>
+<section id="distilling-the-knowledge-in-a-neural-network">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">2015 – Distilling the knowledge in a neural network</a><a class="headerlink" href="#distilling-the-knowledge-in-a-neural-network" title="Link to this heading">#</a></h2>
+<p>Hinton, Vinyals and Dean trained the student on the teacher’s probabilities softened by a
+temperature <span class="math notranslate nohighlight">\(T\)</span>, so that the small probabilities of wrong classes, the “dark
+knowledge”, carry information:</p>
+<div class="math notranslate nohighlight">
+\[q_i = \frac{e^{z_i/T}}{\sum_j e^{z_j/T}}, \qquad
+\frac{\partial C}{\partial z_i} = \frac1T (q_i - p_i)
+\ \xrightarrow{T \to \infty}\ \frac{z_i - v_i}{K T^2} .\]</div>
+<p>At high temperature distillation becomes logit matching; the loss is multiplied by
+<span class="math notranslate nohighlight">\(T^2\)</span> to keep the gradient scale.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.distillation.distillation_loss" title="generativeaikit.efficiency.systems.distillation.distillation_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.distillation.distillation_loss()</span></code></a> with
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.distillation.soft_targets" title="generativeaikit.efficiency.systems.distillation.soft_targets"><code class="xref py py-func docutils literal notranslate"><span class="pre">soft_targets()</span></code></a>. The example repeats the
+paper’s omitted-digit experiment on seven-segment digits: a student that never sees a 3 still
+ranks 3 highly on test 3s when distilled at high temperature.</p>
+<p><em>References:</em> G. Hinton, O. Vinyals and J. Dean, “Distilling the knowledge in a neural
+network”, NIPS Deep Learning Workshop (2015), <a class="reference external" href="https://arxiv.org/abs/1503.02531">arXiv:1503.02531</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hinton, Vinyals and Dean train a small student on the teacher&#x27;s soft targets, the softmax of its logits v at a raised temperature T. The relative sizes of the wrong-class probabilities (&quot;a 2 looks more like a 3 than a 7&quot;) are the dark knowledge that hard labels throw away. The loss is"><img alt="" src="../_images/sphx_glr_plot_05_knowledge_distillation_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/distillation/plot_05_knowledge_distillation.html"><span class="doc">Distilling the knowledge in a neural network (2015)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Distilling the knowledge in a neural network (2015)</div>
+</div></div></section>
+<section id="deep-compression">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">2015 – Deep compression</a><a class="headerlink" href="#deep-compression" title="Link to this heading">#</a></h2>
+<p>Han, Mao and Dally chained three steps: magnitude pruning, weight sharing by k-means on the
+surviving weights, and Huffman coding of the cluster indices. The storage of a layer with
+<span class="math notranslate nohighlight">\(n\)</span> surviving weights in <span class="math notranslate nohighlight">\(k\)</span> clusters becomes</p>
+<div class="math notranslate nohighlight">
+\[n \bar\ell + k b, \qquad \bar\ell = \sum_c p_c\, \ell_c \ \ge\ H(p) ,\]</div>
+<p>with <span class="math notranslate nohighlight">\(\ell_c\)</span> the Huffman code lengths and <span class="math notranslate nohighlight">\(b\)</span> the bits of a centroid.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.pruning.kmeans_share" title="generativeaikit.efficiency.systems.pruning.kmeans_share"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.pruning.kmeans_share()</span></code></a> and
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.pruning.huffman_lengths" title="generativeaikit.efficiency.systems.pruning.huffman_lengths"><code class="xref py py-func docutils literal notranslate"><span class="pre">huffman_lengths()</span></code></a>, combined over the model by
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.model.compress_model" title="generativeaikit.efficiency.systems.model.compress_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">compress_model()</span></code></a>. The example measures the bits per
+weight and perplexity of each stage on the TinyGPT checkpoint and checks the Huffman lengths
+against the entropy bound.</p>
+<p><em>References:</em> S. Han, H. Mao and W. J. Dally, “Deep compression: compressing deep neural
+networks with pruning, trained quantization and Huffman coding”, ICLR 2016, <a class="reference external" href="https://arxiv.org/abs/1510.00149">arXiv:1510.00149</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Han, Mao and Dally chained three steps: prune small weights, share the survivors through a k-means codebook of 2^b centroids, and Huffman-code the indices. Storage per layer, with n surviving weights and code lengths \ell_c for counts n_c:"><img alt="" src="../_images/sphx_glr_plot_06_deep_compression_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/pruning/plot_06_deep_compression.html"><span class="doc">Deep compression (2015)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Deep compression (2015)</div>
+</div></div></section>
+<section id="sparsely-gated-mixture-of-experts">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">2017 – Sparsely-gated mixture of experts</a><a class="headerlink" href="#sparsely-gated-mixture-of-experts" title="Link to this heading">#</a></h2>
+<p>Shazeer and colleagues made the gate sparse: add trainable Gaussian noise to the router’s
+logits, keep the top <span class="math notranslate nohighlight">\(k\)</span>, and normalize over those, so only <span class="math notranslate nohighlight">\(k\)</span> experts run per
+token. An importance loss keeps the experts in use:</p>
+<div class="math notranslate nohighlight">
+\[G(x) = \operatorname{softmax}\!\big(\operatorname{TopK}(x W_g + \epsilon \odot
+\operatorname{softplus}(x W_n),\ k)\big), \qquad
+L_{\text{imp}} = \operatorname{CV}\Big(\sum_x G(x)\Big)^2 .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.moe.MoELayer" title="generativeaikit.efficiency.systems.moe.MoELayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.moe.MoELayer</span></code></a> with <code class="docutils literal notranslate"><span class="pre">noise=True</span></code> and
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.moe.importance_loss" title="generativeaikit.efficiency.systems.moe.importance_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">importance_loss()</span></code></a>. The example trains on clustered
+inputs with and without balancing, counts dead experts, and checks the sparse dispatch
+against the dense top-2 mixture.</p>
+<p><em>References:</em> N. Shazeer, A. Mirhoseini, K. Maziarz, A. Davis, Q. Le, G. Hinton and J. Dean,
+“Outrageously large neural networks: the sparsely-gated mixture-of-experts layer”, ICLR 2017,
+<a class="reference external" href="https://arxiv.org/abs/1701.06538">arXiv:1701.06538</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Shazeer and colleagues make a mixture of experts conditional: each token runs only the k experts with the largest noisy router logits,"><img alt="" src="../_images/sphx_glr_plot_07_noisy_top_k_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/experts/plot_07_noisy_top_k.html"><span class="doc">Sparsely-gated mixture of experts (2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Sparsely-gated mixture of experts (2017)</div>
+</div></div></section>
+<section id="integer-only-inference">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2018 – Integer-only inference</a><a class="headerlink" href="#integer-only-inference" title="Link to this heading">#</a></h2>
+<p>Jacob and colleagues quantized weights and activations to 8-bit integers with an affine map
+<span class="math notranslate nohighlight">\(r = S(q - Z)\)</span> and showed that a matrix product needs only integer arithmetic plus one
+fixed-point rescale:</p>
+<div class="math notranslate nohighlight">
+\[q_3 = Z_3 + M \sum_j (q_{1,j} - Z_1)(q_{2,j} - Z_2), \qquad
+M = \frac{S_1 S_2}{S_3} = 2^{-n} M_0 .\]</div>
+<p>The real multiplier <span class="math notranslate nohighlight">\(M\)</span> is stored as an integer <span class="math notranslate nohighlight">\(M_0\)</span> and a shift.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.quantization.zeropoint_quantize" title="generativeaikit.efficiency.systems.quantization.zeropoint_quantize"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.quantization.zeropoint_quantize()</span></code></a>,
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.quantization.quantize_multiplier" title="generativeaikit.efficiency.systems.quantization.quantize_multiplier"><code class="xref py py-func docutils literal notranslate"><span class="pre">quantize_multiplier()</span></code></a> and
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.quantization.integer_matmul" title="generativeaikit.efficiency.systems.quantization.integer_matmul"><code class="xref py py-func docutils literal notranslate"><span class="pre">integer_matmul()</span></code></a>. The example quantizes the
+TinyGPT weights per tensor and per channel and checks the integer product against the float
+product of the dequantized operands. Activation quantization is the exercise.</p>
+<p><em>References:</em> B. Jacob et al., “Quantization and training of neural networks for efficient
+integer-arithmetic-only inference”, CVPR 2018, <a class="reference external" href="https://arxiv.org/abs/1712.05877">arXiv:1712.05877</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Jacob et al. mapped every real tensor to integers by an affine map with a real scale S and an integer zero point Z, chosen so that real zero is exactly representable:"><img alt="" src="../_images/sphx_glr_plot_08_integer_quantization_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/quantization/plot_08_integer_quantization.html"><span class="doc">Integer-only inference (2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Integer-only inference (2018)</div>
+</div></div></section>
+<section id="online-normalizer-for-softmax">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">2018 – Online normalizer for softmax</a><a class="headerlink" href="#online-normalizer-for-softmax" title="Link to this heading">#</a></h2>
+<p>Milakov and Gimelshein computed the safe softmax’s maximum and normalizer in a single pass,
+rescaling the running sum whenever the maximum grows:</p>
+<div class="math notranslate nohighlight">
+\[m_j = \max(m_{j-1}, x_j), \qquad d_j = d_{j-1}\, e^{m_{j-1} - m_j} + e^{x_j - m_j} .\]</div>
+<p>The same rule merges the statistics of two chunks, an associative operation that lets the
+softmax be computed blockwise.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.flash.online_softmax" title="generativeaikit.efficiency.systems.flash.online_softmax"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.flash.online_softmax()</span></code></a> and
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.flash.merge_softmax_stats" title="generativeaikit.efficiency.systems.flash.merge_softmax_stats"><code class="xref py py-func docutils literal notranslate"><span class="pre">merge_softmax_stats()</span></code></a>. The example counts memory
+accesses per element and checks that merging random chunks in random orders reproduces the
+one-pass result.</p>
+<p><em>References:</em> M. Milakov and N. Gimelshein, “Online normalizer calculation for softmax”
+(2018), <a class="reference external" href="https://arxiv.org/abs/1805.02867">arXiv:1805.02867</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The safe softmax reads its input three times: once for the max m, once for the normalizer d = \sum_j e^{x_j - m}, once to write e^{x_i - m} / d. Milakov and Gimelshein keep both statistics in one pass, rescaling the running sum whenever the max grows:"><img alt="" src="../_images/sphx_glr_plot_09_online_softmax_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/attention/plot_09_online_softmax.html"><span class="doc">Online normalizer for softmax (2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Online normalizer for softmax (2018)</div>
+</div></div></section>
+<section id="the-lottery-ticket-hypothesis">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">2019 – The lottery ticket hypothesis</a><a class="headerlink" href="#the-lottery-ticket-hypothesis" title="Link to this heading">#</a></h2>
+<p>Frankle and Carbin found that iterative magnitude pruning, followed by <em>rewinding</em> the
+surviving weights to their initial values, yields sparse subnetworks that train as well as
+the dense network. A winning ticket is the mask together with the initialization:</p>
+<div class="math notranslate nohighlight">
+\[\theta_0 \xrightarrow{\text{train}} \theta_T, \qquad
+m = \operatorname{top}_p |\theta_T|, \qquad
+m \odot \theta_0 \xrightarrow{\text{train}} \text{accuracy} \ge \text{dense} .\]</div>
+<p>The same mask with a fresh random initialization does not train as well.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.lottery.find_ticket" title="generativeaikit.efficiency.systems.lottery.find_ticket"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.lottery.find_ticket()</span></code></a> with
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.lottery.magnitude_masks" title="generativeaikit.efficiency.systems.lottery.magnitude_masks"><code class="xref py py-func docutils literal notranslate"><span class="pre">magnitude_masks()</span></code></a> and
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.lottery.MaskedOptimizer" title="generativeaikit.efficiency.systems.lottery.MaskedOptimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MaskedOptimizer</span></code></a>. The example runs iterative
+pruning on a small MLP and compares the ticket with a random reinitialization and a random
+mask at each density.</p>
+<p><em>References:</em> J. Frankle and M. Carbin, “The lottery ticket hypothesis: finding sparse,
+trainable neural networks”, ICLR 2019, <a class="reference external" href="https://arxiv.org/abs/1803.03635">arXiv:1803.03635</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Frankle and Carbin conjectured that a dense network f(x; \theta_0) contains a sparse subnetwork m \odot \theta_0 that, trained in isolation from the same initialization, matches the dense accuracy. They found it by iterative magnitude pruning with rewinding:"><img alt="" src="../_images/sphx_glr_plot_10_lottery_ticket_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/pruning/plot_10_lottery_ticket.html"><span class="doc">The lottery ticket hypothesis (2019)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The lottery ticket hypothesis (2019)</div>
+</div></div></section>
+<section id="lora">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">2021 – LoRA</a><a class="headerlink" href="#lora" title="Link to this heading">#</a></h2>
+<p>Hu and colleagues froze the pretrained weights and trained only a low-rank update, on the
+hypothesis that fine-tuning changes have low intrinsic rank:</p>
+<div class="math notranslate nohighlight">
+\[h = x W_0 + \frac{\alpha}{r}\, x A B, \qquad
+A \in \mathbb R^{d \times r},\ B \in \mathbb R^{r \times k},\ B_0 = 0 .\]</div>
+<p>The update can be merged into <span class="math notranslate nohighlight">\(W_0\)</span> after training, so inference costs nothing extra.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.lora.LoRALinear" title="generativeaikit.efficiency.systems.lora.LoRALinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.lora.LoRALinear</span></code></a>,
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.lora.apply_lora" title="generativeaikit.efficiency.systems.lora.apply_lora"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_lora()</span></code></a> and
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.lora.merge_lora" title="generativeaikit.efficiency.systems.lora.merge_lora"><code class="xref py py-func docutils literal notranslate"><span class="pre">merge_lora()</span></code></a>. The example adapts the TinyGPT checkpoint
+to upper-case Shakespeare at ranks 1 to 8, compares with full fine-tuning, and checks that the
+merged model has the same outputs and each update has rank <span class="math notranslate nohighlight">\(r\)</span>.</p>
+<p><em>References:</em> E. J. Hu et al., “LoRA: low-rank adaptation of large language models”, ICLR
+2022, <a class="reference external" href="https://arxiv.org/abs/2106.09685">arXiv:2106.09685</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hu et al. froze the pretrained weights and trained only a low-rank update:"><img alt="" src="../_images/sphx_glr_plot_11_lora_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/adaptation/plot_11_lora.html"><span class="doc">LoRA (2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">LoRA (2021)</div>
+</div></div></section>
+<section id="switch-transformers">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">2021 – Switch Transformers</a><a class="headerlink" href="#switch-transformers" title="Link to this heading">#</a></h2>
+<p>Fedus, Zoph and Shazeer routed each token to a single expert (<span class="math notranslate nohighlight">\(k = 1\)</span>), capped each
+expert at a capacity, and replaced the importance loss with a differentiable load-balancing
+loss:</p>
+<div class="math notranslate nohighlight">
+\[C = \Big\lceil c\, \frac{N}{E} \Big\rceil, \qquad
+L_{\text{aux}} = E \sum_{i=1}^{E} f_i P_i ,\]</div>
+<p>with <span class="math notranslate nohighlight">\(f_i\)</span> the fraction of tokens dispatched to expert <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(P_i\)</span> its
+mean router probability. Tokens beyond capacity are dropped and pass through the residual.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.moe.MoELayer" title="generativeaikit.efficiency.systems.moe.MoELayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.moe.MoELayer</span></code></a> with <code class="docutils literal notranslate"><span class="pre">k=1</span></code> and
+<code class="docutils literal notranslate"><span class="pre">capacity_factor</span></code>, and <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.moe.load_balancing_loss" title="generativeaikit.efficiency.systems.moe.load_balancing_loss"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_balancing_loss()</span></code></a>. The
+example sweeps the capacity factor with and without the auxiliary loss and checks routing,
+drops and the loss against a hand-built first-come-first-served dispatch.</p>
+<p><em>References:</em> W. Fedus, B. Zoph and N. Shazeer, “Switch Transformers: scaling to trillion
+parameter models with simple and efficient sparsity”, <em>JMLR</em> 23 (2022), <a class="reference external" href="https://arxiv.org/abs/2101.03961">arXiv:2101.03961</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Fedus, Zoph and Shazeer route every token to a single expert (k = 1), which halves the router compute and communication of top-2 and still trains well. Each expert has a fixed capacity,"><img alt="" src="../_images/sphx_glr_plot_12_switch_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/experts/plot_12_switch.html"><span class="doc">Switch Transformers (2021)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Switch Transformers (2021)</div>
+</div></div></section>
+<section id="llm-int8">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2022 – LLM.int8()</a><a class="headerlink" href="#llm-int8" title="Link to this heading">#</a></h2>
+<p>Dettmers and colleagues found that large transformers develop a few hidden features with
+huge magnitudes, which ruin absmax 8-bit quantization. They split the product: the outlier
+columns run in floating point, the rest in int8 with vector-wise scales:</p>
+<div class="math notranslate nohighlight">
+\[X W = \sum_{j \in O} X_{:,j} W_{j,:}
++ s_X s_W^\top \odot \sum_{j \notin O} \hat X_{:,j} \hat W_{j,:}, \qquad
+O = \{ j : \max_i |X_{ij}| \ge c \} .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.quantization.llm_int8_matmul" title="generativeaikit.efficiency.systems.quantization.llm_int8_matmul"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.quantization.llm_int8_matmul()</span></code></a> and
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.quantization.absmax_quantize" title="generativeaikit.efficiency.systems.quantization.absmax_quantize"><code class="xref py py-func docutils literal notranslate"><span class="pre">absmax_quantize()</span></code></a>. The example plants
+outlier features of growing size in the TinyGPT (rescaling the weights so the function is
+unchanged) and compares perplexity under vector-wise int8 and the decomposition.</p>
+<p><em>References:</em> T. Dettmers, M. Lewis, Y. Belkada and L. Zettlemoyer, “LLM.int8(): 8-bit matrix
+multiplication for transformers at scale”, NeurIPS 2022, <a class="reference external" href="https://arxiv.org/abs/2208.07339">arXiv:2208.07339</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Dettmers et al. found that transformers past about 6.7B parameters grow a few outlier features: hidden dimensions whose values reach 20 or more in nearly every layer. One absmax scale per token row is then set by the outlier, and every ordinary value rounds to zero. LLM.int8() splits the product by feature:"><img alt="" src="../_images/sphx_glr_plot_13_llm_int8_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/quantization/plot_13_llm_int8.html"><span class="doc">LLM.int8() (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">LLM.int8() (2022)</div>
+</div></div></section>
+<section id="flashattention">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2022 – FlashAttention</a><a class="headerlink" href="#flashattention" title="Link to this heading">#</a></h2>
+<p>Dao and colleagues made attention IO-aware: tile <span class="math notranslate nohighlight">\(Q\)</span>, <span class="math notranslate nohighlight">\(K\)</span> and <span class="math notranslate nohighlight">\(V\)</span> into
+blocks that fit in on-chip SRAM, apply the online softmax across key blocks, and never write
+the <span class="math notranslate nohighlight">\(N \times N\)</span> score matrix to slow memory. The traffic drops from
+<span class="math notranslate nohighlight">\(\Theta(Nd + N^2)\)</span> to</p>
+<div class="math notranslate nohighlight">
+\[\Theta\!\Big(\frac{N^2 d^2}{M}\Big) \quad\text{for SRAM size}\ d \le M \le N d .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.flash.flash_attention" title="generativeaikit.efficiency.systems.flash.flash_attention"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.flash.flash_attention()</span></code></a> with
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.flash.block_sizes" title="generativeaikit.efficiency.systems.flash.block_sizes"><code class="xref py py-func docutils literal notranslate"><span class="pre">block_sizes()</span></code></a>, compared with
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.flash.naive_attention" title="generativeaikit.efficiency.systems.flash.naive_attention"><code class="xref py py-func docutils literal notranslate"><span class="pre">naive_attention()</span></code></a>; both count simulated reads and
+writes of the slow memory. The example checks exact equality of the outputs and the traffic
+scaling in <span class="math notranslate nohighlight">\(N\)</span>.</p>
+<p><em>References:</em> T. Dao, D. Y. Fu, S. Ermon, A. Rudra and C. Ré, “FlashAttention: fast and
+memory-efficient exact attention with IO-awareness”, NeurIPS 2022, <a class="reference external" href="https://arxiv.org/abs/2205.14135">arXiv:2205.14135</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Standard attention writes the N \times N scores to slow memory, reads them back for the softmax and again for the product with V. Dao et al. tile Q, K, V into blocks that fit in on-chip SRAM of M elements and fold each key block into running statistics with the online softmax, so S and P are never stored:"><img alt="" src="../_images/sphx_glr_plot_14_flash_attention_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/attention/plot_14_flash_attention.html"><span class="doc">FlashAttention (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">FlashAttention (2022)</div>
+</div></div></section>
+<section id="gptq">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2022 – GPTQ</a><a class="headerlink" href="#gptq" title="Link to this heading">#</a></h2>
+<p>Frantar and colleagues made OBS fast enough for billion-parameter models by quantizing the
+weights of a layer in a fixed column order, so the inverse Hessian is shared by all rows, and
+by updating the not-yet-quantized weights in lazy blocks:</p>
+<div class="math notranslate nohighlight">
+\[\delta_F = -\frac{w_q - \operatorname{quant}(w_q)}{[H_F^{-1}]_{qq}}\,
+(H_F^{-1})_{:,q}, \qquad H = 2 X^\top X .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.gptq.gptq_quantize" title="generativeaikit.efficiency.systems.gptq.gptq_quantize"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.gptq.gptq_quantize()</span></code></a> against
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.gptq.rtn_quantize" title="generativeaikit.efficiency.systems.gptq.rtn_quantize"><code class="xref py py-func docutils literal notranslate"><span class="pre">rtn_quantize()</span></code></a>, scored by
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.gptq.layer_error" title="generativeaikit.efficiency.systems.gptq.layer_error"><code class="xref py py-func docutils literal notranslate"><span class="pre">layer_error()</span></code></a>. The example quantizes the TinyGPT
+checkpoint at 2 to 5 bits and checks that with a diagonal Hessian GPTQ reduces to RTN. The
+inverse Hessian is formed explicitly before its Cholesky factor, which is fine at this size.</p>
+<p><em>References:</em> E. Frantar, S. Ashkboos, T. Hoefler and D. Alistarh, “GPTQ: accurate
+post-training quantization for generative pre-trained transformers”, ICLR 2023,
+<a class="reference external" href="https://arxiv.org/abs/2210.17323">arXiv:2210.17323</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Frantar, Ashkboos, Hoefler and Alistarh quantized GPT-scale weights to 3-4 bits in one shot. Like Optimal Brain Surgeon, each rounding error is compensated by the weights not yet quantized; unlike OBS, the order is fixed, so one Cholesky factor U of H^{-1} = (2X^\top X + \lambda I)^{-1} serves every output and every step:"><img alt="" src="../_images/sphx_glr_plot_15_gptq_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/quantization/plot_15_gptq.html"><span class="doc">GPTQ (2022)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">GPTQ (2022)</div>
+</div></div></section>
+<section id="sparsegpt">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2023 – SparseGPT</a><a class="headerlink" href="#sparsegpt" title="Link to this heading">#</a></h2>
+<p>Frantar and Alistarh applied the same column-by-column OBS update to pruning: in each block
+of columns choose the mask by the OBS saliency, then compensate the remaining weights:</p>
+<div class="math notranslate nohighlight">
+\[\varepsilon_{ij} = \frac{w_{ij}^2}{[H^{-1}]_{jj}^2}, \qquad
+W_{:,j+1:} \leftarrow W_{:,j+1:} - \frac{W_{:,j}}{[H^{-1}]_{jj}}\, H^{-1}_{j,j+1:} .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.pruning.sparsegpt_prune" title="generativeaikit.efficiency.systems.pruning.sparsegpt_prune"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.pruning.sparsegpt_prune()</span></code></a>. The example
+compares it with magnitude pruning on the TinyGPT checkpoint, unstructured and in the
+2:4 pattern, and checks that every group of four weights keeps exactly two. Like the paper,
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.model.compress_model" title="generativeaikit.efficiency.systems.model.compress_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">compress_model()</span></code></a> compresses the layers sequentially,
+each on the inputs of the already pruned layers before it.</p>
+<p><em>References:</em> E. Frantar and D. Alistarh, “SparseGPT: massive language models can be
+accurately pruned in one-shot”, ICML 2023, <a class="reference external" href="https://arxiv.org/abs/2301.00774">arXiv:2301.00774</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Frantar and Alistarh made OBS-style compensation cheap enough for billion-parameter models. Columns are visited left to right; each pruned weight&#x27;s error is spread over the not yet visited columns through the Cholesky factor of H^{-1}, with H = 2XX^\top + \lambda I:"><img alt="" src="../_images/sphx_glr_plot_16_sparsegpt_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/pruning/plot_16_sparsegpt.html"><span class="doc">SparseGPT (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">SparseGPT (2023)</div>
+</div></div></section>
+<section id="heavy-hitter-oracle">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2023 – Heavy-Hitter Oracle</a><a class="headerlink" href="#heavy-hitter-oracle" title="Link to this heading">#</a></h2>
+<p>Zhang and colleagues observed that a few tokens receive most of the attention mass. H2O keeps
+a fixed KV-cache budget split between the most recent tokens and the “heavy hitters” with the
+largest accumulated attention, and evicts the rest:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal S_t = \operatorname{Recent}_r(t) \cup
+\operatorname{top}_{B - r}\Big\{ j : \sum_{s \le t} a_{s j} \Big\} .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.serving.evict_attention" title="generativeaikit.efficiency.systems.serving.evict_attention"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.serving.evict_attention()</span></code></a> with the
+<code class="docutils literal notranslate"><span class="pre">&quot;h2o&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;recent&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code> policies. On simulated heads with heavy hitters
+H2O wins clearly; the TinyGPT heads attend locally and the premise fails, so the recent window
+beats it. The check recomputes every bounded step from the reported cache contents.</p>
+<p><em>References:</em> Z. Zhang et al., “H2O: Heavy-Hitter Oracle for efficient generative inference
+of large language models”, NeurIPS 2023, <a class="reference external" href="https://arxiv.org/abs/2306.14048">arXiv:2306.14048</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The KV cache grows with every generated token. Zhang et al. observed that the attention mass of large trained models concentrates on a few heavy-hitter tokens, and that a token&#x27;s attention so far predicts its attention later. H2O keeps a fixed budget of k keys: the most recent ones plus those with the largest accumulated attention, evicting at step t"><img alt="" src="../_images/sphx_glr_plot_17_h2o_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/serving/plot_17_h2o.html"><span class="doc">Heavy-Hitter Oracle (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Heavy-Hitter Oracle (2023)</div>
+</div></div></section>
+<section id="pagedattention">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2023 – PagedAttention</a><a class="headerlink" href="#pagedattention" title="Link to this heading">#</a></h2>
+<p>Kwon and colleagues stored the KV cache in fixed-size blocks mapped through a per-request
+block table, like virtual memory pages. Contiguous allocation reserves the maximum length for
+every request; paging wastes at most one partly filled block:</p>
+<div class="math notranslate nohighlight">
+\[\text{waste}_{\text{paged}} &lt; B \ \text{slots per request}, \qquad
+\text{waste}_{\text{contig}} = L_{\max} - L .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.serving.BlockAllocator" title="generativeaikit.efficiency.systems.serving.BlockAllocator"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.serving.BlockAllocator</span></code></a>,
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.serving.paged_attention" title="generativeaikit.efficiency.systems.serving.paged_attention"><code class="xref py py-func docutils literal notranslate"><span class="pre">paged_attention()</span></code></a> and
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.serving.simulate_serving" title="generativeaikit.efficiency.systems.serving.simulate_serving"><code class="xref py py-func docutils literal notranslate"><span class="pre">simulate_serving()</span></code></a> on a synthetic
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.serving.request_trace" title="generativeaikit.efficiency.systems.serving.request_trace"><code class="xref py py-func docutils literal notranslate"><span class="pre">request_trace()</span></code></a>. The example checks that attention
+through a block table equals contiguous attention and compares batch size and throughput of
+the two allocators.</p>
+<p><em>References:</em> W. Kwon et al., “Efficient memory management for large language model serving
+with PagedAttention”, SOSP 2023, <a class="reference external" href="https://arxiv.org/abs/2309.06180">arXiv:2309.06180</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A server batches many requests whose KV caches grow one token per step, and it cannot know the output lengths in advance. Reserving the maximum length for each request leaves most of the memory empty (internal fragmentation). Kwon et al. borrowed virtual memory from operating systems: the KV cache lives in fixed-size blocks that are allocated on demand and located through a per-sequence block table, so a sequence wastes less than one block:"><img alt="" src="../_images/sphx_glr_plot_18_paged_attention_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/serving/plot_18_paged_attention.html"><span class="doc">PagedAttention (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">PagedAttention (2023)</div>
+</div></div></section>
+<section id="qlora">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">2023 – QLoRA</a><a class="headerlink" href="#qlora" title="Link to this heading">#</a></h2>
+<p>Dettmers and colleagues fine-tuned LoRA adapters on top of a 4-bit base. Their NormalFloat4
+data type places its 16 levels at quantiles of a standard normal, so blockwise absmax-scaled
+Gaussian weights use every level equally:</p>
+<div class="math notranslate nohighlight">
+\[q_i = \tfrac12\Big(\Phi^{-1}\big(\tfrac{i}{17}\big) + \Phi^{-1}\big(\tfrac{i+1}{17}\big)\Big),
+\qquad \hat w = s_b\, q_{c(w)},\ s_b = \max_{w \in b} |w| .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.quantization.nf4_levels" title="generativeaikit.efficiency.systems.quantization.nf4_levels"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.quantization.nf4_levels()</span></code></a>,
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.quantization.nf4_quantize" title="generativeaikit.efficiency.systems.quantization.nf4_quantize"><code class="xref py py-func docutils literal notranslate"><span class="pre">nf4_quantize()</span></code></a> and
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.lora.apply_lora" title="generativeaikit.efficiency.systems.lora.apply_lora"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_lora()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">quantize=&quot;nf4&quot;</span></code>. The level
+construction is simplified to symmetric halves with an exact zero; double quantization of the
+scales and paged optimizers are omitted.</p>
+<p><em>References:</em> T. Dettmers, A. Pagnoni, A. Holtzman and L. Zettlemoyer, “QLoRA: efficient
+finetuning of quantized LLMs”, NeurIPS 2023, <a class="reference external" href="https://arxiv.org/abs/2305.14314">arXiv:2305.14314</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Dettmers et al. stored the frozen base weights of a LoRA model in 4 bits. Pretrained weights are close to normal, so instead of 16 evenly spaced levels NF4 puts one level at each of 16 equal-mass quantiles of \mathcal N(0, 1), rescaled to [-1, 1] and applied blockwise after dividing by the block&#x27;s absmax:"><img alt="" src="../_images/sphx_glr_plot_19_qlora_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/adaptation/plot_19_qlora.html"><span class="doc">QLoRA and NormalFloat4 (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">QLoRA and NormalFloat4 (2023)</div>
+</div></div></section>
+<section id="activation-aware-weight-quantization">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">2023 – Activation-aware weight quantization</a><a class="headerlink" href="#activation-aware-weight-quantization" title="Link to this heading">#</a></h2>
+<p>Lin and colleagues noticed that the weights that matter are those multiplied by large
+activations. Scaling those input channels up before quantization, and the activations down,
+protects them without mixed precision:</p>
+<div class="math notranslate nohighlight">
+\[Q(W \operatorname{diag}(s))\, \operatorname{diag}(s)^{-1} X, \qquad
+s = \bar{|x|}^{\alpha},\ \alpha^\star = \arg\min_\alpha
+\lVert Q(W \operatorname{diag}(s))\operatorname{diag}(s)^{-1} X - W X \rVert .\]</div>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.gptq.awq_quantize" title="generativeaikit.efficiency.systems.gptq.awq_quantize"><code class="xref py py-func docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.gptq.awq_quantize()</span></code></a> searches
+<span class="math notranslate nohighlight">\(\alpha\)</span> on a grid per layer. The example compares RTN, AWQ and GPTQ at 2 to 5 bits on
+the TinyGPT checkpoint and checks that the <span class="math notranslate nohighlight">\(\alpha = 0\)</span> candidate reproduces RTN.</p>
+<p><em>References:</em> J. Lin et al., “AWQ: activation-aware weight quantization for on-device LLM
+compression and acceleration”, MLSys 2024, <a class="reference external" href="https://arxiv.org/abs/2306.00978">arXiv:2306.00978</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Lin et al. observed that the weights of about 1% of the input channels -- those with large activations -- carry most of a layer&#x27;s output. Rather than keep them in float, AWQ scales those channels up before rounding and divides the activations by the same factor, which leaves the float product unchanged:"><img alt="" src="../_images/sphx_glr_plot_20_awq_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/quantization/plot_20_awq.html"><span class="doc">Activation-aware weight quantization (2023)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Activation-aware weight quantization (2023)</div>
+</div></div></section>
+<section id="bitnet-b1-58-check">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">2024 – BitNet b1.58 [check]</a><a class="headerlink" href="#bitnet-b1-58-check" title="Link to this heading">#</a></h2>
+<p>Ma and colleagues trained transformers whose linear layers hold ternary weights
+<span class="math notranslate nohighlight">\(\{-1, 0, 1\}\)</span>, about 1.58 bits each, with 8-bit activations. The weights are scaled by
+their mean absolute value and rounded; the straight-through estimator passes gradients to a
+latent full-precision copy:</p>
+<div class="math notranslate nohighlight">
+\[\widetilde W = \operatorname{clip}\!\Big(\operatorname{round}\Big(\frac{W}{\gamma +
+\epsilon}\Big), -1, 1\Big), \qquad \gamma = \frac{1}{nm} \sum_{ij} |W_{ij}| .\]</div>
+<p>Matrix products then need only additions and subtractions.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.bitnet.BitLinear" title="generativeaikit.efficiency.systems.bitnet.BitLinear"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.efficiency.systems.bitnet.BitLinear</span></code></a>,
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.bitnet.ternary_quantize" title="generativeaikit.efficiency.systems.bitnet.ternary_quantize"><code class="xref py py-func docutils literal notranslate"><span class="pre">ternary_quantize()</span></code></a> and
+<a class="reference internal" href="../api/efficiency.html#generativeaikit.efficiency.systems.bitnet.bitnet" title="generativeaikit.efficiency.systems.bitnet.bitnet"><code class="xref py py-func docutils literal notranslate"><span class="pre">bitnet()</span></code></a>, which swaps every linear layer of a
+TinyGPT. The example compares post-training ternarization with ternary-aware training, then
+trains ternary and float models from scratch, and checks the straight-through gradient; the claim that ternary matches float holds in the
+paper only from about 3B parameters, so the tiny model shows a gap.</p>
+<p><em>References:</em> S. Ma et al., “The era of 1-bit LLMs: all large language models are in 1.58
+bits” (2024), <a class="reference external" href="https://arxiv.org/abs/2402.17764">arXiv:2402.17764</a>.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Ma et al. trained transformers whose every linear weight is -1, 0 or +1 times one per-tensor scale -- \log_2 3 \approx 1.58 bits -- with 8-bit absmax activations. The forward pass uses the ternary weights; the backward pass treats rounding as the identity (the straight-through estimator) and updates a latent float copy W:"><img alt="" src="../_images/sphx_glr_plot_21_bitnet_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/efficiency/quantization/plot_21_bitnet.html"><span class="doc">BitNet b1.58 (2024) [check]</span></a></p>
+  <div class="sphx-glr-thumbnail-title">BitNet b1.58 (2024) [check]</div>
+</div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="decoding_breakthroughs.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Decoding: breakthroughs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="reasoning_breakthroughs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Reasoning: breakthroughs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optimal-brain-damage">1989 – Optimal Brain Damage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adaptive-mixtures-of-local-experts">1991 – Adaptive mixtures of local experts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optimal-brain-surgeon">1993 – Optimal Brain Surgeon</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-compression-with-munge">2006 – Model compression with MUNGE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distilling-the-knowledge-in-a-neural-network">2015 – Distilling the knowledge in a neural network</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deep-compression">2015 – Deep compression</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sparsely-gated-mixture-of-experts">2017 – Sparsely-gated mixture of experts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integer-only-inference">2018 – Integer-only inference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#online-normalizer-for-softmax">2018 – Online normalizer for softmax</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-lottery-ticket-hypothesis">2019 – The lottery ticket hypothesis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lora">2021 – LoRA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#switch-transformers">2021 – Switch Transformers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-int8">2022 – LLM.int8()</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flashattention">2022 – FlashAttention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gptq">2022 – GPTQ</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sparsegpt">2023 – SparseGPT</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#heavy-hitter-oracle">2023 – Heavy-Hitter Oracle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pagedattention">2023 – PagedAttention</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#qlora">2023 – QLoRA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#activation-aware-weight-quantization">2023 – Activation-aware weight quantization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bitnet-b1-58-check">2024 – BitNet b1.58 [check]</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/history/efficiency_breakthroughs.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

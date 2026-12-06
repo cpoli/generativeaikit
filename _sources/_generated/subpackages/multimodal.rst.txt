@@ -1,0 +1,32 @@
+generativeaikit.multimodal: Multimodal models
+=============================================
+
+Contrastive image-text pairs, captioning, vision transformers on patches, and text-conditioned generation of synthetic shapes.
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: History
+      :link: /history/multimodal_breakthroughs
+      :link-type: doc
+
+      The breakthroughs behind this subpackage, linked to the implementation.
+
+   .. grid-item-card:: Examples
+      :link: /api/gallery/multimodal/index
+      :link-type: doc
+
+      The runnable example gallery.
+
+   .. grid-item-card:: Exercises
+      :link: /exercises/multimodal
+      :link-type: doc
+
+      Exercises with worked solutions.
+
+   .. grid-item-card:: API reference
+      :link: /api/multimodal
+      :link-type: doc
+
+      Every public class and function.
+

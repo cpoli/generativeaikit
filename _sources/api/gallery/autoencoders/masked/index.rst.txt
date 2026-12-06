@@ -1,0 +1,51 @@
+
+
+.. _sphx_glr_api_gallery_autoencoders_masked:
+
+Masked autoencoders
+-------------------
+
+Hide most of the input and reconstruct it: the masked autoencoder encodes only the
+visible patches of an image and asks a light decoder to fill in the rest.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="He, Chen, Xie, Li, Dollár and Girshick cut an image into patches, hid a large random fraction of them, and trained a transformer to reconstruct the hidden pixels. The encoder sees only the visible patches; a small decoder receives their encodings plus a shared mask token at every hidden position. The loss counts the hidden patches only:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/masked/images/thumb/sphx_glr_plot_15_masked_autoencoder_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/masked/plot_15_masked_autoencoder`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Masked autoencoder (2021)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/autoencoders/masked/plot_15_masked_autoencoder
+

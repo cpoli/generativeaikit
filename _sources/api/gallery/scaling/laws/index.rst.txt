@@ -1,0 +1,105 @@
+
+
+.. _sphx_glr_api_gallery_scaling_laws:
+
+Power laws of language models
+-----------------------------
+
+Loss against data, parameters, modality and fine-tuning data, fitted to loss tables of
+tiny Shakespeare, pixel and arithmetic models that ship as checkpoints.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hestness and colleagues at Baidu trained models on growing slices of their data for translation, language modelling, image classification and speech, tuning the model size at every slice, and found the same three regions each time: a small-data region near guessing, a power-law region">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/laws/images/thumb/sphx_glr_plot_03_hestness_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/laws/plot_03_hestness`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Deep learning scaling is predictable, empirically (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kaplan and colleagues at OpenAI trained Transformers from 768 to 1.5 billion non-embedding parameters on up to 23 billion tokens and found that one formula covers both the model-limited and the data-limited regime,">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/laws/images/thumb/sphx_glr_plot_05_kaplan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/laws/plot_05_kaplan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaling laws for neural language models (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Henighan and colleagues at OpenAI asked whether Kaplan&#x27;s power laws were a fact about English or about autoregressive models. They trained the same Transformers on images, video, multimodal pairs and mathematics and found, for every modality,">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/laws/images/thumb/sphx_glr_plot_07_henighan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/laws/plot_07_henighan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaling laws for autoregressive generative modeling (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hernandez and colleagues pretrained Transformers on English text, fine-tuned them on Python code, and asked how many code tokens the pretraining was worth. If a model fine-tuned on D_F tokens reaches the loss that training from scratch reaches with D_E tokens, the effective data transferred is D_T = D_E - D_F, and across sizes and data they found">
+
+.. only:: html
+
+  .. image:: /api/gallery/scaling/laws/images/thumb/sphx_glr_plot_08_hernandez_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/scaling/laws/plot_08_hernandez`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaling laws for transfer (2021)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/scaling/laws/plot_03_hestness
+   /api/gallery/scaling/laws/plot_05_kaplan
+   /api/gallery/scaling/laws/plot_07_henighan
+   /api/gallery/scaling/laws/plot_08_hernandez
+

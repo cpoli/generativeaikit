@@ -1,0 +1,69 @@
+
+
+.. _sphx_glr_api_gallery_ngrams_suffix_arrays:
+
+Suffix arrays and unbounded n-grams
+-----------------------------------
+
+Manber and Myers' suffix array, and the infini-gram model that uses it to
+back off from the longest matching context of any length.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Udi Manber and Gene Myers introduced the suffix array: the starting positions of all suffixes of a text, sorted lexicographically. Every occurrence of a pattern then lies in one contiguous block, found by binary search in O(m \log N). They built it by prefix doubling: sort by the first k symbols, then use those ranks as keys to sort by the first 2k,">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/suffix_arrays/images/thumb/sphx_glr_plot_10_suffix_arrays_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/suffix_arrays/plot_10_suffix_arrays`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Manber and Myers' suffix arrays (1990)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jiacheng Liu, Sewon Min, Luke Zettlemoyer, Yejin Choi and Hannaneh Hajishirzi built suffix arrays over trillions of tokens and revived the n-gram model with no limit on n. The \infty-gram backs off from the whole history to its longest suffix h&#x27; that occurs in the corpus,">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/suffix_arrays/images/thumb/sphx_glr_plot_17_infinigram_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/suffix_arrays/plot_17_infinigram`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Infini-gram (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/ngrams/suffix_arrays/plot_10_suffix_arrays
+   /api/gallery/ngrams/suffix_arrays/plot_17_infinigram
+

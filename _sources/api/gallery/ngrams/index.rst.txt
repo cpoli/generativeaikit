@@ -1,0 +1,442 @@
+:orphan:
+
+generativeaikit.ngrams
+======================
+
+Gallery examples for :mod:`generativeaikit.ngrams`, one per breakthrough on
+:doc:`/history/ngrams_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Word associations, classes and embeddings
+-----------------------------------------
+
+Pointwise mutual information, Brown clusters and Bengio's neural
+probabilistic language model: sharing statistics between similar words.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kenneth Church and Patrick Hanks proposed measuring word association for lexicography with pointwise mutual information over a small window,">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/classes/images/thumb/sphx_glr_plot_09_church_hanks_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/classes/plot_09_church_hanks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Church and Hanks' association ratio (1990)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Peter Brown and colleagues at IBM grouped words into classes for a class bigram model P(w_t \mid w_{t-1}) = P(w_t \mid c_t)\, P(c_t \mid c_{t-1}). They merged classes greedily, each time choosing the merge that loses the least average mutual information between adjacent classes,">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/classes/images/thumb/sphx_glr_plot_11_brown_clusters_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/classes/plot_11_brown_clusters`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Brown clustering (1992)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Yoshua Bengio, Réjean Ducharme, Pascal Vincent and Christian Jauvin learned a vector C(w) for every word together with a network that predicts the next word from the vectors of the previous ones:">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/classes/images/thumb/sphx_glr_plot_14_bengio_nplm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/classes/plot_14_bengio_nplm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bengio's neural probabilistic language model (2003)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Information and statistics of text
+----------------------------------
+
+Markov's letter chains, Shannon's n-gram approximations and entropy bounds,
+Zipf's law and perplexity: how to measure how predictable language is.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Andrey Markov counted the vowels and consonants in the first 20,000 letters of Pushkin&#x27;s Eugene Onegin to show that the law of large numbers holds for dependent variables. A vowel followed a vowel far less often than the overall vowel rate would predict: the next letter depends on the current one. The two-state chain he estimated was the first statistical model of text.">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/information/images/thumb/sphx_glr_plot_01_markov_chains_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/information/plot_01_markov_chains`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Markov's chains of letters (1913)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In A Mathematical Theory of Communication Claude Shannon modelled a source of text as a Markov process and showed a ladder of approximations to English: random letters, letters with the right frequencies, then letters and words drawn from bigram and trigram statistics. Each step looked more like English, and each lowered the information per symbol.">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/information/images/thumb/sphx_glr_plot_02_shannon_approximations_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/information/plot_02_shannon_approximations`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Shannon's n-gram approximations to English (1948)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="George Kingsley Zipf observed that if words are ranked by frequency, the frequency of the word at rank r falls roughly as C / r^s with s \approx 1. A few words are very common and most are rare: however much text is counted, new words keep appearing. This long tail is why every n-gram model needs smoothing.">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/information/images/thumb/sphx_glr_plot_03_zipf_law_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/information/plot_03_zipf_law`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Zipf's law of word frequencies (1949)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In Prediction and Entropy of Printed English Shannon estimated the entropy of English two ways. The n-gram entropies F_N fall as more context is used. A human subject guessing each letter of a text gives a sequence of guess ranks, and the rank frequencies bound the entropy from above and below; Shannon put English at about one bit per letter.">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/information/images/thumb/sphx_glr_plot_04_shannon_entropy_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/information/plot_04_shannon_entropy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Shannon's entropy of printed English (1951)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jelinek, Mercer, Bahl and Baker proposed perplexity as the measure of how hard a speech recognition task is for a given language model: the exponential of the cross-entropy on test text,">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/information/images/thumb/sphx_glr_plot_06_perplexity_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/information/plot_06_perplexity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Perplexity (1977)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Smoothing n-gram models
+-----------------------
+
+From Good-Turing to Kneser-Ney, hierarchical Pitman-Yor processes and stupid
+backoff: every method that gives unseen n-grams some probability, scored by
+perplexity on held-out Shakespeare.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="I. J. Good, building on wartime work with Alan Turing, estimated how often an event seen r times will really occur. With N_r the number of distinct events seen exactly r times in N observations, the adjusted count is">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_05_good_turing_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_05_good_turing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Good-Turing frequency estimation (1953)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frederick Jelinek and Robert Mercer mixed models of every order,">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_07_jelinek_mercer_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_07_jelinek_mercer`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Jelinek-Mercer interpolation (1980)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Slava Katz discounted the counts of rare n-grams with Good-Turing and gave the freed mass to the lower-order model, but only for words never seen after the context:">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_08_katz_backoff_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_08_katz_backoff`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Katz backoff (1987)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Reinhard Kneser and Hermann Ney noticed that the lower-order model is only used when the full context fails, so it should not predict how often a word occurs but in how many different contexts it occurs. Their lower order uses continuation counts N_{1+}(\bullet w), the number of distinct words seen before w, and an absolute discount D:">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_12_kneser_ney_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_12_kneser_ney`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Kneser-Ney smoothing (1995)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Stanley Chen and Joshua Goodman compared every smoothing method of the day on corpora of many sizes and found interpolated Kneser-Ney best. Their modified version uses three discounts per order, for n-grams seen once, twice and three or more times, set from the counts of counts:">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_13_chen_goodman_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_13_chen_goodman`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Chen and Goodman's modified Kneser-Ney (1996)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Yee Whye Teh showed that interpolated Kneser-Ney is an approximation to a Bayesian model. Each context&#x27;s next-word distribution G_h is drawn from a Pitman-Yor process whose base measure is the distribution of the shorter context,">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_15_hierarchical_pitman_yor_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_15_hierarchical_pitman_yor`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hierarchical Pitman-Yor language models (2006)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Thorsten Brants and colleagues at Google trained 5-gram models on up to two trillion words. Normalized smoothing was too costly at that scale, so they used a score that is not a probability at all:">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/smoothing/images/thumb/sphx_glr_plot_16_stupid_backoff_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/smoothing/plot_16_stupid_backoff`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Stupid backoff (2007)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Suffix arrays and unbounded n-grams
+-----------------------------------
+
+Manber and Myers' suffix array, and the infini-gram model that uses it to
+back off from the longest matching context of any length.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Udi Manber and Gene Myers introduced the suffix array: the starting positions of all suffixes of a text, sorted lexicographically. Every occurrence of a pattern then lies in one contiguous block, found by binary search in O(m \log N). They built it by prefix doubling: sort by the first k symbols, then use those ranks as keys to sort by the first 2k,">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/suffix_arrays/images/thumb/sphx_glr_plot_10_suffix_arrays_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/suffix_arrays/plot_10_suffix_arrays`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Manber and Myers' suffix arrays (1990)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jiacheng Liu, Sewon Min, Luke Zettlemoyer, Yejin Choi and Hannaneh Hajishirzi built suffix arrays over trillions of tokens and revived the n-gram model with no limit on n. The \infty-gram backs off from the whole history to its longest suffix h&#x27; that occurs in the corpus,">
+
+.. only:: html
+
+  .. image:: /api/gallery/ngrams/suffix_arrays/images/thumb/sphx_glr_plot_17_infinigram_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/ngrams/suffix_arrays/plot_17_infinigram`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Infini-gram (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/ngrams/classes/index.rst
+   /api/gallery/ngrams/information/index.rst
+   /api/gallery/ngrams/smoothing/index.rst
+   /api/gallery/ngrams/suffix_arrays/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: ngrams_python.zip </api/gallery/ngrams/ngrams_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: ngrams_jupyter.zip </api/gallery/ngrams/ngrams_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

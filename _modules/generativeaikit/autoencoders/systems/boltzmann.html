@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>generativeaikit.autoencoders.systems.boltzmann &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/generativeaikit/autoencoders/systems/boltzmann';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/_modules/generativeaikit/autoencoders/systems/boltzmann.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">generativeaikit.autoencoders.systems.boltzmann</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for generativeaikit.autoencoders.systems.boltzmann</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Boltzmann machines: binary stochastic units with symmetric couplings.</span>
+
+<span class="sd">Ackley, Hinton and Sejnowski (1985) gave a learning rule that needs only two kinds of</span>
+<span class="sd">pairwise statistics: with the visible units clamped to the data and with the machine</span>
+<span class="sd">running freely. Here the machine is small enough that both are computed exactly by</span>
+<span class="sd">enumerating every joint state, and Gibbs sampling is checked against that enumeration.</span>
+
+<span class="sd">References</span>
+<span class="sd">----------</span>
+<span class="sd">Ackley, D. H., Hinton, G. E. and Sejnowski, T. J. (1985). A learning algorithm for</span>
+<span class="sd">Boltzmann machines. *Cognitive Science* 9, 147-169. doi:10.1207/s15516709cog0901_7</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">...</span><span class="w"> </span><span class="kn">import</span> <span class="n">_validation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_SEED</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoltzmannMachine</span><span class="p">,</span> <span class="n">BoltzmannTraining</span><span class="p">,</span> <span class="n">FloatArray</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">all_binary_states</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..utils.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">logsumexp</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"MAX_ENUMERATED_UNITS"</span><span class="p">,</span>
+    <span class="s2">"boltzmann_energy"</span><span class="p">,</span>
+    <span class="s2">"boltzmann_gradient"</span><span class="p">,</span>
+    <span class="s2">"boltzmann_log_likelihood"</span><span class="p">,</span>
+    <span class="s2">"boltzmann_log_partition"</span><span class="p">,</span>
+    <span class="s2">"boltzmann_machine"</span><span class="p">,</span>
+    <span class="s2">"conditional_marginals"</span><span class="p">,</span>
+    <span class="s2">"encoder_mask"</span><span class="p">,</span>
+    <span class="s2">"gibbs_sample"</span><span class="p">,</span>
+    <span class="s2">"train_boltzmann"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">MAX_ENUMERATED_UNITS</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="sd">"""int: The largest machine whose states are enumerated exactly (about a million)."""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sigmoid</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">x</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<div class="viewcode-block" id="encoder_mask">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.systems.boltzmann.encoder_mask">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">encoder_mask</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">n_hidden</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The connectivity of the ``n``-``n_hidden``-``n`` encoder of Ackley et al. (1985).</span>
+
+<span class="sd">    Units are ordered ``V1`` (``n``), ``V2`` (``n``), then the hidden units. Each visible</span>
+<span class="sd">    group is connected within itself and to every hidden unit, the hidden units are</span>
+<span class="sd">    connected to each other, and there are no ``V1``-``V2`` links: everything ``V2``</span>
+<span class="sd">    learns about ``V1`` must pass through the hidden bottleneck.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; encoder_mask(2, 1).astype(int)</span>
+<span class="sd">    array([[0, 1, 0, 0, 1],</span>
+<span class="sd">           [1, 0, 0, 0, 1],</span>
+<span class="sd">           [0, 0, 0, 1, 1],</span>
+<span class="sd">           [0, 0, 1, 0, 1],</span>
+<span class="sd">           [1, 1, 1, 1, 0]])</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">n_hidden</span><span class="p">,</span> <span class="s2">"n_hidden"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">group</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">n_hidden</span><span class="p">])</span>
+    <span class="n">mask</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">group</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">==</span> <span class="n">group</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span> <span class="o">|</span> <span class="p">(</span><span class="n">group</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">fill_diagonal</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">mask</span></div>
+
+
+
+<div class="viewcode-block" id="boltzmann_machine">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.systems.boltzmann.boltzmann_machine">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">boltzmann_machine</span><span class="p">(</span>
+    <span class="n">n_visible</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">n_hidden</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">mask</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_SEED</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BoltzmannMachine</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A Boltzmann machine with small random symmetric couplings and zero biases.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n_visible, n_hidden : int</span>
+<span class="sd">        The unit counts; the visible units come first.</span>
+<span class="sd">    mask : numpy.ndarray, optional</span>
+<span class="sd">        Symmetric boolean connectivity with a false diagonal; fully connected by default.</span>
+<span class="sd">    scale : float</span>
+<span class="sd">        The standard deviation of the initial couplings.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        The seed of the initial couplings.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    BoltzmannMachine</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; m = boltzmann_machine(3, 1, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; m.n_units, bool((m.weights == m.weights.T).all()), float(m.weights[0, 0])</span>
+<span class="sd">    (4, True, 0.0)</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">n_visible</span><span class="p">,</span> <span class="s2">"n_visible"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">n_hidden</span><span class="p">,</span> <span class="s2">"n_hidden"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">positive</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span> <span class="s2">"scale"</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">n_visible</span> <span class="o">+</span> <span class="n">n_hidden</span>
+    <span class="k">if</span> <span class="n">mask</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span> <span class="s2">"mask"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"b"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">mask</span> <span class="o">==</span> <span class="n">mask</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">or</span> <span class="n">mask</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"mask must be symmetric with a false diagonal"</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">triu</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)),</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span> <span class="o">+</span> <span class="n">w</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">*</span> <span class="n">mask</span>
+    <span class="k">return</span> <span class="n">BoltzmannMachine</span><span class="p">(</span><span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">n_visible</span><span class="o">=</span><span class="n">n_visible</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="boltzmann_energy">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.systems.boltzmann.boltzmann_energy">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">boltzmann_energy</span><span class="p">(</span><span class="n">machine</span><span class="p">:</span> <span class="n">BoltzmannMachine</span><span class="p">,</span> <span class="n">states</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The energy :math:`E(s) = -\\tfrac12 s^\\top W s - b^\\top s` of each row of ``states``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; m = BoltzmannMachine(np.array([[0.0, 2.0], [2.0, 0.0]]), np.array([1.0, 0.0]), 1,</span>
+<span class="sd">    ...                      np.array([[False, True], [True, False]]))</span>
+<span class="sd">    &gt;&gt;&gt; boltzmann_energy(m, np.array([[1.0, 1.0], [1.0, 0.0]]))</span>
+<span class="sd">    array([-3., -1.])</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="s2">"states"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">machine</span><span class="o">.</span><span class="n">n_units</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"f"</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ni,ij,nj-&gt;n"</span><span class="p">,</span> <span class="n">states</span><span class="p">,</span> <span class="n">machine</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span> <span class="n">states</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span> <span class="o">-</span> <span class="n">states</span> <span class="o">@</span> <span class="n">machine</span><span class="o">.</span><span class="n">bias</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_size</span><span class="p">(</span><span class="n">machine</span><span class="p">:</span> <span class="n">BoltzmannMachine</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">machine</span><span class="o">.</span><span class="n">n_units</span> <span class="o">&gt;</span> <span class="n">MAX_ENUMERATED_UNITS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"exact enumeration needs at most </span><span class="si">{</span><span class="n">MAX_ENUMERATED_UNITS</span><span class="si">}</span><span class="s2"> units"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="boltzmann_log_partition">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.systems.boltzmann.boltzmann_log_partition">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">boltzmann_log_partition</span><span class="p">(</span><span class="n">machine</span><span class="p">:</span> <span class="n">BoltzmannMachine</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The exact :math:`\\log Z = \\log \\sum_s e^{-E(s)}` by enumerating all states.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; m = boltzmann_machine(2, 0, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; w = float(m.weights[0, 1])</span>
+<span class="sd">    &gt;&gt;&gt; bool(abs(boltzmann_log_partition(m) - np.log(3 + np.exp(w))) &lt; 1e-12)</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">_check_size</span><span class="p">(</span><span class="n">machine</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">logsumexp</span><span class="p">(</span><span class="o">-</span><span class="n">boltzmann_energy</span><span class="p">(</span><span class="n">machine</span><span class="p">,</span> <span class="n">all_binary_states</span><span class="p">(</span><span class="n">machine</span><span class="o">.</span><span class="n">n_units</span><span class="p">))))</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_joint_table</span><span class="p">(</span><span class="n">machine</span><span class="p">:</span> <span class="n">BoltzmannMachine</span><span class="p">,</span> <span class="n">visible</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The states ``(n_data, 2**n_hidden, n_units)`` with ``visible`` clamped and their energies."""</span>
+    <span class="n">hidden</span> <span class="o">=</span> <span class="n">all_binary_states</span><span class="p">(</span><span class="n">machine</span><span class="o">.</span><span class="n">n_units</span> <span class="o">-</span> <span class="n">machine</span><span class="o">.</span><span class="n">n_visible</span><span class="p">)</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">visible</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">hidden</span><span class="p">)</span>
+    <span class="n">states</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">visible</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:],</span> <span class="n">m</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">hidden</span><span class="p">,</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">hidden</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])),</span>
+        <span class="p">],</span>
+        <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">energy</span> <span class="o">=</span> <span class="n">boltzmann_energy</span><span class="p">(</span><span class="n">machine</span><span class="p">,</span> <span class="n">states</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">m</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">states</span><span class="p">,</span> <span class="n">energy</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_visible</span><span class="p">(</span><span class="n">machine</span><span class="p">:</span> <span class="n">BoltzmannMachine</span><span class="p">,</span> <span class="n">visible</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">visible</span><span class="p">,</span> <span class="s2">"visible"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">machine</span><span class="o">.</span><span class="n">n_visible</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"f"</span><span class="p">)</span>
+    <span class="n">_check_size</span><span class="p">(</span><span class="n">machine</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="boltzmann_log_likelihood">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.systems.boltzmann.boltzmann_log_likelihood">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">boltzmann_log_likelihood</span><span class="p">(</span><span class="n">machine</span><span class="p">:</span> <span class="n">BoltzmannMachine</span><span class="p">,</span> <span class="n">visible</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The exact :math:`\\log p(v) = \\log \\sum_h e^{-E(v, h)} - \\log Z` of each row.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    machine : BoltzmannMachine</span>
+<span class="sd">    visible : numpy.ndarray</span>
+<span class="sd">        ``(n, n_visible)`` binary vectors.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        ``(n,)`` log-probabilities in nats.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; m = boltzmann_machine(2, 1, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; v = np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]])</span>
+<span class="sd">    &gt;&gt;&gt; round(float(np.exp(boltzmann_log_likelihood(m, v)).sum()), 12)</span>
+<span class="sd">    1.0</span>
+<span class="sd">    """</span>
+    <span class="n">_check_visible</span><span class="p">(</span><span class="n">machine</span><span class="p">,</span> <span class="n">visible</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">energy</span> <span class="o">=</span> <span class="n">_joint_table</span><span class="p">(</span><span class="n">machine</span><span class="p">,</span> <span class="n">visible</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">logsumexp</span><span class="p">(</span><span class="o">-</span><span class="n">energy</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">boltzmann_log_partition</span><span class="p">(</span><span class="n">machine</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_second_moments</span><span class="p">(</span><span class="n">states</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Weighted :math:`\\langle s s^\\top \\rangle` and :math:`\\langle s \\rangle`."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"k,ki,kj-&gt;ij"</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">states</span><span class="p">,</span> <span class="n">states</span><span class="p">),</span> <span class="n">weights</span> <span class="o">@</span> <span class="n">states</span>
+
+
+<div class="viewcode-block" id="boltzmann_gradient">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.systems.boltzmann.boltzmann_gradient">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">boltzmann_gradient</span><span class="p">(</span>
+    <span class="n">machine</span><span class="p">:</span> <span class="n">BoltzmannMachine</span><span class="p">,</span> <span class="n">visible</span><span class="p">:</span> <span class="n">FloatArray</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FloatArray</span><span class="p">,</span> <span class="n">FloatArray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The exact gradient of the mean log-likelihood: clamped minus free statistics.</span>
+
+<span class="sd">    :math:`\\partial \\langle \\log p(v) \\rangle / \\partial w_{ij} =</span>
+<span class="sd">    \\langle s_i s_j \\rangle_\\text{clamped} - \\langle s_i s_j \\rangle_\\text{free}`,</span>
+<span class="sd">    where ``w_ij`` is the shared value of the symmetric pair (Ackley et al. 1985, eq. 9).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    weights : numpy.ndarray</span>
+<span class="sd">        ``(n, n)`` symmetric, zero where the mask is false.</span>
+<span class="sd">    bias : numpy.ndarray</span>
+<span class="sd">        ``(n,)``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; m = boltzmann_machine(2, 0, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; gw, gb = boltzmann_gradient(m, np.array([[1.0, 1.0]]))</span>
+<span class="sd">    &gt;&gt;&gt; bool((gw == gw.T).all()), bool((gb &gt; 0).all())</span>
+<span class="sd">    (True, True)</span>
+<span class="sd">    """</span>
+    <span class="n">_check_visible</span><span class="p">(</span><span class="n">machine</span><span class="p">,</span> <span class="n">visible</span><span class="p">)</span>
+    <span class="n">states</span><span class="p">,</span> <span class="n">energy</span> <span class="o">=</span> <span class="n">_joint_table</span><span class="p">(</span><span class="n">machine</span><span class="p">,</span> <span class="n">visible</span><span class="p">)</span>
+    <span class="n">post</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">energy</span> <span class="o">-</span> <span class="n">logsumexp</span><span class="p">(</span><span class="o">-</span><span class="n">energy</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">])</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">visible</span><span class="p">)</span>
+    <span class="n">clamped_ss</span><span class="p">,</span> <span class="n">clamped_s</span> <span class="o">=</span> <span class="n">_second_moments</span><span class="p">(</span><span class="n">states</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">machine</span><span class="o">.</span><span class="n">n_units</span><span class="p">),</span> <span class="n">post</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+    <span class="n">every</span> <span class="o">=</span> <span class="n">all_binary_states</span><span class="p">(</span><span class="n">machine</span><span class="o">.</span><span class="n">n_units</span><span class="p">)</span>
+    <span class="n">free_e</span> <span class="o">=</span> <span class="o">-</span><span class="n">boltzmann_energy</span><span class="p">(</span><span class="n">machine</span><span class="p">,</span> <span class="n">every</span><span class="p">)</span>
+    <span class="n">free_ss</span><span class="p">,</span> <span class="n">free_s</span> <span class="o">=</span> <span class="n">_second_moments</span><span class="p">(</span><span class="n">every</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">free_e</span> <span class="o">-</span> <span class="n">logsumexp</span><span class="p">(</span><span class="n">free_e</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">clamped_ss</span> <span class="o">-</span> <span class="n">free_ss</span><span class="p">)</span> <span class="o">*</span> <span class="n">machine</span><span class="o">.</span><span class="n">mask</span><span class="p">,</span> <span class="n">clamped_s</span> <span class="o">-</span> <span class="n">free_s</span></div>
+
+
+
+<div class="viewcode-block" id="gibbs_sample">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.systems.boltzmann.gibbs_sample">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gibbs_sample</span><span class="p">(</span>
+    <span class="n">machine</span><span class="p">:</span> <span class="n">BoltzmannMachine</span><span class="p">,</span>
+    <span class="n">n_samples</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">sweeps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">temperatures</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">clamp</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_SEED</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run sequential Gibbs sweeps, optionally annealed and with the visible units clamped.</span>
+
+<span class="sd">    Each unit in turn becomes 1 with probability</span>
+<span class="sd">    :math:`\\sigma\\big((\\sum_j w_{ij} s_j + b_i) / T\\big)`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    machine : BoltzmannMachine</span>
+<span class="sd">    n_samples : int</span>
+<span class="sd">        The number of independent chains.</span>
+<span class="sd">    sweeps : int</span>
+<span class="sd">        The number of sweeps through all free units.</span>
+<span class="sd">    temperatures : numpy.ndarray, optional</span>
+<span class="sd">        ``(sweeps,)`` an annealing schedule; ``T = 1`` throughout by default.</span>
+<span class="sd">    clamp : numpy.ndarray, optional</span>
+<span class="sd">        ``(n_samples, n_visible)`` visible values held fixed while the hidden units sample.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        The seed of the initial states and of every update.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        ``(n_samples, n_units)`` the final states.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; gibbs_sample(boltzmann_machine(3, 2, seed=0), 4, 5, seed=0).shape</span>
+<span class="sd">    (4, 5)</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="s2">"n_samples"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">sweeps</span><span class="p">,</span> <span class="s2">"sweeps"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">temperatures</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">temperatures</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">sweeps</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">temperatures</span><span class="p">,</span> <span class="s2">"temperatures"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">sweeps</span><span class="p">,),</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"f"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">temperatures</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"temperatures must be positive"</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">n_samples</span><span class="p">,</span> <span class="n">machine</span><span class="o">.</span><span class="n">n_units</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">free</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">machine</span><span class="o">.</span><span class="n">n_units</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">clamp</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_validation</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">clamp</span><span class="p">,</span> <span class="s2">"clamp"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="n">machine</span><span class="o">.</span><span class="n">n_visible</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"f"</span><span class="p">)</span>
+        <span class="n">s</span><span class="p">[:,</span> <span class="p">:</span> <span class="n">machine</span><span class="o">.</span><span class="n">n_visible</span><span class="p">]</span> <span class="o">=</span> <span class="n">clamp</span>
+        <span class="n">free</span> <span class="o">=</span> <span class="n">free</span><span class="p">[</span><span class="n">machine</span><span class="o">.</span><span class="n">n_visible</span> <span class="p">:]</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">temperatures</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">free</span><span class="p">:</span>
+            <span class="n">field</span> <span class="o">=</span> <span class="n">s</span> <span class="o">@</span> <span class="n">machine</span><span class="o">.</span><span class="n">weights</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">machine</span><span class="o">.</span><span class="n">bias</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">s</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n_samples</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">_sigmoid</span><span class="p">(</span><span class="n">field</span> <span class="o">/</span> <span class="n">t</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">s</span></div>
+
+
+
+<div class="viewcode-block" id="conditional_marginals">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.systems.boltzmann.conditional_marginals">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">conditional_marginals</span><span class="p">(</span>
+    <span class="n">machine</span><span class="p">:</span> <span class="n">BoltzmannMachine</span><span class="p">,</span> <span class="n">visible</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span> <span class="n">known</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Exact :math:`p(v_i = 1 \\mid v_\\text{known})` for every visible unit: pattern completion.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    machine : BoltzmannMachine</span>
+<span class="sd">    visible : numpy.ndarray</span>
+<span class="sd">        ``(n, n_visible)``; only the entries where ``known`` is true are read.</span>
+<span class="sd">    known : numpy.ndarray</span>
+<span class="sd">        ``(n_visible,)`` boolean: the clamped visible units.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        ``(n, n_visible)`` marginals; the known entries equal the clamped values.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; m = boltzmann_machine(2, 1, seed=0)</span>
+<span class="sd">    &gt;&gt;&gt; p = conditional_marginals(m, np.array([[1.0, 0.0]]), np.array([True, False]))</span>
+<span class="sd">    &gt;&gt;&gt; float(p[0, 0]), bool(0 &lt; p[0, 1] &lt; 1)</span>
+<span class="sd">    (1.0, True)</span>
+<span class="sd">    """</span>
+    <span class="n">_check_visible</span><span class="p">(</span><span class="n">machine</span><span class="p">,</span> <span class="n">visible</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">known</span><span class="p">,</span> <span class="s2">"known"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">machine</span><span class="o">.</span><span class="n">n_visible</span><span class="p">,),</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"b"</span><span class="p">)</span>
+    <span class="n">every</span> <span class="o">=</span> <span class="n">all_binary_states</span><span class="p">(</span><span class="n">machine</span><span class="o">.</span><span class="n">n_units</span><span class="p">)</span>
+    <span class="n">vis</span> <span class="o">=</span> <span class="n">every</span><span class="p">[:,</span> <span class="p">:</span> <span class="n">machine</span><span class="o">.</span><span class="n">n_visible</span><span class="p">]</span>
+    <span class="n">agree</span> <span class="o">=</span> <span class="p">(</span><span class="n">vis</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:,</span> <span class="n">known</span><span class="p">]</span> <span class="o">==</span> <span class="n">visible</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">known</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">log_w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">agree</span><span class="p">,</span> <span class="o">-</span><span class="n">boltzmann_energy</span><span class="p">(</span><span class="n">machine</span><span class="p">,</span> <span class="n">every</span><span class="p">)[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:],</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">log_w</span> <span class="o">-</span> <span class="n">logsumexp</span><span class="p">(</span><span class="n">log_w</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">])</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">FloatArray</span> <span class="o">=</span> <span class="n">w</span> <span class="o">@</span> <span class="n">vis</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="train_boltzmann">
+<a class="viewcode-back" href="../../../../api/autoencoders.html#generativeaikit.autoencoders.systems.boltzmann.train_boltzmann">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">train_boltzmann</span><span class="p">(</span>
+    <span class="n">machine</span><span class="p">:</span> <span class="n">BoltzmannMachine</span><span class="p">,</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">,</span>
+    <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">lr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"exact"</span><span class="p">,</span>
+    <span class="n">sweeps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="n">n_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span>
+    <span class="n">log_every</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_SEED</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BoltzmannTraining</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Gradient ascent on the log-likelihood of ``data`` with the Boltzmann learning rule.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    machine : BoltzmannMachine</span>
+<span class="sd">        The initial machine (left unchanged).</span>
+<span class="sd">    data : numpy.ndarray</span>
+<span class="sd">        ``(n, n_visible)`` binary training vectors.</span>
+<span class="sd">    steps : int</span>
+<span class="sd">        The number of full-batch updates.</span>
+<span class="sd">    lr : float</span>
+<span class="sd">        The learning rate.</span>
+<span class="sd">    method : {"exact", "gibbs"}</span>
+<span class="sd">        ``"exact"`` enumerates both phases; ``"gibbs"`` estimates them as in the 1985 paper,</span>
+<span class="sd">        with ``sweeps`` Gibbs sweeps per phase and ``n_samples`` free-running chains.</span>
+<span class="sd">    sweeps, n_samples : int</span>
+<span class="sd">        The sampling budget of ``"gibbs"``.</span>
+<span class="sd">    log_every : int</span>
+<span class="sd">        How often the exact log-likelihood is recorded.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        The seed of the sampler.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    BoltzmannTraining</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; data = np.array([[1.0, 1.0, 0.0], [0.0, 0.0, 1.0]])</span>
+<span class="sd">    &gt;&gt;&gt; r = train_boltzmann(boltzmann_machine(3, 1, seed=0), data, steps=20, log_every=10)</span>
+<span class="sd">    &gt;&gt;&gt; bool(r.log_likelihood[-1] &gt; r.log_likelihood[0])</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">machine</span><span class="o">.</span><span class="n">n_visible</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"f"</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">steps</span><span class="p">,</span> <span class="s2">"steps"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">positive</span><span class="p">(</span><span class="n">lr</span><span class="p">,</span> <span class="s2">"lr"</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">log_every</span><span class="p">,</span> <span class="s2">"log_every"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">sweeps</span><span class="p">,</span> <span class="s2">"sweeps"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="s2">"n_samples"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">_validation</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"exact"</span><span class="p">,</span> <span class="s2">"gibbs"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"method must be 'exact' or 'gibbs'"</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">w</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">machine</span><span class="o">.</span><span class="n">weights</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">machine</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">logged_steps</span><span class="p">,</span> <span class="n">logged</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="n">BoltzmannMachine</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">machine</span><span class="o">.</span><span class="n">n_visible</span><span class="p">,</span> <span class="n">machine</span><span class="o">.</span><span class="n">mask</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">step</span> <span class="o">%</span> <span class="n">log_every</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">logged_steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">step</span><span class="p">)</span>
+            <span class="n">logged</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">boltzmann_log_likelihood</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"exact"</span><span class="p">:</span>
+            <span class="n">gw</span><span class="p">,</span> <span class="n">gb</span> <span class="o">=</span> <span class="n">boltzmann_gradient</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">seeds</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">**</span><span class="mi">31</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">clamped</span> <span class="o">=</span> <span class="n">gibbs_sample</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">sweeps</span><span class="p">,</span> <span class="n">clamp</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">seeds</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+            <span class="n">free</span> <span class="o">=</span> <span class="n">gibbs_sample</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">,</span> <span class="n">sweeps</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">seeds</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+            <span class="n">gw</span> <span class="o">=</span> <span class="p">(</span><span class="n">clamped</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">clamped</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">-</span> <span class="n">free</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">free</span> <span class="o">/</span> <span class="n">n_samples</span><span class="p">)</span> <span class="o">*</span> <span class="n">machine</span><span class="o">.</span><span class="n">mask</span>
+            <span class="n">gb</span> <span class="o">=</span> <span class="n">clamped</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="n">free</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">w</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">w</span> <span class="o">+</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">gw</span><span class="p">,</span> <span class="n">b</span> <span class="o">+</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">gb</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="n">BoltzmannMachine</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">machine</span><span class="o">.</span><span class="n">n_visible</span><span class="p">,</span> <span class="n">machine</span><span class="o">.</span><span class="n">mask</span><span class="p">)</span>
+    <span class="n">logged_steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span>
+    <span class="n">logged</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">boltzmann_log_likelihood</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+    <span class="k">return</span> <span class="n">BoltzmannTraining</span><span class="p">(</span>
+        <span class="n">machine</span><span class="o">=</span><span class="n">current</span><span class="p">,</span>
+        <span class="n">steps</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">logged_steps</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+        <span class="n">log_likelihood</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">logged</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

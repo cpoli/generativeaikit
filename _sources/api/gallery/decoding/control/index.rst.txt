@@ -1,0 +1,105 @@
+
+
+.. _sphx_glr_api_gallery_decoding_control:
+
+Controlled decoding
+-------------------
+
+Changing what gets generated without retraining: contrastive decoding,
+classifier-free guidance, green-list watermarks and grammar-constrained decoding.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Li et al. observed that the failures of a large model, such as repetition and blandness, are even stronger in a small one. Contrastive decoding scores each token by how much more the expert likes it than the amateur, restricted to tokens the expert finds plausible:">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/control/images/thumb/sphx_glr_plot_13_contrastive_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/control/plot_13_contrastive`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Contrastive decoding (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ho and Salimans steered diffusion models by extrapolating from an unconditional prediction toward a conditional one. Sanchez et al. applied the same rule to next-token logits, with the prompt as the condition:">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/control/images/thumb/sphx_glr_plot_14_cfg_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/control/plot_14_cfg`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Classifier-free guidance for language models (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kirchenbauer et al. hash the previous token to split the vocabulary into a &quot;green&quot; fraction \gamma and a red rest, and add \delta to every green logit. Anyone holding the key counts green tokens |s|_G in T scored tokens and computes">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/control/images/thumb/sphx_glr_plot_15_watermark_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/control/plot_15_watermark`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A green-list watermark (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Willard and Louf compiled a regular expression to a finite-state machine and precomputed, for every state q, which vocabulary tokens keep the output inside the language:">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/control/images/thumb/sphx_glr_plot_16_grammar_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/control/plot_16_grammar`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Grammar-constrained generation (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/decoding/control/plot_13_contrastive
+   /api/gallery/decoding/control/plot_14_cfg
+   /api/gallery/decoding/control/plot_15_watermark
+   /api/gallery/decoding/control/plot_16_grammar
+

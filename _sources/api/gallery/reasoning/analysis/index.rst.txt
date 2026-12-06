@@ -1,0 +1,87 @@
+
+
+.. _sphx_glr_api_gallery_reasoning_analysis:
+
+What the steps compute
+----------------------
+
+In-context learning as an algorithm, why a chain of thought adds expressive power,
+and a planted bias that decides answers without appearing in the rationale.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Garg et al. trained transformers on prompts (x_1, f(x_1), \dots, x_k, f(x_k), x_q) of random linear functions f(x) = w \cdot x, and found that the trained model&#x27;s predictions track least squares. Von Oswald et al. then showed that one linear self-attention layer can implement a gradient step: with keys and queries reading x and values reading \eta y,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/analysis/images/thumb/sphx_glr_plot_10_icl_regression_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/analysis/plot_10_icl_regression`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">In-context learning as regression (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Turpin et al. biased few-shot prompts, for instance by suggesting an answer, and found that models followed the bias while their explanations never mentioned it. An explanation is faithful when it reflects what decided the answer; a rationale z can be correct and still be unfaithful if">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/analysis/images/thumb/sphx_glr_plot_13_unfaithful_cot_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/analysis/plot_13_unfaithful_cot`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Unfaithful chain of thought (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Merrill and Sabharwal asked what intermediate tokens add to a transformer&#x27;s power. A transformer that answers at once is a fixed-depth circuit, and problems such as parity of n bits are standard hard cases for it; with a linear number of intermediate steps it recognises every regular language. For parity the steps are the running parities,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/analysis/images/thumb/sphx_glr_plot_14_parity_expressivity_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/analysis/plot_14_parity_expressivity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The expressive power of chains of thought (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/reasoning/analysis/plot_10_icl_regression
+   /api/gallery/reasoning/analysis/plot_13_unfaithful_cot
+   /api/gallery/reasoning/analysis/plot_14_parity_expressivity
+

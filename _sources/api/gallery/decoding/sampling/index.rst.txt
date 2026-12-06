@@ -1,0 +1,123 @@
+
+
+.. _sphx_glr_api_gallery_decoding_sampling:
+
+Sampling
+--------
+
+Turning logits into one token: the Gumbel-max trick, then the truncation rules
+(top-k, nucleus, typical and min-p) that cut off the unreliable tail.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Emil Gumbel&#x27;s extreme-value distribution has a remarkable property: adding independent standard Gumbel noise G_i = -\log(-\log U_i) to logits \ell_i and taking the arg max draws from the softmax,">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/sampling/images/thumb/sphx_glr_plot_01_gumbel_max_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/sampling/plot_01_gumbel_max`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The Gumbel-max trick (1954)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Fan, Lewis and Dauphin&#x27;s hierarchical story generator sampled each word from only the k most likely ones, renormalised:">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/sampling/images/thumb/sphx_glr_plot_02_top_k_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/sampling/plot_02_top_k`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Top-k sampling (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Holtzman, Buys, Du, Forbes and Choi pointed out that a fixed k is wrong for both a flat and a peaked distribution. Nucleus (top-p) sampling keeps the smallest set of tokens whose probability reaches p:">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/sampling/images/thumb/sphx_glr_plot_03_nucleus_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/sampling/plot_03_nucleus`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Nucleus sampling (2019)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Meister, Pimentel, Wiher and Cotterell asked which tokens a human writer would pick. Their answer is the ones whose surprisal is close to the expected surprisal, the entropy H(p). They rank tokens by">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/sampling/images/thumb/sphx_glr_plot_04_typical_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/sampling/plot_04_typical`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Locally typical sampling (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Nguyen, Baker, Neo, Roush, Kirsch and Shwartz-Ziv made the truncation threshold proportional to the model&#x27;s confidence:">
+
+.. only:: html
+
+  .. image:: /api/gallery/decoding/sampling/images/thumb/sphx_glr_plot_05_min_p_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/decoding/sampling/plot_05_min_p`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Min-p sampling (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/decoding/sampling/plot_01_gumbel_max
+   /api/gallery/decoding/sampling/plot_02_top_k
+   /api/gallery/decoding/sampling/plot_03_nucleus
+   /api/gallery/decoding/sampling/plot_04_typical
+   /api/gallery/decoding/sampling/plot_05_min_p
+

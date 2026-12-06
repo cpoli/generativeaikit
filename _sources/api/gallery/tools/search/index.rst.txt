@@ -1,0 +1,124 @@
+
+
+.. _sphx_glr_api_gallery_tools_search:
+
+Sparse and approximate search
+-----------------------------
+
+Ranking Shakespeare passages for a query: term weighting from coordination matching to
+TF-IDF and BM25, then approximate nearest-neighbour indexes (LSH, product quantization,
+HNSW) scored by recall@10 against brute-force search.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Spärck Jones argued that a query word should count for less the more documents contain it. With N documents of which n_t contain term t, the weight is">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/search/images/thumb/sphx_glr_plot_01_tfidf_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/search/plot_01_tfidf`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inverse document frequency and TF-IDF (1972)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Robertson and Walker&#x27;s Okapi BM25 came out of the probabilistic relevance model. It saturates term frequency and normalises by document length,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/search/images/thumb/sphx_glr_plot_02_bm25_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/search/plot_02_bm25`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">BM25 (1994)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Indyk and Motwani made sublinear near-neighbour search possible with hash functions that collide more often for close points. Charikar&#x27;s random hyperplanes give one for the angle \theta between two vectors: a bit is the side of a random hyperplane, and">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/search/images/thumb/sphx_glr_plot_03_lsh_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/search/plot_03_lsh`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Locality-sensitive hashing (1998)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jégou, Douze and Schmid compressed vectors to a few bytes for search in memory. Split a vector into m sub-vectors, run k-means with k^ centroids in each block, and store the centroid indices: m \log_2 k^ bits. A query&#x27;s distance to a stored vector is a sum of table look-ups,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/search/images/thumb/sphx_glr_plot_04_pq_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/search/plot_04_pq`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Product quantization (2011)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Malkov and Yashunin&#x27;s HNSW is a proximity graph with skip-list layers. A node&#x27;s top layer is drawn as">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/search/images/thumb/sphx_glr_plot_06_hnsw_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/search/plot_06_hnsw`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hierarchical navigable small-world graphs (2016)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/tools/search/plot_01_tfidf
+   /api/gallery/tools/search/plot_02_bm25
+   /api/gallery/tools/search/plot_03_lsh
+   /api/gallery/tools/search/plot_04_pq
+   /api/gallery/tools/search/plot_06_hnsw
+

@@ -1,0 +1,86 @@
+
+
+.. _sphx_glr_api_gallery_diffusion_text:
+
+Diffusion for text
+------------------
+
+Discrete and continuous diffusion on Dyck bracket strings, where validity is checked exactly. The examples are D3PM's absorbing-state corruption, LLaDA's masked diffusion with low-confidence remasking, and Cola, which runs diffusion in the latent space of a text VAE.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Austin, Johnson, Ho, Tarlow and van den Berg carried diffusion over to discrete data. Each token is a one-hot row vector, and one forward step multiplies it by a transition matrix Q_t, so the marginal after t steps is again a matrix product,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/text/images/thumb/sphx_glr_plot_11_d3pm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/text/plot_11_d3pm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Discrete diffusion: D3PM (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Nie, Zhu, You and colleagues trained an 8B-parameter language model with no left-to-right factorization. A time t \sim U(0, 1) masks each token independently with probability t; a bidirectional transformer, with no time input, predicts the masked tokens, and the loss bounds the negative log-likelihood:">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/text/images/thumb/sphx_glr_plot_18_llada_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/text/plot_18_llada`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Masked diffusion language models: LLaDA (2025)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Masked diffusion works on the tokens themselves. Guo, Zhao, Zhao and colleagues&#x27; Cola DLM goes back to continuous Gaussian diffusion by changing the space: a text VAE encodes a sequence into a continuous latent, a diffusion prior models the latents, and the decoder turns a sampled latent back into tokens,">
+
+.. only:: html
+
+  .. image:: /api/gallery/diffusion/text/images/thumb/sphx_glr_plot_19_cola_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/diffusion/text/plot_19_cola`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Continuous latent diffusion language models: Cola DLM (2026)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/diffusion/text/plot_11_d3pm
+   /api/gallery/diffusion/text/plot_18_llada
+   /api/gallery/diffusion/text/plot_19_cola
+

@@ -1,0 +1,107 @@
+
+
+.. _sphx_glr_api_gallery_tools_agents:
+
+Agents and tools
+----------------
+
+Scripted agents with simulated tools only: a toy company database for ReAct, a
+calculator that a TinyGPT learns to call (Toolformer), gridworld mazes for Reflexion
+and multiple-choice questions for multi-agent debate. Model output is parsed, never
+executed.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Yao et al. interleaved free-text thoughts with tool calls and observations,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/agents/images/thumb/sphx_glr_plot_12_react_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/agents/plot_12_react`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ReAct: reasoning and acting (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Schick et al. let a model propose API calls in its own training text, executed them, and kept a call only if its result made the following tokens easier to predict:">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/agents/images/thumb/sphx_glr_plot_13_toolformer_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/agents/plot_13_toolformer`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Toolformer: a model that teaches itself to call tools (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Shinn et al. let an agent that failed a task write a short reflection on why, and prepend the last few reflections to its next attempt. No weights change; the memory is text,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/agents/images/thumb/sphx_glr_plot_14_reflexion_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/agents/plot_14_reflexion`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reflexion: verbal reinforcement (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Du et al. had several model instances answer, read each other&#x27;s answers, and revise over a few rounds. Accuracy rose with rounds, beyond a single model&#x27;s majority vote. A simple model of why: each agent can check an answer with probability v, and adopts a verified one,">
+
+.. only:: html
+
+  .. image:: /api/gallery/tools/agents/images/thumb/sphx_glr_plot_15_debate_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/tools/agents/plot_15_debate`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multi-agent debate (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/tools/agents/plot_12_react
+   /api/gallery/tools/agents/plot_13_toolformer
+   /api/gallery/tools/agents/plot_14_reflexion
+   /api/gallery/tools/agents/plot_15_debate
+

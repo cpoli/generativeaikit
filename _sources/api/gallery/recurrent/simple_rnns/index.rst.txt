@@ -1,0 +1,105 @@
+
+
+.. _sphx_glr_api_gallery_recurrent_simple_rnns:
+
+Simple recurrent networks
+-------------------------
+
+Elman's network, backpropagation through time, the vanishing gradient and the first
+recurrent language models: what a single tanh state can and cannot learn.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jeffrey Elman fed a network its own previous hidden state as an extra input,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/simple_rnns/images/thumb/sphx_glr_plot_02_elman_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/simple_rnns/plot_02_elman`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Finding structure in time: the simple recurrent network (1990)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Paul Werbos unrolled a recurrent network over its input into a deep feed-forward network with shared weights, and summed the gradients of every copy. For h_t = \tanh(a_t) with a_t = x_t W_x + h_{t-1} W_h + b, the error on the pre-activations flows backward as">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/simple_rnns/images/thumb/sphx_glr_plot_03_bptt_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/simple_rnns/plot_03_bptt`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Backpropagation through time (1990)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bengio, Simard and Frasconi proved a dilemma for any recurrent network. To store a bit robustly against noise, the state must sit in an attractor where the Jacobian \partial h_t / \partial h_{t-1} = \operatorname{diag}(1 - h_t^2)\, W_h^\top contracts; but then the gradient through \ell steps,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/simple_rnns/images/thumb/sphx_glr_plot_05_vanishing_gradients_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/simple_rnns/plot_05_vanishing_gradients`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Learning long-term dependencies is difficult (1994)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Tomáš Mikolov and colleagues trained an Elman network to predict the next word of real text and beat the best smoothed n-gram models of the day in perplexity,">
+
+.. only:: html
+
+  .. image:: /api/gallery/recurrent/simple_rnns/images/thumb/sphx_glr_plot_07_rnnlm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/recurrent/simple_rnns/plot_07_rnnlm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Recurrent neural network language models (2010)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/recurrent/simple_rnns/plot_02_elman
+   /api/gallery/recurrent/simple_rnns/plot_03_bptt
+   /api/gallery/recurrent/simple_rnns/plot_05_vanishing_gradients
+   /api/gallery/recurrent/simple_rnns/plot_07_rnnlm
+

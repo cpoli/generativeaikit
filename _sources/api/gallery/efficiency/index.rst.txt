@@ -1,0 +1,577 @@
+:orphan:
+
+generativeaikit.efficiency
+==========================
+
+Gallery examples for :mod:`generativeaikit.efficiency`, one per breakthrough on
+:doc:`/history/efficiency_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Parameter-efficient fine-tuning
+-------------------------------
+
+LoRA adapters and QLoRA's frozen 4-bit NormalFloat base, with a rank sweep against full fine-tuning.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hu et al. froze the pretrained weights and trained only a low-rank update:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/adaptation/images/thumb/sphx_glr_plot_11_lora_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/adaptation/plot_11_lora`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">LoRA (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dettmers et al. stored the frozen base weights of a LoRA model in 4 bits. Pretrained weights are close to normal, so instead of 16 evenly spaced levels NF4 puts one level at each of 16 equal-mass quantiles of \mathcal N(0, 1), rescaled to [-1, 1] and applied blockwise after dividing by the block&#x27;s absmax:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/adaptation/images/thumb/sphx_glr_plot_19_qlora_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/adaptation/plot_19_qlora`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">QLoRA and NormalFloat4 (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Exact attention with less memory traffic
+----------------------------------------
+
+The online softmax and FlashAttention: identical outputs to rounding, with slow-memory traffic counted. NumPy shows no speedup; the counts show where a GPU's would come from.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The safe softmax reads its input three times: once for the max m, once for the normalizer d = \sum_j e^{x_j - m}, once to write e^{x_i - m} / d. Milakov and Gimelshein keep both statistics in one pass, rescaling the running sum whenever the max grows:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/attention/images/thumb/sphx_glr_plot_09_online_softmax_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/attention/plot_09_online_softmax`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Online normalizer for softmax (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Standard attention writes the N \times N scores to slow memory, reads them back for the softmax and again for the product with V. Dao et al. tile Q, K, V into blocks that fit in on-chip SRAM of M elements and fold each key block into running statistics with the online softmax, so S and P are never stored:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/attention/images/thumb/sphx_glr_plot_14_flash_attention_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/attention/plot_14_flash_attention`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">FlashAttention (2022)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Distillation
+------------
+
+Compressing a model into a smaller one by imitating its outputs: MUNGE pseudo-data and soft targets at a temperature.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Buciluǎ, Caruana and Niculescu-Mizil compress a large ensemble into one small network by labelling a big unlabelled set with the ensemble and training the small model to mimic it. When no such set exists they make one: MUNGE takes each training example e with its nearest neighbour e&#x27; and, for each attribute with probability p, draws">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/distillation/images/thumb/sphx_glr_plot_04_munge_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/distillation/plot_04_munge`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Model compression with MUNGE (2006)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hinton, Vinyals and Dean train a small student on the teacher&#x27;s soft targets, the softmax of its logits v at a raised temperature T. The relative sizes of the wrong-class probabilities (&quot;a 2 looks more like a 3 than a 7&quot;) are the dark knowledge that hard labels throw away. The loss is">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/distillation/images/thumb/sphx_glr_plot_05_knowledge_distillation_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/distillation/plot_05_knowledge_distillation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Distilling the knowledge in a neural network (2015)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Mixtures of experts
+-------------------
+
+From Jacobs' gated experts to noisy top-k routing and Switch layers: specialization, load balancing and expert capacity.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jacobs, Jordan, Nowlan and Hinton train several expert networks and a gating network together. The gate g(x) = \operatorname{softmax}(x W_g) picks how much each expert&#x27;s output o_i(x) counts, and the loss is the negative log-likelihood of a Gaussian mixture,">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/experts/images/thumb/sphx_glr_plot_02_jacobs_moe_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/experts/plot_02_jacobs_moe`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Adaptive mixtures of local experts (1991)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Shazeer and colleagues make a mixture of experts conditional: each token runs only the k experts with the largest noisy router logits,">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/experts/images/thumb/sphx_glr_plot_07_noisy_top_k_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/experts/plot_07_noisy_top_k`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sparsely-gated mixture of experts (2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Fedus, Zoph and Shazeer route every token to a single expert (k = 1), which halves the router compute and communication of top-2 and still trains well. Each expert has a fixed capacity,">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/experts/images/thumb/sphx_glr_plot_12_switch_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/experts/plot_12_switch`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Switch Transformers (2021)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Pruning
+-------
+
+Optimal Brain Damage and Surgeon, deep compression, lottery tickets and SparseGPT. The layer-wise methods are measured as the perplexity of the same trained TinyGPT against sparsity.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LeCun, Denker and Solla ranked weights by the increase in loss their removal would cause, from a second-order Taylor expansion with a diagonal Hessian:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/pruning/images/thumb/sphx_glr_plot_01_optimal_brain_damage_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/pruning/plot_01_optimal_brain_damage`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Optimal Brain Damage (1989)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hassibi and Stork kept the full inverse Hessian. Removing weight q under the constraint e_q^\top \delta w + w_q = 0 gives the saliency and the update of every other weight in closed form:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/pruning/images/thumb/sphx_glr_plot_03_optimal_brain_surgeon_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/pruning/plot_03_optimal_brain_surgeon`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Optimal Brain Surgeon (1993)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Han, Mao and Dally chained three steps: prune small weights, share the survivors through a k-means codebook of 2^b centroids, and Huffman-code the indices. Storage per layer, with n surviving weights and code lengths \ell_c for counts n_c:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/pruning/images/thumb/sphx_glr_plot_06_deep_compression_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/pruning/plot_06_deep_compression`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Deep compression (2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frankle and Carbin conjectured that a dense network f(x; \theta_0) contains a sparse subnetwork m \odot \theta_0 that, trained in isolation from the same initialization, matches the dense accuracy. They found it by iterative magnitude pruning with rewinding:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/pruning/images/thumb/sphx_glr_plot_10_lottery_ticket_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/pruning/plot_10_lottery_ticket`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The lottery ticket hypothesis (2019)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frantar and Alistarh made OBS-style compensation cheap enough for billion-parameter models. Columns are visited left to right; each pruned weight&#x27;s error is spread over the not yet visited columns through the Cholesky factor of H^{-1}, with H = 2XX^\top + \lambda I:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/pruning/images/thumb/sphx_glr_plot_16_sparsegpt_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/pruning/plot_16_sparsegpt`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SparseGPT (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Quantization
+------------
+
+Integer grids, LLM.int8() outlier splitting, GPTQ, AWQ and ternary BitNet weights, swept over bits on the bundled Shakespeare TinyGPT.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jacob et al. mapped every real tensor to integers by an affine map with a real scale S and an integer zero point Z, chosen so that real zero is exactly representable:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/quantization/images/thumb/sphx_glr_plot_08_integer_quantization_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/quantization/plot_08_integer_quantization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Integer-only inference (2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dettmers et al. found that transformers past about 6.7B parameters grow a few outlier features: hidden dimensions whose values reach 20 or more in nearly every layer. One absmax scale per token row is then set by the outlier, and every ordinary value rounds to zero. LLM.int8() splits the product by feature:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/quantization/images/thumb/sphx_glr_plot_13_llm_int8_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/quantization/plot_13_llm_int8`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">LLM.int8() (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Frantar, Ashkboos, Hoefler and Alistarh quantized GPT-scale weights to 3-4 bits in one shot. Like Optimal Brain Surgeon, each rounding error is compensated by the weights not yet quantized; unlike OBS, the order is fixed, so one Cholesky factor U of H^{-1} = (2X^\top X + \lambda I)^{-1} serves every output and every step:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/quantization/images/thumb/sphx_glr_plot_15_gptq_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/quantization/plot_15_gptq`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">GPTQ (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lin et al. observed that the weights of about 1% of the input channels -- those with large activations -- carry most of a layer&#x27;s output. Rather than keep them in float, AWQ scales those channels up before rounding and divides the activations by the same factor, which leaves the float product unchanged:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/quantization/images/thumb/sphx_glr_plot_20_awq_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/quantization/plot_20_awq`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Activation-aware weight quantization (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ma et al. trained transformers whose every linear weight is -1, 0 or +1 times one per-tensor scale -- \log_2 3 \approx 1.58 bits -- with 8-bit absmax activations. The forward pass uses the ternary weights; the backward pass treats rounding as the identity (the straight-through estimator) and updates a latent float copy W:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/quantization/images/thumb/sphx_glr_plot_21_bitnet_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/quantization/plot_21_bitnet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">BitNet b1.58 (2024) [check]</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Serving
+-------
+
+A simulated inference server: paged KV-cache blocks and heavy-hitter cache eviction on synthetic request and attention traces.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The KV cache grows with every generated token. Zhang et al. observed that the attention mass of large trained models concentrates on a few heavy-hitter tokens, and that a token&#x27;s attention so far predicts its attention later. H2O keeps a fixed budget of k keys: the most recent ones plus those with the largest accumulated attention, evicting at step t">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/serving/images/thumb/sphx_glr_plot_17_h2o_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/serving/plot_17_h2o`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Heavy-Hitter Oracle (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A server batches many requests whose KV caches grow one token per step, and it cannot know the output lengths in advance. Reserving the maximum length for each request leaves most of the memory empty (internal fragmentation). Kwon et al. borrowed virtual memory from operating systems: the KV cache lives in fixed-size blocks that are allocated on demand and located through a per-sequence block table, so a sequence wastes less than one block:">
+
+.. only:: html
+
+  .. image:: /api/gallery/efficiency/serving/images/thumb/sphx_glr_plot_18_paged_attention_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/efficiency/serving/plot_18_paged_attention`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">PagedAttention (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/efficiency/adaptation/index.rst
+   /api/gallery/efficiency/attention/index.rst
+   /api/gallery/efficiency/distillation/index.rst
+   /api/gallery/efficiency/experts/index.rst
+   /api/gallery/efficiency/pruning/index.rst
+   /api/gallery/efficiency/quantization/index.rst
+   /api/gallery/efficiency/serving/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: efficiency_python.zip </api/gallery/efficiency/efficiency_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: efficiency_jupyter.zip </api/gallery/efficiency/efficiency_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

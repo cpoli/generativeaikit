@@ -1,0 +1,86 @@
+
+
+.. _sphx_glr_api_gallery_adversarial_foundations:
+
+Adversarial games and what they measure
+---------------------------------------
+
+Predictability minimization, the original GAN and the f-divergences a discriminator estimates.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Jürgen Schmidhuber trained an encoder against a set of predictors. Each code unit c_i has a predictor P_i that sees the other units and guesses it; the predictors minimize their error and the encoder maximizes it, while a decoder keeps the code informative:">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/foundations/images/thumb/sphx_glr_plot_01_predictability_minimization_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/foundations/plot_01_predictability_minimization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Predictability minimization (1992)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ian Goodfellow and colleagues trained a generator G against a discriminator D that tells real samples from generated ones:">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/foundations/images/thumb/sphx_glr_plot_02_gan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/foundations/plot_02_gan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Generative adversarial networks (2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sebastian Nowozin, Botond Cseke and Ryota Tomioka showed that the GAN discriminator is one case of a general recipe. For convex f with f(1) = 0, the f-divergence D_f(P \| Q) = \mathbb{E}_Q\, f(p/q) has the variational lower bound of Nguyen, Wainwright and Jordan,">
+
+.. only:: html
+
+  .. image:: /api/gallery/adversarial/foundations/images/thumb/sphx_glr_plot_05_f_gan_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/adversarial/foundations/plot_05_f_gan`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">f-GAN: training samplers with any f-divergence (2016)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/adversarial/foundations/plot_01_predictability_minimization
+   /api/gallery/adversarial/foundations/plot_02_gan
+   /api/gallery/adversarial/foundations/plot_05_f_gan
+

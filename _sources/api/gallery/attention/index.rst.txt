@@ -1,0 +1,467 @@
+:orphan:
+
+generativeaikit.attention
+=========================
+
+Gallery examples for :mod:`generativeaikit.attention`, one per breakthrough on
+:doc:`/history/attention_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Blocks
+------
+
+The rest of the transformer block: where the layer norm sits, and gated feed-forward
+layers.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The original transformer normalizes after each residual sum (post-LN), x_{l+1} = \operatorname{LN}(x_l + F(x_l)), and needs a learning-rate warmup to train at all. Xiong and colleagues move the normalization inside the branch (pre-LN),">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/blocks/images/thumb/sphx_glr_plot_15_pre_layer_norm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/blocks/plot_15_pre_layer_norm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Pre-LN transformers (Xiong et al., 2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The transformer&#x27;s feed-forward layer is \max(0, xW_1)W_2. Shazeer replaces the first projection with a gated linear unit (Dauphin et al. 2017), the product of two projections, one passed through an activation \sigma:">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/blocks/images/thumb/sphx_glr_plot_16_glu_variants_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/blocks/plot_16_glu_variants`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">GLU variants in the feed-forward layer (Shazeer, 2020)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Efficiency
+----------
+
+Making attention cheaper: sparse and sliding-window patterns cut the quadratic cost, and
+multi-query, grouped-query and latent attention shrink the key-value cache.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Full attention compares every query with every earlier key, O(n^2) pairs. Child, Gray, Radford and Sutskever factorize it into heads that each keep about \sqrt{n} keys per query. The strided pattern keeps the last \ell keys and every \ell-th key,">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/efficiency/images/thumb/sphx_glr_plot_10_sparse_transformers_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/efficiency/plot_10_sparse_transformers`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sparse transformers (Child et al., 2019)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Generating one token re-reads the cached keys and values of every earlier token, so at decode time memory bandwidth, not arithmetic, limits a transformer. Shazeer keeps a query per head but shares a single key head and value head among all of them,">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/efficiency/images/thumb/sphx_glr_plot_11_multi_query_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/efficiency/plot_11_multi_query`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multi-query attention (Shazeer, 2019)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Multi-query attention shrinks the cache by the number of heads but can lose quality. Ainslie and colleagues interpolate: H query heads in G groups, each group sharing one key-value head,">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/efficiency/images/thumb/sphx_glr_plot_12_grouped_query_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/efficiency/plot_12_grouped_query`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Grouped-query attention (Ainslie et al., 2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Grouped-query attention shrinks the cache by sharing heads. DeepSeek-V2 instead caches one low-rank latent per token and rebuilds every head&#x27;s keys and values from it,">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/efficiency/images/thumb/sphx_glr_plot_13_latent_attention_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/efficiency/plot_13_latent_attention`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multi-head latent attention (DeepSeek-AI, 2024)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A sliding window lets each token attend to the w keys nearest to it: cost O(n w), linear in the length, and L layers see L (w - 1) tokens back. Beltagy, Peters and Cohan add global attention on a few task-chosen tokens (the classification token, or the question in question answering), which attend to every position and are attended to by every position,">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/efficiency/images/thumb/sphx_glr_plot_14_longformer_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/efficiency/plot_14_longformer`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Longformer: sliding windows with global tokens (Beltagy et al., 2020)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Foundations
+-----------
+
+From an RNN decoder that learns where to look, to scaled dot-product attention with many
+heads: additive and multiplicative alignment, the ``1 / sqrt(d)`` scale and multi-head
+attention.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An RNN encoder-decoder squeezes the whole source into its final state. Bahdanau, Cho and Bengio let the decoder look back instead: at output step i it scores every encoder state h_j with a one-hidden-layer network, takes a softmax, and reads the weighted average">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/foundations/images/thumb/sphx_glr_plot_01_additive_attention_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/foundations/plot_01_additive_attention`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Additive attention (Bahdanau et al., 2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Luong, Pham and Manning simplified Bahdanau&#x27;s scorer. The decoder first updates its state h_t, then scores the encoder states \bar h_s by a product:">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/foundations/images/thumb/sphx_glr_plot_02_multiplicative_attention_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/foundations/plot_02_multiplicative_attention`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multiplicative attention (Luong et al., 2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The transformer scores every query against every key by a dot product and divides by \sqrt{d_k}:">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/foundations/images/thumb/sphx_glr_plot_03_scaled_dot_product_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/foundations/plot_03_scaled_dot_product`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scaled dot-product attention (Vaswani et al., 2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="One softmax gives each query one weighted average. Multi-head attention runs h smaller attentions in parallel, each in its own d_k = d/h subspace, and concatenates them:">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/foundations/images/thumb/sphx_glr_plot_04_multi_head_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/foundations/plot_04_multi_head`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multi-head attention (Vaswani et al., 2017)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Positions
+---------
+
+Attention is blind to order until positions are added. Sinusoids, relative biases, rotary
+embeddings, ALiBi and position interpolation, each trained short and tested long on the
+copy and recall tasks.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Attention is permutation-equivariant: shuffle the inputs and the outputs shuffle with them. The transformer adds a position vector to each token embedding,">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/positions/images/thumb/sphx_glr_plot_05_sinusoidal_positions_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/positions/plot_05_sinusoidal_positions`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sinusoidal positions (Vaswani et al., 2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="What a token usually needs from position is not &quot;I am at 37&quot; but &quot;that key is 3 back&quot;. Shaw, Uszkoreit and Vaswani add a learned vector for each clipped offset to the keys:">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/positions/images/thumb/sphx_glr_plot_06_relative_positions_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/positions/plot_06_relative_positions`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Relative positions (Shaw et al., 2018)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="RoPE encodes position by rotating queries and keys instead of adding vectors to the input. Each pair of dimensions (x_{2i}, x_{2i+1}) of a query or key at position m is rotated by the angle m\theta_i, with \theta_i = 10000^{-2i/d}. Rotations compose, so the score depends on the offset alone:">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/positions/images/thumb/sphx_glr_plot_07_rotary_embeddings_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/positions/plot_07_rotary_embeddings`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Rotary position embeddings (Su et al., 2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="&quot;Train short, test long.&quot; Press, Smith and Lewis drop position embeddings altogether and subtract a penalty proportional to distance from every attention logit,">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/positions/images/thumb/sphx_glr_plot_08_alibi_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/positions/plot_08_alibi`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ALiBi: attention with linear biases (Press et al., 2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A RoPE model trained on L tokens has only seen rotation angles m\theta_i for m &lt; L. To run it on L&#x27; &gt; L tokens, Chen, Wong, Chen and Tian interpolate rather than extrapolate: divide every position by s = L&#x27;/L,">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/positions/images/thumb/sphx_glr_plot_09_position_interpolation_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/positions/plot_09_position_interpolation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Position interpolation (Chen et al., 2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Streaming
+---------
+
+Long-running generation with a bounded cache, and the attention sink that makes it work.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A model served on an endless stream must bound its key-value cache. The obvious bound, a sliding window of the last w tokens, fails as soon as the first token leaves the window. Xiao and colleagues found why: softmax weights sum to one, so a head with nothing to read parks its mass on a token every query can see, the first. Evicting that sink moves the parked mass onto real tokens. Keeping the first few keys beside the window (StreamingLLM) restores the model:">
+
+.. only:: html
+
+  .. image:: /api/gallery/attention/streaming/images/thumb/sphx_glr_plot_17_attention_sinks_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/attention/streaming/plot_17_attention_sinks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Attention sinks (Xiao et al., 2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/attention/blocks/index.rst
+   /api/gallery/attention/efficiency/index.rst
+   /api/gallery/attention/foundations/index.rst
+   /api/gallery/attention/positions/index.rst
+   /api/gallery/attention/streaming/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: attention_python.zip </api/gallery/attention/attention_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: attention_jupyter.zip </api/gallery/attention/attention_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

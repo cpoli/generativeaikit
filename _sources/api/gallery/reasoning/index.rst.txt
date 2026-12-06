@@ -1,0 +1,449 @@
+:orphan:
+
+generativeaikit.reasoning
+=========================
+
+Gallery examples for :mod:`generativeaikit.reasoning`, one per breakthrough on
+:doc:`/history/reasoning_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+What the steps compute
+----------------------
+
+In-context learning as an algorithm, why a chain of thought adds expressive power,
+and a planted bias that decides answers without appearing in the rationale.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Garg et al. trained transformers on prompts (x_1, f(x_1), \dots, x_k, f(x_k), x_q) of random linear functions f(x) = w \cdot x, and found that the trained model&#x27;s predictions track least squares. Von Oswald et al. then showed that one linear self-attention layer can implement a gradient step: with keys and queries reading x and values reading \eta y,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/analysis/images/thumb/sphx_glr_plot_10_icl_regression_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/analysis/plot_10_icl_regression`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">In-context learning as regression (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Turpin et al. biased few-shot prompts, for instance by suggesting an answer, and found that models followed the bias while their explanations never mentioned it. An explanation is faithful when it reflects what decided the answer; a rationale z can be correct and still be unfaithful if">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/analysis/images/thumb/sphx_glr_plot_13_unfaithful_cot_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/analysis/plot_13_unfaithful_cot`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Unfaithful chain of thought (2023)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Merrill and Sabharwal asked what intermediate tokens add to a transformer&#x27;s power. A transformer that answers at once is a fixed-depth circuit, and problems such as parity of n bits are standard hard cases for it; with a linear number of intermediate steps it recognises every regular language. For parity the steps are the running parities,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/analysis/images/thumb/sphx_glr_plot_14_parity_expressivity_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/analysis/plot_14_parity_expressivity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The expressive power of chains of thought (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Prompting for steps
+-------------------
+
+What the prompt and the decoder can change without touching the weights: exemplars,
+a worked example, a trigger, decomposition into subproblems and a budget on thinking.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Brown et al. showed that GPT-3 performs a task from a handful of demonstrations in its prompt, with no gradient update: the model conditions on">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/prompting/images/thumb/sphx_glr_plot_02_few_shot_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/prompting/plot_02_few_shot`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Few-shot prompting (2020)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Wei et al. replaced the answers in few-shot exemplars with worked solutions. The model then writes its own chain of steps z before the answer,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/prompting/images/thumb/sphx_glr_plot_05_chain_of_thought_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/prompting/plot_05_chain_of_thought`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Chain-of-thought prompting (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kojima et al. found that no exemplar is needed: appending &quot;Let&#x27;s think step by step&quot; to the question makes a large model write its reasoning, and a second prompt extracts the answer. The trigger t shifts the distribution of completions towards chains,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/prompting/images/thumb/sphx_glr_plot_06_zero_shot_cot_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/prompting/plot_06_zero_shot_cot`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Zero-shot chain of thought (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Zhou et al. split a hard problem into a sequence of easier subproblems and solved them in order, feeding each answer into the next prompt. A sum of m terms becomes the chain">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/prompting/images/thumb/sphx_glr_plot_08_least_to_most_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/prompting/plot_08_least_to_most`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Least-to-most prompting (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Muennighoff et al. (s1) controlled test-time compute by intervening in decoding alone: to cap thinking, the end-of-thinking delimiter is forced once the budget is spent; to extend it, the delimiter is suppressed and &quot;Wait&quot; is appended. With a budget of B steps the decoder&#x27;s next-token logits become">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/prompting/images/thumb/sphx_glr_plot_16_budget_forcing_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/prompting/plot_16_budget_forcing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Budget forcing (2025)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Search at decision time
+-----------------------
+
+Spending computation on a tree of possibilities rather than on a single pass:
+UCT on a subtraction game, and a breadth-first tree of thoughts on the game of 24.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Kocsis and Szepesvári treated each node of a game tree as a multi-armed bandit. A simulation walks down the tree choosing the child that maximises the UCB1 score">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/search/images/thumb/sphx_glr_plot_01_uct_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/search/plot_01_uct`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">UCT: bandits in a search tree (2006)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Yao et al. let a language model propose several next &quot;thoughts&quot;, rate the partial solutions (&quot;sure&quot;, &quot;likely&quot;, &quot;impossible&quot;) and keep the best b at each depth, a breadth-first beam over reasoning steps:">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/search/images/thumb/sphx_glr_plot_11_tree_of_thoughts_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/search/plot_11_tree_of_thoughts`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Tree of thoughts (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Training to reason
+------------------
+
+Teaching the model to write steps: scratchpads, self-taught rationales and
+continuous thoughts that replace the written steps.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Nye et al. trained transformers to write intermediate computations before the answer. For addition the scratchpad has one step per column,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/training/images/thumb/sphx_glr_plot_03_scratchpads_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/training/plot_03_scratchpads`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scratchpads (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Zelikman et al. bootstrapped rationales from a few worked examples. Each iteration the model writes a rationale for every training problem, the ones that reach the right answer are kept, and the original model is fine-tuned on the seed rationales plus the kept ones:">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/training/images/thumb/sphx_glr_plot_09_star_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/training/plot_09_star`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">STaR: the self-taught reasoner (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hao et al. let a model reason without writing tokens. At a thought step the last hidden state h_t is fed back as the next input embedding instead of being decoded,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/training/images/thumb/sphx_glr_plot_15_coconut_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/training/plot_15_coconut`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Coconut: chains of continuous thought (2024)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Sampling and verifying
+----------------------
+
+Drawing many solutions and choosing among them: majority voting, and verifiers
+trained on final answers or on every step.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Cobbe et al. sampled many solutions to each GSM8K problem, labelled each by whether its final answer was right, and trained a verifier v_\phi to predict that label from the problem and the solution. At test time the generator draws n solutions and the verifier picks one:">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/verification/images/thumb/sphx_glr_plot_04_verifiers_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/verification/plot_04_verifiers`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Training verifiers (2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Wang et al. sampled several chains of thought and took a majority vote over their final answers,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/verification/images/thumb/sphx_glr_plot_07_self_consistency_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/verification/plot_07_self_consistency`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Self-consistency (2022)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lightman et al. (&quot;Let&#x27;s verify step by step&quot;) labelled every step of sampled MATH solutions and trained a process reward model (PRM) to predict whether each step is correct. A solution&#x27;s score is the probability that every step is right,">
+
+.. only:: html
+
+  .. image:: /api/gallery/reasoning/verification/images/thumb/sphx_glr_plot_12_process_reward_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/reasoning/verification/plot_12_process_reward`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Process reward models (2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/reasoning/analysis/index.rst
+   /api/gallery/reasoning/prompting/index.rst
+   /api/gallery/reasoning/search/index.rst
+   /api/gallery/reasoning/training/index.rst
+   /api/gallery/reasoning/verification/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: reasoning_python.zip </api/gallery/reasoning/reasoning_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: reasoning_jupyter.zip </api/gallery/reasoning/reasoning_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

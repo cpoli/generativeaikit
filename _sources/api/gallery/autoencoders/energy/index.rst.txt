@@ -1,0 +1,124 @@
+
+
+.. _sphx_glr_api_gallery_autoencoders_energy:
+
+Energy-based models
+-------------------
+
+Boltzmann machines, restricted Boltzmann machines, the Helmholtz machine and deep
+belief nets, trained on tiny binary images where the partition function can be summed
+exactly.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ackley, Hinton and Sejnowski gave a network of stochastic binary units an energy and a Boltzmann distribution,">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/energy/images/thumb/sphx_glr_plot_01_boltzmann_encoder_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/energy/plot_01_boltzmann_encoder`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The Boltzmann machine learns the 4-2-4 encoder (1985)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Smolensky&#x27;s harmonium removes the links inside each layer, leaving a bipartite graph of visible units v and hidden units h:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/energy/images/thumb/sphx_glr_plot_02_harmonium_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/energy/plot_02_harmonium`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The harmonium: a restricted Boltzmann machine (1986)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dayan, Hinton, Neal and Zemel paired a top-down generative net p with a bottom-up recognition net q and trained both with local delta rules. In the wake phase q infers causes of real data and p learns to regenerate them; in the sleep phase p dreams and q learns to invert the dreams:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/energy/images/thumb/sphx_glr_plot_05_helmholtz_wake_sleep_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/energy/plot_05_helmholtz_wake_sleep`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The Helmholtz machine and wake-sleep (1995)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The model term of the RBM gradient needs samples from the equilibrium distribution, which Gibbs sampling reaches only slowly. Hinton&#x27;s contrastive divergence starts the chain at the data and stops after k steps:">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/energy/images/thumb/sphx_glr_plot_06_contrastive_divergence_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/energy/plot_06_contrastive_divergence`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Contrastive divergence (2002)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hinton, Osindero and Teh stacked RBMs. Train one RBM on the data, then a second on the hidden activities of the first. The new layer replaces the first RBM&#x27;s prior over h, and the variational bound on the log-likelihood,">
+
+.. only:: html
+
+  .. image:: /api/gallery/autoencoders/energy/images/thumb/sphx_glr_plot_07_deep_belief_net_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/autoencoders/energy/plot_07_deep_belief_net`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Deep belief nets and greedy layer-wise training (2006)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/autoencoders/energy/plot_01_boltzmann_encoder
+   /api/gallery/autoencoders/energy/plot_02_harmonium
+   /api/gallery/autoencoders/energy/plot_05_helmholtz_wake_sleep
+   /api/gallery/autoencoders/energy/plot_06_contrastive_divergence
+   /api/gallery/autoencoders/energy/plot_07_deep_belief_net
+

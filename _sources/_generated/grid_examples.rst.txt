@@ -1,0 +1,150 @@
+.. rubric:: Foundations
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: Neural networks
+      :link: /api/gallery/neural/index
+      :link-type: doc
+
+      Tape-based autodiff, layers, optimizers, a seeded training loop and a reference TinyGPT: the engine every other domain trains with.
+
+   .. grid-item-card:: N-gram language models
+      :link: /api/gallery/ngrams/index
+      :link-type: doc
+
+      Markov chains of letters and words, smoothing and back-off, perplexity, and the count-based models that came before neural ones.
+
+   .. grid-item-card:: Tokenization
+      :link: /api/gallery/tokens/index
+      :link-type: doc
+
+      Characters, words, byte-pair encoding, WordPiece and unigram tokenizers, and word embeddings learned from co-occurrence.
+
+
+.. rubric:: Architectures
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: Attention and transformers
+      :link: /api/gallery/attention/index
+      :link-type: doc
+
+      Additive and dot-product attention, multi-head self-attention, positional encodings and the transformer block, built up piece by piece.
+
+   .. grid-item-card:: Recurrent networks
+      :link: /api/gallery/recurrent/index
+      :link-type: doc
+
+      Elman networks, backpropagation through time, vanishing gradients, LSTMs, GRUs, sequence-to-sequence models and state-space layers.
+
+
+.. rubric:: Generative models
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: Autoencoders
+      :link: /api/gallery/autoencoders/index
+      :link-type: doc
+
+      Linear and deep autoencoders, variational autoencoders and the reparameterization trick, and discrete latent codes.
+
+   .. grid-item-card:: Adversarial networks
+      :link: /api/gallery/adversarial/index
+      :link-type: doc
+
+      Generative adversarial networks on toy distributions, mode collapse, Wasserstein critics and conditional generators.
+
+   .. grid-item-card:: Normalizing flows
+      :link: /api/gallery/flows/index
+      :link-type: doc
+
+      Change of variables, coupling and autoregressive flows, exact likelihoods, and continuous flows trained by flow matching.
+
+   .. grid-item-card:: Diffusion models
+      :link: /api/gallery/diffusion/index
+      :link-type: doc
+
+      Score matching, DDPM, DDIM and SDE samplers, guidance, fast samplers, latent diffusion and DiT on exact 2D scores and shapes, and diffusion LMs on Dyck.
+
+   .. grid-item-card:: Multimodal models
+      :link: /api/gallery/multimodal/index
+      :link-type: doc
+
+      Contrastive image-text pairs, captioning, vision transformers on patches, and text-conditioned generation of synthetic shapes.
+
+
+.. rubric:: Training
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: Pretraining
+      :link: /api/gallery/pretraining/index
+      :link-type: doc
+
+      Next-token and masked objectives, learning-rate schedules, data mixtures and the training curves of tiny language models.
+
+   .. grid-item-card:: Scaling laws
+      :link: /api/gallery/scaling/index
+      :link-type: doc
+
+      Power laws in parameters, data and compute, compute-optimal allocation, and the curves fitted from sweeps of tiny models.
+
+   .. grid-item-card:: Alignment
+      :link: /api/gallery/alignment/index
+      :link-type: doc
+
+      Supervised fine-tuning, reward models from preferences, RLHF with policy gradients, direct preference optimization, and RL from verifiable rewards.
+
+
+.. rubric:: Inference and use
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: Decoding
+      :link: /api/gallery/decoding/index
+      :link-type: doc
+
+      Greedy and beam search, temperature, top-k and nucleus sampling, and constrained generation from a trained model.
+
+   .. grid-item-card:: Efficiency
+      :link: /api/gallery/efficiency/index
+      :link-type: doc
+
+      Pruning, quantization from int8 to ternary, distillation, mixtures of experts, LoRA, FlashAttention and KV-cache serving, measured on a tiny GPT.
+
+   .. grid-item-card:: Reasoning
+      :link: /api/gallery/reasoning/index
+      :link-type: doc
+
+      Scratchpads and chain of thought, self-consistency, search over intermediate steps and verifiers, on synthetic arithmetic and puzzles.
+
+   .. grid-item-card:: Tool use and agents
+      :link: /api/gallery/tools/index
+      :link-type: doc
+
+      Retrieval, simulated calculators, key-value stores and toy databases, and agent loops acting in a gridworld, all offline.
+
+
+.. rubric:: Understanding
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: Interpretability
+      :link: /api/gallery/interpretability/index
+      :link-type: doc
+
+      Probes, attention patterns, induction heads, activation patching, superposition and sparse dictionaries in tiny transformers.
+
+   .. grid-item-card:: Evaluation
+      :link: /api/gallery/evaluation/index
+      :link-type: doc
+
+      Perplexity and calibration, benchmark construction, contamination, model-graded scoring and the statistics of comparing models.
+
+

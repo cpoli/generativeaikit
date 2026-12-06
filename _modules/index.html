@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Overview: module code &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/_modules/index.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../scope.html">
+    Scope and model boundaries
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Overview: module code</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>All modules for which code is available</h1>
+<ul><li><a href="generativeaikit/adversarial/core/base.html">generativeaikit.adversarial.core.base</a></li>
+<li><a href="generativeaikit/adversarial/systems/divergences.html">generativeaikit.adversarial.systems.divergences</a></li>
+<li><a href="generativeaikit/adversarial/systems/feature_matching.html">generativeaikit.adversarial.systems.feature_matching</a></li>
+<li><a href="generativeaikit/adversarial/systems/games.html">generativeaikit.adversarial.systems.games</a></li>
+<li><a href="generativeaikit/adversarial/systems/gan.html">generativeaikit.adversarial.systems.gan</a></li>
+<li><a href="generativeaikit/adversarial/systems/losses.html">generativeaikit.adversarial.systems.losses</a></li>
+<li><a href="generativeaikit/adversarial/systems/networks.html">generativeaikit.adversarial.systems.networks</a></li>
+<li><a href="generativeaikit/adversarial/systems/predictability.html">generativeaikit.adversarial.systems.predictability</a></li>
+<li><a href="generativeaikit/adversarial/systems/progressive.html">generativeaikit.adversarial.systems.progressive</a></li>
+<li><a href="generativeaikit/adversarial/systems/stylegan.html">generativeaikit.adversarial.systems.stylegan</a></li>
+<li><a href="generativeaikit/adversarial/systems/translation.html">generativeaikit.adversarial.systems.translation</a></li>
+<li><a href="generativeaikit/adversarial/systems/truncation.html">generativeaikit.adversarial.systems.truncation</a></li>
+<li><a href="generativeaikit/adversarial/systems/unrolled.html">generativeaikit.adversarial.systems.unrolled</a></li>
+<li><a href="generativeaikit/adversarial/systems/vqgan.html">generativeaikit.adversarial.systems.vqgan</a></li>
+<li><a href="generativeaikit/adversarial/utils.html">generativeaikit.adversarial.utils</a></li>
+<li><a href="generativeaikit/adversarial/visualizers/plots.html">generativeaikit.adversarial.visualizers.plots</a></li>
+<li><a href="generativeaikit/alignment/core/base.html">generativeaikit.alignment.core.base</a></li>
+<li><a href="generativeaikit/alignment/systems/constitutional.html">generativeaikit.alignment.systems.constitutional</a></li>
+<li><a href="generativeaikit/alignment/systems/direct.html">generativeaikit.alignment.systems.direct</a></li>
+<li><a href="generativeaikit/alignment/systems/instruction.html">generativeaikit.alignment.systems.instruction</a></li>
+<li><a href="generativeaikit/alignment/systems/offline.html">generativeaikit.alignment.systems.offline</a></li>
+<li><a href="generativeaikit/alignment/systems/overoptimization.html">generativeaikit.alignment.systems.overoptimization</a></li>
+<li><a href="generativeaikit/alignment/systems/pipeline.html">generativeaikit.alignment.systems.pipeline</a></li>
+<li><a href="generativeaikit/alignment/systems/policy_gradient.html">generativeaikit.alignment.systems.policy_gradient</a></li>
+<li><a href="generativeaikit/alignment/systems/preferences.html">generativeaikit.alignment.systems.preferences</a></li>
+<li><a href="generativeaikit/alignment/systems/reward_model.html">generativeaikit.alignment.systems.reward_model</a></li>
+<li><a href="generativeaikit/alignment/systems/rewards.html">generativeaikit.alignment.systems.rewards</a></li>
+<li><a href="generativeaikit/alignment/systems/rl.html">generativeaikit.alignment.systems.rl</a></li>
+<li><a href="generativeaikit/alignment/systems/rollout.html">generativeaikit.alignment.systems.rollout</a></li>
+<li><a href="generativeaikit/alignment/systems/sycophancy.html">generativeaikit.alignment.systems.sycophancy</a></li>
+<li><a href="generativeaikit/alignment/utils/checkpoints.html">generativeaikit.alignment.utils.checkpoints</a></li>
+<li><a href="generativeaikit/alignment/utils/text.html">generativeaikit.alignment.utils.text</a></li>
+<li><a href="generativeaikit/alignment/visualizers/plots.html">generativeaikit.alignment.visualizers.plots</a></li>
+<li><a href="generativeaikit/attention/core/base.html">generativeaikit.attention.core.base</a></li>
+<li><a href="generativeaikit/attention/systems/classic.html">generativeaikit.attention.systems.classic</a></li>
+<li><a href="generativeaikit/attention/systems/extrapolation.html">generativeaikit.attention.systems.extrapolation</a></li>
+<li><a href="generativeaikit/attention/systems/kv.html">generativeaikit.attention.systems.kv</a></li>
+<li><a href="generativeaikit/attention/systems/positions.html">generativeaikit.attention.systems.positions</a></li>
+<li><a href="generativeaikit/attention/systems/self_attention.html">generativeaikit.attention.systems.self_attention</a></li>
+<li><a href="generativeaikit/attention/systems/sinks.html">generativeaikit.attention.systems.sinks</a></li>
+<li><a href="generativeaikit/attention/systems/sparse.html">generativeaikit.attention.systems.sparse</a></li>
+<li><a href="generativeaikit/attention/systems/transformer.html">generativeaikit.attention.systems.transformer</a></li>
+<li><a href="generativeaikit/attention/utils/heads.html">generativeaikit.attention.utils.heads</a></li>
+<li><a href="generativeaikit/attention/visualizers/plots.html">generativeaikit.attention.visualizers.plots</a></li>
+<li><a href="generativeaikit/autoencoders/core/base.html">generativeaikit.autoencoders.core.base</a></li>
+<li><a href="generativeaikit/autoencoders/systems/autoencoder.html">generativeaikit.autoencoders.systems.autoencoder</a></li>
+<li><a href="generativeaikit/autoencoders/systems/beta_vae.html">generativeaikit.autoencoders.systems.beta_vae</a></li>
+<li><a href="generativeaikit/autoencoders/systems/boltzmann.html">generativeaikit.autoencoders.systems.boltzmann</a></li>
+<li><a href="generativeaikit/autoencoders/systems/dbn.html">generativeaikit.autoencoders.systems.dbn</a></li>
+<li><a href="generativeaikit/autoencoders/systems/helmholtz.html">generativeaikit.autoencoders.systems.helmholtz</a></li>
+<li><a href="generativeaikit/autoencoders/systems/mae.html">generativeaikit.autoencoders.systems.mae</a></li>
+<li><a href="generativeaikit/autoencoders/systems/prior.html">generativeaikit.autoencoders.systems.prior</a></li>
+<li><a href="generativeaikit/autoencoders/systems/rbm.html">generativeaikit.autoencoders.systems.rbm</a></li>
+<li><a href="generativeaikit/autoencoders/systems/text_vae.html">generativeaikit.autoencoders.systems.text_vae</a></li>
+<li><a href="generativeaikit/autoencoders/systems/vae.html">generativeaikit.autoencoders.systems.vae</a></li>
+<li><a href="generativeaikit/autoencoders/systems/vq.html">generativeaikit.autoencoders.systems.vq</a></li>
+<li><a href="generativeaikit/autoencoders/utils/data.html">generativeaikit.autoencoders.utils.data</a></li>
+<li><a href="generativeaikit/autoencoders/utils/linalg.html">generativeaikit.autoencoders.utils.linalg</a></li>
+<li><a href="generativeaikit/autoencoders/utils/losses.html">generativeaikit.autoencoders.utils.losses</a></li>
+<li><a href="generativeaikit/autoencoders/visualizers/plots.html">generativeaikit.autoencoders.visualizers.plots</a></li>
+<li><a href="generativeaikit/datasets/shakespeare.html">generativeaikit.datasets.shakespeare</a></li>
+<li><a href="generativeaikit/decoding/core/base.html">generativeaikit.decoding.core.base</a></li>
+<li><a href="generativeaikit/decoding/systems/generation.html">generativeaikit.decoding.systems.generation</a></li>
+<li><a href="generativeaikit/decoding/systems/grammar.html">generativeaikit.decoding.systems.grammar</a></li>
+<li><a href="generativeaikit/decoding/systems/guidance.html">generativeaikit.decoding.systems.guidance</a></li>
+<li><a href="generativeaikit/decoding/systems/models.html">generativeaikit.decoding.systems.models</a></li>
+<li><a href="generativeaikit/decoding/systems/parallel.html">generativeaikit.decoding.systems.parallel</a></li>
+<li><a href="generativeaikit/decoding/systems/sampling.html">generativeaikit.decoding.systems.sampling</a></li>
+<li><a href="generativeaikit/decoding/systems/search.html">generativeaikit.decoding.systems.search</a></li>
+<li><a href="generativeaikit/decoding/systems/speculative.html">generativeaikit.decoding.systems.speculative</a></li>
+<li><a href="generativeaikit/decoding/systems/watermark.html">generativeaikit.decoding.systems.watermark</a></li>
+<li><a href="generativeaikit/decoding/utils.html">generativeaikit.decoding.utils</a></li>
+<li><a href="generativeaikit/decoding/visualizers/plots.html">generativeaikit.decoding.visualizers.plots</a></li>
+<li><a href="generativeaikit/diffusion/core/base.html">generativeaikit.diffusion.core.base</a></li>
+<li><a href="generativeaikit/diffusion/systems/bound.html">generativeaikit.diffusion.systems.bound</a></li>
+<li><a href="generativeaikit/diffusion/systems/cola.html">generativeaikit.diffusion.systems.cola</a></li>
+<li><a href="generativeaikit/diffusion/systems/consistency.html">generativeaikit.diffusion.systems.consistency</a></li>
+<li><a href="generativeaikit/diffusion/systems/d3pm.html">generativeaikit.diffusion.systems.d3pm</a></li>
+<li><a href="generativeaikit/diffusion/systems/ddim.html">generativeaikit.diffusion.systems.ddim</a></li>
+<li><a href="generativeaikit/diffusion/systems/ddpm.html">generativeaikit.diffusion.systems.ddpm</a></li>
+<li><a href="generativeaikit/diffusion/systems/distill.html">generativeaikit.diffusion.systems.distill</a></li>
+<li><a href="generativeaikit/diffusion/systems/edm.html">generativeaikit.diffusion.systems.edm</a></li>
+<li><a href="generativeaikit/diffusion/systems/guidance.html">generativeaikit.diffusion.systems.guidance</a></li>
+<li><a href="generativeaikit/diffusion/systems/improved.html">generativeaikit.diffusion.systems.improved</a></li>
+<li><a href="generativeaikit/diffusion/systems/langevin.html">generativeaikit.diffusion.systems.langevin</a></li>
+<li><a href="generativeaikit/diffusion/systems/masked.html">generativeaikit.diffusion.systems.masked</a></li>
+<li><a href="generativeaikit/diffusion/systems/networks.html">generativeaikit.diffusion.systems.networks</a></li>
+<li><a href="generativeaikit/diffusion/systems/schedules.html">generativeaikit.diffusion.systems.schedules</a></li>
+<li><a href="generativeaikit/diffusion/systems/score_matching.html">generativeaikit.diffusion.systems.score_matching</a></li>
+<li><a href="generativeaikit/diffusion/systems/sde.html">generativeaikit.diffusion.systems.sde</a></li>
+<li><a href="generativeaikit/diffusion/utils/checkpoints.html">generativeaikit.diffusion.utils.checkpoints</a></li>
+<li><a href="generativeaikit/diffusion/utils/metrics.html">generativeaikit.diffusion.utils.metrics</a></li>
+<li><a href="generativeaikit/diffusion/visualizers/plots.html">generativeaikit.diffusion.visualizers.plots</a></li>
+<li><a href="generativeaikit/efficiency/core/base.html">generativeaikit.efficiency.core.base</a></li>
+<li><a href="generativeaikit/efficiency/systems/bitnet.html">generativeaikit.efficiency.systems.bitnet</a></li>
+<li><a href="generativeaikit/efficiency/systems/distillation.html">generativeaikit.efficiency.systems.distillation</a></li>
+<li><a href="generativeaikit/efficiency/systems/flash.html">generativeaikit.efficiency.systems.flash</a></li>
+<li><a href="generativeaikit/efficiency/systems/gptq.html">generativeaikit.efficiency.systems.gptq</a></li>
+<li><a href="generativeaikit/efficiency/systems/lora.html">generativeaikit.efficiency.systems.lora</a></li>
+<li><a href="generativeaikit/efficiency/systems/lottery.html">generativeaikit.efficiency.systems.lottery</a></li>
+<li><a href="generativeaikit/efficiency/systems/model.html">generativeaikit.efficiency.systems.model</a></li>
+<li><a href="generativeaikit/efficiency/systems/moe.html">generativeaikit.efficiency.systems.moe</a></li>
+<li><a href="generativeaikit/efficiency/systems/pruning.html">generativeaikit.efficiency.systems.pruning</a></li>
+<li><a href="generativeaikit/efficiency/systems/quantization.html">generativeaikit.efficiency.systems.quantization</a></li>
+<li><a href="generativeaikit/efficiency/systems/serving.html">generativeaikit.efficiency.systems.serving</a></li>
+<li><a href="generativeaikit/efficiency/utils/lm.html">generativeaikit.efficiency.utils.lm</a></li>
+<li><a href="generativeaikit/efficiency/utils/modules.html">generativeaikit.efficiency.utils.modules</a></li>
+<li><a href="generativeaikit/efficiency/visualizers/plots.html">generativeaikit.efficiency.visualizers.plots</a></li>
+<li><a href="generativeaikit/evaluation/core/base.html">generativeaikit.evaluation.core.base</a></li>
+<li><a href="generativeaikit/evaluation/systems/bertscore.html">generativeaikit.evaluation.systems.bertscore</a></li>
+<li><a href="generativeaikit/evaluation/systems/calibration.html">generativeaikit.evaluation.systems.calibration</a></li>
+<li><a href="generativeaikit/evaluation/systems/contamination.html">generativeaikit.evaluation.systems.contamination</a></li>
+<li><a href="generativeaikit/evaluation/systems/divergence.html">generativeaikit.evaluation.systems.divergence</a></li>
+<li><a href="generativeaikit/evaluation/systems/edit_distance.html">generativeaikit.evaluation.systems.edit_distance</a></li>
+<li><a href="generativeaikit/evaluation/systems/generative.html">generativeaikit.evaluation.systems.generative</a></li>
+<li><a href="generativeaikit/evaluation/systems/irt.html">generativeaikit.evaluation.systems.irt</a></li>
+<li><a href="generativeaikit/evaluation/systems/judge.html">generativeaikit.evaluation.systems.judge</a></li>
+<li><a href="generativeaikit/evaluation/systems/multiple_choice.html">generativeaikit.evaluation.systems.multiple_choice</a></li>
+<li><a href="generativeaikit/evaluation/systems/overlap.html">generativeaikit.evaluation.systems.overlap</a></li>
+<li><a href="generativeaikit/evaluation/systems/pass_at_k.html">generativeaikit.evaluation.systems.pass_at_k</a></li>
+<li><a href="generativeaikit/evaluation/systems/perplexity.html">generativeaikit.evaluation.systems.perplexity</a></li>
+<li><a href="generativeaikit/evaluation/systems/ratings.html">generativeaikit.evaluation.systems.ratings</a></li>
+<li><a href="generativeaikit/evaluation/utils/clustering.html">generativeaikit.evaluation.utils.clustering</a></li>
+<li><a href="generativeaikit/evaluation/utils/numerics.html">generativeaikit.evaluation.utils.numerics</a></li>
+<li><a href="generativeaikit/evaluation/utils/text.html">generativeaikit.evaluation.utils.text</a></li>
+<li><a href="generativeaikit/evaluation/visualizers/plots.html">generativeaikit.evaluation.visualizers.plots</a></li>
+<li><a href="generativeaikit/flows/core/base.html">generativeaikit.flows.core.base</a></li>
+<li><a href="generativeaikit/flows/systems/autoregressive.html">generativeaikit.flows.systems.autoregressive</a></li>
+<li><a href="generativeaikit/flows/systems/boltzmann.html">generativeaikit.flows.systems.boltzmann</a></li>
+<li><a href="generativeaikit/flows/systems/continuous.html">generativeaikit.flows.systems.continuous</a></li>
+<li><a href="generativeaikit/flows/systems/coupling.html">generativeaikit.flows.systems.coupling</a></li>
+<li><a href="generativeaikit/flows/systems/energies.html">generativeaikit.flows.systems.energies</a></li>
+<li><a href="generativeaikit/flows/systems/gaussianization.html">generativeaikit.flows.systems.gaussianization</a></li>
+<li><a href="generativeaikit/flows/systems/glow.html">generativeaikit.flows.systems.glow</a></li>
+<li><a href="generativeaikit/flows/systems/iresnet.html">generativeaikit.flows.systems.iresnet</a></li>
+<li><a href="generativeaikit/flows/systems/matching.html">generativeaikit.flows.systems.matching</a></li>
+<li><a href="generativeaikit/flows/systems/networks.html">generativeaikit.flows.systems.networks</a></li>
+<li><a href="generativeaikit/flows/systems/planar.html">generativeaikit.flows.systems.planar</a></li>
+<li><a href="generativeaikit/flows/systems/splines.html">generativeaikit.flows.systems.splines</a></li>
+<li><a href="generativeaikit/flows/systems/training.html">generativeaikit.flows.systems.training</a></li>
+<li><a href="generativeaikit/flows/utils.html">generativeaikit.flows.utils</a></li>
+<li><a href="generativeaikit/flows/visualizers/plots.html">generativeaikit.flows.visualizers.plots</a></li>
+<li><a href="generativeaikit/interpretability/core/base.html">generativeaikit.interpretability.core.base</a></li>
+<li><a href="generativeaikit/interpretability/systems/attention.html">generativeaikit.interpretability.systems.attention</a></li>
+<li><a href="generativeaikit/interpretability/systems/attribution.html">generativeaikit.interpretability.systems.attribution</a></li>
+<li><a href="generativeaikit/interpretability/systems/circuits.html">generativeaikit.interpretability.systems.circuits</a></li>
+<li><a href="generativeaikit/interpretability/systems/concepts.html">generativeaikit.interpretability.systems.concepts</a></li>
+<li><a href="generativeaikit/interpretability/systems/dictionaries.html">generativeaikit.interpretability.systems.dictionaries</a></li>
+<li><a href="generativeaikit/interpretability/systems/editing.html">generativeaikit.interpretability.systems.editing</a></li>
+<li><a href="generativeaikit/interpretability/systems/grokking.html">generativeaikit.interpretability.systems.grokking</a></li>
+<li><a href="generativeaikit/interpretability/systems/hooks.html">generativeaikit.interpretability.systems.hooks</a></li>
+<li><a href="generativeaikit/interpretability/systems/patching.html">generativeaikit.interpretability.systems.patching</a></li>
+<li><a href="generativeaikit/interpretability/systems/probes.html">generativeaikit.interpretability.systems.probes</a></li>
+<li><a href="generativeaikit/interpretability/systems/superposition.html">generativeaikit.interpretability.systems.superposition</a></li>
+<li><a href="generativeaikit/interpretability/systems/surrogates.html">generativeaikit.interpretability.systems.surrogates</a></li>
+<li><a href="generativeaikit/interpretability/systems/tasks.html">generativeaikit.interpretability.systems.tasks</a></li>
+<li><a href="generativeaikit/interpretability/systems/transformer.html">generativeaikit.interpretability.systems.transformer</a></li>
+<li><a href="generativeaikit/interpretability/utils/checkpoints.html">generativeaikit.interpretability.utils.checkpoints</a></li>
+<li><a href="generativeaikit/interpretability/utils/models.html">generativeaikit.interpretability.utils.models</a></li>
+<li><a href="generativeaikit/interpretability/visualizers/plots.html">generativeaikit.interpretability.visualizers.plots</a></li>
+<li><a href="generativeaikit/multimodal/core/base.html">generativeaikit.multimodal.core.base</a></li>
+<li><a href="generativeaikit/multimodal/systems/bridges.html">generativeaikit.multimodal.systems.bridges</a></li>
+<li><a href="generativeaikit/multimodal/systems/captioning.html">generativeaikit.multimodal.systems.captioning</a></li>
+<li><a href="generativeaikit/multimodal/systems/contrastive.html">generativeaikit.multimodal.systems.contrastive</a></li>
+<li><a href="generativeaikit/multimodal/systems/film.html">generativeaikit.multimodal.systems.film</a></li>
+<li><a href="generativeaikit/multimodal/systems/gan_cls.html">generativeaikit.multimodal.systems.gan_cls</a></li>
+<li><a href="generativeaikit/multimodal/systems/pairs.html">generativeaikit.multimodal.systems.pairs</a></li>
+<li><a href="generativeaikit/multimodal/systems/pixelcnn.html">generativeaikit.multimodal.systems.pixelcnn</a></li>
+<li><a href="generativeaikit/multimodal/systems/rvq.html">generativeaikit.multimodal.systems.rvq</a></li>
+<li><a href="generativeaikit/multimodal/systems/tokenized.html">generativeaikit.multimodal.systems.tokenized</a></li>
+<li><a href="generativeaikit/multimodal/systems/translation.html">generativeaikit.multimodal.systems.translation</a></li>
+<li><a href="generativeaikit/multimodal/systems/vit.html">generativeaikit.multimodal.systems.vit</a></li>
+<li><a href="generativeaikit/multimodal/systems/wavenet.html">generativeaikit.multimodal.systems.wavenet</a></li>
+<li><a href="generativeaikit/multimodal/utils/cluster.html">generativeaikit.multimodal.utils.cluster</a></li>
+<li><a href="generativeaikit/multimodal/utils/lm.html">generativeaikit.multimodal.utils.lm</a></li>
+<li><a href="generativeaikit/multimodal/visualizers/plots.html">generativeaikit.multimodal.visualizers.plots</a></li>
+<li><a href="generativeaikit/neural/core/base.html">generativeaikit.neural.core.base</a></li>
+<li><a href="generativeaikit/neural/core/ops.html">generativeaikit.neural.core.ops</a></li>
+<li><a href="generativeaikit/neural/core/tensor.html">generativeaikit.neural.core.tensor</a></li>
+<li><a href="generativeaikit/neural/systems/attention.html">generativeaikit.neural.systems.attention</a></li>
+<li><a href="generativeaikit/neural/systems/functional.html">generativeaikit.neural.systems.functional</a></li>
+<li><a href="generativeaikit/neural/systems/gpt.html">generativeaikit.neural.systems.gpt</a></li>
+<li><a href="generativeaikit/neural/systems/gradcheck.html">generativeaikit.neural.systems.gradcheck</a></li>
+<li><a href="generativeaikit/neural/systems/history/base.html">generativeaikit.neural.systems.history.base</a></li>
+<li><a href="generativeaikit/neural/systems/history/batchnorm.html">generativeaikit.neural.systems.history.batchnorm</a></li>
+<li><a href="generativeaikit/neural/systems/history/checkpoint.html">generativeaikit.neural.systems.history.checkpoint</a></li>
+<li><a href="generativeaikit/neural/systems/history/depth.html">generativeaikit.neural.systems.history.depth</a></li>
+<li><a href="generativeaikit/neural/systems/history/forward_mode.html">generativeaikit.neural.systems.history.forward_mode</a></li>
+<li><a href="generativeaikit/neural/systems/history/initialization.html">generativeaikit.neural.systems.history.initialization</a></li>
+<li><a href="generativeaikit/neural/systems/history/perceptron.html">generativeaikit.neural.systems.history.perceptron</a></li>
+<li><a href="generativeaikit/neural/systems/history/threshold.html">generativeaikit.neural.systems.history.threshold</a></li>
+<li><a href="generativeaikit/neural/systems/history/universal.html">generativeaikit.neural.systems.history.universal</a></li>
+<li><a href="generativeaikit/neural/systems/init.html">generativeaikit.neural.systems.init</a></li>
+<li><a href="generativeaikit/neural/systems/layers.html">generativeaikit.neural.systems.layers</a></li>
+<li><a href="generativeaikit/neural/systems/module.html">generativeaikit.neural.systems.module</a></li>
+<li><a href="generativeaikit/neural/systems/optim.html">generativeaikit.neural.systems.optim</a></li>
+<li><a href="generativeaikit/neural/systems/schedules.html">generativeaikit.neural.systems.schedules</a></li>
+<li><a href="generativeaikit/neural/systems/train.html">generativeaikit.neural.systems.train</a></li>
+<li><a href="generativeaikit/ngrams/core/base.html">generativeaikit.ngrams.core.base</a></li>
+<li><a href="generativeaikit/ngrams/systems/brown.html">generativeaikit.ngrams.systems.brown</a></li>
+<li><a href="generativeaikit/ngrams/systems/collocations.html">generativeaikit.ngrams.systems.collocations</a></li>
+<li><a href="generativeaikit/ngrams/systems/counts.html">generativeaikit.ngrams.systems.counts</a></li>
+<li><a href="generativeaikit/ngrams/systems/entropy.html">generativeaikit.ngrams.systems.entropy</a></li>
+<li><a href="generativeaikit/ngrams/systems/markov.html">generativeaikit.ngrams.systems.markov</a></li>
+<li><a href="generativeaikit/ngrams/systems/nplm.html">generativeaikit.ngrams.systems.nplm</a></li>
+<li><a href="generativeaikit/ngrams/systems/perplexity.html">generativeaikit.ngrams.systems.perplexity</a></li>
+<li><a href="generativeaikit/ngrams/systems/pitman_yor.html">generativeaikit.ngrams.systems.pitman_yor</a></li>
+<li><a href="generativeaikit/ngrams/systems/smoothing.html">generativeaikit.ngrams.systems.smoothing</a></li>
+<li><a href="generativeaikit/ngrams/systems/suffix_array.html">generativeaikit.ngrams.systems.suffix_array</a></li>
+<li><a href="generativeaikit/ngrams/systems/zipf.html">generativeaikit.ngrams.systems.zipf</a></li>
+<li><a href="generativeaikit/ngrams/utils/gradcheck.html">generativeaikit.ngrams.utils.gradcheck</a></li>
+<li><a href="generativeaikit/ngrams/utils/text.html">generativeaikit.ngrams.utils.text</a></li>
+<li><a href="generativeaikit/ngrams/visualizers/plots.html">generativeaikit.ngrams.visualizers.plots</a></li>
+<li><a href="generativeaikit/pretraining/core/base.html">generativeaikit.pretraining.core.base</a></li>
+<li><a href="generativeaikit/pretraining/systems/doremi.html">generativeaikit.pretraining.systems.doremi</a></li>
+<li><a href="generativeaikit/pretraining/systems/finetune.html">generativeaikit.pretraining.systems.finetune</a></li>
+<li><a href="generativeaikit/pretraining/systems/memorization.html">generativeaikit.pretraining.systems.memorization</a></li>
+<li><a href="generativeaikit/pretraining/systems/model.html">generativeaikit.pretraining.systems.model</a></li>
+<li><a href="generativeaikit/pretraining/systems/mup.html">generativeaikit.pretraining.systems.mup</a></li>
+<li><a href="generativeaikit/pretraining/systems/objectives.html">generativeaikit.pretraining.systems.objectives</a></li>
+<li><a href="generativeaikit/pretraining/systems/optim.html">generativeaikit.pretraining.systems.optim</a></li>
+<li><a href="generativeaikit/pretraining/systems/precision.html">generativeaikit.pretraining.systems.precision</a></li>
+<li><a href="generativeaikit/pretraining/systems/schedules.html">generativeaikit.pretraining.systems.schedules</a></li>
+<li><a href="generativeaikit/pretraining/utils/data.html">generativeaikit.pretraining.utils.data</a></li>
+<li><a href="generativeaikit/pretraining/visualizers/plots.html">generativeaikit.pretraining.visualizers.plots</a></li>
+<li><a href="generativeaikit/reasoning/core/base.html">generativeaikit.reasoning.core.base</a></li>
+<li><a href="generativeaikit/reasoning/systems/backbone.html">generativeaikit.reasoning.systems.backbone</a></li>
+<li><a href="generativeaikit/reasoning/systems/coconut.html">generativeaikit.reasoning.systems.coconut</a></li>
+<li><a href="generativeaikit/reasoning/systems/expressivity.html">generativeaikit.reasoning.systems.expressivity</a></li>
+<li><a href="generativeaikit/reasoning/systems/faithfulness.html">generativeaikit.reasoning.systems.faithfulness</a></li>
+<li><a href="generativeaikit/reasoning/systems/formats.html">generativeaikit.reasoning.systems.formats</a></li>
+<li><a href="generativeaikit/reasoning/systems/icl.html">generativeaikit.reasoning.systems.icl</a></li>
+<li><a href="generativeaikit/reasoning/systems/lm.html">generativeaikit.reasoning.systems.lm</a></li>
+<li><a href="generativeaikit/reasoning/systems/prompting.html">generativeaikit.reasoning.systems.prompting</a></li>
+<li><a href="generativeaikit/reasoning/systems/search.html">generativeaikit.reasoning.systems.search</a></li>
+<li><a href="generativeaikit/reasoning/systems/star.html">generativeaikit.reasoning.systems.star</a></li>
+<li><a href="generativeaikit/reasoning/systems/verifiers.html">generativeaikit.reasoning.systems.verifiers</a></li>
+<li><a href="generativeaikit/reasoning/utils/checkpoints.html">generativeaikit.reasoning.utils.checkpoints</a></li>
+<li><a href="generativeaikit/reasoning/visualizers/plots.html">generativeaikit.reasoning.visualizers.plots</a></li>
+<li><a href="generativeaikit/recurrent/core/base.html">generativeaikit.recurrent.core.base</a></li>
+<li><a href="generativeaikit/recurrent/systems/delta.html">generativeaikit.recurrent.systems.delta</a></li>
+<li><a href="generativeaikit/recurrent/systems/gradient_flow.html">generativeaikit.recurrent.systems.gradient_flow</a></li>
+<li><a href="generativeaikit/recurrent/systems/hopfield.html">generativeaikit.recurrent.systems.hopfield</a></li>
+<li><a href="generativeaikit/recurrent/systems/linear_attention.html">generativeaikit.recurrent.systems.linear_attention</a></li>
+<li><a href="generativeaikit/recurrent/systems/mamba.html">generativeaikit.recurrent.systems.mamba</a></li>
+<li><a href="generativeaikit/recurrent/systems/recall.html">generativeaikit.recurrent.systems.recall</a></li>
+<li><a href="generativeaikit/recurrent/systems/retention.html">generativeaikit.recurrent.systems.retention</a></li>
+<li><a href="generativeaikit/recurrent/systems/rnn.html">generativeaikit.recurrent.systems.rnn</a></li>
+<li><a href="generativeaikit/recurrent/systems/rwkv.html">generativeaikit.recurrent.systems.rwkv</a></li>
+<li><a href="generativeaikit/recurrent/systems/ssd.html">generativeaikit.recurrent.systems.ssd</a></li>
+<li><a href="generativeaikit/recurrent/systems/ssm.html">generativeaikit.recurrent.systems.ssm</a></li>
+<li><a href="generativeaikit/recurrent/systems/through_time.html">generativeaikit.recurrent.systems.through_time</a></li>
+<li><a href="generativeaikit/recurrent/systems/titans.html">generativeaikit.recurrent.systems.titans</a></li>
+<li><a href="generativeaikit/recurrent/utils/tasks.html">generativeaikit.recurrent.utils.tasks</a></li>
+<li><a href="generativeaikit/recurrent/visualizers/plots.html">generativeaikit.recurrent.visualizers.plots</a></li>
+<li><a href="generativeaikit/scaling/core/base.html">generativeaikit.scaling.core.base</a></li>
+<li><a href="generativeaikit/scaling/systems/allocation.html">generativeaikit.scaling.systems.allocation</a></li>
+<li><a href="generativeaikit/scaling/systems/double_descent.html">generativeaikit.scaling.systems.double_descent</a></li>
+<li><a href="generativeaikit/scaling/systems/emergence.html">generativeaikit.scaling.systems.emergence</a></li>
+<li><a href="generativeaikit/scaling/systems/fitting.html">generativeaikit.scaling.systems.fitting</a></li>
+<li><a href="generativeaikit/scaling/systems/grokking.html">generativeaikit.scaling.systems.grokking</a></li>
+<li><a href="generativeaikit/scaling/systems/learning_curves.html">generativeaikit.scaling.systems.learning_curves</a></li>
+<li><a href="generativeaikit/scaling/systems/manifold.html">generativeaikit.scaling.systems.manifold</a></li>
+<li><a href="generativeaikit/scaling/systems/test_time.html">generativeaikit.scaling.systems.test_time</a></li>
+<li><a href="generativeaikit/scaling/systems/training.html">generativeaikit.scaling.systems.training</a></li>
+<li><a href="generativeaikit/scaling/utils/checkpoints.html">generativeaikit.scaling.utils.checkpoints</a></li>
+<li><a href="generativeaikit/scaling/utils/optimize.html">generativeaikit.scaling.utils.optimize</a></li>
+<li><a href="generativeaikit/scaling/visualizers/plots.html">generativeaikit.scaling.visualizers.plots</a></li>
+<li><a href="generativeaikit/tokens/core/base.html">generativeaikit.tokens.core.base</a></li>
+<li><a href="generativeaikit/tokens/systems/analogy.html">generativeaikit.tokens.systems.analogy</a></li>
+<li><a href="generativeaikit/tokens/systems/bpe.html">generativeaikit.tokens.systems.bpe</a></li>
+<li><a href="generativeaikit/tokens/systems/byte_ngram.html">generativeaikit.tokens.systems.byte_ngram</a></li>
+<li><a href="generativeaikit/tokens/systems/bytes.html">generativeaikit.tokens.systems.bytes</a></li>
+<li><a href="generativeaikit/tokens/systems/compression.html">generativeaikit.tokens.systems.compression</a></li>
+<li><a href="generativeaikit/tokens/systems/cw.html">generativeaikit.tokens.systems.cw</a></li>
+<li><a href="generativeaikit/tokens/systems/debias.html">generativeaikit.tokens.systems.debias</a></li>
+<li><a href="generativeaikit/tokens/systems/distributional.html">generativeaikit.tokens.systems.distributional</a></li>
+<li><a href="generativeaikit/tokens/systems/fasttext.html">generativeaikit.tokens.systems.fasttext</a></li>
+<li><a href="generativeaikit/tokens/systems/glitch.html">generativeaikit.tokens.systems.glitch</a></li>
+<li><a href="generativeaikit/tokens/systems/glove.html">generativeaikit.tokens.systems.glove</a></li>
+<li><a href="generativeaikit/tokens/systems/lsa.html">generativeaikit.tokens.systems.lsa</a></li>
+<li><a href="generativeaikit/tokens/systems/sentencepiece.html">generativeaikit.tokens.systems.sentencepiece</a></li>
+<li><a href="generativeaikit/tokens/systems/unigram.html">generativeaikit.tokens.systems.unigram</a></li>
+<li><a href="generativeaikit/tokens/systems/word2vec.html">generativeaikit.tokens.systems.word2vec</a></li>
+<li><a href="generativeaikit/tokens/systems/wordpiece.html">generativeaikit.tokens.systems.wordpiece</a></li>
+<li><a href="generativeaikit/tokens/utils/gradcheck.html">generativeaikit.tokens.utils.gradcheck</a></li>
+<li><a href="generativeaikit/tokens/utils/sgns.html">generativeaikit.tokens.utils.sgns</a></li>
+<li><a href="generativeaikit/tokens/utils/text.html">generativeaikit.tokens.utils.text</a></li>
+<li><a href="generativeaikit/tokens/visualizers/plots.html">generativeaikit.tokens.visualizers.plots</a></li>
+<li><a href="generativeaikit/tools/core/base.html">generativeaikit.tools.core.base</a></li>
+<li><a href="generativeaikit/tools/systems/agents.html">generativeaikit.tools.systems.agents</a></li>
+<li><a href="generativeaikit/tools/systems/ann.html">generativeaikit.tools.systems.ann</a></li>
+<li><a href="generativeaikit/tools/systems/context.html">generativeaikit.tools.systems.context</a></li>
+<li><a href="generativeaikit/tools/systems/dense.html">generativeaikit.tools.systems.dense</a></li>
+<li><a href="generativeaikit/tools/systems/environments.html">generativeaikit.tools.systems.environments</a></li>
+<li><a href="generativeaikit/tools/systems/memnet.html">generativeaikit.tools.systems.memnet</a></li>
+<li><a href="generativeaikit/tools/systems/retrieval_lm.html">generativeaikit.tools.systems.retrieval_lm</a></li>
+<li><a href="generativeaikit/tools/systems/sparse.html">generativeaikit.tools.systems.sparse</a></li>
+<li><a href="generativeaikit/tools/systems/toolformer.html">generativeaikit.tools.systems.toolformer</a></li>
+<li><a href="generativeaikit/tools/utils.html">generativeaikit.tools.utils</a></li>
+<li><a href="generativeaikit/tools/visualizers/plots.html">generativeaikit.tools.visualizers.plots</a></li>
+</ul>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

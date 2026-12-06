@@ -1,0 +1,69 @@
+
+
+.. _sphx_glr_api_gallery_pretraining_data:
+
+Training data
+-------------
+
+What the data does to the model: duplicated passages and memorization, and
+learned mixtures of domains.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Web corpora repeat themselves: boilerplate, mirrored pages, licences. Carlini et al. (2021) showed that a language model can be prompted to emit training text verbatim, and Kandpal, Lee et al. found that extraction depends steeply on how many times a sequence was duplicated. Lee et al. (2022) removed every repeated substring of at least 50 tokens (ExactSubstr) and found that the deduplicated models emit memorized text about ten times less often, and train no worse.">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/data/images/thumb/sphx_glr_plot_10_memorization_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/data/plot_10_memorization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Duplicated data and verbatim memorization (Carlini et al.; Lee et al., 2021)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A pretraining corpus is a mixture of domains (web, books, code, …), and the mixture weights are usually set by hand. Xie et al. learned them with a small proxy model. First train a reference model on the uniform mixture. Then train the proxy with Group DRO: at every step, measure each domain&#x27;s excess loss over the reference and move the weights towards the domains where the proxy lags most,">
+
+.. only:: html
+
+  .. image:: /api/gallery/pretraining/data/images/thumb/sphx_glr_plot_13_doremi_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/pretraining/data/plot_13_doremi`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Domain reweighting with DoReMi (Xie et al., 2023)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /api/gallery/pretraining/data/plot_10_memorization
+   /api/gallery/pretraining/data/plot_13_doremi
+

@@ -1,0 +1,426 @@
+:orphan:
+
+generativeaikit.neural
+======================
+
+Gallery examples for :mod:`generativeaikit.neural`, one per breakthrough on
+:doc:`/history/neural_breakthroughs`.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Training deep networks, 1991--2019
+----------------------------------
+
+Why deep stacks are hard to train and the fixes that made them work: initialization,
+rectifiers, dropout, adaptive optimizers, normalization, residual connections,
+checkpointing and decoupled weight decay.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hochreiter&#x27;s diploma thesis analysed why error signals die out when they are propagated through many steps of a recurrent network, or equivalently through many layers. The gradient that reaches layer k is a product of Jacobians,">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_10_vanishing_gradients_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_10_vanishing_gradients`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Vanishing gradients (Hochreiter 1991)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Glorot and Bengio tracked activations and gradients through deep tanh networks and found that the usual initialization, small uniform weights, shrinks both of them layer after layer. For a linear layer with fan-in n_\text{in} the forward pass keeps the variance when n_\text{in} \operatorname{Var}(W) = 1. The backward pass needs n_\text{out} \operatorname{Var}(W) = 1. Their compromise is">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_11_xavier_init_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_11_xavier_init`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Glorot and Bengio initialization (2010)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Nair and Hinton used rectified linear units in restricted Boltzmann machines. Glorot, Bordes and Bengio then showed that deep supervised networks of rectifiers train well without unsupervised pretraining. The rectifier">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_12_relu_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_12_relu`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Rectified linear units (Nair and Hinton 2010; Glorot et al. 2011)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dropout zeroes each hidden unit with probability p at every training step and scales the survivors so the expected activation is unchanged:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_13_dropout_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_13_dropout`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dropout (Hinton et al. 2012; Srivastava et al. 2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Adam keeps exponential moving averages of the gradient and of its square, corrects their bias toward zero at the start and takes a step scaled per parameter:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_14_adam_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_14_adam`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Adam (Kingma and Ba 2014)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Batch normalization standardizes every pre-activation over the mini-batch, then lets the network undo it with a learned gain and bias:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_15_batch_norm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_15_batch_norm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Batch normalization (Ioffe and Szegedy 2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A residual block adds its input back to its output, so the layer only has to learn a correction:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_16_resnet_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_16_resnet`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Residual networks (He et al. 2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Layer normalization takes the statistics over the features of one sample instead of over the batch:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_17_layer_norm_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_17_layer_norm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Layer normalization (Ba, Kiros and Hinton 2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Backpropagation through n layers normally keeps all n activations for the backward pass. Chen, Xu, Zhang and Guestrin store only the inputs of k segments and recompute each segment&#x27;s activations when the backward pass reaches it:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_18_checkpointing_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_18_checkpointing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gradient checkpointing (Chen et al. 2016)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="For SGD, adding \tfrac{\lambda}{2}\|\theta\|^2 to the loss and shrinking the weights by \eta\lambda\theta each step are the same thing. For Adam they are not: the L2 gradient \lambda\theta is divided by \sqrt{\hat v_t} like every other gradient, so weights with large gradients are barely regularized. AdamW takes the decay out of the adaptive step:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_19_adamw_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_19_adamw`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Decoupled weight decay (Loshchilov and Hutter 2017)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Foundations, 1943--1989
+-----------------------
+
+Threshold logic, the first learning rules, automatic differentiation, backpropagation,
+universal approximation and convolution.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A McCulloch-Pitts unit fires when the weighted sum of its binary inputs reaches a threshold:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_01_threshold_logic_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_01_threshold_logic`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">McCulloch-Pitts threshold logic (1943)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The perceptron learns its weights from examples. Whenever it misclassifies a sample (x, y) with y \in \{-1, +1\}, it moves the weights toward that sample:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_02_perceptron_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_02_perceptron`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Rosenblatt's perceptron (1958)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Widrow and Hoff&#x27;s ADALINE learns from the error of the linear output before the threshold, e = d - (w^\top x + b). After every sample it takes a stochastic gradient step on e^2 / 2:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_03_adaline_lms_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_03_adaline_lms`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">ADALINE and the LMS rule (1960)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Wengert wrote a program as a list of elementary steps and carried each step&#x27;s derivative alongside its value. A dual number v + \dot v\,\varepsilon with \varepsilon^2 = 0 does the same bookkeeping automatically:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_04_forward_mode_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_04_forward_mode`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Wengert's forward-mode differentiation (1964)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A single threshold unit draws one line through the input plane, so it can only split linearly separable classes. XOR is not linearly separable. If one unit computed it, its weights would have to satisfy">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_05_xor_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_05_xor`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Minsky and Papert: XOR needs a hidden layer (1969)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Linnainmaa&#x27;s master&#x27;s thesis described the reverse mode of automatic differentiation: record the computation, then sweep it backwards propagating adjoints \bar v = \partial L / \partial v,">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_06_reverse_mode_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_06_reverse_mode`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Linnainmaa's reverse mode (1970)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rumelhart, Hinton and Williams trained multilayer networks by propagating the error derivative backwards, layer by layer:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_07_backprop_encoder_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_07_backprop_encoder`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Backpropagation learns representations (1986)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Cybenko proved that sums of sigmoids,">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_08_universal_approximation_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_08_universal_approximation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Universal approximation (Cybenko 1989)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LeCun and colleagues trained a network with backpropagation to read handwritten zip codes. Its hidden units share weights across positions, so each feature map is a convolution of the image with one small kernel:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_09_convolution_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_09_convolution`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Convolutional networks read digits (LeCun et al. 1989)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /api/gallery/neural/deep/index.rst
+   /api/gallery/neural/foundations/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: neural_python.zip </api/gallery/neural/neural_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: neural_jupyter.zip </api/gallery/neural/neural_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

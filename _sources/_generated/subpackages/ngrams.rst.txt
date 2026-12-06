@@ -1,0 +1,32 @@
+generativeaikit.ngrams: N-gram language models
+==============================================
+
+Markov chains of letters and words, smoothing and back-off, perplexity, and the count-based models that came before neural ones.
+
+.. grid:: 1 2 3 3
+   :gutter: 2
+
+   .. grid-item-card:: History
+      :link: /history/ngrams_breakthroughs
+      :link-type: doc
+
+      The breakthroughs behind this subpackage, linked to the implementation.
+
+   .. grid-item-card:: Examples
+      :link: /api/gallery/ngrams/index
+      :link-type: doc
+
+      The runnable example gallery.
+
+   .. grid-item-card:: Exercises
+      :link: /exercises/ngrams
+      :link-type: doc
+
+      Exercises with worked solutions.
+
+   .. grid-item-card:: API reference
+      :link: /api/ngrams
+      :link-type: doc
+
+      Every public class and function.
+
