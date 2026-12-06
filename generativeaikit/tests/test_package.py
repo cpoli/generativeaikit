@@ -63,7 +63,7 @@ def test_every_subpackage_is_declared():
 
 
 def test_version_is_pep440():
-    assert re.fullmatch(r"\d+\.\d+\.\d+(\.dev\d+|rc\d+)?", generativeaikit.__version__)
+    assert re.fullmatch(r"\d+\.\d+\.\d+(\.dev\d+|(a|b|rc)\d+)?", generativeaikit.__version__)
 
 
 def test_every_module_imports():

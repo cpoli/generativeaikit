@@ -89,11 +89,14 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: notes
+      # A PEP 440 pre-release (a, b or rc in the tag) is marked as one, so it
+      # never becomes the repository's "Latest" release.
       - run: >-
           gh release create "$GITHUB_REF_NAME" dist/*
           --repo "$GITHUB_REPOSITORY"
           --title "generativeaikit ${GITHUB_REF_NAME#v}"
           --notes-file notes.md
+          $(echo "${GITHUB_REF_NAME#v}" | grep -qE '(a|b|rc)[0-9]+$' && echo --prerelease)
         env:
           GH_TOKEN: ${{ github.token }}
 

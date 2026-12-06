@@ -6,7 +6,7 @@ reproduce each breakthrough's mechanism and qualitative curves, not its scale.
 
 >>> import generativeaikit
 >>> generativeaikit.__version__
-'0.1.0.dev0'
+'0.1.0a1'
 """
 
 # isort: off
@@ -37,7 +37,7 @@ from generativeaikit import (
 from generativeaikit import datasets
 from generativeaikit.constants import DEFAULT_DTYPE, DEFAULT_SEED
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0a1"
 
 __all__ = [
     "DEFAULT_DTYPE",

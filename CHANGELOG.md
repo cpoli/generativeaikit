@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.1.0a1] - 2026-12-06
+
+An early alpha that claims the `generativeaikit` name on PyPI. All nineteen
+subpackages, their gallery examples, exercises and history pages are in, but the
+integration pass and the full 0.1.0 release notes are still to come. Install it
+with `pip install --pre generativeaikit`.
+
 ### Changed
 
 - Renamed the project from `llmkit` to `generativeaikit`, since the old name was too close
