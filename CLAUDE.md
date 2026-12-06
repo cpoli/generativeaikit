@@ -10,7 +10,7 @@ generativeaikit is a sibling of `../mathematicskit`, `../cybersecuritykit` and t
 
 ## Scope rule D3 (non-negotiable)
 
-Offline and simulated only. No model API calls, no downloaded weights or data, no network access, at build time or run time. Tools that agents call are simulated in-process (calculator, key-value store, toy database, gridworld); model output is never executed. Synthetic images contain no faces or personal data. Text data is the bundled public-domain Shakespeare corpus or a seeded synthetic generator in `generativeaikit.datasets`. A breakthrough that cannot be taught under this rule is replaced, not approximated. See `SECURITY.md` and `docs/source/scope.rst`.
+Offline and simulated only. No model API calls, no downloaded weights or data, no network access, at build time or run time. Tools that agents call are simulated in-process (calculator, key-value store, toy database, gridworld); model output is never executed. Synthetic images contain no faces or personal data. Text data is the bundled public-domain Shakespeare corpus or a seeded synthetic generator in `generativeaikit.datasets`. A breakthrough that cannot be taught under this rule is replaced, not approximated. See `SECURITY.md`.
 
 **D2:** NumPy only, from scratch. No torch, jax or sklearn, not even as test oracles; check gradients against finite differences with `neural.gradcheck`.
 

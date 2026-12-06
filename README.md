@@ -13,13 +13,9 @@ scaling laws, alignment, reasoning and interpretability. Each idea is followed
 from its history and mathematics to a small, typed implementation on generativeaikit's
 own autodiff engine, a figure, and an experiment you can change.
 
-> **Work in progress.** The nineteen subpackages are empty skeletons until
-> their sessions land; see [ROADMAP.md](ROADMAP.md).
-
 > **Everything runs offline.** No API calls, no downloaded weights, no network
 > access. Tiny models reproduce mechanisms and qualitative curves, not fluent
-> output. Every boundary is stated on the
-> [scope page](https://cpoli.github.io/generativeaikit/scope.html).
+> output.
 
 ## Install
 

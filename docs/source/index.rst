@@ -18,12 +18,7 @@ experiment that reproduce it.
 
    This is teaching software, and **everything runs offline**: no API calls, no
    downloaded weights, no network access. Tiny models reproduce mechanisms and
-   qualitative curves, not fluent output. :doc:`/scope` states every boundary.
-
-.. note::
-
-   The package is being built. The subpackages below are empty skeletons until
-   their domain sessions land; see ``ROADMAP.md``.
+   qualitative curves, not fluent output.
 
 Install
 -------
@@ -33,8 +28,8 @@ Install
    pip install generativeaikit            # NumPy only
    pip install "generativeaikit[plot]"    # adds Matplotlib for the visualizers
 
-``import generativeaikit`` loads NumPy and never Matplotlib. :doc:`/scope` states the
-model boundaries, and :doc:`/contributing` covers development.
+``import generativeaikit`` loads NumPy and never Matplotlib. :doc:`/contributing` covers
+development.
 
 .. code-block:: python
 
@@ -69,7 +64,6 @@ model boundaries, and :doc:`/contributing` covers development.
    :hidden:
 
    exercises/index
-   scope
 
 .. toctree::
    :maxdepth: 2

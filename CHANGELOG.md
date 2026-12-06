@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Removed
+
+- The "Scope and model boundaries" docs page and its links from the docs home and README.
+- The outdated "package is being built" notes on the docs home and in the README.
+
 ## [0.1.0a1] - 2026-12-06
 
 An early alpha that claims the `generativeaikit` name on PyPI. All nineteen
