@@ -314,6 +314,9 @@ sphinx_gallery_conf = {
 }
 
 doctest_global_setup = "import numpy as np\nimport llmkit"
+# Docstring examples use their module's namespace and are tested by
+# `pytest --doctest-modules`; `make doctest` runs only `.. doctest::` blocks.
+doctest_test_doctest_blocks = ""
 
 html_theme = "pydata_sphinx_theme"
 

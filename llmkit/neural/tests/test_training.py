@@ -230,7 +230,8 @@ def test_threaded_slices_split_and_small(monkeypatch):
     utils.threaded_slices(seen.append, 1, work=1 << 20)
     assert seen == [slice(0, 1)]
     utils.threaded_slices(seen.append, 7, work=1 << 20)
-    assert seen[1:] == [slice(0, 3), slice(3, 6), slice(6, 9)]
+    # Pool threads finish in any order; only the set of slices is fixed.
+    assert sorted(seen[1:], key=lambda s: s.start) == [slice(0, 3), slice(3, 6), slice(6, 9)]
 
 
 def test_threaded_ufunc():

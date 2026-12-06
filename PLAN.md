@@ -48,7 +48,9 @@ roughly 3 to 5 times slower than the M4.
 
 - **Phase 0, repository.** `git init`, create the GitHub repo, set up the PyPI
   trusted publisher (environment `pypi`), gh-pages and the Zenodo hook.
-  Status: the user's step; not started.
+  Status: GitHub part done (2026-12-06): public repo cpoli/llmkit, `pypi`
+  environment, gh-pages branch with Pages on. Still the user's step: the
+  PyPI pending trusted publisher and the Zenodo GitHub hook.
 - **Phase 1, scaffold.** Packaging, `_validation.py`, `constants.py`,
   `datasets/` (D5), nineteen empty subpackage skeletons, every shared
   registration file listing all nineteen domains, the docs skeleton (grids
