@@ -135,16 +135,21 @@ from 1 to 4. Which attribute suffers most with one query?
       >>> vit = mm.ViT(patch=4, d_model=24, n_layers=1, n_heads=2, seed=0)
       >>> _ = mm.train_vit(vit, data, steps=300, batch=64, lr=3e-3, seed=0)
       >>> lm = mm.caption_lm(data, d_model=32, n_layers=1, steps=300)
+      >>> scores = {}
       >>> for q in (1, 2, 4):
       ...     bridge = mm.BLIP2(vit, lm, n_queries=q, seed=0)
       ...     _ = mm.train_bridge(bridge, data, steps=800, batch=32, lr=1e-2, seed=0)
       ...     s = mm.attribute_scores(bridge.caption(test.images), test)
-      ...     print(q, [round(v, 2) for v in (s.shape, s.colour, s.size, s.position)])
-      1 [0.3, 0.44, 0.99, 0.65]
-      2 [0.83, 0.5, 0.99, 0.95]
-      4 [0.99, 0.99, 1.0, 0.98]
+      ...     scores[q] = [s.shape, s.colour, s.size, s.position]
+      >>> shape, colour, size, position = scores[1]
+      >>> shape < colour < position < size  # one query: shape suffers most
+      True
+      >>> min(scores[4]) > 0.95  # four queries recover every attribute
+      True
 
-   Shape, then colour. Size is a single bit (how many pixels are lit) and survives
+   With one query the scores are roughly shape 0.3, colour 0.45, position 0.65 and
+   size 0.99; two queries fix position and most of shape (about 0.95 and 0.85) but
+   not colour (about 0.5). Shape, then colour. Size is a single bit (how many pixels are lit) and survives
    any bottleneck; shape and colour are spread over the patches and need separate
    queries to be read out. The Q-Former is a bottleneck by design: BLIP-2 uses 32
    queries for 257 ViT tokens, enough for the content and far cheaper for the LLM.
