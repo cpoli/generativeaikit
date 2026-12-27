@@ -10,7 +10,7 @@ breakthroughs. Tick a box when its session finishes.
   only its own directories (`CLAUDE.md`, "Parallel sessions").
 - Every item ends with ruff, mypy, pytest at 100% coverage, and a clean
   `make html` passing.
-- Offline and NumPy only (PLAN.md D2, D3).
+- Offline and NumPy only, except the S22 bridge pages (PLAN.md D2, D3).
 
 ## Wave 0
 
@@ -53,3 +53,14 @@ breakthroughs. Tick a box when its session finishes.
 ## Wave 5 (needs S20 and Phase 0: git, GitHub, PyPI, Zenodo)
 
 - [ ] S21-release
+
+## Wave 6 (needs S20; does not block S21)
+
+- [ ] S22-framework-bridge: a "From NumPy to PyTorch and JAX" docs section, the
+  kit's version beside its framework equivalent. Prompt not written yet.
+  - Pages: autodiff (PyTorch and JAX), training loop and Adam (PyTorch and JAX),
+    causal self-attention (PyTorch), a tiny GPT block (PyTorch), a diffusion
+    training step (PyTorch), per-example gradients with `vmap` (JAX).
+  - Static pages outside the executed gallery; no change to the package, its
+    dependencies or its extras.
+  - The snippets run in a separate, non-blocking CI job.

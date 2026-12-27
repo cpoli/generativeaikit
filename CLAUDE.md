@@ -12,7 +12,7 @@ generativeaikit is a sibling of `../mathematicskit`, `../cybersecuritykit` and t
 
 Offline and simulated only. No model API calls, no downloaded weights or data, no network access, at build time or run time. Tools that agents call are simulated in-process (calculator, key-value store, toy database, gridworld); model output is never executed. Synthetic images contain no faces or personal data. Text data is the bundled public-domain Shakespeare corpus or a seeded synthetic generator in `generativeaikit.datasets`. A breakthrough that cannot be taught under this rule is replaced, not approximated. See `SECURITY.md`.
 
-**D2:** NumPy only, from scratch. No torch, jax or sklearn, not even as test oracles; check gradients against finite differences with `neural.gradcheck`.
+**D2:** NumPy only, from scratch. No torch, jax or sklearn, not even as test oracles; check gradients against finite differences with `neural.gradcheck`. Only exception: the static framework bridge pages in the docs (S22).
 
 **Boundaries D8:** mathematicskit keeps optimization, probability, statistics, information theory and linear algebra; cybersecuritykit's `privacy` keeps DP, DP-SGD and membership inference; physicskit keeps Langevin dynamics and statistical mechanics; financialkit keeps time series. Cross-link those topics instead of re-teaching them. There is no import dependency between the kits.
 

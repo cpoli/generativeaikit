@@ -17,6 +17,9 @@ trains with.
 contributing: no PyTorch, JAX or scikit-learn, no model APIs, no downloaded
 weights, no network access.
 
+The framework bridge pages in the docs are the only place PyTorch or JAX code
+may appear.
+
 ## Setup
 
 ```bash
