@@ -223,5 +223,5 @@ class TransformerBlock(Module):
         """Apply the block to ``x`` of shape ``(B, T, d_model)``."""
         h: Tensor = self.drop(self.attn(self.ln1(x), mask, kv_cache))
         x = x + h
-        h = self.drop(self.mlp(self.ln2(x)))
-        return x + h
+        out: Tensor = x + self.drop(self.mlp(self.ln2(x)))
+        return out

@@ -205,8 +205,8 @@ class Block(nn.Module):
             out: nn.Tensor = x + self.mlp(self.ln2(x))
             return out
         x = self.ln1(x + self.attn(x, mask, kv_cache))
-        out = self.ln2(x + self.mlp(x))
-        return out
+        post: nn.Tensor = self.ln2(x + self.mlp(x))
+        return post
 
     def attention_input(self, x: nn.Tensor) -> nn.Tensor:
         """What the attention layer sees: ``ln1(x)`` (pre-LN) or ``x`` (post-LN)."""
@@ -308,8 +308,8 @@ class TransformerLM(nn.Module):
             out: nn.Tensor = x + self.pos(np.arange(offset, offset + T))
             return out
         table = nn.sinusoidal_positions(offset + T, self.d_model)[offset:] / np.sqrt(self.d_model)
-        out = x + table
-        return out
+        embedded: nn.Tensor = x + table
+        return embedded
 
     def _head(self, x: nn.Tensor) -> nn.Tensor:
         if self.ln_f is not None:

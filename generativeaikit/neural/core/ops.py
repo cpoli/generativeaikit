@@ -352,7 +352,8 @@ def tanh(x: Tensor) -> Tensor:
 def _sigmoid(z: Array) -> Array:
     """``1 / (1 + e^-z)`` without overflow: only ``e^-|z|`` is ever evaluated."""
     e = np.exp(-np.abs(z))
-    return np.where(z >= 0, 1 / (1 + e), e / (1 + e))
+    out: Array = np.where(z >= 0, 1 / (1 + e), e / (1 + e))
+    return out
 
 
 def sigmoid(x: Tensor) -> Tensor:

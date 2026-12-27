@@ -45,7 +45,8 @@ def glove_weight(x: ArrayLike, x_max: float = 100.0, alpha: float = 0.75) -> Flo
     >>> glove_weight([0.0, 50.0, 200.0], x_max=100.0, alpha=1.0).tolist()
     [0.0, 0.5, 1.0]
     """
-    return np.minimum(1.0, (np.asarray(x, dtype=float) / x_max) ** alpha)
+    weight: FloatArray = np.minimum(1.0, (np.asarray(x, dtype=float) / x_max) ** alpha)
+    return weight
 
 
 def glove_loss(

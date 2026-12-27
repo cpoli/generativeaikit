@@ -55,7 +55,8 @@ def threshold_unit(x: np.ndarray, weights: Sequence[float], threshold: float) ->
     w = np.asarray(weights, dtype=np.float64)
     if w.shape != (x.shape[1],):
         raise ValueError(f"need {x.shape[1]} weights, got {w.shape}")
-    return (x @ w >= threshold).astype(np.int64)
+    fired: IntArray = (x @ w >= threshold).astype(np.int64)
+    return fired
 
 
 def gate(name: str, x: np.ndarray) -> IntArray:

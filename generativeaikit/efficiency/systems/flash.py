@@ -116,10 +116,11 @@ def _check(q: Array, k: Array, v: Array) -> tuple[Array, Array, Array, int]:
 
 
 def _scores(q: Array, k: Array, rows: Array, cols: Array, causal: bool) -> Array:
-    s = q @ np.swapaxes(k, -1, -2) / math.sqrt(q.shape[-1])
-    if causal:
-        s = np.where(cols[None, :] > rows[:, None], -np.inf, s)
-    return s
+    s: Array = q @ np.swapaxes(k, -1, -2) / math.sqrt(q.shape[-1])
+    if not causal:
+        return s
+    masked: Array = np.where(cols[None, :] > rows[:, None], -np.inf, s)
+    return masked
 
 
 def naive_attention(q: Array, k: Array, v: Array, causal: bool = False) -> AttentionResult:

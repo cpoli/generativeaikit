@@ -139,7 +139,8 @@ class ByteNGram:
         lo, hi = np.searchsorted(lv.pairs, [ctx * 256, ctx * 256 + 256])
         p = np.full(256, self.smoothing)
         p[lv.pairs[lo:hi] - ctx * 256] += lv.counts[lo:hi]
-        return p / p.sum()
+        probs: FloatArray = p / p.sum()
+        return probs
 
 
 def _entropy(counts: IntArray, owner: IntArray, totals: IntArray, a: float) -> FloatArray:

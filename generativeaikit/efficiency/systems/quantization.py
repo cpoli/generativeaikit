@@ -166,7 +166,8 @@ def _rounding_shift(v: Array, shift: int) -> Array:
     """``round(v / 2^shift)`` in integers, halves rounded up."""
     if shift <= 0:
         return v << -shift
-    return (v + (1 << (shift - 1))) >> shift
+    out: Array = (v + (1 << (shift - 1))) >> shift
+    return out
 
 
 def integer_matmul(x: Array, W: Array, bits: int = 8) -> IntegerMatmul:

@@ -122,8 +122,8 @@ class VAE(nn.Module):
             return out
         d = x.shape[-1]
         const = 0.5 * d * (_LOG_2PI + np.log(self.noise_var))
-        out = -0.5 / self.noise_var * squared_error(output, x) - const
-        return out
+        log_lik: nn.Tensor = -0.5 / self.noise_var * squared_error(output, x) - const
+        return log_lik
 
     def mean(self, z: FloatArray) -> FloatArray:
         """The decoder mean (pixel probabilities, or real means) at codes ``z``."""
