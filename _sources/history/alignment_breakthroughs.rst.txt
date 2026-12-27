@@ -372,8 +372,8 @@ understanding sycophancy in language models", *ICLR* (2024),
 
 .. minigallery:: ../../examples/alignment/behaviour/plot_12_sycophancy.py
 
-2024 -- Kahneman-Tversky optimization (KTO) [check]
----------------------------------------------------
+2024 -- Kahneman-Tversky optimization (KTO)
+-------------------------------------------
 
 Kawin Ethayarajh and colleagues replaced pairs with single responses labelled desirable or
 not, and weighed each against a reference point, as in prospect theory:
@@ -400,8 +400,8 @@ alignment as prospect theoretic optimization", *ICML*, PMLR 235, 12634-12651 (20
 
 .. minigallery:: ../../examples/alignment/direct/plot_13_kto.py
 
-2024 -- Group relative policy optimization (GRPO) [check]
----------------------------------------------------------
+2024 -- Group relative policy optimization (GRPO)
+-------------------------------------------------
 
 Zhihong Shao and colleagues at DeepSeek dropped PPO's value network. For each prompt they
 sample a group of :math:`G` responses and use the group's own statistics as the baseline,
@@ -425,8 +425,8 @@ in open language models" (2024), `arXiv:2402.03300 <https://arxiv.org/abs/2402.0
 
 .. minigallery:: ../../examples/alignment/rlvr/plot_14_grpo.py
 
-2024 -- Reinforcement learning with verifiable rewards (RLVR) [check]
----------------------------------------------------------------------
+2024 -- Reinforcement learning with verifiable rewards (RLVR)
+-------------------------------------------------------------
 
 Nathan Lambert and colleagues at the Allen Institute for AI ended the open Tülu 3
 post-training recipe with RL against a *verifier* rather than a reward model: a response
@@ -450,8 +450,8 @@ post-training" (2024), `arXiv:2411.15124 <https://arxiv.org/abs/2411.15124>`__.
 
 .. minigallery:: ../../examples/alignment/rlvr/plot_15_rlvr.py
 
-2025 -- DeepSeek-R1-Zero [check]
---------------------------------
+2025 -- DeepSeek-R1-Zero
+------------------------
 
 DeepSeek trained a base model with GRPO and only rule-based rewards, an accuracy check and
 a format check, with no supervised fine-tuning first:
@@ -479,8 +479,8 @@ reasoning capability in LLMs via reinforcement learning",
 
 .. minigallery:: ../../examples/alignment/rlvr/plot_16_r1_zero.py
 
-2026 -- Self-distilled RLVR (RLSD) [check]
-------------------------------------------
+2026 -- Self-distilled RLVR (RLSD)
+----------------------------------
 
 Chenxu Yang and colleagues combined a verifiable reward with self-distillation. The same
 model, shown privileged information (the reference answer), acts as a teacher whose

@@ -138,8 +138,8 @@ right one, and its reweighted estimate must land on the exact value.
 
  .. code-block:: none
 
-    right-well fraction: raw 0.111, exact 0.134
-    Delta F: reweighted 1.833, exact 1.862; ESS 0.96
+    right-well fraction: raw 0.127, exact 0.134
+    Delta F: reweighted 1.839, exact 1.862; ESS 0.97
 
 
 
@@ -156,7 +156,7 @@ A worked solution is in :doc:`/exercises/flows`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 14.249 seconds)
+   **Total running time of the script:** (0 minutes 24.675 seconds)
 
 
 .. _sphx_glr_download_api_gallery_flows_variational_plot_13_boltzmann_generators.py:

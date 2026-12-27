@@ -144,8 +144,8 @@ entropy (Gibbs' inequality), and far below the :math:`5 \log 8` nats of a unifor
  .. code-block:: none
 
     prior parameters 25,920
-    entropy of the codes 4.32 <= prior NLL 4.70 << uniform 10.40 nats
-    28% of 32 sampled code sequences never occur in the data
+    entropy of the codes 4.32 <= prior NLL 4.68 << uniform 10.40 nats
+    12% of 32 sampled code sequences never occur in the data
 
 
 
@@ -162,7 +162,7 @@ A worked solution is in :doc:`/exercises/autoencoders`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.687 seconds)
+   **Total running time of the script:** (0 minutes 4.259 seconds)
 
 
 .. _sphx_glr_download_api_gallery_autoencoders_discrete_plot_14_vq_vae_2_prior.py:

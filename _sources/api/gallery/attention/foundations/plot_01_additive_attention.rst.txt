@@ -103,8 +103,8 @@ outputs suffer most: they are the first source symbols, read longest ago.
 
  .. code-block:: none
 
-    {'none': 0.797, 'additive': 0.891}
-    {'none': [1.0, 0.97, 0.93, 0.85, 0.8, 0.76, 0.73, 0.69, 0.63, 0.62], 'additive': [0.99, 0.97, 0.94, 0.93, 0.89, 0.89, 0.84, 0.84, 0.82, 0.81]}
+    {'none': 0.797, 'additive': 0.932}
+    {'none': [1.0, 0.97, 0.93, 0.85, 0.8, 0.76, 0.73, 0.69, 0.63, 0.62], 'additive': [1.0, 0.99, 0.97, 0.95, 0.93, 0.92, 0.91, 0.89, 0.88, 0.89]}
 
 
 
@@ -151,7 +151,7 @@ the state :math:`s_{i-1}`, which knows which source symbol it emitted last.
 
  .. code-block:: none
 
-    mean weight on j = L - i: 0.89
+    mean weight on j = L - i: 0.90
 
 
 
@@ -166,7 +166,7 @@ Train on length 10 and decode length 14. Which model degrades more, and why? See
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 20.882 seconds)
+   **Total running time of the script:** (0 minutes 35.398 seconds)
 
 
 .. _sphx_glr_download_api_gallery_attention_foundations_plot_01_additive_attention.py:

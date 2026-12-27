@@ -134,7 +134,7 @@ must learn to fill the inside.
 
     identity: L1 0.123
       L1 only: L1 0.053, wrong pixels 0.39%
-     L1 + GAN: L1 0.050, wrong pixels 0.34%
+     L1 + GAN: L1 0.045, wrong pixels 0.39%
 
 
 
@@ -187,7 +187,7 @@ A worked solution is in :doc:`/exercises/adversarial`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 19.609 seconds)
+   **Total running time of the script:** (0 minutes 25.408 seconds)
 
 
 .. _sphx_glr_download_api_gallery_adversarial_images_plot_11_pix2pix.py:

@@ -32,8 +32,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
@@ -44,12 +44,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -170,18 +170,42 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../exercises/index.html">
     Exercises
   </a>
 </li>
 
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../frameworks/index.html">
+    From NumPy to PyTorch and JAX
+  </a>
+</li>
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="index.html">
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
     API reference
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -310,8 +334,22 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../exercises/index.html">
     Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../frameworks/index.html">
+    From NumPy to PyTorch and JAX
   </a>
 </li>
 
@@ -501,7 +539,7 @@ available directly from <code class="docutils literal notranslate"><span class="
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>f1</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.BertScore.precision" title="generativeaikit.evaluation.core.base.BertScore.precision"><em>precision</em></a><em>, </em><a class="reference internal" href="#generativeaikit.evaluation.core.base.BertScore.recall" title="generativeaikit.evaluation.core.base.BertScore.recall"><em>recall</em></a><em>,</em>) – Candidate tokens matched to the reference, reference tokens matched to the
 candidate, and their harmonic mean.</p></li>
-<li><p><strong>similarity</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Cosine similarities, shape <code class="docutils literal notranslate"><span class="pre">(len(candidate),</span> <span class="pre">len(reference))</span></code>.</p></li>
+<li><p><strong>similarity</strong> – Cosine similarities, shape <code class="docutils literal notranslate"><span class="pre">(len(candidate),</span> <span class="pre">len(reference))</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -543,9 +581,9 @@ candidate, and their harmonic mean.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>score</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <span class="math notranslate nohighlight">\(\mathrm{BP} \cdot \exp(\frac{1}{N}\sum_n \log p_n)\)</span>, in [0, 1].</p></li>
-<li><p><strong>precisions</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Modified n-gram precisions <span class="math notranslate nohighlight">\(p_1, \dots, p_N\)</span>.</p></li>
-<li><p><strong>brevity_penalty</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <span class="math notranslate nohighlight">\(\min(1, e^{1 - r/c})\)</span>.</p></li>
+<li><p><strong>score</strong> – <span class="math notranslate nohighlight">\(\mathrm{BP} \cdot \exp(\frac{1}{N}\sum_n \log p_n)\)</span>, in [0, 1].</p></li>
+<li><p><strong>precisions</strong> – Modified n-gram precisions <span class="math notranslate nohighlight">\(p_1, \dots, p_N\)</span>.</p></li>
+<li><p><strong>brevity_penalty</strong> – <span class="math notranslate nohighlight">\(\min(1, e^{1 - r/c})\)</span>.</p></li>
 <li><p><strong>reference_length</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.BleuScore.candidate_length" title="generativeaikit.evaluation.core.base.BleuScore.candidate_length"><em>candidate_length</em></a><em>,</em>) – Total candidate length <span class="math notranslate nohighlight">\(c\)</span> and effective reference length <span class="math notranslate nohighlight">\(r\)</span>.</p></li>
 </ul>
 </dd>
@@ -595,8 +633,8 @@ candidate, and their harmonic mean.</p></li>
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>upper</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.BootstrapIntervals.lower" title="generativeaikit.evaluation.core.base.BootstrapIntervals.lower"><em>lower</em></a><em>,</em>) – The interval ends per player.</p></li>
-<li><p><strong>samples</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Bootstrap score vectors, shape <code class="docutils literal notranslate"><span class="pre">(rounds,</span> <span class="pre">players)</span></code>.</p></li>
-<li><p><strong>level</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The confidence level, for example <code class="docutils literal notranslate"><span class="pre">0.95</span></code>.</p></li>
+<li><p><strong>samples</strong> – Bootstrap score vectors, shape <code class="docutils literal notranslate"><span class="pre">(rounds,</span> <span class="pre">players)</span></code>.</p></li>
+<li><p><strong>level</strong> – The confidence level, for example <code class="docutils literal notranslate"><span class="pre">0.95</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -638,9 +676,9 @@ candidate, and their harmonic mean.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>scores</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Log-strengths <span class="math notranslate nohighlight">\(s_i\)</span>, centred to mean zero.</p></li>
-<li><p><strong>log_likelihood</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Log-likelihood after each MM iteration; it never decreases.</p></li>
-<li><p><strong>iterations</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Number of MM iterations run.</p></li>
+<li><p><strong>scores</strong> – Log-strengths <span class="math notranslate nohighlight">\(s_i\)</span>, centred to mean zero.</p></li>
+<li><p><strong>log_likelihood</strong> – Log-likelihood after each MM iteration; it never decreases.</p></li>
+<li><p><strong>iterations</strong> – Number of MM iterations run.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -685,8 +723,8 @@ tables for n-grams of order <code class="docutils literal notranslate"><span cla
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>order</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The longest n-gram used.</p></li>
-<li><p><strong>vocab</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – The characters the model knows, sorted.</p></li>
+<li><p><strong>order</strong> – The longest n-gram used.</p></li>
+<li><p><strong>vocab</strong> – The characters the model knows, sorted.</p></li>
 <li><p><strong>joint_counts</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.CharNGramModel.joint_keys" title="generativeaikit.evaluation.core.base.CharNGramModel.joint_keys"><em>joint_keys</em></a><em>,</em>) – Sorted packed <code class="docutils literal notranslate"><span class="pre">(context,</span> <span class="pre">next)</span></code> codes and their counts.</p></li>
 <li><p><strong>context_types</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.CharNGramModel.context_keys" title="generativeaikit.evaluation.core.base.CharNGramModel.context_keys"><em>context_keys</em></a><em>, </em><a class="reference internal" href="#generativeaikit.evaluation.core.base.CharNGramModel.context_counts" title="generativeaikit.evaluation.core.base.CharNGramModel.context_counts"><em>context_counts</em></a><em>,</em>) – Sorted packed context codes, how often each occurs, and how many distinct
 characters follow it (Witten-Bell’s <span class="math notranslate nohighlight">\(T(h)\)</span>).</p></li>
@@ -751,7 +789,7 @@ characters follow it (Witten-Bell’s <span class="math notranslate nohighlight"
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>contexts</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – The question stems.</p></li>
 <li><p><strong>choices</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – The candidate continuations of each stem.</p></li>
-<li><p><strong>answers</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Index of the true continuation in each row of <code class="docutils literal notranslate"><span class="pre">choices</span></code>.</p></li>
+<li><p><strong>answers</strong> – Index of the true continuation in each row of <code class="docutils literal notranslate"><span class="pre">choices</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -787,7 +825,7 @@ characters follow it (Witten-Bell’s <span class="math notranslate nohighlight"
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>distance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Levenshtein distance: <code class="docutils literal notranslate"><span class="pre">substitutions</span> <span class="pre">+</span> <span class="pre">deletions</span> <span class="pre">+</span> <span class="pre">insertions</span></code>.</p></li>
+<li><p><strong>distance</strong> – Levenshtein distance: <code class="docutils literal notranslate"><span class="pre">substitutions</span> <span class="pre">+</span> <span class="pre">deletions</span> <span class="pre">+</span> <span class="pre">insertions</span></code>.</p></li>
 <li><p><strong>insertions</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.EditAlignment.substitutions" title="generativeaikit.evaluation.core.base.EditAlignment.substitutions"><em>substitutions</em></a><em>, </em><a class="reference internal" href="#generativeaikit.evaluation.core.base.EditAlignment.deletions" title="generativeaikit.evaluation.core.base.EditAlignment.deletions"><em>deletions</em></a><em>,</em>) – Edit counts. A deletion is a reference token missing from the hypothesis.</p></li>
 <li><p><strong>operations</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – One code per aligned position, in order: <code class="docutils literal notranslate"><span class="pre">&quot;=&quot;</span></code> match, <code class="docutils literal notranslate"><span class="pre">&quot;S&quot;</span></code>
 substitution, <code class="docutils literal notranslate"><span class="pre">&quot;D&quot;</span></code> deletion, <code class="docutils literal notranslate"><span class="pre">&quot;I&quot;</span></code> insertion.</p></li>
@@ -838,9 +876,9 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ratings</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Final ratings, one per player.</p></li>
-<li><p><strong>history</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Ratings before the first vote and after each vote, shape <code class="docutils literal notranslate"><span class="pre">(votes</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">players)</span></code>.</p></li>
-<li><p><strong>k</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The update step size.</p></li>
+<li><p><strong>ratings</strong> – Final ratings, one per player.</p></li>
+<li><p><strong>history</strong> – Ratings before the first vote and after each vote, shape <code class="docutils literal notranslate"><span class="pre">(votes</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">players)</span></code>.</p></li>
+<li><p><strong>k</strong> – The update step size.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -876,9 +914,9 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>rate</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">errors</span> <span class="pre">/</span> <span class="pre">reference_length</span></code>; it can exceed 1 when the hypotheses insert a lot.</p></li>
-<li><p><strong>errors</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Total edit distance summed over the corpus.</p></li>
-<li><p><strong>reference_length</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Total number of reference tokens.</p></li>
+<li><p><strong>rate</strong> – <code class="docutils literal notranslate"><span class="pre">errors</span> <span class="pre">/</span> <span class="pre">reference_length</span></code>; it can exceed 1 when the hypotheses insert a lot.</p></li>
+<li><p><strong>errors</strong> – Total edit distance summed over the corpus.</p></li>
+<li><p><strong>reference_length</strong> – Total number of reference tokens.</p></li>
 <li><p><strong>insertions</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.ErrorRate.substitutions" title="generativeaikit.evaluation.core.base.ErrorRate.substitutions"><em>substitutions</em></a><em>, </em><a class="reference internal" href="#generativeaikit.evaluation.core.base.ErrorRate.deletions" title="generativeaikit.evaluation.core.base.ErrorRate.deletions"><em>deletions</em></a><em>,</em>) – Edit counts summed over the corpus.</p></li>
 </ul>
 </dd>
@@ -933,10 +971,10 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>x</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Samples, shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">d)</span></code>.</p></li>
-<li><p><strong>labels</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The mixture component of each sample.</p></li>
-<li><p><strong>means</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Component means, shape <code class="docutils literal notranslate"><span class="pre">(components,</span> <span class="pre">d)</span></code>.</p></li>
-<li><p><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The isotropic standard deviation of every component.</p></li>
+<li><p><strong>x</strong> – Samples, shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">d)</span></code>.</p></li>
+<li><p><strong>labels</strong> – The mixture component of each sample.</p></li>
+<li><p><strong>means</strong> – Component means, shape <code class="docutils literal notranslate"><span class="pre">(components,</span> <span class="pre">d)</span></code>.</p></li>
+<li><p><strong>scale</strong> – The isotropic standard deviation of every component.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -979,7 +1017,7 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>q</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.Histograms.p" title="generativeaikit.evaluation.core.base.Histograms.p"><em>p</em></a><em>,</em>) – Cluster frequencies of the reference and the model samples; each sums to 1.</p></li>
-<li><p><strong>centers</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The k-means centres used to quantize both.</p></li>
+<li><p><strong>centers</strong> – The k-means centres used to quantize both.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1015,8 +1053,8 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>responses</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Correctness, shape <code class="docutils literal notranslate"><span class="pre">(models,</span> <span class="pre">items)</span></code>.</p></li>
-<li><p><strong>ability</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – True abilities <span class="math notranslate nohighlight">\(\theta_j\)</span>.</p></li>
+<li><p><strong>responses</strong> – Correctness, shape <code class="docutils literal notranslate"><span class="pre">(models,</span> <span class="pre">items)</span></code>.</p></li>
+<li><p><strong>ability</strong> – True abilities <span class="math notranslate nohighlight">\(\theta_j\)</span>.</p></li>
 <li><p><strong>difficulty</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.IRTData.discrimination" title="generativeaikit.evaluation.core.base.IRTData.discrimination"><em>discrimination</em></a><em>,</em>) – True item parameters <span class="math notranslate nohighlight">\(a_i\)</span> and <span class="math notranslate nohighlight">\(b_i\)</span>.</p></li>
 </ul>
 </dd>
@@ -1060,7 +1098,7 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>difficulty</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.IRTFit.ability" title="generativeaikit.evaluation.core.base.IRTFit.ability"><em>ability</em></a><em>, </em><a class="reference internal" href="#generativeaikit.evaluation.core.base.IRTFit.discrimination" title="generativeaikit.evaluation.core.base.IRTFit.discrimination"><em>discrimination</em></a><em>,</em>) – Fitted <span class="math notranslate nohighlight">\(\theta_j\)</span>, <span class="math notranslate nohighlight">\(a_i\)</span> and <span class="math notranslate nohighlight">\(b_i\)</span>.</p></li>
-<li><p><strong>loss</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Penalised mean negative log-likelihood after each step.</p></li>
+<li><p><strong>loss</strong> – Penalised mean negative log-likelihood after each step.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1103,7 +1141,7 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>std</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.InceptionScore.mean" title="generativeaikit.evaluation.core.base.InceptionScore.mean"><em>mean</em></a><em>,</em>) – Mean and standard deviation of the per-split scores.</p></li>
-<li><p><strong>per_split</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <span class="math notranslate nohighlight">\(\exp(\mathbb{E}_x \mathrm{KL}(p(y|x) \| p(y)))\)</span> for each split.</p></li>
+<li><p><strong>per_split</strong> – <span class="math notranslate nohighlight">\(\exp(\mathbb{E}_x \mathrm{KL}(p(y|x) \| p(y)))\)</span> for each split.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1139,10 +1177,10 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>quality</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – True qualities, shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">2)</span></code>: column 0 is answer A, column 1 answer B.</p></li>
-<li><p><strong>a_first</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Whether the judge preferred A when A was shown first.</p></li>
-<li><p><strong>b_first</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Whether the judge preferred A when B was shown first.</p></li>
-<li><p><strong>position_bias</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The judge’s true logit bonus for the first position.</p></li>
+<li><p><strong>quality</strong> – True qualities, shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">2)</span></code>: column 0 is answer A, column 1 answer B.</p></li>
+<li><p><strong>a_first</strong> – Whether the judge preferred A when A was shown first.</p></li>
+<li><p><strong>b_first</strong> – Whether the judge preferred A when B was shown first.</p></li>
+<li><p><strong>position_bias</strong> – The judge’s true logit bonus for the first position.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1184,10 +1222,10 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>score</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Area under the curve, in (0, 1]; 1 means the two histograms are equal.</p></li>
+<li><p><strong>score</strong> – Area under the curve, in (0, 1]; 1 means the two histograms are equal.</p></li>
 <li><p><strong>y</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.MauveResult.x" title="generativeaikit.evaluation.core.base.MauveResult.x"><em>x</em></a><em>,</em>) – The curve points <span class="math notranslate nohighlight">\(x = e^{-c\,\mathrm{KL}(Q\|R_\lambda)}\)</span> and
 <span class="math notranslate nohighlight">\(y = e^{-c\,\mathrm{KL}(P\|R_\lambda)}\)</span>, endpoints included.</p></li>
-<li><p><strong>scaling</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The scaling constant <span class="math notranslate nohighlight">\(c\)</span>.</p></li>
+<li><p><strong>scaling</strong> – The scaling constant <span class="math notranslate nohighlight">\(c\)</span>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1229,10 +1267,10 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>accuracy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Fraction answered correctly.</p></li>
-<li><p><strong>standard_error</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Binomial standard error <span class="math notranslate nohighlight">\(\sqrt{a(1-a)/n}\)</span>.</p></li>
-<li><p><strong>predictions</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The chosen option per question.</p></li>
-<li><p><strong>chance</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Accuracy of uniform guessing.</p></li>
+<li><p><strong>accuracy</strong> – Fraction answered correctly.</p></li>
+<li><p><strong>standard_error</strong> – Binomial standard error <span class="math notranslate nohighlight">\(\sqrt{a(1-a)/n}\)</span>.</p></li>
+<li><p><strong>predictions</strong> – The chosen option per question.</p></li>
+<li><p><strong>chance</strong> – Accuracy of uniform guessing.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1275,7 +1313,7 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>recall</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.PRDCurve.precision" title="generativeaikit.evaluation.core.base.PRDCurve.precision"><em>precision</em></a><em>,</em>) – <span class="math notranslate nohighlight">\(\alpha(\lambda)\)</span> and <span class="math notranslate nohighlight">\(\beta(\lambda)\)</span> on a grid of slopes.</p></li>
-<li><p><strong>lambdas</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The slopes <span class="math notranslate nohighlight">\(\lambda = \tan\theta\)</span>.</p></li>
+<li><p><strong>lambdas</strong> – The slopes <span class="math notranslate nohighlight">\(\lambda = \tan\theta\)</span>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1326,8 +1364,8 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>b</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.PairwiseVotes.a" title="generativeaikit.evaluation.core.base.PairwiseVotes.a"><em>a</em></a><em>,</em>) – Player indices of each comparison, <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">!=</span> <span class="pre">b</span></code>.</p></li>
-<li><p><strong>a_wins</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Whether player <code class="docutils literal notranslate"><span class="pre">a</span></code> won the vote.</p></li>
-<li><p><strong>skills</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The true Bradley-Terry log-strengths that generated the votes.</p></li>
+<li><p><strong>a_wins</strong> – Whether player <code class="docutils literal notranslate"><span class="pre">a</span></code> won the vote.</p></li>
+<li><p><strong>skills</strong> – The true Bradley-Terry log-strengths that generated the votes.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1369,8 +1407,8 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ks</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The values of <span class="math notranslate nohighlight">\(k\)</span>.</p></li>
-<li><p><strong>true</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The exact <span class="math notranslate nohighlight">\(\mathbb{E}[1 - (1 - p)^k]\)</span> from the known success rates.</p></li>
+<li><p><strong>ks</strong> – The values of <span class="math notranslate nohighlight">\(k\)</span>.</p></li>
+<li><p><strong>true</strong> – The exact <span class="math notranslate nohighlight">\(\mathbb{E}[1 - (1 - p)^k]\)</span> from the known success rates.</p></li>
 <li><p><strong>naive</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.PassAtKStudy.unbiased" title="generativeaikit.evaluation.core.base.PassAtKStudy.unbiased"><em>unbiased</em></a><em>,</em>) – Mean of the unbiased estimator and of the plug-in
 <span class="math notranslate nohighlight">\(1 - (1 - c/n)^k\)</span>, both from <code class="docutils literal notranslate"><span class="pre">n</span></code> samples per problem.</p></li>
 </ul>
@@ -1414,9 +1452,9 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>bias</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The intercept <span class="math notranslate nohighlight">\(b\)</span>, the estimated first-position bonus.</p></li>
-<li><p><strong>weight</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The slope <span class="math notranslate nohighlight">\(w\)</span> on the quality difference.</p></li>
-<li><p><strong>nll</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Mean negative log-likelihood at the fit.</p></li>
+<li><p><strong>bias</strong> – The intercept <span class="math notranslate nohighlight">\(b\)</span>, the estimated first-position bonus.</p></li>
+<li><p><strong>weight</strong> – The slope <span class="math notranslate nohighlight">\(w\)</span> on the quality difference.</p></li>
+<li><p><strong>nll</strong> – Mean negative log-likelihood at the fit.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1453,8 +1491,8 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>W</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Weights, shape <code class="docutils literal notranslate"><span class="pre">(d_in,</span> <span class="pre">d_out)</span></code>, entries <span class="math notranslate nohighlight">\(\mathcal{N}(0, 1/d_{in})\)</span>.</p></li>
-<li><p><strong>b</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Bias, shape <code class="docutils literal notranslate"><span class="pre">(d_out,)</span></code>.</p></li>
+<li><p><strong>W</strong> – Weights, shape <code class="docutils literal notranslate"><span class="pre">(d_in,</span> <span class="pre">d_out)</span></code>, entries <span class="math notranslate nohighlight">\(\mathcal{N}(0, 1/d_{in})\)</span>.</p></li>
+<li><p><strong>b</strong> – Bias, shape <code class="docutils literal notranslate"><span class="pre">(d_out,)</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1484,9 +1522,9 @@ substitution, <code class="docutils literal notranslate"><span class="pre">&quot
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>edges</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Bin edges on [0, 1].</p></li>
+<li><p><strong>edges</strong> – Bin edges on [0, 1].</p></li>
 <li><p><strong>accuracy</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.ReliabilityDiagram.confidence" title="generativeaikit.evaluation.core.base.ReliabilityDiagram.confidence"><em>confidence</em></a><em>,</em>) – Mean top-class confidence and accuracy per bin (NaN for an empty bin).</p></li>
-<li><p><strong>counts</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Samples per bin.</p></li>
+<li><p><strong>counts</strong> – Samples per bin.</p></li>
 <li><p><strong>mce</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.ReliabilityDiagram.ece" title="generativeaikit.evaluation.core.base.ReliabilityDiagram.ece"><em>ece</em></a><em>,</em>) – Expected and maximum calibration error over the non-empty bins.</p></li>
 </ul>
 </dd>
@@ -1576,10 +1614,10 @@ their weighted harmonic mean.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>logits</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Reported logits <span class="math notranslate nohighlight">\(T^\star z\)</span>, shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">classes)</span></code>.</p></li>
-<li><p><strong>labels</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Labels drawn from <span class="math notranslate nohighlight">\(\mathrm{softmax}(z)\)</span>, so dividing by <span class="math notranslate nohighlight">\(T^\star\)</span>
+<li><p><strong>logits</strong> – Reported logits <span class="math notranslate nohighlight">\(T^\star z\)</span>, shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">classes)</span></code>.</p></li>
+<li><p><strong>labels</strong> – Labels drawn from <span class="math notranslate nohighlight">\(\mathrm{softmax}(z)\)</span>, so dividing by <span class="math notranslate nohighlight">\(T^\star\)</span>
 recovers calibrated probabilities.</p></li>
-<li><p><strong>true_temperature</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <span class="math notranslate nohighlight">\(T^\star\)</span>; above 1 the reported probabilities are overconfident.</p></li>
+<li><p><strong>true_temperature</strong> – <span class="math notranslate nohighlight">\(T^\star\)</span>; above 1 the reported probabilities are overconfident.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1615,9 +1653,9 @@ recovers calibrated probabilities.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>temperature</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The NLL-minimising temperature.</p></li>
+<li><p><strong>temperature</strong> – The NLL-minimising temperature.</p></li>
 <li><p><strong>nll_after</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.TemperatureScaling.nll_before" title="generativeaikit.evaluation.core.base.TemperatureScaling.nll_before"><em>nll_before</em></a><em>,</em>) – Mean negative log-likelihood at <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">=</span> <span class="pre">1</span></code> and at the fit.</p></li>
-<li><p><strong>history</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Temperature after each optimisation step.</p></li>
+<li><p><strong>history</strong> – Temperature after each optimisation step.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1659,9 +1697,9 @@ recovers calibrated probabilities.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>anchor</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Cluster-weighted accuracy on the anchors.</p></li>
-<li><p><strong>p_irt</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Observed anchor results plus IRT probabilities for every other item.</p></li>
-<li><p><strong>ability</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The ability estimated from the anchors.</p></li>
+<li><p><strong>anchor</strong> – Cluster-weighted accuracy on the anchors.</p></li>
+<li><p><strong>p_irt</strong> – Observed anchor results plus IRT probabilities for every other item.</p></li>
+<li><p><strong>ability</strong> – The ability estimated from the anchors.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1698,7 +1736,7 @@ recovers calibrated probabilities.</p></li>
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – The vocabulary, most frequent first.</p></li>
-<li><p><strong>vectors</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Unit-norm rows, shape <code class="docutils literal notranslate"><span class="pre">(len(words),</span> <span class="pre">dim)</span></code>.</p></li>
+<li><p><strong>vectors</strong> – Unit-norm rows, shape <code class="docutils literal notranslate"><span class="pre">(len(words),</span> <span class="pre">dim)</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -2671,15 +2709,15 @@ weight) and <span class="math notranslate nohighlight">\(F_1\)</span> their harm
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>candidate</strong> (<em>Sequence</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>)</p></li>
-<li><p><strong>reference</strong> (<em>Sequence</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>)</p></li>
+<li><p><strong>candidate</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>)</p></li>
+<li><p><strong>reference</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>)</p></li>
 <li><p><strong>embeddings</strong> (<a class="reference internal" href="#generativeaikit.evaluation.core.base.WordEmbeddings" title="generativeaikit.evaluation.core.base.WordEmbeddings"><em>WordEmbeddings</em></a>)</p></li>
-<li><p><strong>idf</strong> (<em>Mapping</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>idf</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
 <li><p><strong>context</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#generativeaikit.evaluation.core.base.BertScore" title="generativeaikit.evaluation.core.base.BertScore">BertScore</a></p>
+<dd class="field-even"><p><a class="reference internal" href="#generativeaikit.evaluation.core.base.BertScore" title="generativeaikit.evaluation.core.base.BertScore"><em>BertScore</em></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4053,8 +4091,8 @@ seeding”, SODA 2007; the updates are Lloyd’s. An emptied cluster keeps its c
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -4087,7 +4125,7 @@ seeding”, SODA 2007; the updates are Lloyd’s. An emptied cluster keeps its c
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

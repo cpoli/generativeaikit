@@ -164,8 +164,8 @@ Bidirectional against left-to-right
 
  .. code-block:: none
 
-    bidirectional  held-out masked-token loss [3.199 3.043 2.892 2.812 2.698 2.471 2.356 2.308]
-    left-to-right  held-out masked-token loss [3.131 3.024 2.844 2.798 2.741 2.675 2.649 2.629]
+    bidirectional  held-out masked-token loss [3.199 3.043 2.892 2.812 2.699 2.466 2.365 2.305]
+    left-to-right  held-out masked-token loss [3.131 3.024 2.844 2.798 2.741 2.676 2.653 2.609]
 
 
 
@@ -183,7 +183,7 @@ A worked solution is in :doc:`/exercises/pretraining`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 24.165 seconds)
+   **Total running time of the script:** (0 minutes 40.607 seconds)
 
 
 .. _sphx_glr_download_api_gallery_pretraining_objectives_plot_07_masked_lm.py:

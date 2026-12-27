@@ -68,11 +68,11 @@ attribute.
 
  .. code-block:: none
 
-    10438 parameters; final loss 0.076
-    untrained exact 0.00; trained AttributeScores(shape=0.91, colour=0.9966666666666667, size=0.9833333333333333, position=0.9533333333333334, exact=0.87)
-      true: a large red square in the top left     generated: a large red square in the top left
-      true: a small cyan triangle in the top left  generated: a small cyan circle in the top left
-      true: a small blue bar in the top right      generated: a small blue bar in the top right
+    10438 parameters; final loss 0.058
+    untrained exact 0.00; trained AttributeScores(shape=0.9833333333333333, colour=1.0, size=1.0, position=0.7533333333333333, exact=0.7466666666666667)
+      true: a large red square in the top left     generated: a large red square in the top right
+      true: a small cyan triangle in the top left  generated: a small cyan triangle in the top right
+      true: a small blue bar in the top right      generated: a small blue bar in the top left
       true: a large blue bar in the bottom left    generated: a large blue bar in the bottom left
 
 
@@ -88,7 +88,7 @@ See :doc:`/exercises/multimodal`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.120 seconds)
+   **Total running time of the script:** (0 minutes 6.846 seconds)
 
 
 .. _sphx_glr_download_api_gallery_multimodal_captioning_plot_03_show_and_tell.py:

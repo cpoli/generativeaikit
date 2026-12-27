@@ -180,8 +180,8 @@ evaluated on the whole set (batch norm with its running statistics).
 
  .. code-block:: none
 
-    batch norm accuracy for batches of [2, 8, 64]: [0.537 0.955 0.972]
-    layer norm accuracy for batches of [2, 8, 64]: [0.97  0.967 0.912]
+    batch norm accuracy for batches of [2, 8, 64]: [0.537 0.943 0.972]
+    layer norm accuracy for batches of [2, 8, 64]: [0.97  0.967 0.977]
 
 
 
@@ -196,7 +196,7 @@ and batch norm to rescaling one feature. See :doc:`/exercises/neural`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 7.718 seconds)
+   **Total running time of the script:** (0 minutes 13.628 seconds)
 
 
 .. _sphx_glr_download_api_gallery_neural_deep_plot_17_layer_norm.py:

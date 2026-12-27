@@ -32,8 +32,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
@@ -44,12 +44,12 @@
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=865bd79b" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="_static/documentation_options.js?v=38b66d78"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -168,18 +168,42 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="exercises/index.html">
-    Exercises
+  <a class="nav-link nav-internal" href="tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="api/index.html">
+  <a class="nav-link nav-internal" href="exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="frameworks/index.html">
+    From NumPy to PyTorch and JAX
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="api/index.html">
     API reference
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -310,8 +334,22 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="exercises/index.html">
     Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="frameworks/index.html">
+    From NumPy to PyTorch and JAX
   </a>
 </li>
 
@@ -410,17 +448,106 @@
 <p><strong>generativeaikit</strong> is a teaching toolkit for language models and generative AI,
 spanning 19 subpackages – from n-grams and tokenizers to
 attention, diffusion, scaling laws, alignment, reasoning and interpretability –
-under one small, typed API. Every model is written from scratch in NumPy, on a
+under one small, typed API. It’s built for students working through a course,
+curious learners who want to see what is inside a language model, and educators
+building a demonstration. Every model is written from scratch in NumPy, on a
 tape-based autodiff engine whose gradients are checked against finite
-differences, and small enough to train on a laptop in seconds.</p>
-<p>Every subpackage’s <a class="reference internal" href="history/index.html"><span class="doc">history</span></a> page traces the
-breakthroughs behind it and links each one to the code and the gallery
-experiment that reproduce it.</p>
+differences, and is small enough to train on a laptop in seconds.</p>
+<a class="reference internal image-reference" href="_images/readme_hero.png"><img alt="DDPM samples on a ring of Gaussians, the attention pattern of an induction head, and grokking on modular addition, all drawn with generativeaikit" src="_images/readme_hero.png" style="width: 100%;" />
+</a>
+<p>Every idea is followed from its history and mathematics to code you can run:
+public functions carry CI-checked examples, and each subpackage’s
+<a class="reference internal" href="history/index.html"><span class="doc">history</span></a> page traces the breakthroughs behind it, from
+Markov’s 1913 chains of letters to reinforcement learning from verifiable rewards,
+each one linked to the code and the gallery experiment that reproduce it. Every
+panel below is drawn by one of those gallery experiments.</p>
+<ul>
+<li><p><a class="reference internal" href="api/neural.html#module-generativeaikit.neural" title="generativeaikit.neural"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.neural</span></code></a> – tape-based autodiff, layers, optimizers, a seeded training loop and the reference TinyGPT</p>
+<a class="reference internal image-reference" href="_images/readme_neural.png"><img alt="A hidden layer solving XOR, a 32-unit network approximating a 2D target, and gradients through plain and residual deep networks" src="_images/readme_neural.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/ngrams.html#module-generativeaikit.ngrams" title="generativeaikit.ngrams"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.ngrams</span></code></a> – Markov chains, smoothing and back-off, perplexity, and the count-based models before neural ones</p>
+<a class="reference internal image-reference" href="_images/readme_ngrams.png"><img alt="Zipf's law in Shakespeare, the entropy of English letters against context length, and trigram perplexity for seven smoothing methods" src="_images/readme_ngrams.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/tokens.html#module-generativeaikit.tokens" title="generativeaikit.tokens"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.tokens</span></code></a> – byte-pair encoding, WordPiece, unigram and byte-level tokenizers, and word embeddings</p>
+<a class="reference internal image-reference" href="_images/readme_tokens.png"><img alt="Tokens per word against BPE merges, word-analogy ranks for three embeddings, and bytes per patch for entropy patching" src="_images/readme_tokens.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/attention.html#module-generativeaikit.attention" title="generativeaikit.attention"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.attention</span></code></a> – additive and dot-product attention, multi-head attention, positional encodings and the transformer block</p>
+<a class="reference internal image-reference" href="_images/readme_attention.png"><img alt="Why dot products are scaled, the relative-position score of rotary embeddings, and attention mass sinking onto the first token" src="_images/readme_attention.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/recurrent.html#module-generativeaikit.recurrent" title="generativeaikit.recurrent"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.recurrent</span></code></a> – Hopfield memories, backpropagation through time, LSTMs, GRUs, linear attention and state-space layers</p>
+<a class="reference internal image-reference" href="_images/readme_recurrent.png"><img alt="Hopfield recall collapsing near its capacity, an LSTM learning a long-range task an Elman network cannot, and Mamba's selective scan" src="_images/readme_recurrent.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/autoencoders.html#module-generativeaikit.autoencoders" title="generativeaikit.autoencoders"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.autoencoders</span></code></a> – Boltzmann machines, linear and deep autoencoders, VAEs and discrete latent codes</p>
+<a class="reference internal image-reference" href="_images/readme_autoencoders.png"><img alt="A VAE's decoded latent grid, VQ-VAE reconstructions of digits, and a masked autoencoder filling hidden patches" src="_images/readme_autoencoders.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/adversarial.html#module-generativeaikit.adversarial" title="generativeaikit.adversarial"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.adversarial</span></code></a> – GANs on toy distributions, mode collapse, Wasserstein critics and conditional generators</p>
+<a class="reference internal image-reference" href="_images/readme_adversarial.png"><img alt="A GAN covering eight Gaussian modes, a collapsed GAN stuck between modes, and StyleGAN samples with minibatch standard deviation" src="_images/readme_adversarial.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/flows.html#module-generativeaikit.flows" title="generativeaikit.flows"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.flows</span></code></a> – coupling and autoregressive flows, exact likelihoods, continuous flows and flow matching</p>
+<a class="reference internal image-reference" href="_images/readme_flows.png"><img alt="A RealNVP density on two moons, a flow-matching vector field, and straighter paths after rectifying a flow" src="_images/readme_flows.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/diffusion.html#module-generativeaikit.diffusion" title="generativeaikit.diffusion"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.diffusion</span></code></a> – score matching, DDPM, DDIM and SDE samplers, guidance, latent diffusion and diffusion language models</p>
+<a class="reference internal image-reference" href="_images/readme_diffusion.png"><img alt="DDPM samples on a ring of Gaussians, probability-flow ODE paths, and images generated with classifier-free guidance" src="_images/readme_diffusion.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/multimodal.html#module-generativeaikit.multimodal" title="generativeaikit.multimodal"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.multimodal</span></code></a> – contrastive image-text pairs, captioning, vision transformers and text-to-image generation on synthetic shapes</p>
+<a class="reference internal image-reference" href="_images/readme_multimodal.png"><img alt="CLIP's image-caption similarity matrix, ViT accuracy with and without positions, and WaveNet-generated tones" src="_images/readme_multimodal.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/pretraining.html#module-generativeaikit.pretraining" title="generativeaikit.pretraining"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.pretraining</span></code></a> – next-token and masked objectives, learning-rate schedules, μP and data mixtures</p>
+<a class="reference internal image-reference" href="_images/readme_pretraining.png"><img alt="Masked against left-to-right objectives, warmup-stable-decay against cosine schedules, and a learning rate that transfers across widths under μP" src="_images/readme_pretraining.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/scaling.html#module-generativeaikit.scaling" title="generativeaikit.scaling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.scaling</span></code></a> – power laws in parameters, data and compute, compute-optimal allocation and double descent</p>
+<a class="reference internal image-reference" href="_images/readme_scaling.png"><img alt="Kaplan's loss surface in parameters and data, Chinchilla isoFLOP slices, and double descent in random features" src="_images/readme_scaling.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/alignment.html#module-generativeaikit.alignment" title="generativeaikit.alignment"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.alignment</span></code></a> – reward models from preferences, RLHF, DPO and reinforcement learning from verifiable rewards</p>
+<a class="reference internal image-reference" href="_images/readme_alignment.png"><img alt="Bradley-Terry strengths recovered from duels, and proxy against gold reward under best-of-n and PPO showing reward overoptimization" src="_images/readme_alignment.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/decoding.html#module-generativeaikit.decoding" title="generativeaikit.decoding"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.decoding</span></code></a> – greedy and beam search, temperature, top-k and nucleus sampling, speculative decoding and watermarks</p>
+<a class="reference internal image-reference" href="_images/readme_decoding.png"><img alt="Top-k against nucleus truncation, wider beams finding better sequences, and the detection z-scores of a green-list watermark" src="_images/readme_decoding.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/efficiency.html#module-generativeaikit.efficiency" title="generativeaikit.efficiency"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.efficiency</span></code></a> – pruning, quantization to ternary weights, distillation, mixtures of experts, LoRA and FlashAttention</p>
+<a class="reference internal image-reference" href="_images/readme_efficiency.png"><img alt="Training a ternary BitNet, the memory traffic saved by FlashAttention, and LoRA fine-tuning at several ranks" src="_images/readme_efficiency.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/reasoning.html#module-generativeaikit.reasoning" title="generativeaikit.reasoning"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.reasoning</span></code></a> – scratchpads and chain of thought, self-consistency, tree search and verifiers, on synthetic arithmetic</p>
+<a class="reference internal image-reference" href="_images/readme_reasoning.png"><img alt="Chain-of-thought prompting on two-digit addition, self-consistency over sampled paths, and UCT finding winning moves" src="_images/readme_reasoning.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/tools.html#module-generativeaikit.tools" title="generativeaikit.tools"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.tools</span></code></a> – sparse and dense retrieval, nearest-neighbour search, retrieval-augmented generation and simulated agents</p>
+<a class="reference internal image-reference" href="_images/readme_tools.png"><img alt="BM25 against TF-IDF retrieval, HNSW against LSH recall, and accuracy lost in the middle of a long context" src="_images/readme_tools.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/interpretability.html#module-generativeaikit.interpretability" title="generativeaikit.interpretability"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.interpretability</span></code></a> – attribution, probes, induction heads, activation patching, superposition and sparse autoencoders</p>
+<a class="reference internal image-reference" href="_images/readme_interpretability.png"><img alt="An induction head's attention pattern, five features stored in two dimensions by superposition, and grokking on modular addition" src="_images/readme_interpretability.png" style="width: 100%;" />
+</a>
+</li>
+<li><p><a class="reference internal" href="api/evaluation.html#module-generativeaikit.evaluation" title="generativeaikit.evaluation"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.evaluation</span></code></a> – perplexity and calibration, text metrics, generative-model metrics and ratings from comparisons</p>
+<a class="reference internal image-reference" href="_images/readme_evaluation.png"><img alt="A reliability diagram before temperature scaling, Elo ratings over many games, and precision-recall curves for distributions" src="_images/readme_evaluation.png" style="width: 100%;" />
+</a>
+</li>
+</ul>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p>This is teaching software, and <strong>everything runs offline</strong>: no API calls, no
 downloaded weights, no network access. Tiny models reproduce mechanisms and
-qualitative curves, not fluent output.</p>
+qualitative curves, not fluent output. For production work, use the
+dedicated tools (<a class="reference external" href="https://pytorch.org/">PyTorch</a>,
+<a class="reference external" href="https://docs.jax.dev/">JAX</a>,
+<a class="reference external" href="https://huggingface.co/docs/transformers">Hugging Face Transformers</a>
+and the like) directly.</p>
 </div>
 <section id="install">
 <h2>Install<a class="headerlink" href="#install" title="Link to this heading">#</a></h2>
@@ -430,9 +557,27 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"gene
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">generativeaikit</span></code> loads NumPy and never Matplotlib. <a class="reference internal" href="contributing.html"><span class="doc">Developing generativeaikit</span></a> covers
 development.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">generativeaikit</span>
+<p>New to the topic? Begin with <a class="reference internal" href="start_here.html"><span class="doc">Start here: language models without the jargon</span></a> and <a class="reference internal" href="quickstart.html"><span class="doc">Quickstart: four models in four domains</span></a> (also a
+<a class="reference external" href="https://colab.research.google.com/github/cpoli/generativeaikit/blob/main/notebooks/quickstart.ipynb">notebook</a>
+that runs in Colab), keep the <a class="reference internal" href="glossary.html"><span class="doc">Glossary</span></a> nearby, and follow the
+<a class="reference internal" href="tutorials/index.html"><span class="doc">tutorials</span></a> with their <a class="reference internal" href="exercises/index.html"><span class="doc">exercises</span></a>.
+Going on to PyTorch or JAX? <a class="reference internal" href="frameworks/index.html"><span class="doc">From NumPy to PyTorch and JAX</span></a> shows the kit’s code beside theirs.</p>
+<p>Train a 25k-parameter GPT on Shakespeare in a few seconds:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="w"> </span><span class="kn">import</span> <span class="n">datasets</span><span class="p">,</span> <span class="n">neural</span> <span class="k">as</span> <span class="n">nn</span>
 
-<span class="n">text</span> <span class="o">=</span> <span class="n">generativeaikit</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">shakespeare</span><span class="p">(</span><span class="s2">"train"</span><span class="p">)</span>
+<span class="n">text</span> <span class="o">=</span> <span class="n">datasets</span><span class="o">.</span><span class="n">shakespeare</span><span class="p">(</span><span class="s2">"train"</span><span class="p">)</span>
+<span class="n">tok</span> <span class="o">=</span> <span class="n">datasets</span><span class="o">.</span><span class="n">CharTokenizer</span><span class="o">.</span><span class="n">from_text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">TinyGPT</span><span class="o">.</span><span class="n">from_config</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">TINY_25K</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">batches</span> <span class="o">=</span> <span class="n">datasets</span><span class="o">.</span><span class="n">batches</span><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="n">context</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">batch</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">,</span>
+    <span class="n">batches</span><span class="p">,</span>
+    <span class="k">lambda</span> <span class="n">m</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">loss</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">y</span><span class="p">),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">AdamW</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">3e-3</span><span class="p">),</span>
+    <span class="n">steps</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">losses</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">losses</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># 4.44 -&gt; 2.39</span>
 </pre></div>
 </div>
 <div class="toctree-wrapper compound">
@@ -527,8 +672,8 @@ development.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -561,7 +706,7 @@ development.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

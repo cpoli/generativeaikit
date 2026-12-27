@@ -126,7 +126,7 @@ Training
  .. code-block:: none
 
     elman, H = 32: 2920 parameters, token accuracy 0.592
-    elman, H = 64: 9928 parameters, token accuracy 0.477
+    elman, H = 64: 9928 parameters, token accuracy 0.440
     gru, H = 32: 8424 parameters, token accuracy 0.720
 
 
@@ -144,7 +144,7 @@ A worked solution is in :doc:`/exercises/recurrent`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.935 seconds)
+   **Total running time of the script:** (0 minutes 3.494 seconds)
 
 
 .. _sphx_glr_download_api_gallery_recurrent_gated_rnns_plot_08_gru.py:

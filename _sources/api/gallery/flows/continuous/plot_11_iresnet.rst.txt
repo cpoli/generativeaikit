@@ -92,8 +92,8 @@ geometrically in the number of terms, faster for a smaller Lipschitz bound.
 
  .. code-block:: none
 
-    c = 0.5: error after 1, 6, 12 terms 5.6e-04 2.1e-11 2.0e-11
-    c = 0.9: error after 1, 6, 12 terms 5.9e-03 4.0e-09 2.6e-11
+    c = 0.5: error after 1, 6, 12 terms 5.6e-04 2.2e-11 2.1e-11
+    c = 0.9: error after 1, 6, 12 terms 5.9e-03 3.9e-09 2.1e-11
 
 
 
@@ -166,7 +166,7 @@ A worked solution is in :doc:`/exercises/flows`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 6.186 seconds)
+   **Total running time of the script:** (0 minutes 10.853 seconds)
 
 
 .. _sphx_glr_download_api_gallery_flows_continuous_plot_11_iresnet.py:

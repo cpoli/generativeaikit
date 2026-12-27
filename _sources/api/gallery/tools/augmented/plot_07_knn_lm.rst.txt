@@ -86,7 +86,7 @@ position. Validation contexts query the store and the two distributions are mixe
 
  .. code-block:: none
 
-    64000 keys; LM alone 13.10, best 12.80 at lam=0.2
+    64000 keys; LM alone 13.10, best 12.81 at lam=0.2
 
 
 
@@ -135,7 +135,7 @@ The same model with a smaller store: the gain grows with what the store holds.
 
  .. code-block:: none
 
-    perplexity gain by store size: {250: np.float64(0.231), 500: np.float64(0.276), 1000: np.float64(0.301)}
+    perplexity gain by store size: {250: np.float64(0.231), 500: np.float64(0.276), 1000: np.float64(0.295)}
 
 
 
@@ -152,7 +152,7 @@ A worked solution is in :doc:`/exercises/tools`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 29.338 seconds)
+   **Total running time of the script:** (0 minutes 35.691 seconds)
 
 
 .. _sphx_glr_download_api_gallery_tools_augmented_plot_07_knn_lm.py:

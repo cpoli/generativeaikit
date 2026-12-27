@@ -32,8 +32,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
@@ -44,12 +44,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -169,18 +169,42 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../exercises/index.html">
     Exercises
   </a>
 </li>
 
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../frameworks/index.html">
+    From NumPy to PyTorch and JAX
+  </a>
+</li>
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="index.html">
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
     API reference
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -309,8 +333,22 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../exercises/index.html">
     Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../frameworks/index.html">
+    From NumPy to PyTorch and JAX
   </a>
 </li>
 
@@ -541,7 +579,7 @@ the examples fit once and then read every curve off the result.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>fit</strong> (<a class="reference internal" href="#generativeaikit.scaling.core.base.ChinchillaFit" title="generativeaikit.scaling.core.base.ChinchillaFit"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.scaling.core.base.ChinchillaFit</span></code></a>) – The fit on all the runs.</p></li>
+<li><p><strong>fit</strong> – The fit on all the runs.</p></li>
 <li><p><strong>samples</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(n_boot,</span> <span class="pre">5)</span></code> refitted <code class="docutils literal notranslate"><span class="pre">(E,</span> <span class="pre">A,</span> <span class="pre">B,</span> <span class="pre">alpha,</span> <span class="pre">beta)</span></code>, one row per resample.</p></li>
 </ul>
 </dd>
@@ -610,7 +648,7 @@ the examples fit once and then read every curve off the result.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>B</strong> (<a class="reference internal" href="#generativeaikit.scaling.core.base.ChinchillaFit.E" title="generativeaikit.scaling.core.base.ChinchillaFit.E"><em>E</em></a><em>, </em><a class="reference internal" href="#generativeaikit.scaling.core.base.ChinchillaFit.A" title="generativeaikit.scaling.core.base.ChinchillaFit.A"><em>A</em></a><em>,</em>) – The irreducible loss and the scales of the parameter and data terms.</p></li>
 <li><p><strong>beta</strong> (<a class="reference internal" href="#generativeaikit.scaling.core.base.ChinchillaFit.alpha" title="generativeaikit.scaling.core.base.ChinchillaFit.alpha"><em>alpha</em></a><em>,</em>) – The parameter and data exponents.</p></li>
-<li><p><strong>loss</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The final Huber objective of the fit, on <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">L</span></code>.</p></li>
+<li><p><strong>loss</strong> – The final Huber objective of the fit, on <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">L</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -733,9 +771,9 @@ the examples fit once and then read every curve off the result.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">&quot;text&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;image&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;math&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;reversed&quot;</span></code>.</p></li>
+<li><p><strong>name</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;text&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;image&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;math&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;reversed&quot;</span></code>.</p></li>
 <li><p><strong>val</strong> (<a class="reference internal" href="#generativeaikit.scaling.core.base.Corpus.train" title="generativeaikit.scaling.core.base.Corpus.train"><em>train</em></a><em>,</em>) – Token ids.</p></li>
-<li><p><strong>vocab_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Size of the vocabulary.</p></li>
+<li><p><strong>vocab_size</strong> – Size of the vocabulary.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -777,7 +815,7 @@ the examples fit once and then read every curve off the result.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>asymptote</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">a</span></code>, the error both curves approach as <code class="docutils literal notranslate"><span class="pre">n</span></code> grows.</p></li>
+<li><p><strong>asymptote</strong> – <code class="docutils literal notranslate"><span class="pre">a</span></code>, the error both curves approach as <code class="docutils literal notranslate"><span class="pre">n</span></code> grows.</p></li>
 <li><p><strong>alpha</strong> (<a class="reference internal" href="#generativeaikit.scaling.core.base.CortesFit.b" title="generativeaikit.scaling.core.base.CortesFit.b"><em>b</em></a><em>,</em>) – The test-error power law.</p></li>
 <li><p><strong>beta</strong> (<a class="reference internal" href="#generativeaikit.scaling.core.base.CortesFit.c" title="generativeaikit.scaling.core.base.CortesFit.c"><em>c</em></a><em>,</em>) – The training-error power law.</p></li>
 </ul>
@@ -857,7 +895,7 @@ the examples fit once and then read every curve off the result.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>features</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> numbers of random features <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p></li>
 <li><p><strong>test_error</strong> (<a class="reference internal" href="#generativeaikit.scaling.core.base.DoubleDescentCurve.train_error" title="generativeaikit.scaling.core.base.DoubleDescentCurve.train_error"><em>train_error</em></a><em>,</em>) – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> mean squared errors averaged over trials.</p></li>
-<li><p><strong>n_train</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The number of training points: the interpolation threshold is <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">n_train</span></code>.</p></li>
+<li><p><strong>n_train</strong> – The number of training points: the interpolation threshold is <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">n_train</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -974,8 +1012,8 @@ the examples fit once and then read every curve off the result.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>loss</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The target loss.</p></li>
-<li><p><strong>inference_tokens</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Tokens the model will generate over its lifetime.</p></li>
+<li><p><strong>loss</strong> – The target loss.</p></li>
+<li><p><strong>inference_tokens</strong> – Tokens the model will generate over its lifetime.</p></li>
 <li><p><strong>D</strong> (<a class="reference internal" href="#generativeaikit.scaling.core.base.InferenceOptimal.N" title="generativeaikit.scaling.core.base.InferenceOptimal.N"><em>N</em></a><em>,</em>) – The parameter count and training tokens minimizing total FLOPs.</p></li>
 <li><p><strong>inference_flops</strong> (<a class="reference internal" href="#generativeaikit.scaling.core.base.InferenceOptimal.train_flops" title="generativeaikit.scaling.core.base.InferenceOptimal.train_flops"><em>train_flops</em></a><em>,</em>) – <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">N</span> <span class="pre">D</span></code> and <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">N</span> <span class="pre">D_inf</span></code>.</p></li>
 </ul>
@@ -1039,7 +1077,7 @@ the examples fit once and then read every curve off the result.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>budgets</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> compute budgets <code class="docutils literal notranslate"><span class="pre">C</span></code>.</p></li>
 <li><p><strong>loss_opt</strong> (<a class="reference internal" href="#generativeaikit.scaling.core.base.IsoFlopFit.N_opt" title="generativeaikit.scaling.core.base.IsoFlopFit.N_opt"><em>N_opt</em></a><em>,</em>) – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> loss-minimizing model sizes and their losses.</p></li>
-<li><p><strong>a</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Exponent of <code class="docutils literal notranslate"><span class="pre">N_opt</span> <span class="pre">∝</span> <span class="pre">C^a</span></code>, from a log-log line through <code class="docutils literal notranslate"><span class="pre">N_opt</span></code>.</p></li>
+<li><p><strong>a</strong> – Exponent of <code class="docutils literal notranslate"><span class="pre">N_opt</span> <span class="pre">∝</span> <span class="pre">C^a</span></code>, from a log-log line through <code class="docutils literal notranslate"><span class="pre">N_opt</span></code>.</p></li>
 <li><p><strong>coefficients</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(K,</span> <span class="pre">3)</span></code> parabola coefficients in <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">N</span></code>, highest power first.</p></li>
 </ul>
 </dd>
@@ -1090,7 +1128,7 @@ the examples fit once and then read every curve off the result.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>D_c</strong> (<a class="reference internal" href="#generativeaikit.scaling.core.base.KaplanFit.N_c" title="generativeaikit.scaling.core.base.KaplanFit.N_c"><em>N_c</em></a><em>,</em>) – The parameter and data scales.</p></li>
 <li><p><strong>alpha_D</strong> (<a class="reference internal" href="#generativeaikit.scaling.core.base.KaplanFit.alpha_N" title="generativeaikit.scaling.core.base.KaplanFit.alpha_N"><em>alpha_N</em></a><em>,</em>) – The exponents of <code class="docutils literal notranslate"><span class="pre">L(N)</span></code> (<code class="docutils literal notranslate"><span class="pre">D</span></code> infinite) and <code class="docutils literal notranslate"><span class="pre">L(D)</span></code> (<code class="docutils literal notranslate"><span class="pre">N</span></code> infinite).</p></li>
-<li><p><strong>rmse</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Root-mean-square error of the fit in <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">L</span></code>.</p></li>
+<li><p><strong>rmse</strong> – Root-mean-square error of the fit in <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">L</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1189,12 +1227,12 @@ the examples fit once and then read every curve off the result.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>model</strong> (<a class="reference internal" href="neural.html#generativeaikit.neural.systems.gpt.TinyGPT" title="generativeaikit.neural.systems.gpt.TinyGPT"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.neural.systems.gpt.TinyGPT</span></code></a>) – The trained model.</p></li>
+<li><p><strong>model</strong> – The trained model.</p></li>
 <li><p><strong>train_loss</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(steps,)</span></code> the training loss at every step.</p></li>
-<li><p><strong>val_loss</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Final loss on the fixed validation windows, in nats per token.</p></li>
-<li><p><strong>params</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Non-embedding parameters <code class="docutils literal notranslate"><span class="pre">N</span></code>.</p></li>
-<li><p><strong>head_params</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Parameters of the tied output projection, <code class="docutils literal notranslate"><span class="pre">d_model</span> <span class="pre">*</span> <span class="pre">vocab</span></code>.</p></li>
-<li><p><strong>tokens</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Training tokens <code class="docutils literal notranslate"><span class="pre">D</span> <span class="pre">=</span> <span class="pre">steps</span> <span class="pre">*</span> <span class="pre">batch</span> <span class="pre">*</span> <span class="pre">context</span></code>.</p></li>
+<li><p><strong>val_loss</strong> – Final loss on the fixed validation windows, in nats per token.</p></li>
+<li><p><strong>params</strong> – Non-embedding parameters <code class="docutils literal notranslate"><span class="pre">N</span></code>.</p></li>
+<li><p><strong>head_params</strong> – Parameters of the tied output projection, <code class="docutils literal notranslate"><span class="pre">d_model</span> <span class="pre">*</span> <span class="pre">vocab</span></code>.</p></li>
+<li><p><strong>tokens</strong> – Training tokens <code class="docutils literal notranslate"><span class="pre">D</span> <span class="pre">=</span> <span class="pre">steps</span> <span class="pre">*</span> <span class="pre">batch</span> <span class="pre">*</span> <span class="pre">context</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1294,8 +1332,8 @@ the examples fit once and then read every curve off the result.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>params</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> parameter counts.</p></li>
 <li><p><strong>loss</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> test mean squared errors.</p></li>
-<li><p><strong>dimension</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The intrinsic dimension <code class="docutils literal notranslate"><span class="pre">d</span></code> of the data.</p></li>
-<li><p><strong>fit</strong> (<a class="reference internal" href="#generativeaikit.scaling.core.base.PowerLawFit" title="generativeaikit.scaling.core.base.PowerLawFit"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.scaling.core.base.PowerLawFit</span></code></a>) – A pure power law through <code class="docutils literal notranslate"><span class="pre">(params,</span> <span class="pre">loss)</span></code>; Sharma and Kaplan predict
+<li><p><strong>dimension</strong> – The intrinsic dimension <code class="docutils literal notranslate"><span class="pre">d</span></code> of the data.</p></li>
+<li><p><strong>fit</strong> – A pure power law through <code class="docutils literal notranslate"><span class="pre">(params,</span> <span class="pre">loss)</span></code>; Sharma and Kaplan predict
 <code class="docutils literal notranslate"><span class="pre">fit.alpha</span> <span class="pre">≈</span> <span class="pre">4</span> <span class="pre">/</span> <span class="pre">d</span></code>.</p></li>
 </ul>
 </dd>
@@ -1338,10 +1376,10 @@ the examples fit once and then read every curve off the result.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>E</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The irreducible loss, the limit as <code class="docutils literal notranslate"><span class="pre">x</span></code> grows (0 for a pure power law).</p></li>
-<li><p><strong>A</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The scale of the reducible part.</p></li>
-<li><p><strong>alpha</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The exponent.</p></li>
-<li><p><strong>rmse</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Root-mean-square error of the fit in <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">L</span></code>.</p></li>
+<li><p><strong>E</strong> – The irreducible loss, the limit as <code class="docutils literal notranslate"><span class="pre">x</span></code> grows (0 for a pure power law).</p></li>
+<li><p><strong>A</strong> – The scale of the reducible part.</p></li>
+<li><p><strong>alpha</strong> – The exponent.</p></li>
+<li><p><strong>rmse</strong> – Root-mean-square error of the fit in <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">L</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1433,8 +1471,8 @@ first epoch.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>R_star</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The repetition scale: after about <code class="docutils literal notranslate"><span class="pre">R*</span></code> repeats, more epochs add little.</p></li>
-<li><p><strong>rmse</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Root-mean-square error in <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">L</span></code> of the fresh-data curve evaluated at <code class="docutils literal notranslate"><span class="pre">D'</span></code>.</p></li>
+<li><p><strong>R_star</strong> – The repetition scale: after about <code class="docutils literal notranslate"><span class="pre">R*</span></code> repeats, more epochs add little.</p></li>
+<li><p><strong>rmse</strong> – Root-mean-square error in <code class="docutils literal notranslate"><span class="pre">log</span> <span class="pre">L</span></code> of the fresh-data curve evaluated at <code class="docutils literal notranslate"><span class="pre">D'</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -3334,8 +3372,8 @@ parameters. <em>J. SIAM</em> 11(2), 431-441.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -3368,7 +3406,7 @@ parameters. <em>J. SIAM</em> 11(2), 431-441.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

@@ -32,8 +32,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
@@ -44,12 +44,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -169,18 +169,42 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../exercises/index.html">
     Exercises
   </a>
 </li>
 
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../frameworks/index.html">
+    From NumPy to PyTorch and JAX
+  </a>
+</li>
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="index.html">
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
     API reference
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -309,8 +333,22 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../exercises/index.html">
     Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../frameworks/index.html">
+    From NumPy to PyTorch and JAX
   </a>
 </li>
 
@@ -506,7 +544,7 @@ are exact, and <a class="reference internal" href="#generativeaikit.diffusion.co
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>Q</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(T,</span> <span class="pre">K,</span> <span class="pre">K)</span></code>: <code class="docutils literal notranslate"><span class="pre">Q[t</span> <span class="pre">-</span> <span class="pre">1]</span></code> is the row-stochastic one-step matrix <code class="docutils literal notranslate"><span class="pre">Q_t</span></code>.</p></li>
 <li><p><strong>Qbar</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(T</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">K,</span> <span class="pre">K)</span></code>: <code class="docutils literal notranslate"><span class="pre">Qbar[t]</span> <span class="pre">=</span> <span class="pre">Q_1</span> <span class="pre">...</span> <span class="pre">Q_t</span></code>, with <code class="docutils literal notranslate"><span class="pre">Qbar[0]</span> <span class="pre">=</span> <span class="pre">I</span></code>.</p></li>
-<li><p><strong>kind</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;absorbing&quot;</span></code>.</p></li>
+<li><p><strong>kind</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;absorbing&quot;</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -657,7 +695,7 @@ exact forward posterior.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>means</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(K,</span> <span class="pre">d)</span></code> component means.</p></li>
 <li><p><strong>weights</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> mixture weights, summing to 1.</p></li>
-<li><p><strong>std</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The common standard deviation of every component.</p></li>
+<li><p><strong>std</strong> – The common standard deviation of every component.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -909,7 +947,7 @@ trained network is conditioned on; <code class="docutils literal notranslate"><s
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>x</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The final samples.</p></li>
 <li><p><strong>path</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(saved,</span> <span class="pre">*x.shape)</span></code>: the start, every <code class="docutils literal notranslate"><span class="pre">save_every</span></code>-th state and the end.</p></li>
-<li><p><strong>nfe</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Number of network (or score) evaluations.</p></li>
+<li><p><strong>nfe</strong> – Number of network (or score) evaluations.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -946,8 +984,8 @@ trained network is conditioned on; <code class="docutils literal notranslate"><s
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>theta</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(m,)</span></code> natural parameters.</p></li>
-<li><p><strong>objective</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The (implicit or denoising) score matching objective at <code class="docutils literal notranslate"><span class="pre">theta</span></code>.</p></li>
-<li><p><strong>degree</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The polynomial degree of the sufficient statistics <code class="docutils literal notranslate"><span class="pre">T_j</span></code> (all monomials).</p></li>
+<li><p><strong>objective</strong> – The (implicit or denoising) score matching objective at <code class="docutils literal notranslate"><span class="pre">theta</span></code>.</p></li>
+<li><p><strong>degree</strong> – The polynomial degree of the sufficient statistics <code class="docutils literal notranslate"><span class="pre">T_j</span></code> (all monomials).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1197,10 +1235,10 @@ trained network is conditioned on; <code class="docutils literal notranslate"><s
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>prior</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">L_T</span> <span class="pre">=</span> <span class="pre">KL(q(x_T</span> <span class="pre">|</span> <span class="pre">x_0)</span> <span class="pre">||</span> <span class="pre">p(x_T))</span></code>.</p></li>
+<li><p><strong>prior</strong> – <code class="docutils literal notranslate"><span class="pre">L_T</span> <span class="pre">=</span> <span class="pre">KL(q(x_T</span> <span class="pre">|</span> <span class="pre">x_0)</span> <span class="pre">||</span> <span class="pre">p(x_T))</span></code>.</p></li>
 <li><p><strong>terms</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(T</span> <span class="pre">-</span> <span class="pre">1,)</span></code>: <code class="docutils literal notranslate"><span class="pre">L_{t-1}</span> <span class="pre">=</span> <span class="pre">KL(q(x_{t-1}</span> <span class="pre">|</span> <span class="pre">x_t,</span> <span class="pre">x_0)</span> <span class="pre">||</span> <span class="pre">p(x_{t-1}</span> <span class="pre">|</span> <span class="pre">x_t))</span></code> for
 <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">..</span> <span class="pre">T</span></code>.</p></li>
-<li><p><strong>reconstruction</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">L_0</span> <span class="pre">=</span> <span class="pre">-log</span> <span class="pre">p(x_0</span> <span class="pre">|</span> <span class="pre">x_1)</span></code>.</p></li>
+<li><p><strong>reconstruction</strong> – <code class="docutils literal notranslate"><span class="pre">L_0</span> <span class="pre">=</span> <span class="pre">-log</span> <span class="pre">p(x_0</span> <span class="pre">|</span> <span class="pre">x_1)</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -3959,8 +3997,8 @@ mean count as off-manifold and land in no mode.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -3993,7 +4031,7 @@ mean count as off-manifold and land in no mode.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

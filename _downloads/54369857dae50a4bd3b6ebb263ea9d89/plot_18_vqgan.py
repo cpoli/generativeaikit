@@ -43,28 +43,31 @@ assert adv.nearest_codes(z, codebook).tolist() == brute
 # Training
 # --------
 # 800 steps each; the encoder halves the resolution, so each 8x8 digit
-# becomes a 4x4 grid of codes from a codebook of 16.
+# becomes a 4x4 grid of codes from a codebook of 16. GAN training is noisy,
+# so each setting is run with three seeds.
 
 data = datasets.digits(1024, 8, seed=0)
 X = data.images[:, None]
-runs = {
-    w: adv.train_vqgan(X, steps=800, width=16, adversarial_weight=w, seed=0) for w in (0.0, 0.1)
-}
-blur = {}
-for w, run in runs.items():
-    used = int((run.codebook_usage > 0).sum())
-    sharp = blur[w] = float(np.minimum(run.outputs, 1 - run.outputs).clip(0).mean())
-    print(f"GAN weight {w}: L1 {run.reconstruction[-50:].mean():.3f}, "
-          f"{used}/16 codes used, blur {sharp:.3f}")  # fmt: skip
-    assert run.reconstruction[-50:].mean() < 0.3 * run.reconstruction[:10].mean()
-    assert used >= 4
-    assert int(run.codebook_usage.sum()) == 16 * 4 * 4
-assert blur[0.1] < blur[0.0]
+runs, blur = {}, {0.0: [], 0.1: []}
+for w in blur:
+    for seed in range(3):
+        run = adv.train_vqgan(X, steps=800, width=16, adversarial_weight=w, seed=seed)
+        runs.setdefault(w, run)
+        used = int((run.codebook_usage > 0).sum())
+        blur[w].append(float(np.minimum(run.outputs, 1 - run.outputs).clip(0).mean()))
+        print(f"GAN weight {w}, seed {seed}: L1 {run.reconstruction[-50:].mean():.3f}, "
+              f"{used}/16 codes used, blur {blur[w][-1]:.3f}")  # fmt: skip
+        assert run.reconstruction[-50:].mean() < 0.3 * run.reconstruction[:10].mean()
+        assert used >= 4
+        assert int(run.codebook_usage.sum()) == 16 * 4 * 4
+assert np.mean(blur[0.1]) < np.mean(blur[0.0])
 
 # %%
 # The "blur" column is the mean distance of each output pixel from the
 # nearer of 0 and 1; the digits are binary, so 0 is perfectly sharp. The
-# adversarial term lowers both the blur and, here, the L1 error.
+# adversarial term lowers the average blur, though not for every seed. It does
+# not reliably change the L1 error, which the pixel loss already targets. The
+# figure shows seed 0.
 
 fig, axes = plt.subplots(1, 4, figsize=(15, 4.2))
 plots.plot_image_grid(X[:16], columns=4, ax=axes[0])

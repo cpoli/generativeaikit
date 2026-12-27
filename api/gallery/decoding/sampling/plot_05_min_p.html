@@ -32,8 +32,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
@@ -44,12 +44,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=865bd79b" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -170,18 +170,42 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
-    Exercises
+  <a class="nav-link nav-internal" href="../../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../index.html">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../frameworks/index.html">
+    From NumPy to PyTorch and JAX
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../index.html">
     API reference
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -310,8 +334,22 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../exercises/index.html">
     Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../frameworks/index.html">
+    From NumPy to PyTorch and JAX
   </a>
 </li>
 
@@ -625,9 +663,9 @@ log probability under the untempered model.</p>
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="nn">.</span><span class="nn">decoding</span><span class="nn">.</span><span class="nn">visualizers</span><span class="w"> </span><span class="kn">import</span> <span class="n">plots</span><span class="w">
 </span><span class="w">
 </span><span class="n">dec</span> <span class="o">=</span> <a class="sphx-glr-backref-module-generativeaikit sphx-glr-backref-type-py-module reference internal" href="../../../decoding.html#module-generativeaikit.decoding" title="generativeaikit.decoding"><span class="n">generativeaikit</span><span class="o">.</span><span class="n">decoding</span></a><span class="w">
-</span><span class="n">tok</span><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">train</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">val</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-generativeaikit-decoding-utils sphx-glr-backref-type-py-function reference internal" href="../../../decoding.html#generativeaikit.decoding.utils.shakespeare_ids" title="generativeaikit.decoding.utils.shakespeare_ids"><span class="n">shakespeare_ids</span></a><span class="p">(</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-generativeaikit-decoding sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../decoding.html#generativeaikit.decoding.systems.models.GPTLM" title="generativeaikit.decoding.GPTLM"><span class="n">lm</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-generativeaikit-decoding sphx-glr-backref-type-py-class reference internal" href="../../../decoding.html#generativeaikit.decoding.systems.models.GPTLM" title="generativeaikit.decoding.GPTLM"><span class="n">dec</span><span class="o">.</span><span class="n">GPTLM</span></a><span class="p">(</span><a class="sphx-glr-backref-module-generativeaikit-decoding-utils sphx-glr-backref-type-py-function reference internal" href="../../../decoding.html#generativeaikit.decoding.utils.train_char_gpt" title="generativeaikit.decoding.utils.train_char_gpt"><span class="n">train_char_gpt</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">train</span></a><span class="p">,</span> <span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">prompt</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.asarray.html#numpy.asarray" title="numpy.asarray"><span class="n">np</span><span class="o">.</span><span class="n">asarray</span></a><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">BRUTUS:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-generativeaikit-datasets sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../datasets.html#generativeaikit.datasets.text.CharTokenizer" title="generativeaikit.datasets.CharTokenizer"><span class="n">tok</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">train</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">val</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-generativeaikit-decoding-utils sphx-glr-backref-type-py-function reference internal" href="../../../decoding.html#generativeaikit.decoding.utils.shakespeare_ids" title="generativeaikit.decoding.utils.shakespeare_ids"><span class="n">shakespeare_ids</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-generativeaikit-decoding sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../decoding.html#generativeaikit.decoding.systems.models.GPTLM" title="generativeaikit.decoding.GPTLM"><span class="n">lm</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-generativeaikit-decoding sphx-glr-backref-type-py-class reference internal" href="../../../decoding.html#generativeaikit.decoding.systems.models.GPTLM" title="generativeaikit.decoding.GPTLM"><span class="n">dec</span><span class="o">.</span><span class="n">GPTLM</span></a><span class="p">(</span><a class="sphx-glr-backref-module-generativeaikit-decoding-utils sphx-glr-backref-type-py-function reference internal" href="../../../decoding.html#generativeaikit.decoding.utils.train_char_gpt" title="generativeaikit.decoding.utils.train_char_gpt"><span class="n">train_char_gpt</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">train</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-generativeaikit-datasets sphx-glr-backref-type-py-property reference internal" href="../../../datasets.html#generativeaikit.datasets.text.CharTokenizer.vocab_size" title="generativeaikit.datasets.CharTokenizer.vocab_size"><span class="n">tok</span><span class="o">.</span><span class="n">vocab_size</span></a><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">prompt</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.asarray.html#numpy.asarray" title="numpy.asarray"><span class="n">np</span><span class="o">.</span><span class="n">asarray</span></a><span class="p">(</span><a class="sphx-glr-backref-module-generativeaikit-datasets sphx-glr-backref-type-py-method reference internal" href="../../../datasets.html#generativeaikit.datasets.text.CharTokenizer.encode" title="generativeaikit.datasets.CharTokenizer.encode"><span class="n">tok</span><span class="o">.</span><span class="n">encode</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">BRUTUS:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <section id="quality-against-temperature">
 <h2>Quality against temperature<a class="headerlink" href="#quality-against-temperature" title="Link to this heading">#</a></h2>
@@ -644,7 +682,7 @@ measures how much each decoder strays at high temperature.</p>
 </span><span class="k">assert</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">curves</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">min-p 0.1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">curves</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">top-p 0.9</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">curves</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">pure</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w">
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-generativeaikit-decoding sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../decoding.html#generativeaikit.decoding.core.base.Generation" title="generativeaikit.decoding.Generation"><span class="n">hot</span></a> <span class="o">=</span> <span class="n">dec</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><a class="sphx-glr-backref-module-generativeaikit-decoding sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../decoding.html#generativeaikit.decoding.systems.models.GPTLM" title="generativeaikit.decoding.GPTLM"><span class="n">lm</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">prompt</span></a><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">min_p</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span><span class="w">
-</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">min-p at temperature 3:</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">tok</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">hot</span><span class="o">.</span><span class="n">tokens</span></a><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">min-p at temperature 3:</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <a class="sphx-glr-backref-module-generativeaikit-datasets sphx-glr-backref-type-py-method reference internal" href="../../../datasets.html#generativeaikit.datasets.text.CharTokenizer.decode" title="generativeaikit.datasets.CharTokenizer.decode"><span class="n">tok</span><span class="o">.</span><span class="n">decode</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">hot</span><span class="o">.</span><span class="n">tokens</span></a><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.html#matplotlib.axes.Axes" title="matplotlib.axes.Axes"><span class="n">ax</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-generativeaikit-decoding-visualizers-plots sphx-glr-backref-type-py-function reference internal" href="../../../decoding.html#generativeaikit.decoding.visualizers.plots.plot_curves" title="generativeaikit.decoding.visualizers.plots.plot_curves"><span class="n">plots</span><span class="o">.</span><span class="n">plot_curves</span></a><span class="p">(</span><span class="w">
 </span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">temps</span></a><span class="p">,</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array" title="numpy.array"><span class="n">np</span><span class="o">.</span><span class="n">array</span></a><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">curves</span></a><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">}</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">temperature</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">mean log p per token</span><span class="s2">&quot;</span><span class="w">
@@ -669,7 +707,7 @@ Wer lciglio! ARUAkehiwiR;_Jom_l-PKTssti VVuekt;ingke!s’s?;e r zOz;,r’oufp
 probability <span class="math notranslate nohighlight">\(\epsilon\)</span> can min-p admit? Check your bound with
 <a class="reference internal" href="../../../decoding.html#generativeaikit.decoding.systems.sampling.min_p_filter" title="generativeaikit.decoding.systems.sampling.min_p_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">min_p_filter()</span></code></a>.</p>
 <p>A worked solution is in <a class="reference internal" href="../../../../exercises/decoding.html"><span class="doc">Exercises: generativeaikit.decoding</span></a>.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 18.044 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 27.441 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-decoding-sampling-plot-05-min-p-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/64182b122ae06ee010a918415ff5c4cc/plot_05_min_p.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_05_min_p.ipynb</span></code></a></p>
@@ -759,8 +797,8 @@ probability <span class="math notranslate nohighlight">\(\epsilon\)</span> can m
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -793,7 +831,7 @@ probability <span class="math notranslate nohighlight">\(\epsilon\)</span> can m
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

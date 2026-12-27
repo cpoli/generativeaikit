@@ -66,8 +66,8 @@ Fit six affine couplings to two moons and compare with NICE.
 
  .. code-block:: none
 
-    RealNVP  NLL 1.947
-    NICE     NLL 2.069
+    RealNVP  NLL 1.978
+    NICE     NLL 2.085
 
 
 
@@ -116,7 +116,7 @@ six-layer map, and the density integrated over a grid.
 
  .. code-block:: none
 
-    largest log-det error 1.55e-07
+    largest log-det error 2.93e-07
     log integral of the density: -0.0000
 
 
@@ -134,7 +134,7 @@ A worked solution is in :doc:`/exercises/flows`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.587 seconds)
+   **Total running time of the script:** (0 minutes 16.805 seconds)
 
 
 .. _sphx_glr_download_api_gallery_flows_foundations_plot_05_realnvp.py:

@@ -25,8 +25,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
@@ -37,12 +37,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=865bd79b" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -160,18 +160,42 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
-    Exercises
+  <a class="nav-link nav-internal" href="../../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../api/index.html">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../frameworks/index.html">
+    From NumPy to PyTorch and JAX
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../api/index.html">
     API reference
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -298,8 +322,22 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../exercises/index.html">
     Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../frameworks/index.html">
+    From NumPy to PyTorch and JAX
   </a>
 </li>
 
@@ -447,6 +485,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.neural.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">threaded_slices</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"abs"</span><span class="p">,</span>
     <span class="s2">"add"</span><span class="p">,</span>
     <span class="s2">"astype"</span><span class="p">,</span>
     <span class="s2">"concat"</span><span class="p">,</span>
@@ -456,6 +495,7 @@
     <span class="s2">"exp"</span><span class="p">,</span>
     <span class="s2">"gelu"</span><span class="p">,</span>
     <span class="s2">"getitem"</span><span class="p">,</span>
+    <span class="s2">"leaky_relu"</span><span class="p">,</span>
     <span class="s2">"log"</span><span class="p">,</span>
     <span class="s2">"log_softmax"</span><span class="p">,</span>
     <span class="s2">"logsumexp"</span><span class="p">,</span>
@@ -471,6 +511,7 @@
     <span class="s2">"sigmoid"</span><span class="p">,</span>
     <span class="s2">"silu"</span><span class="p">,</span>
     <span class="s2">"softmax"</span><span class="p">,</span>
+    <span class="s2">"softplus"</span><span class="p">,</span>
     <span class="s2">"stack"</span><span class="p">,</span>
     <span class="s2">"sub"</span><span class="p">,</span>
     <span class="s2">"sum"</span><span class="p">,</span>
@@ -516,7 +557,7 @@
 
 
 <div class="viewcode-block" id="add">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.add">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.add">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Elementwise ``a + b`` with broadcasting.</span>
 
@@ -538,7 +579,7 @@
 
 
 <div class="viewcode-block" id="sub">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.sub">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.sub">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">sub</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Elementwise ``a - b`` with broadcasting."""</span>
     <span class="n">ta</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">_split</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
@@ -553,7 +594,7 @@
 
 
 <div class="viewcode-block" id="mul">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.mul">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.mul">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">mul</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Elementwise ``a * b`` with broadcasting."""</span>
     <span class="n">ta</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">_split</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
@@ -571,7 +612,7 @@
 
 
 <div class="viewcode-block" id="div">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.div">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.div">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">div</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Elementwise ``a / b`` with broadcasting."""</span>
     <span class="n">ta</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">_split</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
@@ -588,7 +629,7 @@
 
 
 <div class="viewcode-block" id="neg">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.neg">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.neg">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">neg</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Elementwise ``-a``."""</span>
     <span class="k">return</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">from_op</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,),</span> <span class="k">lambda</span> <span class="n">g</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="n">g</span><span class="p">,))</span></div>
@@ -596,7 +637,7 @@
 
 
 <div class="viewcode-block" id="pow">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.pow">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.pow">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pow</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Elementwise ``a ** b``; a tensor exponent needs a positive base.</span>
 
@@ -621,7 +662,7 @@
 
 
 <div class="viewcode-block" id="matmul">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.matmul">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.matmul">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">matmul</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Batched matrix product ``a @ b`` with broadcast batch axes.</span>
 
@@ -666,7 +707,7 @@
 
 
 <div class="viewcode-block" id="sum">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.sum">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.sum">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="n">Axis</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">keepdims</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Sum over ``axis`` (all axes by default)."""</span>
     <span class="n">shape</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
@@ -680,7 +721,7 @@
 
 
 <div class="viewcode-block" id="mean">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.mean">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.mean">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="n">Axis</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">keepdims</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Mean over ``axis`` (all axes by default)."""</span>
     <span class="n">shape</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
@@ -695,7 +736,7 @@
 
 
 <div class="viewcode-block" id="max">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.max">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.max">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="n">Axis</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">keepdims</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Maximum over ``axis``; tied maxima share the gradient equally."""</span>
     <span class="n">top</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -714,7 +755,7 @@
 
 
 <div class="viewcode-block" id="reshape">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.reshape">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.reshape">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">reshape</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">shape</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``x`` with a new shape (one ``-1`` is inferred)."""</span>
     <span class="n">old</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
@@ -723,7 +764,7 @@
 
 
 <div class="viewcode-block" id="transpose">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.transpose">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.transpose">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">axes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Permute the axes of ``x`` (reverse them by default)."""</span>
     <span class="n">inverse</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">axes</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">axes</span><span class="p">))</span>
@@ -732,7 +773,7 @@
 
 
 <div class="viewcode-block" id="getitem">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.getitem">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.getitem">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">getitem</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``x[index]`` for basic, integer-array and boolean indices.</span>
 
@@ -766,7 +807,7 @@
 
 
 <div class="viewcode-block" id="concat">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.concat">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.concat">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">concat</span><span class="p">(</span><span class="n">xs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tensor</span><span class="p">],</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Join tensors along an existing axis."""</span>
     <span class="n">cuts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">([</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">])[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
@@ -781,7 +822,7 @@
 
 
 <div class="viewcode-block" id="stack">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.stack">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.stack">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">stack</span><span class="p">(</span><span class="n">xs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tensor</span><span class="p">],</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Join tensors along a new axis."""</span>
     <span class="n">needs</span> <span class="o">=</span> <span class="p">[</span><span class="n">_needs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">]</span>
@@ -798,7 +839,7 @@
 
 
 <div class="viewcode-block" id="exp">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.exp">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.exp">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Elementwise ``e ** x``."""</span>
     <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
@@ -807,7 +848,7 @@
 
 
 <div class="viewcode-block" id="log">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.log">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.log">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Elementwise natural logarithm."""</span>
     <span class="k">return</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">from_op</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,),</span> <span class="k">lambda</span> <span class="n">g</span><span class="p">:</span> <span class="p">(</span><span class="n">g</span> <span class="o">/</span> <span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="p">,))</span></div>
@@ -815,7 +856,7 @@
 
 
 <div class="viewcode-block" id="tanh">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.tanh">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.tanh">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">tanh</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Elementwise hyperbolic tangent."""</span>
     <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
@@ -826,11 +867,12 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_sigmoid</span><span class="p">(</span><span class="n">z</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``1 / (1 + e^-z)`` without overflow: only ``e^-|z|`` is ever evaluated."""</span>
     <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">z</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">e</span><span class="p">),</span> <span class="n">e</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">e</span><span class="p">))</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">Array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">z</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">e</span><span class="p">),</span> <span class="n">e</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">e</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">out</span>
 
 
 <div class="viewcode-block" id="sigmoid">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.sigmoid">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.sigmoid">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">sigmoid</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Elementwise logistic function, stable for large ``|x|``."""</span>
     <span class="n">s</span> <span class="o">=</span> <span class="n">_sigmoid</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
@@ -839,10 +881,62 @@
 
 
 <div class="viewcode-block" id="relu">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.relu">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.relu">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">relu</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Elementwise ``max(x, 0)``; the gradient at 0 is taken to be 0."""</span>
     <span class="k">return</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">from_op</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,),</span> <span class="k">lambda</span> <span class="n">g</span><span class="p">:</span> <span class="p">(</span><span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">),))</span></div>
+
+
+
+<div class="viewcode-block" id="leaky_relu">
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.leaky_relu">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">leaky_relu</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">slope</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Elementwise ``x`` for ``x &gt; 0`` and ``slope * x`` elsewhere (Maas et al. 2013).</span>
+
+<span class="sd">    The default slope is the DCGAN discriminator's (Radford et al. 2016).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from generativeaikit import neural as nn</span>
+<span class="sd">    &gt;&gt;&gt; nn.leaky_relu(nn.Tensor([-1.0, 2.0])).data</span>
+<span class="sd">    array([-0.2,  2. ])</span>
+<span class="sd">    """</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">slope</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">from_op</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span> <span class="o">*</span> <span class="n">d</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,),</span> <span class="k">lambda</span> <span class="n">g</span><span class="p">:</span> <span class="p">(</span><span class="n">g</span> <span class="o">*</span> <span class="n">d</span><span class="p">,))</span></div>
+
+
+
+<div class="viewcode-block" id="abs">
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.abs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">abs</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Elementwise ``|x|``; the gradient at 0 is taken to be 0.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from generativeaikit import neural as nn</span>
+<span class="sd">    &gt;&gt;&gt; nn.abs(nn.Tensor([-2.0, 3.0])).data</span>
+<span class="sd">    array([2., 3.])</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">from_op</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,),</span> <span class="k">lambda</span> <span class="n">g</span><span class="p">:</span> <span class="p">(</span><span class="n">g</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="p">),))</span></div>
+
+
+
+<div class="viewcode-block" id="softplus">
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.softplus">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">softplus</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Elementwise ``log(1 + exp(x))``, computed without overflow; its derivative is the sigmoid.</span>
+
+<span class="sd">    ``-log sigmoid(t) = softplus(-t)`` and ``-log(1 - sigmoid(t)) = softplus(t)``, so</span>
+<span class="sd">    binary cross-entropies on logits are softplus terms (Dugas et al. 2001).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from generativeaikit import neural as nn</span>
+<span class="sd">    &gt;&gt;&gt; nn.softplus(nn.Tensor([-800.0, 0.0, 800.0])).data.round(4)</span>
+<span class="sd">    array([0.000e+00, 6.931e-01, 8.000e+02])</span>
+<span class="sd">    """</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Tensor</span><span class="o">.</span><span class="n">from_op</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,),</span> <span class="k">lambda</span> <span class="n">g</span><span class="p">:</span> <span class="p">(</span><span class="n">g</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span> <span class="o">-</span> <span class="n">out</span><span class="p">),))</span></div>
 
 
 
@@ -851,7 +945,7 @@
 
 
 <div class="viewcode-block" id="gelu">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.gelu">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.gelu">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">gelu</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Gaussian error linear unit, tanh approximation (as in GPT-2).</span>
 
@@ -906,7 +1000,7 @@
 
 
 <div class="viewcode-block" id="silu">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.silu">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.silu">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">silu</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Sigmoid linear unit ``x * sigmoid(x)`` (also called swish).</span>
 
@@ -927,7 +1021,7 @@
 
 
 <div class="viewcode-block" id="softmax">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.softmax">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.softmax">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">softmax</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``exp(x) / sum(exp(x))`` along ``axis``, shifted by the maximum for stability.</span>
 
@@ -949,7 +1043,7 @@
 
 
 <div class="viewcode-block" id="log_softmax">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.log_softmax">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.log_softmax">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">log_softmax</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``x - logsumexp(x)`` along ``axis``, computed without overflow."""</span>
     <span class="n">shifted</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">data</span> <span class="o">-</span> <span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -963,7 +1057,7 @@
 
 
 <div class="viewcode-block" id="logsumexp">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.logsumexp">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.logsumexp">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">logsumexp</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="n">Axis</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">keepdims</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``log(sum(exp(x)))`` over ``axis``, shifted by the maximum for stability."""</span>
     <span class="n">top</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -981,7 +1075,7 @@
 
 
 <div class="viewcode-block" id="where">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.where">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.where">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">where</span><span class="p">(</span><span class="n">condition</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``a`` where ``condition`` holds, else ``b``; all three broadcast together."""</span>
     <span class="n">cond</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
@@ -1000,7 +1094,7 @@
 
 
 <div class="viewcode-block" id="masked_fill">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.masked_fill">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.masked_fill">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">masked_fill</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">mask</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``x`` with ``value`` wherever ``mask`` is true, such as ``-inf`` for causal attention.</span>
 
@@ -1018,7 +1112,7 @@
 
 
 <div class="viewcode-block" id="dropout">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.dropout">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.dropout">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">dropout</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Zero each entry with probability ``p`` and scale the rest by ``1 / (1 - p)``.</span>
 
@@ -1055,7 +1149,7 @@
 
 
 <div class="viewcode-block" id="cross_entropy">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.cross_entropy">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.cross_entropy">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">cross_entropy</span><span class="p">(</span><span class="n">logits</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">targets</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">ignore_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Mean negative log-likelihood of integer ``targets`` under ``softmax(logits)``.</span>
 
@@ -1084,7 +1178,7 @@
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; from generativeaikit import neural as nn</span>
 <span class="sd">    &gt;&gt;&gt; loss = nn.cross_entropy(nn.Tensor(np.zeros((2, 4))), np.array([1, 3]))</span>
-<span class="sd">    &gt;&gt;&gt; bool(abs(loss.item() - np.log(4)) &lt; 1e-12)</span>
+<span class="sd">    &gt;&gt;&gt; bool(np.abs(loss.item() - np.log(4)) &lt; 1e-12)</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="n">_validation</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">targets</span><span class="p">,</span> <span class="s2">"targets"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="n">logits</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"iu"</span><span class="p">)</span>
@@ -1119,7 +1213,7 @@
 
 
 <div class="viewcode-block" id="astype">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.ops.astype">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.losses.astype">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">astype</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">dtype</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">DTypeLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Cast to another float dtype; the gradient is cast back to the input's dtype.</span>
 
@@ -1165,8 +1259,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1199,7 +1293,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

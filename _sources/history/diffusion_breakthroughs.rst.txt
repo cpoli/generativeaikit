@@ -522,8 +522,8 @@ a squared-error metric in place of LPIPS. One step gives an MMD of 0.055 and thr
 
 .. minigallery:: ../../examples/diffusion/fast/plot_17_consistency.py
 
-2025 -- Large language diffusion models (LLaDA) [check]
--------------------------------------------------------
+2025 -- Large language diffusion models (LLaDA)
+-----------------------------------------------
 
 Shen Nie, Fengqi Zhu, Zebin You and colleagues trained an 8B-parameter masked diffusion
 language model from scratch, competitive with autoregressive models of the same size. A
@@ -553,8 +553,8 @@ and C. Li, "Large language diffusion models", *NeurIPS* (2025),
 
 .. minigallery:: ../../examples/diffusion/text/plot_18_llada.py
 
-2026 -- Continuous latent diffusion language models (Cola DLM) [check]
-----------------------------------------------------------------------
+2026 -- Continuous latent diffusion language models (Cola DLM)
+--------------------------------------------------------------
 
 Masked diffusion works on the tokens themselves. Cola DLM goes back to continuous Gaussian
 diffusion by changing the space: a text VAE encodes sequences into continuous latents, a

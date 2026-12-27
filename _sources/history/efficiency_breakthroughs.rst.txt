@@ -534,8 +534,8 @@ compression and acceleration", MLSys 2024, `arXiv:2306.00978
 
 .. minigallery:: ../../examples/efficiency/quantization/plot_20_awq.py
 
-2024 -- BitNet b1.58 [check]
-----------------------------
+2024 -- BitNet b1.58
+--------------------
 
 Ma and colleagues trained transformers whose linear layers hold ternary weights
 :math:`\{-1, 0, 1\}`, about 1.58 bits each, with 8-bit activations. The weights are scaled by

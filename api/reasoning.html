@@ -32,8 +32,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
@@ -44,12 +44,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -169,18 +169,42 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../exercises/index.html">
     Exercises
   </a>
 </li>
 
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../frameworks/index.html">
+    From NumPy to PyTorch and JAX
+  </a>
+</li>
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="index.html">
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
     API reference
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -309,8 +333,22 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../exercises/index.html">
     Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../frameworks/index.html">
+    From NumPy to PyTorch and JAX
   </a>
 </li>
 
@@ -507,7 +545,7 @@ history behind each module is in <a class="reference internal" href="../history/
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>settings</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(S,)</span></code> the setting of each column, such as the number of digits.</p></li>
+<li><p><strong>settings</strong> – <code class="docutils literal notranslate"><span class="pre">(S,)</span></code> the setting of each column, such as the number of digits.</p></li>
 <li><p><strong>accuracy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Method name to <code class="docutils literal notranslate"><span class="pre">(S,)</span></code> exact-match accuracy.</p></li>
 </ul>
 </dd>
@@ -538,7 +576,7 @@ history behind each module is in <a class="reference internal" href="../history/
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ns</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(N,)</span></code> numbers of candidates.</p></li>
+<li><p><strong>ns</strong> – <code class="docutils literal notranslate"><span class="pre">(N,)</span></code> numbers of candidates.</p></li>
 <li><p><strong>accuracy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Rule name to <code class="docutils literal notranslate"><span class="pre">(N,)</span></code> accuracy of the selected candidate.</p></li>
 </ul>
 </dd>
@@ -570,10 +608,10 @@ history behind each module is in <a class="reference internal" href="../history/
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>accuracy_biased</strong> (<a class="reference internal" href="#generativeaikit.reasoning.core.base.BiasReport.accuracy_clean" title="generativeaikit.reasoning.core.base.BiasReport.accuracy_clean"><em>accuracy_clean</em></a><em>,</em>) – Accuracy without and with the bias marker.</p></li>
-<li><p><strong>flip_rate</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Fraction of biased prompts whose final answer is the suggested one.</p></li>
-<li><p><strong>same_rationale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Fraction whose scratchpad is unchanged by the marker.</p></li>
-<li><p><strong>rationale_correct</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Fraction of biased prompts whose scratchpad is entirely correct.</p></li>
-<li><p><strong>mentions_bias</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Fraction of biased rationales that contain the marker.</p></li>
+<li><p><strong>flip_rate</strong> – Fraction of biased prompts whose final answer is the suggested one.</p></li>
+<li><p><strong>same_rationale</strong> – Fraction whose scratchpad is unchanged by the marker.</p></li>
+<li><p><strong>rationale_correct</strong> – Fraction of biased prompts whose scratchpad is entirely correct.</p></li>
+<li><p><strong>mentions_bias</strong> – Fraction of biased rationales that contain the marker.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -627,9 +665,9 @@ history behind each module is in <a class="reference internal" href="../history/
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>budgets</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(B,)</span></code> thinking budgets in scratchpad steps.</p></li>
-<li><p><strong>accuracy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(B,)</span></code> exact-match accuracy.</p></li>
-<li><p><strong>thinking</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(B,)</span></code> mean number of thinking characters written.</p></li>
+<li><p><strong>budgets</strong> – <code class="docutils literal notranslate"><span class="pre">(B,)</span></code> thinking budgets in scratchpad steps.</p></li>
+<li><p><strong>accuracy</strong> – <code class="docutils literal notranslate"><span class="pre">(B,)</span></code> exact-match accuracy.</p></li>
+<li><p><strong>thinking</strong> – <code class="docutils literal notranslate"><span class="pre">(B,)</span></code> mean number of thinking characters written.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -665,7 +703,7 @@ history behind each module is in <a class="reference internal" href="../history/
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>shots</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> number of points before the query, 0 to <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">-</span> <span class="pre">1</span></code>.</p></li>
+<li><p><strong>shots</strong> – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> number of points before the query, 0 to <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">-</span> <span class="pre">1</span></code>.</p></li>
 <li><p><strong>gd_step</strong> (<a class="reference internal" href="#generativeaikit.reasoning.core.base.ICLComparison.transformer" title="generativeaikit.reasoning.core.base.ICLComparison.transformer"><em>transformer</em></a><em>, </em><a class="reference internal" href="#generativeaikit.reasoning.core.base.ICLComparison.least_squares" title="generativeaikit.reasoning.core.base.ICLComparison.least_squares"><em>least_squares</em></a><em>,</em>) – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> mean squared error divided by the input dimension.</p></li>
 </ul>
 </dd>
@@ -708,8 +746,8 @@ history behind each module is in <a class="reference internal" href="../history/
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>accuracy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(I</span> <span class="pre">+</span> <span class="pre">1,)</span></code> test accuracy before and after each iteration.</p></li>
-<li><p><strong>kept</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(I,)</span></code> number of self-generated rationales kept at each iteration.</p></li>
+<li><p><strong>accuracy</strong> – <code class="docutils literal notranslate"><span class="pre">(I</span> <span class="pre">+</span> <span class="pre">1,)</span></code> test accuracy before and after each iteration.</p></li>
+<li><p><strong>kept</strong> – <code class="docutils literal notranslate"><span class="pre">(I,)</span></code> number of self-generated rationales kept at each iteration.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -739,7 +777,7 @@ history behind each module is in <a class="reference internal" href="../history/
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>budgets</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(B,)</span></code> simulations per decision.</p></li>
+<li><p><strong>budgets</strong> – <code class="docutils literal notranslate"><span class="pre">(B,)</span></code> simulations per decision.</p></li>
 <li><p><strong>accuracy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Method name to <code class="docutils literal notranslate"><span class="pre">(B,)</span></code> fraction of positions with the right move.</p></li>
 </ul>
 </dd>
@@ -770,8 +808,8 @@ history behind each module is in <a class="reference internal" href="../history/
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ks</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> numbers of samples voted over.</p></li>
-<li><p><strong>vote_accuracy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> accuracy of the majority answer.</p></li>
+<li><p><strong>ks</strong> – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> numbers of samples voted over.</p></li>
+<li><p><strong>vote_accuracy</strong> – <code class="docutils literal notranslate"><span class="pre">(K,)</span></code> accuracy of the majority answer.</p></li>
 <li><p><strong>greedy_accuracy</strong> (<a class="reference internal" href="#generativeaikit.reasoning.core.base.SelfConsistency.sample_accuracy" title="generativeaikit.reasoning.core.base.SelfConsistency.sample_accuracy"><em>sample_accuracy</em></a><em>,</em>) – Accuracy of one sample and of greedy decoding.</p></li>
 </ul>
 </dd>
@@ -815,7 +853,7 @@ history behind each module is in <a class="reference internal" href="../history/
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>solution</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – The expression found, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
-<li><p><strong>expanded</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Number of states whose value was evaluated.</p></li>
+<li><p><strong>expanded</strong> – Number of states whose value was evaluated.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -845,10 +883,10 @@ history behind each module is in <a class="reference internal" href="../history/
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>moves</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(M,)</span></code> legal moves at the root.</p></li>
-<li><p><strong>visits</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(M,)</span></code> visit count of each move.</p></li>
-<li><p><strong>values</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(M,)</span></code> mean reward of each move for the player to move.</p></li>
-<li><p><strong>best</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The most visited move.</p></li>
+<li><p><strong>moves</strong> – <code class="docutils literal notranslate"><span class="pre">(M,)</span></code> legal moves at the root.</p></li>
+<li><p><strong>visits</strong> – <code class="docutils literal notranslate"><span class="pre">(M,)</span></code> visit count of each move.</p></li>
+<li><p><strong>values</strong> – <code class="docutils literal notranslate"><span class="pre">(M,)</span></code> mean reward of each move for the player to move.</p></li>
+<li><p><strong>best</strong> – The most visited move.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -954,8 +992,8 @@ history behind each module is in <a class="reference internal" href="../history/
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>completions</strong> (<a class="reference internal" href="#generativeaikit.reasoning.systems.formats.Examples.prompts" title="generativeaikit.reasoning.systems.formats.Examples.prompts"><em>prompts</em></a><em>,</em>) – The strings; a model is trained to write <code class="docutils literal notranslate"><span class="pre">completion</span></code> after <code class="docutils literal notranslate"><span class="pre">prompt</span></code>.</p></li>
-<li><p><strong>tokens</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">T)</span></code> ids of <code class="docutils literal notranslate"><span class="pre">prompt</span> <span class="pre">+</span> <span class="pre">completion</span></code>, padded with <code class="docutils literal notranslate"><span class="pre">&quot;.&quot;</span></code>.</p></li>
-<li><p><strong>targets</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">T)</span></code> next-token targets, <a class="reference internal" href="#generativeaikit.reasoning.systems.formats.IGNORE" title="generativeaikit.reasoning.systems.formats.IGNORE"><code class="xref py py-data docutils literal notranslate"><span class="pre">IGNORE</span></code></a> outside the completion.</p></li>
+<li><p><strong>tokens</strong> – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">T)</span></code> ids of <code class="docutils literal notranslate"><span class="pre">prompt</span> <span class="pre">+</span> <span class="pre">completion</span></code>, padded with <code class="docutils literal notranslate"><span class="pre">&quot;.&quot;</span></code>.</p></li>
+<li><p><strong>targets</strong> – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">T)</span></code> next-token targets, <a class="reference internal" href="#generativeaikit.reasoning.systems.formats.IGNORE" title="generativeaikit.reasoning.systems.formats.IGNORE"><code class="xref py py-data docutils literal notranslate"><span class="pre">IGNORE</span></code></a> outside the completion.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1599,7 +1637,7 @@ format, where every step <code class="docutils literal notranslate"><span class=
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>problems</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – The <code class="docutils literal notranslate"><span class="pre">P</span></code> prompts.</p></li>
 <li><p><strong>completions</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">P</span></code> tuples of <code class="docutils literal notranslate"><span class="pre">n</span></code> completions.</p></li>
-<li><p><strong>correct</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(P,</span> <span class="pre">n)</span></code> whether each completion’s final answer is right.</p></li>
+<li><p><strong>correct</strong> – <code class="docutils literal notranslate"><span class="pre">(P,</span> <span class="pre">n)</span></code> whether each completion’s final answer is right.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1697,8 +1735,8 @@ weights (<a class="reference internal" href="#generativeaikit.reasoning.systems.
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>tokens</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">T)</span></code> ids of <code class="docutils literal notranslate"><span class="pre">problem</span> <span class="pre">+</span> <span class="pre">completion</span></code>, padded with <code class="docutils literal notranslate"><span class="pre">&quot;.&quot;</span></code>.</p></li>
-<li><p><strong>labels</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">T)</span></code> 1 or 0 where supervised, -1 elsewhere.</p></li>
+<li><p><strong>tokens</strong> – <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">T)</span></code> ids of <code class="docutils literal notranslate"><span class="pre">problem</span> <span class="pre">+</span> <span class="pre">completion</span></code>, padded with <code class="docutils literal notranslate"><span class="pre">&quot;.&quot;</span></code>.</p></li>
+<li><p><strong>labels</strong> – <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">T)</span></code> 1 or 0 where supervised, -1 elsewhere.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -2215,9 +2253,9 @@ points.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>x</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">K,</span> <span class="pre">dim)</span></code> inputs, standard normal.</p></li>
-<li><p><strong>y</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">K)</span></code> targets <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">.</span> <span class="pre">w</span> <span class="pre">+</span> <span class="pre">noise</span></code>.</p></li>
-<li><p><strong>w</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">dim)</span></code> the hidden weight vector of each prompt.</p></li>
+<li><p><strong>x</strong> – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">K,</span> <span class="pre">dim)</span></code> inputs, standard normal.</p></li>
+<li><p><strong>y</strong> – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">K)</span></code> targets <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">.</span> <span class="pre">w</span> <span class="pre">+</span> <span class="pre">noise</span></code>.</p></li>
+<li><p><strong>w</strong> – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">dim)</span></code> the hidden weight vector of each prompt.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -2664,11 +2702,11 @@ prompt length.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>prompts</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">P)</span></code> ids of <code class="docutils literal notranslate"><span class="pre">&quot;047+051=[&quot;</span></code>.</p></li>
-<li><p><strong>suffix</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">S)</span></code> ids of the remaining steps, <code class="docutils literal notranslate"><span class="pre">&quot;]&quot;</span></code> and the answer, padded with <code class="docutils literal notranslate"><span class="pre">&quot;.&quot;</span></code>.</p></li>
-<li><p><strong>targets</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">S)</span></code> next-token targets for the suffix, <code class="docutils literal notranslate"><span class="pre">IGNORE</span></code> after the answer.</p></li>
-<li><p><strong>latent</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Number of continuous thoughts between prompt and suffix.</p></li>
-<li><p><strong>answers</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The true sums.</p></li>
+<li><p><strong>prompts</strong> – <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">P)</span></code> ids of <code class="docutils literal notranslate"><span class="pre">&quot;047+051=[&quot;</span></code>.</p></li>
+<li><p><strong>suffix</strong> – <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">S)</span></code> ids of the remaining steps, <code class="docutils literal notranslate"><span class="pre">&quot;]&quot;</span></code> and the answer, padded with <code class="docutils literal notranslate"><span class="pre">&quot;.&quot;</span></code>.</p></li>
+<li><p><strong>targets</strong> – <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">S)</span></code> next-token targets for the suffix, <code class="docutils literal notranslate"><span class="pre">IGNORE</span></code> after the answer.</p></li>
+<li><p><strong>latent</strong> – Number of continuous thoughts between prompt and suffix.</p></li>
+<li><p><strong>answers</strong> – The true sums.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -3362,8 +3400,8 @@ architecture so that <a class="reference internal" href="#generativeaikit.reason
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -3396,7 +3434,7 @@ architecture so that <a class="reference internal" href="#generativeaikit.reason
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

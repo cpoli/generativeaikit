@@ -1,6 +1,10 @@
 generativeaikit.efficiency: Efficiency
 ======================================
 
+.. image:: /_static/images/readme_efficiency.png
+   :alt: Gallery figures for efficiency
+   :align: center
+
 Pruning, quantization from int8 to ternary, distillation, mixtures of experts, LoRA, FlashAttention and KV-cache serving, measured on a tiny GPT.
 
 .. grid:: 1 2 3 3

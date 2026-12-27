@@ -32,8 +32,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
@@ -44,12 +44,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -170,18 +170,42 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../exercises/index.html">
     Exercises
   </a>
 </li>
 
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../frameworks/index.html">
+    From NumPy to PyTorch and JAX
+  </a>
+</li>
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="index.html">
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
     API reference
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -310,8 +334,22 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../exercises/index.html">
     Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../frameworks/index.html">
+    From NumPy to PyTorch and JAX
   </a>
 </li>
 
@@ -495,11 +533,11 @@ which <code class="docutils literal notranslate"><span class="pre">import</span>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>clusters</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The class of every word id, -1 for words left out.</p></li>
-<li><p><strong>n_clusters</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The number of classes.</p></li>
-<li><p><strong>merges</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(n_clusters</span> <span class="pre">-</span> <span class="pre">1,</span> <span class="pre">2)</span></code> class pairs merged after the last word was
+<li><p><strong>clusters</strong> – The class of every word id, -1 for words left out.</p></li>
+<li><p><strong>n_clusters</strong> – The number of classes.</p></li>
+<li><p><strong>merges</strong> – <code class="docutils literal notranslate"><span class="pre">(n_clusters</span> <span class="pre">-</span> <span class="pre">1,</span> <span class="pre">2)</span></code> class pairs merged after the last word was
 added, in order: the top of Brown’s binary hierarchy.</p></li>
-<li><p><strong>mutual_information</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The average mutual information (bits) of adjacent classes after each
+<li><p><strong>mutual_information</strong> – The average mutual information (bits) of adjacent classes after each
 word was added.</p></li>
 </ul>
 </dd>
@@ -542,9 +580,9 @@ word was added.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>clusters</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The class of every word id (all classes non-negative).</p></li>
-<li><p><strong>emission</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <span class="math notranslate nohighlight">\(P(w \mid c_w)\)</span> for every word id.</p></li>
-<li><p><strong>transition</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <span class="math notranslate nohighlight">\(P(c' \mid c)\)</span>, row-stochastic.</p></li>
+<li><p><strong>clusters</strong> – The class of every word id (all classes non-negative).</p></li>
+<li><p><strong>emission</strong> – <span class="math notranslate nohighlight">\(P(w \mid c_w)\)</span> for every word id.</p></li>
+<li><p><strong>transition</strong> – <span class="math notranslate nohighlight">\(P(c' \mid c)\)</span>, row-stochastic.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -609,9 +647,9 @@ word was added.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>pairs</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(m,</span> <span class="pre">2)</span></code> word ids <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> within the window after <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p></li>
-<li><p><strong>counts</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <span class="math notranslate nohighlight">\(f(x, y)\)</span>, how often each pair occurred.</p></li>
-<li><p><strong>pmi</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <span class="math notranslate nohighlight">\(\log_2 \frac{N f(x, y)}{f(x) f(y)}\)</span>, sorted in decreasing order.</p></li>
+<li><p><strong>pairs</strong> – <code class="docutils literal notranslate"><span class="pre">(m,</span> <span class="pre">2)</span></code> word ids <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> within the window after <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p></li>
+<li><p><strong>counts</strong> – <span class="math notranslate nohighlight">\(f(x, y)\)</span>, how often each pair occurred.</p></li>
+<li><p><strong>pmi</strong> – <span class="math notranslate nohighlight">\(\log_2 \frac{N f(x, y)}{f(x) f(y)}\)</span>, sorted in decreasing order.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -648,9 +686,9 @@ word was added.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>keys</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Sorted codes of the (n - 1)-token contexts.</p></li>
-<li><p><strong>totals</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <span class="math notranslate nohighlight">\(c(h)\)</span>, the summed count of each context’s n-grams.</p></li>
-<li><p><strong>types</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <span class="math notranslate nohighlight">\(N_{1+}(h\,\bullet)\)</span>, its number of distinct continuations.</p></li>
+<li><p><strong>keys</strong> – Sorted codes of the (n - 1)-token contexts.</p></li>
+<li><p><strong>totals</strong> – <span class="math notranslate nohighlight">\(c(h)\)</span>, the summed count of each context’s n-grams.</p></li>
+<li><p><strong>types</strong> – <span class="math notranslate nohighlight">\(N_{1+}(h\,\bullet)\)</span>, its number of distinct continuations.</p></li>
 <li><p><strong>n3plus</strong> (<a class="reference internal" href="#generativeaikit.ngrams.core.base.ContextStats.n1" title="generativeaikit.ngrams.core.base.ContextStats.n1"><em>n1</em></a><em>, </em><a class="reference internal" href="#generativeaikit.ngrams.core.base.ContextStats.n2" title="generativeaikit.ngrams.core.base.ContextStats.n2"><em>n2</em></a><em>,</em>) – Its continuations seen once, twice, and three or more times.</p></li>
 </ul>
 </dd>
@@ -705,10 +743,10 @@ word was added.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>rank_frequencies</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <span class="math notranslate nohighlight">\(q_i\)</span>, the fraction of symbols guessed right at guess <code class="docutils literal notranslate"><span class="pre">i</span></code>
+<li><p><strong>rank_frequencies</strong> – <span class="math notranslate nohighlight">\(q_i\)</span>, the fraction of symbols guessed right at guess <code class="docutils literal notranslate"><span class="pre">i</span></code>
 (<code class="docutils literal notranslate"><span class="pre">rank_frequencies[0]</span></code> is <span class="math notranslate nohighlight">\(q_1\)</span>).</p></li>
-<li><p><strong>upper</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <span class="math notranslate nohighlight">\(-\sum_i q_i \log_2 q_i\)</span> bits per symbol.</p></li>
-<li><p><strong>lower</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <span class="math notranslate nohighlight">\(\sum_i i\,(q_i - q_{i+1}) \log_2 i\)</span> bits per symbol.</p></li>
+<li><p><strong>upper</strong> – <span class="math notranslate nohighlight">\(-\sum_i q_i \log_2 q_i\)</span> bits per symbol.</p></li>
+<li><p><strong>lower</strong> – <span class="math notranslate nohighlight">\(\sum_i i\,(q_i - q_{i+1}) \log_2 i\)</span> bits per symbol.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -744,11 +782,11 @@ word was added.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>r</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The counts <span class="math notranslate nohighlight">\(r\)</span> that occur.</p></li>
-<li><p><strong>n_r</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <span class="math notranslate nohighlight">\(N_r\)</span>, how many types were seen exactly <span class="math notranslate nohighlight">\(r\)</span> times.</p></li>
-<li><p><strong>r_star</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The adjusted counts <span class="math notranslate nohighlight">\(r^*\)</span>, renormalized so the seen types share
+<li><p><strong>r</strong> – The counts <span class="math notranslate nohighlight">\(r\)</span> that occur.</p></li>
+<li><p><strong>n_r</strong> – <span class="math notranslate nohighlight">\(N_r\)</span>, how many types were seen exactly <span class="math notranslate nohighlight">\(r\)</span> times.</p></li>
+<li><p><strong>r_star</strong> – The adjusted counts <span class="math notranslate nohighlight">\(r^*\)</span>, renormalized so the seen types share
 <span class="math notranslate nohighlight">\(1 - p_0\)</span> of the mass.</p></li>
-<li><p><strong>p0</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <span class="math notranslate nohighlight">\(N_1 / N\)</span>, the probability of all unseen types together.</p></li>
+<li><p><strong>p0</strong> – <span class="math notranslate nohighlight">\(N_1 / N\)</span>, the probability of all unseen types together.</p></li>
 <li><p><strong>intercept</strong> (<a class="reference internal" href="#generativeaikit.ngrams.core.base.GoodTuringEstimate.slope" title="generativeaikit.ngrams.core.base.GoodTuringEstimate.slope"><em>slope</em></a><em>,</em>) – The least-squares line <span class="math notranslate nohighlight">\(\log Z_r = a + b \log r\)</span> used where
 <span class="math notranslate nohighlight">\(N_{r+1}\)</span> is too noisy.</p></li>
 </ul>
@@ -804,11 +842,11 @@ word was added.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>effective_n</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <span class="math notranslate nohighlight">\(1 +\)</span> the length of the longest suffix of each history that
+<li><p><strong>effective_n</strong> – <span class="math notranslate nohighlight">\(1 +\)</span> the length of the longest suffix of each history that
 occurs (followed by a token) in the corpus.</p></li>
-<li><p><strong>prob</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <span class="math notranslate nohighlight">\(P_\infty(w \mid h) = c(h' w) / c(h')\)</span> of the true next token.</p></li>
-<li><p><strong>count</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <span class="math notranslate nohighlight">\(c(h')\)</span>, the occurrences of that longest suffix.</p></li>
-<li><p><strong>prediction</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The most frequent continuation of <span class="math notranslate nohighlight">\(h'\)</span>.</p></li>
+<li><p><strong>prob</strong> – <span class="math notranslate nohighlight">\(P_\infty(w \mid h) = c(h' w) / c(h')\)</span> of the true next token.</p></li>
+<li><p><strong>count</strong> – <span class="math notranslate nohighlight">\(c(h')\)</span>, the occurrences of that longest suffix.</p></li>
+<li><p><strong>prediction</strong> – The most frequent continuation of <span class="math notranslate nohighlight">\(h'\)</span>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -889,9 +927,9 @@ the same way.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>counts</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">counts[i,</span> <span class="pre">j]</span></code>, how often symbol <code class="docutils literal notranslate"><span class="pre">j</span></code> followed symbol <code class="docutils literal notranslate"><span class="pre">i</span></code>.</p></li>
-<li><p><strong>transition</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Row-stochastic <span class="math notranslate nohighlight">\(P(j \mid i)\)</span> (uniform rows for unseen symbols).</p></li>
-<li><p><strong>stationary</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The stationary distribution <span class="math notranslate nohighlight">\(\pi = \pi P\)</span>.</p></li>
+<li><p><strong>counts</strong> – <code class="docutils literal notranslate"><span class="pre">counts[i,</span> <span class="pre">j]</span></code>, how often symbol <code class="docutils literal notranslate"><span class="pre">j</span></code> followed symbol <code class="docutils literal notranslate"><span class="pre">i</span></code>.</p></li>
+<li><p><strong>transition</strong> – Row-stochastic <span class="math notranslate nohighlight">\(P(j \mid i)\)</span> (uniform rows for unseen symbols).</p></li>
+<li><p><strong>stationary</strong> – The stationary distribution <span class="math notranslate nohighlight">\(\pi = \pi P\)</span>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -932,10 +970,10 @@ model, <span class="math notranslate nohighlight">\(P_n(w \mid h) = v(hw) + \gam
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>order</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The n of this level.</p></li>
+<li><p><strong>order</strong> – The n of this level.</p></li>
 <li><p><strong>values</strong> (<a class="reference internal" href="#generativeaikit.ngrams.core.base.ModelLevel.keys" title="generativeaikit.ngrams.core.base.ModelLevel.keys"><em>keys</em></a><em>,</em>) – Sorted n-gram codes and their <span class="math notranslate nohighlight">\(v(hw)\)</span>.</p></li>
 <li><p><strong>weights</strong> (<a class="reference internal" href="#generativeaikit.ngrams.core.base.ModelLevel.context_keys" title="generativeaikit.ngrams.core.base.ModelLevel.context_keys"><em>context_keys</em></a><em>,</em>) – Sorted context codes and their <span class="math notranslate nohighlight">\(\alpha(h)\)</span> or <span class="math notranslate nohighlight">\(\gamma(h)\)</span>.</p></li>
-<li><p><strong>unseen_weight</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The weight of a context not in <code class="docutils literal notranslate"><span class="pre">context_keys</span></code> (1 for every
+<li><p><strong>unseen_weight</strong> – The weight of a context not in <code class="docutils literal notranslate"><span class="pre">context_keys</span></code> (1 for every
 normalized model: an unseen context passes everything down).</p></li>
 </ul>
 </dd>
@@ -990,7 +1028,7 @@ normalized model: an unseen context passes everything down).</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>vocab_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The vocabulary size <span class="math notranslate nohighlight">\(V\)</span>.</p></li>
+<li><p><strong>vocab_size</strong> – The vocabulary size <span class="math notranslate nohighlight">\(V\)</span>.</p></li>
 <li><p><strong>tables</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference internal" href="#generativeaikit.ngrams.core.base.NGramTable" title="generativeaikit.ngrams.core.base.NGramTable"><code class="xref py py-class docutils literal notranslate"><span class="pre">NGramTable</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">tables[n</span> <span class="pre">-</span> <span class="pre">1]</span></code> holds the n-grams of order <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p></li>
 </ul>
 </dd>
@@ -1029,10 +1067,10 @@ one. With no levels it is the uniform model.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – The smoothing method.</p></li>
-<li><p><strong>vocab_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The vocabulary size <span class="math notranslate nohighlight">\(V\)</span>.</p></li>
+<li><p><strong>name</strong> – The smoothing method.</p></li>
+<li><p><strong>vocab_size</strong> – The vocabulary size <span class="math notranslate nohighlight">\(V\)</span>.</p></li>
 <li><p><strong>levels</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference internal" href="#generativeaikit.ngrams.core.base.ModelLevel" title="generativeaikit.ngrams.core.base.ModelLevel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModelLevel</span></code></a>) – Levels in increasing order.</p></li>
-<li><p><strong>backoff</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">True</span></code> for back-off (Katz, stupid backoff, Good-Turing), <code class="docutils literal notranslate"><span class="pre">False</span></code>
+<li><p><strong>backoff</strong> – <code class="docutils literal notranslate"><span class="pre">True</span></code> for back-off (Katz, stupid backoff, Good-Turing), <code class="docutils literal notranslate"><span class="pre">False</span></code>
 for interpolation (additive, Jelinek-Mercer, Kneser-Ney).</p></li>
 </ul>
 </dd>
@@ -1098,10 +1136,10 @@ for interpolation (additive, Jelinek-Mercer, Kneser-Ney).</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>order</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – The <code class="docutils literal notranslate"><span class="pre">n</span></code> of the n-grams.</p></li>
-<li><p><strong>keys</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Sorted n-gram codes: <span class="math notranslate nohighlight">\(\sum_i w_i V^{n-i}\)</span> for the n-gram
+<li><p><strong>order</strong> – The <code class="docutils literal notranslate"><span class="pre">n</span></code> of the n-grams.</p></li>
+<li><p><strong>keys</strong> – Sorted n-gram codes: <span class="math notranslate nohighlight">\(\sum_i w_i V^{n-i}\)</span> for the n-gram
 <span class="math notranslate nohighlight">\(w_1 \dots w_n\)</span> over a vocabulary of size <span class="math notranslate nohighlight">\(V\)</span>.</p></li>
-<li><p><strong>counts</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The count of each key (or, for a continuation table, the number of
+<li><p><strong>counts</strong> – The count of each key (or, for a continuation table, the number of
 distinct words seen before it).</p></li>
 </ul>
 </dd>
@@ -1164,7 +1202,7 @@ distinct words seen before it).</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>C</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(V,</span> <span class="pre">m)</span></code> word embeddings.</p></li>
+<li><p><strong>C</strong> – <code class="docutils literal notranslate"><span class="pre">(V,</span> <span class="pre">m)</span></code> word embeddings.</p></li>
 <li><p><strong>d</strong> (<a class="reference internal" href="#generativeaikit.ngrams.core.base.NPLM.H" title="generativeaikit.ngrams.core.base.NPLM.H"><em>H</em></a><em>,</em>) – <code class="docutils literal notranslate"><span class="pre">(h,</span> <span class="pre">(n</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">m)</span></code> hidden weights and <code class="docutils literal notranslate"><span class="pre">(h,)</span></code> hidden bias.</p></li>
 <li><p><strong>b</strong> (<a class="reference internal" href="#generativeaikit.ngrams.core.base.NPLM.U" title="generativeaikit.ngrams.core.base.NPLM.U"><em>U</em></a><em>,</em>) – <code class="docutils literal notranslate"><span class="pre">(V,</span> <span class="pre">h)</span></code> output weights and <code class="docutils literal notranslate"><span class="pre">(V,)</span></code> output bias.</p></li>
 <li><p><strong>W</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(V,</span> <span class="pre">(n</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">m)</span></code> direct connections, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
@@ -1270,8 +1308,8 @@ distinct words seen before it).</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>model</strong> (<a class="reference internal" href="#generativeaikit.ngrams.core.base.NPLM" title="generativeaikit.ngrams.core.base.NPLM"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.ngrams.core.base.NPLM</span></code></a>) – The final parameters.</p></li>
-<li><p><strong>losses</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Mini-batch cross-entropy (nats) at every step.</p></li>
+<li><p><strong>model</strong> – The final parameters.</p></li>
+<li><p><strong>losses</strong> – Mini-batch cross-entropy (nats) at every step.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1301,11 +1339,11 @@ distinct words seen before it).</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>model</strong> (<a class="reference internal" href="#generativeaikit.ngrams.core.base.NGramModel" title="generativeaikit.ngrams.core.base.NGramModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.ngrams.core.base.NGramModel</span></code></a>) – The predictive distribution of the final seating, as an interpolated
+<li><p><strong>model</strong> – The predictive distribution of the final seating, as an interpolated
 <a class="reference internal" href="#generativeaikit.ngrams.core.base.NGramModel" title="generativeaikit.ngrams.core.base.NGramModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">NGramModel</span></code></a>.</p></li>
 <li><p><strong>strengths</strong> (<a class="reference internal" href="#generativeaikit.ngrams.core.base.PitmanYorResult.discounts" title="generativeaikit.ngrams.core.base.PitmanYorResult.discounts"><em>discounts</em></a><em>,</em>) – <code class="docutils literal notranslate"><span class="pre">(sweeps</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">order)</span></code>: <span class="math notranslate nohighlight">\(d_m\)</span> and <span class="math notranslate nohighlight">\(\theta_m\)</span> for each
 context length <code class="docutils literal notranslate"><span class="pre">m</span></code> after seating and after every sweep.</p></li>
-<li><p><strong>tables</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">(sweeps</span> <span class="pre">+</span> <span class="pre">1,)</span></code>: the total number of tables in all restaurants.</p></li>
+<li><p><strong>tables</strong> – <code class="docutils literal notranslate"><span class="pre">(sweeps</span> <span class="pre">+</span> <span class="pre">1,)</span></code>: the total number of tables in all restaurants.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1348,8 +1386,8 @@ context length <code class="docutils literal notranslate"><span class="pre">m</s
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>methods</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – Method names.</p></li>
-<li><p><strong>train_sizes</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Training tokens used for each column.</p></li>
-<li><p><strong>perplexity</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – Shape <code class="docutils literal notranslate"><span class="pre">(len(methods),</span> <span class="pre">len(train_sizes))</span></code>.</p></li>
+<li><p><strong>train_sizes</strong> – Training tokens used for each column.</p></li>
+<li><p><strong>perplexity</strong> – Shape <code class="docutils literal notranslate"><span class="pre">(len(methods),</span> <span class="pre">len(train_sizes))</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1385,8 +1423,8 @@ context length <code class="docutils literal notranslate"><span class="pre">m</s
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>tokens</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The indexed token ids.</p></li>
-<li><p><strong>positions</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">positions[i]</span></code> is where the <code class="docutils literal notranslate"><span class="pre">i</span></code>-th smallest suffix starts.</p></li>
+<li><p><strong>tokens</strong> – The indexed token ids.</p></li>
+<li><p><strong>positions</strong> – <code class="docutils literal notranslate"><span class="pre">positions[i]</span></code> is where the <code class="docutils literal notranslate"><span class="pre">i</span></code>-th smallest suffix starts.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -1465,8 +1503,8 @@ context length <code class="docutils literal notranslate"><span class="pre">m</s
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>frequencies</strong> (<a class="reference internal" href="#generativeaikit.ngrams.core.base.ZipfFit.ranks" title="generativeaikit.ngrams.core.base.ZipfFit.ranks"><em>ranks</em></a><em>,</em>) – Ranks 1, 2, … and the sorted counts.</p></li>
-<li><p><strong>exponent</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <span class="math notranslate nohighlight">\(s\)</span> (close to 1 for word counts).</p></li>
-<li><p><strong>constant</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <span class="math notranslate nohighlight">\(C\)</span>, the fitted frequency at rank 1.</p></li>
+<li><p><strong>exponent</strong> – <span class="math notranslate nohighlight">\(s\)</span> (close to 1 for word counts).</p></li>
+<li><p><strong>constant</strong> – <span class="math notranslate nohighlight">\(C\)</span>, the fitted frequency at rank 1.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
@@ -3638,8 +3676,8 @@ Shannon’s 1948 and 1951 experiments.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -3672,7 +3710,7 @@ Shannon’s 1948 and 1951 experiments.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

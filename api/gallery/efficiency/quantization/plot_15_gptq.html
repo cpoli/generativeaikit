@@ -32,8 +32,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery.css?v=c83e6b79" />
@@ -44,12 +44,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=865bd79b" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../../_static/documentation_options.js?v=cc25b9df"></script>
+    <script src="../../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -170,18 +170,42 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
-    Exercises
+  <a class="nav-link nav-internal" href="../../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../index.html">
+  <a class="nav-link nav-internal" href="../../../../exercises/index.html">
+    Exercises
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../frameworks/index.html">
+    From NumPy to PyTorch and JAX
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../index.html">
     API reference
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -310,8 +334,22 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../exercises/index.html">
     Exercises
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../frameworks/index.html">
+    From NumPy to PyTorch and JAX
   </a>
 </li>
 
@@ -651,10 +689,10 @@ layer, the same as round to nearest (RTN) on the same per-channel grid.</p>
 </span><span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><a class="sphx-glr-backref-module-generativeaikit-efficiency sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../efficiency.html#generativeaikit.efficiency.core.base.CompressedLayer" title="generativeaikit.efficiency.CompressedLayer"><span class="n">g</span></a> <span class="o">&lt;</span> <a class="sphx-glr-backref-module-generativeaikit-efficiency sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../efficiency.html#generativeaikit.efficiency.core.base.CompressedLayer" title="generativeaikit.efficiency.CompressedLayer"><span class="n">r</span></a> <span class="k">for</span> <a class="sphx-glr-backref-module-generativeaikit-efficiency sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../efficiency.html#generativeaikit.efficiency.core.base.CompressedLayer" title="generativeaikit.efficiency.CompressedLayer"><span class="n">g</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-generativeaikit-efficiency sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../efficiency.html#generativeaikit.efficiency.core.base.CompressedLayer" title="generativeaikit.efficiency.CompressedLayer"><span class="n">r</span></a> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">errors</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">GPTQ</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">errors</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">RTN</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="k">assert</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">curves</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">GPTQ</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1.25</span> <span class="o">*</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">base</span></a>  <span class="c1"># 3 bits within 25% of float</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>2 bits  RTN  28.35  GPTQ  18.39  (GPTQ pass 0.21 s)
-3 bits  RTN  10.06  GPTQ   9.24  (GPTQ pass 0.19 s)
-4 bits  RTN   8.29  GPTQ   8.08  (GPTQ pass 0.22 s)
-5 bits  RTN   8.01  GPTQ   7.92  (GPTQ pass 0.21 s)
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>2 bits  RTN  28.35  GPTQ  18.39  (GPTQ pass 0.29 s)
+3 bits  RTN  10.06  GPTQ   9.24  (GPTQ pass 0.33 s)
+4 bits  RTN   8.29  GPTQ   8.08  (GPTQ pass 0.29 s)
+5 bits  RTN   8.01  GPTQ   7.92  (GPTQ pass 0.30 s)
 float64 7.85
 </pre></div>
 </div>
@@ -691,7 +729,7 @@ With correlated features it must beat RTN on the layer objective.</p>
 <span class="math notranslate nohighlight">\(H_{ii}\)</span> first. Permute the rows of each layer by decreasing diagonal,
 quantize, and permute back. Does 2-bit perplexity improve?</p>
 <p>A worked solution is in <a class="reference internal" href="../../../../exercises/efficiency.html"><span class="doc">Exercises: generativeaikit.efficiency</span></a>.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.693 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.870 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-api-gallery-efficiency-quantization-plot-15-gptq-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../../_downloads/35a4d0aa34d212084796086aaaff7019/plot_15_gptq.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_15_gptq.ipynb</span></code></a></p>
@@ -781,8 +819,8 @@ quantize, and permute back. Does 2-bit perplexity improve?</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -815,7 +853,7 @@ quantize, and permute back. Does 2-bit perplexity improve?</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

@@ -149,12 +149,12 @@ from an index that also holds the validation play. No weight changes.
 
  .. code-block:: none
 
-    train index, top-1 perplexity 14.85
-    train index, RAG-sequence perplexity 14.05
-    train index, RAG-token perplexity 14.05
-    train + val index, top-1 perplexity 11.11
-    train + val index, RAG-sequence perplexity 11.09
-    train + val index, RAG-token perplexity 11.10
+    train index, top-1 perplexity 14.02
+    train index, RAG-sequence perplexity 13.47
+    train index, RAG-token perplexity 13.44
+    train + val index, top-1 perplexity 10.72
+    train + val index, RAG-sequence perplexity 10.70
+    train + val index, RAG-token perplexity 10.71
 
 
 
@@ -171,7 +171,7 @@ A worked solution is in :doc:`/exercises/tools`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 34.483 seconds)
+   **Total running time of the script:** (0 minutes 45.555 seconds)
 
 
 .. _sphx_glr_download_api_gallery_tools_augmented_plot_09_rag.py:

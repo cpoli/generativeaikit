@@ -181,8 +181,8 @@ Cache against quality
 
  .. code-block:: none
 
-    test loss: {'MHA': 0.002, 'GQA-2': 0.002, 'MQA': 0.18, 'MLA-16': 0.732, 'MLA-8': 1.033}
-    test accuracy: {'MHA': 1.0, 'GQA-2': 1.0, 'MQA': 0.869, 'MLA-16': 0.615, 'MLA-8': 0.492}
+    test loss: {'MHA': 0.002, 'GQA-2': 0.002, 'MQA': 0.18, 'MLA-16': 0.919, 'MLA-8': 1.033}
+    test accuracy: {'MHA': 1.0, 'GQA-2': 1.0, 'MQA': 0.869, 'MLA-16': 0.484, 'MLA-8': 0.492}
 
 
 
@@ -198,7 +198,7 @@ so that scores are computed against the latents directly. See
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 32.298 seconds)
+   **Total running time of the script:** (0 minutes 50.088 seconds)
 
 
 .. _sphx_glr_download_api_gallery_attention_efficiency_plot_13_latent_attention.py:

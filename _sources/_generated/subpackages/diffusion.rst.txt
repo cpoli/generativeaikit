@@ -1,6 +1,10 @@
 generativeaikit.diffusion: Diffusion models
 ===========================================
 
+.. image:: /_static/images/readme_diffusion.png
+   :alt: Gallery figures for diffusion models
+   :align: center
+
 Score matching, DDPM, DDIM and SDE samplers, guidance, fast samplers, latent diffusion and DiT on exact 2D scores and shapes, and diffusion LMs on Dyck.
 
 .. grid:: 1 2 3 3

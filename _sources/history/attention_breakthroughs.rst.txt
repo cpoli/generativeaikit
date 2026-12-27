@@ -393,8 +393,8 @@ models with attention sinks", *ICLR* (2024),
 
 .. minigallery:: ../../examples/attention/streaming/plot_17_attention_sinks.py
 
-2024 -- Multi-head latent attention [check]
--------------------------------------------
+2024 -- Multi-head latent attention
+-----------------------------------
 
 DeepSeek-V2 caches one low-rank latent per token and rebuilds every head's keys and
 values from it. With :math:`d_c = 4 d_h` and a decoupled rotary key of width

@@ -80,33 +80,34 @@ Independent check against a brute-force loop.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-47
+.. GENERATED FROM PYTHON SOURCE LINES 43-48
 
 Training
 --------
 800 steps each; the encoder halves the resolution, so each 8x8 digit
-becomes a 4x4 grid of codes from a codebook of 16.
+becomes a 4x4 grid of codes from a codebook of 16. GAN training is noisy,
+so each setting is run with three seeds.
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-64
+.. GENERATED FROM PYTHON SOURCE LINES 48-65
 
 .. code-block:: Python
 
 
     data = datasets.digits(1024, 8, seed=0)
     X = data.images[:, None]
-    runs = {
-        w: adv.train_vqgan(X, steps=800, width=16, adversarial_weight=w, seed=0) for w in (0.0, 0.1)
-    }
-    blur = {}
-    for w, run in runs.items():
-        used = int((run.codebook_usage > 0).sum())
-        sharp = blur[w] = float(np.minimum(run.outputs, 1 - run.outputs).clip(0).mean())
-        print(f"GAN weight {w}: L1 {run.reconstruction[-50:].mean():.3f}, "
-              f"{used}/16 codes used, blur {sharp:.3f}")  # fmt: skip
-        assert run.reconstruction[-50:].mean() < 0.3 * run.reconstruction[:10].mean()
-        assert used >= 4
-        assert int(run.codebook_usage.sum()) == 16 * 4 * 4
-    assert blur[0.1] < blur[0.0]
+    runs, blur = {}, {0.0: [], 0.1: []}
+    for w in blur:
+        for seed in range(3):
+            run = adv.train_vqgan(X, steps=800, width=16, adversarial_weight=w, seed=seed)
+            runs.setdefault(w, run)
+            used = int((run.codebook_usage > 0).sum())
+            blur[w].append(float(np.minimum(run.outputs, 1 - run.outputs).clip(0).mean()))
+            print(f"GAN weight {w}, seed {seed}: L1 {run.reconstruction[-50:].mean():.3f}, "
+                  f"{used}/16 codes used, blur {blur[w][-1]:.3f}")  # fmt: skip
+            assert run.reconstruction[-50:].mean() < 0.3 * run.reconstruction[:10].mean()
+            assert used >= 4
+            assert int(run.codebook_usage.sum()) == 16 * 4 * 4
+    assert np.mean(blur[0.1]) < np.mean(blur[0.0])
 
 
 
@@ -116,19 +117,25 @@ becomes a 4x4 grid of codes from a codebook of 16.
 
  .. code-block:: none
 
-    GAN weight 0.0: L1 0.032, 16/16 codes used, blur 0.018
-    GAN weight 0.1: L1 0.026, 15/16 codes used, blur 0.010
+    GAN weight 0.0, seed 0: L1 0.032, 16/16 codes used, blur 0.018
+    GAN weight 0.0, seed 1: L1 0.032, 16/16 codes used, blur 0.016
+    GAN weight 0.0, seed 2: L1 0.036, 15/16 codes used, blur 0.020
+    GAN weight 0.1, seed 0: L1 0.042, 16/16 codes used, blur 0.020
+    GAN weight 0.1, seed 1: L1 0.028, 16/16 codes used, blur 0.015
+    GAN weight 0.1, seed 2: L1 0.032, 16/16 codes used, blur 0.012
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-68
+.. GENERATED FROM PYTHON SOURCE LINES 66-71
 
 The "blur" column is the mean distance of each output pixel from the
 nearer of 0 and 1; the digits are binary, so 0 is perfectly sharp. The
-adversarial term lowers both the blur and, here, the L1 error.
+adversarial term lowers the average blur, though not for every seed. It does
+not reliably change the L1 error, which the pixel loss already targets. The
+figure shows seed 0.
 
-.. GENERATED FROM PYTHON SOURCE LINES 68-83
+.. GENERATED FROM PYTHON SOURCE LINES 71-86
 
 .. code-block:: Python
 
@@ -151,7 +158,7 @@ adversarial term lowers both the blur and, here, the L1 error.
 
 
 .. image-sg:: /api/gallery/adversarial/images/images/sphx_glr_plot_18_vqgan_001.png
-   :alt: inputs, VQGAN reconstructions, 15/16 codes used
+   :alt: inputs, VQGAN reconstructions, 16/16 codes used
    :srcset: /api/gallery/adversarial/images/images/sphx_glr_plot_18_vqgan_001.png
    :class: sphx-glr-single-img
 
@@ -159,7 +166,7 @@ adversarial term lowers both the blur and, here, the L1 error.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 84-90
+.. GENERATED FROM PYTHON SOURCE LINES 87-93
 
 Exercise
 --------
@@ -171,7 +178,7 @@ A worked solution is in :doc:`/exercises/adversarial`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 17.187 seconds)
+   **Total running time of the script:** (0 minutes 46.039 seconds)
 
 
 .. _sphx_glr_download_api_gallery_adversarial_images_plot_18_vqgan.py:

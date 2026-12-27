@@ -156,7 +156,7 @@ Two runs, same batches
 
  .. code-block:: none
 
-    held-out loss at cycle ends, constant: [3.004 2.844 2.67 ]
+    held-out loss at cycle ends, constant: [3.004 2.844 2.669]
     held-out loss at cycle ends, SGDR:     [3.067 2.784 2.642]
 
 
@@ -175,7 +175,7 @@ A worked solution is in :doc:`/exercises/pretraining`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.426 seconds)
+   **Total running time of the script:** (0 minutes 9.416 seconds)
 
 
 .. _sphx_glr_download_api_gallery_pretraining_schedules_plot_02_sgdr.py:
