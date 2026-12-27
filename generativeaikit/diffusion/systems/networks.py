@@ -308,9 +308,9 @@ class TokenDenoiser(nn.Module):
         self.tok = nn.Embedding(vocab, d, rng=g, std=0.1)
         self.pos = nn.Embedding(length, d, rng=g, std=0.1)
         self.cond = _Conditioning(d, 0, g) if timed else None
-        self.blocks = [nn.TransformerBlock(d, heads, rng=g, mlp_ratio=2) for _ in range(layers)]
-        for block in self.blocks:
-            block.attn.causal = False
+        self.blocks = [
+            nn.TransformerBlock(d, heads, rng=g, mlp_ratio=2, causal=False) for _ in range(layers)
+        ]
         self.head = nn.Linear(d, out, rng=g)
 
     def forward(self, ids: IntArray, t: FloatArray | None = None) -> nn.Tensor:

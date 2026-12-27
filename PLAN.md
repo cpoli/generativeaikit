@@ -48,9 +48,9 @@ roughly 3 to 5 times slower than the M4.
 
 - **Phase 0, repository.** `git init`, create the GitHub repo, set up the PyPI
   trusted publisher (environment `pypi`), gh-pages and the Zenodo hook.
-  Status: GitHub part done (2026-12-06): public repo cpoli/generativeaikit, `pypi`
-  environment, gh-pages branch with Pages on. Still the user's step: the
-  PyPI pending trusted publisher and the Zenodo GitHub hook.
+  Status: done (2026-12-27): public repo cpoli/generativeaikit, `pypi`
+  environment, PyPI trusted publisher, gh-pages branch with Pages on, and the
+  Zenodo GitHub hook.
 - **Phase 1, scaffold.** Packaging, `_validation.py`, `constants.py`,
   `datasets/` (D5), nineteen empty subpackage skeletons, every shared
   registration file listing all nineteen domains, the docs skeleton (grids
@@ -68,12 +68,13 @@ roughly 3 to 5 times slower than the M4.
   `start_here.rst`, `quickstart.rst`, `notebooks/quickstart.ipynb`,
   cross-subpackage tutorials (for example "train, align, decode and probe one
   TinyGPT"), and the logo. Run `scripts/make_checkpoints.py` and time the
-  full docs build on CI. Status: not started.
+  full docs build on CI. Status: done (2026-12-27).
 - **Phase 4, release 0.1.0.** CHANGELOG section, CITATION.cff, tag, then the
   Zenodo version DOI in CITATION.cff and the README. If Phase 2 runs long,
   0.1.0 may ship the language domains only (all but `autoencoders`,
   `adversarial`, `flows`, `diffusion` and `multimodal`), with those following
-  in 0.2.0. Status: not started.
+  in 0.2.0. Status: prepared (2026-12-27) with all nineteen domains; the tag
+  waits for green CI.
 
 ## Parallel work plan
 
@@ -507,7 +508,6 @@ that cannot be simulated faithfully within the runtime budget (D6).
 
 ## Open questions
 
-- Whether 0.1.0 ships all nineteen domains or the language domains only (Phase 4).
 - World models: currently taught only through Othello-GPT (`interpretability`).
   A next-frame world model on a toy gridworld could be added to `multimodal`
   if a session finds it fits the runtime budget.
@@ -807,4 +807,13 @@ that cannot be simulated faithfully within the runtime budget (D6).
   warnings left are case-insensitivity backreference warnings for scaling, datasets and
   autoencoders.
 - 2026-12-27: D2 amended to allow static PyTorch and JAX bridge pages in the docs;
-  S22 added to `ROADMAP.md` (after S20, does not block S21; prompt not written yet).
+  S22 added to `ROADMAP.md` (after S20, does not block S21).
+- 2026-12-27 (S20 integration): the queued engine requests are in `neural`: `abs`,
+  `leaky_relu`, `softplus`, `BatchNorm`, `ConvTranspose2d`, `avg_pool`, `as_rng`,
+  `causal=False` blocks and batched `generate`. The domains use them in place of their local
+  copies. Double backward was declined. The gradients of softplus and leaky ReLU at exactly 0
+  changed (see CHANGELOG). The VQGAN example now averages three seeds. New pages: start here,
+  quickstart (with a notebook), glossary and tutorials.
+- 2026-12-27 (S22 framework bridge): six static pages in `docs/source/frameworks/`. Their 132
+  snippets pass with PyTorch 2.16 and JAX 0.12.2, and run in the non-blocking
+  `frameworks.yml` workflow.

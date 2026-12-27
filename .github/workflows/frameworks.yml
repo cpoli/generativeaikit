@@ -1,0 +1,36 @@
+name: Framework bridge
+
+# Runs the PyTorch and JAX snippets in docs/source/frameworks/ (PLAN.md, D2 and
+# S22). Nothing depends on this workflow: a failure means a page went stale
+# against a new framework release, not that the kit is broken.
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "docs/source/frameworks/**"
+      - "generativeaikit/neural/**"
+      - "generativeaikit/diffusion/**"
+      - ".github/workflows/frameworks.yml"
+  pull_request:
+    branches: [main]
+    paths: *paths
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snippets:
+    name: Run the PyTorch and JAX snippets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # The CPU-only build of PyTorch; the default Linux wheel bundles CUDA.
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install jax -e .
+      - run: python -m doctest docs/source/frameworks/*.rst

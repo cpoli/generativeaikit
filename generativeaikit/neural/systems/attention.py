@@ -179,7 +179,8 @@ class TransformerBlock(Module):
     """Pre-LN block: ``x + attn(ln1(x))``, then ``x + mlp(ln2(x))``.
 
     Normalizing inside the residual branch keeps the residual stream an identity path,
-    which lets deep stacks train without warmup tricks (Xiong et al. 2020).
+    which lets deep stacks train without warmup tricks (Xiong et al. 2020). With
+    ``causal=False`` every position attends to every other, as in an encoder.
 
     References
     ----------
@@ -202,12 +203,13 @@ class TransformerBlock(Module):
         rng: Rng = DEFAULT_SEED,
         mlp_ratio: int = 4,
         dropout: float = 0.0,
+        causal: bool = True,
     ) -> None:
         super().__init__()
         _validation.integer(mlp_ratio, "mlp_ratio", minimum=1)
         gen = as_rng(rng)
         self.ln1 = LayerNorm(d_model)
-        self.attn = CausalSelfAttention(d_model, n_heads, rng=gen)
+        self.attn = CausalSelfAttention(d_model, n_heads, rng=gen, causal=causal)
         self.ln2 = LayerNorm(d_model)
         self.mlp = MLP([d_model, mlp_ratio * d_model, d_model], activation="gelu", rng=gen)
         self.drop = Dropout(dropout, rng=gen)

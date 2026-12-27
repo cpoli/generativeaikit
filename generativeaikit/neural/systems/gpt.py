@@ -177,15 +177,21 @@ class TinyGPT(Module):
         rng: np.random.Generator | None = None,
         use_cache: bool = True,
     ) -> Array:
-        """Extend a 1-D ``prompt`` by ``steps`` sampled tokens; returns prompt and samples.
+        """Extend a ``prompt`` by ``steps`` sampled tokens; returns prompt and samples.
+
+        A 1-D prompt gives a 1-D result; a ``(B, T)`` batch of equal-length prompts gives
+        ``(B, T + steps)``, drawing one token per row from ``rng`` at each step.
 
         The model sees the last ``context`` tokens. With ``use_cache`` each step feeds
         one token through the :class:`~generativeaikit.neural.KVCache`; when the window is full the
         cache is rebuilt from the last ``context`` tokens, so both paths see the same
         window and agree. ``rng`` defaults to ``default_rng(DEFAULT_SEED)``.
         """
-        tokens = [int(t) for t in np.asarray(prompt).reshape(-1)]
-        if not tokens:
+        given = np.asarray(prompt)
+        if given.ndim > 2:
+            raise ValueError(f"prompt must be 1-D or (B, T), not {given.shape}")
+        tokens = (given if given.ndim == 2 else given.reshape(1, -1)).astype(np.int64)
+        if not tokens.size:
             raise ValueError("generate needs a non-empty prompt")
         _validation.integer(steps, "steps")
         gen = np.random.default_rng(DEFAULT_SEED) if rng is None else rng
@@ -194,14 +200,15 @@ class TinyGPT(Module):
         with no_grad():
             for _ in range(steps):
                 if not use_cache:
-                    logits = self(np.array([tokens[-ctx:]]))
+                    logits = self(tokens[:, -ctx:])
                 elif cache is None or cache[0].length == ctx:
                     cache = self.new_cache()
-                    logits = self(np.array([tokens[-ctx:]]), cache)
+                    logits = self(tokens[:, -ctx:], cache)
                 else:
-                    logits = self(np.array([tokens[-1:]]), cache)
-                tokens.append(sample_logits(logits.data[0, -1], temperature, gen))
-        return np.array(tokens)
+                    logits = self(tokens[:, -1:], cache)
+                drawn = [[sample_logits(row, temperature, gen)] for row in logits.data[:, -1]]
+                tokens = np.concatenate([tokens, drawn], axis=1)
+        return tokens if given.ndim == 2 else tokens[0]
 
 
 def _residual(name: str) -> bool:

@@ -17,6 +17,7 @@ from generativeaikit.neural.core.tensor import Array, Tensor
 from generativeaikit.neural.utils import threaded_slices
 
 __all__ = [
+    "avg_pool",
     "layer_norm",
     "linear",
     "rms_norm",
@@ -348,3 +349,32 @@ def upsample(x: Tensor, scale: int) -> Tensor:
         return (g.reshape(shape).sum(axis=summed),)
 
     return Tensor.from_op(out, (x,), vjp)
+
+
+def avg_pool(x: Tensor, size: int = 2) -> Tensor:
+    """Mean over non-overlapping ``size``-sided blocks of the spatial axes of ``(B, C, *spatial)``.
+
+    Raises
+    ------
+    ValueError
+        ``x`` has no spatial axis, ``size < 1``, or ``size`` does not divide every
+        spatial length.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from generativeaikit import neural as nn
+    >>> nn.avg_pool(nn.Tensor(np.arange(16.0).reshape(1, 1, 4, 4))).data
+    array([[[[ 2.5,  4.5],
+             [10.5, 12.5]]]])
+    """
+    if type(size) is not int or size < 1:
+        raise ValueError("size must be an integer >= 1")
+    if x.ndim < 3:
+        raise ValueError(f"avg_pool needs shape (B, C, *spatial), not {x.shape}")
+    if any(n % size for n in x.shape[2:]):
+        raise ValueError(f"size {size} must divide the spatial axes of {x.shape}")
+    shape: list[int] = list(x.shape[:2])
+    for n in x.shape[2:]:
+        shape += [n // size, size]
+    return x.reshape(*shape).mean(axis=tuple(3 + 2 * i for i in range(x.ndim - 2)))

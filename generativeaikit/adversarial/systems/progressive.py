@@ -28,6 +28,7 @@ from generativeaikit.adversarial.systems.losses import (
     leaky_relu,
 )
 from generativeaikit.constants import DEFAULT_SEED
+from generativeaikit.neural import avg_pool
 
 __all__ = [
     "ProgressiveDiscriminator",
@@ -39,20 +40,6 @@ __all__ = [
 ]
 
 Array = npt.NDArray[np.float64]
-
-
-def avg_pool(x: nn.Tensor) -> nn.Tensor:
-    """2x2 average pooling of ``(B, C, H, W)`` with even ``H`` and ``W``.
-
-    Examples
-    --------
-    >>> import numpy as np
-    >>> from generativeaikit import neural as nn
-    >>> avg_pool(nn.Tensor(np.arange(16.0).reshape(1, 1, 4, 4))).data[0, 0].tolist()
-    [[2.5, 4.5], [10.5, 12.5]]
-    """
-    b, c, h, w = x.shape
-    return nn.mean(x.reshape(b, c, h // 2, 2, w // 2, 2), axis=(3, 5))
 
 
 def fade_in(low: nn.Tensor, high: nn.Tensor, alpha: float) -> nn.Tensor:

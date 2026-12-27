@@ -2,9 +2,69 @@
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-27
+
+The first full release: nineteen subpackages, 334 gallery examples, and an exercise and
+history page for each subpackage. It needs only NumPy (matplotlib for the plots) and runs
+offline.
+
+### Subpackages
+
+- `neural`: tape-based autodiff, layers, optimizers, a seeded training loop and the reference
+  TinyGPT.
+- `ngrams`: Markov chains, smoothing and back-off, perplexity, and the count-based models before
+  neural ones.
+- `tokens`: byte-pair encoding, WordPiece, unigram and byte-level tokenizers, and word
+  embeddings.
+- `attention`: additive and dot-product attention, multi-head attention, positional encodings
+  and the transformer block.
+- `recurrent`: Hopfield memories, backpropagation through time, LSTMs, GRUs, linear attention
+  and state-space layers.
+- `autoencoders`: Boltzmann machines, linear and deep autoencoders, VAEs and discrete latent
+  codes.
+- `adversarial`: GANs on toy distributions, mode collapse, Wasserstein critics and conditional
+  generators.
+- `flows`: coupling and autoregressive flows, exact likelihoods, continuous flows and flow
+  matching.
+- `diffusion`: score matching, DDPM, DDIM and SDE samplers, guidance, latent diffusion and
+  diffusion language models.
+- `multimodal`: contrastive image-text pairs, captioning, vision transformers and text-to-image
+  generation on synthetic shapes.
+- `pretraining`: next-token and masked objectives, learning-rate schedules, μP and data
+  mixtures.
+- `scaling`: power laws in parameters, data and compute, compute-optimal allocation and double
+  descent.
+- `alignment`: reward models from preferences, RLHF, DPO and reinforcement learning from
+  verifiable rewards.
+- `decoding`: greedy and beam search, temperature, top-k and nucleus sampling, speculative
+  decoding and watermarks.
+- `efficiency`: pruning, quantization to ternary weights, distillation, mixtures of experts,
+  LoRA and FlashAttention.
+- `reasoning`: scratchpads and chain of thought, self-consistency, tree search and verifiers, on
+  synthetic arithmetic.
+- `tools`: sparse and dense retrieval, nearest-neighbour search, retrieval-augmented generation
+  and simulated agents.
+- `interpretability`: attribution, probes, induction heads, activation patching, superposition
+  and sparse autoencoders.
+- `evaluation`: perplexity and calibration, text metrics, generative-model metrics and ratings
+  from comparisons.
+
 ### Added
 
+- Docs: "Start here", quickstart, glossary, three cross-subpackage tutorials, and
+  "From NumPy to PyTorch and JAX", six static pages with the kit's code beside the
+  frameworks' (neither framework becomes a dependency).
+- `notebooks/quickstart.ipynb`, which runs in Colab.
+- `neural`: `BatchNorm`, `ConvTranspose2d`, `avg_pool`, `leaky_relu`, `softplus`, `abs` and
+  `as_rng`; `TransformerBlock` takes `dropout=` and `causal=`; `TinyGPT.generate` accepts a
+  `(B, T)` batch of prompts.
+- README: a bullet and an image for each subpackage.
 - earthsciencekit in the docs home's related toolkits.
+
+### Changed
+
+- The gradients of softplus and leaky ReLU at exactly 0 are now 0.5 and the negative
+  slope (they were 0), as in PyTorch.
 
 ### Removed
 

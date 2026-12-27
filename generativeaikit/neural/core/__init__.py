@@ -2,6 +2,7 @@
 
 from generativeaikit.neural.core.tensor import Tensor, is_grad_enabled, no_grad  # isort: skip
 from generativeaikit.neural.core.ops import (
+    abs,
     add,
     astype,
     concat,
@@ -11,6 +12,7 @@ from generativeaikit.neural.core.ops import (
     exp,
     gelu,
     getitem,
+    leaky_relu,
     log,
     log_softmax,
     logsumexp,
@@ -26,6 +28,7 @@ from generativeaikit.neural.core.ops import (
     sigmoid,
     silu,
     softmax,
+    softplus,
     stack,
     sub,
     sum,
@@ -35,6 +38,7 @@ from generativeaikit.neural.core.ops import (
 )
 
 __all__ = [
+    "abs",
     "add",
     "astype",
     "concat",
@@ -45,6 +49,7 @@ __all__ = [
     "gelu",
     "getitem",
     "is_grad_enabled",
+    "leaky_relu",
     "log",
     "log_softmax",
     "logsumexp",
@@ -61,6 +66,7 @@ __all__ = [
     "sigmoid",
     "silu",
     "softmax",
+    "softplus",
     "stack",
     "sub",
     "sum",

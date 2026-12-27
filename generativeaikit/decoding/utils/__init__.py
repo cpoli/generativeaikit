@@ -8,6 +8,7 @@ import numpy as np
 
 from generativeaikit import _validation, datasets, neural
 from generativeaikit.decoding.core.base import FloatArray, IntArray
+from generativeaikit.neural import as_rng
 
 __all__ = [
     "as_rng",
@@ -19,18 +20,6 @@ __all__ = [
     "train_char_gpt",
     "unembed",
 ]
-
-
-def as_rng(rng: int | np.random.Generator) -> np.random.Generator:
-    """Return ``rng`` if it is a ``Generator``, else ``default_rng(rng)``.
-
-    >>> int(as_rng(0).integers(10)) == int(as_rng(np.random.default_rng(0)).integers(10))
-    True
-    """
-    if isinstance(rng, np.random.Generator):
-        return rng
-    _validation.seed(rng)
-    return np.random.default_rng(rng)
 
 
 def log_softmax(logits: FloatArray) -> FloatArray:

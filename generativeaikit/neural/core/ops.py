@@ -24,6 +24,7 @@ from generativeaikit.neural.core.tensor import FLOAT_DTYPES, Array, Tensor
 from generativeaikit.neural.utils import threaded_slices
 
 __all__ = [
+    "abs",
     "add",
     "astype",
     "concat",
@@ -33,6 +34,7 @@ __all__ = [
     "exp",
     "gelu",
     "getitem",
+    "leaky_relu",
     "log",
     "log_softmax",
     "logsumexp",
@@ -48,6 +50,7 @@ __all__ = [
     "sigmoid",
     "silu",
     "softmax",
+    "softplus",
     "stack",
     "sub",
     "sum",
@@ -363,6 +366,49 @@ def relu(x: Tensor) -> Tensor:
     return Tensor.from_op(np.maximum(x.data, 0), (x,), lambda g: (g * (x.data > 0),))
 
 
+def leaky_relu(x: Tensor, slope: float = 0.2) -> Tensor:
+    """Elementwise ``x`` for ``x > 0`` and ``slope * x`` elsewhere (Maas et al. 2013).
+
+    The default slope is the DCGAN discriminator's (Radford et al. 2016).
+
+    Examples
+    --------
+    >>> from generativeaikit import neural as nn
+    >>> nn.leaky_relu(nn.Tensor([-1.0, 2.0])).data
+    array([-0.2,  2. ])
+    """
+    d = np.where(x.data > 0, 1.0, slope).astype(x.data.dtype)
+    return Tensor.from_op(x.data * d, (x,), lambda g: (g * d,))
+
+
+def abs(x: Tensor) -> Tensor:
+    """Elementwise ``|x|``; the gradient at 0 is taken to be 0.
+
+    Examples
+    --------
+    >>> from generativeaikit import neural as nn
+    >>> nn.abs(nn.Tensor([-2.0, 3.0])).data
+    array([2., 3.])
+    """
+    return Tensor.from_op(np.abs(x.data), (x,), lambda g: (g * np.sign(x.data),))
+
+
+def softplus(x: Tensor) -> Tensor:
+    """Elementwise ``log(1 + exp(x))``, computed without overflow; its derivative is the sigmoid.
+
+    ``-log sigmoid(t) = softplus(-t)`` and ``-log(1 - sigmoid(t)) = softplus(t)``, so
+    binary cross-entropies on logits are softplus terms (Dugas et al. 2001).
+
+    Examples
+    --------
+    >>> from generativeaikit import neural as nn
+    >>> nn.softplus(nn.Tensor([-800.0, 0.0, 800.0])).data.round(4)
+    array([0.000e+00, 6.931e-01, 8.000e+02])
+    """
+    out = np.logaddexp(0, x.data)
+    return Tensor.from_op(out, (x,), lambda g: (g * np.exp(x.data - out),))
+
+
 _GELU_C = float(np.sqrt(2 / np.pi))
 _GELU_K = 0.044715
 
@@ -575,7 +621,7 @@ def cross_entropy(logits: Tensor, targets: Array, ignore_index: int | None = Non
     >>> import numpy as np
     >>> from generativeaikit import neural as nn
     >>> loss = nn.cross_entropy(nn.Tensor(np.zeros((2, 4))), np.array([1, 3]))
-    >>> bool(abs(loss.item() - np.log(4)) < 1e-12)
+    >>> bool(np.abs(loss.item() - np.log(4)) < 1e-12)
     True
     """
     _validation.array(targets, "targets", shape=logits.shape[:-1], kind="iu")

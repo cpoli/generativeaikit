@@ -19,6 +19,7 @@ from generativeaikit.adversarial.core.base import SpectralNorm
 from generativeaikit.adversarial.systems.losses import leaky_relu
 from generativeaikit.adversarial.systems.progressive import minibatch_stddev
 from generativeaikit.constants import DEFAULT_SEED
+from generativeaikit.neural import BatchNorm
 
 __all__ = [
     "gradient_penalty",
@@ -305,51 +306,6 @@ def mlp_generator(
     """
     sizes = [latent_dim] + [hidden] * depth + [data_dim]
     return nn.MLP(sizes, activation="relu", rng=rng)
-
-
-class BatchNorm(nn.Module):
-    """Batch normalization over every axis but the channel axis 1 (Ioffe and Szegedy 2015).
-
-    Training mode normalizes with the batch statistics and updates running averages;
-    evaluation mode uses the running averages. The engine has no batch norm, and the
-    DCGAN recipe depends on it.
-
-    Examples
-    --------
-    >>> import numpy as np
-    >>> from generativeaikit import neural as nn
-    >>> bn = BatchNorm(2)
-    >>> y = bn(nn.Tensor(np.random.default_rng(0).normal(3, 2, size=(64, 2, 4, 4))))
-    >>> bool(np.allclose(y.data.mean(axis=(0, 2, 3)), 0))
-    True
-    """
-
-    def __init__(self, channels: int, momentum: float = 0.1, eps: float = 1e-5) -> None:
-        super().__init__()
-        _validation.integer(channels, "channels", minimum=1)
-        self.gain = nn.Tensor(np.ones(channels), requires_grad=True)
-        self.bias = nn.Tensor(np.zeros(channels), requires_grad=True)
-        self.running_mean = np.zeros(channels)
-        self.running_var = np.ones(channels)
-        self.momentum = momentum
-        self.eps = eps
-
-    def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """Normalize ``x`` of shape ``(B, C, ...)``."""
-        axes = (0, *range(2, x.ndim))
-        shape = (1, -1) + (1,) * (x.ndim - 2)
-        if self.training:
-            mu = nn.mean(x, axis=axes, keepdims=True)
-            centred = x - mu
-            var = nn.mean(centred * centred, axis=axes, keepdims=True)
-            m = self.momentum
-            self.running_mean = (1 - m) * self.running_mean + m * mu.data.reshape(-1)
-            self.running_var = (1 - m) * self.running_var + m * var.data.reshape(-1)
-        else:
-            centred = x - nn.Tensor(self.running_mean.reshape(shape))
-            var = nn.Tensor(self.running_var.reshape(shape))
-        y = centred / (var + self.eps) ** 0.5
-        return y * self.gain.reshape(shape) + self.bias.reshape(shape)
 
 
 class ConvGenerator(nn.Module):

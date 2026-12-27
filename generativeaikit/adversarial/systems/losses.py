@@ -8,6 +8,7 @@ scalar :class:`~generativeaikit.neural.Tensor` that the player concerned *minimi
 from __future__ import annotations
 
 from generativeaikit import neural as nn
+from generativeaikit.neural import leaky_relu, softplus
 
 __all__ = [
     "LOSSES",
@@ -22,48 +23,8 @@ LOSSES = ("minimax", "nonsaturating", "wasserstein", "hinge")
 """tuple of str: The adversarial losses that :func:`discriminator_loss` knows."""
 
 
-def abs_(x: nn.Tensor) -> nn.Tensor:
-    """``|x|`` as ``relu(x) + relu(-x)``, so the engine can differentiate it.
-
-    Examples
-    --------
-    >>> from generativeaikit import neural as nn
-    >>> abs_(nn.Tensor([-2.0, 3.0])).data.tolist()
-    [2.0, 3.0]
-    """
-    return nn.relu(x) + nn.relu(-x)
-
-
-def softplus(x: nn.Tensor) -> nn.Tensor:
-    """The stable ``log(1 + exp(x)) = relu(x) + log(1 + exp(-|x|))``.
-
-    ``-log sigmoid(t) = softplus(-t)`` and ``-log(1 - sigmoid(t)) = softplus(t)``, so the
-    cross-entropy losses of a GAN are softplus terms on the logits.
-
-    Examples
-    --------
-    >>> import numpy as np
-    >>> from generativeaikit import neural as nn
-    >>> bool(np.isclose(softplus(nn.Tensor([0.0])).item(), np.log(2)))
-    True
-    >>> softplus(nn.Tensor([800.0])).item()
-    800.0
-    """
-    return nn.relu(x) + nn.log(1.0 + nn.exp(-abs_(x)))
-
-
-def leaky_relu(x: nn.Tensor, slope: float = 0.2) -> nn.Tensor:
-    """``max(x, slope x)`` for ``0 <= slope < 1``, as ``relu(x) - slope relu(-x)``.
-
-    The DCGAN discriminator activation (Radford et al. 2016; Maas et al. 2013).
-
-    Examples
-    --------
-    >>> from generativeaikit import neural as nn
-    >>> leaky_relu(nn.Tensor([-1.0, 2.0])).data.tolist()
-    [-0.2, 2.0]
-    """
-    return nn.relu(x) - slope * nn.relu(-x)
+abs_ = nn.abs
+"""The engine's :func:`generativeaikit.neural.abs`, under its older name here."""
 
 
 def _check(loss: str) -> None:

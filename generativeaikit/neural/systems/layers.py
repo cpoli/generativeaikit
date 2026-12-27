@@ -21,8 +21,10 @@ from generativeaikit.neural.systems.module import Module
 from generativeaikit.neural.utils import as_rng
 
 __all__ = [
+    "BatchNorm",
     "Conv1d",
     "Conv2d",
+    "ConvTranspose2d",
     "Dropout",
     "Embedding",
     "GRUCell",
@@ -176,6 +178,64 @@ class RMSNorm(Module):
         return F.rms_norm(x, self.gain, self.eps)
 
 
+class BatchNorm(Module):
+    """Batch normalization over every axis but the channel axis 1 (Ioffe & Szegedy 2015).
+
+    Training mode normalizes with the batch mean and biased variance and moves the
+    running averages by ``running = (1 - momentum) running + momentum batch``; evaluation
+    mode uses the running averages.
+
+    Attributes
+    ----------
+    running_mean : numpy.ndarray
+        The running mean of each channel. The running averages are not parameters, so
+        ``state_dict`` does not save them.
+    running_var : numpy.ndarray
+        The running variance of each channel.
+
+    References
+    ----------
+    S. Ioffe and C. Szegedy, "Batch normalization: accelerating deep network training by
+    reducing internal covariate shift", *ICML*, 2015.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from generativeaikit import neural as nn
+    >>> bn = nn.BatchNorm(2)
+    >>> y = bn(nn.Tensor(np.random.default_rng(0).normal(3, 2, size=(64, 2, 4, 4))))
+    >>> bool(np.allclose(y.data.mean(axis=(0, 2, 3)), 0))
+    True
+    """
+
+    def __init__(self, channels: int, momentum: float = 0.1, eps: float = 1e-5) -> None:
+        super().__init__()
+        _validation.integer(channels, "channels", minimum=1)
+        self.gain = _param(np.ones(channels))
+        self.bias = _param(np.zeros(channels))
+        self.running_mean = np.zeros(channels)
+        self.running_var = np.ones(channels)
+        self.momentum = momentum
+        self.eps = eps
+
+    def forward(self, x: Tensor) -> Tensor:
+        """Normalize ``x`` of shape ``(B, C, ...)``."""
+        axes = (0, *range(2, x.ndim))
+        shape = (1, -1) + (1,) * (x.ndim - 2)
+        if self.training:
+            mu = x.mean(axis=axes, keepdims=True)
+            centred = x - mu
+            var = (centred * centred).mean(axis=axes, keepdims=True)
+            m = self.momentum
+            self.running_mean = (1 - m) * self.running_mean + m * mu.data.reshape(-1)
+            self.running_var = (1 - m) * self.running_var + m * var.data.reshape(-1)
+        else:
+            centred = x - self.running_mean.reshape(shape)
+            var = Tensor(self.running_var.reshape(shape))
+        y = centred / (var + self.eps) ** 0.5
+        return y * self.gain.reshape(*shape) + self.bias.reshape(*shape)
+
+
 def _im2col(x: Tensor, kh: int, kw: int, stride: tuple[int, int], pad: tuple[int, int]) -> Tensor:
     """Patches of ``x (B, C, H, W)`` as rows ``(B, OH, OW, C * kh * kw)``.
 
@@ -191,14 +251,29 @@ def _im2col(x: Tensor, kh: int, kw: int, stride: tuple[int, int], pad: tuple[int
     cols = windows.transpose(0, 2, 3, 1, 4, 5).reshape(B, OH, OW, C * kh * kw)
 
     def vjp(g: Array) -> tuple[Array]:
-        g6 = g.reshape(B, OH, OW, C, kh, kw).transpose(0, 3, 1, 2, 4, 5)
-        dxp = np.zeros(xp.shape, dtype=g.dtype)
-        for i in range(kh):
-            for j in range(kw):
-                dxp[:, :, i : i + sh * OH : sh, j : j + sw * OW : sw] += g6[..., i, j]
-        return (dxp[:, :, ph : ph + H, pw : pw + W],)
+        return (_fold(g, (B, C, H, W), kh, kw, stride, pad),)
 
     return Tensor.from_op(cols, (x,), vjp)
+
+
+def _fold(
+    cols: Array,
+    shape: tuple[int, int, int, int],
+    kh: int,
+    kw: int,
+    stride: tuple[int, int],
+    pad: tuple[int, int],
+) -> Array:
+    """The adjoint of :func:`_im2col`: add patches back into an array of ``shape``."""
+    B, C, H, W = shape
+    (sh, sw), (ph, pw) = stride, pad
+    OH, OW = cols.shape[1:3]
+    patches = cols.reshape(B, OH, OW, C, kh, kw).transpose(0, 3, 1, 2, 4, 5)
+    out = np.zeros((B, C, H + 2 * ph, W + 2 * pw), dtype=cols.dtype)
+    for i in range(kh):
+        for j in range(kw):
+            out[:, :, i : i + sh * OH : sh, j : j + sw * OW : sw] += patches[..., i, j]
+    return out[:, :, ph : ph + H, pw : pw + W]
 
 
 def _conv2d(
@@ -257,6 +332,70 @@ class Conv2d(Module):
         """Convolve ``x`` of shape ``(B, C_in, H, W)``."""
         s, p = self.stride, self.padding
         return _conv2d(x, self.weight, self.bias, (s, s), (p, p))
+
+
+class ConvTranspose2d(Module):
+    """Transposed convolution: the adjoint of :class:`Conv2d`, which upsamples by ``stride``.
+
+    Input ``(B, C_in, H, W)``, weight ``(C_in, C_out, k, k)``, output
+    ``(B, C_out, (H - 1) s - 2p + k, (W - 1) s - 2p + k)``. Each input entry adds a scaled
+    copy of the kernel to the output; a kernel size that the stride does not divide
+    overlaps unevenly and leaves checkerboard artefacts (Odena, Dumoulin & Olah 2016),
+    which :class:`Upsample` followed by :class:`Conv2d` avoids.
+
+    References
+    ----------
+    M. D. Zeiler, D. Krishnan, G. W. Taylor and R. Fergus, "Deconvolutional networks",
+    *CVPR*, 2010; V. Dumoulin and F. Visin, "A guide to convolution arithmetic for deep
+    learning", arXiv:1603.07285, 2016, ch. 4.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from generativeaikit import neural as nn
+    >>> up = nn.ConvTranspose2d(3, 8, 4, stride=2, padding=1, rng=0)
+    >>> up(nn.Tensor(np.zeros((2, 3, 5, 5)))).shape
+    (2, 8, 10, 10)
+    """
+
+    def __init__(
+        self,
+        in_channels: int,
+        out_channels: int,
+        kernel_size: int,
+        stride: int = 1,
+        padding: int = 0,
+        bias: bool = True,
+        rng: Rng = DEFAULT_SEED,
+    ) -> None:
+        super().__init__()
+        _validation.integer(in_channels, "in_channels", minimum=1)
+        _validation.integer(out_channels, "out_channels", minimum=1)
+        _validation.integer(kernel_size, "kernel_size", minimum=1)
+        _validation.integer(stride, "stride", minimum=1)
+        _validation.integer(padding, "padding")
+        self.stride, self.padding = stride, padding
+        shape = (in_channels, out_channels, kernel_size, kernel_size)
+        self.weight = _param(xavier_uniform(shape, as_rng(rng)))
+        self.bias = _param(np.zeros(out_channels)) if bias else None
+
+    def forward(self, x: Tensor) -> Tensor:
+        """Upsample ``x`` of shape ``(B, C_in, H, W)``."""
+        C, O, k, _ = self.weight.shape
+        if x.ndim != 4 or x.shape[1] != C:
+            raise ValueError(f"expected input (B, {C}, H, W), not {x.shape}")
+        s, p = self.stride, self.padding
+        H, W = ((n - 1) * s - 2 * p + k for n in x.shape[2:])
+        if H < 1 or W < 1:
+            raise ValueError(f"padding {p} leaves no output for input {x.shape}")
+        cols = F.linear(x.transpose(0, 2, 3, 1), self.weight.reshape(C, O * k * k))
+        folded = _fold(cols.data, (x.shape[0], O, H, W), k, k, (s, s), (p, p))
+
+        def vjp(g: Array) -> tuple[Array]:
+            return (_im2col(Tensor(g), k, k, (s, s), (p, p)).data,)
+
+        out = Tensor.from_op(folded, (cols,), vjp)
+        return out if self.bias is None else out + self.bias.reshape(1, O, 1, 1)
 
 
 class Conv1d(Module):

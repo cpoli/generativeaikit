@@ -87,9 +87,9 @@ class TinyTransformer(nn.Module):
         _validation.integer(self.out, "out", minimum=1)
         self.tok = nn.Embedding(vocab, d_model, rng=rng)
         self.pos = nn.Embedding(context, d_model, rng=rng)
-        self.blocks = [nn.TransformerBlock(d_model, n_heads, rng=rng) for _ in range(n_layers)]
-        for block in self.blocks:
-            block.attn.causal = causal
+        self.blocks = [
+            nn.TransformerBlock(d_model, n_heads, rng=rng, causal=causal) for _ in range(n_layers)
+        ]
         self.ln_f = nn.LayerNorm(d_model)
         self.heads = [
             nn.Linear(d_model, self.out, bias=False, rng=rng, init=_small) for _ in range(n_future)

@@ -93,9 +93,9 @@ class ViT(nn.Module):
         self.embed = nn.Linear(patch * patch * channels, d_model, rng=rng)
         self.cls = nn.Tensor(nn.init_normal((1, 1, d_model), rng), requires_grad=True)
         self.pos = nn.Embedding(self.n_patches + 1, d_model, rng=rng) if positions else None
-        self.blocks = [nn.TransformerBlock(d_model, n_heads, rng=rng) for _ in range(n_layers)]
-        for block in self.blocks:
-            block.attn.causal = False
+        self.blocks = [
+            nn.TransformerBlock(d_model, n_heads, rng=rng, causal=False) for _ in range(n_layers)
+        ]
         self.ln = nn.LayerNorm(d_model)
         self.head = nn.Linear(d_model, n_classes, rng=rng)
 

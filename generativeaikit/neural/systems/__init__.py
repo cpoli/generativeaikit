@@ -7,6 +7,7 @@ from generativeaikit.neural.systems.attention import (
     sinusoidal_positions,
 )
 from generativeaikit.neural.systems.functional import (
+    avg_pool,
     layer_norm,
     linear,
     rms_norm,
@@ -25,8 +26,10 @@ from generativeaikit.neural.systems.init import (
 )
 from generativeaikit.neural.systems.layers import (
     MLP,
+    BatchNorm,
     Conv1d,
     Conv2d,
+    ConvTranspose2d,
     Dropout,
     Embedding,
     GRUCell,
@@ -44,11 +47,14 @@ from generativeaikit.neural.systems.train import train
 __all__ = [
     "Adam",
     "AdamW",
+    "avg_pool",
+    "BatchNorm",
     "CausalSelfAttention",
     "clip_grad_norm",
     "constant",
     "Conv1d",
     "Conv2d",
+    "ConvTranspose2d",
     "cosine",
     "Dropout",
     "Embedding",

@@ -485,3 +485,21 @@ def test_astype_casts_values_and_gradients():
     assert nn.astype(x, np.float64) is x
     with pytest.raises(TypeError, match="dtype"):
         x.astype(np.int32)
+
+
+# --- abs, leaky_relu, softplus ----------------------------------------------------------
+
+
+def test_abs_leaky_relu_and_softplus_match_numpy_and_gradcheck():
+    x = nn.Tensor(np.array([-800.0, -1.3, -0.2, 0.4, 2.0, 800.0]), requires_grad=True)
+    with np.errstate(**STRICT):
+        assert np.array_equal(nn.abs(x).data, np.abs(x.data))
+        assert np.allclose(nn.leaky_relu(x, 0.1).data, np.maximum(x.data, 0.1 * x.data))
+        assert np.allclose(nn.softplus(x).data, np.logaddexp(0, x.data))
+    small = nn.Tensor(x.data[1:-1].copy(), requires_grad=True)
+    for fn in (nn.abs, nn.leaky_relu, nn.softplus):
+        check(fn, small)
+        assert fn(nn.Tensor(np.ones(2, dtype=np.float32))).data.dtype == np.float32
+    zero = nn.Tensor(np.zeros(1), requires_grad=True)
+    nn.softplus(zero).backward(np.ones(1))
+    assert abs(zero.grad[0] - 0.5) < 1e-10

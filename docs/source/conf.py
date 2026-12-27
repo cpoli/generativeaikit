@@ -49,19 +49,16 @@ napoleon_google_docstring = False
 napoleon_numpy_docstring = True
 napoleon_use_ivar = True
 napoleon_preprocess_types = True
-# Domain sessions add their own result types here, one line each, sorted.
+# An attribute without a type in its docstring stays untyped: napoleon would paste the raw
+# annotation, such as tuple[str, ...], which does not resolve as a link.
+napoleon_attr_annotations = False
 napoleon_type_aliases = {
-    "iterable": "collections.abc.Iterable",
-    "sequence": "collections.abc.Sequence",
-    "mapping": "collections.abc.Mapping",
-    "callable": "collections.abc.Callable",
-    "collection": "collections.abc.Collection",
-    "Mapping": "collections.abc.Mapping",
-    "hashable": "collections.abc.Hashable",
-    "ndarray": "numpy.ndarray",
     "array_like": ":term:`numpy:array_like`",
-    "UnigramTokenizer": "generativeaikit.tokens.systems.unigram.UnigramTokenizer",
-    "BPETokenizer": "generativeaikit.tokens.systems.bpe.BPETokenizer",
+    "callable": "collections.abc.Callable",
+    "iterable": "collections.abc.Iterable",
+    "mapping": "collections.abc.Mapping",
+    "ndarray": "numpy.ndarray",
+    "sequence": "collections.abc.Sequence",
 }
 
 autodoc_default_options = {
@@ -82,43 +79,29 @@ intersphinx_mapping = {
 nitpicky = True
 # sphinx_gallery_conf holds a function-free dict, but keep the cache warning quiet.
 suppress_warnings = ["config.cache"]
-# Every type in the docstrings resolves through napoleon_type_aliases above or
-# intersphinx, so nothing is ignored. A type alias documented as a module
-# attribute rather than a class would go here as ("py:class", "<full.path>").
+# Types that no inventory documents as a class, so a link to them cannot resolve.
 nitpick_ignore: list[tuple[str, str]] = [
-    # neural (S01c): NumPy typing aliases and scalar types that autodoc expands from
-    # annotations, which numpy's inventory documents as attributes, not classes; the
-    # engine's Rng alias; the private base of no_grad; refs with no inventory entry.
-    ("py:class", "Array"),
-    ("py:class", "Rng"),
-    ("py:class", "k"),
-    ("py:class", "generativeaikit.neural.core.tensor._GradMode"),
+    # NumPy's typing aliases and scalar types, as autodoc expands them from annotations.
     ("py:class", "numpy._typing._array_like.ArrayLike"),
     ("py:class", "numpy._typing._array_like.NDArray"),
     ("py:class", "numpy._typing._dtype_like.DTypeLike"),
-    ("py:class", "numpy.complex128"),  # adversarial: GameTrajectory.eigenvalues
+    ("py:class", "numpy.complex128"),
     ("py:class", "numpy.float64"),
     ("py:class", "numpy.int64"),
-    ("py:data", "generativeaikit.constants.DEFAULT_DTYPE"),
+    ("py:class", "numpy.int8"),
     ("py:func", "numpy.add.at"),
-    (
-        "py:class",
-        "generativeaikit.multimodal.systems.captioning._Captioner",
-    ),  # multimodal: private base
-    ("py:class", "generativeaikit.multimodal.utils.lm.M"),  # multimodal: freeze TypeVar
-    ("py:class", "generativeaikit.efficiency.utils.lm.M"),  # efficiency: copy_model TypeVar
-    ("py:class", "Parametrization"),  # pretraining: mup Literal alias
-    (
-        "py:class",
-        "generativeaikit.datasets.text.CharTokenizer",
-    ),  # pretraining: not in the datasets API
-    ("py:class", "FloatArray"),  # interpretability: core.base array alias
-    ("py:class", "generativeaikit.datasets.recall.RecallTask"),  # tools: not in the datasets API
-    ("py:class", "generativeaikit.flows.systems.coupling._Coupling"),  # flows: private base
-    (
-        "py:class",
-        "generativeaikit.flows.systems.autoregressive._Autoregressive",
-    ),  # flows: private base
+    # The kit's own type aliases and constants.
+    ("py:class", "Parametrization"),
+    ("py:class", "Rng"),
+    ("py:data", "generativeaikit.constants.DEFAULT_DTYPE"),
+    # Private base classes, shown by "Bases:".
+    ("py:class", "generativeaikit.flows.systems.autoregressive._Autoregressive"),
+    ("py:class", "generativeaikit.flows.systems.coupling._Coupling"),
+    ("py:class", "generativeaikit.multimodal.systems.captioning._Captioner"),
+    ("py:class", "generativeaikit.neural.core.tensor._GradMode"),
+    # Type variables.
+    ("py:class", "generativeaikit.efficiency.utils.lm.M"),
+    ("py:class", "generativeaikit.multimodal.utils.lm.M"),
 ]
 
 source_suffix = {
@@ -138,7 +121,7 @@ SUBPACKAGES = [
         "title": "Neural networks",
         "summary": "Tape-based autodiff, layers, optimizers, a seeded training loop and a "
         "reference TinyGPT: the engine every other domain trains with.",
-        "hero": "",
+        "hero": "_static/images/readme_neural.png",
     },
     {
         "name": "ngrams",
@@ -146,7 +129,7 @@ SUBPACKAGES = [
         "title": "N-gram language models",
         "summary": "Markov chains of letters and words, smoothing and back-off, perplexity, "
         "and the count-based models that came before neural ones.",
-        "hero": "",
+        "hero": "_static/images/readme_ngrams.png",
     },
     {
         "name": "tokens",
@@ -154,7 +137,7 @@ SUBPACKAGES = [
         "title": "Tokenization",
         "summary": "Characters, words, byte-pair encoding, WordPiece and unigram tokenizers, "
         "and word embeddings learned from co-occurrence.",
-        "hero": "",
+        "hero": "_static/images/readme_tokens.png",
     },
     {
         "name": "attention",
@@ -162,7 +145,7 @@ SUBPACKAGES = [
         "title": "Attention and transformers",
         "summary": "Additive and dot-product attention, multi-head self-attention, positional "
         "encodings and the transformer block, built up piece by piece.",
-        "hero": "",
+        "hero": "_static/images/readme_attention.png",
     },
     {
         "name": "recurrent",
@@ -170,7 +153,7 @@ SUBPACKAGES = [
         "title": "Recurrent networks",
         "summary": "Elman networks, backpropagation through time, vanishing gradients, LSTMs, "
         "GRUs, sequence-to-sequence models and state-space layers.",
-        "hero": "",
+        "hero": "_static/images/readme_recurrent.png",
     },
     {
         "name": "autoencoders",
@@ -178,7 +161,7 @@ SUBPACKAGES = [
         "title": "Autoencoders",
         "summary": "Linear and deep autoencoders, variational autoencoders and the "
         "reparameterization trick, and discrete latent codes.",
-        "hero": "",
+        "hero": "_static/images/readme_autoencoders.png",
     },
     {
         "name": "adversarial",
@@ -186,7 +169,7 @@ SUBPACKAGES = [
         "title": "Adversarial networks",
         "summary": "Generative adversarial networks on toy distributions, mode collapse, "
         "Wasserstein critics and conditional generators.",
-        "hero": "",
+        "hero": "_static/images/readme_adversarial.png",
     },
     {
         "name": "flows",
@@ -194,7 +177,7 @@ SUBPACKAGES = [
         "title": "Normalizing flows",
         "summary": "Change of variables, coupling and autoregressive flows, exact likelihoods, "
         "and continuous flows trained by flow matching.",
-        "hero": "",
+        "hero": "_static/images/readme_flows.png",
     },
     {
         "name": "diffusion",
@@ -202,7 +185,7 @@ SUBPACKAGES = [
         "title": "Diffusion models",
         "summary": "Score matching, DDPM, DDIM and SDE samplers, guidance, fast samplers, "
         "latent diffusion and DiT on exact 2D scores and shapes, and diffusion LMs on Dyck.",
-        "hero": "",
+        "hero": "_static/images/readme_diffusion.png",
     },
     {
         "name": "multimodal",
@@ -210,7 +193,7 @@ SUBPACKAGES = [
         "title": "Multimodal models",
         "summary": "Contrastive image-text pairs, captioning, vision transformers on patches, "
         "and text-conditioned generation of synthetic shapes.",
-        "hero": "",
+        "hero": "_static/images/readme_multimodal.png",
     },
     {
         "name": "pretraining",
@@ -218,7 +201,7 @@ SUBPACKAGES = [
         "title": "Pretraining",
         "summary": "Next-token and masked objectives, learning-rate schedules, data mixtures "
         "and the training curves of tiny language models.",
-        "hero": "",
+        "hero": "_static/images/readme_pretraining.png",
     },
     {
         "name": "scaling",
@@ -226,7 +209,7 @@ SUBPACKAGES = [
         "title": "Scaling laws",
         "summary": "Power laws in parameters, data and compute, compute-optimal allocation, "
         "and the curves fitted from sweeps of tiny models.",
-        "hero": "",
+        "hero": "_static/images/readme_scaling.png",
     },
     {
         "name": "alignment",
@@ -234,7 +217,7 @@ SUBPACKAGES = [
         "title": "Alignment",
         "summary": "Supervised fine-tuning, reward models from preferences, RLHF with policy "
         "gradients, direct preference optimization, and RL from verifiable rewards.",
-        "hero": "",
+        "hero": "_static/images/readme_alignment.png",
     },
     {
         "name": "decoding",
@@ -242,7 +225,7 @@ SUBPACKAGES = [
         "title": "Decoding",
         "summary": "Greedy and beam search, temperature, top-k and nucleus sampling, and "
         "constrained generation from a trained model.",
-        "hero": "",
+        "hero": "_static/images/readme_decoding.png",
     },
     {
         "name": "efficiency",
@@ -250,7 +233,7 @@ SUBPACKAGES = [
         "title": "Efficiency",
         "summary": "Pruning, quantization from int8 to ternary, distillation, mixtures of "
         "experts, LoRA, FlashAttention and KV-cache serving, measured on a tiny GPT.",
-        "hero": "",
+        "hero": "_static/images/readme_efficiency.png",
     },
     {
         "name": "reasoning",
@@ -258,7 +241,7 @@ SUBPACKAGES = [
         "title": "Reasoning",
         "summary": "Scratchpads and chain of thought, self-consistency, search over "
         "intermediate steps and verifiers, on synthetic arithmetic and puzzles.",
-        "hero": "",
+        "hero": "_static/images/readme_reasoning.png",
     },
     {
         "name": "tools",
@@ -266,7 +249,7 @@ SUBPACKAGES = [
         "title": "Tool use and agents",
         "summary": "Retrieval, simulated calculators, key-value stores and toy databases, and "
         "agent loops acting in a gridworld, all offline.",
-        "hero": "",
+        "hero": "_static/images/readme_tools.png",
     },
     {
         "name": "interpretability",
@@ -274,7 +257,7 @@ SUBPACKAGES = [
         "title": "Interpretability",
         "summary": "Probes, attention patterns, induction heads, activation patching, "
         "superposition and sparse dictionaries in tiny transformers.",
-        "hero": "",
+        "hero": "_static/images/readme_interpretability.png",
     },
     {
         "name": "evaluation",
@@ -282,7 +265,7 @@ SUBPACKAGES = [
         "title": "Evaluation",
         "summary": "Perplexity and calibration, benchmark construction, contamination, "
         "model-graded scoring and the statistics of comparing models.",
-        "hero": "",
+        "hero": "_static/images/readme_evaluation.png",
     },
 ]
 
@@ -319,6 +302,16 @@ sphinx_gallery_conf = {
     # Lets ".. minigallery::" (used throughout docs/source/history/) resolve.
     "backreferences_dir": "gen_modules/backreferences",
     "doc_module": ("generativeaikit",),
+    # Backreference files are named after the object, so names differing only in
+    # case collide on case-insensitive file systems (macOS): datasets.SHAPES vs
+    # datasets.shapes, and sphinx-gallery's guess that a method such as
+    # flows.Scaling.log_det may also live at generativeaikit.Scaling.log_det vs the
+    # generativeaikit.scaling module. The package root exports no classes, so its
+    # CamelCase names are never real.
+    "exclude_implicit_doc": {
+        r"^generativeaikit\.datasets\.SHAPES$",
+        r"^generativeaikit\.[A-Z]\w*[a-z]\w*(\.|$)",
+    },
     # Run the examples in one worker process per core; GENERATIVEAIKIT_GALLERY_JOBS=1
     # runs them one at a time in the Sphinx process instead.
     "parallel": int(os.environ.get("GENERATIVEAIKIT_GALLERY_JOBS", os.cpu_count() or 1)),
@@ -429,7 +422,12 @@ def _generate_subpackage_docs(app):
     for s in SUBPACKAGES:
         name = s["name"]
         title = f"generativeaikit.{name}: {s['title']}"
-        hero = f".. image:: /{s['hero']}\n   :align: center\n\n" if s["hero"] else ""
+        hero = (
+            f".. image:: /{s['hero']}\n   :alt: Gallery figures for {s['title'].lower()}\n"
+            "   :align: center\n\n"
+            if s["hero"]
+            else ""
+        )
         cards = _grid(
             [
                 _card(

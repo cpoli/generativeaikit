@@ -7,6 +7,7 @@ import re
 import numpy as np
 
 from generativeaikit import _validation, datasets, neural
+from generativeaikit.neural import as_rng
 from generativeaikit.tools.core.base import Corpus, FloatArray, IntArray
 
 __all__ = [
@@ -22,18 +23,6 @@ __all__ = [
 
 _WORD = re.compile(r"[a-z]+(?:['’][a-z]+)?")
 _SPEAKER = re.compile(r"^[A-Z][A-Z ’'\-]*\.$")
-
-
-def as_rng(rng: int | np.random.Generator) -> np.random.Generator:
-    """Return ``rng`` if it is a ``Generator``, else ``default_rng(rng)``.
-
-    >>> int(as_rng(0).integers(10)) == int(as_rng(np.random.default_rng(0)).integers(10))
-    True
-    """
-    if isinstance(rng, np.random.Generator):
-        return rng
-    _validation.seed(rng)
-    return np.random.default_rng(rng)
 
 
 def tokenize(text: str) -> tuple[str, ...]:

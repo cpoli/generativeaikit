@@ -77,21 +77,21 @@ Unit tests: at most 25k parameters, under 1 s each. Gallery examples: at most ab
 
 ## Engine API (frozen)
 
-Frozen after S01b (D4). Wave-2 sessions never edit `generativeaikit/neural`; they request changes as a PLAN.md progress note, and S20 applies them. float64 by default; `rng` accepts a seed or a `Generator`.
+Frozen after S01b (D4); S20 applied the requests queued by the domain sessions, all backward compatible. Request further changes as a PLAN.md progress note. float64 by default; `rng` accepts a seed or a `Generator` (`as_rng(rng)` normalizes it). No double backward: gradients are hand-derived arrays, not tape nodes.
 
 - `Tensor(data, requires_grad=False, dtype=None)`: `.data`, `.grad`, `.backward(grad=None)` (iterative tape), `.item()`, `.shape`, `.ndim`, operators `+ - * / @ ** []`, `.sum/.mean/.reshape/.transpose`
 - `no_grad()` context manager, `is_grad_enabled()`
 - `gradcheck(fn, inputs, eps=1e-6, atol=1e-5, rtol=1e-4, seed) -> GradcheckResult(passed, max_abs_error, max_rel_error, analytic, numeric)`: central differences in float64
-- Elementwise: `add sub mul div pow neg exp log tanh sigmoid relu gelu silu where(cond, a, b) masked_fill(x, mask, value) astype`
+- Elementwise: `add sub mul div pow neg exp log tanh sigmoid relu leaky_relu(x, slope=0.2) gelu silu softplus abs where(cond, a, b) masked_fill(x, mask, value) astype`
 - Reductions and shape: `sum mean max logsumexp(x, axis, keepdims)`, `reshape transpose getitem concat stack`, `matmul`
 - `softmax/log_softmax(x, axis=-1)`, `cross_entropy(logits, targets, ignore_index=None)` (mean over unignored), `dropout(x, p, rng)`
-- Fused: `linear(x, W, b)`, `layer_norm(x, gain, bias, eps)`, `rms_norm(x, gain, eps)`, `scaled_dot_product_attention(q, k, v, mask)` (mask `True` = hidden), `upsample(x, scale)` (nearest)
+- Fused: `linear(x, W, b)`, `layer_norm(x, gain, bias, eps)`, `rms_norm(x, gain, eps)`, `scaled_dot_product_attention(q, k, v, mask)` (mask `True` = hidden), `upsample(x, scale)` (nearest), `avg_pool(x, size=2)` over the spatial axes
 - `Module`: `forward`, `__call__`, `parameters()`, `named_parameters()`, `num_parameters()`, `zero_grad()`, `train()`/`eval()` (`.training`), `state_dict()`, `load_state_dict(d)`
 - Layers: `Linear(in, out, bias, rng, init)`, `Embedding(n, dim, rng, std)`, `LayerNorm(dim)`, `RMSNorm(dim)`, `Dropout(p, rng)`, `MLP(sizes, activation, rng)`
-- `Conv1d/Conv2d(in_ch, out_ch, kernel_size, stride, padding, bias, rng)` (im2col), `Upsample(scale)`
+- `Conv1d/Conv2d(in_ch, out_ch, kernel_size, stride, padding, bias, rng)` (im2col), `ConvTranspose2d(in_ch, out_ch, kernel_size, stride, padding, bias, rng)`, `Upsample(scale)`, `BatchNorm(channels, momentum=0.1, eps=1e-5)` (running statistics are not in `state_dict`)
 - `LSTMCell(in, hidden, rng)(x, state=None) -> (h, c)`; `GRUCell(in, hidden, rng)(x, h=None) -> h`
 - `CausalSelfAttention(d_model, n_heads, rng, bias, causal=True)(x, mask=None, kv_cache=None)`; `KVCache()` (`.k`, `.v`, `.length`)
-- `TransformerBlock(d_model, n_heads, rng, mlp_ratio=4, dropout=0.0)`: pre-LN; `sinusoidal_positions(n, dim)`
+- `TransformerBlock(d_model, n_heads, rng, mlp_ratio=4, dropout=0.0, causal=True)`: pre-LN, `causal=False` for an encoder block; `sinusoidal_positions(n, dim)`
 - Init: `fans(shape)`, `init_normal(shape, rng, std=0.02)`, `xavier_uniform/xavier_normal(shape, rng, gain)`, `he_normal/he_uniform(shape, rng)`
 - Optimizers: `SGD(params, lr, momentum, weight_decay)`, `Adam(params, lr, betas, eps, weight_decay)` (L2), `AdamW` (decoupled, 0.01); `.step()`, `.zero_grad()`, `.lr`
 - `clip_grad_norm(params, max_norm) -> float` (norm before clipping)
@@ -99,7 +99,7 @@ Frozen after S01b (D4). Wave-2 sessions never edit `generativeaikit/neural`; the
 - `train(model, batches, loss_fn, optimizer, steps, seed, log_every=100, schedule=None, clip=None) -> TrainResult(losses, lrs, grad_norms, log_steps, log_losses, seconds)`: `batches` is `rng -> batch` or an iterable; `loss_fn(model, batch) -> Tensor`; `.seconds_per_step`
 - `GPTConfig(vocab, d_model, n_layers, n_heads, context)`; `TINY_25K` (25,472 non-embedding parameters), `SMALL_100K` (100,096); vocab 84 is the Shakespeare `CharTokenizer`
 - `TinyGPT(vocab, d_model, n_layers, n_heads, context, seed, positions="learned"|"sinusoidal", tie_weights=True)`: `.from_config(cfg, seed)`, `(ids, kv_cache=None) -> logits`, `.loss(ids, targets)`, `.new_cache()`, `.non_embedding_parameters()`
-- `TinyGPT.generate(prompt, steps, temperature=1.0, rng=None, use_cache=True) -> ids`: the cached path equals a full recompute (tested); `sample_logits(logits, temperature, rng)` (0 = argmax)
+- `TinyGPT.generate(prompt, steps, temperature=1.0, rng=None, use_cache=True) -> ids`: a `(T,)` prompt or a `(B, T)` batch of equal-length prompts; the cached path equals a full recompute (tested); `sample_logits(logits, temperature, rng)` (0 = argmax)
 - Speed: `scripts/bench_engine.py` asserts the D6 budget of 15 ms per `SMALL_100K` training step
 
 ## Datasets API

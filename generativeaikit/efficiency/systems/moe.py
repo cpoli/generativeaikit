@@ -228,7 +228,7 @@ class MoELayer(nn.Module):
         logits = self.router(xf)
         if self.noise_router is not None and self.training:
             z = self.noise_router(xf)
-            softplus = nn.log(nn.exp(z) + 1.0)
+            softplus = nn.softplus(z)
             logits = logits + nn.Tensor(self._rng.normal(size=(N, E))) * softplus
         probs = nn.softmax(logits)
         top = np.argsort(-logits.data, axis=1, kind="stable")[:, : self.k]

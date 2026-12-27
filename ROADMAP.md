@@ -48,7 +48,7 @@ breakthroughs. Tick a box when its session finishes.
 
 ## Wave 4 (needs everything)
 
-- [ ] S20-integration
+- [x] S20-integration
 
 ## Wave 5 (needs S20 and Phase 0: git, GitHub, PyPI, Zenodo)
 
@@ -56,8 +56,8 @@ breakthroughs. Tick a box when its session finishes.
 
 ## Wave 6 (needs S20; does not block S21)
 
-- [ ] S22-framework-bridge: a "From NumPy to PyTorch and JAX" docs section, the
-  kit's version beside its framework equivalent. Prompt not written yet.
+- [x] S22-framework-bridge: a "From NumPy to PyTorch and JAX" docs section, the
+  kit's version beside its framework equivalent.
   - Pages: autodiff (PyTorch and JAX), training loop and Adam (PyTorch and JAX),
     causal self-attention (PyTorch), a tiny GPT block (PyTorch), a diffusion
     training step (PyTorch), per-example gradients with `vmap` (JAX).

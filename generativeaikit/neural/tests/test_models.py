@@ -191,3 +191,26 @@ def test_sample_logits():
         nn.sample_logits(logits, -1.0, rng)
     with pytest.raises(ValueError):
         nn.sample_logits(logits, float("inf"), rng)
+
+
+def test_block_causal_flag():
+    x = nn.Tensor(np.random.default_rng(0).standard_normal((1, 4, 8)))
+    causal = nn.TransformerBlock(8, 2, rng=0)
+    encoder = nn.TransformerBlock(8, 2, rng=0, causal=False)
+    changed = nn.Tensor(x.data.copy())
+    changed.data[0, -1, 0] += 1.0
+    assert np.allclose(causal(x).data[0, 0], causal(changed).data[0, 0])
+    assert not np.allclose(encoder(x).data[0, 0], encoder(changed).data[0, 0])
+
+
+def test_generate_batch():
+    model = nn.TinyGPT(vocab=7, d_model=8, n_layers=1, n_heads=2, context=5, seed=0)
+    prompts = np.array([[1, 2], [3, 4], [5, 6]])
+    greedy = model.generate(prompts, steps=6, temperature=0.0)
+    assert greedy.shape == (3, 8)
+    for row, prompt in zip(greedy, prompts, strict=True):
+        assert np.array_equal(row, model.generate(prompt, steps=6, temperature=0.0))
+    one = model.generate(prompts[:1], steps=6, rng=np.random.default_rng(1))
+    assert np.array_equal(one[0], model.generate(prompts[0], 6, rng=np.random.default_rng(1)))
+    with pytest.raises(ValueError, match="1-D"):
+        model.generate(prompts[None], steps=1)

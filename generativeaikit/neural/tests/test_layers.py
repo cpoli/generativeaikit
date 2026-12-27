@@ -434,3 +434,53 @@ def test_mlp_errors():
         nn.MLP([3])
     with pytest.raises(ValueError, match="activation"):
         nn.MLP([3, 2], activation="swish")
+
+
+# Average pooling, transposed convolution, batch normalization ------------------------
+
+
+def test_avg_pool():
+    x = leaf((2, 3, 4, 6), 0)
+    blocks = x.data.reshape(2, 3, 2, 2, 3, 2)
+    assert np.allclose(nn.avg_pool(x).data, blocks.mean(axis=(3, 5)))
+    assert nn.avg_pool(leaf((1, 2, 6), 0), 3).shape == (1, 2, 2)
+    check(nn.avg_pool, x)
+    with pytest.raises(ValueError, match="size must be"):
+        nn.avg_pool(x, 0)
+    with pytest.raises(ValueError, match="spatial"):
+        nn.avg_pool(leaf((2, 3), 0))
+    with pytest.raises(ValueError, match="divide"):
+        nn.avg_pool(x, 4)
+
+
+@pytest.mark.parametrize("stride, padding", [(1, 0), (2, 1), (3, 0)])
+def test_conv_transpose_is_the_adjoint_of_conv(stride, padding):
+    up = nn.ConvTranspose2d(2, 3, 4, stride, padding, bias=False, rng=0)
+    down = nn.Conv2d(3, 2, 4, stride, padding, bias=False, rng=0)
+    down.weight.data[...] = up.weight.data
+    y = leaf((2, 2, 3, 4), 1)
+    out = up(y)
+    assert out.shape[2:] == tuple((n - 1) * stride - 2 * padding + 4 for n in (3, 4))
+    x = leaf(out.shape, 2)
+    # <conv(x), y> = <x, conv_transpose(y)>
+    assert abs((down(x).data * y.data).sum() - (x.data * out.data).sum()) < 1e-10
+
+
+def test_conv_transpose_gradcheck_and_errors():
+    check_module(nn.ConvTranspose2d(2, 2, 3, stride=2, padding=1, rng=0), leaf((1, 2, 2, 3), 0))
+    with pytest.raises(ValueError, match="expected input"):
+        nn.ConvTranspose2d(2, 1, 3)(leaf((1, 3, 2, 2), 0))
+    with pytest.raises(ValueError, match="no output"):
+        nn.ConvTranspose2d(1, 1, 1, padding=1)(leaf((1, 1, 2, 2), 0))
+
+
+def test_batch_norm_modes_and_gradcheck():
+    x = leaf((4, 2, 3), 0)
+    bn = nn.BatchNorm(2, momentum=1.0)
+    y = bn(x).data
+    assert np.allclose(y.mean(axis=(0, 2)), 0) and np.allclose(y.var(axis=(0, 2)), 1, atol=1e-4)
+    assert np.allclose(bn.running_mean, x.data.mean(axis=(0, 2)))
+    assert np.allclose(bn.running_var, x.data.var(axis=(0, 2)))
+    assert np.allclose(bn.eval()(x).data, y)
+    assert sorted(bn.state_dict()) == ["bias", "gain"]
+    check_module(nn.BatchNorm(2), x)

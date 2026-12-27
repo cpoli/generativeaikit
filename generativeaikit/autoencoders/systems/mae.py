@@ -154,16 +154,17 @@ class MAE(nn.Module):
         self.image_size, self.patch = image_size, patch
         self.count = (image_size // patch) ** 2
         self.embed = nn.Linear(patch * patch, d_model, rng=gen)
-        self.blocks = [nn.TransformerBlock(d_model, n_heads, rng=gen) for _ in range(n_layers)]
+        self.blocks = [
+            nn.TransformerBlock(d_model, n_heads, rng=gen, causal=False) for _ in range(n_layers)
+        ]
         self.norm = nn.LayerNorm(d_model)
         self.to_decoder = nn.Linear(d_model, decoder_dim, rng=gen)
         self.mask_token = nn.Tensor(gen.normal(0.0, 0.02, decoder_dim), requires_grad=True)
         self.decoder_blocks = [
-            nn.TransformerBlock(decoder_dim, n_heads, rng=gen) for _ in range(decoder_layers)
+            nn.TransformerBlock(decoder_dim, n_heads, rng=gen, causal=False)
+            for _ in range(decoder_layers)
         ]
         self.head = nn.Linear(decoder_dim, patch * patch, rng=gen)
-        for block in [*self.blocks, *self.decoder_blocks]:
-            block.attn.causal = False
         self._enc_pos = nn.sinusoidal_positions(self.count, d_model)
         self._dec_pos = nn.sinusoidal_positions(self.count, decoder_dim)
 

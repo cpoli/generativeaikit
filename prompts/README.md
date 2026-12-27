@@ -18,6 +18,7 @@ their context, so each one starts small and stays focused.
 | 3 | `S10-multimodal` | S03, S06, S07, S09 |
 | 4 | `S20-integration` | everything |
 | 5 | `S21-release` | S20, plus Phase 0 (git, GitHub, PyPI, Zenodo; your step) |
+| 6 | `S22-framework-bridge` | S20; does not block S21 |
 
 Every domain prompt is a short brief that points to `_domain.md`, which holds the
 rules all domain sessions share. Edit `_domain.md` once to change every domain session.
