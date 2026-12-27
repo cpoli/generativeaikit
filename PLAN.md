@@ -73,8 +73,7 @@ roughly 3 to 5 times slower than the M4.
   Zenodo version DOI in CITATION.cff and the README. If Phase 2 runs long,
   0.1.0 may ship the language domains only (all but `autoencoders`,
   `adversarial`, `flows`, `diffusion` and `multimodal`), with those following
-  in 0.2.0. Status: prepared (2026-12-27) with all nineteen domains; the tag
-  waits for green CI.
+  in 0.2.0. Status: done (2026-12-27) with all nineteen domains.
 
 ## Parallel work plan
 
@@ -817,3 +816,9 @@ that cannot be simulated faithfully within the runtime budget (D6).
 - 2026-12-27 (S22 framework bridge): six static pages in `docs/source/frameworks/`. Their 132
   snippets pass with PyTorch 2.16 and JAX 0.12.2, and run in the non-blocking
   `frameworks.yml` workflow.
+- 2026-12-27 (S21 release): 0.1.0 is on PyPI, GitHub and Zenodo (10.5281/zenodo.25680189), tagged on
+  `f2a3802`. All nine checkpoint sets regenerate, 4.26 MB in total. Every gallery example
+  runs in 20 s or less; the slowest are glu_variants and objectives_at_equal_compute.
+  The `SMALL_100K` step takes a median of 19.9 ms on the development Mac, down from about
+  26 ms, so `scripts/bench_engine.py` still misses the 15 ms budget (D6). The hand-written
+  baseline takes 13 ms.

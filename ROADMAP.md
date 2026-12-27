@@ -52,7 +52,7 @@ breakthroughs. Tick a box when its session finishes.
 
 ## Wave 5 (needs S20 and Phase 0: git, GitHub, PyPI, Zenodo)
 
-- [ ] S21-release
+- [x] S21-release
 
 ## Wave 6 (needs S20; does not block S21)
 

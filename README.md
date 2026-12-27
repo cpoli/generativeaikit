@@ -6,6 +6,7 @@
 
 | | |
 |:--|:-:|
+| Package | [![PyPI version](https://badgen.net/pypi/v/generativeaikit)](https://pypi.org/project/generativeaikit/) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25680189.svg)](https://doi.org/10.5281/zenodo.25680189) |
 | Quality | [![License](https://img.shields.io/github/license/cpoli/generativeaikit)](https://github.com/cpoli/generativeaikit/blob/main/LICENSE) [![CI](https://github.com/cpoli/generativeaikit/actions/workflows/ci.yml/badge.svg)](https://github.com/cpoli/generativeaikit/actions/workflows/ci.yml) [![Coverage](https://badgen.net/badge/coverage/100%25/green)](#development) |
 | Documentation | [![Docs](https://badgen.net/badge/docs/cpoli.github.io%2Fgenerativeaikit/blue)](https://cpoli.github.io/generativeaikit/) |
 | Code style | [![Ruff](https://badgen.net/badge/code%20style/ruff/purple)](https://github.com/astral-sh/ruff) |
@@ -144,6 +145,13 @@ Each name links to its history page; each figure is drawn by gallery examples.
 - [`evaluation`](https://cpoli.github.io/generativeaikit/history/evaluation_breakthroughs.html): perplexity and calibration, text metrics, generative-model metrics and ratings from comparisons
 
   ![A reliability diagram before temperature scaling, Elo ratings over many games, and precision-recall curves for distributions](https://raw.githubusercontent.com/cpoli/generativeaikit/main/docs/source/_static/images/readme_evaluation.png)
+
+## Citation
+
+If you use generativeaikit in your research or teaching, please cite it; see
+[CITATION.cff](CITATION.cff). Each release is archived on Zenodo with its own
+DOI; version 0.1.0 is
+[10.5281/zenodo.25680189](https://doi.org/10.5281/zenodo.25680189).
 
 ## Development
 
