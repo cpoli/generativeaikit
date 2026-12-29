@@ -26,6 +26,9 @@ pre-commit install
 ruff check . && ruff format --check .        # line length 100
 mypy                                         # strict, blocking in CI
 pytest -q -n auto --dist worksteal --cov=generativeaikit --cov-branch  # must stay at 100% statements and branches
+# only the tests affected by your changes since the record was written (what CI runs on a
+# push; add the same two options to the doctest command, with another record)
+MPLBACKEND=Agg python -m pytest -p docs.affected_tests --affected=.affected/unit.json -q -n auto --dist worksteal
 pytest generativeaikit/ngrams/tests
 pytest -n auto --dist worksteal --doctest-modules generativeaikit --ignore-glob="*/tests/*"
 
@@ -37,7 +40,7 @@ python scripts/make_checkpoints.py <domain>  # regenerate generativeaikit/_check
 python -m build && twine check dist/*
 ```
 
-CI: `ci.yml` runs lint, tests on Python 3.10-3.15 on Linux and macOS, mypy, the build and a wheel smoke test outside the source tree; `docs.yml` builds the HTML from the last passing build's cache; `release.yml` runs on a `vX.Y.Z` tag matching `__version__`, CITATION.cff and a CHANGELOG section.
+CI: `ci.yml` runs lint, tests on Python 3.10-3.15, mypy, the build and a wheel smoke test outside the source tree; `docs.yml` builds the HTML from the last passing build's cache; `release.yml` runs on a `vX.Y.Z` tag matching `__version__`, CITATION.cff and a CHANGELOG section. A push or PR runs only the affected tests (`docs/affected_tests.py`), on Linux; the full suite, with coverage and on macOS too, runs nightly and before a release.
 
 ## Architecture
 
