@@ -43,7 +43,8 @@ def nearest_codes(z: npt.ArrayLike, codebook: npt.ArrayLike) -> npt.NDArray[np.i
     _validation.array(zz, "z", ndim=2)
     _validation.array(cb, "codebook", ndim=2, shape=(None, zz.shape[1]))
     d2 = (zz * zz).sum(1)[:, None] - 2 * zz @ cb.T + (cb * cb).sum(1)[None, :]
-    return np.argmin(d2, axis=1).astype(np.int64)
+    out: npt.NDArray[np.int64] = np.argmin(d2, axis=1).astype(np.int64)
+    return out
 
 
 def vector_quantize(

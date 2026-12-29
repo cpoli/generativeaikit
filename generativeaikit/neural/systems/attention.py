@@ -37,7 +37,8 @@ def sinusoidal_positions(n: int, dim: int) -> Array:
     pos = np.arange(n)[:, None]
     i = np.arange(dim)[None, :]
     angle = pos / 10000.0 ** ((i - i % 2) / dim)
-    return np.where(i % 2 == 0, np.sin(angle), np.cos(angle))
+    out: Array = np.where(i % 2 == 0, np.sin(angle), np.cos(angle))
+    return out
 
 
 class KVCache:

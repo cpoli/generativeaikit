@@ -108,4 +108,5 @@ def grid_segments(size: int = 8, patch: int = 4, channels: int = 3) -> IntArray:
         raise ValueError(f"patch {patch} does not divide size {size}")
     rows = np.arange(size) // patch
     labels = rows[:, None] * (size // patch) + rows[None, :]
-    return np.repeat(labels[:, :, None], channels, axis=2).reshape(-1).astype(np.int64)
+    out: IntArray = np.repeat(labels[:, :, None], channels, axis=2).reshape(-1).astype(np.int64)
+    return out

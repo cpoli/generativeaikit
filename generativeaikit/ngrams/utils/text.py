@@ -55,7 +55,8 @@ def encode_letters(text: str) -> IntArray:
     ids = np.where(codes == ord(" "), 0, codes.astype(np.int64) - ord("a") + 1)
     if ((ids < 0) | (ids > 26)).any():
         raise ValueError("text must contain only 'a'-'z' and spaces; call letters() first")
-    return ids
+    out: IntArray = ids
+    return out
 
 
 def words(text: str) -> list[str]:

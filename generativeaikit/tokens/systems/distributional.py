@@ -114,7 +114,8 @@ def ppmi(X: FloatArray, alpha: float = 0.75) -> FloatArray:
     pc = cpow / cpow.sum()
     with np.errstate(divide="ignore", invalid="ignore"):
         pmi = np.log((X / total) / np.outer(pw, pc))
-    return np.where(np.isfinite(pmi) & (pmi > 0), pmi, 0.0)
+    out: FloatArray = np.where(np.isfinite(pmi) & (pmi > 0), pmi, 0.0)
+    return out
 
 
 def ppmi_embeddings(tokens: Sequence[str], vocab: Vocab, window: int = 2) -> Embeddings:

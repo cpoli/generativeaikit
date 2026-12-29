@@ -113,6 +113,7 @@ def cfg_eps(eps_cond: EpsFn, eps_uncond: EpsFn, w: float) -> EpsFn:
     """
 
     def eps(x: FloatArray, t: int) -> FloatArray:
-        return (1 + w) * eps_cond(x, t) - w * eps_uncond(x, t)
+        out: FloatArray = (1 + w) * eps_cond(x, t) - w * eps_uncond(x, t)
+        return out
 
     return eps

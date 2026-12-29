@@ -66,7 +66,8 @@ def softmax_attention(
     logits -= logits.max(axis=1, keepdims=True)
     w = np.exp(logits)
     w /= w.sum(axis=1, keepdims=True)
-    return w @ V
+    out: FloatArray = w @ V
+    return out
 
 
 def linear_attention_recurrent(

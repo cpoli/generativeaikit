@@ -79,7 +79,8 @@ def extract(proj: RandomProjection, x: FloatArray) -> FloatArray:
     v.array(x, "x", ndim=2, kind="f")
     if x.shape[1] != proj.W.shape[0]:
         raise ValueError("x has the wrong number of columns for this projection")
-    return np.tanh(x @ proj.W + proj.b)
+    out: FloatArray = np.tanh(x @ proj.W + proj.b)
+    return out
 
 
 def class_posteriors(x: FloatArray, means: FloatArray, scale: float) -> FloatArray:

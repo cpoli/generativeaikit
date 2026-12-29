@@ -72,7 +72,8 @@ def _compare(
     diff = (s != patterns) & (np.arange(L) < lengths[:, None])
     first = diff.argmax(axis=1)
     rows = np.arange(len(starts))
-    return np.where(diff.any(axis=1), np.sign(s[rows, first] - patterns[rows, first]), 0)
+    out: IntArray = np.where(diff.any(axis=1), np.sign(s[rows, first] - patterns[rows, first]), 0)
+    return out
 
 
 def suffix_range(

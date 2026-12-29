@@ -273,7 +273,8 @@ def _checker_log_density(cells: int, x: FloatArray) -> FloatArray:
     inside = (np.abs(x) <= h).all(1)
     idx = np.clip(np.floor((x + h) * cells / (2 * h)), 0, cells - 1).astype(np.int64)
     black = (idx.sum(1) % 2 == 0) & inside
-    return np.where(black, -np.log(2 * h * h), -np.inf)
+    out: FloatArray = np.where(black, -np.log(2 * h * h), -np.inf)
+    return out
 
 
 def checkerboard(n: int, cells: int = 4, seed: int = 0) -> Points2D:

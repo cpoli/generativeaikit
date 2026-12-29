@@ -62,7 +62,8 @@ def decode_ngrams(keys: IntArray, n: int, vocab_size: int) -> IntArray:
     [[1, 2], [0, 3]]
     """
     powers = vocab_size ** np.arange(n - 1, -1, -1, dtype=np.int64)
-    return (np.asarray(keys, dtype=np.int64)[:, None] // powers) % vocab_size
+    out: IntArray = (np.asarray(keys, dtype=np.int64)[:, None] // powers) % vocab_size
+    return out
 
 
 def _context_totals(table: NGramTable, vocab_size: int) -> tuple[IntArray, IntArray, IntArray]:

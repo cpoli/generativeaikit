@@ -181,7 +181,8 @@ class Embeddings:
     def unit(self) -> FloatArray:
         """Rows scaled to unit length (zero rows stay zero)."""
         norms = np.linalg.norm(self.vectors, axis=1, keepdims=True)
-        return self.vectors / np.where(norms == 0, 1.0, norms)
+        out: FloatArray = self.vectors / np.where(norms == 0, 1.0, norms)
+        return out
 
     def similarity(self, a: str, b: str) -> float:
         """Cosine similarity of two words."""

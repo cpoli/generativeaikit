@@ -83,7 +83,7 @@ def distillation_loss(
     z = a[:, None] * x + s[:, None] * rng.standard_normal(x.shape)
     h = 0.5 / steps
     z2 = np.empty_like(z)
-    for k in np.unique(i):
+    for k in np.unique(i).tolist():
         tk, rows = k / steps, i == k
         z1 = ddim_step(teacher(z[rows], tk), z[rows], tk, tk - h)
         z2[rows] = ddim_step(teacher(z1, tk - h), z1, tk - h, tk - 2 * h)

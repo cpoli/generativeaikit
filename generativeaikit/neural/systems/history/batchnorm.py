@@ -119,4 +119,5 @@ class BatchNorm1d(Module):
             self.running_var = (1 - m) * self.running_var + m * var
             return y
         scale = 1.0 / np.sqrt(self.running_var + self.eps)
-        return (x - self.running_mean) * scale * self.gain + self.bias
+        out: Tensor = (x - self.running_mean) * scale * self.gain + self.bias
+        return out

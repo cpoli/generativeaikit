@@ -65,7 +65,8 @@ def first_position_rate(study: JudgeStudy) -> float:
 
 def debiased_preference(study: JudgeStudy) -> FloatArray:
     """Average over both orders: 1 (A), 0 (B) or 0.5 (inconsistent, a tie)."""
-    return (study.a_first.astype(np.float64) + study.b_first) / 2
+    out: FloatArray = (study.a_first.astype(np.float64) + study.b_first) / 2
+    return out
 
 
 def judge_design(study: JudgeStudy) -> tuple[FloatArray, BoolArray]:

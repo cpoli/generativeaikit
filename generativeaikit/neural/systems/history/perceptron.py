@@ -103,7 +103,8 @@ def perceptron_predict(result: PerceptronResult, X: np.ndarray) -> Array:
     array([ 1., -1.])
     """
     _validation.array(X, "X", shape=(None, len(result.weights)))
-    return np.where(X @ result.weights + result.bias > 0, 1.0, -1.0)
+    out: Array = np.where(X @ result.weights + result.bias > 0, 1.0, -1.0)
+    return out
 
 
 def novikoff_bound(X: np.ndarray, y: np.ndarray, weights: np.ndarray, bias: float) -> float:
@@ -139,7 +140,7 @@ def novikoff_bound(X: np.ndarray, y: np.ndarray, weights: np.ndarray, bias: floa
     gamma = float((y * (Xa @ v)).min() / np.linalg.norm(v))
     if gamma <= 0:
         raise ValueError("the hyperplane does not separate the data")
-    R = float(np.linalg.norm(Xa, axis=1).max())
+    R = float(np.max(np.linalg.norm(Xa, axis=1)))
     return (R / gamma) ** 2
 
 

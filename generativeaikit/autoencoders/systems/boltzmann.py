@@ -130,7 +130,8 @@ def boltzmann_energy(machine: BoltzmannMachine, states: FloatArray) -> FloatArra
     """
     _validation.array(states, "states", shape=(None, machine.n_units), kind="f")
     out: FloatArray = -0.5 * np.einsum("ni,ij,nj->n", states, machine.weights, states)
-    return out - states @ machine.bias
+    result: FloatArray = out - states @ machine.bias
+    return result
 
 
 def _check_size(machine: BoltzmannMachine) -> None:

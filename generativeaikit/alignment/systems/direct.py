@@ -173,7 +173,8 @@ def kto_loss(
     sign = np.where(good, 1.0, -1.0)
     lam = np.where(good, lambda_d, lambda_u)
     v = nn.sigmoid((r - z0) * (beta * sign)) * lam
-    return (nn.Tensor(lam) - v).mean()
+    out: nn.Tensor = (nn.Tensor(lam) - v).mean()
+    return out
 
 
 def implicit_reward(

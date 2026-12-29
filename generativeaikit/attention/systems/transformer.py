@@ -409,7 +409,8 @@ def loss_by_position(
     z = z - z.max(-1, keepdims=True)
     logp = z - np.log(np.exp(z).sum(-1, keepdims=True))
     scored = y >= 0
-    nll = -np.take_along_axis(logp, np.maximum(y, 0)[..., None], -1)[..., 0]
+    index = np.asarray(np.maximum(y, 0)[..., None], dtype=np.int64)
+    nll = -np.take_along_axis(logp, index, -1)[..., 0]
     hit = (z.argmax(-1) == y).astype(float)
     count = scored.sum(0)
     with np.errstate(invalid="ignore"):

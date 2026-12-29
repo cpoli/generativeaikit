@@ -153,7 +153,7 @@ def train_glove(
     x = X[i, j]
     weight = glove_weight(x, x_max, alpha)
     V = X.shape[0]
-    params = [rng.uniform(-0.5 / dim, 0.5 / dim, (V, dim)) for _ in range(2)]
+    params: list[FloatArray] = [rng.uniform(-0.5 / dim, 0.5 / dim, (V, dim)) for _ in range(2)]
     params += [np.zeros(V), np.zeros(V)]
     sq = [np.ones_like(p) for p in params]
     losses = []

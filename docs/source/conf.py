@@ -84,6 +84,7 @@ nitpick_ignore: list[tuple[str, str]] = [
     # NumPy's typing aliases and scalar types, as autodoc expands them from annotations.
     ("py:class", "numpy._typing._array_like.ArrayLike"),
     ("py:class", "numpy._typing._array_like.NDArray"),
+    ("py:class", "numpy._typing._array.NDArray"),  # NumPy 2.6 and later
     ("py:class", "numpy._typing._dtype_like.DTypeLike"),
     ("py:class", "numpy.complex128"),
     ("py:class", "numpy.float64"),

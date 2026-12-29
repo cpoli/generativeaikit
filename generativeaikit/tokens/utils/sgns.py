@@ -29,7 +29,8 @@ def log_sigmoid(x: FloatArray) -> FloatArray:
     >>> bool(abs(log_sigmoid(np.array([0.0]))[0] - np.log(0.5)) < 1e-12)
     True
     """
-    return -np.logaddexp(0.0, -x)
+    out: FloatArray = -np.logaddexp(0.0, -x)
+    return out
 
 
 def negative_sampling(h: FloatArray, out: FloatArray) -> tuple[float, FloatArray, FloatArray]:
@@ -90,7 +91,8 @@ def keep_probability(counts: ArrayLike, t: float) -> FloatArray:
         return np.ones_like(c)
     _validation.positive(t, "t")
     r = t / np.where(c > 0, c / c.sum(), 1.0)
-    return np.minimum(1.0, np.sqrt(r) + r)
+    out: FloatArray = np.minimum(1.0, np.sqrt(r) + r)
+    return out
 
 
 def skipgram_pairs(ids: ArrayLike, window: int) -> tuple[IntArray, IntArray]:

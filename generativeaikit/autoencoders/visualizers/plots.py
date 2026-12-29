@@ -142,7 +142,7 @@ def plot_weights(weights: FloatArray, title: str | None = None, ax: Axes | None 
     """
     _validation.array(weights, "weights", ndim=2, kind="f")
     ax = _axes(ax)
-    bound = max(float(np.abs(weights).max()), 1e-12)
+    bound = max(float(np.max(np.abs(weights))), 1e-12)
     image = ax.imshow(weights, cmap="RdBu_r", vmin=-bound, vmax=bound, interpolation="nearest")
     ax.figure.colorbar(image, ax=ax, shrink=0.8)
     if title is not None:

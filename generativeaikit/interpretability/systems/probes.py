@@ -74,8 +74,8 @@ def train_probe(
         opt.zero_grad()
         loss.backward()
         opt.step()
-    weight = w.data.reshape(x.shape[1], k, n_classes)
-    bias = b.data.reshape(k, n_classes)
+    weight: FloatArray = w.data.reshape(x.shape[1], k, n_classes)
+    bias: FloatArray = b.data.reshape(k, n_classes)
     if y.ndim == 1:
         weight, bias = weight[:, 0], bias[0]
     return Probe(weight=weight, bias=bias, mean=mean, std=std)

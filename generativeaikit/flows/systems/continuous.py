@@ -71,7 +71,8 @@ def rademacher(shape: tuple[int, ...], seed: int | np.random.Generator) -> npt.N
     [-1.0, 1.0]
     """
     gen = seed if isinstance(seed, np.random.Generator) else np.random.default_rng(seed)
-    return gen.integers(0, 2, size=shape).astype(np.float64) * 2 - 1
+    out: npt.NDArray[np.float64] = gen.integers(0, 2, size=shape).astype(np.float64) * 2 - 1
+    return out
 
 
 def hutchinson_trace(

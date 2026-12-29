@@ -86,7 +86,7 @@ def mixture_sampler(
     def draw(rng: np.random.Generator) -> IntArray:
         which = rng.choice(len(domains), size=batch, p=p)
         rows = []
-        for d in which:
+        for d in which.tolist():
             start = rng.integers(0, len(domains[d]) - length + 1)
             rows.append(domains[d][start : start + length])
         return np.stack(rows)

@@ -250,7 +250,7 @@ def attribution_graph(
     kinds: list[str] = ["input"] * T
     acts: list[float] = [0.0] * T
     for i in range(L):
-        for t, j in active[i]:
+        for t, j in active[i].tolist():
             labels.append(f"L{i}F{j}@{t}")
             kinds.append("feature")
             acts.append(float(codes[i][t, j]))
@@ -309,8 +309,8 @@ def attribution_graph(
     nodes: list[tuple[int, int | None, int, int]] = []
     k = T
     for i in range(L):
-        for t, j in active[i]:
-            nodes.append((k, i, int(t), int(j)))
+        for t, j in active[i].tolist():
+            nodes.append((k, i, t, j))
             k += 1
         k += T
     nodes.append((N - 1, None, T - 1, target))

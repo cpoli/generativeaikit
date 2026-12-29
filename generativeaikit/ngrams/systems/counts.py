@@ -119,7 +119,8 @@ def _lookup(keys: IntArray, values: npt.NDArray[np.generic], query: IntArray) ->
     if keys.size == 0:
         return np.zeros(query.shape, dtype=values.dtype)
     idx = np.minimum(np.searchsorted(keys, query), keys.size - 1)
-    return np.where(keys[idx] == query, values[idx], 0)
+    out: IntArray = np.where(keys[idx] == query, values[idx], 0)
+    return out
 
 
 def context_stats(table: NGramTable, vocab_size: int) -> ContextStats:

@@ -152,7 +152,8 @@ def mha_to_gqa(attn: nn.Module, n_kv_heads: int) -> GroupedQueryAttention:
 
     def pool(a: np.ndarray) -> np.ndarray:  # (..., H * dh) -> (..., G * dh)
         lead = a.shape[:-1]
-        return a.reshape(*lead, G, H // G, dh).mean(axis=-2).reshape(*lead, G * dh)
+        out: np.ndarray = a.reshape(*lead, G, H // G, dh).mean(axis=-2).reshape(*lead, G * dh)
+        return out
 
     params = [("weight", attn.qkv.weight), ("bias", attn.qkv.bias)]
     for name, t in params:

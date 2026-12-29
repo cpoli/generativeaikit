@@ -208,7 +208,8 @@ def least_to_most(model: neural.TinyGPT, operands: IntArray, max_new: int = 40) 
             text = final_answer(c)
             ok[i] &= text.isdigit()
             totals[i] = int(text) if ok[i] else -1
-    return np.where(ok, totals, -1)
+    out: IntArray = np.where(ok, totals, -1)
+    return out
 
 
 def budget_processor(budget: int | None = None, minimum: int = 0) -> Processor:

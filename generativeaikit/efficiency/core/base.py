@@ -192,7 +192,8 @@ class SharedWeights:
 
     def weight(self) -> Array:
         """The shared weight matrix, zero where pruned."""
-        return np.where(self.codes < 0, 0.0, self.codebook[np.maximum(self.codes, 0)])
+        out: Array = np.where(self.codes < 0, 0.0, self.codebook[np.maximum(self.codes, 0)])
+        return out
 
 
 @dataclass(frozen=True)

@@ -106,15 +106,15 @@ def memory_read(
         S = linear_attention_recurrent(K, K, V).state
         z = feature_map(K).sum(axis=0)
         fq = feature_map(q)
-        return (fq @ S) / (fq @ z)
+        return np.asarray((fq @ S) / (fq @ z), dtype=np.float64)
     if method == "additive":
         return np.asarray(q @ (K.T @ V), dtype=np.float64)
     if method == "delta":
-        return q @ delta_rule_recurrent(K, K, V).state
+        return np.asarray(q @ delta_rule_recurrent(K, K, V).state, dtype=np.float64)
     if method == "efla":
-        return q @ efla_recurrent(K, K, V).state
+        return np.asarray(q @ efla_recurrent(K, K, V).state, dtype=np.float64)
     if method == "retention":
-        return q @ retention_recurrent(K, K, V, gamma).state
+        return np.asarray(q @ retention_recurrent(K, K, V, gamma).state, dtype=np.float64)
     raise ValueError(f"method must be one of {METHODS}, not {method!r}")
 
 

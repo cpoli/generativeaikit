@@ -23,7 +23,8 @@ def softplus(x: FloatArray) -> FloatArray:
     >>> softplus(np.array([0.0])).round(4).tolist()
     [0.6931]
     """
-    return np.logaddexp(0.0, x)
+    out: FloatArray = np.logaddexp(0.0, x)
+    return out
 
 
 def _check(

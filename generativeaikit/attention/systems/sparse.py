@@ -123,7 +123,8 @@ def sliding_window_mask(
     allowed = (np.abs(i - j) < window) | g[:, None] | g[None, :]
     if causal:
         allowed &= j <= i
-    return ~allowed
+    out: BoolArray = ~allowed
+    return out
 
 
 def reachable(masks: Sequence[npt.ArrayLike]) -> BoolArray:
