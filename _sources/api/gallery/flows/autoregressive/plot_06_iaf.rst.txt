@@ -126,7 +126,7 @@ misses a little of the target's mass, that estimate falls slightly short.
 
  .. code-block:: none
 
-    log Z grid 1.8775, importance sampling 1.8616, KL(q||p) 0.197
+    log Z grid 1.8775, importance sampling 1.8459, KL(q||p) 0.369
 
 
 
@@ -144,7 +144,7 @@ A worked solution is in :doc:`/exercises/flows`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 6.080 seconds)
+   **Total running time of the script:** (0 minutes 8.142 seconds)
 
 
 .. _sphx_glr_download_api_gallery_flows_autoregressive_plot_06_iaf.py:

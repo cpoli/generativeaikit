@@ -153,7 +153,7 @@ units.
  .. code-block:: none
 
       2 hidden units (9 parameters): MSE 0.12325
-      8 hidden units (33 parameters): MSE 0.00806
+      8 hidden units (33 parameters): MSE 0.00805
      32 hidden units (129 parameters): MSE 0.00285
 
 
@@ -169,7 +169,7 @@ Use the staircase on :math:`|x|` and on a discontinuous step. Which one breaks t
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.909 seconds)
+   **Total running time of the script:** (0 minutes 0.783 seconds)
 
 
 .. _sphx_glr_download_api_gallery_neural_foundations_plot_08_universal_approximation.py:

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**01:50.199** total execution time for 5 files **from api/gallery/decoding/sampling**:
+**01:09.433** total execution time for 5 files **from api/gallery/decoding/sampling**:
 
 .. container::
 
@@ -32,18 +32,18 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
+   * - :ref:`sphx_glr_api_gallery_decoding_sampling_plot_04_typical.py` (``plot_04_typical.py``)
+     - 00:18.095
+     - 0.0
    * - :ref:`sphx_glr_api_gallery_decoding_sampling_plot_02_top_k.py` (``plot_02_top_k.py``)
-     - 00:28.929
+     - 00:17.943
      - 0.0
    * - :ref:`sphx_glr_api_gallery_decoding_sampling_plot_05_min_p.py` (``plot_05_min_p.py``)
-     - 00:27.441
-     - 0.0
-   * - :ref:`sphx_glr_api_gallery_decoding_sampling_plot_04_typical.py` (``plot_04_typical.py``)
-     - 00:26.643
+     - 00:16.931
      - 0.0
    * - :ref:`sphx_glr_api_gallery_decoding_sampling_plot_03_nucleus.py` (``plot_03_nucleus.py``)
-     - 00:25.710
+     - 00:16.153
      - 0.0
    * - :ref:`sphx_glr_api_gallery_decoding_sampling_plot_01_gumbel_max.py` (``plot_01_gumbel_max.py``)
-     - 00:01.475
+     - 00:00.312
      - 0.0

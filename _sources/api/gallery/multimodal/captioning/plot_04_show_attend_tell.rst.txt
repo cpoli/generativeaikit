@@ -86,16 +86,16 @@ it is about to name the colour, almost all of them sit on the shape.
 
  .. code-block:: none
 
-    11830 parameters; AttributeScores(shape=1.0, colour=1.0, size=1.0, position=0.5666666666666667, exact=0.5666666666666667)
-      attention on the shape when predicting 'a'      : 0.44
-      attention on the shape when predicting 'large'  : 0.44
+    11830 parameters; AttributeScores(shape=1.0, colour=1.0, size=1.0, position=0.5933333333333334, exact=0.5933333333333334)
+      attention on the shape when predicting 'a'      : 0.39
+      attention on the shape when predicting 'large'  : 0.45
       attention on the shape when predicting 'red'    : 0.98
-      attention on the shape when predicting 'square' : 0.67
-      attention on the shape when predicting 'in'     : 0.66
-      attention on the shape when predicting 'the'    : 0.59
-      attention on the shape when predicting 'top'    : 0.37
-      attention on the shape when predicting 'left'   : 0.36
-      attention on the shape when predicting '<eos>'  : 1.00
+      attention on the shape when predicting 'square' : 0.68
+      attention on the shape when predicting 'in'     : 0.73
+      attention on the shape when predicting 'the'    : 0.75
+      attention on the shape when predicting 'top'    : 0.38
+      attention on the shape when predicting 'left'   : 0.33
+      attention on the shape when predicting '<eos>'  : 0.82
     uniform attention would put 0.52 there
 
 
@@ -111,7 +111,7 @@ See :doc:`/exercises/multimodal`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 20.463 seconds)
+   **Total running time of the script:** (0 minutes 14.492 seconds)
 
 
 .. _sphx_glr_download_api_gallery_multimodal_captioning_plot_04_show_attend_tell.py:

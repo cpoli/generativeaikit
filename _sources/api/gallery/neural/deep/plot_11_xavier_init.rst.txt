@@ -180,7 +180,7 @@ Training an 8-layer tanh network on two moons
  .. code-block:: none
 
     N(0, 0.05²)  final loss 0.692
-    N(0, 1)      final loss 0.624
+    N(0, 1)      final loss 0.574
     Xavier       final loss 0.000
 
 
@@ -196,7 +196,7 @@ n_\text{out})}` bound. See :doc:`/exercises/neural`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.511 seconds)
+   **Total running time of the script:** (0 minutes 1.252 seconds)
 
 
 .. _sphx_glr_download_api_gallery_neural_deep_plot_11_xavier_init.py:

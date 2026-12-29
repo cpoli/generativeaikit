@@ -100,7 +100,7 @@ Greedy decoding of 256 unseen sequences; chance is 1/8.
 
  .. code-block:: none
 
-    {'dot': 1.0, 'general': 0.93, 'location': 1.0}
+    {'dot': 1.0, 'general': 0.984, 'location': 1.0}
 
 
 
@@ -148,7 +148,7 @@ just read it as well; together the two hold most of the weight.
  .. code-block:: none
 
     dot      argmax [9, 8, 7, 6, 5, 4, 3, 2, 2, 1]  mass near target 0.89
-    general  argmax [9, 9, 8, 7, 6, 5, 4, 3, 2, 1]  mass near target 0.89
+    general  argmax [9, 9, 8, 7, 6, 5, 4, 3, 2, 1]  mass near target 0.95
     location argmax [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]  mass near target 0.88
 
 
@@ -164,7 +164,7 @@ attention? See :doc:`/exercises/attention`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 33.416 seconds)
+   **Total running time of the script:** (0 minutes 35.188 seconds)
 
 
 .. _sphx_glr_download_api_gallery_attention_foundations_plot_02_multiplicative_attention.py:

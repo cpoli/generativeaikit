@@ -106,7 +106,7 @@ One hyperplane bit, measured over many pairs, against :math:`1 - \theta/\pi`.
 
  .. code-block:: none
 
-    mean |measured - (1 - theta/pi)| = 0.028
+    mean |measured - (1 - theta/pi)| = 0.027
 
 
 
@@ -153,14 +153,14 @@ Fewer bits make bigger buckets: more candidates scored, higher recall.
 
  .. code-block:: none
 
-    L =  8, b =  4: recall@10 0.864, 1043 scored
-    L =  8, b =  6: recall@10 0.621, 418 scored
-    L =  8, b =  8: recall@10 0.401, 141 scored
-    L =  8, b = 10: recall@10 0.259, 56 scored
-    L = 16, b =  4: recall@10 0.977, 1515 scored
-    L = 16, b =  6: recall@10 0.847, 754 scored
-    L = 16, b =  8: recall@10 0.625, 294 scored
-    L = 16, b = 10: recall@10 0.408, 111 scored
+    L =  8, b =  4: recall@10 0.880, 1017 scored
+    L =  8, b =  6: recall@10 0.623, 396 scored
+    L =  8, b =  8: recall@10 0.411, 135 scored
+    L =  8, b = 10: recall@10 0.269, 51 scored
+    L = 16, b =  4: recall@10 0.979, 1494 scored
+    L = 16, b =  6: recall@10 0.849, 727 scored
+    L = 16, b =  8: recall@10 0.603, 282 scored
+    L = 16, b = 10: recall@10 0.415, 107 scored
 
 
 
@@ -178,7 +178,7 @@ A worked solution is in :doc:`/exercises/tools`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 7.137 seconds)
+   **Total running time of the script:** (0 minutes 2.939 seconds)
 
 
 .. _sphx_glr_download_api_gallery_tools_search_plot_03_lsh.py:

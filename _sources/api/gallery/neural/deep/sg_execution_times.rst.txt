@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:58.779** total execution time for 10 files **from api/gallery/neural/deep**:
+**00:19.877** total execution time for 10 files **from api/gallery/neural/deep**:
 
 .. container::
 
@@ -33,32 +33,32 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_17_layer_norm.py` (``plot_17_layer_norm.py``)
-     - 00:13.628
+     - 00:04.965
      - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_15_batch_norm.py` (``plot_15_batch_norm.py``)
-     - 00:09.560
+     - 00:03.418
      - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_16_resnet.py` (``plot_16_resnet.py``)
-     - 00:08.555
+     - 00:03.342
      - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_12_relu.py` (``plot_12_relu.py``)
-     - 00:06.138
-     - 0.0
-   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_19_adamw.py` (``plot_19_adamw.py``)
-     - 00:05.662
+     - 00:01.776
      - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_13_dropout.py` (``plot_13_dropout.py``)
-     - 00:05.016
+     - 00:01.667
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_19_adamw.py` (``plot_19_adamw.py``)
+     - 00:01.625
      - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_11_xavier_init.py` (``plot_11_xavier_init.py``)
-     - 00:04.511
+     - 00:01.252
      - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_14_adam.py` (``plot_14_adam.py``)
-     - 00:03.484
+     - 00:01.138
      - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_10_vanishing_gradients.py` (``plot_10_vanishing_gradients.py``)
-     - 00:01.726
+     - 00:00.486
      - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_18_checkpointing.py` (``plot_18_checkpointing.py``)
-     - 00:00.500
+     - 00:00.207
      - 0.0

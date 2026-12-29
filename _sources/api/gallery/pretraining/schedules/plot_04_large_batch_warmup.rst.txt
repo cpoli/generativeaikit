@@ -157,13 +157,9 @@ Four runs, 6,400 examples each
 
  .. code-block:: none
 
-    /home/runner/work/generativeaikit/generativeaikit/generativeaikit/neural/systems/functional.py:120: RuntimeWarning: overflow encountered in multiply
+    /private/tmp/claude-501/s/975042113111/scratchpad/w/llmkit/generativeaikit/neural/systems/functional.py:120: RuntimeWarning: overflow encountered in multiply
       ir[...] = 1.0 / np.sqrt((hr * hr).mean(axis=-1, keepdims=True) + eps)
-    /home/runner/work/generativeaikit/generativeaikit/generativeaikit/neural/systems/functional.py:277: RuntimeWarning: overflow encountered in matmul
-      sr = np.matmul(q3[r] * scale, np.ascontiguousarray(k3[r].transpose(0, 2, 1)), out=p[r])
-    /home/runner/work/generativeaikit/generativeaikit/generativeaikit/neural/systems/functional.py:277: RuntimeWarning: invalid value encountered in matmul
-      sr = np.matmul(q3[r] * scale, np.ascontiguousarray(k3[r].transpose(0, 2, 1)), out=p[r])
-    /home/runner/work/generativeaikit/generativeaikit/generativeaikit/neural/systems/functional.py:280: RuntimeWarning: invalid value encountered in subtract
+    /private/tmp/claude-501/s/975042113111/scratchpad/w/llmkit/generativeaikit/neural/systems/functional.py:280: RuntimeWarning: invalid value encountered in subtract
       sr -= sr.max(axis=-1, keepdims=True)
     batch 8, lr 0.1                final loss 2.333
     batch 64, lr 0.1               final loss 2.800
@@ -185,7 +181,7 @@ A worked solution is in :doc:`/exercises/pretraining`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 19.168 seconds)
+   **Total running time of the script:** (0 minutes 11.438 seconds)
 
 
 .. _sphx_glr_download_api_gallery_pretraining_schedules_plot_04_large_batch_warmup.py:

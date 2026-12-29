@@ -179,12 +179,12 @@ Train each objective on the same batches
  .. code-block:: none
 
     random init          probe accuracy 0.625  
-    causal LM            probe accuracy 0.816   10.8 s
-    masked LM            probe accuracy 0.799    9.7 s
-    span corruption      probe accuracy 0.703   10.2 s
-    fill in the middle   probe accuracy 0.670    7.9 s
-    4-token prediction   probe accuracy 0.797    9.3 s
-    ELECTRA              probe accuracy 0.723    9.9 s
+    causal LM            probe accuracy 0.816   13.5 s
+    masked LM            probe accuracy 0.799   10.6 s
+    span corruption      probe accuracy 0.703   15.1 s
+    fill in the middle   probe accuracy 0.670   13.1 s
+    4-token prediction   probe accuracy 0.797   14.1 s
+    ELECTRA              probe accuracy 0.723    8.2 s
 
 
 
@@ -202,7 +202,7 @@ A worked solution is in :doc:`/exercises/pretraining`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 59.001 seconds)
+   **Total running time of the script:** (1 minutes 15.789 seconds)
 
 
 .. _sphx_glr_download_api_gallery_pretraining_objectives_plot_17_objectives_at_equal_compute.py:

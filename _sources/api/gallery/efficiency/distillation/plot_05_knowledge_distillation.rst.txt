@@ -130,13 +130,13 @@ what a 3 is.
 
  .. code-block:: none
 
-    teacher test accuracy 0.931
+    teacher test accuracy 0.941
     hard labels:  rank of '3' 7.85, 3s right after bias shift 0.21
-    T =    1:     rank of '3' 5.75, 3s right after bias shift 0.19
-    T =    2:     rank of '3' 3.76, 3s right after bias shift 0.41
-    T =    4:     rank of '3' 2.50, 3s right after bias shift 0.56
-    T =    8:     rank of '3' 2.09, 3s right after bias shift 0.65
-    T =   20:     rank of '3' 1.41, 3s right after bias shift 0.86
+    T =    1:     rank of '3' 5.44, 3s right after bias shift 0.25
+    T =    2:     rank of '3' 3.68, 3s right after bias shift 0.57
+    T =    4:     rank of '3' 2.80, 3s right after bias shift 0.60
+    T =    8:     rank of '3' 2.49, 3s right after bias shift 0.57
+    T =   20:     rank of '3' 1.90, 3s right after bias shift 0.72
 
 
 
@@ -226,7 +226,7 @@ A worked solution is in :doc:`/exercises/efficiency`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.155 seconds)
+   **Total running time of the script:** (0 minutes 2.048 seconds)
 
 
 .. _sphx_glr_download_api_gallery_efficiency_distillation_plot_05_knowledge_distillation.py:
