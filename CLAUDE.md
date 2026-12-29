@@ -25,9 +25,9 @@ pre-commit install
 
 ruff check . && ruff format --check .        # line length 100
 mypy                                         # strict, blocking in CI
-pytest -q --cov=generativeaikit --cov-branch          # must stay at 100% statements and branches
+pytest -q -n auto --dist worksteal --cov=generativeaikit --cov-branch  # must stay at 100% statements and branches
 pytest generativeaikit/ngrams/tests
-pytest --doctest-modules generativeaikit --ignore-glob="*/tests/*"
+pytest -n auto --dist worksteal --doctest-modules generativeaikit --ignore-glob="*/tests/*"
 
 # docs: warnings are errors (nitpicky = True). Run only one domain's examples;
 # the others render unexecuted. GENERATIVEAIKIT_GALLERY_JOBS=1 runs them serially.

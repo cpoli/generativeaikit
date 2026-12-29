@@ -41,7 +41,7 @@ dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.6"]
-test = ["generativeaikit[plot]", "pytest>=7", "pytest-cov>=4", "hypothesis>=6"]
+test = ["generativeaikit[plot]", "pytest>=7", "pytest-cov>=4", "pytest-xdist>=3.2", "hypothesis>=6"]
 docs = [
     "generativeaikit[plot]",
     "sphinx>=7",

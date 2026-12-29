@@ -35,8 +35,8 @@ pre-commit install
 ruff check .
 ruff format --check .
 mypy
-pytest --cov=generativeaikit --cov-branch --cov-report=term-missing
-pytest --doctest-modules generativeaikit --ignore-glob="*/tests/*"
+pytest -n auto --dist worksteal --cov=generativeaikit --cov-branch --cov-report=term-missing
+pytest -n auto --dist worksteal --doctest-modules generativeaikit --ignore-glob="*/tests/*"
 cd docs && MPLBACKEND=Agg make html && cd ..
 python -m build
 ```
