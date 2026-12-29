@@ -249,3 +249,57 @@ def test_as_rng():
     assert utils.as_rng(3).random() == np.random.default_rng(3).random()
     with pytest.raises(TypeError):
         utils.as_rng("seed")
+
+
+def test_recycled_empty_reuses_memory_only_when_every_view_is_gone(monkeypatch):
+    monkeypatch.setattr(utils, "_IDLE", {})
+    monkeypatch.setattr(utils, "_idle_bytes", 0)
+    shape = (512, 512)  # 2 MiB
+    views = [
+        lambda a: a[3:].reshape(-1)[5:],
+        lambda a: a.T,
+        lambda a: a.view(np.int64),
+        lambda a: np.broadcast_to(a, (2, *shape)),
+        lambda a: np.lib.stride_tricks.sliding_window_view(a, 3, axis=0),
+        lambda a: memoryview(a),
+        lambda a: nn.Tensor(a).reshape(-1).data,
+    ]
+    for make in views:
+        a = utils.recycled_empty(shape)
+        view = make(a)
+        del a
+        assert not utils._IDLE.get(1 << 21)
+        del view
+        assert len(utils._IDLE[1 << 21]) == 1
+        assert utils._idle_bytes == 1 << 21
+        a = utils.recycled_empty(shape)
+        assert utils._idle_bytes == 0
+        del a
+
+
+def test_recycled_empty_small_arrays_and_cap(monkeypatch):
+    monkeypatch.setattr(utils, "_IDLE", {})
+    monkeypatch.setattr(utils, "_idle_bytes", 0)
+    monkeypatch.setattr(utils, "_RECYCLE_CAP", 3 << 20)
+    small = utils.recycled_empty((4, 4), np.float32)
+    assert small.shape == (4, 4) and small.dtype == np.float32
+    del small
+    assert not utils._IDLE
+    for mib, kept in [(2, {2}), (3, {3}), (4, set())]:  # a full pool is emptied first
+        a = utils.recycled_empty((mib << 17,))
+        del a
+        assert {n >> 20 for n in utils._IDLE} == kept
+
+
+@pytest.mark.parametrize("dtype", [np.uint8, np.int32, np.int64])
+def test_row_lookup_gradient_matches_add_at(dtype):
+    rng = np.random.default_rng(0)
+    x = nn.Tensor(rng.normal(size=(300, 5)), requires_grad=True)  # more rows than uint8 holds
+    index = rng.integers(0, 100, (6, 40)).astype(dtype)
+    if dtype != np.uint8:
+        index[0] -= 100
+    g = rng.normal(size=(6, 40, 5))
+    x[index].backward(g)
+    expected = np.zeros(x.shape)
+    np.add.at(expected, index, g)
+    assert np.array_equal(x.grad, expected)

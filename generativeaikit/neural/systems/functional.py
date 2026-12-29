@@ -14,7 +14,7 @@ import numpy as np
 import numpy.typing as npt
 
 from generativeaikit.neural.core.tensor import Array, Tensor
-from generativeaikit.neural.utils import threaded_slices
+from generativeaikit.neural.utils import recycled_empty, threaded_slices
 
 __all__ = [
     "avg_pool",
@@ -69,15 +69,20 @@ def linear(x: Tensor, weight: Tensor, bias: Tensor | None = None) -> Tensor:
         raise ValueError(f"bias must have shape ({weight.shape[1]},), not {bias.shape}")
     lead = x.shape[:-1]
     x2 = x.data.reshape(-1, weight.shape[0])
-    out = x2 @ weight.data
+    dtype = np.result_type(x2, weight.data)
+    out = np.matmul(x2, weight.data, out=recycled_empty((x2.shape[0], weight.shape[1]), dtype))
     if bias is not None:
         out += bias.data
     nx, nw, nb = _needs(x), _needs(weight), _needs(bias)
 
     def vjp(g: Array) -> tuple[Array | None, Array | None, Array | None]:
         g2 = g.reshape(-1, weight.shape[1])
+        dx = None
+        if nx:
+            dx = recycled_empty(x2.shape, np.result_type(g2, weight.data))
+            np.matmul(g2, weight.data.T, out=dx)
         return (
-            (g2 @ weight.data.T).reshape(x.shape) if nx else None,
+            None if dx is None else dx.reshape(x.shape),
             x2.T @ g2 if nw else None,
             np.ones(g2.shape[0], dtype=g2.dtype) @ g2 if nb else None,
         )
@@ -109,9 +114,9 @@ def layer_norm(
     n = x2.shape[0]
     g_ = _data(gain)
     b_ = _data(bias)
-    xhat = np.empty_like(x2)
+    xhat = recycled_empty(x2.shape, x2.dtype)
     inv = np.empty((n, 1), dtype=x2.dtype)
-    out = xhat if g_ is None and b_ is None else np.empty_like(x2)
+    out = xhat if g_ is None and b_ is None else recycled_empty(x2.shape, x2.dtype)
 
     def forward(r: slice) -> None:
         xr, hr = x2[r], xhat[r]
@@ -134,7 +139,7 @@ def layer_norm(
     def vjp(g: Array) -> tuple[Array | None, Array | None, Array | None]:
         g2 = np.ascontiguousarray(g).reshape(n, D)
         ones = np.ones(n, dtype=g2.dtype)
-        dx = np.empty_like(x2) if nx else None
+        dx = recycled_empty(x2.shape, x2.dtype) if nx else None
 
         def backward(r: slice) -> None:
             assert dx is not None
@@ -153,7 +158,7 @@ def layer_norm(
             threaded_slices(backward, n, x2.size)
         return (
             None if dx is None else dx.reshape(x.shape),
-            ones @ (g2 * xhat) if ng else None,
+            ones @ np.multiply(g2, xhat, out=recycled_empty(g2.shape, g2.dtype)) if ng else None,
             ones @ g2 if nb else None,
         )
 
@@ -269,8 +274,8 @@ def _attend(
         if m.all(axis=-1).any():
             raise ValueError("the mask blocks every key of some query")
         m3 = np.broadcast_to(m, (*lead, T, S)).reshape(-1, T, S)
-    p = np.empty((n, T, S), dtype=q3.dtype)
-    out = np.empty((n, T, dv), dtype=q3.dtype)
+    p = recycled_empty((n, T, S), q3.dtype)
+    out = recycled_empty((n, T, dv), q3.dtype)
 
     def forward(r: slice) -> None:
         # BLAS takes contiguous operands; a transposed view drops matmul onto a slow path
@@ -286,15 +291,16 @@ def _attend(
 
     def back(g: Array, nq: bool, nk: bool, nv: bool) -> tuple[Array | None, ...]:
         g3 = np.ascontiguousarray(g).reshape(n, T, dv)
-        dq = np.empty_like(q3) if nq else None
-        dk = np.empty_like(k3) if nk else None
-        dvv = np.empty_like(v3) if nv else None
+        dq = recycled_empty(q3.shape, q3.dtype) if nq else None
+        dk = recycled_empty(k3.shape, k3.dtype) if nk else None
+        dvv = recycled_empty(v3.shape, v3.dtype) if nv else None
 
         def backward(r: slice) -> None:
             pr, gr = p[r], g3[r]
             if dvv is not None:
                 np.matmul(pr.transpose(0, 2, 1), gr, out=dvv[r])
-            ds = gr @ np.ascontiguousarray(v3[r].transpose(0, 2, 1))
+            ds = recycled_empty(pr.shape, np.result_type(gr, v3))
+            np.matmul(gr, np.ascontiguousarray(v3[r].transpose(0, 2, 1)), out=ds)
             # rowsum(dP * P) = rowsum(G * O): a (T, d_v) product, not (T, S) (Dao 2022)
             ds -= (gr * out[r]).sum(axis=-1, keepdims=True)
             ds *= pr

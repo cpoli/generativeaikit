@@ -4,6 +4,10 @@
 
 ### Changed
 
+- `neural`: large arrays reuse freed memory instead of asking the operating system for
+  fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time
+  and peak memory falls by about 40%; results are bit-identical. Up to 256 MiB of freed
+  memory is kept for reuse.
 - Building the documentation runs only the new gallery examples and those that ran code
   changed since; the other plots are reused.
 - CI runs only the tests affected by a push or pull request (`docs/affected_tests.py`),

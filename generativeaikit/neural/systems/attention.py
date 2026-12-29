@@ -12,7 +12,7 @@ from generativeaikit.neural.core.tensor import Array, Tensor
 from generativeaikit.neural.systems import functional as F
 from generativeaikit.neural.systems.layers import MLP, Dropout, LayerNorm, Linear
 from generativeaikit.neural.systems.module import Module
-from generativeaikit.neural.utils import as_rng
+from generativeaikit.neural.utils import as_rng, recycled_empty
 
 __all__ = ["CausalSelfAttention", "KVCache", "TransformerBlock", "sinusoidal_positions"]
 
@@ -163,12 +163,14 @@ def _packed_attention(qkv: Tensor, mask: Array | None) -> Tensor:
     into ``qkv``; one node writes the single packed adjoint, and keeps every batched matrix
     product on C-contiguous operands.
     """
-    heads = np.ascontiguousarray(qkv.data.transpose(2, 0, 3, 1, 4))  # (3, B, H, T, d)
+    split = qkv.data.transpose(2, 0, 3, 1, 4)  # (3, B, H, T, d)
+    heads = recycled_empty(split.shape, split.dtype)
+    np.copyto(heads, split)
     out, back = F._attend(heads[0], heads[1], heads[2], mask)
 
     def vjp(g: Array) -> tuple[Array]:
         grads = back(np.ascontiguousarray(g.transpose(0, 2, 1, 3)), True, True, True)
-        d = np.empty_like(qkv.data)
+        d = recycled_empty(qkv.shape, qkv.dtype)
         for i, gi in enumerate(grads):
             d[:, :, i] = np.swapaxes(gi, 1, 2)
         return (d,)

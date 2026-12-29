@@ -21,7 +21,7 @@ import numpy.typing as npt
 
 from generativeaikit import _validation
 from generativeaikit.neural.core.tensor import FLOAT_DTYPES, Array, Tensor
-from generativeaikit.neural.utils import threaded_slices
+from generativeaikit.neural.utils import recycled_empty, threaded_slices, threaded_ufunc
 
 __all__ = [
     "abs",
@@ -297,7 +297,14 @@ def getitem(x: Tensor, index: Any) -> Tensor:
 
     def vjp(g: Array) -> tuple[Array]:
         out = np.zeros_like(x.data)
-        if advanced:
+        if isinstance(index, np.ndarray) and index.dtype.kind in "iu" and x.ndim == 2:
+            # row lookup (an embedding): a flat 1-D scatter takes NumPy's fast add.at loop
+            # and adds in the same order
+            rows, width = x.shape
+            row = index.astype(np.intp).reshape(-1, 1)
+            flat = np.where(row < 0, row + rows, row) * width + np.arange(width)
+            np.add.at(out.reshape(-1), flat.reshape(-1), g.reshape(-1))
+        elif advanced:
             np.add.at(out, index, g)
         else:
             out[index] = g
@@ -426,7 +433,7 @@ def gelu(x: Tensor) -> Tensor:
     2016.
     """
     z = np.ascontiguousarray(x.data).reshape(-1)
-    t, out = np.empty_like(z), np.empty_like(z)
+    t, out = recycled_empty(z.shape, z.dtype), recycled_empty(z.shape, z.dtype)
 
     def forward(r: slice) -> None:
         zr, tr, outr = z[r], t[r], out[r]
@@ -445,7 +452,7 @@ def gelu(x: Tensor) -> Tensor:
     def vjp(g: Array) -> tuple[Array]:
         # d/dz = 0.5 (1 + t) + out (1 - t) C (1 + 3 K z^2), since 0.5 z (1 - t^2) = out (1 - t)
         gf = np.ascontiguousarray(g).reshape(-1)
-        d = np.empty_like(z)
+        d = recycled_empty(z.shape, z.dtype)
 
         def backward(r: slice) -> None:
             zr, tr, dr = z[r], t[r], d[r]
@@ -636,7 +643,7 @@ def cross_entropy(logits: Tensor, targets: Array, ignore_index: int | None = Non
         raise ValueError(f"targets must be in range [0, {classes})")
     safe = np.where(valid, targets, 0)
     shifted = logits.data - logits.data.max(axis=-1, keepdims=True)
-    e = np.exp(shifted)
+    e = threaded_ufunc(np.exp, shifted)
     total = e.sum(axis=-1, keepdims=True)
     picked = np.take_along_axis(shifted, safe[..., None], axis=-1)[..., 0]
     nll = np.log(total[..., 0]) - picked

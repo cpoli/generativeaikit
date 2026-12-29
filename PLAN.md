@@ -822,3 +822,10 @@ that cannot be simulated faithfully within the runtime budget (D6).
   The `SMALL_100K` step takes a median of 19.9 ms on the development Mac, down from about
   26 ms, so `scripts/bench_engine.py` still misses the 15 ms budget (D6). The hand-written
   baseline takes 13 ms.
+- 2026-12-29 (engine speed, after 0.1.0): most of the gap to the hand-written step was page
+  faults on fresh arrays over about 2 MB, not arithmetic. `neural.utils.recycled_empty` pools
+  that memory, and the embedding gradient uses a flat `np.add.at`. Losses and parameters are
+  bit-identical to 0.1.0. Five interleaved runs of `scripts/bench_engine.py` on a busy Mac
+  (load average 8 to 10): median step 17.2 to 22.2 ms against 23.6 to 38.3 ms before, best
+  step 15.7 against 20.5 ms, peak memory about 270 against 460 MB. The 15 ms budget (D6) is
+  still not shown to be met; repeat the benchmark on an idle machine.
