@@ -41,7 +41,10 @@ cd docs && MPLBACKEND=Agg make html && cd ..
 python -m build
 ```
 
-`GENERATIVEAIKIT_GALLERY=<name>` limits the docs build to one domain's examples.
+The docs build executes only new examples and those that ran code you have since
+changed; the others keep their saved plots (`docs/gallery_cache.py`). Delete
+`docs/source/api/gallery` to run them all. `GENERATIVEAIKIT_GALLERY=<name>` limits the
+docs build to one domain's examples.
 Coverage must reach 100% for statements and branches; `pyproject.toml`
 enforces it. Gradients are tested against finite differences, models against
 known closed forms or qualitative behaviour with fixed seeds.
@@ -65,6 +68,6 @@ the original result from the tiny-model reproduction.
 ## Examples
 
 Examples live in `examples/<subpackage>/plot_NN_<name>.py` (topic subfolders
-each with a `README.rst`). Sphinx-Gallery runs every script during the docs
-build. Use fixed seeds, assertions of the expected result, and an exercise.
+each with a `README.rst`). Sphinx-Gallery runs new and affected scripts during
+the docs build. Use fixed seeds, assertions of the expected result, and an exercise.
 Plot with the subpackage's `visualizers` where one fits.

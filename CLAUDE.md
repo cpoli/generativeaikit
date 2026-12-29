@@ -37,7 +37,7 @@ python scripts/make_checkpoints.py <domain>  # regenerate generativeaikit/_check
 python -m build && twine check dist/*
 ```
 
-CI: `ci.yml` runs lint, tests on Python 3.10-3.15 on Linux and macOS, mypy, the build and a wheel smoke test outside the source tree; `docs.yml` builds the HTML with a cached gallery; `release.yml` runs on a `vX.Y.Z` tag matching `__version__`, CITATION.cff and a CHANGELOG section.
+CI: `ci.yml` runs lint, tests on Python 3.10-3.15 on Linux and macOS, mypy, the build and a wheel smoke test outside the source tree; `docs.yml` builds the HTML from the last passing build's cache; `release.yml` runs on a `vX.Y.Z` tag matching `__version__`, CITATION.cff and a CHANGELOG section.
 
 ## Architecture
 
@@ -61,7 +61,7 @@ Domains are built one per session in waves (PLAN.md "Parallel work plan"; `promp
 
 ## Runtime budget D6
 
-Unit tests: at most 25k parameters, under 1 s each. Gallery examples: at most about 100k parameters and 2k steps, under 30 s on an M4; anything larger loads a checkpoint. Checkpoints (D7): each at most 1 MB, at most 5 MB in total, seed and version recorded. Full docs builds rely on the sphinx-gallery cache.
+Unit tests: at most 25k parameters, under 1 s each. Gallery examples: at most about 100k parameters and 2k steps, under 30 s on an M4; anything larger loads a checkpoint. Checkpoints (D7): each at most 1 MB, at most 5 MB in total, seed and version recorded. Docs builds rerun an example only if it, or package code it ran, changed (`docs/gallery_cache.py`); delete `docs/source/api/gallery` to rerun all.
 
 ## Conventions
 
