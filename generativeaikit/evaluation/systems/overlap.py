@@ -31,6 +31,20 @@ Tokens = Sequence[str]
 def ngram_counts(tokens: Tokens, n: int) -> Counter[tuple[str, ...]]:
     """Count the ``n``-grams of a token sequence.
 
+    Parameters
+    ----------
+    tokens : sequence of str
+        The tokens.
+    n : int
+        Length of the n-grams.
+
+    Returns
+    -------
+    collections.Counter
+        Count of each n-gram, keyed by a tuple of ``n`` tokens.
+
+    Examples
+    --------
     >>> ngram_counts("a b a b".split(), 2)[("a", "b")]
     2
     """
@@ -44,6 +58,22 @@ def modified_precision(candidate: Tokens, references: Sequence[Tokens], n: int) 
     Each candidate ``n``-gram counts at most as often as it appears in any single
     reference, so repeating a common word cannot inflate the score.
 
+    Parameters
+    ----------
+    candidate : sequence of str
+        Tokens of the text to score.
+    references : sequence of sequence of str
+        Tokens of each reference.
+    n : int
+        Length of the n-grams.
+
+    Returns
+    -------
+    tuple of int
+        The clipped matches and the total.
+
+    Examples
+    --------
     >>> modified_precision(["the"] * 7, ["the cat is on the mat".split()], 1)
     (2, 7)
     """
@@ -68,6 +98,25 @@ def bleu(
     the reference closest in length to each candidate. ``smooth`` adds one to the
     matches and totals of every order above one (Lin and Och, 2004).
 
+    Parameters
+    ----------
+    candidates : sequence of sequence of str
+        Tokens of each candidate.
+    references : sequence of sequence of sequence of str
+        For each candidate, the tokens of one or more references.
+    max_n : int, default 4
+        Longest n-gram counted.
+    smooth : bool, default False
+        Whether to smooth the higher orders.
+
+    Returns
+    -------
+    BleuScore
+        The score from 0 to 1, with its precisions and brevity penalty. Without
+        smoothing it is 0 as soon as one order has no match.
+
+    Examples
+    --------
     >>> ref = "the cat sat on the mat".split()
     >>> bleu([ref], [[ref]]).score
     1.0
@@ -112,6 +161,22 @@ def _prf(overlap: float, n_cand: int, n_ref: int, beta: float = 1.0) -> RougeSco
 def rouge_n(candidate: Tokens, reference: Tokens, n: int = 2) -> RougeScore:
     """ROUGE-N: clipped ``n``-gram overlap over the reference (recall) and candidate.
 
+    Parameters
+    ----------
+    candidate : sequence of str
+        Tokens of the text to score.
+    reference : sequence of str
+        Tokens of the reference.
+    n : int, default 2
+        Length of the n-grams.
+
+    Returns
+    -------
+    RougeScore
+        Precision, recall and F-measure.
+
+    Examples
+    --------
     >>> rouge_n("the cat sat".split(), "the cat ran".split(), 1).recall  # doctest: +ELLIPSIS
     0.666...
     """
@@ -123,6 +188,20 @@ def rouge_n(candidate: Tokens, reference: Tokens, n: int = 2) -> RougeScore:
 def lcs_length(a: Tokens, b: Tokens) -> int:
     """Length of the longest common subsequence, by dynamic programming.
 
+    Parameters
+    ----------
+    a : sequence of str
+        First token sequence.
+    b : sequence of str
+        Second token sequence.
+
+    Returns
+    -------
+    int
+        The length, in tokens.
+
+    Examples
+    --------
     >>> lcs_length("police killed the gunman".split(), "police kill the gunman".split())
     3
     """
@@ -139,6 +218,20 @@ def rouge_l(candidate: Tokens, reference: Tokens, beta: float = 1.0) -> RougeSco
 
     In-sequence matches count without being contiguous, so word order matters but
     gaps do not.
+
+    Parameters
+    ----------
+    candidate : sequence of str
+        Tokens of the text to score.
+    reference : sequence of str
+        Tokens of the reference.
+    beta : float, default 1.0
+        Weight of recall relative to precision in the F-measure.
+
+    Returns
+    -------
+    RougeScore
+        Precision, recall and F-measure.
     """
     v.positive(beta, "beta")
     return _prf(lcs_length(candidate, reference), len(candidate), len(reference), beta)

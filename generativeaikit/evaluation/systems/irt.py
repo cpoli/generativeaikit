@@ -43,12 +43,42 @@ __all__ = [
 def irt_probabilities(
     ability: FloatArray, discrimination: FloatArray, difficulty: FloatArray
 ) -> FloatArray:
-    """:math:`\\sigma(a_i(\\theta_j - b_i))`, shape ``(models, items)``."""
+    """:math:`\\sigma(a_i(\\theta_j - b_i))`, shape ``(models, items)``.
+
+    Parameters
+    ----------
+    ability : numpy.ndarray
+        ``(models,)`` abilities.
+    discrimination : numpy.ndarray
+        ``(items,)`` discriminations ``a``.
+    difficulty : numpy.ndarray
+        ``(items,)`` difficulties ``b``.
+
+    Returns
+    -------
+    numpy.ndarray
+        Probability that each model answers each item correctly.
+    """
     return sigmoid(discrimination[None, :] * (ability[:, None] - difficulty[None, :]))
 
 
 def simulate_responses(n_models: int, n_items: int, seed: int) -> IRTData:
-    """Draw abilities, item parameters and Bernoulli responses from the 2PL model."""
+    """Draw abilities, item parameters and Bernoulli responses from the 2PL model.
+
+    Parameters
+    ----------
+    n_models : int
+        Number of models.
+    n_items : int
+        Number of items.
+    seed : int
+        Seed of the random generator.
+
+    Returns
+    -------
+    IRTData
+        Responses ``(models, items)`` and the parameters behind them.
+    """
     v.integer(n_models, "n_models", 1)
     v.integer(n_items, "n_items", 1)
     v.seed(seed)
@@ -67,6 +97,24 @@ def irt_loss_and_gradients(
 
     The penalty :math:`\\frac{\\lambda}{2N}(\\|\\theta\\|^2 + \\|\\alpha\\|^2 + \\|b\\|^2)`
     is the Gaussian prior of a MAP fit, :math:`N` the number of responses.
+
+    Parameters
+    ----------
+    theta : numpy.ndarray
+        ``(models,)`` abilities.
+    alpha : numpy.ndarray
+        ``(items,)`` log-discriminations.
+    b : numpy.ndarray
+        ``(items,)`` difficulties.
+    responses : numpy.ndarray of bool
+        ``(models, items)``, True where the answer is correct.
+    prior : float, default 1.0
+        Strength of the Gaussian prior; 0 turns it off.
+
+    Returns
+    -------
+    tuple
+        The loss, then its gradients for ``theta``, ``alpha`` and ``b``.
     """
     a = np.exp(alpha)
     diff = theta[:, None] - b[None, :]
@@ -85,7 +133,24 @@ def irt_loss_and_gradients(
 def fit_irt(
     responses: BoolArray, iterations: int = 400, lr: float = 0.05, prior: float = 1.0
 ) -> IRTFit:
-    """MAP fit by Adam on :math:`(\\theta, \\log a, b)`."""
+    """MAP fit by Adam on :math:`(\\theta, \\log a, b)`.
+
+    Parameters
+    ----------
+    responses : numpy.ndarray of bool
+        ``(models, items)``, True where the answer is correct.
+    iterations : int, default 400
+        Number of Adam steps.
+    lr : float, default 0.05
+        Learning rate.
+    prior : float, default 1.0
+        Strength of the Gaussian prior; 0 turns it off.
+
+    Returns
+    -------
+    IRTFit
+        Fitted abilities, discriminations and difficulties, and the loss at each step.
+    """
     v.array(responses, "responses", ndim=2)
     v.integer(iterations, "iterations", 1)
     m_models, n_items = responses.shape
@@ -109,7 +174,24 @@ def fit_irt(
 def estimate_ability(
     correct: BoolArray, discrimination: FloatArray, difficulty: FloatArray, iterations: int = 30
 ) -> float:
-    """MAP ability with a standard-normal prior, by Newton's method in one dimension."""
+    """MAP ability with a standard-normal prior, by Newton's method in one dimension.
+
+    Parameters
+    ----------
+    correct : numpy.ndarray of bool
+        ``(items,)``, True where the model answered correctly.
+    discrimination : numpy.ndarray
+        ``(items,)`` discriminations ``a``.
+    difficulty : numpy.ndarray
+        ``(items,)`` difficulties ``b``.
+    iterations : int, default 30
+        Number of Newton steps.
+
+    Returns
+    -------
+    float
+        The estimated ability.
+    """
     y = correct.astype(np.float64)
     theta = 0.0
     for _ in range(iterations):
@@ -123,7 +205,22 @@ def estimate_ability(
 def select_anchor_items(responses: BoolArray, n: int, seed: int) -> tuple[IntArray, FloatArray]:
     """Cluster items by their correctness pattern across models; take each medoid.
 
-    Returns the anchor indices and weights (cluster fractions, summing to 1).
+    The weights are the cluster fractions and sum to 1. Models that agree on many items
+    can leave a cluster empty, which gives fewer than ``n`` anchors.
+
+    Parameters
+    ----------
+    responses : numpy.ndarray of bool
+        ``(models, items)``, True where the answer is correct.
+    n : int
+        Number of clusters, so the largest number of anchors.
+    seed : int
+        Seed of the random generator.
+
+    Returns
+    -------
+    tuple of numpy.ndarray
+        Item index of each anchor, and the fraction of items it stands for.
     """
     v.integer(n, "n", 1)
     cols = responses.T.astype(np.float64)
@@ -151,6 +248,24 @@ def tiny_benchmark_estimate(
     The anchor estimate is :math:`\\sum_k w_k y_k`. The p-IRT estimate keeps the
     observed anchor results and fills every other item with
     :math:`\\sigma(a_i(\\hat\\theta - b_i))`.
+
+    Parameters
+    ----------
+    correct_on_anchors : numpy.ndarray of bool
+        ``(anchors,)``, True where the model answered correctly.
+    anchors : numpy.ndarray of int
+        ``(anchors,)`` item indices from :func:`select_anchor_items`.
+    weights : numpy.ndarray
+        ``(anchors,)`` cluster fractions, summing to 1.
+    discrimination : numpy.ndarray
+        ``(items,)`` discriminations ``a``.
+    difficulty : numpy.ndarray
+        ``(items,)`` difficulties ``b``.
+
+    Returns
+    -------
+    TinyBenchmarkEstimate
+        Both accuracy estimates and the estimated ability.
     """
     y = correct_on_anchors.astype(np.float64)
     theta = estimate_ability(correct_on_anchors, discrimination[anchors], difficulty[anchors])

@@ -29,6 +29,17 @@ def kmeans(x: FloatArray, k: int, seed: int, iterations: int = 50) -> tuple[Floa
     Seeding follows Arthur and Vassilvitskii, "k-means++: the advantages of careful
     seeding", SODA 2007; the updates are Lloyd's. An emptied cluster keeps its centre.
 
+    Parameters
+    ----------
+    x : numpy.ndarray
+        ``(n, d)`` points.
+    k : int
+        Number of clusters, at most ``n``.
+    seed : int
+        Seed of the k-means++ start.
+    iterations : int, default 50
+        Largest number of updates.
+
     Returns
     -------
     tuple of numpy.ndarray

@@ -8,7 +8,13 @@ Evaluation: breakthroughs
    "When a measure becomes a target, it ceases to be a good measure."
    -- Marilyn Strathern's summary of Goodhart's law, 1997
 
-A model is only as good as the number used to judge it. Speech recognition
+A model is only as good as the number used to judge it, and most of the rules
+for judging are older than the models. Weather forecasters learned to grade
+probabilities (the Brier score), Shannon measured prediction by counting
+guesses, psychologists corrected agreement for luck (Cohen's kappa), and
+librarians replaced accuracy by precision and recall.
+
+Speech recognition
 counted word errors with Levenshtein's edit distance and measured language
 models by perplexity. Machine translation and summarisation, which have no
 single right answer, settled for n-gram overlap with references (BLEU,
@@ -28,6 +34,11 @@ more problems: their training data may already contain the test set
 (contamination), and running every benchmark costs thousands of GPU hours
 (tinyBenchmarks).
 
+A score can also mislead. A difference may be luck (bootstrap tests), a
+benchmark may be solvable without reading the question (annotation
+artifacts), and a judge may reward length over quality (length-controlled
+win rates).
+
 This chronology traces those ideas through :mod:`generativeaikit.evaluation`. Each
 entry gives the method and its key equation, and links the code and a
 gallery example that reproduce it. **Several entries need a pretrained
@@ -43,6 +54,112 @@ truth.
 .. contents:: Timeline
    :local:
    :depth: 1
+
+1950 -- The Brier score
+-----------------------
+
+Weather services had begun to state chances of rain, and nobody agreed on
+how to grade them. Glenn Brier, at the US Weather Bureau, proposed the mean
+squared distance between the forecast probabilities :math:`f_{ij}` and what
+happened, :math:`o_{ij} \in \{0, 1\}`:
+
+.. math::
+
+   \mathrm{BS} = \frac{1}{N} \sum_{i=1}^{N} \sum_{j} (f_{ij} - o_{ij})^2 .
+
+A forecaster minimizes the expected score only by reporting their true
+belief. Rules with this property are now called *strictly proper*. The
+log-likelihood that trains every language model is another one, while the
+absolute error is not. In 1973 Allan Murphy split the two-class score into
+reliability, minus resolution, plus uncertainty. This separates "are the
+probabilities right?" from "do they tell the cases apart?", the distinction
+behind today's calibration studies.
+
+*Implementation:* :func:`generativeaikit.evaluation.systems.scoring_rules.brier_score`,
+:func:`~generativeaikit.evaluation.systems.scoring_rules.brier_decomposition` and
+:func:`~generativeaikit.evaluation.systems.scoring_rules.expected_penalty`.
+**Stand-in:** the weather is simulated, so the true chances are known.
+
+*References:* G. W. Brier, "Verification of forecasts expressed in terms of
+probability", *Monthly Weather Review* 78(1), 1–3 (1950),
+`doi:10.1175/1520-0493(1950)078\<0001:VOFEIT\>2.0.CO;2 <https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2>`__.
+A. H. Murphy, "A new vector partition of the probability score", *Journal
+of Applied Meteorology* 12(4), 595–600 (1973),
+`doi:10.1175/1520-0450(1973)012\<0595:ANVPOT\>2.0.CO;2 <https://doi.org/10.1175/1520-0450(1973)012%3C0595:ANVPOT%3E2.0.CO;2>`__.
+T. Gneiting and A. E. Raftery, "Strictly proper scoring rules, prediction,
+and estimation", *Journal of the American Statistical Association*
+102(477), 359–378 (2007),
+`doi:10.1198/016214506000001437 <https://doi.org/10.1198/016214506000001437>`__.
+
+.. minigallery:: ../../examples/evaluation/likelihood/plot_18_brier_score.py
+
+1951 -- Shannon's guessing game
+-------------------------------
+
+Claude Shannon wanted the entropy of English long before any machine could
+model it, so he used people as the model. A subject sees the text so far and
+guesses the next letter until right, and only the number of guesses is kept.
+An identical twin could rebuild the text from those numbers, so nothing is
+lost. If a fraction :math:`q_i` of the letters needs :math:`i` guesses, the
+entropy per letter of an ideal guesser lies between
+
+.. math::
+
+   \sum_i i\,(q_i - q_{i+1}) \log_2 i \;\le\; H \;\le\; -\sum_i q_i \log_2 q_i .
+
+With 100 letters of context he found 0.6 to 1.3 bits per letter. This is the
+first evaluation of next-symbol prediction, the task that language models
+are still trained on. Cover and King replaced counting by gambling in 1978,
+which reads the subject's probabilities off their bets.
+
+*Implementation:* :func:`generativeaikit.evaluation.systems.guessing.guess_ranks`,
+:func:`~generativeaikit.evaluation.systems.guessing.text_from_ranks` and
+:func:`~generativeaikit.evaluation.systems.guessing.guessing_bounds`.
+**Stand-in:** a character n-gram model replaces the human subject. It is not
+an ideal guesser, so only the upper bound is a true bound on the entropy.
+
+*References:* C. E. Shannon, "Prediction and entropy of printed English", *Bell System
+Technical Journal* 30(1), 50–64 (1951),
+`doi:10.1002/j.1538-7305.1951.tb01366.x <https://doi.org/10.1002/j.1538-7305.1951.tb01366.x>`__.
+T. M. Cover and R. C. King, "A convergent gambling estimate of the entropy
+of English", *IEEE Transactions on Information Theory* 24(4), 413–421
+(1978), `doi:10.1109/TIT.1978.1055912 <https://doi.org/10.1109/TIT.1978.1055912>`__.
+
+.. minigallery:: ../../examples/evaluation/likelihood/plot_19_guessing_game.py
+
+1960 -- Cohen's kappa
+---------------------
+
+Two annotators who agree on 82% of the items may be careful readers, or may
+both be answering "fine" nine times in ten without reading. Jacob Cohen
+corrected the observed agreement :math:`p_o` by the agreement :math:`p_e`
+that their label frequencies would give by chance:
+
+.. math::
+
+   \kappa = \frac{p_o - p_e}{1 - p_e}, \qquad
+   p_e = \sum_c p_{1c}\, p_{2c} .
+
+Kappa is 1 for perfect agreement and 0 for chance. It became the standard
+check on human labels, and now also on LLM judges. It has a known trap:
+Feinstein and Cicchetti showed in 1990 that equally reliable annotators get a
+much lower kappa when one label is rare, so the raw agreement and the label
+frequencies belong next to it.
+
+*Implementation:* :func:`generativeaikit.evaluation.systems.agreement.cohen_kappa`,
+:func:`~generativeaikit.evaluation.systems.agreement.agreement_table` and
+:func:`~generativeaikit.evaluation.systems.agreement.kappa_from_table`.
+**Stand-in:** :func:`~generativeaikit.evaluation.systems.agreement.simulate_annotators`
+draws annotators of known accuracy.
+
+*References:* J. Cohen, "A coefficient of agreement for nominal scales", *Educational
+and Psychological Measurement* 20(1), 37–46 (1960),
+`doi:10.1177/001316446002000104 <https://doi.org/10.1177/001316446002000104>`__.
+A. R. Feinstein and D. V. Cicchetti, "High agreement but low kappa: I. The
+problems of two paradoxes", *Journal of Clinical Epidemiology* 43(6),
+543–549 (1990), `doi:10.1016/0895-4356(90)90158-L <https://doi.org/10.1016/0895-4356(90)90158-L>`__.
+
+.. minigallery:: ../../examples/evaluation/comparisons/plot_20_cohen_kappa.py
 
 1966 -- Levenshtein distance and word error rate
 ------------------------------------------------
@@ -71,6 +188,37 @@ deletions, insertions, and reversals", *Soviet Physics Doklady* 10(8),
 707–710 (1966).
 
 .. minigallery:: ../../examples/evaluation/text_metrics/plot_01_levenshtein_wer.py
+
+1967 -- Precision, recall and the F-measure
+-------------------------------------------
+
+Cyril Cleverdon's Cranfield experiments compared indexing systems on a fixed
+set of documents and questions with known relevant answers, the design that
+every benchmark has copied since. Almost all documents are irrelevant to a
+question, so accuracy rewards a system that returns nothing. He reported the
+share of returned documents that are relevant (precision :math:`P`) and the
+share of relevant documents that are returned (recall :math:`R`), and found
+that they trade off. In 1974 Keith van Rijsbergen derived a family of single
+numbers from axioms about that trade-off, today written as
+
+.. math::
+
+   F_\beta = \frac{(1 + \beta^2)\, P R}{\beta^2 P + R},
+
+where :math:`\beta` says how many times more recall matters. ROUGE,
+BERTScore and extractive question answering all report :math:`F_1`.
+
+*Implementation:* :func:`generativeaikit.evaluation.systems.fmeasure.precision_recall`,
+:func:`~generativeaikit.evaluation.systems.fmeasure.f_measure`,
+:func:`~generativeaikit.evaluation.systems.fmeasure.precision_recall_curve` and
+:func:`~generativeaikit.evaluation.systems.fmeasure.average_precision`.
+
+*References:* C. W. Cleverdon, "The Cranfield tests on index language devices", *Aslib
+Proceedings* 19(6), 173–194 (1967), `doi:10.1108/eb050097 <https://doi.org/10.1108/eb050097>`__.
+C. J. van Rijsbergen, "Foundation of evaluation", *Journal of
+Documentation* 30(4), 365–373 (1974), `doi:10.1108/eb026584 <https://doi.org/10.1108/eb026584>`__.
+
+.. minigallery:: ../../examples/evaluation/text_metrics/plot_21_f_measure.py
 
 1977 -- Perplexity
 ------------------
@@ -180,6 +328,42 @@ summaries", *Text Summarization Branches Out*, 74–81 (2004),
 `ACL Anthology <https://aclanthology.org/W04-1013/>`__.
 
 .. minigallery:: ../../examples/evaluation/text_metrics/plot_05_rouge.py
+
+2004 -- Bootstrap significance tests
+------------------------------------
+
+BLEU gives one number for a whole test set, so there is no spread over
+sentences to put in a t-test, and small gains were being published as
+progress. Philipp Koehn applied Efron's 1979 bootstrap: draw sentences from
+the test set with replacement, score both systems on the *same* draw, and
+repeat. With :math:`s_i` the n-gram counts of sentence :math:`i`, each new
+score needs only a sum,
+
+.. math::
+
+   \mathrm{BLEU}^{*} = g\Big(\sum_{i=1}^{n} w_i\, s_i\Big), \\
+   (w_1, \dots, w_n) \sim \mathrm{Multinomial}\big(n;\, \tfrac1n, \dots, \tfrac1n\big),
+
+so thousands of test sets cost almost nothing. If one system wins on 95% of
+them, the difference is called significant. The same resampling gives the
+error bars on language-model leaderboards.
+
+*Implementation:* :func:`generativeaikit.evaluation.systems.significance.paired_bootstrap`,
+:func:`~generativeaikit.evaluation.systems.significance.bleu_statistics` and
+:func:`~generativeaikit.evaluation.systems.significance.bleu_from_statistics`.
+**Stand-in:** :func:`~generativeaikit.evaluation.systems.significance.corrupt_sentences`
+replaces random words to imitate a translation system.
+
+*References:* B. Efron, "Bootstrap methods: another look at the jackknife", *Annals of
+Statistics* 7(1), 1–26 (1979), `doi:10.1214/aos/1176344552 <https://doi.org/10.1214/aos/1176344552>`__.
+P. Koehn, "Statistical significance tests for machine translation
+evaluation", *EMNLP*, 388–395 (2004),
+`W04-3250 <https://aclanthology.org/W04-3250/>`__.
+Y. Graham, N. Mathur and T. Baldwin, "Randomized significance tests in
+machine translation", *Ninth Workshop on Statistical Machine Translation*,
+266–274 (2014), `doi:10.3115/v1/W14-3333 <https://doi.org/10.3115/v1/W14-3333>`__.
+
+.. minigallery:: ../../examples/evaluation/text_metrics/plot_22_bootstrap_bleu.py
 
 2016 -- Inception Score
 -----------------------
@@ -297,6 +481,42 @@ S. Gelly, "Assessing generative models via precision and recall",
 `arXiv:1806.00035 <https://arxiv.org/abs/1806.00035>`__.
 
 .. minigallery:: ../../examples/evaluation/generative/plot_09_prd.py
+
+2018 -- Annotation artifacts
+----------------------------
+
+Natural language inference asks whether a premise entails a hypothesis,
+which cannot be answered from the hypothesis alone. Two groups trained
+classifiers on exactly that and beat chance by a wide margin: Gururangan and
+colleagues reached about 67% on SNLI, where chance is 33%. The crowd workers
+who wrote the hypotheses had habits, such as "nobody" for a contradiction,
+which show up in the pointwise mutual information between words and labels:
+
+.. math::
+
+   \mathrm{PMI}(w, c) = \log \frac{p(w, c)}{p(w)\, p(c)} .
+
+Models that seemed to reason were partly reading the habits, and they did
+worse on the pairs that the hypothesis-only model got wrong. Running a
+baseline that sees only part of the input has since become a standard check
+on a new benchmark.
+
+*Implementation:* :func:`generativeaikit.evaluation.systems.artifacts.fit_naive_bayes`,
+:func:`~generativeaikit.evaluation.systems.artifacts.naive_bayes_scores`,
+:func:`~generativeaikit.evaluation.systems.artifacts.pair_features` and
+:func:`~generativeaikit.evaluation.systems.artifacts.artifact_pmi`.
+**Stand-in:** :func:`~generativeaikit.evaluation.systems.artifacts.nli_dataset`
+writes template sentences with a chosen fraction of habits, in place of SNLI,
+and naive Bayes replaces the neural classifiers.
+
+*References:* S. Gururangan, S. Swayamdipta, O. Levy, R. Schwartz, S. R. Bowman and
+N. A. Smith, "Annotation artifacts in natural language inference data",
+*NAACL*, 107–112 (2018), `doi:10.18653/v1/N18-2017 <https://doi.org/10.18653/v1/N18-2017>`__.
+A. Poliak, J. Naradowsky, A. Haldar, R. Rudinger and B. Van Durme,
+"Hypothesis only baselines in natural language inference", *\*SEM*,
+180–191 (2018), `doi:10.18653/v1/S18-2023 <https://doi.org/10.18653/v1/S18-2023>`__.
+
+.. minigallery:: ../../examples/evaluation/comparisons/plot_23_annotation_artifacts.py
 
 2019 -- BERTScore
 -----------------
@@ -542,3 +762,34 @@ M. Yurochkin, "tinyBenchmarks: evaluating LLMs with fewer examples", arXiv
 preprint (2024), `arXiv:2402.14992 <https://arxiv.org/abs/2402.14992>`__.
 
 .. minigallery:: ../../examples/evaluation/comparisons/plot_17_tiny_benchmarks.py
+
+2024 -- Length-controlled win rates
+-----------------------------------
+
+AlpacaEval ranks chat models by how often an LLM judge prefers them to a
+baseline, and judges like long answers. Yann Dubois and colleagues asked what
+the win rate would be if both answers were equally long. They regressed the
+verdicts on the difference in length :math:`\Delta`,
+
+.. math::
+
+   P(\text{win}) = \sigma\!\left(\theta +
+   \phi \tanh\frac{\Delta}{\operatorname{std}(\Delta)}\right), \\
+   \text{controlled win rate} = \sigma(\theta) ,
+
+and predicted at :math:`\Delta = 0`. The rank correlation with the human
+Chatbot Arena rose from 0.94 to 0.98, and padding answers stopped paying. The
+control is a regression, not a cure: if better answers really are longer, it
+takes away credit that was earned.
+
+*Implementation:* :func:`~generativeaikit.evaluation.systems.length_control.length_controlled_win_rate`
+and :func:`~generativeaikit.evaluation.systems.length_control.length_feature`.
+The paper's extra term for the difficulty of each instruction is left out.
+**Stand-in:** :func:`~generativeaikit.evaluation.systems.length_control.simulate_length_study`
+simulates a judge with a known length bias.
+
+*References:* Y. Dubois, B. Galambosi, P. Liang and T. B. Hashimoto, "Length-controlled
+AlpacaEval: a simple way to debias automatic evaluators" (2024),
+`arXiv:2404.04475 <https://arxiv.org/abs/2404.04475>`__.
+
+.. minigallery:: ../../examples/evaluation/comparisons/plot_24_length_control.py

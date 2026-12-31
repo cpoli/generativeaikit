@@ -43,6 +43,22 @@ def pass_at_k(n: int, c: int, k: int) -> float:
     the probability that a random size-``k`` subset of the samples has a correct
     one. The product form avoids huge binomials.
 
+    Parameters
+    ----------
+    n : int
+        Number of samples drawn for the problem.
+    c : int
+        How many of them are correct, from 0 to ``n``.
+    k : int
+        Number of attempts allowed, from 1 to ``n``.
+
+    Returns
+    -------
+    float
+        The estimated probability; 1 when fewer than ``k`` samples are wrong.
+
+    Examples
+    --------
     >>> pass_at_k(10, 1, 3)  # doctest: +ELLIPSIS
     0.3...
     """
@@ -53,7 +69,22 @@ def pass_at_k(n: int, c: int, k: int) -> float:
 
 
 def pass_at_k_enumerated(n: int, c: int, k: int) -> float:
-    """Brute force: the fraction of all ``k``-subsets that contain a correct sample."""
+    """Brute force: the fraction of all ``k``-subsets that contain a correct sample.
+
+    Parameters
+    ----------
+    n : int
+        Number of samples drawn for the problem, at most 20.
+    c : int
+        How many of them are correct, from 0 to ``n``.
+    k : int
+        Number of attempts allowed, from 1 to ``n``.
+
+    Returns
+    -------
+    float
+        The same value as :func:`pass_at_k`.
+    """
     _check(n, c, k)
     if n > 20:
         raise ValueError("enumeration is limited to n <= 20")
@@ -62,7 +93,22 @@ def pass_at_k_enumerated(n: int, c: int, k: int) -> float:
 
 
 def naive_pass_at_k(n: int, c: int, k: int) -> float:
-    """The plug-in :math:`1 - (1 - c/n)^k`, which is biased low."""
+    """The plug-in :math:`1 - (1 - c/n)^k`, which is biased low for ``k > 1``.
+
+    Parameters
+    ----------
+    n : int
+        Number of samples drawn for the problem.
+    c : int
+        How many of them are correct, from 0 to ``n``.
+    k : int
+        Number of attempts allowed, from 1 to ``n``.
+
+    Returns
+    -------
+    float
+        The biased estimate.
+    """
     _check(n, c, k)
     return float(1 - (1 - c / n) ** k)
 
@@ -70,7 +116,24 @@ def naive_pass_at_k(n: int, c: int, k: int) -> float:
 def simulate_pass_at_k(
     success_probs: FloatArray, n: int, ks: Sequence[int], seed: int
 ) -> PassAtKStudy:
-    """Draw ``n`` samples per problem and average each estimator over problems."""
+    """Draw ``n`` samples per problem and average each estimator over problems.
+
+    Parameters
+    ----------
+    success_probs : numpy.ndarray
+        ``(problems,)`` chance that one sample solves each problem.
+    n : int
+        Number of samples drawn per problem.
+    ks : sequence of int
+        Values of ``k`` to evaluate, each at most ``n``.
+    seed : int
+        Seed of the random generator.
+
+    Returns
+    -------
+    PassAtKStudy
+        True, unbiased and naive pass@k, each ``(len(ks),)``.
+    """
     v.array(success_probs, "success_probs", ndim=1, kind="f")
     v.seed(seed)
     rng = np.random.default_rng(seed)

@@ -32,7 +32,24 @@ __all__ = ["kl_divergence", "mauve", "prd_curve", "prd_scores", "quantize"]
 def quantize(
     features_p: FloatArray, features_q: FloatArray, clusters: int, seed: int
 ) -> Histograms:
-    """Cluster the pooled features and return each set's cluster frequencies."""
+    """Cluster the pooled features and return each set's cluster frequencies.
+
+    Parameters
+    ----------
+    features_p : numpy.ndarray
+        ``(n, d)`` features of the reference set.
+    features_q : numpy.ndarray
+        ``(m, d)`` features of the model set.
+    clusters : int
+        Number of k-means clusters.
+    seed : int
+        Seed of the random generator.
+
+    Returns
+    -------
+    Histograms
+        Both histograms, ``(clusters,)``, and the cluster centres, ``(clusters, d)``.
+    """
     v.array(features_p, "features_p", ndim=2, kind="f")
     v.array(features_q, "features_q", ndim=2, kind="f")
     centers, labels = kmeans(np.vstack([features_p, features_q]), clusters, seed)
@@ -58,6 +75,22 @@ def prd_curve(p: FloatArray, q: FloatArray, n_angles: int = 1001) -> PRDCurve:
     ``p`` is the reference and ``q`` the model. Angles span the open interval
     :math:`(0, \\pi/2)`, and an odd ``n_angles`` puts :math:`\\theta = \\pi/4` on the grid.
 
+    Parameters
+    ----------
+    p : numpy.ndarray
+        ``(clusters,)`` histogram of the reference (human) set, summing to 1.
+    q : numpy.ndarray
+        ``(clusters,)`` histogram of the model set, summing to 1.
+    n_angles : int, default 1001
+        Number of points on the curve.
+
+    Returns
+    -------
+    PRDCurve
+        Precision, recall and slope, each ``(n_angles,)``.
+
+    Examples
+    --------
     >>> c = prd_curve(np.array([0.5, 0.5]), np.array([0.5, 0.5]), 3)
     >>> round(c.f_beta(1.0), 12)
     1.0
@@ -78,7 +111,28 @@ def prd_scores(
     seed: int = 0,
     n_angles: int = 1001,
 ) -> PRDCurve:
-    """Average :func:`prd_curve` over ``runs`` independent k-means quantizations."""
+    """Average :func:`prd_curve` over ``runs`` independent k-means quantizations.
+
+    Parameters
+    ----------
+    features_p : numpy.ndarray
+        ``(n, d)`` features of the reference set.
+    features_q : numpy.ndarray
+        ``(m, d)`` features of the model set.
+    clusters : int, default 20
+        Number of k-means clusters.
+    runs : int, default 5
+        Number of quantizations to average.
+    seed : int, default 0
+        Seed of the first run; run ``r`` uses ``seed + r``.
+    n_angles : int, default 1001
+        Number of points on the curve.
+
+    Returns
+    -------
+    PRDCurve
+        The averaged curve.
+    """
     v.integer(runs, "runs", 1)
     curves = [
         prd_curve(*_pq(quantize(features_p, features_q, clusters, seed + r)), n_angles)
@@ -98,6 +152,20 @@ def _pq(h: Histograms) -> tuple[FloatArray, FloatArray]:
 def kl_divergence(p: FloatArray, q: FloatArray) -> float:
     """:math:`\\sum p \\log(p/q)`, with :math:`0 \\log 0 = 0` and ``inf`` if ``q`` misses mass.
 
+    Parameters
+    ----------
+    p : numpy.ndarray
+        ``(k,)`` probabilities.
+    q : numpy.ndarray
+        ``(k,)`` probabilities.
+
+    Returns
+    -------
+    float
+        The divergence in nats.
+
+    Examples
+    --------
     >>> kl_divergence(np.array([0.5, 0.5]), np.array([0.5, 0.5]))
     0.0
     """
@@ -115,6 +183,24 @@ def mauve(p: FloatArray, q: FloatArray, scaling: float = 5.0, n_points: int = 10
     closed with the points :math:`(0, 1)` and :math:`(1, 0)`. Equal histograms give
     exactly 1.
 
+    Parameters
+    ----------
+    p : numpy.ndarray
+        ``(clusters,)`` histogram of the reference (human) set, summing to 1.
+    q : numpy.ndarray
+        ``(clusters,)`` histogram of the model set, summing to 1.
+    scaling : float, default 5.0
+        The constant ``c`` that multiplies each divergence.
+    n_points : int, default 101
+        Number of mixture weights strictly between 0 and 1.
+
+    Returns
+    -------
+    MauveResult
+        The area and the ``n_points + 2`` points of the frontier.
+
+    Examples
+    --------
     >>> round(mauve(np.array([0.3, 0.7]), np.array([0.3, 0.7])).score, 12)
     1.0
     """

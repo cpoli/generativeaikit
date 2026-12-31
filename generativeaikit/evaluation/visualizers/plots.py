@@ -52,7 +52,24 @@ def plot_edit_alignment(
     hypothesis: Sequence[str],
     ax: Axes | None = None,
 ) -> Axes:
-    """Reference over hypothesis, one coloured column per edit operation."""
+    """Reference over hypothesis, one coloured column per edit operation.
+
+    Parameters
+    ----------
+    alignment : EditAlignment
+        Alignment from :func:`levenshtein`.
+    reference : sequence of str
+        The reference that was aligned.
+    hypothesis : sequence of str
+        The hypothesis that was aligned.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     i = j = 0
     for col, op in enumerate(alignment.operations):
@@ -80,7 +97,28 @@ def plot_curves(
     reference: float | None = None,
     ax: Axes | None = None,
 ) -> Axes:
-    """One labelled line per entry of ``curves``, plus an optional dashed level."""
+    """One labelled line per entry of ``curves``, plus an optional dashed level.
+
+    Parameters
+    ----------
+    x : numpy.ndarray
+        ``(n,)`` horizontal positions.
+    curves : dict of str to numpy.ndarray
+        ``(n,)`` values of each line, keyed by its label.
+    xlabel : str, optional
+        Label of the horizontal axis.
+    ylabel : str, optional
+        Label of the vertical axis.
+    reference : float, optional
+        Height of the dashed line; none by default.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     for name, y in curves.items():
         ax.plot(x, y, marker="o", markersize=3, label=name)
@@ -100,7 +138,28 @@ def plot_metric_bars(
     xlabel: str = "",
     ax: Axes | None = None,
 ) -> Axes:
-    """Horizontal bars, top to bottom in the given order, optionally with error bars."""
+    """Horizontal bars, top to bottom in the given order, optionally with error bars.
+
+    Parameters
+    ----------
+    names : sequence of str
+        Label of each bar.
+    values : numpy.ndarray
+        ``(n,)`` bar lengths.
+    errors : numpy.ndarray, optional
+        ``(n,)`` half-lengths of the error bars; none by default.
+    highlight : str, optional
+        Name of the bar to draw in the accent colour.
+    xlabel : str, optional
+        Label of the horizontal axis.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     colours = [_HIGHLIGHT if n == highlight else _OBSERVED for n in names]
     ax.barh(list(names), values, xerr=errors, color=colours, capsize=3)
@@ -110,7 +169,20 @@ def plot_metric_bars(
 
 
 def plot_reliability(diagram: ReliabilityDiagram, ax: Axes | None = None) -> Axes:
-    """Accuracy against confidence per bin, with the diagonal of perfect calibration."""
+    """Accuracy against confidence per bin, with the diagonal of perfect calibration.
+
+    Parameters
+    ----------
+    diagram : ReliabilityDiagram
+        Bins from :func:`reliability_diagram`; empty ones are skipped.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     width = np.diff(diagram.edges)
     filled = diagram.counts > 0
@@ -144,7 +216,22 @@ def plot_reliability(diagram: ReliabilityDiagram, ax: Axes | None = None) -> Axe
 def plot_rating_trajectories(
     elo: EloRatings, names: Sequence[str] | None = None, ax: Axes | None = None
 ) -> Axes:
-    """Each player's Elo rating after every game."""
+    """Each player's Elo rating after every game.
+
+    Parameters
+    ----------
+    elo : EloRatings
+        Ratings from :func:`elo_ratings`.
+    names : sequence of str, optional
+        Player names; ``player 0``, ``player 1`` and so on by default.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     for p in range(elo.history.shape[1]):
         ax.plot(elo.history[:, p], label=names[p] if names else f"player {p}")
@@ -160,7 +247,26 @@ def plot_rating_recovery(
     upper: FloatArray | None = None,
     ax: Axes | None = None,
 ) -> Axes:
-    """Estimated against true skill, with the identity line and optional intervals."""
+    """Estimated against true skill, with the identity line and optional intervals.
+
+    Parameters
+    ----------
+    true : numpy.ndarray
+        ``(n_players,)`` true skills.
+    estimates : dict of str to numpy.ndarray
+        ``(n_players,)`` estimates of each method, keyed by its label.
+    lower : numpy.ndarray, optional
+        ``(n_players,)`` lower interval ends for the first method.
+    upper : numpy.ndarray, optional
+        ``(n_players,)`` upper interval ends; drawn only if ``lower`` is given too.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     for name, est in estimates.items():
         ax.scatter(true, est, label=name, s=20)
@@ -179,7 +285,17 @@ def plot_feature_scatter(
 ) -> tuple[Axes, FloatArray]:
     """Project every set onto the top-2 principal axes of their union.
 
-    Returns the ``Axes`` and the ``(d, 2)`` projection matrix.
+    Parameters
+    ----------
+    sets : dict of str to numpy.ndarray
+        ``(n, d)`` features of each set, keyed by its label.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
+
+    Returns
+    -------
+    tuple
+        The axes drawn on and the ``(d, 2)`` projection matrix.
     """
     ax = _axes(ax)
     union = np.concatenate(list(sets.values()))
@@ -195,7 +311,20 @@ def plot_feature_scatter(
 
 
 def plot_prd_curves(curves: dict[str, PRDCurve], ax: Axes | None = None) -> Axes:
-    """Precision against recall for each model's PRD curve."""
+    """Precision against recall for each model's PRD curve.
+
+    Parameters
+    ----------
+    curves : dict of str to PRDCurve
+        Curve of each model, keyed by its label.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     for name, c in curves.items():
         ax.plot(c.recall, c.precision, label=name)
@@ -205,7 +334,20 @@ def plot_prd_curves(curves: dict[str, PRDCurve], ax: Axes | None = None) -> Axes
 
 
 def plot_mauve_curve(results: dict[str, MauveResult], ax: Axes | None = None) -> Axes:
-    """The divergence frontiers, with the MAUVE score (area) in each label."""
+    """The divergence frontiers, with the MAUVE score (area) in each label.
+
+    Parameters
+    ----------
+    results : dict of str to MauveResult
+        Result of each model, keyed by its label.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     for name, r in results.items():
         (line,) = ax.plot(r.x, r.y, label=f"{name}: MAUVE {r.score:.3f}")
@@ -226,7 +368,24 @@ def plot_similarity_matrix(
     cols: Sequence[str],
     ax: Axes | None = None,
 ) -> Axes:
-    """Heat map with each row's greedy match circled."""
+    """Heat map with each row's greedy match circled.
+
+    Parameters
+    ----------
+    similarity : numpy.ndarray
+        ``(rows, cols)`` similarities, shown on a scale from -1 to 1.
+    rows : sequence of str
+        Tokens down the side.
+    cols : sequence of str
+        Tokens along the bottom.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     ax.imshow(similarity, cmap="Blues", vmin=-1, vmax=1)
     best = similarity.argmax(1)
@@ -243,7 +402,26 @@ def plot_score_histograms(
     bins: int = 30,
     ax: Axes | None = None,
 ) -> Axes:
-    """Overlaid histograms of a score for the two classes ``labels == 0`` and ``== 1``."""
+    """Overlaid histograms of a score for the two classes ``labels == 0`` and ``== 1``.
+
+    Parameters
+    ----------
+    scores : numpy.ndarray
+        ``(n,)`` scores.
+    labels : numpy.ndarray of int
+        ``(n,)`` classes, 0 or 1.
+    names : tuple of str, optional
+        Labels of classes 0 and 1; "unseen" and "seen" by default.
+    bins : int, default 30
+        Number of shared bins.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     lab = np.asarray(labels)
     edges = np.histogram_bin_edges(scores, bins)

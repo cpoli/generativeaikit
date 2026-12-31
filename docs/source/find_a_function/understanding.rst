@@ -110,5 +110,26 @@ generativeaikit.evaluation
    * - Shorten a benchmark
      - :func:`~generativeaikit.evaluation.fit_irt`, :func:`~generativeaikit.evaluation.tiny_benchmark_estimate`
      - :doc:`/api/gallery/evaluation/comparisons/plot_17_tiny_benchmarks`
+   * - Grade probability forecasts
+     - :func:`~generativeaikit.evaluation.brier_score`, :func:`~generativeaikit.evaluation.brier_decomposition`
+     - :doc:`/api/gallery/evaluation/likelihood/plot_18_brier_score`
+   * - Estimate entropy from guesses
+     - :func:`~generativeaikit.evaluation.guess_ranks`, :func:`~generativeaikit.evaluation.guessing_bounds`
+     - :doc:`/api/gallery/evaluation/likelihood/plot_19_guessing_game`
+   * - Check that annotators agree
+     - :func:`~generativeaikit.evaluation.cohen_kappa`, :func:`~generativeaikit.evaluation.agreement_table`
+     - :doc:`/api/gallery/evaluation/comparisons/plot_20_cohen_kappa`
+   * - Score a detector of rare cases
+     - :func:`~generativeaikit.evaluation.precision_recall`, :func:`~generativeaikit.evaluation.f_measure`, :func:`~generativeaikit.evaluation.average_precision`
+     - :doc:`/api/gallery/evaluation/text_metrics/plot_21_f_measure`
+   * - Test whether a difference is luck
+     - :func:`~generativeaikit.evaluation.paired_bootstrap`, :func:`~generativeaikit.evaluation.bleu_statistics`
+     - :doc:`/api/gallery/evaluation/text_metrics/plot_22_bootstrap_bleu`
+   * - Find shortcuts in a benchmark
+     - :func:`~generativeaikit.evaluation.artifact_pmi`, :func:`~generativeaikit.evaluation.fit_naive_bayes`
+     - :doc:`/api/gallery/evaluation/comparisons/plot_23_annotation_artifacts`
+   * - Remove a judge's length bias
+     - :func:`~generativeaikit.evaluation.length_controlled_win_rate`
+     - :doc:`/api/gallery/evaluation/comparisons/plot_24_length_control`
 
 Everything else: :doc:`API reference </api/evaluation>` · :doc:`examples </api/gallery/evaluation/index>` · :doc:`exercises </exercises/evaluation>`.

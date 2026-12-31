@@ -32,6 +32,20 @@ __all__ = ["auroc", "membership_scores", "min_k_prob"]
 def min_k_prob(log_probs: FloatArray, k: float = 0.2) -> float:
     """Mean of the lowest :math:`\\lceil kN \\rceil` token log-probabilities.
 
+    Parameters
+    ----------
+    log_probs : numpy.ndarray
+        ``(n,)`` natural-log probabilities, one per token.
+    k : float, default 0.2
+        Fraction of the tokens to keep, above 0 and at most 1.
+
+    Returns
+    -------
+    float
+        The mean, at most 0; higher suggests a text seen in training.
+
+    Examples
+    --------
     >>> min_k_prob(np.log(np.array([0.9, 0.5, 0.1, 0.8, 0.7])), k=0.4)  # doctest: +ELLIPSIS
     -1.497...
     """
@@ -49,6 +63,20 @@ def auroc(positive: FloatArray, negative: FloatArray) -> float:
 
     Computed from midranks (the Mann-Whitney statistic).
 
+    Parameters
+    ----------
+    positive : numpy.ndarray
+        ``(n,)`` scores of the positive class.
+    negative : numpy.ndarray
+        ``(m,)`` scores of the negative class.
+
+    Returns
+    -------
+    float
+        The area: 1 for perfect separation, 0.5 for chance.
+
+    Examples
+    --------
     >>> auroc(np.array([3.0, 2.0]), np.array([1.0, 2.0]))
     0.875
     """
@@ -72,7 +100,24 @@ def membership_scores(
     method: Literal["min_k", "loss"] = "min_k",
     k: float = 0.2,
 ) -> FloatArray:
-    """Higher means 'more likely seen': Min-K% Prob, or the negative mean loss."""
+    """Higher means 'more likely seen': Min-K% Prob, or the negative mean loss.
+
+    Parameters
+    ----------
+    model : CharNGramModel
+        Fitted character model from :func:`fit_char_ngram`.
+    passages : sequence of str
+        Texts to score.
+    method : {"min_k", "loss"}, default "min_k"
+        Which score to use.
+    k : float, default 0.2
+        Fraction of characters that Min-K% keeps; ``"loss"`` ignores it.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(len(passages),)`` scores.
+    """
     if method not in ("min_k", "loss"):
         raise ValueError("method must be 'min_k' or 'loss'")
     out = []

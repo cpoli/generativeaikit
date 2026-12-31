@@ -52,6 +52,18 @@
   `randomize_top_layers`, `rank_correlation`, `word_corpus`, `train_word_model`,
   `control_labels`, `probe_selectivity`, `Selectivity`, `equality_inputs`, `equality_label`,
   `train_equality`, `interchange`, `interchange_accuracy` and `align_subspace`.
+- `evaluation`: seven more breakthroughs in the history, each with an example and an
+  exercise: the Brier score, Shannon's guessing game, Cohen's kappa, precision, recall and
+  the F-measure, bootstrap significance tests, annotation artifacts and length-controlled
+  win rates. New functions and classes: `agreement_table`, `artifact_pmi`,
+  `average_precision`, `bleu_from_statistics`, `bleu_statistics`, `brier_decomposition`,
+  `brier_score`, `cohen_kappa`, `corrupt_sentences`, `expected_penalty`, `f_measure`,
+  `fit_naive_bayes`, `guess_ranks`, `guessing_bounds`, `kappa_from_table`,
+  `length_controlled_win_rate`, `length_feature`, `naive_bayes_scores`, `nli_dataset`,
+  `pair_features`, `paired_bootstrap`, `precision_recall`, `precision_recall_curve`,
+  `simulate_annotators`, `simulate_length_study`, `text_from_ranks`, `BootstrapComparison`,
+  `BrierDecomposition`, `GuessingBounds`, `KappaResult`, `LengthControlFit`, `LengthStudy`,
+  `NLIDataset`, `NaiveBayesClassifier` and `PrecisionRecallCurve`.
 
 ### Changed
 
@@ -68,6 +80,8 @@
   what each function returns.
 - `interpretability`: the API reference describes every parameter, with its shape and default,
   and what each function returns.
+- `evaluation`: the API reference describes every parameter, with its shape and default, and
+  what each function returns.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for
   fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time
   and peak memory falls by about 40%; results are bit-identical. Up to 256 MiB of freed

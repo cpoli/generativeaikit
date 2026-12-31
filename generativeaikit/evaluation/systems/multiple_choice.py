@@ -42,6 +42,28 @@ def cloze_questions(
 
     Option lengths vary between ``min_length`` and ``max_length`` characters, which
     is what makes summed log-likelihood favour short options.
+
+    Parameters
+    ----------
+    text : str
+        Source text, at least twice ``context_chars + max_length`` long.
+    n : int
+        Number of questions.
+    seed : int
+        Seed of the random generator.
+    context_chars : int, default 80
+        Length of each stem, in characters.
+    n_choices : int, default 4
+        Options per question, the true one included.
+    min_length : int, default 12
+        Shortest option, in characters.
+    max_length : int, default 36
+        Longest option, in characters.
+
+    Returns
+    -------
+    ClozeQuestions
+        Stems, options and the index of each true option.
     """
     v.integer(n, "n", 1)
     v.seed(seed)
@@ -77,6 +99,22 @@ def score_choices(
     ``"sum"`` is the total log-probability, ``"mean"`` divides by length, and
     ``"pmi"`` subtracts the option's log-probability after a bare newline, so
     options that are likely anywhere get no credit for it.
+
+    Parameters
+    ----------
+    model : CharNGramModel
+        Fitted character model from :func:`fit_char_ngram`.
+    context : str
+        The stem.
+    choices : sequence of str
+        The options.
+    method : {"sum", "mean", "pmi"}, default "sum"
+        How to score an option.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(len(choices),)`` scores; the highest is the answer.
     """
     if method not in ("sum", "mean", "pmi"):
         raise ValueError("method must be 'sum', 'mean' or 'pmi'")
@@ -95,7 +133,22 @@ def score_choices(
 def evaluate_multiple_choice(
     model: CharNGramModel, questions: ClozeQuestions, method: Method = "sum"
 ) -> MultipleChoiceResult:
-    """Pick the top-scoring option per question; report accuracy and its standard error."""
+    """Pick the top-scoring option per question; report accuracy and its standard error.
+
+    Parameters
+    ----------
+    model : CharNGramModel
+        Fitted character model from :func:`fit_char_ngram`.
+    questions : ClozeQuestions
+        Questions from :func:`cloze_questions`.
+    method : {"sum", "mean", "pmi"}, default "sum"
+        How to score an option; see :func:`score_choices`.
+
+    Returns
+    -------
+    MultipleChoiceResult
+        The accuracy, its standard error and the choices made.
+    """
     preds = np.array(
         [
             int(np.argmax(score_choices(model, c, ch, method)))

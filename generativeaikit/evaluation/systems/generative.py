@@ -46,6 +46,26 @@ def gaussian_mixture_features(
 ) -> FeatureSet:
     """Draw ``n`` samples from an isotropic Gaussian mixture.
 
+    Parameters
+    ----------
+    n : int
+        Number of samples.
+    means : numpy.ndarray
+        ``(k, d)`` component means.
+    scale : float
+        Standard deviation of every component.
+    seed : int
+        Seed of the random generator.
+    weights : numpy.ndarray, optional
+        ``(k,)`` component probabilities; equal by default.
+
+    Returns
+    -------
+    FeatureSet
+        Samples ``(n, d)`` and their components ``(n,)``.
+
+    Examples
+    --------
     >>> fs = gaussian_mixture_features(6, np.eye(3), 0.1, seed=0)
     >>> fs.x.shape, fs.labels.shape
     ((6, 3), (6,))
@@ -65,7 +85,22 @@ def gaussian_mixture_features(
 
 
 def random_projection(d_in: int, d_out: int, seed: int) -> RandomProjection:
-    """A frozen random 'feature extractor', the stand-in for Inception pool features."""
+    """A frozen random 'feature extractor', the stand-in for Inception pool features.
+
+    Parameters
+    ----------
+    d_in : int
+        Input dimension.
+    d_out : int
+        Feature dimension.
+    seed : int
+        Seed of the random generator.
+
+    Returns
+    -------
+    RandomProjection
+        The weights ``(d_in, d_out)`` and bias ``(d_out,)``.
+    """
     v.integer(d_in, "d_in", 1)
     v.integer(d_out, "d_out", 1)
     v.seed(seed)
@@ -75,7 +110,20 @@ def random_projection(d_in: int, d_out: int, seed: int) -> RandomProjection:
 
 
 def extract(proj: RandomProjection, x: FloatArray) -> FloatArray:
-    """Features :math:`\\tanh(xW + b)`, shape ``(n, d_out)``."""
+    """Features :math:`\\tanh(xW + b)`, shape ``(n, d_out)``.
+
+    Parameters
+    ----------
+    proj : RandomProjection
+        The frozen extractor.
+    x : numpy.ndarray
+        ``(n, d_in)`` inputs.
+
+    Returns
+    -------
+    numpy.ndarray
+        The features, each between -1 and 1.
+    """
     v.array(x, "x", ndim=2, kind="f")
     if x.shape[1] != proj.W.shape[0]:
         raise ValueError("x has the wrong number of columns for this projection")
@@ -88,6 +136,20 @@ def class_posteriors(x: FloatArray, means: FloatArray, scale: float) -> FloatArr
 
     This plays the role of the Inception classifier: confident on samples near one
     mean, uncertain between means.
+
+    Parameters
+    ----------
+    x : numpy.ndarray
+        ``(n, d)`` samples.
+    means : numpy.ndarray
+        ``(k, d)`` component means.
+    scale : float
+        Standard deviation of every component.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, k)`` posteriors; rows sum to 1.
     """
     v.array(x, "x", ndim=2, kind="f")
     v.positive(scale, "scale")
@@ -101,6 +163,20 @@ def inception_score(probs: FloatArray, splits: int = 1) -> InceptionScore:
     It is high when each sample is classified confidently (sharp :math:`p(y|x)`) and
     the classes are used evenly (flat :math:`p(y)`); it lies in :math:`[1, K]`.
 
+    Parameters
+    ----------
+    probs : numpy.ndarray
+        ``(n, classes)`` class probabilities; rows sum to 1.
+    splits : int, default 1
+        Number of consecutive parts, each scored on its own.
+
+    Returns
+    -------
+    InceptionScore
+        Mean and standard deviation over the splits, and each score.
+
+    Examples
+    --------
     >>> round(inception_score(np.eye(4)).mean, 6)
     4.0
     """
@@ -128,6 +204,24 @@ def frechet_distance(mu1: FloatArray, C1: FloatArray, mu2: FloatArray, C2: Float
 
     The matrix square roots come from symmetric eigendecompositions.
 
+    Parameters
+    ----------
+    mu1 : numpy.ndarray
+        ``(d,)`` mean of the first Gaussian.
+    C1 : numpy.ndarray
+        ``(d, d)`` covariance of the first Gaussian.
+    mu2 : numpy.ndarray
+        ``(d,)`` mean of the second Gaussian.
+    C2 : numpy.ndarray
+        ``(d, d)`` covariance of the second Gaussian.
+
+    Returns
+    -------
+    float
+        The squared distance.
+
+    Examples
+    --------
     >>> frechet_distance(np.zeros(2), np.eye(2), np.ones(2), 4 * np.eye(2))
     4.0
     """
@@ -140,7 +234,20 @@ def frechet_distance(mu1: FloatArray, C1: FloatArray, mu2: FloatArray, C2: Float
 
 
 def fid(features_a: FloatArray, features_b: FloatArray) -> float:
-    """Fréchet distance between Gaussians fitted to two feature sets."""
+    """Fréchet distance between Gaussians fitted to two feature sets.
+
+    Parameters
+    ----------
+    features_a : numpy.ndarray
+        ``(n, d)`` features of the first set.
+    features_b : numpy.ndarray
+        ``(m, d)`` features of the second set.
+
+    Returns
+    -------
+    float
+        The distance; 0 when the means and covariances agree.
+    """
     v.array(features_a, "features_a", ndim=2, kind="f")
     v.array(features_b, "features_b", ndim=2, kind="f")
     if min(len(features_a), len(features_b)) < 2:

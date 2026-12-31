@@ -521,3 +521,202 @@ the p-IRT and random-subset errors again.
    found the same in practice: the estimators are most reliable for models
    similar to those used to fit the IRT model, and they recommend refitting
    as new models arrive.
+
+18. Likelihood: a forecaster who knows less
+-------------------------------------------
+
+From :doc:`/api/gallery/evaluation/likelihood/plot_18_brier_score`.
+Replace each forecast by the average of the true chances in the lower or the
+upper half. Which part of the Brier score changes?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> rng = np.random.default_rng(0)
+      >>> chance = np.round(rng.beta(1.0, 1.6, 20_000), 1)
+      >>> rain = (rng.random(len(chance)) < chance).astype(np.int64)
+      >>> high = chance >= 0.4
+      >>> coarse = np.where(high, chance[high].mean(), chance[~high].mean())
+      >>> full, half = (ev.brier_decomposition(f, rain) for f in (chance, coarse))
+      >>> bool(max(full.reliability, half.reliability) < 0.002)
+      True
+      >>> bool(np.isclose(full.uncertainty, half.uncertainty, rtol=1e-6))
+      True
+      >>> bool(half.resolution < 0.8 * full.resolution)
+      True
+
+   Only the resolution falls. The coarse forecasts are still honest, so the
+   reliability stays near zero, and the weather has not changed, so neither has
+   the uncertainty. Calibration alone cannot show that information was lost.
+
+19. Likelihood: guessing shuffled letters
+-----------------------------------------
+
+From :doc:`/api/gallery/evaluation/likelihood/plot_19_guessing_game`.
+Shuffle the letters of the validation text and play the guessing game with
+the order-5 model. What happens to the upper bound, and what is the best that
+any guesser could do?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> model = ev.fit_char_ngram(train, order=5, vocab=alphabet)
+      >>> text = val[:20_000]
+      >>> mixed = "".join(np.random.default_rng(0).permutation(list(text)))
+      >>> def upper(t):
+      ...     return ev.guessing_bounds(ev.guess_ranks(model, t), len(alphabet)).upper
+      >>> q = np.unique(list(text), return_counts=True)[1] / len(text)
+      >>> best = -(q * np.log2(q)).sum()
+      >>> bool(upper(text) < 3.2 < 4.5 < best < upper(mixed))
+      True
+
+   In shuffled text the context says nothing, so the best strategy is to guess
+   letters in order of frequency, which costs about 4.8 bits per letter. The
+   model does worse, about 5.5 bits, because it still trusts a context that no
+   longer means anything.
+
+20. Comparisons: a judge who likes everything
+---------------------------------------------
+
+From :doc:`/api/gallery/evaluation/comparisons/plot_20_cohen_kappa`.
+An LLM judge says "good" for 95% of the answers whatever their quality, and
+people find 85% of them good. What agreement and what kappa do you expect?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> rng = np.random.default_rng(0)
+      >>> judge = (rng.random(100_000) < 0.95).astype(np.int64)
+      >>> people = (rng.random(100_000) < 0.85).astype(np.int64)
+      >>> k = ev.cohen_kappa(judge, people, classes=2)
+      >>> bool(np.isclose(k.observed, 0.95 * 0.85 + 0.05 * 0.15, atol=0.01))
+      True
+      >>> bool(abs(k.kappa) < 0.02)
+      True
+
+   The judge agrees with people on about 81.5% of the answers and has learned
+   nothing about quality: kappa is 0.
+
+21. Text metrics: when recall matters more
+------------------------------------------
+
+From :doc:`/api/gallery/evaluation/text_metrics/plot_21_f_measure`.
+Use :math:`F_2`, which values recall more, and :math:`F_{0.5}`, which values
+precision more. How do the best thresholds move?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> import re
+      >>> def sentences(text):
+      ...     parts = re.findall(r"[^.?!:]+[.?!]", text.replace("\n", " "))
+      ...     kept = [s for s in parts if len(words(s)) >= 3]
+      ...     return [words(s) for s in kept], np.array([s.endswith("?") for s in kept])
+      >>> x, y = sentences(train)
+      >>> x_test, question = sentences(val)
+      >>> model = ev.fit_naive_bayes(x, y.astype(np.int64), classes=2)
+      >>> log_p = ev.naive_bayes_scores(model, x_test)
+      >>> score = log_p[:, 1] - log_p[:, 0]
+      >>> curve = ev.precision_recall_curve(score, question)
+      >>> def share_selected(beta):
+      ...     f = [ev.f_measure(p, r, beta) for p, r in zip(curve.precision, curve.recall)]
+      ...     return (score >= curve.thresholds[int(np.argmax(f))]).mean()
+      >>> cautious, balanced, thorough = (share_selected(b) for b in (0.5, 1, 2))
+      >>> bool(cautious < balanced < thorough and thorough > 2 * balanced)
+      True
+
+   :math:`F_{0.5}` picks out about 8% of the sentences, :math:`F_1` 12% and
+   :math:`F_2` 36%. The model is the same each time. The choice of
+   :math:`\beta` is a statement about which mistake costs more.
+
+22. Text metrics: how large a test set?
+---------------------------------------
+
+From :doc:`/api/gallery/evaluation/text_metrics/plot_22_bootstrap_bleu`.
+From the 300-sentence run, predict how many sentences are needed to detect a
+difference of 0.02, and explain the rule you used.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> references = [words(s) for s in val.split("\n") if len(words(s)) >= 6]
+      >>> def half_width(n):
+      ...     a, b = (
+      ...         ev.bleu_statistics(ev.corrupt_sentences(references[:n], r, s), references[:n])
+      ...         for r, s in ((0.18, 1), (0.21, 2))
+      ...     )
+      ...     t = ev.paired_bootstrap(a, b, ev.bleu_from_statistics, samples=2000, seed=0)
+      ...     return (t.interval[1] - t.interval[0]) / 2
+      >>> needed = 300 * (half_width(300) / 0.02) ** 2
+      >>> bool(1000 < needed < 1900)
+      True
+      >>> bool(np.isclose(half_width(1200), half_width(300) / 2, rtol=0.2))
+      True
+
+   The interval shrinks like :math:`1/\sqrt{n}`: four times as many sentences
+   halve it. Its half-width must fall from about 0.043 to 0.02, which takes about
+   1400 sentences. Even then a true difference of exactly 0.02 is detected only
+   about half of the time, so a careful study would use more.
+
+23. Comparisons: filtering out the easy pairs
+---------------------------------------------
+
+From :doc:`/api/gallery/evaluation/comparisons/plot_23_annotation_artifacts`.
+Drop every training pair that the hypothesis-only model gets right. Does a
+model trained on the rest do better on data without habits?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> data = ev.nli_dataset(6000, artifact=0.5, seed=0)
+      >>> clean = ev.nli_dataset(3000, artifact=0.0, seed=2)
+      >>> def pairs(d):
+      ...     return [ev.pair_features(p, h) for p, h in zip(d.premises, d.hypotheses)]
+      >>> def accuracy(features, labels):
+      ...     model = ev.fit_naive_bayes(features, labels, classes=3)
+      ...     return (ev.naive_bayes_scores(model, pairs(clean)).argmax(1) == clean.labels).mean()
+      >>> alone = [words(h) for h in data.hypotheses]
+      >>> blind = ev.fit_naive_bayes(alone, data.labels, classes=3)
+      >>> keep = ev.naive_bayes_scores(blind, alone).argmax(1) != data.labels
+      >>> hard = [f for f, k in zip(pairs(data), keep) if k]
+      >>> bool(accuracy(pairs(data), data.labels) > 0.7)
+      True
+      >>> bool(accuracy(hard, data.labels[keep]) < 0.55)
+      True
+
+   It does much worse: about 41%, against 77% with all the pairs. The filter does
+   not remove the hints, it reverses them. Among the pairs that remain, a word
+   that used to point to one label now almost never goes with it. Published
+   filters are gentler: they keep part of the easy pairs, so that a hint
+   becomes uninformative instead of reversed.
+
+24. Comparisons: when longer really is better
+---------------------------------------------
+
+From :doc:`/api/gallery/evaluation/comparisons/plot_24_length_control`.
+Suppose better answers really are longer and the judge has no bias at all. What
+does the length control do?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> rng = np.random.default_rng(0)
+      >>> baseline = rng.uniform(50, 300, 20_000)
+      >>> lengths = baseline * np.exp(rng.normal(0.5, 0.5, 20_000))
+      >>> quality = 1.5 * np.log(lengths / baseline)
+      >>> wins = rng.random(20_000) < 1 / (1 + np.exp(-quality))
+      >>> fit = ev.length_controlled_win_rate(wins, lengths, baseline)
+      >>> bool(fit.win_rate > 0.62 and abs(fit.controlled_win_rate - 0.5) < 0.04)
+      True
+
+   The model deserves its win rate of about 66%, and the control cuts it to about
+   50%. The regression sees only that length and winning go together. It cannot
+   tell a judge who likes length from questions that need it, so the correction
+   rests on the assumption that length itself is worth nothing.

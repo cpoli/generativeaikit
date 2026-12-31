@@ -128,6 +128,22 @@ def char_log_probs(model: CharNGramModel, text: str, context: str = "") -> Float
     unseen history uses :math:`P_{n-1}` unchanged. ``context`` supplies history
     before the first scored character but is not scored itself.
 
+    Parameters
+    ----------
+    model : CharNGramModel
+        Fitted character model from :func:`fit_char_ngram`.
+    text : str
+        Characters to score. Each must be in the vocabulary of the model.
+    context : str, optional
+        Text that comes before ``text``; empty by default.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(len(text),)`` natural-log probabilities.
+
+    Examples
+    --------
     >>> model = fit_char_ngram("abababab", order=2)
     >>> bool(np.exp(char_log_probs(model, "b", context="a"))[0] > 0.85)
     True
@@ -140,6 +156,20 @@ def char_log_probs(model: CharNGramModel, text: str, context: str = "") -> Float
 def conditional_distribution(model: CharNGramModel, history: str) -> FloatArray:
     """:math:`P(w \\mid \\text{history})` for every character ``w`` of the vocabulary.
 
+    Parameters
+    ----------
+    model : CharNGramModel
+        Fitted character model from :func:`fit_char_ngram`.
+    history : str
+        Preceding text; the model uses its last ``order - 1`` characters.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(vocab,)`` probabilities in the order of ``model.vocab``, summing to 1.
+
+    Examples
+    --------
     >>> model = fit_char_ngram("hello world", order=3)
     >>> bool(abs(conditional_distribution(model, "he").sum() - 1) < 1e-12)
     True
@@ -157,6 +187,18 @@ def conditional_distribution(model: CharNGramModel, history: str) -> FloatArray:
 def perplexity(log_probs: FloatArray) -> float:
     """:math:`\\exp(-\\frac{1}{N}\\sum_i \\log p_i)`: the effective branching factor.
 
+    Parameters
+    ----------
+    log_probs : numpy.ndarray
+        ``(n,)`` natural-log probabilities, one per character.
+
+    Returns
+    -------
+    float
+        The perplexity, at least 1.
+
+    Examples
+    --------
     >>> perplexity(np.log(np.full(10, 0.25)))
     4.0
     """
@@ -169,6 +211,18 @@ def perplexity(log_probs: FloatArray) -> float:
 def bits_per_character(log_probs: FloatArray) -> float:
     """Cross-entropy in bits: :math:`\\log_2` of the perplexity.
 
+    Parameters
+    ----------
+    log_probs : numpy.ndarray
+        ``(n,)`` natural-log probabilities, one per character.
+
+    Returns
+    -------
+    float
+        Bits per character, at least 0.
+
+    Examples
+    --------
     >>> bits_per_character(np.log(np.full(4, 0.5)))
     1.0
     """

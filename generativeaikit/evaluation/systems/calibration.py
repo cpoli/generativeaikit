@@ -44,6 +44,24 @@ def synthetic_logits(
     :math:`z` has i.i.d. :math:`\\mathcal{N}(0, \\text{spread}^2)` entries, so
     :math:`\\mathrm{softmax}(z)` is calibrated by construction and ``T* > 1`` makes the
     reported logits overconfident, as Guo et al. found for deep networks.
+
+    Parameters
+    ----------
+    n : int
+        Number of examples.
+    classes : int
+        Number of classes, at least 2.
+    true_temperature : float
+        The factor ``T*`` that multiplies the calibrated logits.
+    seed : int
+        Seed of the random generator.
+    spread : float, default 2.0
+        Standard deviation of the calibrated logits.
+
+    Returns
+    -------
+    SyntheticLogits
+        Logits ``(n, classes)``, labels ``(n,)`` and the true temperature.
     """
     v.integer(n, "n", 1)
     v.integer(classes, "classes", 2)
@@ -64,6 +82,22 @@ def reliability_diagram(probs: FloatArray, labels: IntArray, bins: int = 15) -> 
        \\mathrm{ECE} = \\sum_b \\frac{n_b}{N}\\,|\\mathrm{acc}_b - \\mathrm{conf}_b|,
        \\qquad \\mathrm{MCE} = \\max_b |\\mathrm{acc}_b - \\mathrm{conf}_b|.
 
+    Parameters
+    ----------
+    probs : numpy.ndarray
+        ``(n, classes)`` predicted probabilities; rows sum to 1.
+    labels : numpy.ndarray of int
+        ``(n,)`` true classes.
+    bins : int, default 15
+        Number of equal-width confidence bins.
+
+    Returns
+    -------
+    ReliabilityDiagram
+        Count, accuracy and mean confidence per bin, with ECE and MCE.
+
+    Examples
+    --------
     >>> d = reliability_diagram(np.array([[0.9, 0.1], [0.2, 0.8]]), np.array([0, 0]), bins=10)
     >>> round(d.ece, 6), round(d.mce, 6)
     (0.45, 0.8)
@@ -93,7 +127,22 @@ def reliability_diagram(probs: FloatArray, labels: IntArray, bins: int = 15) -> 
 
 
 def nll(logits: FloatArray, labels: IntArray, temperature: float = 1.0) -> float:
-    """Mean :math:`-\\log \\mathrm{softmax}(z/T)_y`."""
+    """Mean :math:`-\\log \\mathrm{softmax}(z/T)_y`.
+
+    Parameters
+    ----------
+    logits : numpy.ndarray
+        ``(n, classes)`` logits.
+    labels : numpy.ndarray of int
+        ``(n,)`` true classes.
+    temperature : float, default 1.0
+        Temperature ``T`` that divides the logits.
+
+    Returns
+    -------
+    float
+        Mean negative log-likelihood, in nats.
+    """
     lp = log_softmax(logits / temperature, axis=1)
     return float(-lp[np.arange(len(labels)), labels].mean())
 
@@ -102,6 +151,20 @@ def nll_temperature_gradient(logits: FloatArray, labels: IntArray, temperature: 
     """Hand-written :math:`\\partial\\,\\mathrm{NLL}/\\partial T`.
 
     It equals :math:`\\mathbb{E}[z_y - \\mathbb{E}_p z] / T^2`.
+
+    Parameters
+    ----------
+    logits : numpy.ndarray
+        ``(n, classes)`` logits.
+    labels : numpy.ndarray of int
+        ``(n,)`` true classes.
+    temperature : float
+        Temperature ``T`` at which to take the derivative.
+
+    Returns
+    -------
+    float
+        The derivative.
     """
     p = softmax(logits / temperature, axis=1)
     z_y = logits[np.arange(len(labels)), labels]
@@ -115,6 +178,22 @@ def fit_temperature(
 
     Gradient descent on :math:`u = \\log T` with Armijo backtracking. Dividing by
     :math:`T` never changes the argmax, so accuracy is untouched.
+
+    Parameters
+    ----------
+    logits : numpy.ndarray
+        ``(n, classes)`` logits.
+    labels : numpy.ndarray of int
+        ``(n,)`` true classes.
+    iterations : int, default 100
+        Largest number of descent steps.
+    tol : float, default 1e-10
+        Stop once a step lowers the NLL by less than this.
+
+    Returns
+    -------
+    TemperatureScaling
+        The fitted temperature, the NLL before and after, and the path of ``T``.
     """
     v.array(logits, "logits", ndim=2, kind="f")
     v.integer(iterations, "iterations", 1)

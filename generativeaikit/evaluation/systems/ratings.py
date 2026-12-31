@@ -44,6 +44,22 @@ __all__ = [
 def expected_score(r_a: float, r_b: float, scale: float = 400.0) -> float:
     """Elo's expected score of A against B: :math:`1 / (1 + 10^{(r_B - r_A)/400})`.
 
+    Parameters
+    ----------
+    r_a : float
+        Rating of A.
+    r_b : float
+        Rating of B.
+    scale : float, default 400.0
+        Rating gap that means ten-to-one odds.
+
+    Returns
+    -------
+    float
+        The expected score of A, between 0 and 1.
+
+    Examples
+    --------
     >>> expected_score(1400, 1000)  # doctest: +ELLIPSIS
     0.909...
     """
@@ -53,6 +69,22 @@ def expected_score(r_a: float, r_b: float, scale: float = 400.0) -> float:
 def simulate_votes(skills: FloatArray, n: int, seed: int) -> PairwiseVotes:
     """Draw ``n`` votes between random distinct pairs, A winning with :math:`\\sigma(s_A - s_B)`.
 
+    Parameters
+    ----------
+    skills : numpy.ndarray
+        ``(n_players,)`` true skills, in logits.
+    n : int
+        Number of votes.
+    seed : int
+        Seed of the random generator.
+
+    Returns
+    -------
+    PairwiseVotes
+        The players ``a`` and ``b`` and whether A won, each ``(n,)``.
+
+    Examples
+    --------
     >>> votes = simulate_votes(np.array([0.0, 1.0, 2.0]), 5, seed=0)
     >>> bool((votes.a != votes.b).all())
     True
@@ -86,6 +118,26 @@ def elo_ratings(
 
     The total rating is conserved, and the result depends on the order of the votes.
 
+    Parameters
+    ----------
+    votes : PairwiseVotes
+        Pairwise votes, as from :func:`simulate_votes`.
+    n_players : int
+        Number of players.
+    k : float, default 16.0
+        Step size ``K``: the most a rating can move in one game.
+    initial : float, default 1000.0
+        Starting rating of every player.
+    scale : float, default 400.0
+        Rating gap that means ten-to-one odds.
+
+    Returns
+    -------
+    EloRatings
+        Final ratings and their history, starting with the initial ones.
+
+    Examples
+    --------
     >>> votes = simulate_votes(np.array([0.0, 2.0]), 200, seed=1)
     >>> r = elo_ratings(votes, 2).ratings
     >>> bool(r[1] > r[0] and abs(r.sum() - 2000) < 1e-9)
@@ -105,14 +157,40 @@ def elo_ratings(
 
 
 def bt_log_likelihood(scores: FloatArray, votes: PairwiseVotes) -> float:
-    """:math:`\\sum_t \\log \\sigma(\\pm(s_{a_t} - s_{b_t}))`, the sign set by the winner."""
+    """:math:`\\sum_t \\log \\sigma(\\pm(s_{a_t} - s_{b_t}))`, the sign set by the winner.
+
+    Parameters
+    ----------
+    scores : numpy.ndarray
+        ``(n_players,)`` strengths, in logits.
+    votes : PairwiseVotes
+        Pairwise votes, as from :func:`simulate_votes`.
+
+    Returns
+    -------
+    float
+        The log-likelihood, in nats.
+    """
     d = scores[votes.a] - scores[votes.b]
     sign = np.where(votes.a_wins, 1.0, -1.0)
     return float(np.log(sigmoid(sign * d)).sum())
 
 
 def bt_gradient(scores: FloatArray, votes: PairwiseVotes) -> FloatArray:
-    """Hand-written gradient of :func:`bt_log_likelihood`: wins minus expected wins."""
+    """Hand-written gradient of :func:`bt_log_likelihood`: wins minus expected wins.
+
+    Parameters
+    ----------
+    scores : numpy.ndarray
+        ``(n_players,)`` strengths, in logits.
+    votes : PairwiseVotes
+        Pairwise votes, as from :func:`simulate_votes`.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n_players,)`` derivatives.
+    """
     resid = votes.a_wins.astype(np.float64) - sigmoid(scores[votes.a] - scores[votes.b])
     g = np.zeros_like(scores)
     np.add.at(g, votes.a, resid)
@@ -133,6 +211,22 @@ def bradley_terry(
        \\pi_i \\leftarrow \\frac{W_i}{\\sum_{j \\ne i} n_{ij} / (\\pi_i + \\pi_j)},
 
     which never decreases the likelihood. Scores are centred to mean zero.
+
+    Parameters
+    ----------
+    votes : PairwiseVotes
+        Pairwise votes, as from :func:`simulate_votes`.
+    n_players : int
+        Number of players.
+    iterations : int, default 1000
+        Largest number of iterations.
+    tol : float, default 1e-10
+        Stop once an iteration raises the log-likelihood by less than this.
+
+    Returns
+    -------
+    BradleyTerryFit
+        The scores ``(n_players,)``, in logits, and the log-likelihood along the way.
 
     Raises
     ------
@@ -175,6 +269,29 @@ def bootstrap_bradley_terry(
     """Percentile intervals from refitting on votes resampled with replacement.
 
     Chatbot Arena reports its leaderboard with intervals of this kind.
+
+    Parameters
+    ----------
+    votes : PairwiseVotes
+        Pairwise votes, as from :func:`simulate_votes`.
+    n_players : int
+        Number of players.
+    rounds : int
+        Number of resamples.
+    seed : int
+        Seed of the random generator.
+    level : float, default 0.95
+        Coverage of the intervals.
+
+    Returns
+    -------
+    BootstrapIntervals
+        Lower and upper ends, ``(n_players,)``, and the score of every resample.
+
+    Raises
+    ------
+    ValueError
+        A resample leaves some player without a win or without a loss.
     """
     v.integer(rounds, "rounds", 1)
     v.seed(seed)

@@ -100,6 +100,20 @@ def word_error_rate(references: Sequence[str], hypotheses: Sequence[str]) -> Err
     Edits and reference lengths are summed over the corpus before dividing, as
     speech-recognition scoring tools do.
 
+    Parameters
+    ----------
+    references : sequence of str
+        Correct transcripts.
+    hypotheses : sequence of str
+        Transcripts to score, one per reference.
+
+    Returns
+    -------
+    ErrorRate
+        The rate and its edit counts. The rate can exceed 1.
+
+    Examples
+    --------
     >>> word_error_rate(["the cat sat"], ["the cat sat down"]).rate
     0.3333333333333333
     """
@@ -112,6 +126,20 @@ def word_error_rate(references: Sequence[str], hypotheses: Sequence[str]) -> Err
 def character_error_rate(references: Sequence[str], hypotheses: Sequence[str]) -> ErrorRate:
     """Corpus character error rate: :func:`word_error_rate` over characters.
 
+    Parameters
+    ----------
+    references : sequence of str
+        Correct transcripts.
+    hypotheses : sequence of str
+        Transcripts to score, one per reference.
+
+    Returns
+    -------
+    ErrorRate
+        The rate and its edit counts. The rate can exceed 1.
+
+    Examples
+    --------
     >>> character_error_rate(["kitten"], ["sitting"]).rate
     0.5
     """

@@ -32,7 +32,24 @@ __all__ = ["bertscore", "cooccurrence_embeddings", "idf_weights", "token_similar
 def cooccurrence_embeddings(
     text: str, vocab_size: int = 500, dim: int = 32, window: int = 2
 ) -> WordEmbeddings:
-    """PPMI-SVD word vectors for the ``vocab_size`` most frequent words of ``text``."""
+    """PPMI-SVD word vectors for the ``vocab_size`` most frequent words of ``text``.
+
+    Parameters
+    ----------
+    text : str
+        Training text, split by :func:`words`.
+    vocab_size : int, default 500
+        Number of words to keep, the most frequent first.
+    dim : int, default 32
+        Length of each vector; at most the number of words kept.
+    window : int, default 2
+        Two words co-occur when at most this many positions apart.
+
+    Returns
+    -------
+    WordEmbeddings
+        The words and their unit vectors, ``(words, dim)``.
+    """
     v.integer(vocab_size, "vocab_size", 2)
     v.integer(dim, "dim", 1)
     v.integer(window, "window", 1)
@@ -78,8 +95,25 @@ def token_similarity(
 ) -> FloatArray:
     """Cosine similarities, shape ``(len(candidate), len(reference))``.
 
-    An out-of-vocabulary token has a zero vector, so it matches only an identical
-    token (similarity 1).
+    An out-of-vocabulary token has a zero vector, so without ``context`` it matches only
+    an identical token (similarity 1). With ``context`` it takes on the vectors of its
+    neighbours and can match other tokens too.
+
+    Parameters
+    ----------
+    emb : WordEmbeddings
+        Word vectors.
+    candidate : sequence of str
+        Tokens of the text to score.
+    reference : sequence of str
+        Tokens of the reference.
+    context : float, default 0.0
+        Share of the neighbouring tokens mixed into each vector, from 0 to 1.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(len(candidate), len(reference))`` similarities from -1 to 1.
     """
     v.probability(context, "context")
     sim = _vectors(emb, candidate, context) @ _vectors(emb, reference, context).T
@@ -95,6 +129,18 @@ def token_similarity(
 def idf_weights(documents: Sequence[Sequence[str]]) -> dict[str, float]:
     """Smoothed inverse document frequency :math:`\\log\\frac{M + 1}{\\mathrm{df}(w) + 1}`.
 
+    Parameters
+    ----------
+    documents : sequence of sequence of str
+        Tokens of each document.
+
+    Returns
+    -------
+    dict of str to float
+        Weight of each word; 0 for a word that is in every document.
+
+    Examples
+    --------
     >>> idf_weights([["a", "b"], ["a"]])["b"]  # doctest: +ELLIPSIS
     0.405...
     """
@@ -121,6 +167,24 @@ def bertscore(
 
     with :math:`w` the idf weight (1 without ``idf``; an unseen word gets the largest
     weight) and :math:`F_1` their harmonic mean.
+
+    Parameters
+    ----------
+    candidate : sequence of str
+        Tokens of the text to score.
+    reference : sequence of str
+        Tokens of the reference.
+    embeddings : WordEmbeddings
+        Word vectors.
+    idf : dict of str to float, optional
+        Word weights from :func:`idf_weights`; all words count equally by default.
+    context : float, default 0.0
+        Share of the neighbouring tokens mixed into each vector, from 0 to 1.
+
+    Returns
+    -------
+    BertScore
+        Precision, recall, F1 and the similarity matrix.
     """
     if not candidate or not reference:
         raise ValueError("candidate and reference must be non-empty")
