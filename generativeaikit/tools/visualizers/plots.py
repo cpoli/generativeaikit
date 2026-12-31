@@ -43,7 +43,24 @@ def _axes(ax: Axes | None) -> Axes:
 def plot_recall_at_k(
     ks: npt.ArrayLike, curves: Mapping[str, npt.ArrayLike], ax: Axes | None = None
 ) -> Axes:
-    """Recall (or success) at each cut-off ``k``, one line per method."""
+    """Recall (or success) at each cut-off ``k``, one line per method.
+
+    The horizontal axis is logarithmic.
+
+    Parameters
+    ----------
+    ks : array_like
+        Cut-offs, positive.
+    curves : mapping of str to array_like
+        The recall at each cut-off, by method name.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     k = np.asarray(ks)
     for name, y in curves.items():
@@ -64,6 +81,20 @@ def plot_recall_cost(
     """Recall against the number of distances computed, one line per index.
 
     ``points[name] = (cost, recall)``; ``total`` marks the brute-force cost.
+
+    Parameters
+    ----------
+    points : mapping of str to tuple
+        The distances computed per query and the recall at 10, by index name.
+    total : int, optional
+        Database size. Default: no line.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
     """
     ax = _axes(ax)
     for name, (cost, recall) in points.items():
@@ -78,7 +109,25 @@ def plot_recall_cost(
 
 
 def plot_interpolation(curve: InterpolationCurve, label: str = "", ax: Axes | None = None) -> Axes:
-    """Perplexity against the mixture weight, with the best weight marked."""
+    """Perplexity against the mixture weight, with the best weight marked.
+
+    The dashed line is the language model alone, the first weight of the grid.
+
+    Parameters
+    ----------
+    curve : InterpolationCurve
+        The curve, from
+        :func:`~generativeaikit.tools.systems.retrieval_lm.interpolation_curve`.
+    label : str, default ""
+        Legend entry of the curve.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     ax.plot(curve.lambdas, curve.perplexity, color=_OBSERVED, marker="o", label=label or None)
     lam, ppl = curve.best
@@ -91,7 +140,20 @@ def plot_interpolation(curve: InterpolationCurve, label: str = "", ax: Axes | No
 
 
 def plot_position_curves(curves: Mapping[str, PositionCurve], ax: Axes | None = None) -> Axes:
-    """Accuracy against the position of the relevant item, one line per setting."""
+    """Accuracy against the position of the relevant item, one line per setting.
+
+    Parameters
+    ----------
+    curves : mapping of str to PositionCurve
+        The curves, by setting name.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     for name, c in curves.items():
         ax.plot(c.positions, c.accuracy, marker="o", label=name)
@@ -103,7 +165,22 @@ def plot_position_curves(curves: Mapping[str, PositionCurve], ax: Axes | None = 
 
 
 def plot_solved_by(results: Mapping[str, ReflexionResult], ax: Axes | None = None) -> Axes:
-    """Fraction of tasks solved by each trial, one line per memory setting."""
+    """Fraction of tasks solved by each trial, one line per memory setting.
+
+    A task counts from the first trial that solved it.
+
+    Parameters
+    ----------
+    results : mapping of str to ReflexionResult
+        The runs, by setting name.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     for name, r in results.items():
         y = r.solved_by
@@ -115,7 +192,22 @@ def plot_solved_by(results: Mapping[str, ReflexionResult], ax: Axes | None = Non
 
 
 def plot_debate(results: Mapping[str, DebateResult], ax: Axes | None = None) -> Axes:
-    """Mean agent accuracy (solid) and majority-vote accuracy (dashed) per round."""
+    """Mean agent accuracy (solid) and majority-vote accuracy (dashed) per round.
+
+    Round 0 is the vote before any debate.
+
+    Parameters
+    ----------
+    results : mapping of str to DebateResult
+        The debates, by setting name.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     for name, r in results.items():
         rounds = np.arange(len(r.accuracy))
@@ -128,7 +220,22 @@ def plot_debate(results: Mapping[str, DebateResult], ax: Axes | None = None) -> 
 
 
 def plot_diffusion(results: Mapping[str, DiffusionResult], ax: Axes | None = None) -> Axes:
-    """Fraction of agents that remember the news after each step."""
+    """Fraction of agents that remember the news after each step.
+
+    The legend also gives the fraction that attended the event.
+
+    Parameters
+    ----------
+    results : mapping of str to DiffusionResult
+        The villages, by setting name.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     for name, r in results.items():
         ax.plot(np.arange(len(r.aware)), r.aware, label=f"{name} (attended {r.attended:.2f})")
@@ -140,7 +247,25 @@ def plot_diffusion(results: Mapping[str, DiffusionResult], ax: Axes | None = Non
 
 
 def plot_call_gain(filt: ToolCallFilter, tau: float | None = None, ax: Axes | None = None) -> Axes:
-    """Mean Toolformer gain by insertion offset from each text's first candidate."""
+    """Mean Toolformer gain by insertion offset from each text's first candidate.
+
+    A positive gain means that the tool's result helped the model predict what follows.
+
+    Parameters
+    ----------
+    filt : ToolCallFilter
+        The scored calls, from
+        :func:`~generativeaikit.tools.systems.toolformer.filter_calls`.
+    tau : float, optional
+        Threshold to mark with a dashed line. Default: no line.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     first = {int(e): int(p) for e, p in zip(filt.example[::-1], filt.position[::-1], strict=False)}
     offset = filt.position - np.array([first[int(e)] for e in filt.example])
@@ -158,7 +283,24 @@ def plot_call_gain(filt: ToolCallFilter, tau: float | None = None, ax: Axes | No
 def plot_rates(
     rates: Mapping[str, float], ylabel: str = "task success", ax: Axes | None = None
 ) -> Axes:
-    """One bar per method, labelled with its value."""
+    """One bar per method, labelled with its value.
+
+    The vertical axis is fixed to rates between 0 and 1.
+
+    Parameters
+    ----------
+    rates : mapping of str to float
+        The rate of each method, by name.
+    ylabel : str, default "task success"
+        Label of the vertical axis.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     names = list(rates)
     bars = ax.bar(names, [rates[n] for n in names], color=_OBSERVED)
@@ -174,7 +316,26 @@ def plot_heatmap(
     ylabels: Sequence[str] | None = None,
     ax: Axes | None = None,
 ) -> Axes:
-    """A matrix as an image (attention weights, token-level similarities)."""
+    """A matrix as an image (attention weights, token-level similarities).
+
+    Darker cells are larger; row 0 is at the top.
+
+    Parameters
+    ----------
+    matrix : array_like
+        Values, shape ``(rows, columns)``.
+    xlabels : sequence of str, optional
+        One label per column. Default: the column numbers.
+    ylabels : sequence of str, optional
+        One label per row. Default: the row numbers.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     m = np.asarray(matrix)
     ax.imshow(m, cmap="Blues", aspect="auto")

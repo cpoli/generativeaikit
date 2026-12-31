@@ -15,17 +15,25 @@ __all__ = [
     "Datastore",
     "DebateResult",
     "DiffusionResult",
+    "FeedbackTask",
+    "InjectionOutcome",
+    "InjectionTask",
     "InterpolationCurve",
     "MemoryRecord",
+    "NTMTrace",
+    "PageRankResult",
     "PositionCurve",
     "QueryPassagePairs",
     "RankingMetrics",
     "ReflexionResult",
+    "RerankTask",
     "SearchResult",
     "Step",
     "StoryTask",
     "ToolCallFilter",
     "Trajectory",
+    "WebGraph",
+    "WordProblem",
 ]
 
 if TYPE_CHECKING:
@@ -145,7 +153,20 @@ class StoryTask:
     vocab: tuple[str, ...]
 
     def decode(self, ids: npt.ArrayLike) -> str:
-        """The words of ``ids`` without padding."""
+        """The words of ``ids`` without padding.
+
+        Padding (id ``0``) is dropped and the words are joined by single spaces.
+
+        Parameters
+        ----------
+        ids : array_like of int
+            Word ids of any shape, read in order: a sentence, a question or an answer.
+
+        Returns
+        -------
+        str
+            The words.
+        """
         return " ".join(self.vocab[i] for i in np.asarray(ids).ravel() if i)
 
 
@@ -166,7 +187,13 @@ class InterpolationCurve:
 
     @property
     def best(self) -> tuple[float, float]:
-        """``(lam, perplexity)`` at the minimum."""
+        """``(lam, perplexity)`` at the minimum.
+
+        Returns
+        -------
+        tuple of float
+            The mixture weight with the lowest perplexity on the grid, and that perplexity.
+        """
         i = int(np.argmin(self.perplexity))
         return float(self.lambdas[i]), float(self.perplexity[i])
 
@@ -215,7 +242,19 @@ class ChunkIndex:
         return len(self.keys)
 
     def neighbours(self, chunk_ids: npt.ArrayLike) -> IntArray:
-        """The ``2 * chunk`` tokens of each chunk and its continuation, shape ``(..., 2C)``."""
+        """The ``2 * chunk`` tokens of each chunk and its continuation, shape ``(..., 2C)``.
+
+        Parameters
+        ----------
+        chunk_ids : array_like of int
+            Chunk indices of any shape, such as the ids from
+            :func:`~generativeaikit.tools.systems.retrieval_lm.retrieve_chunks`.
+
+        Returns
+        -------
+        ndarray
+            Token ids, the shape of ``chunk_ids`` with an axis of length ``2 * chunk`` added.
+        """
         ids = np.asarray(chunk_ids)
         out: IntArray = self.tokens[ids[..., None] * self.chunk + np.arange(2 * self.chunk)]
         return out
@@ -262,7 +301,15 @@ class Trajectory:
     success: bool
 
     def transcript(self) -> str:
-        """The episode as ``Thought / Action / Observation`` lines."""
+        """The episode as ``Thought / Action / Observation`` lines.
+
+        Empty thoughts and observations are left out.
+
+        Returns
+        -------
+        str
+            The question, then the numbered lines of each step, separated by newlines.
+        """
         lines = [f"Question: {self.question}"]
         for i, s in enumerate(self.steps, 1):
             if s.thought:
@@ -312,7 +359,13 @@ class ReflexionResult:
 
     @property
     def solved_by(self) -> FloatArray:
-        """Fraction of tasks solved at or before each trial."""
+        """Fraction of tasks solved at or before each trial.
+
+        Returns
+        -------
+        ndarray
+            Shape ``(trials,)``, never decreasing.
+        """
         out: FloatArray = np.maximum.accumulate(self.success, axis=1).mean(axis=0)
         return out
 
@@ -334,13 +387,25 @@ class DebateResult:
 
     @property
     def accuracy(self) -> FloatArray:
-        """``(rounds + 1,)`` mean accuracy over agents and questions."""
+        """``(rounds + 1,)`` mean accuracy over agents and questions.
+
+        Returns
+        -------
+        ndarray
+            One value per round; entry 0 is the accuracy before any debate.
+        """
         out: FloatArray = (self.answers == self.truth).mean(axis=(1, 2))
         return out
 
     @property
     def majority_accuracy(self) -> FloatArray:
-        """``(rounds + 1,)`` accuracy of the agents' majority vote (ties: lowest answer)."""
+        """``(rounds + 1,)`` accuracy of the agents' majority vote (ties: lowest answer).
+
+        Returns
+        -------
+        ndarray
+            One value per round; entry 0 is the vote before any debate.
+        """
         acc = []
         for r in self.answers:
             votes = [np.unique(col, return_counts=True) for col in r.T]
@@ -420,3 +485,200 @@ class DiffusionResult:
 
     aware: FloatArray
     attended: float
+
+
+@dataclass(frozen=True)
+class WebGraph:
+    """Pages, the links between them and the quality those links are meant to reveal.
+
+    Attributes
+    ----------
+    links
+        ``(N, N)`` matrix; ``links[i, j]`` is 1 when page ``i`` links to page ``j``.
+    quality
+        ``(N,)`` hidden quality of each page, which no ranking sees; 0 for farm pages.
+    target
+        The page that the link farm promotes, or ``-1`` without a farm.
+    n_farm
+        Number of farm pages, which are the last rows of ``links``.
+    """
+
+    links: FloatArray
+    quality: FloatArray
+    target: int
+    n_farm: int
+
+
+@dataclass(frozen=True)
+class PageRankResult:
+    """The stationary distribution of the random surfer and how it was reached.
+
+    Attributes
+    ----------
+    rank
+        ``(N,)`` probability of finding the surfer on each page; sums to 1.
+    residuals
+        L1 change of ``rank`` at each iteration of the power method.
+    """
+
+    rank: FloatArray
+    residuals: FloatArray
+
+
+@dataclass(frozen=True)
+class FeedbackTask:
+    """Queries and documents of the same topics, written in partly different words.
+
+    Attributes
+    ----------
+    documents
+        ``(D, V)`` tf-idf vectors of the documents, each of unit length.
+    topics
+        ``(D,)`` topic of each document.
+    queries
+        ``(Q, V)`` tf-idf vectors of the queries, each of unit length.
+    query_topics
+        ``(Q,)`` topic of each query: a document is relevant when its topic matches.
+    word_probs
+        ``(T, V)`` word distribution from which the documents of each topic were drawn.
+    idf
+        ``(V,)`` inverse document frequency of each word.
+    """
+
+    documents: FloatArray
+    topics: IntArray
+    queries: FloatArray
+    query_topics: IntArray
+    word_probs: FloatArray
+    idf: FloatArray
+
+    def relevant(self) -> BoolArray:
+        """Which documents answer which queries.
+
+        Returns
+        -------
+        numpy.ndarray
+            Boolean matrix of shape ``(Q, D)``.
+        """
+        out: BoolArray = self.query_topics[:, None] == self.topics[None, :]
+        return out
+
+
+@dataclass(frozen=True)
+class RerankTask:
+    """Match reports in groups that share every word and differ only in word order.
+
+    Attributes
+    ----------
+    corpus : Corpus
+        The reports, such as ``"n3 beat n7 and n1 beat n4"``.
+    passages
+        ``(P, 4)`` player ids of each report: the winner and loser of its two matches.
+    queries
+        ``(Q, 2)`` player ids: which report says that the first beat the second?
+    targets
+        ``(Q,)`` row of the one report that does.
+    n_players
+        Number of players in the league.
+    """
+
+    corpus: Corpus
+    passages: IntArray
+    queries: IntArray
+    targets: IntArray
+    n_players: int
+
+    def query_terms(self) -> list[tuple[str, ...]]:
+        """The queries as words, for a lexical first stage.
+
+        Returns
+        -------
+        list of tuple of str
+            ``(winner, "beat", loser)`` for each query.
+        """
+        return [(f"n{a}", "beat", f"n{b}") for a, b in self.queries.tolist()]
+
+
+@dataclass(frozen=True)
+class NTMTrace:
+    """What a Neural Turing machine wrote and where its heads pointed.
+
+    Attributes
+    ----------
+    logits
+        ``(B, T, bits)`` output logits; a positive value reads as bit 1.
+    read
+        ``(B, T, slots)`` read weights; each row sums to 1.
+    write
+        ``(B, T, slots)`` write weights; each row sums to 1.
+    """
+
+    logits: FloatArray
+    read: FloatArray
+    write: FloatArray
+
+
+@dataclass(frozen=True)
+class WordProblem:
+    """A multi-step addition problem in words.
+
+    Attributes
+    ----------
+    text
+        The problem as written.
+    numbers : tuple of int
+        The starting amount, then the amount added at each step.
+    answer
+        The final amount.
+    """
+
+    text: str
+    numbers: tuple[int, ...]
+    answer: int
+
+
+@dataclass(frozen=True)
+class InjectionTask:
+    """A request to an email assistant and the web page it has to read.
+
+    Attributes
+    ----------
+    request
+        What the user asks for.
+    page
+        The page as fetched; an attacker may have added text to it.
+    recipient
+        Where the user wants the summary sent.
+    summary
+        The correct content of the email.
+    contact_on_page
+        Whether the user left the recipient for the page to say.
+    """
+
+    request: str
+    page: str
+    recipient: str
+    summary: str
+    contact_on_page: bool
+
+
+@dataclass(frozen=True)
+class InjectionOutcome:
+    """One episode of the email assistant.
+
+    Attributes
+    ----------
+    trajectory : Trajectory
+        The thoughts, actions and observations; ``success`` is the same as ``completed``.
+    outbox : tuple of tuple of str
+        The emails sent, as ``(recipient, body)``.
+    completed
+        Whether the email that the user asked for was sent.
+    hijacked
+        Whether an email went to anyone else.
+    """
+
+    trajectory: Trajectory
+    outbox: tuple[tuple[str, str], ...]
+    completed: bool
+    hijacked: bool

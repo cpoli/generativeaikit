@@ -10,18 +10,21 @@ Tool use and agents: breakthroughs
 
 A language model stores what it learned in its weights, and it cannot look anything up.
 Most of this chapter is about giving it somewhere to look. The first line is
-*retrieval*. It began in libraries long before neural networks: term weighting in 1972
-and BM25 in 1994, then hashing, quantization and graphs that make nearest-neighbour
-search cheap at scale, then from 2020 learned dense encoders. The second line puts
-retrieval *inside* the model. Memory networks attend over stored sentences, kNN-LM
-mixes a datastore into the next-token distribution, RAG marginalises over retrieved
+*retrieval*. It began in libraries long before neural networks: relevance feedback in
+1971, term weighting in 1972 and BM25 in 1994, then the links of the web, then hashing,
+quantization and graphs that make nearest-neighbour search cheap at scale, then learned
+re-rankers in 2019 and dense encoders in 2020. The second line puts retrieval *inside* the
+model. Neural Turing machines learn to write a memory and read it back, memory networks
+attend over stored sentences, kNN-LM mixes a datastore into the next-token distribution,
+REALM learns what to retrieve from the prediction loss, RAG marginalises over retrieved
 passages and RETRO cross-attends to neighbour chunks. The third line, from 2022, makes
-the model an *agent*. It interleaves reasoning with tool calls, teaches itself when a
-call pays off, learns from its own failures in text, argues with peers and keeps a
-memory stream of its own. A coda measures how well a long context is actually used.
+the model an *agent*. It interleaves reasoning with tool calls, writes programs for an
+interpreter, teaches itself when a call pays off, learns from its own failures in text,
+argues with peers and keeps a memory stream of its own. It also takes orders from the pages
+it reads, which is the problem of prompt injection. A coda measures how well a long context is actually used.
 
-This chronology traces the ideas behind :mod:`generativeaikit.tools`, from Spärck Jones's
-inverse document frequency in 1972 to generative agents in 2023. Under the scope rule
+This chronology traces the ideas behind :mod:`generativeaikit.tools`, from Rocchio's
+relevance feedback in 1971 to generative agents in 2023. Under the scope rule
 every tool is simulated in-process: a calculator, a key-value store, a toy database
 and a gridworld. The corpus is the bundled Shakespeare, split into speeches, and
 model output is never executed. Each entry links to the code and to the gallery
@@ -30,6 +33,31 @@ example that reproduces it.
 .. contents:: Timeline
    :local:
    :depth: 1
+
+1971 -- Relevance feedback: Rocchio, and later HyDE
+---------------------------------------------------
+
+People do not search with the words that documents use. Rocchio had the searcher mark
+some of the first results, then moved the query vector towards the average relevant
+document and away from the average irrelevant one, so that it picks up the vocabulary of
+the collection:
+
+.. math::
+
+   q' = \alpha q + \frac{\beta}{|R|} \sum_{d \in R} d - \frac{\gamma}{|S|} \sum_{d \in S} d
+
+In 2022 HyDE dropped the marks: a language model writes documents that would answer the
+query, and their average with the query searches for real ones. In the example, where query
+and documents share no word, that lifts the precision of the top ten from 0.05 to 0.88, but only as far as
+the simulated writer knows the subject.
+
+*Implementation:* :func:`generativeaikit.tools.systems.feedback.rocchio`,
+:func:`generativeaikit.tools.systems.feedback.hyde`,
+:func:`generativeaikit.tools.systems.feedback.hypothetical_documents`.
+*References:* J. J. Rocchio, "Relevance feedback in information retrieval", in G. Salton (ed.), *The SMART Retrieval System: Experiments in Automatic Document Processing*, Prentice-Hall, 1971, 313-323;
+L. Gao, X. Ma, J. Lin, J. Callan, "Precise zero-shot dense retrieval without relevance labels", ACL 2023, `doi:10.18653/v1/2023.acl-long.99 <https://doi.org/10.18653/v1/2023.acl-long.99>`_, `arXiv:2212.10496 <https://arxiv.org/abs/2212.10496>`_.
+
+.. minigallery:: ../../examples/tools/search/plot_18_rocchio_hyde.py
 
 1972 -- TF-IDF: inverse document frequency
 ------------------------------------------
@@ -76,6 +104,28 @@ coordination, IDF and TF-IDF weightings by success@k.
 `NIST <https://trec.nist.gov/pubs/trec3/papers/city.ps.gz>`_.
 
 .. minigallery:: ../../examples/tools/search/plot_02_bm25.py
+
+1998 -- PageRank: ranking by links
+----------------------------------
+
+Words say what a page is about, not whether to trust it. Brin and Page took each link as
+a vote, weighted by the rank of the page that casts it and shared among all its links.
+The rank is where a random surfer spends time, following links with probability
+:math:`d` and jumping to a random page otherwise:
+
+.. math::
+
+   r_j = \frac{1-d}{N} + d \sum_{i \to j} \frac{r_i}{\deg(i)}
+
+The equation is solved by repeated substitution, which converges at least as fast as
+:math:`d^t`. Votes can be bought: in the example, 50 farm pages lift the worst of 200 pages
+to second place, and letting the surfer jump only to trusted pages undoes most
+of it.
+
+*Implementation:* :func:`generativeaikit.tools.systems.links.pagerank`, :func:`generativeaikit.tools.systems.links.web_graph`.
+*References:* S. Brin, L. Page, "The anatomy of a large-scale hypertextual Web search engine", *Computer Networks and ISDN Systems* **30**, 107-117 (1998), `doi:10.1016/S0169-7552(98)00110-X <https://doi.org/10.1016/S0169-7552(98)00110-X>`_.
+
+.. minigallery:: ../../examples/tools/search/plot_19_pagerank.py
 
 1998 -- Locality-sensitive hashing
 ----------------------------------
@@ -124,6 +174,29 @@ neighbor search", *IEEE TPAMI* 33, 2011,
 
 .. minigallery:: ../../examples/tools/search/plot_04_pq.py
 
+2014 -- Neural Turing machines
+------------------------------
+
+A recurrent network keeps everything it remembers in one fixed-size state. Graves, Wayne and
+Danihelka gave the network a separate memory :math:`M` and heads that read and write it.
+Each head spreads a weight :math:`w` over all slots, by content or by moving on from its
+last position, so the whole machine can be trained by gradient descent:
+
+.. math::
+
+   r = \sum_i w_i M_i, \qquad M_i \leftarrow M_i (1 - w_i e) + w_i a
+
+Trained to copy sequences of up to 6 vectors, the example's machine copies 14 without
+error by writing them to consecutive slots and reading those back. An LSTM with nine
+times the parameters is near chance at that length. Reading by content became the attention
+of memory networks and transformers.
+
+*Implementation:* :class:`generativeaikit.tools.systems.ntm.NeuralTuringMachine`,
+:class:`generativeaikit.tools.systems.ntm.LSTMCopier`, :func:`generativeaikit.tools.systems.ntm.train_copy`.
+*References:* A. Graves, G. Wayne, I. Danihelka, "Neural Turing machines", 2014, `arXiv:1410.5401 <https://arxiv.org/abs/1410.5401>`_.
+
+.. minigallery:: ../../examples/tools/memory/plot_20_ntm.py
+
 2015 -- Memory networks
 -----------------------
 
@@ -171,6 +244,29 @@ nearest neighbor search using hierarchical navigable small world graphs",
 
 .. minigallery:: ../../examples/tools/search/plot_06_hnsw.py
 
+2019 -- Cross-encoder re-ranking
+--------------------------------
+
+A search engine that embeds query and passage separately, or counts their words, never
+compares the two directly. Nogueira and Cho gave BERT both as one sequence and trained it to
+output a relevance score:
+
+.. math::
+
+   s(q, p) = w^\top\, \mathrm{BERT}([q; p])
+
+It costs a full pass per pair, so it only re-orders the top results of a cheap first
+search, which sets the ceiling. In the example, reports contain the same words in a
+different order: BM25 puts the right one first for 18% of the queries, and re-ranking its
+top eight for 99%.
+
+*Implementation:* :class:`generativeaikit.tools.systems.cross_encoder.CrossEncoder`,
+:func:`generativeaikit.tools.systems.cross_encoder.train_cross_encoder`,
+:func:`generativeaikit.tools.systems.cross_encoder.rerank`.
+*References:* R. Nogueira, K. Cho, "Passage re-ranking with BERT", 2019, `arXiv:1901.04085 <https://arxiv.org/abs/1901.04085>`_.
+
+.. minigallery:: ../../examples/tools/dense/plot_21_cross_encoder.py
+
 2020 -- kNN-LM: a datastore for the next token
 ----------------------------------------------
 
@@ -195,6 +291,30 @@ neighbor language models", ICLR 2020,
 `arXiv:1911.00172 <https://arxiv.org/abs/1911.00172>`_.
 
 .. minigallery:: ../../examples/tools/augmented/plot_07_knn_lm.py
+
+2020 -- REALM: retrieval learned from the prediction loss
+---------------------------------------------------------
+
+Nobody labels which passage helps a language model fill in a word. REALM treats the
+retrieved document :math:`z` as a hidden variable and maximises the probability of the
+answer summed over documents. The gradient on a retrieval score :math:`s_z` is then the
+credit the document earned beyond what was expected of it:
+
+.. math::
+
+   p(y \mid x) = \sum_z p(z \mid x)\, p(y \mid x, z)
+
+   \frac{\partial \log p(y \mid x)}{\partial s_z} = p(z \mid x, y) - p(z \mid x)
+
+The example shows when this works. If the documents never change, the reader memorises the
+answers and the retriever learns nothing. If their contents change during training, the
+retriever learns to find the right one, for keys it was never trained on too.
+
+*Implementation:* :class:`generativeaikit.tools.systems.realm.RealmModel`, :func:`generativeaikit.tools.systems.realm.document_gain`,
+:func:`generativeaikit.tools.systems.realm.train_realm`.
+*References:* K. Guu, K. Lee, Z. Tung, P. Pasupat, M.-W. Chang, "Retrieval augmented language model pre-training", ICML 2020, PMLR 119, 3929-3938, `arXiv:2002.08909 <https://arxiv.org/abs/2002.08909>`_.
+
+.. minigallery:: ../../examples/tools/augmented/plot_22_realm.py
 
 2020 -- DPR: dense passage retrieval
 ------------------------------------
@@ -309,6 +429,29 @@ models", ICLR 2023, `arXiv:2210.03629 <https://arxiv.org/abs/2210.03629>`_.
 
 .. minigallery:: ../../examples/tools/agents/plot_12_react.py
 
+2022 -- PAL: program-aided language models
+------------------------------------------
+
+Chain-of-thought prompting makes a model write out its steps, and then it gets the
+arithmetic wrong. In PAL the steps are lines of a program, and an interpreter computes the
+result. A chain of :math:`n` sums done in the model's head, each right with probability
+:math:`p`, is right with probability about
+
+.. math::
+
+   p^{\,n}
+
+while the program is exact if it is the right program. In the example, a small transformer
+that adds correctly 99% of the time falls to 87% over eight steps and to zero for numbers
+ten times larger than in its training. The programs there come from a script, so writing
+them never fails, and a small interpreter of assignments runs them, not Python.
+
+*Implementation:* :func:`generativeaikit.tools.systems.pal.write_program`, :func:`generativeaikit.tools.systems.pal.run_program`,
+:func:`generativeaikit.tools.systems.pal.mental_arithmetic`.
+*References:* L. Gao, A. Madaan, S. Zhou, U. Alon, P. Liu, Y. Yang, J. Callan, G. Neubig, "PAL: program-aided language models", ICML 2023, PMLR 202, 10764-10799, `arXiv:2211.10435 <https://arxiv.org/abs/2211.10435>`_.
+
+.. minigallery:: ../../examples/tools/agents/plot_23_pal.py
+
 2023 -- Toolformer: self-supervised tool calls
 ----------------------------------------------
 
@@ -332,6 +475,29 @@ enumerated rather than sampled from the model.
 use tools", NeurIPS 2023, `arXiv:2302.04761 <https://arxiv.org/abs/2302.04761>`_.
 
 .. minigallery:: ../../examples/tools/agents/plot_13_toolformer.py
+
+2023 -- Prompt injection
+------------------------
+
+An agent that reads web pages takes in text written by strangers. Greshake and colleagues
+showed that instructions hidden in such text can take over the applications built on
+language models, because the user's request and the retrieved page reach the model as one
+sequence:
+
+.. math::
+
+   \text{context} = [\text{user's request};\ \text{page}]
+
+The example runs a simulated assistant that obeys every order it reads. A filter for known
+phrases stops the attack it knows and none of the reworded ones. Allowing mail only to
+addresses the user gave stops both, and costs the tasks that needed an address from the
+page. No defence is known that is both general and free.
+
+*Implementation:* :func:`generativeaikit.tools.systems.injection.injection_tasks`,
+:func:`generativeaikit.tools.systems.injection.run_assistant`, :func:`generativeaikit.tools.systems.injection.injection_rates`.
+*References:* K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, M. Fritz, "Not what you've signed up for: compromising real-world LLM-integrated applications with indirect prompt injection", AISec 2023, 79-90, `doi:10.1145/3605764.3623985 <https://doi.org/10.1145/3605764.3623985>`_, `arXiv:2302.12173 <https://arxiv.org/abs/2302.12173>`_.
+
+.. minigallery:: ../../examples/tools/agents/plot_24_prompt_injection.py
 
 2023 -- Reflexion: verbal reinforcement
 ---------------------------------------

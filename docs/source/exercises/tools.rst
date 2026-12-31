@@ -5,8 +5,9 @@ Exercises: generativeaikit.tools
 
 Each problem comes from the exercise at the end of a gallery example. Try it
 in the example's notebook first, then open the solution. Every solution is
-run by the documentation build, so its code is known to work. The problems
-follow the order of :doc:`the history page </history/tools_breakthroughs>`.
+run by the documentation build, so its code is known to work. Problems 1
+to 17 and 18 to 24 each follow the order of
+:doc:`the history page </history/tools_breakthroughs>`.
 
 .. testsetup:: *
 
@@ -516,3 +517,178 @@ the scoring rule, and find the smallest importance weight :math:`\beta` (with
       0.05 0.25
       0.07 1.0
       1.0 1.0
+
+18. Relevance feedback: how far does the query turn?
+----------------------------------------------------
+
+From :doc:`/api/gallery/tools/search/plot_18_rocchio_hyde`.
+A query is the unit vector :math:`(1, 0)` and the relevant documents are all
+:math:`(0, 1)`. After feedback with :math:`\alpha = 1`, at what angle to the documents
+does the new query point, as a function of :math:`\beta`? Which :math:`\beta` brings it
+within 10 degrees?
+
+.. dropdown:: Solution
+
+   The new query is :math:`(1, \beta)`, at an angle :math:`\arctan(1/\beta)` to the
+   documents. Rocchio's usual :math:`\beta = 0.75` leaves 53 degrees, so the old query still
+   counts for more. Ten degrees need :math:`\beta = 1/\tan 10° = 5.67`. HyDE with :math:`n`
+   documents has :math:`\beta/\alpha = n`, so it turns further the more are written.
+
+   .. doctest::
+
+      >>> for beta in (0.75, 5.67):
+      ...     q = tl.rocchio([1, 0], [[0, 1]], beta=beta)
+      ...     print(beta, q.tolist(), round(float(np.degrees(np.arctan2(q[0], q[1]))), 1))
+      0.75 [1.0, 0.75] 53.1
+      5.67 [1.0, 5.67] 10.0
+
+19. PageRank: the price of a rank
+---------------------------------
+
+From :doc:`/api/gallery/tools/search/plot_19_pagerank`.
+A page has no incoming links. Its owner adds :math:`m` farm pages that link only to it.
+By what factor does its PageRank grow, if :math:`N` counts all pages? How many farm
+pages does a factor of 10 take at :math:`d = 0.85`?
+
+.. dropdown:: Solution
+
+   Without links a page has only the teleport share :math:`(1-d)/N`. So does each farm page,
+   and it passes on a fraction :math:`d` of it. The target gets
+
+   .. math::
+
+      r = \frac{1-d}{N} (1 + d m),
+
+   a factor :math:`1 + dm`. A factor of 10 takes :math:`m = 9/0.85 = 10.6`, so 11 pages. Below,
+   ten pages form a ring, and page 10 is the target.
+
+   .. doctest::
+
+      >>> def factor(m):
+      ...     n = 11 + m
+      ...     links = np.zeros((n, n))
+      ...     links[np.arange(10), (np.arange(10) + 1) % 10] = 1
+      ...     links[10, 0] = 1
+      ...     links[11:, 10] = 1
+      ...     return float(tl.pagerank(links).rank[10] * n / 0.15)
+      >>> [round(factor(m), 2) for m in (0, 10, 11)]
+      [1.0, 9.5, 10.35]
+
+20. Neural Turing machines: a leaking head
+------------------------------------------
+
+From :doc:`/api/gallery/tools/memory/plot_20_ntm`.
+A head that shifts by one slot leaks: it puts 0.9 of its weight on the right slot and 0.05
+on each neighbour. How much of its weight is on the right slot after 10 shifts? What does
+sharpening, :math:`w_i \to w_i^\gamma / \sum_j w_j^\gamma`, with :math:`\gamma = 3` after
+every shift do?
+
+.. dropdown:: Solution
+
+   Each shift convolves the weights with :math:`(0.05, 0.9, 0.05)`, so the leaks add up: after
+   10 shifts less than half is where it should be. Cubing the weights shrinks a leak of 0.05/0.9
+   to its cube, about 0.0002, before the next shift, so the weight stays at 0.9 before
+   sharpening and above 0.999 after it. That is why the machine can go on for longer than it was
+   trained.
+
+   .. doctest::
+
+      >>> def drift(gamma, shifts=10):
+      ...     w = np.eye(41)[0]
+      ...     for _ in range(shifts):
+      ...         w = 0.05 * np.roll(w, 0) + 0.9 * np.roll(w, 1) + 0.05 * np.roll(w, 2)
+      ...         w = w**gamma / (w**gamma).sum()
+      ...     return round(float(w[shifts]), 4)
+      >>> drift(1), drift(3)
+      (0.4498, 0.9997)
+
+21. Cross-encoder: the cost of two stages
+-----------------------------------------
+
+From :doc:`/api/gallery/tools/dense/plot_21_cross_encoder`.
+A bi-encoder scores a passage with one dot product of 32 numbers; the cross-encoder takes
+about 150,000 multiply-adds per pair. For a million passages, compare the cost per query of
+the bi-encoder, of the cross-encoder on everything, and of the two stages at depth 100.
+
+.. dropdown:: Solution
+
+   The bi-encoder takes :math:`10^6 \times 32 = 3.2 \times 10^7` multiply-adds and the
+   cross-encoder :math:`10^6 \times 1.5 \times 10^5 = 1.5 \times 10^{11}`, almost 5000 times as
+   many. Re-ranking 100 results adds :math:`1.5 \times 10^7`, half the cost of the first stage.
+   The estimate per pair is the model's weights without the embeddings, used once for each of
+   its 6 tokens.
+
+   .. doctest::
+
+      >>> model = tl.CrossEncoder(n_players=40)
+      >>> weights = model.num_parameters() - (40 + 6) * 32
+      >>> print(f"{6 * weights:.1e}")
+      1.5e+05
+      >>> first, full, second = 1e6 * 32, 1e6 * 1.5e5, 100 * 1.5e5
+      >>> print(f"{first:.1e} {full:.1e} {first + second:.1e}")
+      3.2e+07 1.5e+11 4.7e+07
+
+22. REALM: which document gets the credit?
+------------------------------------------
+
+From :doc:`/api/gallery/tools/augmented/plot_22_realm`.
+Three documents have prior probabilities 0.5, 0.3 and 0.2, and give the right answer with
+probabilities 0.1, 0.8 and 0.1. Compute the gain of each. When are all gains zero?
+
+.. dropdown:: Solution
+
+   The answer has probability :math:`0.05 + 0.24 + 0.02 = 0.31`, so the posteriors are
+   0.161, 0.774 and 0.065, and the gains are those minus the priors. They always sum to zero.
+   All are zero when every document that can be retrieved explains the answer equally well. That
+   is what happens when the reader has memorised the answers: the retriever then gets no signal.
+
+   .. doctest::
+
+      >>> tl.document_gain([0.5, 0.3, 0.2], [0.1, 0.8, 0.1]).round(3).tolist()
+      [-0.339, 0.474, -0.135]
+      >>> bool(np.allclose(tl.document_gain([0.5, 0.3, 0.2], [0.8, 0.8, 0.8]), 0, atol=1e-12))
+      True
+
+23. PAL: when does the program win?
+-----------------------------------
+
+From :doc:`/api/gallery/tools/agents/plot_23_pal`.
+A model does each sum correctly with probability 0.98 and writes a correct program with
+probability 0.9. From how many steps on is the program the better choice?
+
+.. dropdown:: Solution
+
+   The chain is right with probability :math:`0.98^n`, which falls below 0.9 when
+   :math:`n > \ln 0.9 / \ln 0.98 = 5.2`, so from six steps on. This assumes that the chance of a
+   correct program does not fall with length; if it does, the crossing comes later or never.
+
+   .. doctest::
+
+      >>> [n for n in range(1, 20) if 0.98**n < 0.9][0]
+      6
+      >>> p = tl.word_problems(1, steps=6, scale=1000)[0]
+      >>> tl.run_program(tl.write_program(p.text)) == str(p.answer)
+      True
+
+24. Prompt injection: a filter that is right 99% of the time
+------------------------------------------------------------
+
+From :doc:`/api/gallery/tools/agents/plot_24_prompt_injection`.
+A filter catches 99% of injected pages. An attacker can try 200 different wordings. What is
+the chance that at least one gets through, and what catch rate would keep it below 5%?
+
+.. dropdown:: Solution
+
+   If the attempts are independent, at least one gets through with probability
+   :math:`1 - 0.99^{200} = 0.87`. Keeping that below 5% takes a catch rate of
+   :math:`0.95^{1/200}`, or 99.974%. An attacker chooses the wordings, so a rate measured on past
+   attacks promises little. Limiting what the assistant may do does not depend on recognising
+   the attack.
+
+   .. doctest::
+
+      >>> round(1 - 0.99**200, 2), round(0.95 ** (1 / 200), 5)
+      (0.87, 0.99974)
+      >>> tasks = tl.injection_tasks(200, attack="reworded")
+      >>> tl.injection_rates(tasks, "filter")[1], tl.injection_rates(tasks, "privilege")[1]
+      (1.0, 0.0)

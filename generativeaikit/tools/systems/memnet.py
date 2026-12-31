@@ -42,6 +42,24 @@ def story_task(
     by mary's last move. ``hops=2`` is task 2 ("two supporting facts"): *where is the
     milk?* needs the sentence where someone got the milk and that person's last move.
 
+    Parameters
+    ----------
+    n : int
+        Number of stories, at least 1.
+    hops : int, default 1
+        Supporting facts per question, 1 or 2.
+    n_sentences : int, default 6
+        Sentences per story, at least ``hops + 1``.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the stories.
+
+    Returns
+    -------
+    StoryTask
+        The stories, questions, answers and supporting sentences.
+
+    Examples
+    --------
     >>> t = story_task(1, hops=2, seed=3)
     >>> t.decode(t.questions[0]), t.decode(t.answers)
     ('where is football', 'office')
@@ -99,6 +117,19 @@ class MemN2N(neural.Module):
     ago it was written. Each hop adds the attention-weighted output to the controller
     state: :math:`u^{k+1} = u^k + \\sum_i p_i c_i` with :math:`p = \\mathrm{softmax}(u^k
     \\cdot m_i)`.
+
+    Parameters
+    ----------
+    vocab_size : int
+        Number of word ids, the pad included.
+    max_sentences : int
+        Longest story the temporal encoding covers.
+    dim : int, default 20
+        Embedding width.
+    hops : int, default 2
+        Memory reads before answering, at least 1.
+    seed : int, default 0
+        Seed of the initial weights.
     """
 
     def __init__(
@@ -134,11 +165,37 @@ class MemN2N(neural.Module):
         return logits, attention
 
     def forward(self, stories: IntArray, questions: IntArray) -> Tensor:
-        """``(B, V)`` answer logits."""
+        """``(B, V)`` answer logits.
+
+        Parameters
+        ----------
+        stories : ndarray
+            Word ids, shape ``(B, S, W)``; ``0`` pads.
+        questions : ndarray
+            Word ids, shape ``(B, W)``.
+
+        Returns
+        -------
+        Tensor
+            One logit per vocabulary word for each question.
+        """
         return self._run(stories, questions)[0]
 
     def attention(self, stories: IntArray, questions: IntArray) -> FloatArray:
-        """``(hops, B, S)`` attention over the sentences at each hop."""
+        """``(hops, B, S)`` attention over the sentences at each hop.
+
+        Parameters
+        ----------
+        stories : ndarray
+            Word ids, shape ``(B, S, W)``; ``0`` pads.
+        questions : ndarray
+            Word ids, shape ``(B, W)``.
+
+        Returns
+        -------
+        ndarray
+            Weights that sum to 1 over the sentences.
+        """
         with neural.no_grad():
             return np.stack(self._run(stories, questions)[1])
 
@@ -152,7 +209,30 @@ def train_memn2n(
     lr: float = 1e-2,
     seed: int = 0,
 ) -> MemN2N:
-    """Train a :class:`MemN2N` on ``task`` with Adam and the answer cross-entropy."""
+    """Train a :class:`MemN2N` on ``task`` with Adam and the answer cross-entropy.
+
+    Parameters
+    ----------
+    task : StoryTask
+        The training stories, from :func:`story_task`.
+    hops : int, default 2
+        Memory reads of the model.
+    steps : int, default 300
+        Optimisation steps.
+    dim : int, default 20
+        Embedding width.
+    batch : int, default 32
+        Stories per step.
+    lr : float, default 1e-2
+        Learning rate.
+    seed : int, default 0
+        Seed of the initial weights and of the batches.
+
+    Returns
+    -------
+    MemN2N
+        The trained model.
+    """
     model = MemN2N(len(task.vocab), task.stories.shape[1], dim, hops, seed)
     n = len(task.answers)
     neural.train(
@@ -173,6 +253,20 @@ def train_memn2n(
 def memn2n_accuracy(model: MemN2N, task: StoryTask) -> float:
     """Fraction of questions answered correctly.
 
+    Parameters
+    ----------
+    model : MemN2N
+        The model to test.
+    task : StoryTask
+        Test stories; they must share the training vocabulary.
+
+    Returns
+    -------
+    float
+        Accuracy in ``[0, 1]``.
+
+    Examples
+    --------
     >>> train, test = story_task(500, seed=0), story_task(200, seed=1)
     >>> model = train_memn2n(train, hops=1, steps=200)
     >>> memn2n_accuracy(model, test) > 0.9

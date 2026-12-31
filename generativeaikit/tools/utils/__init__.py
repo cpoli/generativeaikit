@@ -28,6 +28,18 @@ _SPEAKER = re.compile(r"^[A-Z][A-Z ’'\-]*\.$")
 def tokenize(text: str) -> tuple[str, ...]:
     """Lowercased words of ``text``, keeping inner apostrophes.
 
+    Parameters
+    ----------
+    text : str
+        Any text.
+
+    Returns
+    -------
+    tuple of str
+        The words, in order; digits and punctuation are dropped.
+
+    Examples
+    --------
     >>> tokenize("O Romeo, Romeo! wherefore art thou Romeo? 'Tis")
     ('o', 'romeo', 'romeo', 'wherefore', 'art', 'thou', 'romeo', 'tis')
     """
@@ -50,6 +62,11 @@ def shakespeare_passages(
         Drop speeches with fewer words.
     max_passages
         Keep only the first passages.
+
+    Returns
+    -------
+    Corpus
+        The speeches and their words, in the order of the plays.
 
     Examples
     --------
@@ -85,6 +102,17 @@ def known_item_queries(
     (Azzopardi, de Rijke and Balog, "Building simulated queries for known-item topics",
     *SIGIR*, 2007).
 
+    Parameters
+    ----------
+    corpus : Corpus
+        The passages to draw from.
+    n : int
+        Number of queries, at least 1.
+    length : int
+        Distinct words per query, at least 1.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the passages and words.
+
     Returns
     -------
     tuple
@@ -119,6 +147,20 @@ def hash_embed(texts: list[str] | tuple[str, ...], dim: int = 256) -> FloatArray
     (Weinberger et al., "Feature hashing for large scale multitask learning", *ICML*, 2009).
     The hash is a fixed polynomial over the characters, so vectors are reproducible.
 
+    Parameters
+    ----------
+    texts : list or tuple of str
+        The ``n`` texts, split with :func:`tokenize`.
+    dim : int, default 256
+        Number of hash buckets.
+
+    Returns
+    -------
+    ndarray
+        One vector per text, shape ``(n, dim)``.
+
+    Examples
+    --------
     >>> v = hash_embed(["the king", "the king", "a horse"], dim=64)
     >>> bool(abs(v[0] @ v[1] - 1) < 1e-12), v.shape
     (True, (3, 64))
@@ -137,7 +179,15 @@ def hash_embed(texts: list[str] | tuple[str, ...], dim: int = 256) -> FloatArray
 
 
 def shakespeare_ids() -> tuple[datasets.CharTokenizer, IntArray, IntArray]:
-    """The Shakespeare character tokenizer and the encoded train and validation splits."""
+    """The Shakespeare character tokenizer and the encoded train and validation splits.
+
+    Both splits are one-dimensional arrays of token ids.
+
+    Returns
+    -------
+    tuple
+        The tokenizer, the training ids and the validation ids.
+    """
     train, val = datasets.shakespeare("train"), datasets.shakespeare("val")
     tok = datasets.CharTokenizer.from_text(train + val)
     return tok, np.asarray(tok.encode(train)), np.asarray(tok.encode(val))
@@ -159,6 +209,34 @@ def train_char_gpt(
     """Train a :class:`~generativeaikit.neural.TinyGPT` on ``ids`` with AdamW and a cosine schedule.
 
     The defaults give about 30k parameters and 5 ms per step on an M4.
+
+    Parameters
+    ----------
+    ids : ndarray
+        Training token ids, shape ``(T,)``.
+    vocab : int
+        Vocabulary size.
+    steps : int
+        Optimisation steps.
+    d_model : int, default 32
+        Model width.
+    n_layers : int, default 2
+        Transformer blocks.
+    n_heads : int, default 4
+        Attention heads.
+    context : int, default 64
+        Tokens per training window.
+    batch : int, default 16
+        Windows per step.
+    lr : float, default 3e-3
+        Peak learning rate.
+    seed : int, default 0
+        Seed of the initial weights and of the batches.
+
+    Returns
+    -------
+    TinyGPT
+        The trained model, in eval mode.
     """
     model = neural.TinyGPT(vocab, d_model, n_layers, n_heads, context, seed=seed)
     opt = neural.AdamW(model.parameters(), lr=lr)
@@ -181,6 +259,18 @@ def hidden_states(model: neural.TinyGPT, ids: IntArray) -> FloatArray:
 
     The computation of :meth:`generativeaikit.neural.TinyGPT.forward` without the output
     projection, under :class:`~generativeaikit.neural.no_grad`.
+
+    Parameters
+    ----------
+    model : TinyGPT
+        The language model.
+    ids : ndarray
+        Token ids, shape ``(B, T)``.
+
+    Returns
+    -------
+    ndarray
+        The hidden states, detached from the graph.
     """
     _validation.array(ids, "ids", ndim=2, kind="iu")
     with neural.no_grad():

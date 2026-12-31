@@ -55,6 +55,31 @@ def lexical_gap_pairs(
     ``passage_len`` words, avoiding the ``skip_top`` most frequent (stop) words; each is
     replaced by its synonym id ``w + n_vocab`` with probability ``replace``.
 
+    Parameters
+    ----------
+    corpus : Corpus
+        The passages to draw from.
+    n : int
+        Number of pairs, at least 1.
+    query_len : int, default 4
+        Words per query.
+    replace : float, default 0.5
+        Probability that a query word becomes its synonym, in ``[0, 1]``.
+    max_vocab : int, default 300
+        Vocabulary size with the pad and ``UNK`` included, at least 3.
+    passage_len : int, default 32
+        Words kept from the start of each passage.
+    skip_top : int, default 20
+        Most frequent words never used in a query.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the passages, the query words and the swaps.
+
+    Returns
+    -------
+    QueryPassagePairs
+        Padded word ids of the ``n`` queries and their passages; query ``i`` belongs to
+        passage ``i``.
+
     Raises
     ------
     ValueError
@@ -117,13 +142,15 @@ class DualEncoder(neural.Module):
 
     Parameters
     ----------
-    n_vocab
+    n_vocab : int
         ``n_vocab`` of a :class:`~generativeaikit.tools.core.base.QueryPassagePairs`; the
         embedding has ``2 * n_vocab`` rows.
-    dim
+    dim : int, default 16
         Embedding and output width.
-    temperature
-        Divides the cosine scores in :func:`in_batch_loss`.
+    temperature : float, default 0.05
+        Divides the cosine scores in :func:`in_batch_loss`; positive.
+    seed : int, default 0
+        Seed of the initial weights.
     """
 
     def __init__(self, n_vocab: int, dim: int = 16, temperature: float = 0.05, seed: int = 0):
@@ -135,14 +162,40 @@ class DualEncoder(neural.Module):
         self.p_head = neural.Linear(dim, dim, rng=seed + 2)
 
     def encode(self, ids: IntArray, side: str = "passage") -> Tensor:
-        """``(B, dim)`` unit vectors of padded word ids."""
+        """``(B, dim)`` unit vectors of padded word ids.
+
+        Parameters
+        ----------
+        ids : ndarray
+            Word ids, shape ``(B, L)``; ``0`` pads.
+        side : str, default "passage"
+            ``"passage"`` or ``"query"``: which linear head to apply.
+
+        Returns
+        -------
+        Tensor
+            One vector per row.
+        """
         mask = (ids != PAD)[..., None].astype(np.float64)
         pooled = neural.sum(self.emb(ids) * mask, axis=1) / np.maximum(mask.sum(1), 1.0)
         head = self.q_head if side == "query" else self.p_head
         return _l2_normalize(head(pooled))
 
     def score(self, queries: IntArray, passages: IntArray) -> Tensor:
-        """``(Q, P)`` cosine similarities."""
+        """``(Q, P)`` cosine similarities.
+
+        Parameters
+        ----------
+        queries : ndarray
+            Query word ids, one query per row.
+        passages : ndarray
+            Passage word ids, one passage per row.
+
+        Returns
+        -------
+        Tensor
+            Every query scored against every passage, in ``[-1, 1]``.
+        """
         q = self.encode(queries, "query")
         return neural.matmul(q, neural.transpose(self.encode(passages)))
 
@@ -154,6 +207,18 @@ class ColBERT(neural.Module):
     :math:`\\sum_i \\max_j q_i \\cdot p_j` over non-pad tokens (MaxSim). Matching stays
     token-level, which a single pooled vector blurs, at the cost of storing one vector
     per passage token.
+
+    Parameters
+    ----------
+    n_vocab : int
+        ``n_vocab`` of a :class:`~generativeaikit.tools.core.base.QueryPassagePairs`; the
+        embedding has ``2 * n_vocab`` rows.
+    dim : int, default 16
+        Embedding and output width.
+    temperature : float, default 0.05
+        Divides the scores in :func:`in_batch_loss`.
+    seed : int, default 0
+        Seed of the initial weights.
     """
 
     def __init__(self, n_vocab: int, dim: int = 16, temperature: float = 0.05, seed: int = 0):
@@ -164,11 +229,35 @@ class ColBERT(neural.Module):
         self.proj = neural.Linear(dim, dim, rng=seed + 1)
 
     def encode(self, ids: IntArray) -> Tensor:
-        """``(B, L, dim)`` unit token vectors (pads included; :meth:`score` masks them)."""
+        """``(B, L, dim)`` unit token vectors (pads included; :meth:`score` masks them).
+
+        Parameters
+        ----------
+        ids : ndarray
+            Word ids, shape ``(B, L)``; ``0`` pads.
+
+        Returns
+        -------
+        Tensor
+            One vector per token.
+        """
         return _l2_normalize(self.proj(self.emb(ids)))
 
     def score(self, queries: IntArray, passages: IntArray) -> Tensor:
-        """``(Q, P)`` MaxSim scores."""
+        """``(Q, P)`` MaxSim scores.
+
+        Parameters
+        ----------
+        queries : ndarray
+            Query word ids, one query per row.
+        passages : ndarray
+            Passage word ids, one passage per row.
+
+        Returns
+        -------
+        Tensor
+            Every query scored against every passage; larger is better.
+        """
         q, p = self.encode(queries), self.encode(passages)
         nq, lq, d = q.shape
         npass, lp, _ = p.shape
@@ -189,6 +278,20 @@ def in_batch_loss(model: Retriever, queries: IntArray, passages: IntArray) -> Te
 
     The objective of Karpukhin et al. (2020, sec. 3.2): a batch of ``B`` pairs gives every
     query ``B - 1`` negatives for the cost of one encoding per passage.
+
+    Parameters
+    ----------
+    model : DualEncoder or ColBERT
+        The retriever; its scores are divided by its ``temperature``.
+    queries : ndarray
+        Word ids of ``B`` queries, one per row.
+    passages : ndarray
+        Word ids of their ``B`` passages, in the same order.
+
+    Returns
+    -------
+    Tensor
+        The mean loss, a scalar.
     """
     logits = model.score(queries, passages) / model.temperature
     return neural.cross_entropy(logits, np.arange(len(queries)))
@@ -202,7 +305,28 @@ def train_retriever(
     lr: float = 1e-2,
     seed: int = 0,
 ) -> neural.TrainResult:
-    """Train ``model`` with :func:`in_batch_loss` and Adam on random batches of ``pairs``."""
+    """Train ``model`` with :func:`in_batch_loss` and Adam on random batches of ``pairs``.
+
+    Parameters
+    ----------
+    model : DualEncoder or ColBERT
+        The retriever, trained in place.
+    pairs : QueryPassagePairs
+        Training pairs, from :func:`lexical_gap_pairs`.
+    steps : int
+        Optimisation steps.
+    batch : int, default 32
+        Pairs per step, at least 2, so that each query has a negative.
+    lr : float, default 1e-2
+        Learning rate.
+    seed : int, default 0
+        Seed of the batches.
+
+    Returns
+    -------
+    TrainResult
+        The loss history.
+    """
     _validation.integer(batch, "batch", minimum=2)
     n = len(pairs.queries)
 
@@ -228,6 +352,24 @@ def dense_search(
     model: Retriever, queries: IntArray, passages: IntArray, k: int = 10, chunk: int = 64
 ) -> SearchResult:
     """Exhaustive top-``k`` passages by ``model.score``, in query chunks, without gradients.
+
+    Parameters
+    ----------
+    model : DualEncoder or ColBERT
+        The retriever.
+    queries : ndarray
+        Query word ids, one query per row.
+    passages : ndarray
+        Passage word ids, one passage per row.
+    k : int, default 10
+        Passages to return per query.
+    chunk : int, default 64
+        Queries scored at a time; it bounds the memory and does not change the result.
+
+    Returns
+    -------
+    SearchResult
+        Passage rows and their scores, best first; every passage is scored.
 
     Examples
     --------

@@ -70,6 +70,24 @@ def company_questions(
     A fraction ``lowercase`` of them writes ``X`` in lower case, which the case-sensitive
     tools do not find as written.
 
+    Parameters
+    ----------
+    company : Company
+        The company to ask about.
+    n : int
+        Number of questions, at least 1.
+    lowercase : float, default 0.3
+        Probability of a lower-case name, in ``[0, 1]``.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the questions.
+
+    Returns
+    -------
+    tuple of CompanyQuestion
+        The questions with their answers.
+
+    Examples
+    --------
     >>> from generativeaikit.tools import random_company
     >>> qs = company_questions(random_company(6, seed=0), 3, lowercase=0.0, seed=0)
     >>> len(qs), qs[0].text.startswith("How much do ")
@@ -131,11 +149,33 @@ class ParametricMemory:
         self._ceo = company.names[0]
 
     def manager(self, name: str) -> str:
-        """The remembered manager of ``name`` (the CEO for anyone unknown)."""
+        """The remembered manager of ``name`` (the CEO for anyone unknown).
+
+        Parameters
+        ----------
+        name : str
+            An employee, in any case.
+
+        Returns
+        -------
+        str
+            A name, right or hallucinated.
+        """
         return self._manager.get(name.title(), self._ceo)
 
     def salary(self, name: str) -> int:
-        """The remembered salary of ``name`` (0 for anyone unknown)."""
+        """The remembered salary of ``name`` (0 for anyone unknown).
+
+        Parameters
+        ----------
+        name : str
+            An employee, in any case.
+
+        Returns
+        -------
+        int
+            A salary in thousands, right or hallucinated.
+        """
         return self._salary.get(name.title(), 0)
 
 
@@ -176,6 +216,23 @@ def react(question: CompanyQuestion, tools: ToolBox, max_steps: int = 8) -> Traj
     On ``not found`` the thought notes that names are capitalised and retries; on a
     missing salary it gives up honestly (``answer=None``) rather than guess.
 
+    Parameters
+    ----------
+    question : CompanyQuestion
+        The question to answer.
+    tools : ToolBox
+        The company's tools, from
+        :meth:`~generativeaikit.tools.systems.environments.Company.tools`.
+    max_steps : int, default 8
+        Largest number of actions.
+
+    Returns
+    -------
+    Trajectory
+        The episode, with its thoughts.
+
+    Examples
+    --------
     >>> from generativeaikit.tools import random_company
     >>> c = random_company(6, seed=0)
     >>> q = company_questions(c, 1, lowercase=1.0, seed=0)[0]
@@ -209,6 +266,23 @@ def act_only(question: CompanyQuestion, tools: ToolBox, max_steps: int = 8) -> T
     """The same tool calls with no thoughts, so an error observation is never reasoned
     about: the policy repeats the failing action until its budget runs out.
 
+    Parameters
+    ----------
+    question : CompanyQuestion
+        The question to answer.
+    tools : ToolBox
+        The company's tools, from
+        :meth:`~generativeaikit.tools.systems.environments.Company.tools`.
+    max_steps : int, default 8
+        Largest number of actions.
+
+    Returns
+    -------
+    Trajectory
+        The episode; every thought is empty.
+
+    Examples
+    --------
     >>> from generativeaikit.tools import random_company
     >>> c = random_company(6, seed=0)
     >>> q = company_questions(c, 1, lowercase=1.0, seed=0)[0]
@@ -236,6 +310,20 @@ def act_only(question: CompanyQuestion, tools: ToolBox, max_steps: int = 8) -> T
 def chain_of_thought(question: CompanyQuestion, memory: ParametricMemory) -> Trajectory:
     """Reason from parametric memory alone: no tools, so no grounding against them.
 
+    Parameters
+    ----------
+    question : CompanyQuestion
+        The question to answer.
+    memory : ParametricMemory
+        What the model believes.
+
+    Returns
+    -------
+    Trajectory
+        The episode, without observations from any tool.
+
+    Examples
+    --------
     >>> from generativeaikit.tools import random_company
     >>> c = random_company(6, seed=0)
     >>> q = company_questions(c, 1, seed=0)[0]
@@ -258,6 +346,25 @@ def react_then_cot(
     The ReAct paper's best prompting combination: tools where they work, internal
     knowledge where they do not.
 
+    Parameters
+    ----------
+    question : CompanyQuestion
+        The question to answer.
+    tools : ToolBox
+        The company's tools, from
+        :meth:`~generativeaikit.tools.systems.environments.Company.tools`.
+    memory : ParametricMemory
+        What the model believes; read only when the tools give no answer.
+    max_steps : int, default 8
+        Largest number of tool actions.
+
+    Returns
+    -------
+    Trajectory
+        The ReAct episode if it answered, else the chain of thought.
+
+    Examples
+    --------
     >>> from generativeaikit.tools import random_company
     >>> c = random_company(6, seed=0)
     >>> q = company_questions(c, 1, lowercase=0.0, seed=0)[0]
@@ -280,6 +387,22 @@ def random_maze(
 ) -> GridWorld:
     """A solvable maze from ``(0, 0)`` to the opposite corner with random walls.
 
+    Parameters
+    ----------
+    size : int, default 6
+        Cells per side, at least 2.
+    wall_fraction : float, default 0.3
+        Probability that a cell is a wall, in ``[0, 1]``.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the walls.
+
+    Returns
+    -------
+    GridWorld
+        The maze, with the agent at the start.
+
+    Examples
+    --------
     >>> g = random_maze(5, 0.3, seed=0)
     >>> g.start, g.goal, g.start in g.walls
     ((0, 0), (4, 4), False)
@@ -368,6 +491,28 @@ def reflexion(
     reflections. ``memory=0`` is the retry-only baseline (the policy is still stochastic,
     so retries alone sometimes succeed).
 
+    Parameters
+    ----------
+    mazes : list of GridWorld
+        The tasks, such as :func:`random_maze`.
+    trials : int, default 6
+        Attempts per maze, at least 1.
+    max_steps : int, default 30
+        Moves per attempt.
+    memory : int, default 3
+        Reflections the agent can reread, non-negative.
+    epsilon : float, default 0.2
+        Probability of a random move, in ``[0, 1]``.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the policy.
+
+    Returns
+    -------
+    ReflexionResult
+        The success of every trial and the reflections written.
+
+    Examples
+    --------
     >>> mazes = [random_maze(5, 0.3, seed=s) for s in range(3)]
     >>> r = reflexion(mazes, trials=3, max_steps=40)
     >>> r.success.shape, len(r.reflections)
@@ -417,6 +562,32 @@ def debate(
     with probability ``verify`` (a correct argument is checkable); otherwise it moves to
     the plurality, keeping its own answer on a tie.
 
+    Parameters
+    ----------
+    agents : int, default 3
+        Number of agents, at least 1.
+    questions : int, default 200
+        Number of questions, at least 1.
+    rounds : int, default 2
+        Debate rounds after the independent answers, non-negative.
+    p_correct : float, default 0.6
+        Probability that an independent answer is right.
+    options : int, default 5
+        Choices per question, at least 2.
+    verify : float, default 0.5
+        Probability of recognising a correct answer.
+    correlation : float, default 0.0
+        Probability that a wrong agent falls for the shared trap.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the simulation.
+
+    Returns
+    -------
+    DebateResult
+        The answers of every round and the truth.
+
+    Examples
+    --------
     >>> r = debate(3, 100, 2, p_correct=1.0)
     >>> r.accuracy.tolist()
     [1.0, 1.0, 1.0]
@@ -460,10 +631,24 @@ class MemoryStream:
     ``score = a * recency + b * importance + c * relevance``, each min-max normalised over
     the stream; recency is ``decay ** (now - time)``, relevance the cosine of hashed
     bag-of-words vectors (standing in for the paper's text embeddings). When the
-    importance of new records adds up past ``reflect_threshold``, a *reflection* is
+    importance of new records reaches ``reflect_threshold``, a *reflection* is
     written from the three most important of them; a template stands in for the LLM's
     summary.
 
+    Parameters
+    ----------
+    decay : float, default 0.995
+        Recency factor per unit of time, in ``[0, 1]``.
+    weights : tuple of float, optional
+        Weights ``a``, ``b`` and ``c`` of recency, importance and relevance.
+        Default: ``(1.0, 1.0, 1.0)``.
+    reflect_threshold : float, optional
+        Summed importance that triggers a reflection. Default: never reflect.
+    dim : int, default 256
+        Width of the hashed vectors.
+
+    Examples
+    --------
     >>> s = MemoryStream()
     >>> s.add(0, "the bakery opens at nine", 2)
     >>> s.add(5, "a fire broke out at the mill", 9)
@@ -493,7 +678,20 @@ class MemoryStream:
         return len(self.records)
 
     def add(self, time: int, text: str, importance: float, kind: str = "observation") -> None:
-        """Append a record, reflecting first if the importance threshold is passed."""
+        """Append a record, then a reflection if the importance threshold is reached.
+
+        Parameters
+        ----------
+        time : int
+            When it happened, in the unit of ``decay``.
+        text : str
+            What happened.
+        importance : float
+            How much it matters; the paper uses 1 to 10.
+        kind : str, default "observation"
+            ``"observation"`` or ``"reflection"``; only observations count towards the
+            threshold.
+        """
         rec = MemoryRecord(time, text, float(importance), kind)
         self.records.append(rec)
         self._vectors.append(hash_embed([text], self.dim)[0])
@@ -507,7 +705,20 @@ class MemoryStream:
             self.add(time, summary, float(np.mean([r.importance for r in top])), "reflection")
 
     def scores(self, query: str, now: int) -> FloatArray:
-        """The retrieval score of every record for ``query`` at time ``now``."""
+        """The retrieval score of every record for ``query`` at time ``now``.
+
+        Parameters
+        ----------
+        query : str
+            What the agent is thinking about.
+        now : int
+            The current time.
+
+        Returns
+        -------
+        ndarray
+            One score per record, in the order they were added.
+        """
 
         def unit(v: FloatArray) -> FloatArray:
             span = np.max(v) - np.min(v)
@@ -522,7 +733,24 @@ class MemoryStream:
         return out
 
     def retrieve(self, query: str, now: int, k: int = 3) -> list[MemoryRecord]:
-        """The ``k`` best-scoring records, best first (ties: most recent)."""
+        """The ``k`` best-scoring records, best first (ties: most recent).
+
+        Reading a record does not refresh its recency.
+
+        Parameters
+        ----------
+        query : str
+            What the agent is thinking about.
+        now : int
+            The current time.
+        k : int, default 3
+            Records to return, at least 1.
+
+        Returns
+        -------
+        list of MemoryRecord
+            At most ``k`` records; empty for an empty stream.
+        """
         _validation.integer(k, "k", minimum=1)
         if not self.records:
             return []
@@ -550,6 +778,26 @@ def village(
     its ``k`` best memories for the query "is there any event this week"; the listener
     stores them. At the end, an agent *attends* if the news is among its top ``k``.
 
+    Parameters
+    ----------
+    agents : int, default 12
+        Number of agents, at least 2.
+    steps : int, default 30
+        Number of time steps, at least 1.
+    k : int, default 2
+        Memories told per conversation, at least 1.
+    weights : tuple of float, optional
+        Retrieval weights of every :class:`MemoryStream`. Default: ``(1.0, 1.0, 1.0)``.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the simulation.
+
+    Returns
+    -------
+    DiffusionResult
+        The fraction that heard the news after each step, and the fraction that attended.
+
+    Examples
+    --------
     >>> r = village(6, 10, seed=0)
     >>> r.aware.shape, bool(r.aware[0] == 1 / 6)
     ((11,), True)

@@ -55,7 +55,13 @@ _CALL = re.compile(r"\[[^\]]*\]")
 
 
 def tool_tokenizer() -> datasets.CharTokenizer:
-    """The :class:`~generativeaikit.datasets.text.CharTokenizer` over :data:`TOOL_CHARS`."""
+    """The :class:`~generativeaikit.datasets.text.CharTokenizer` over :data:`TOOL_CHARS`.
+
+    Returns
+    -------
+    CharTokenizer
+        The tokenizer of :func:`toolformer_base`.
+    """
     return datasets.CharTokenizer(TOOL_CHARS)
 
 
@@ -68,6 +74,11 @@ def toolformer_base() -> neural.TinyGPT:
     (:func:`with_random_calls`); ``scripts/checkpoints/tools.py`` regenerates it. A
     checkpoint keeps the example's numbers the same on every machine: 2000 steps amplify
     the last-bit differences between BLAS kernels.
+
+    Returns
+    -------
+    TinyGPT
+        A new copy of the model on each call.
 
     Examples
     --------
@@ -87,6 +98,22 @@ def toolformer_base() -> neural.TinyGPT:
 def addition_lines(n: int, digits: int = 3, seed: int | np.random.Generator = 0) -> list[str]:
     """``n`` texts ``a+b=c.`` with ``digits``-digit operands.
 
+    Parameters
+    ----------
+    n : int
+        Number of lines, at least 1.
+    digits : int, default 3
+        Digits of each operand, at least 1.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the operands.
+
+    Returns
+    -------
+    list of str
+        The lines, each ending in a full stop.
+
+    Examples
+    --------
     >>> addition_lines(2, digits=2, seed=0)
     ['86+56=142.', '67+34=101.']
     """
@@ -102,6 +129,22 @@ def insert_call(line: str, position: int, result: bool = True) -> str:
 
     ``position`` must be at or after ``=``, where the argument is already written.
 
+    Parameters
+    ----------
+    line : str
+        A line from :func:`addition_lines`.
+    position : int
+        Character index to insert before, from the ``=`` to the last character.
+    result : bool, default True
+        Whether to write the tool's answer into the call.
+
+    Returns
+    -------
+    str
+        The line with its call.
+
+    Examples
+    --------
     >>> insert_call("12+30=42.", 5)
     '12+30[12+30>42]=42.'
     >>> insert_call("12+30=42.", 6, result=False)
@@ -122,6 +165,22 @@ def with_random_calls(
     This is the stand-in for the paper's few-shot prompt: the base model learns the call
     syntax and to copy a result, but not where a call pays off.
 
+    Parameters
+    ----------
+    lines : sequence of str
+        Lines from :func:`addition_lines`.
+    fraction : float, default 0.5
+        Probability that a line gets a call, in ``[0, 1]``.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the choice of lines and positions.
+
+    Returns
+    -------
+    list of str
+        All the lines, in their original order.
+
+    Examples
+    --------
     >>> with_random_calls(["1+2=3.", "2+2=4."], fraction=1.0, seed=0)
     ['1+2=[1+2>3]3.', '2+2[2+2>4]=4.']
     """
@@ -138,6 +197,20 @@ def with_random_calls(
 def encode_lines(lines: Sequence[str], context: int) -> tuple[IntArray, IntArray]:
     """Next-character ``(inputs, targets)`` rows of width ``context``; padding targets ``-1``.
 
+    Parameters
+    ----------
+    lines : sequence of str
+        Texts over :data:`TOOL_CHARS`, each of at most ``context + 1`` characters.
+    context : int
+        Width of the rows.
+
+    Returns
+    -------
+    tuple of numpy.ndarray
+        ``inputs`` and ``targets``, each of shape ``(len(lines), context)``.
+
+    Examples
+    --------
     >>> x, y = encode_lines(["1+2=3."], 8)
     >>> y[0].tolist()
     [0, 4, 12, 5, 1, -1, -1, -1]
@@ -161,6 +234,20 @@ def call_weights(n: int, decay: float = 0.2) -> FloatArray:
     The paper uses ``decay = 0.2``: only the next five tokens count. ``decay = 0`` weights
     the whole continuation equally.
 
+    Parameters
+    ----------
+    n : int
+        Number of tokens, non-negative.
+    decay : float, default 0.2
+        Weight lost per token, non-negative.
+
+    Returns
+    -------
+    ndarray
+        Weights, shape ``(n,)``; they are not normalised.
+
+    Examples
+    --------
     >>> call_weights(6).tolist()
     [1.0, 0.8, 0.6, 0.4, 0.2, 0.0]
     """
@@ -193,6 +280,22 @@ def filter_calls(
     For a call ``c`` inserted before character ``p``, all three losses are over the same
     tokens ``line[p:]`` with weights :func:`call_weights`; ``L^+`` reads them after the
     call with its result, ``L^-`` takes the better of no call and the call without result.
+
+    Parameters
+    ----------
+    model : TinyGPT
+        The language model whose losses decide.
+    lines : sequence of str
+        Plain lines from :func:`addition_lines`.
+    tau : float, default 1.0
+        Smallest gain :math:`L^- - L^+` worth keeping, in nats.
+    decay : float, default 0.2
+        Decay of :func:`call_weights`.
+
+    Returns
+    -------
+    ToolCallFilter
+        Every candidate call with its line, position, gain and verdict.
     """
     example, position, gain = [], [], []
     for i, s in enumerate(lines):
@@ -215,6 +318,20 @@ def filter_calls(
 def augment(lines: Sequence[str], filt: ToolCallFilter) -> list[str]:
     """Each line with its highest-gain kept call inserted; lines with none stay plain.
 
+    Parameters
+    ----------
+    lines : sequence of str
+        The lines that were filtered.
+    filt : ToolCallFilter
+        The output of :func:`filter_calls` for the same lines.
+
+    Returns
+    -------
+    list of str
+        The fine-tuning texts, one per line.
+
+    Examples
+    --------
     >>> f = ToolCallFilter(np.array([0, 0, 1]), np.array([3, 4, 3]),
     ...                    np.array([2.0, 3.0, 0.1]), np.array([True, True, False]))
     >>> augment(["1+2=3.", "2+2=4."], f)
@@ -233,6 +350,18 @@ def augment(lines: Sequence[str], filt: ToolCallFilter) -> list[str]:
 def strip_calls(text: str) -> str:
     """``text`` without its inline ``[...]`` calls.
 
+    Parameters
+    ----------
+    text : str
+        A text that may hold calls.
+
+    Returns
+    -------
+    str
+        The text a reader should see.
+
+    Examples
+    --------
     >>> strip_calls("1+2[1+2>3]=3.")
     '1+2=3.'
     """
@@ -252,6 +381,22 @@ def generate_with_tool(
     result and ``]`` are appended to the text. A malformed argument returns an ``error``
     observation, which is dropped, and decoding goes on. ``model`` maps ``(1, T)`` ids to
     ``(1, T, vocab)`` logits.
+
+    Parameters
+    ----------
+    model : callable
+        The language model, such as a :class:`~generativeaikit.neural.TinyGPT`.
+    prompts : sequence of str
+        Texts to continue, over :data:`TOOL_CHARS`.
+    use_tool : bool, default True
+        Whether to run the calculator; ``False`` leaves the model to write the result.
+    max_length : int, default 32
+        Longest text, in characters, prompt included.
+
+    Returns
+    -------
+    list of str
+        Each prompt with its continuation, calls included.
     """
     tok = tool_tokenizer()
     calc = Calculator()

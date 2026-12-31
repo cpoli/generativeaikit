@@ -33,6 +33,20 @@ def edge_weights(pairs: int, sharpness: float = 0.0) -> FloatArray:
 
     ``sharpness = 0`` is uniform; larger values favour the two ends.
 
+    Parameters
+    ----------
+    pairs : int
+        Number of pairs ``P``, at least 1.
+    sharpness : float, default 0.0
+        The rate ``s``, non-negative.
+
+    Returns
+    -------
+    ndarray
+        Probabilities, shape ``(pairs,)``, summing to 1.
+
+    Examples
+    --------
     >>> edge_weights(5, 0.0).tolist()
     [0.2, 0.2, 0.2, 0.2, 0.2]
     >>> w = edge_weights(5, 1.0)
@@ -58,6 +72,29 @@ def recall_at_positions(
 ) -> datasets.RecallTask:
     """``n`` recall sequences whose queried pair is drawn from ``weights``, shuffled.
 
+    Parameters
+    ----------
+    n : int
+        Number of sequences, at least 1.
+    pairs : int
+        Key-value pairs in each sequence.
+    weights : ndarray
+        Probability of querying each position, shape ``(pairs,)``, such as
+        :func:`edge_weights`.
+    n_keys : int, default 32
+        Size of the key vocabulary.
+    n_values : int, default 32
+        Size of the value vocabulary.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the sequences.
+
+    Returns
+    -------
+    RecallTask
+        The sequences, with the queried position of each in ``query_index``.
+
+    Examples
+    --------
     >>> t = recall_at_positions(100, 4, np.array([1.0, 0, 0, 0]), seed=0)
     >>> bool((t.query_index == 0).all())
     True
@@ -88,7 +125,34 @@ def train_recall(
     lr: float = 3e-3,
     seed: int = 0,
 ) -> neural.TinyGPT:
-    """Train a :class:`~generativeaikit.neural.TinyGPT` to output the answer after the query key."""
+    """Train a :class:`~generativeaikit.neural.TinyGPT` to output the answer after the query key.
+
+    AdamW with a linear warm-up and a cosine decay; only the last token is scored.
+
+    Parameters
+    ----------
+    task : RecallTask
+        The training sequences.
+    steps : int
+        Optimisation steps.
+    d_model : int, default 32
+        Model width.
+    n_layers : int, default 2
+        Transformer blocks.
+    n_heads : int, default 4
+        Attention heads.
+    batch : int, default 32
+        Sequences per step.
+    lr : float, default 3e-3
+        Peak learning rate.
+    seed : int, default 0
+        Seed of the initial weights and of the batches.
+
+    Returns
+    -------
+    TinyGPT
+        The trained model, in eval mode.
+    """
     x, y = task.tokens[:, :-1], task.tokens[:, -1]
     model = neural.TinyGPT(len(task.vocab), d_model, n_layers, n_heads, x.shape[1], seed=seed)
     n = len(x)
@@ -120,6 +184,28 @@ def position_curve(
 ) -> PositionCurve:
     """Accuracy of ``model`` when the queried pair is at each position ``0 .. pairs - 1``.
 
+    Parameters
+    ----------
+    model : TinyGPT
+        A model trained with :func:`train_recall`.
+    pairs : int
+        Pairs in each test sequence.
+    n_per_position : int, default 200
+        Test sequences for each position.
+    n_keys : int, default 32
+        Size of the key vocabulary; use the training value.
+    n_values : int, default 32
+        Size of the value vocabulary; use the training value.
+    seed : int, default 1
+        Seed of the test sequences.
+
+    Returns
+    -------
+    PositionCurve
+        The positions and the accuracy at each.
+
+    Examples
+    --------
     >>> model = neural.TinyGPT(16, 8, 1, 2, 9, seed=0)
     >>> c = position_curve(model, 4, n_per_position=10, n_keys=8, n_values=8)
     >>> c.positions.tolist(), c.accuracy.shape

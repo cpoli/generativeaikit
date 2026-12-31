@@ -42,6 +42,18 @@ _ACTION = re.compile(r"^\s*([A-Za-z_]+)\[(.*)\]\s*$", re.S)
 def parse_action(action: str) -> tuple[str, str] | None:
     """Split ``Tool[argument]`` into its name and argument, or ``None`` if malformed.
 
+    Parameters
+    ----------
+    action : str
+        What the agent wrote.
+
+    Returns
+    -------
+    tuple of str or None
+        The tool name and its argument.
+
+    Examples
+    --------
     >>> parse_action("Calculator[2 * (3 + 4)]")
     ('Calculator', '2 * (3 + 4)')
     >>> parse_action("just text") is None
@@ -75,12 +87,36 @@ class Calculator:
 
     @staticmethod
     def format(value: float) -> str:
-        """``value`` as an integer when it is one, else rounded to 6 decimals."""
+        """``value`` as an integer when it is one, else rounded to 6 decimals.
+
+        Parameters
+        ----------
+        value : float
+            The number to print.
+
+        Returns
+        -------
+        str
+            The text an agent reads.
+        """
         r = round(value, 6)
         return str(int(r)) if r == int(r) else str(r)
 
     def evaluate(self, expression: str) -> float:
-        """The value of ``expression``; raises ``ValueError`` on a syntax error."""
+        """The value of ``expression``; raises ``ValueError`` on a syntax error.
+
+        Calling the calculator instead returns the error as text.
+
+        Parameters
+        ----------
+        expression : str
+            An arithmetic expression.
+
+        Returns
+        -------
+        float
+            The value, before any rounding.
+        """
         tokens: list[str] = []
         pos = 0
         expression = expression.rstrip()
@@ -141,6 +177,13 @@ class Calculator:
 class KeyValueStore:
     """A dictionary tool: ``key`` looks up, ``key=value`` stores. Keys are case-sensitive.
 
+    Parameters
+    ----------
+    data : mapping of str to str, optional
+        Initial contents. Default: empty.
+
+    Examples
+    --------
     >>> kv = KeyValueStore({"Alice": "Bob"})
     >>> kv("Alice"), kv("alice"), kv("x = 3"), kv("x")
     ('Bob', 'not found: alice', 'stored x', '3')
@@ -163,6 +206,15 @@ class SQLTable:
 
     The only query form; anything else returns a syntax error.
 
+    Parameters
+    ----------
+    columns : tuple of str
+        Column names.
+    rows : list of tuple of str
+        One tuple per row, in the order of ``columns``.
+
+    Examples
+    --------
     >>> t = SQLTable(("name", "salary"), [("Ann", "10"), ("Bo", "12")])
     >>> t("SELECT salary WHERE name = Bo"), t("SELECT age WHERE name = Bo")
     ('12', 'error: no column age')
@@ -218,12 +270,33 @@ class GridWorld:
         self.position = self.start
 
     def reset(self) -> tuple[int, int]:
-        """Return to ``start``."""
+        """Return to ``start``.
+
+        Returns
+        -------
+        tuple of int
+            The start cell, as ``(row, column)``.
+        """
         self.position = self.start
         return self.position
 
     def neighbour(self, cell: tuple[int, int], move: str) -> tuple[int, int] | None:
-        """The cell ``move`` leads to from ``cell``, or ``None`` if blocked."""
+        """The cell ``move`` leads to from ``cell``, or ``None`` if blocked.
+
+        The agent does not move.
+
+        Parameters
+        ----------
+        cell : tuple of int
+            A cell, as ``(row, column)``.
+        move : str
+            ``"up"``, ``"down"``, ``"left"`` or ``"right"``.
+
+        Returns
+        -------
+        tuple of int or None
+            The next cell; ``None`` for a wall or the border.
+        """
         dr, dc = self.MOVES[move]
         r, c = cell[0] + dr, cell[1] + dc
         if not (0 <= r < self.size and 0 <= c < self.size) or (r, c) in self.walls:
@@ -244,6 +317,13 @@ class GridWorld:
 class ToolBox:
     """Dispatch ``Tool[argument]`` actions to named tools.
 
+    Parameters
+    ----------
+    tools : mapping of str to callable
+        Each tool by name: a function from an argument string to an observation string.
+
+    Examples
+    --------
     >>> box = ToolBox({"Calculator": Calculator()})
     >>> box("Calculator[1+2]"), box("Search[x]"), box("hello")
     ('3', 'error: unknown tool Search', 'error: invalid action')
@@ -291,7 +371,18 @@ class Company:
 
     def tools(self, missing: frozenset[str] = frozenset()) -> ToolBox:
         """A :class:`ToolBox` with ``Manager`` (a key-value store), ``Salary`` (a table)
-        and ``Calculator``; salaries of the ``missing`` employees are left out."""
+        and ``Calculator``; salaries of the ``missing`` employees are left out.
+
+        Parameters
+        ----------
+        missing : frozenset of str, optional
+            Employees whose salary the table does not hold. Default: ``frozenset()``.
+
+        Returns
+        -------
+        ToolBox
+            A new set of tools over this company.
+        """
         rows: list[tuple[str, ...]] = [
             (n, str(s)) for n, s in self.salary.items() if n not in missing
         ]
@@ -307,6 +398,20 @@ class Company:
 def random_company(n: int = 12, seed: int | np.random.Generator = 0) -> Company:
     """``n`` employees in a random tree under ``names[0]``, salaries 40-199.
 
+    Parameters
+    ----------
+    n : int, default 12
+        Number of employees, from 2 to 26.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the names, the tree and the salaries.
+
+    Returns
+    -------
+    Company
+        The company.
+
+    Examples
+    --------
     >>> c = random_company(6, seed=1)
     >>> len(c.manager), all(m in c.names for m in c.manager.values())
     (5, True)

@@ -49,6 +49,24 @@ def exact_search(X: FloatArray, Q: FloatArray, k: int = 10, metric: str = "ip") 
 
     Scores are inner products, or negated squared distances, so larger is better.
 
+    Parameters
+    ----------
+    X : ndarray
+        Database vectors, shape ``(N, d)``.
+    Q : ndarray
+        Query vectors, one per row, ``d`` columns.
+    k : int, default 10
+        Neighbours to return per query; capped at ``N``.
+    metric : str, default "ip"
+        ``"ip"`` or ``"l2"``.
+
+    Returns
+    -------
+    SearchResult
+        Row indices into ``X`` and their scores, best first; ``n_scored`` is ``N``.
+
+    Examples
+    --------
     >>> X = np.eye(3)
     >>> exact_search(X, X[[2]], k=2, metric="l2").ids.tolist()
     [[2, 0]]
@@ -73,6 +91,20 @@ def _sq_dist(A: FloatArray, B: FloatArray) -> FloatArray:
 def recall_at_k(result: SearchResult, truth: SearchResult) -> float:
     """Mean fraction of the true top-``k`` that ``result`` also returned.
 
+    Parameters
+    ----------
+    result : SearchResult
+        The approximate search to grade.
+    truth : SearchResult
+        The exact answer for the same queries, from :func:`exact_search`.
+
+    Returns
+    -------
+    float
+        Recall averaged over the queries, in ``[0, 1]``.
+
+    Examples
+    --------
     >>> r = SearchResult(np.array([[0, 1]]), np.zeros((1, 2)), np.array([2]))
     >>> t = SearchResult(np.array([[1, 2]]), np.zeros((1, 2)), np.array([2]))
     >>> recall_at_k(r, t)
@@ -91,6 +123,23 @@ def success_at_k(
 ) -> RankingMetrics:
     """Top-``k`` accuracy and mean reciprocal rank for one relevant document per query.
 
+    Parameters
+    ----------
+    ranked : ndarray
+        Ranked document ids, one row per query, best first.
+    targets : ndarray
+        The relevant document of each query, shape ``(Q,)``.
+    ks : tuple of int, optional
+        Cut-offs to report. Default: ``(1, 5, 10)``.
+
+    Returns
+    -------
+    RankingMetrics
+        Success at each cut-off and the mean reciprocal rank; a target missing from its
+        row contributes a reciprocal rank of ``0``.
+
+    Examples
+    --------
     >>> m = success_at_k(np.array([[3, 1], [0, 2]]), np.array([1, 5]), ks=(1, 2))
     >>> m.success.tolist(), m.mrr
     ([0.0, 0.5], 0.25)
@@ -109,6 +158,15 @@ class HyperplaneLSH:
     agree on it with probability :math:`1 - \\theta / \\pi` (Charikar 2002). ``n_bits``
     bits form a bucket key; ``n_tables`` independent tables are probed, and the union of
     the query's buckets is re-ranked exactly (Indyk and Motwani 1998).
+
+    Parameters
+    ----------
+    n_bits : int, default 8
+        Hyperplanes per table, from 1 to 62. More bits make smaller buckets.
+    n_tables : int, default 4
+        Independent hash tables. More tables raise the recall and the cost.
+    seed : int, default 0
+        Seed of the hyperplanes.
 
     Examples
     --------
@@ -130,7 +188,20 @@ class HyperplaneLSH:
         self.tables: list[dict[int, IntArray]] = []
 
     def hash(self, X: FloatArray) -> IntArray:
-        """``(n_tables, N)`` bucket keys of the rows of ``X``."""
+        """``(n_tables, N)`` bucket keys of the rows of ``X``.
+
+        Call :meth:`fit` first: it draws the hyperplanes.
+
+        Parameters
+        ----------
+        X : ndarray
+            Vectors, shape ``(N, d)``.
+
+        Returns
+        -------
+        ndarray
+            Integer keys below ``2 ** n_bits``, one row per table.
+        """
         if self.planes is None:
             raise RuntimeError("call fit first")
         bits = np.einsum("nd,tbd->tnb", X, self.planes) > 0
@@ -138,7 +209,18 @@ class HyperplaneLSH:
         return keys
 
     def fit(self, X: FloatArray) -> HyperplaneLSH:
-        """Draw the hyperplanes and bucket the rows of ``X``."""
+        """Draw the hyperplanes and bucket the rows of ``X``.
+
+        Parameters
+        ----------
+        X : ndarray
+            Database vectors, shape ``(N, d)``.
+
+        Returns
+        -------
+        HyperplaneLSH
+            The index itself, so that calls can be chained.
+        """
         _vectors(X, "X")
         rng = as_rng(self.seed)
         self.planes = rng.normal(size=(self.n_tables, self.n_bits, X.shape[1]))
@@ -156,6 +238,19 @@ class HyperplaneLSH:
 
         Queries with fewer than ``k`` candidates are padded with id ``-1`` and score
         ``-inf``.
+
+        Parameters
+        ----------
+        Q : ndarray
+            Query vectors, one per row, ``d`` columns.
+        k : int, default 10
+            Neighbours to return per query.
+
+        Returns
+        -------
+        SearchResult
+            Row indices and inner products, best first; ``n_scored`` counts the candidates
+            of each query.
         """
         _vectors(Q, "Q")
         if self.X is None:
@@ -182,6 +277,17 @@ def kmeans(
 
     Seeding follows Arthur and Vassilvitskii, "k-means++: the advantages of careful
     seeding", *SODA*, 2007. An emptied cluster keeps its previous centroid.
+
+    Parameters
+    ----------
+    X : ndarray
+        Points, shape ``(N, d)``.
+    k : int
+        Number of clusters, from 1 to ``N``.
+    iters : int, default 20
+        Number of Lloyd iterations.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the k-means++ seeding.
 
     Returns
     -------
@@ -223,6 +329,17 @@ class ProductQuantizer:
     squared distances from the query blocks to the centroids, then a table lookup and sum
     per code (Jégou, Douze and Schmid 2011, sec. III).
 
+    Parameters
+    ----------
+    m : int, default 8
+        Number of blocks; it must divide the dimension of the vectors.
+    k_sub : int, default 16
+        Centroids per block.
+    iters : int, default 15
+        Iterations of :func:`kmeans` per block.
+    seed : int, default 0
+        Seed of the k-means runs.
+
     Examples
     --------
     >>> X = np.random.default_rng(0).normal(size=(300, 8))
@@ -240,7 +357,13 @@ class ProductQuantizer:
 
     @property
     def code_bytes(self) -> float:
-        """Bytes per stored vector."""
+        """Bytes per stored vector.
+
+        Returns
+        -------
+        float
+            ``m * log2(k_sub) / 8``: the size of the code alone, without the codebooks.
+        """
         return self.m * float(np.log2(self.k_sub)) / 8
 
     def _blocks(self, X: FloatArray) -> FloatArray:
@@ -250,7 +373,18 @@ class ProductQuantizer:
         return X.reshape(len(X), self.m, -1)
 
     def fit(self, X: FloatArray) -> ProductQuantizer:
-        """Learn one codebook per block and encode ``X`` as the database."""
+        """Learn one codebook per block and encode ``X`` as the database.
+
+        Parameters
+        ----------
+        X : ndarray
+            Database vectors, shape ``(N, d)`` with ``d`` divisible by ``m``.
+
+        Returns
+        -------
+        ProductQuantizer
+            The index itself, so that calls can be chained.
+        """
         B = self._blocks(X)
         rng = as_rng(self.seed)
         self.codebooks = np.stack(
@@ -265,19 +399,52 @@ class ProductQuantizer:
         return self.codebooks
 
     def encode(self, X: FloatArray) -> IntArray:
-        """``(N, m)`` nearest-centroid ids of each block."""
+        """``(N, m)`` nearest-centroid ids of each block.
+
+        Parameters
+        ----------
+        X : ndarray
+            Vectors, shape ``(N, d)``.
+
+        Returns
+        -------
+        ndarray
+            Integer codes below ``k_sub``.
+        """
         books, B = self._books(), self._blocks(X)
         codes = [_sq_dist(B[:, j], books[j]).argmin(1) for j in range(self.m)]
         return np.stack(codes, 1).astype(np.int64)
 
     def decode(self, codes: IntArray) -> FloatArray:
-        """The reconstruction: the concatenated centroids of each code."""
+        """The reconstruction: the concatenated centroids of each code.
+
+        Parameters
+        ----------
+        codes : ndarray
+            Codes from :meth:`encode`, shape ``(N, m)``.
+
+        Returns
+        -------
+        ndarray
+            Approximate vectors, shape ``(N, d)``.
+        """
         books = self._books()
         out: FloatArray = books[np.arange(self.m), codes].reshape(len(codes), -1)
         return out
 
     def distances(self, Q: FloatArray) -> FloatArray:
-        """``(Q, N)`` asymmetric squared distances from each query to each stored code."""
+        """``(Q, N)`` asymmetric squared distances from each query to each stored code.
+
+        Parameters
+        ----------
+        Q : ndarray
+            Query vectors, one per row, ``d`` columns.
+
+        Returns
+        -------
+        ndarray
+            Squared distances to the decoded database vectors.
+        """
         books, B = self._books(), self._blocks(Q)
         assert self.codes is not None
         tables = ((B[:, :, None, :] - books[None]) ** 2).sum(-1)  # (Q, m, k_sub)
@@ -285,7 +452,20 @@ class ProductQuantizer:
         return out
 
     def search(self, Q: FloatArray, k: int = 10) -> SearchResult:
-        """Top-``k`` by asymmetric distance; every code is scored by lookups, none exactly."""
+        """Top-``k`` by asymmetric distance; every code is scored by lookups, none exactly.
+
+        Parameters
+        ----------
+        Q : ndarray
+            Query vectors, one per row, ``d`` columns.
+        k : int, default 10
+            Neighbours to return per query.
+
+        Returns
+        -------
+        SearchResult
+            Row indices and negated approximate squared distances, best first.
+        """
         ids, s = top_k(-self.distances(Q), k)
         assert self.codes is not None
         return SearchResult(ids, s, np.full(len(Q), len(self.codes), dtype=np.int64))
@@ -297,6 +477,22 @@ def hnsw_levels(n: int, M: int, seed: int | np.random.Generator = 0) -> IntArray
     With :math:`m_L = 1 / \\ln M`, a node reaches layer ``l`` with probability
     :math:`M^{-l}` (Malkov and Yashunin, sec. 4).
 
+    Parameters
+    ----------
+    n : int
+        Number of elements, non-negative.
+    M : int
+        Neighbours per node, at least 2; it sets the decay from layer to layer.
+    seed : int or numpy.random.Generator, default 0
+        Seed of the uniform draws.
+
+    Returns
+    -------
+    ndarray
+        The top layer of each element, shape ``(n,)``; ``0`` is the bottom layer.
+
+    Examples
+    --------
     >>> lv = hnsw_levels(100_000, 8, seed=0)
     >>> bool(abs((lv >= 1).mean() - 1 / 8) < 0.01)
     True
@@ -319,6 +515,15 @@ class HNSW:
 
     The tiny version keeps the closest neighbours instead of the paper's diversity
     heuristic (its Algorithm 3 rather than 4), and is pure Python with NumPy distances.
+
+    Parameters
+    ----------
+    M : int, default 8
+        Links made per inserted node, at least 2.
+    ef_construction : int, default 50
+        Beam width while inserting; wider builds a better graph more slowly.
+    seed : int, default 0
+        Seed of the node levels.
 
     Examples
     --------
@@ -371,7 +576,18 @@ class HNSW:
         return [e for _, e in sorted(best, reverse=True)]
 
     def add(self, X: FloatArray) -> HNSW:
-        """Insert the rows of ``X`` one by one."""
+        """Insert the rows of ``X`` one by one.
+
+        Parameters
+        ----------
+        X : ndarray
+            Vectors, shape ``(N, d)``; ``d`` must match any vectors already in the index.
+
+        Returns
+        -------
+        HNSW
+            The index itself, so that calls can be chained.
+        """
         _vectors(X, "X")
         if len(self.X) and X.shape[1] != self.X.shape[1]:
             raise ValueError("dimension does not match the index")
@@ -408,7 +624,23 @@ class HNSW:
         return self
 
     def search(self, Q: FloatArray, k: int = 10, ef: int = 50) -> SearchResult:
-        """Approximate top-``k`` by Euclidean distance with beam width ``max(ef, k)``."""
+        """Approximate top-``k`` by Euclidean distance with beam width ``max(ef, k)``.
+
+        Parameters
+        ----------
+        Q : ndarray
+            Query vectors, one per row, ``d`` columns.
+        k : int, default 10
+            Neighbours to return per query.
+        ef : int, default 50
+            Beam width on layer 0; wider raises the recall and the cost.
+
+        Returns
+        -------
+        SearchResult
+            Row indices and negated squared distances, best first; ``n_scored`` counts the
+            distances computed for each query.
+        """
         _vectors(Q, "Q")
         _validation.integer(k, "k", minimum=1)
         if self.entry < 0:

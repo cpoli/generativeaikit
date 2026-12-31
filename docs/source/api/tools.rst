@@ -28,6 +28,18 @@ Sparse retrieval: TF-IDF, BM25 and LSA
 .. automodule:: generativeaikit.tools.systems.sparse
    :members:
 
+Relevance feedback: Rocchio and HyDE
+------------------------------------
+
+.. automodule:: generativeaikit.tools.systems.feedback
+   :members:
+
+Ranking by links: PageRank
+--------------------------
+
+.. automodule:: generativeaikit.tools.systems.links
+   :members:
+
 Approximate nearest neighbours: LSH, product quantization and HNSW
 ------------------------------------------------------------------
 
@@ -40,6 +52,18 @@ Dense retrieval: DPR and ColBERT
 .. automodule:: generativeaikit.tools.systems.dense
    :members:
 
+Re-ranking with a cross-encoder
+-------------------------------
+
+.. automodule:: generativeaikit.tools.systems.cross_encoder
+   :members:
+
+Neural Turing machine
+---------------------
+
+.. automodule:: generativeaikit.tools.systems.ntm
+   :members:
+
 Memory networks
 ---------------
 
@@ -50,6 +74,12 @@ Retrieval-augmented language models: kNN-LM, RAG and RETRO
 ----------------------------------------------------------
 
 .. automodule:: generativeaikit.tools.systems.retrieval_lm
+   :members:
+
+REALM
+-----
+
+.. automodule:: generativeaikit.tools.systems.realm
    :members:
 
 Position in the context
@@ -74,6 +104,18 @@ Toolformer
 ----------
 
 .. automodule:: generativeaikit.tools.systems.toolformer
+   :members:
+
+Program-aided language models
+-----------------------------
+
+.. automodule:: generativeaikit.tools.systems.pal
+   :members:
+
+Prompt injection
+----------------
+
+.. automodule:: generativeaikit.tools.systems.injection
    :members:
 
 Helpers

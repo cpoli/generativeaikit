@@ -78,6 +78,18 @@ class InvertedIndex:
         ``"idf"`` is Spärck Jones's :math:`\\log(N / n_t)`; ``"bm25"`` is the
         Robertson-Spärck Jones weight :math:`\\log(1 + (N - n_t + 0.5) / (n_t + 0.5))`,
         kept positive as in Lucene.
+
+        Parameters
+        ----------
+        term : str
+            The word to weigh.
+        kind : str, default "idf"
+            ``"idf"`` or ``"bm25"``.
+
+        Returns
+        -------
+        float
+            The weight, in nats; ``0`` for a word outside the vocabulary.
         """
         t = self.vocab.get(term)
         if t is None:
@@ -149,6 +161,18 @@ class InvertedIndex:
 def build_index(corpus: Corpus) -> InvertedIndex:
     """Build the inverted index of ``corpus``.
 
+    Parameters
+    ----------
+    corpus : Corpus
+        The passages to index, already split into words; at least one.
+
+    Returns
+    -------
+    InvertedIndex
+        The postings of every distinct word.
+
+    Examples
+    --------
     >>> from generativeaikit.tools.core.base import Corpus
     >>> idx = build_index(Corpus(("a", "b"), (("to", "be"), ("not", "to", "to"))))
     >>> idx.df[idx.vocab["to"]], idx.tf[idx.indptr[idx.vocab["to"]] :].tolist()[:2]
@@ -174,6 +198,20 @@ def top_k(scores: FloatArray, k: int) -> tuple[IntArray, FloatArray]:
 
     Ties go to the lower index, so rankings are reproducible.
 
+    Parameters
+    ----------
+    scores : ndarray
+        Scores, shape ``(Q, N)``, larger is better; shape ``(N,)`` is read as one row.
+    k : int
+        Entries to keep per row, at least 1; capped at ``N``.
+
+    Returns
+    -------
+    tuple
+        The column indices and their scores, both of shape ``(Q, min(k, N))``.
+
+    Examples
+    --------
     >>> top_k(np.array([[0.1, 0.9, 0.5, 0.9]]), 2)[0].tolist()
     [[1, 3]]
     """
@@ -198,6 +236,26 @@ def sparse_search(
     match; ``n_scored`` counts the documents in the query terms' postings, the work an
     inverted index actually does.
 
+    Parameters
+    ----------
+    index : InvertedIndex
+        The index to search, from :func:`build_index`.
+    queries : sequence of sequence of str
+        The ``Q`` queries, each a sequence of words.
+    k : int, default 10
+        Documents to return per query; capped at the number of documents.
+    weighting : str, default "bm25"
+        One of :data:`WEIGHTINGS`; see :meth:`InvertedIndex.scores`.
+    k1 : float, default 1.2
+        BM25's term-frequency saturation, non-negative.
+    b : float, default 0.75
+        BM25's length normalisation, in ``[0, 1]``.
+
+    Returns
+    -------
+    SearchResult
+        Document ids and scores of shape ``(Q, k)``, best first.
+
     Examples
     --------
     >>> from generativeaikit.tools.utils import shakespeare_passages
@@ -220,6 +278,13 @@ def tfidf_matrix(corpus: Corpus, n_terms: int = 2000) -> tuple[FloatArray, tuple
 
     The vector-space model of Salton and Buckley (1988) with
     :math:`w = (1 + \\log \\mathrm{tf}) \\log(N / n_t)`.
+
+    Parameters
+    ----------
+    corpus : Corpus
+        The ``N`` passages.
+    n_terms : int, default 2000
+        Number of columns: the most frequent terms are kept, fewer if the corpus has fewer.
 
     Returns
     -------
@@ -251,6 +316,20 @@ def lsa(matrix: FloatArray, dim: int) -> FloatArray:
     "Indexing by latent semantic analysis", *JASIS* 41(6), 1990). Used here to turn
     passages into dense vectors for approximate nearest-neighbour search.
 
+    Parameters
+    ----------
+    matrix : ndarray
+        One row per document, shape ``(N, V)``, such as the rows of :func:`tfidf_matrix`.
+    dim : int
+        Dimensions to keep, from 1 to ``min(N, V)``.
+
+    Returns
+    -------
+    ndarray
+        Unit-length document vectors, shape ``(N, dim)``; an all-zero row stays zero.
+
+    Examples
+    --------
     >>> X = np.random.default_rng(0).normal(size=(20, 8))
     >>> X /= np.linalg.norm(X, axis=1, keepdims=True)
     >>> Z = lsa(X, 8)

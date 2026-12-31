@@ -139,6 +139,15 @@ generativeaikit.tools
    * - Search by learned vectors
      - :class:`~generativeaikit.tools.DualEncoder`, :func:`~generativeaikit.tools.train_retriever`, :func:`~generativeaikit.tools.dense_search`
      - :doc:`/api/gallery/tools/dense/plot_08_dpr`
+   * - Improve a query with feedback or a written answer
+     - :func:`~generativeaikit.tools.rocchio`, :func:`~generativeaikit.tools.hyde`
+     - :doc:`/api/gallery/tools/search/plot_18_rocchio_hyde`
+   * - Re-order search results
+     - :func:`~generativeaikit.tools.train_cross_encoder`, :func:`~generativeaikit.tools.rerank`
+     - :doc:`/api/gallery/tools/dense/plot_21_cross_encoder`
+   * - Rank pages by their links
+     - :func:`~generativeaikit.tools.pagerank`
+     - :doc:`/api/gallery/tools/search/plot_19_pagerank`
    * - Search many vectors quickly
      - :class:`~generativeaikit.tools.HNSW`, :class:`~generativeaikit.tools.ProductQuantizer`, :class:`~generativeaikit.tools.HyperplaneLSH`
      - :doc:`/api/gallery/tools/search/plot_06_hnsw`
@@ -151,12 +160,24 @@ generativeaikit.tools
    * - Improve a model with nearest neighbours
      - :func:`~generativeaikit.tools.build_datastore`, :func:`~generativeaikit.tools.knn_probs`
      - :doc:`/api/gallery/tools/augmented/plot_07_knn_lm`
+   * - Train a retriever without labelled passages
+     - :class:`~generativeaikit.tools.RealmModel`, :func:`~generativeaikit.tools.train_realm`
+     - :doc:`/api/gallery/tools/augmented/plot_22_realm`
    * - Run an agent that thinks and acts
      - :func:`~generativeaikit.tools.react`, :func:`~generativeaikit.tools.reflexion`
      - :doc:`/api/gallery/tools/agents/plot_12_react`
    * - Teach a model to call a tool
      - :func:`~generativeaikit.tools.augment`, :func:`~generativeaikit.tools.generate_with_tool`
      - :doc:`/api/gallery/tools/agents/plot_13_toolformer`
+   * - Solve a problem by running a program
+     - :func:`~generativeaikit.tools.write_program`, :func:`~generativeaikit.tools.run_program`
+     - :doc:`/api/gallery/tools/agents/plot_23_pal`
+   * - Test an assistant against prompt injection
+     - :func:`~generativeaikit.tools.injection_tasks`, :func:`~generativeaikit.tools.injection_rates`
+     - :doc:`/api/gallery/tools/agents/plot_24_prompt_injection`
+   * - Give a network a memory to write
+     - :class:`~generativeaikit.tools.NeuralTuringMachine`
+     - :doc:`/api/gallery/tools/memory/plot_20_ntm`
    * - Give agents a memory
      - :class:`~generativeaikit.tools.MemoryStream`, :func:`~generativeaikit.tools.village`
      - :doc:`/api/gallery/tools/memory/plot_17_generative_agents`

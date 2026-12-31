@@ -63,6 +63,24 @@ __all__ = [
 def windows(ids: IntArray, length: int, stride: int, max_windows: int | None = None) -> IntArray:
     """``(M, length)`` windows of ``ids`` starting every ``stride`` tokens.
 
+    Parameters
+    ----------
+    ids : ndarray
+        Token ids, shape ``(T,)``.
+    length : int
+        Tokens per window, at least 1.
+    stride : int
+        Tokens between the starts of two windows, at least 1.
+    max_windows : int, optional
+        Keep only the first windows. Default: all of them.
+
+    Returns
+    -------
+    ndarray
+        The windows, one per row; a tail shorter than ``length`` is dropped.
+
+    Examples
+    --------
     >>> windows(np.arange(10), 4, 3).tolist()
     [[0, 1, 2, 3], [3, 4, 5, 6], [6, 7, 8, 9]]
     """
@@ -82,6 +100,17 @@ def next_token_states(
     """Hidden states, next-token distributions and targets on non-overlapping windows.
 
     ``model`` must tie its output layer to the token embedding (the default).
+
+    Parameters
+    ----------
+    model : TinyGPT
+        The language model.
+    ids : ndarray
+        Token ids, shape ``(T,)``.
+    context : int
+        Tokens the model reads per window; at most its own context.
+    max_windows : int, optional
+        Keep only the first windows. Default: all of them.
 
     Returns
     -------
@@ -104,6 +133,24 @@ def build_datastore(
 ) -> Datastore:
     """Key every position of ``ids`` by the model's hidden state; value: the next token.
 
+    Parameters
+    ----------
+    model : TinyGPT
+        The language model.
+    ids : ndarray
+        The text to memorise as token ids, shape ``(T,)``.
+    context : int
+        Tokens the model reads per window; at most its own context.
+    max_windows : int, optional
+        Keep only the first windows. Default: all of them.
+
+    Returns
+    -------
+    Datastore
+        ``context`` entries per window.
+
+    Examples
+    --------
     >>> from generativeaikit.tools.utils import shakespeare_ids, train_char_gpt
     >>> tok, train, _ = shakespeare_ids()
     >>> model = train_char_gpt(train, tok.vocab_size, 1, d_model=8, n_layers=1, context=8)
@@ -127,6 +174,28 @@ def knn_probs(
     ``d_i`` is the squared Euclidean distance from the query to key ``i`` (Khandelwal et
     al., eq. 2).
 
+    Parameters
+    ----------
+    store : Datastore
+        The keys and next tokens to search.
+    queries : ndarray
+        Hidden states, shape ``(M, d)``.
+    vocab : int
+        Vocabulary size ``V``.
+    k : int, default 16
+        Neighbours per query, at least 1.
+    temperature : float, default 1.0
+        The temperature ``T``, positive; larger flattens the weights of the neighbours.
+    chunk : int, default 1024
+        Queries searched at a time; it bounds the memory and does not change the result.
+
+    Returns
+    -------
+    ndarray
+        One distribution per query, shape ``(M, V)``.
+
+    Examples
+    --------
     >>> store = Datastore(np.array([[0.0], [1.0], [5.0]]), np.array([2, 2, 0]))
     >>> knn_probs(store, np.array([[0.2]]), vocab=3, k=2).round(2).tolist()
     [[0.0, 0.0, 1.0]]
@@ -153,6 +222,24 @@ def interpolation_curve(
 ) -> InterpolationCurve:
     """Perplexity of :math:`(1 - \\lambda) p_{LM} + \\lambda p_{other}` for each ``lambda``.
 
+    Parameters
+    ----------
+    p_lm : ndarray
+        Next-token distributions of the language model, shape ``(M, V)``.
+    p_other : ndarray
+        The distributions to mix in, such as :func:`knn_probs`, shape ``(M, V)``.
+    targets : ndarray
+        The true next tokens, shape ``(M,)``.
+    lambdas : ndarray
+        Mixture weights to try, in ``[0, 1]``.
+
+    Returns
+    -------
+    InterpolationCurve
+        The perplexity at each weight.
+
+    Examples
+    --------
     >>> p = np.array([[0.5, 0.5]])
     >>> curve = interpolation_curve(p, np.array([[1.0, 0.0]]), np.array([0]), np.array([0.0, 1.0]))
     >>> curve.perplexity
@@ -170,6 +257,20 @@ def interpolation_curve(
 def chunk_embed(chunks: IntArray, dim: int = 256) -> FloatArray:
     """Unit-norm signed-hash counts of the character trigrams of each row.
 
+    Parameters
+    ----------
+    chunks : ndarray
+        Integer token ids, shape ``(n, C)``.
+    dim : int, default 256
+        Number of hash buckets.
+
+    Returns
+    -------
+    ndarray
+        One vector per chunk, shape ``(n, dim)``.
+
+    Examples
+    --------
     >>> v = chunk_embed(np.array([[1, 2, 3, 4], [1, 2, 3, 4], [9, 9, 9, 9]]), dim=32)
     >>> bool(abs(v[0] @ v[1] - 1) < 1e-12), bool(abs(v[0] @ v[2]) < 1)
     (True, True)
@@ -190,6 +291,22 @@ def chunk_embed(chunks: IntArray, dim: int = 256) -> FloatArray:
 def build_chunk_index(ids: IntArray, chunk: int = 16, dim: int = 256) -> ChunkIndex:
     """Index every chunk of ``ids`` that has a full continuation after it.
 
+    Parameters
+    ----------
+    ids : ndarray
+        The text to index as token ids, shape ``(T,)``; at least two chunks long.
+    chunk : int, default 16
+        Tokens per chunk ``C``, at least 3.
+    dim : int, default 256
+        Width of the :func:`chunk_embed` keys.
+
+    Returns
+    -------
+    ChunkIndex
+        The keys, with the text they point into.
+
+    Examples
+    --------
     >>> idx = build_chunk_index(np.arange(100) % 7, chunk=10)
     >>> len(idx), idx.neighbours([0]).shape
     (9, (1, 20))
@@ -212,10 +329,16 @@ def retrieve_chunks(
 
     Parameters
     ----------
-    exclude
-        ``(n,)`` the index chunk each query *is*, when the queries come from the indexed
-        text: chunks within one of it (itself, and the two whose ``2C`` tokens overlap
-        it) are never returned.
+    index : ChunkIndex
+        The index to search, from :func:`build_chunk_index`.
+    queries : ndarray
+        Token ids, shape ``(n, C)``.
+    k : int, default 2
+        Chunks per query; at most the size of the index.
+    exclude : ndarray, optional
+        The index chunk each query *is*, shape ``(n,)``, when the queries come from the
+        indexed text: chunks within one of it (itself, and the two whose ``2C`` tokens
+        overlap it) score ``-inf``. Default: every chunk may be returned.
 
     Returns
     -------
@@ -244,6 +367,23 @@ def rag_inputs(neighbours: IntArray | None, x: IntArray, t: IntArray) -> tuple[I
     no-retrieval baseline ``[x][t]``. Targets are ``-1`` (ignored) except where the next
     token belongs to ``t``.
 
+    Parameters
+    ----------
+    neighbours : ndarray or None
+        Token ids of the retrieved text ``z``.
+    x : ndarray
+        Prompt token ids, one row per example.
+    t : ndarray
+        Token ids to generate, one row per example.
+
+    Returns
+    -------
+    tuple of numpy.ndarray
+        ``inputs`` and ``targets``, of the same shape; the targets are the inputs shifted
+        by one token.
+
+    Examples
+    --------
     >>> inp, tgt = rag_inputs(None, np.array([[1, 2]]), np.array([[3, 4]]))
     >>> inp.tolist(), tgt.tolist()
     ([[1, 2, 3]], [[-1, 3, 4]])
@@ -274,6 +414,36 @@ def train_masked_lm(
 
     Pass ``model`` to fine-tune it in place instead of starting from a fresh one (the
     architecture arguments are then ignored).
+
+    Parameters
+    ----------
+    inputs : ndarray
+        Token ids, shape ``(n, T)``.
+    targets : ndarray
+        Next-token ids, shape ``(n, T)``.
+    vocab : int
+        Vocabulary size.
+    steps : int
+        Optimisation steps, with AdamW and a cosine schedule.
+    d_model : int, default 32
+        Model width.
+    n_layers : int, default 2
+        Transformer blocks.
+    n_heads : int, default 4
+        Attention heads.
+    batch : int, default 32
+        Rows per step.
+    lr : float, default 3e-3
+        Peak learning rate.
+    seed : int, default 0
+        Seed of the initial weights and of the batches.
+    model : TinyGPT, optional
+        The model to fine-tune. Default: a new one with context ``T``.
+
+    Returns
+    -------
+    TinyGPT
+        The trained model, in eval mode.
     """
     if model is None:
         model = neural.TinyGPT(vocab, d_model, n_layers, n_heads, inputs.shape[1], seed=seed)
@@ -300,7 +470,25 @@ def train_masked_lm(
 def target_logprobs(
     model: neural.TinyGPT, inputs: IntArray, targets: IntArray, chunk: int = 256
 ) -> FloatArray:
-    """``(n, C)`` log-probabilities of the non-ignored targets of each row, in order."""
+    """``(n, C)`` log-probabilities of the non-ignored targets of each row, in order.
+
+    Parameters
+    ----------
+    model : TinyGPT
+        The language model.
+    inputs : ndarray
+        Token ids, shape ``(n, T)``.
+    targets : ndarray
+        Next-token ids, shape ``(n, T)``, ``-1`` where ignored; every row must keep the
+        same number ``C`` of targets.
+    chunk : int, default 256
+        Rows evaluated at a time; it bounds the memory and does not change the result.
+
+    Returns
+    -------
+    ndarray
+        Log-probabilities in nats.
+    """
     out = []
     with neural.no_grad():
         for lo in range(0, len(inputs), chunk):
@@ -323,6 +511,22 @@ def rag_marginal(logprobs: FloatArray, log_prior: FloatArray, mode: str = "seque
 
     (Lewis et al. 2020, sec. 2.1). They coincide for one document.
 
+    Parameters
+    ----------
+    logprobs : ndarray
+        Token log-probabilities under each document, shape ``(n, k, C)``.
+    log_prior : ndarray
+        Log-probabilities of the documents, shape ``(n, k)``.
+    mode : str, default "sequence"
+        ``"sequence"`` or ``"token"``.
+
+    Returns
+    -------
+    ndarray
+        Log-likelihoods in nats, shape ``(n,)``.
+
+    Examples
+    --------
     >>> lp = np.log(np.array([[[1.0, 1e-9], [1e-9, 1.0]]]))
     >>> prior = np.log(np.array([[0.5, 0.5]]))
     >>> rag_marginal(lp, prior, "sequence").round(2), rag_marginal(lp, prior, "token").round(2)
@@ -350,6 +554,15 @@ class ChunkedCrossAttention(neural.Module):
     The tokens of chunk ``u`` attend to the encoded neighbours of chunk ``u - 1``, so a
     token never sees a neighbour retrieved with tokens after it; chunk 0 (and any chunk
     without neighbours) attends only to the null slot.
+
+    Parameters
+    ----------
+    d_model : int
+        Width of the tokens and of the memory.
+    chunk : int
+        Tokens per chunk.
+    seed : int, default 0
+        Seed of the initial weights.
     """
 
     def __init__(self, d_model: int, chunk: int, seed: int = 0) -> None:
@@ -363,7 +576,21 @@ class ChunkedCrossAttention(neural.Module):
         self.null = Tensor(as_rng(seed).normal(0, 0.02, (1, 1, 1, d_model)), requires_grad=True)
 
     def forward(self, x: Tensor, memory: Tensor | None) -> Tensor:
-        """``x`` is ``(B, T, d)``, ``memory`` ``(B, U, M, d)`` per chunk (or ``None``)."""
+        """``x`` is ``(B, T, d)``, ``memory`` ``(B, U, M, d)`` per chunk (or ``None``).
+
+        Parameters
+        ----------
+        x : Tensor
+            Decoder states; ``T`` is a multiple of ``chunk``.
+        memory : Tensor or None
+            ``M`` encoded neighbour tokens for each of the ``U`` chunks; ``None`` leaves only
+            the null slot.
+
+        Returns
+        -------
+        Tensor
+            The attention output, the shape of ``x``.
+        """
         b, t, d = x.shape
         u = t // self.chunk
         q = neural.reshape(self.q(self.ln(x)), (b, u, self.chunk, d))
@@ -392,14 +619,22 @@ class RETRO(neural.Module):
 
     Parameters
     ----------
-    vocab, d_model, n_layers, n_heads
-        Decoder sizes.
-    context
-        Sequence length; a multiple of ``chunk``.
-    chunk
-        Tokens per chunk.
-    cca_layers
-        Block indices followed by cross-attention.
+    vocab : int
+        Vocabulary size.
+    d_model : int, default 32
+        Model width.
+    n_layers : int, default 2
+        Decoder blocks.
+    n_heads : int, default 4
+        Self-attention heads per block.
+    context : int, default 64
+        Longest sequence; a multiple of ``chunk``.
+    chunk : int, default 16
+        Tokens per chunk ``C``.
+    cca_layers : tuple of int, optional
+        Indices of the blocks followed by cross-attention. Default: ``(1,)``.
+    seed : int, default 0
+        Seed of the initial weights.
     """
 
     def __init__(
@@ -429,14 +664,38 @@ class RETRO(neural.Module):
         self.ln_f = neural.LayerNorm(d_model)
 
     def encode(self, neighbours: IntArray) -> Tensor:
-        """``(B, U, k * 2C, d)`` neighbour encodings from ``(B, U, k, 2C)`` token ids."""
+        """``(B, U, k * 2C, d)`` neighbour encodings from ``(B, U, k, 2C)`` token ids.
+
+        Parameters
+        ----------
+        neighbours : ndarray
+            Token ids of ``k`` neighbours for each of the ``U`` chunks.
+
+        Returns
+        -------
+        Tensor
+            The memory that :class:`ChunkedCrossAttention` reads.
+        """
         b, u, k, n = neighbours.shape
         h = self.tok(neighbours) + self.nbr_pos(np.arange(n))
         h = h + self.encoder(self.enc_ln(h))
         return neural.reshape(h, (b, u, k * n, h.shape[-1]))
 
     def forward(self, ids: IntArray, neighbours: IntArray | None = None) -> Tensor:
-        """``(B, T, V)`` logits; ``neighbours[:, u]`` were retrieved with chunk ``u``."""
+        """``(B, T, V)`` logits; ``neighbours[:, u]`` were retrieved with chunk ``u``.
+
+        Parameters
+        ----------
+        ids : ndarray
+            Token ids, shape ``(B, T)``; ``T`` is a multiple of ``chunk``.
+        neighbours : ndarray, optional
+            Neighbour token ids, shape ``(B, U, k, 2C)``. Default: no retrieval.
+
+        Returns
+        -------
+        Tensor
+            Next-token logits.
+        """
         t = ids.shape[1]
         if t % self.chunk:
             raise ValueError("sequence length must be a multiple of chunk")

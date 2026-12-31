@@ -23,6 +23,15 @@
   `linear_posterior`, `dpm_solver_sample`, `dpm_solver_pp_sample`, `half_log_snr`,
   `time_from_half_log_snr`, `ControlNet`, `exact_logits`, `absorbing_ratios`,
   `score_entropy`, `mdlm_sample`, `x_loss`, `dmd_gradient` and `dmd_loss`.
+- `tools`: seven more breakthroughs in the history, each with an example and an exercise:
+  relevance feedback (Rocchio and HyDE), PageRank, neural Turing machines, cross-encoder
+  re-ranking, REALM, program-aided language models and prompt injection. New functions and
+  classes: `rocchio`, `hyde`, `hypothetical_documents`, `vocabulary_gap_task`,
+  `precision_at_k`, `pagerank`, `web_graph`, `NeuralTuringMachine`, `LSTMCopier`,
+  `copy_sequences`, `train_copy`, `copy_accuracy`, `CrossEncoder`, `match_reports`,
+  `train_cross_encoder`, `rerank`, `RealmModel`, `document_gain`, `train_realm`,
+  `word_problems`, `write_program`, `run_program`, `train_arithmetic`, `mental_arithmetic`,
+  `injection_tasks`, `run_assistant` and `injection_rates`.
 
 ### Changed
 
@@ -32,6 +41,8 @@
 - `neural`: the API reference describes every parameter, with its shape and default, and
   what each function returns. In the history, each example belongs to one breakthrough.
 - `diffusion`: the API reference describes every parameter, with its shape and default, and
+  what each function returns.
+- `tools`: the API reference describes every parameter, with its shape and default, and
   what each function returns.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for
   fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time
