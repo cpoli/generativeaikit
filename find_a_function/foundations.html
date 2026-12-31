@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Foundations" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cpoli.github.io/generativeaikit/find_a_function/foundations.html" />
+<meta property="og:site_name" content="generativeaikit" />
+<meta property="og:description" content="Networks and training, language models made of counts, tokenizers and word vectors, and the datasets every example uses. generativeaikit.neural:,,, To, Use, Example,,, Differentiate through an expr..." />
+<meta name="description" content="Networks and training, language models made of counts, tokenizers and word vectors, and the datasets every example uses. generativeaikit.neural:,,, To, Use, Example,,, Differentiate through an expr..." />
+
+    <title>Foundations &#8212; generativeaikit</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=865bd79b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'find_a_function/foundations';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="canonical" href="https://cpoli.github.io/generativeaikit/find_a_function/foundations.html" />
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Architectures" href="architectures.html" />
+    <link rel="prev" title="Find a function" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">generativeaikit</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../learn/index.html">
+    Learn
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Find a function
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    About
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../learn/index.html">
+    Learn
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../subpackages/index.html">
+    Subpackages
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Find a function
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../history/index.html">
+    History
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    About
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/cpoli/generativeaikit" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://cpoli.github.io/" title="Charles Poli" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-user fa-lg" aria-hidden="true"></i><span class="visually-hidden">Charles Poli</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Foundations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architectures.html">Architectures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generative_models.html">Generative models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inference_and_use.html">Inference and use</a></li>
+<li class="toctree-l1"><a class="reference internal" href="understanding.html">Understanding</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Find a function</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Foundations</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="foundations">
+<h1>Foundations<a class="headerlink" href="#foundations" title="Link to this heading">#</a></h1>
+<p>Networks and training, language models made of counts, tokenizers and word vectors, and the datasets every example uses.</p>
+<section id="generativeaikit-neural">
+<h2>generativeaikit.neural<a class="headerlink" href="#generativeaikit-neural" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 40.0%" />
+<col style="width: 26.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>To</p></th>
+<th class="head"><p>Use</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Differentiate through an expression</p></td>
+<td><p><a class="reference internal" href="../api/neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tensor</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/neural/foundations/plot_06_reverse_mode.html"><span class="doc">Linnainmaa’s reverse mode (1970)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Check a gradient against finite differences</p></td>
+<td><p><a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.gradcheck.gradcheck" title="generativeaikit.neural.systems.gradcheck.gradcheck"><code class="xref py py-func docutils literal notranslate"><span class="pre">gradcheck()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/neural/foundations/plot_06_reverse_mode.html"><span class="doc">Linnainmaa’s reverse mode (1970)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Build a network from layers</p></td>
+<td><p><a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.module.Module" title="generativeaikit.neural.systems.module.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a>, <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.layers.Linear" title="generativeaikit.neural.systems.layers.Linear"><code class="xref py py-class docutils literal notranslate"><span class="pre">Linear</span></code></a>, <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.layers.MLP" title="generativeaikit.neural.systems.layers.MLP"><code class="xref py py-class docutils literal notranslate"><span class="pre">MLP</span></code></a>, <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.layers.Conv2d" title="generativeaikit.neural.systems.layers.Conv2d"><code class="xref py py-class docutils literal notranslate"><span class="pre">Conv2d</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/neural/foundations/plot_09_convolution.html"><span class="doc">Convolutional networks read digits (LeCun et al. 1989)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Build a small GPT</p></td>
+<td><p><a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.gpt.TinyGPT" title="generativeaikit.neural.systems.gpt.TinyGPT"><code class="xref py py-class docutils literal notranslate"><span class="pre">TinyGPT</span></code></a>, <a class="reference internal" href="../api/neural.html#generativeaikit.neural.core.base.GPTConfig" title="generativeaikit.neural.core.base.GPTConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">GPTConfig</span></code></a></p></td>
+<td><p><a class="reference internal" href="../tutorials/tiny_gpt.html"><span class="doc">One TinyGPT end to end</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Train any model on batches</p></td>
+<td><p><a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.train.train" title="generativeaikit.neural.systems.train.train"><code class="xref py py-func docutils literal notranslate"><span class="pre">train()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../quickstart.html"><span class="doc">Quickstart: four models in four domains</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Choose an optimizer</p></td>
+<td><p><a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.optim.SGD" title="generativeaikit.neural.systems.optim.SGD"><code class="xref py py-class docutils literal notranslate"><span class="pre">SGD</span></code></a>, <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.optim.Adam" title="generativeaikit.neural.systems.optim.Adam"><code class="xref py py-class docutils literal notranslate"><span class="pre">Adam</span></code></a>, <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.optim.AdamW" title="generativeaikit.neural.systems.optim.AdamW"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdamW</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/neural/deep/plot_19_adamw.html"><span class="doc">Decoupled weight decay (Loshchilov and Hutter 2017)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Schedule the learning rate</p></td>
+<td><p><a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.schedules.cosine" title="generativeaikit.neural.systems.schedules.cosine"><code class="xref py py-func docutils literal notranslate"><span class="pre">cosine()</span></code></a>, <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.schedules.linear_warmup" title="generativeaikit.neural.systems.schedules.linear_warmup"><code class="xref py py-func docutils literal notranslate"><span class="pre">linear_warmup()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/pretraining/schedules/plot_02_sgdr.html"><span class="doc">Cosine annealing with warm restarts (SGDR, 2016)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Clip gradients</p></td>
+<td><p><a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.optim.clip_grad_norm" title="generativeaikit.neural.systems.optim.clip_grad_norm"><code class="xref py py-func docutils literal notranslate"><span class="pre">clip_grad_norm()</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">train(...,</span> <span class="pre">clip=1.0)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Initialize weights</p></td>
+<td><p><a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.init.he_normal" title="generativeaikit.neural.systems.init.he_normal"><code class="xref py py-func docutils literal notranslate"><span class="pre">he_normal()</span></code></a>, <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.init.xavier_normal" title="generativeaikit.neural.systems.init.xavier_normal"><code class="xref py py-func docutils literal notranslate"><span class="pre">xavier_normal()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/neural/deep/plot_12_relu.html"><span class="doc">Rectified linear units (Nair and Hinton 2010; Glorot et al. 2011)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Compute a classification loss</p></td>
+<td><p><a class="reference internal" href="../api/neural.html#generativeaikit.neural.core.ops.cross_entropy" title="generativeaikit.neural.core.ops.cross_entropy"><code class="xref py py-func docutils literal notranslate"><span class="pre">cross_entropy()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/neural/foundations/plot_07_backprop_encoder.html"><span class="doc">Backpropagation learns representations (1986)</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Everything else: <a class="reference internal" href="../api/neural.html"><span class="doc">API reference</span></a> · <a class="reference internal" href="../api/gallery/neural/index.html"><span class="doc">examples</span></a> · <a class="reference internal" href="../exercises/neural.html"><span class="doc">exercises</span></a>.</p>
+</section>
+<section id="generativeaikit-ngrams">
+<h2>generativeaikit.ngrams<a class="headerlink" href="#generativeaikit-ngrams" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 40.0%" />
+<col style="width: 26.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>To</p></th>
+<th class="head"><p>Use</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Count n-grams and estimate probabilities</p></td>
+<td><p><a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.counts.count_ngrams" title="generativeaikit.ngrams.systems.counts.count_ngrams"><code class="xref py py-func docutils literal notranslate"><span class="pre">count_ngrams()</span></code></a>, <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.maximum_likelihood" title="generativeaikit.ngrams.systems.smoothing.maximum_likelihood"><code class="xref py py-func docutils literal notranslate"><span class="pre">maximum_likelihood()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/ngrams/information/plot_01_markov_chains.html"><span class="doc">Markov’s chains of letters (1913)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Give unseen words a probability</p></td>
+<td><p><a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.additive" title="generativeaikit.ngrams.systems.smoothing.additive"><code class="xref py py-func docutils literal notranslate"><span class="pre">additive()</span></code></a>, <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.good_turing" title="generativeaikit.ngrams.systems.smoothing.good_turing"><code class="xref py py-func docutils literal notranslate"><span class="pre">good_turing()</span></code></a>, <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.katz" title="generativeaikit.ngrams.systems.smoothing.katz"><code class="xref py py-func docutils literal notranslate"><span class="pre">katz()</span></code></a>, <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.kneser_ney" title="generativeaikit.ngrams.systems.smoothing.kneser_ney"><code class="xref py py-func docutils literal notranslate"><span class="pre">kneser_ney()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_08_katz_backoff.html"><span class="doc">Katz backoff (1987)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Compare smoothing methods</p></td>
+<td><p><a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.smoothing.compare_smoothing" title="generativeaikit.ngrams.systems.smoothing.compare_smoothing"><code class="xref py py-func docutils literal notranslate"><span class="pre">compare_smoothing()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/ngrams/smoothing/plot_13_chen_goodman.html"><span class="doc">Chen and Goodman’s modified Kneser-Ney (1996)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Measure perplexity</p></td>
+<td><p><a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.perplexity.perplexity" title="generativeaikit.ngrams.systems.perplexity.perplexity"><code class="xref py py-func docutils literal notranslate"><span class="pre">perplexity()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/ngrams/information/plot_06_perplexity.html"><span class="doc">Perplexity (1977)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Generate text from counts</p></td>
+<td><p><a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.markov.generate" title="generativeaikit.ngrams.systems.markov.generate"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/ngrams/information/plot_02_shannon_approximations.html"><span class="doc">Shannon’s n-gram approximations to English (1948)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimate the entropy of English</p></td>
+<td><p><a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.entropy.shannon_bounds" title="generativeaikit.ngrams.systems.entropy.shannon_bounds"><code class="xref py py-func docutils literal notranslate"><span class="pre">shannon_bounds()</span></code></a>, <a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.entropy.ngram_entropies" title="generativeaikit.ngrams.systems.entropy.ngram_entropies"><code class="xref py py-func docutils literal notranslate"><span class="pre">ngram_entropies()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/ngrams/information/plot_04_shannon_entropy.html"><span class="doc">Shannon’s entropy of printed English (1951)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Fit Zipf’s law</p></td>
+<td><p><a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.zipf.zipf_fit" title="generativeaikit.ngrams.systems.zipf.zipf_fit"><code class="xref py py-func docutils literal notranslate"><span class="pre">zipf_fit()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/ngrams/information/plot_03_zipf_law.html"><span class="doc">Zipf’s law of word frequencies (1949)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Group words into classes</p></td>
+<td><p><a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.brown.brown_clusters" title="generativeaikit.ngrams.systems.brown.brown_clusters"><code class="xref py py-func docutils literal notranslate"><span class="pre">brown_clusters()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/ngrams/classes/plot_11_brown_clusters.html"><span class="doc">Brown clustering (1992)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Train a neural n-gram model</p></td>
+<td><p><a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.nplm.train_nplm" title="generativeaikit.ngrams.systems.nplm.train_nplm"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_nplm()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/ngrams/classes/plot_14_bengio_nplm.html"><span class="doc">Bengio’s neural probabilistic language model (2003)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Use matches of any length</p></td>
+<td><p><a class="reference internal" href="../api/ngrams.html#generativeaikit.ngrams.systems.suffix_array.infinigram" title="generativeaikit.ngrams.systems.suffix_array.infinigram"><code class="xref py py-func docutils literal notranslate"><span class="pre">infinigram()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/ngrams/suffix_arrays/plot_17_infinigram.html"><span class="doc">Infini-gram (2024)</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Everything else: <a class="reference internal" href="../api/ngrams.html"><span class="doc">API reference</span></a> · <a class="reference internal" href="../api/gallery/ngrams/index.html"><span class="doc">examples</span></a> · <a class="reference internal" href="../exercises/ngrams.html"><span class="doc">exercises</span></a>.</p>
+</section>
+<section id="generativeaikit-tokens">
+<h2>generativeaikit.tokens<a class="headerlink" href="#generativeaikit-tokens" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 40.0%" />
+<col style="width: 26.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>To</p></th>
+<th class="head"><p>Use</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Train a BPE tokenizer</p></td>
+<td><p><a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.bpe.train_bpe" title="generativeaikit.tokens.systems.bpe.train_bpe"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_bpe()</span></code></a>, <a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.bpe.train_byte_bpe" title="generativeaikit.tokens.systems.bpe.train_byte_bpe"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_byte_bpe()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/tokens/subwords/plot_03_sennrich_bpe.html"><span class="doc">Subword units for open vocabularies (2016)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Train another kind of tokenizer</p></td>
+<td><p><a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.wordpiece.train_wordpiece" title="generativeaikit.tokens.systems.wordpiece.train_wordpiece"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_wordpiece()</span></code></a>, <a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.unigram.train_unigram" title="generativeaikit.tokens.systems.unigram.train_unigram"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_unigram()</span></code></a>, <a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.sentencepiece.train_sentencepiece" title="generativeaikit.tokens.systems.sentencepiece.train_sentencepiece"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_sentencepiece()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/tokens/subwords/plot_02_wordpiece.html"><span class="doc">WordPiece (2012)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Measure how well a tokenizer compresses</p></td>
+<td><p><a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.bytes.bytes_per_token" title="generativeaikit.tokens.systems.bytes.bytes_per_token"><code class="xref py py-func docutils literal notranslate"><span class="pre">bytes_per_token()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/tokens/subwords/plot_08_byt5_bytes.html"><span class="doc">ByT5: token-free byte models (2022)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Find undertrained tokens</p></td>
+<td><p><a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.glitch.glitch_report" title="generativeaikit.tokens.systems.glitch.glitch_report"><code class="xref py py-func docutils literal notranslate"><span class="pre">glitch_report()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/tokens/subwords/plot_09_glitch_tokens.html"><span class="doc">Glitch tokens (2024)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Learn word vectors</p></td>
+<td><p><a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.word2vec.train_word2vec" title="generativeaikit.tokens.systems.word2vec.train_word2vec"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_word2vec()</span></code></a>, <a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.glove.train_glove" title="generativeaikit.tokens.systems.glove.train_glove"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_glove()</span></code></a>, <a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.fasttext.train_fasttext" title="generativeaikit.tokens.systems.fasttext.train_fasttext"><code class="xref py py-func docutils literal notranslate"><span class="pre">train_fasttext()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/tokens/embeddings/plot_04_word2vec.html"><span class="doc">word2vec (2013)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Get word vectors from counts</p></td>
+<td><p><a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.lsa.lsa" title="generativeaikit.tokens.systems.lsa.lsa"><code class="xref py py-func docutils literal notranslate"><span class="pre">lsa()</span></code></a>, <a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.distributional.ppmi_embeddings" title="generativeaikit.tokens.systems.distributional.ppmi_embeddings"><code class="xref py py-func docutils literal notranslate"><span class="pre">ppmi_embeddings()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/tokens/embeddings/plot_02_lsa.html"><span class="doc">Latent semantic analysis (1990)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Solve word analogies</p></td>
+<td><p><a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.analogy.analogy" title="generativeaikit.tokens.systems.analogy.analogy"><code class="xref py py-func docutils literal notranslate"><span class="pre">analogy()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/tokens/embeddings/plot_06_glove.html"><span class="doc">GloVe (2014)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Find a bias direction in word vectors</p></td>
+<td><p><a class="reference internal" href="../api/tokens.html#generativeaikit.tokens.systems.debias.bias_direction" title="generativeaikit.tokens.systems.debias.bias_direction"><code class="xref py py-func docutils literal notranslate"><span class="pre">bias_direction()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/tokens/embeddings/plot_07_debiasing.html"><span class="doc">Measuring and removing bias (2016)</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Everything else: <a class="reference internal" href="../api/tokens.html"><span class="doc">API reference</span></a> · <a class="reference internal" href="../api/gallery/tokens/index.html"><span class="doc">examples</span></a> · <a class="reference internal" href="../exercises/tokens.html"><span class="doc">exercises</span></a>.</p>
+</section>
+<section id="generativeaikit-datasets">
+<h2>generativeaikit.datasets<a class="headerlink" href="#generativeaikit-datasets" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 40.0%" />
+<col style="width: 26.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>To</p></th>
+<th class="head"><p>Use</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Load text and cut it into batches</p></td>
+<td><p><a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.shakespeare" title="generativeaikit.datasets.shakespeare"><code class="xref py py-func docutils literal notranslate"><span class="pre">shakespeare()</span></code></a>, <a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.text.batches" title="generativeaikit.datasets.text.batches"><code class="xref py py-func docutils literal notranslate"><span class="pre">batches()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../quickstart.html"><span class="doc">Quickstart: four models in four domains</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Turn characters into ids</p></td>
+<td><p><a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.text.CharTokenizer" title="generativeaikit.datasets.text.CharTokenizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">CharTokenizer</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/recurrent/simple_rnns/plot_07_rnnlm.html"><span class="doc">Recurrent neural network language models (2010)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Draw points from a 2D distribution</p></td>
+<td><p><a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.distributions.gaussian_mixture" title="generativeaikit.datasets.distributions.gaussian_mixture"><code class="xref py py-func docutils literal notranslate"><span class="pre">gaussian_mixture()</span></code></a>, <a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.distributions.moons" title="generativeaikit.datasets.distributions.moons"><code class="xref py py-func docutils literal notranslate"><span class="pre">moons()</span></code></a>, <a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.distributions.checkerboard" title="generativeaikit.datasets.distributions.checkerboard"><code class="xref py py-func docutils literal notranslate"><span class="pre">checkerboard()</span></code></a>, <a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.distributions.spirals" title="generativeaikit.datasets.distributions.spirals"><code class="xref py py-func docutils literal notranslate"><span class="pre">spirals()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/diffusion/sampling/plot_06_ddpm.html"><span class="doc">Denoising diffusion probabilistic models (2020)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Draw small images</p></td>
+<td><p><a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.images.digits" title="generativeaikit.datasets.images.digits"><code class="xref py py-func docutils literal notranslate"><span class="pre">digits()</span></code></a>, <a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.images.shapes" title="generativeaikit.datasets.images.shapes"><code class="xref py py-func docutils literal notranslate"><span class="pre">shapes()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/neural/foundations/plot_09_convolution.html"><span class="doc">Convolutional networks read digits (LeCun et al. 1989)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Get problems with a checkable answer</p></td>
+<td><p><a class="reference internal" href="../api/datasets.html#module-generativeaikit.datasets.arithmetic" title="generativeaikit.datasets.arithmetic"><code class="xref py py-func docutils literal notranslate"><span class="pre">arithmetic()</span></code></a>, <a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.arithmetic.verify" title="generativeaikit.datasets.arithmetic.verify"><code class="xref py py-func docutils literal notranslate"><span class="pre">verify()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/alignment/rlvr/plot_15_rlvr.html"><span class="doc">Reinforcement learning with verifiable rewards (2024)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Get sequences that test memory or copying</p></td>
+<td><p><a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.recall.induction" title="generativeaikit.datasets.recall.induction"><code class="xref py py-func docutils literal notranslate"><span class="pre">induction()</span></code></a>, <a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.recall.associative_recall" title="generativeaikit.datasets.recall.associative_recall"><code class="xref py py-func docutils literal notranslate"><span class="pre">associative_recall()</span></code></a>, <a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.formal.sequence_task" title="generativeaikit.datasets.formal.sequence_task"><code class="xref py py-func docutils literal notranslate"><span class="pre">sequence_task()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/interpretability/circuits/plot_11_induction_heads.html"><span class="doc">Induction heads (Olsson et al., 2022)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Get sequences with a grammar</p></td>
+<td><p><a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.formal.dyck" title="generativeaikit.datasets.formal.dyck"><code class="xref py py-func docutils literal notranslate"><span class="pre">dyck()</span></code></a>, <a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.formal.toy_pcfg" title="generativeaikit.datasets.formal.toy_pcfg"><code class="xref py py-func docutils literal notranslate"><span class="pre">toy_pcfg()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/diffusion/text/plot_11_d3pm.html"><span class="doc">Discrete diffusion: D3PM (2021)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Get the full modular addition table</p></td>
+<td><p><a class="reference internal" href="../api/datasets.html#generativeaikit.datasets.arithmetic.modular_addition" title="generativeaikit.datasets.arithmetic.modular_addition"><code class="xref py py-func docutils literal notranslate"><span class="pre">modular_addition()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../api/gallery/scaling/phenomena/plot_10_grokking.html"><span class="doc">Grokking: generalization beyond overfitting on small algorithmic datasets (2022)</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Everything else: <a class="reference internal" href="../api/datasets.html"><span class="doc">API reference</span></a>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Find a function</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="architectures.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Architectures</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generativeaikit-neural">generativeaikit.neural</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generativeaikit-ngrams">generativeaikit.ngrams</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generativeaikit-tokens">generativeaikit.tokens</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generativeaikit-datasets">generativeaikit.datasets</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/find_a_function/foundations.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Charles Poli.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

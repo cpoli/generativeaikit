@@ -24,9 +24,9 @@
     </style>
   </noscript>
   
-  
-  <link href="../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
@@ -36,11 +36,11 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=865bd79b" />
   
-  
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
-  
-  <link rel=preload as=script href="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
-<link rel=preload as=script href="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
     <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -51,6 +51,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/generativeaikit/_modules/generativeaikit/neural/utils.html" />
+    <link rel="author" title="About these documents" href="../../../about.html" />
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -78,8 +79,7 @@
   
   
   
-  
-  <dialog id="pst-search-dialog" tabindex="-1">
+  <dialog id="pst-search-dialog">
     
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
@@ -94,7 +94,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -140,6 +140,20 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../learn/index.html">
+    Learn
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../subpackages/index.html">
     Subpackages
   </a>
@@ -147,8 +161,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../history/index.html">
-    History
+  <a class="nav-link nav-internal" href="../../../find_a_function/index.html">
+    Find a function
   </a>
 </li>
 
@@ -161,42 +175,25 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
-    Tutorials
+  <a class="nav-link nav-internal" href="../../../history/index.html">
+    History
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../exercises/index.html">
-    Exercises
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../frameworks/index.html">
-    From NumPy to PyTorch and JAX
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../api/index.html">
-    API reference
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../about.html">
+    About
   </a>
 </li>
 
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -208,10 +205,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -264,10 +261,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -302,6 +299,20 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../learn/index.html">
+    Learn
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../subpackages/index.html">
     Subpackages
   </a>
@@ -309,8 +320,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../history/index.html">
-    History
+  <a class="nav-link nav-internal" href="../../../find_a_function/index.html">
+    Find a function
   </a>
 </li>
 
@@ -323,29 +334,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
-    Tutorials
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../exercises/index.html">
-    Exercises
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../frameworks/index.html">
-    From NumPy to PyTorch and JAX
+  <a class="nav-link nav-internal" href="../../../history/index.html">
+    History
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../api/index.html">
-    API reference
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../about.html">
+    About
   </a>
 </li>
 
@@ -464,21 +468,31 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">weakref</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThreadPoolExecutor</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="w"> </span><span class="kn">import</span> <span class="n">_validation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_SEED</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"as_rng"</span><span class="p">,</span> <span class="s2">"threaded_slices"</span><span class="p">,</span> <span class="s2">"threaded_ufunc"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"as_rng"</span><span class="p">,</span> <span class="s2">"recycled_empty"</span><span class="p">,</span> <span class="s2">"threaded_slices"</span><span class="p">,</span> <span class="s2">"threaded_ufunc"</span><span class="p">]</span>
 
 <span class="n">_THREADS</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">()</span> <span class="ow">or</span> <span class="mi">1</span><span class="p">))</span>
 <span class="n">_MIN_SIZE</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">16</span>
 <span class="n">_POOL</span><span class="p">:</span> <span class="n">ThreadPoolExecutor</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="n">_RECYCLE_MIN</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">20</span>  <span class="c1"># bytes; smaller arrays are cheap to allocate</span>
+<span class="n">_RECYCLE_CAP</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">28</span>  <span class="c1"># bytes of idle memory kept</span>
+<span class="n">_IDLE</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">bytearray</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">_idle_bytes</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">_IDLE_LOCK</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">RLock</span><span class="p">()</span>  <span class="c1"># reentrant: a garbage collection inside may release a buffer</span>
 
 
 <div class="viewcode-block" id="as_rng">
@@ -502,6 +516,57 @@
     <span class="n">_validation</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">rng</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">rng</span><span class="p">)</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_release</span><span class="p">(</span><span class="n">memory</span><span class="p">:</span> <span class="nb">bytearray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Keep ``memory`` for the next :func:`recycled_empty` of its size."""</span>
+    <span class="k">global</span> <span class="n">_idle_bytes</span>
+    <span class="k">with</span> <span class="n">_IDLE_LOCK</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">_idle_bytes</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">memory</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">_RECYCLE_CAP</span><span class="p">:</span>  <span class="c1"># sizes no longer in use: start afresh</span>
+            <span class="n">_IDLE</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+            <span class="n">_idle_bytes</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">memory</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">_RECYCLE_CAP</span><span class="p">:</span>
+            <span class="n">_IDLE</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">memory</span><span class="p">),</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">memory</span><span class="p">)</span>
+            <span class="n">_idle_bytes</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">memory</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">recycled_empty</span><span class="p">(</span><span class="n">shape</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">dtype</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">DTypeLike</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""An uninitialised C-contiguous array, like ``np.empty``, that reuses freed memory.</span>
+
+<span class="sd">    A training step allocates the same few-megabyte arrays every time. The operating</span>
+<span class="sd">    system maps fresh pages for each one, which on macOS costs more than the matrix</span>
+<span class="sd">    product that fills them. Here the memory of an array returns to a pool once the array</span>
+<span class="sd">    and every view of it are gone, and the next request for that size takes it over.</span>
+<span class="sd">    Arrays under 1 MiB come from ``np.empty``; at most 256 MiB is kept idle.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The array is built directly on a ``bytearray``. NumPy points the ``base`` of a view at</span>
+<span class="sd">    the last *array* in the chain, so every view then holds this array, and its finalizer</span>
+<span class="sd">    cannot run while one is left. ``np.frombuffer(...).reshape(...)`` would not do: its</span>
+<span class="sd">    views hold the hidden flat array instead.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from generativeaikit.neural.utils import recycled_empty</span>
+<span class="sd">    &gt;&gt;&gt; recycled_empty((512, 512)).shape</span>
+<span class="sd">    (512, 512)</span>
+<span class="sd">    """</span>
+    <span class="k">global</span> <span class="n">_idle_bytes</span>
+    <span class="n">dt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">nbytes</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span><span class="o">.</span><span class="n">itemsize</span>
+    <span class="k">if</span> <span class="n">nbytes</span> <span class="o">&lt;</span> <span class="n">_RECYCLE_MIN</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">dt</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">_IDLE_LOCK</span><span class="p">:</span>
+        <span class="n">idle</span> <span class="o">=</span> <span class="n">_IDLE</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">nbytes</span><span class="p">)</span>
+        <span class="n">memory</span> <span class="o">=</span> <span class="n">idle</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span> <span class="k">if</span> <span class="n">idle</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">memory</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">_idle_bytes</span> <span class="o">-=</span> <span class="n">nbytes</span>
+    <span class="k">if</span> <span class="n">memory</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">memory</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">(</span><span class="n">nbytes</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">buffer</span><span class="o">=</span><span class="n">memory</span><span class="p">)</span>
+    <span class="n">weakref</span><span class="o">.</span><span class="n">finalize</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">_release</span><span class="p">,</span> <span class="n">memory</span><span class="p">)</span><span class="o">.</span><span class="n">atexit</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">out</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">threaded_slices</span><span class="p">(</span><span class="n">fn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">slice</span><span class="p">],</span> <span class="n">Any</span><span class="p">],</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">work</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -586,9 +651,9 @@
     </div>
   </div>
   
-  
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -621,7 +686,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

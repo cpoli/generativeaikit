@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:48.348** total execution time for 10 files **from api/gallery/tokens/subwords**:
+**00:24.050** total execution time for 10 files **from api/gallery/tokens/subwords**:
 
 .. container::
 
@@ -32,33 +32,33 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_02_wordpiece.py` (``plot_02_wordpiece.py``)
-     - 00:11.287
-     - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_05_sentencepiece.py` (``plot_05_sentencepiece.py``)
-     - 00:11.042
+     - 00:05.203
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_02_wordpiece.py` (``plot_02_wordpiece.py``)
+     - 00:04.640
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_04_unigram_lm.py` (``plot_04_unigram_lm.py``)
-     - 00:10.883
+     - 00:04.607
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_01_gage_compression.py` (``plot_01_gage_compression.py``)
-     - 00:04.099
+     - 00:02.342
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_09_glitch_tokens.py` (``plot_09_glitch_tokens.py``)
-     - 00:03.159
+     - 00:02.113
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_03_sennrich_bpe.py` (``plot_03_sennrich_bpe.py``)
-     - 00:02.892
+     - 00:01.814
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_06_byte_level_bpe.py` (``plot_06_byte_level_bpe.py``)
-     - 00:02.557
+     - 00:01.689
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_07_bpe_dropout.py` (``plot_07_bpe_dropout.py``)
-     - 00:01.065
-     - 0.0
-   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_08_byt5_bytes.py` (``plot_08_byt5_bytes.py``)
-     - 00:00.707
+     - 00:00.655
      - 0.0
    * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_10_blt_patches.py` (``plot_10_blt_patches.py``)
-     - 00:00.656
+     - 00:00.527
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_tokens_subwords_plot_08_byt5_bytes.py` (``plot_08_byt5_bytes.py``)
+     - 00:00.460
      - 0.0

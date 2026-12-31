@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:02.392** total execution time for 6 files **from api/gallery/interpretability/attribution**:
+**00:01.855** total execution time for 6 files **from api/gallery/interpretability/attribution**:
 
 .. container::
 
@@ -33,20 +33,20 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_api_gallery_interpretability_attribution_plot_08_attention_explanation.py` (``plot_08_attention_explanation.py``)
-     - 00:01.920
+     - 00:01.325
      - 0.0
    * - :ref:`sphx_glr_api_gallery_interpretability_attribution_plot_05_integrated_gradients.py` (``plot_05_integrated_gradients.py``)
-     - 00:00.129
+     - 00:00.147
      - 0.0
    * - :ref:`sphx_glr_api_gallery_interpretability_attribution_plot_01_saliency.py` (``plot_01_saliency.py``)
-     - 00:00.118
-     - 0.0
-   * - :ref:`sphx_glr_api_gallery_interpretability_attribution_plot_02_occlusion_deconvnet.py` (``plot_02_occlusion_deconvnet.py``)
-     - 00:00.092
+     - 00:00.129
      - 0.0
    * - :ref:`sphx_glr_api_gallery_interpretability_attribution_plot_06_shap.py` (``plot_06_shap.py``)
-     - 00:00.074
+     - 00:00.102
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_interpretability_attribution_plot_02_occlusion_deconvnet.py` (``plot_02_occlusion_deconvnet.py``)
+     - 00:00.091
      - 0.0
    * - :ref:`sphx_glr_api_gallery_interpretability_attribution_plot_03_lime.py` (``plot_03_lime.py``)
-     - 00:00.059
+     - 00:00.061
      - 0.0

@@ -10,8 +10,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cpoli.github.io/generativeaikit/" />
 <meta property="og:site_name" content="generativeaikit" />
-<meta property="og:description" content="generativeaikit is a teaching toolkit for language models and generative AI, spanning 19 subpackages – from n-grams and tokenizers to attention, diffusion, scaling laws, alignment, reasoning and in..." />
-<meta name="description" content="generativeaikit is a teaching toolkit for language models and generative AI, spanning 19 subpackages – from n-grams and tokenizers to attention, diffusion, scaling laws, alignment, reasoning and in..." />
+<meta property="og:description" content="Build language models and generative AI from scratch, small enough to read, train and take apart on a laptop. 19 subpackages go from n-grams and tokenizers to attention, diffusion, alignment, reaso..." />
+<meta name="description" content="Build language models and generative AI from scratch, small enough to read, train and take apart on a laptop. 19 subpackages go from n-grams and tokenizers to attention, diffusion, alignment, reaso..." />
 
     <title>generativeaikit: Learn How Language Models Work in NumPy &#8212; generativeaikit</title>
   
@@ -31,9 +31,9 @@
     </style>
   </noscript>
   
-  
-  <link href="_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
-<link href="_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
@@ -43,11 +43,11 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=865bd79b" />
   
-  
-  <script defer src="_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
-  
-  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
-<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
     <script src="_static/documentation_options.js?v=38b66d78"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
@@ -58,9 +58,10 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script async="async" data-goatcounter="https://cpoli.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
     <link rel="canonical" href="https://cpoli.github.io/generativeaikit/" />
+    <link rel="author" title="About these documents" href="about.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Subpackages" href="subpackages/index.html" />
+    <link rel="next" title="Get started" href="getting_started/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -86,8 +87,7 @@
   
   
   
-  
-  <dialog id="pst-search-dialog" tabindex="-1">
+  <dialog id="pst-search-dialog">
     
 <form class="bd-search d-flex align-items-center"
       action="search.html"
@@ -102,7 +102,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -148,6 +148,20 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="learn/index.html">
+    Learn
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="subpackages/index.html">
     Subpackages
   </a>
@@ -155,8 +169,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="history/index.html">
-    History
+  <a class="nav-link nav-internal" href="find_a_function/index.html">
+    Find a function
   </a>
 </li>
 
@@ -169,42 +183,25 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="tutorials/index.html">
-    Tutorials
+  <a class="nav-link nav-internal" href="history/index.html">
+    History
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="exercises/index.html">
-    Exercises
-  </a>
-</li>
-
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="frameworks/index.html">
-    From NumPy to PyTorch and JAX
+  <a class="nav-link nav-internal" href="api/index.html">
+    API
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="api/index.html">
-    API reference
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="about.html">
+    About
   </a>
 </li>
 
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -216,10 +213,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -272,10 +269,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -314,6 +311,20 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="learn/index.html">
+    Learn
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="subpackages/index.html">
     Subpackages
   </a>
@@ -321,8 +332,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="history/index.html">
-    History
+  <a class="nav-link nav-internal" href="find_a_function/index.html">
+    Find a function
   </a>
 </li>
 
@@ -335,29 +346,22 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="tutorials/index.html">
-    Tutorials
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="exercises/index.html">
-    Exercises
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="frameworks/index.html">
-    From NumPy to PyTorch and JAX
+  <a class="nav-link nav-internal" href="history/index.html">
+    History
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="api/index.html">
-    API reference
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="about.html">
+    About
   </a>
 </li>
 
@@ -446,124 +450,34 @@
                   
   <section id="generativeaikit-learn-how-language-models-work-in-numpy">
 <h1>generativeaikit: Learn How Language Models Work in NumPy<a class="headerlink" href="#generativeaikit-learn-how-language-models-work-in-numpy" title="Link to this heading">#</a></h1>
-<p><strong>generativeaikit</strong> is a teaching toolkit for language models and generative AI,
-spanning 19 subpackages – from n-grams and tokenizers to
-attention, diffusion, scaling laws, alignment, reasoning and interpretability –
-under one small, typed API. It’s built for students working through a course,
-curious learners who want to see what is inside a language model, and educators
-building a demonstration. Every model is written from scratch in NumPy, on a
-tape-based autodiff engine whose gradients are checked against finite
-differences, and is small enough to train on a laptop in seconds.</p>
-<a class="reference internal image-reference" href="_images/readme_hero.png"><img alt="DDPM samples on a ring of Gaussians, the attention pattern of an induction head, and grokking on modular addition, all drawn with generativeaikit" src="_images/readme_hero.png" style="width: 100%;" />
-</a>
-<p>Every idea is followed from its history and mathematics to code you can run:
-public functions carry CI-checked examples, and each subpackage’s
-<a class="reference internal" href="history/index.html"><span class="doc">history</span></a> page traces the breakthroughs behind it, from
-Markov’s 1913 chains of letters to reinforcement learning from verifiable rewards,
-each one linked to the code and the gallery experiment that reproduce it. Every
-panel below is drawn by one of those gallery experiments.</p>
-<ul>
-<li><p><a class="reference internal" href="api/neural.html#module-generativeaikit.neural" title="generativeaikit.neural"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.neural</span></code></a> – tape-based autodiff, layers, optimizers, a seeded training loop and the reference TinyGPT</p>
-<a class="reference internal image-reference" href="_images/readme_neural.png"><img alt="A hidden layer solving XOR, a 32-unit network approximating a 2D target, and gradients through plain and residual deep networks" src="_images/readme_neural.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/ngrams.html#module-generativeaikit.ngrams" title="generativeaikit.ngrams"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.ngrams</span></code></a> – Markov chains, smoothing and back-off, perplexity, and the count-based models before neural ones</p>
-<a class="reference internal image-reference" href="_images/readme_ngrams.png"><img alt="Zipf's law in Shakespeare, the entropy of English letters against context length, and trigram perplexity for seven smoothing methods" src="_images/readme_ngrams.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/tokens.html#module-generativeaikit.tokens" title="generativeaikit.tokens"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.tokens</span></code></a> – byte-pair encoding, WordPiece, unigram and byte-level tokenizers, and word embeddings</p>
-<a class="reference internal image-reference" href="_images/readme_tokens.png"><img alt="Tokens per word against BPE merges, word-analogy ranks for three embeddings, and bytes per patch for entropy patching" src="_images/readme_tokens.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/attention.html#module-generativeaikit.attention" title="generativeaikit.attention"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.attention</span></code></a> – additive and dot-product attention, multi-head attention, positional encodings and the transformer block</p>
-<a class="reference internal image-reference" href="_images/readme_attention.png"><img alt="Why dot products are scaled, the relative-position score of rotary embeddings, and attention mass sinking onto the first token" src="_images/readme_attention.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/recurrent.html#module-generativeaikit.recurrent" title="generativeaikit.recurrent"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.recurrent</span></code></a> – Hopfield memories, backpropagation through time, LSTMs, GRUs, linear attention and state-space layers</p>
-<a class="reference internal image-reference" href="_images/readme_recurrent.png"><img alt="Hopfield recall collapsing near its capacity, an LSTM learning a long-range task an Elman network cannot, and Mamba's selective scan" src="_images/readme_recurrent.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/autoencoders.html#module-generativeaikit.autoencoders" title="generativeaikit.autoencoders"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.autoencoders</span></code></a> – Boltzmann machines, linear and deep autoencoders, VAEs and discrete latent codes</p>
-<a class="reference internal image-reference" href="_images/readme_autoencoders.png"><img alt="A VAE's decoded latent grid, VQ-VAE reconstructions of digits, and a masked autoencoder filling hidden patches" src="_images/readme_autoencoders.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/adversarial.html#module-generativeaikit.adversarial" title="generativeaikit.adversarial"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.adversarial</span></code></a> – GANs on toy distributions, mode collapse, Wasserstein critics and conditional generators</p>
-<a class="reference internal image-reference" href="_images/readme_adversarial.png"><img alt="A GAN covering eight Gaussian modes, a collapsed GAN stuck between modes, and StyleGAN samples with minibatch standard deviation" src="_images/readme_adversarial.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/flows.html#module-generativeaikit.flows" title="generativeaikit.flows"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.flows</span></code></a> – coupling and autoregressive flows, exact likelihoods, continuous flows and flow matching</p>
-<a class="reference internal image-reference" href="_images/readme_flows.png"><img alt="A RealNVP density on two moons, a flow-matching vector field, and straighter paths after rectifying a flow" src="_images/readme_flows.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/diffusion.html#module-generativeaikit.diffusion" title="generativeaikit.diffusion"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.diffusion</span></code></a> – score matching, DDPM, DDIM and SDE samplers, guidance, latent diffusion and diffusion language models</p>
-<a class="reference internal image-reference" href="_images/readme_diffusion.png"><img alt="DDPM samples on a ring of Gaussians, probability-flow ODE paths, and images generated with classifier-free guidance" src="_images/readme_diffusion.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/multimodal.html#module-generativeaikit.multimodal" title="generativeaikit.multimodal"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.multimodal</span></code></a> – contrastive image-text pairs, captioning, vision transformers and text-to-image generation on synthetic shapes</p>
-<a class="reference internal image-reference" href="_images/readme_multimodal.png"><img alt="CLIP's image-caption similarity matrix, ViT accuracy with and without positions, and WaveNet-generated tones" src="_images/readme_multimodal.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/pretraining.html#module-generativeaikit.pretraining" title="generativeaikit.pretraining"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.pretraining</span></code></a> – next-token and masked objectives, learning-rate schedules, μP and data mixtures</p>
-<a class="reference internal image-reference" href="_images/readme_pretraining.png"><img alt="Masked against left-to-right objectives, warmup-stable-decay against cosine schedules, and a learning rate that transfers across widths under μP" src="_images/readme_pretraining.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/scaling.html#module-generativeaikit.scaling" title="generativeaikit.scaling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.scaling</span></code></a> – power laws in parameters, data and compute, compute-optimal allocation and double descent</p>
-<a class="reference internal image-reference" href="_images/readme_scaling.png"><img alt="Kaplan's loss surface in parameters and data, Chinchilla isoFLOP slices, and double descent in random features" src="_images/readme_scaling.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/alignment.html#module-generativeaikit.alignment" title="generativeaikit.alignment"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.alignment</span></code></a> – reward models from preferences, RLHF, DPO and reinforcement learning from verifiable rewards</p>
-<a class="reference internal image-reference" href="_images/readme_alignment.png"><img alt="Bradley-Terry strengths recovered from duels, and proxy against gold reward under best-of-n and PPO showing reward overoptimization" src="_images/readme_alignment.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/decoding.html#module-generativeaikit.decoding" title="generativeaikit.decoding"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.decoding</span></code></a> – greedy and beam search, temperature, top-k and nucleus sampling, speculative decoding and watermarks</p>
-<a class="reference internal image-reference" href="_images/readme_decoding.png"><img alt="Top-k against nucleus truncation, wider beams finding better sequences, and the detection z-scores of a green-list watermark" src="_images/readme_decoding.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/efficiency.html#module-generativeaikit.efficiency" title="generativeaikit.efficiency"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.efficiency</span></code></a> – pruning, quantization to ternary weights, distillation, mixtures of experts, LoRA and FlashAttention</p>
-<a class="reference internal image-reference" href="_images/readme_efficiency.png"><img alt="Training a ternary BitNet, the memory traffic saved by FlashAttention, and LoRA fine-tuning at several ranks" src="_images/readme_efficiency.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/reasoning.html#module-generativeaikit.reasoning" title="generativeaikit.reasoning"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.reasoning</span></code></a> – scratchpads and chain of thought, self-consistency, tree search and verifiers, on synthetic arithmetic</p>
-<a class="reference internal image-reference" href="_images/readme_reasoning.png"><img alt="Chain-of-thought prompting on two-digit addition, self-consistency over sampled paths, and UCT finding winning moves" src="_images/readme_reasoning.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/tools.html#module-generativeaikit.tools" title="generativeaikit.tools"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.tools</span></code></a> – sparse and dense retrieval, nearest-neighbour search, retrieval-augmented generation and simulated agents</p>
-<a class="reference internal image-reference" href="_images/readme_tools.png"><img alt="BM25 against TF-IDF retrieval, HNSW against LSH recall, and accuracy lost in the middle of a long context" src="_images/readme_tools.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/interpretability.html#module-generativeaikit.interpretability" title="generativeaikit.interpretability"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.interpretability</span></code></a> – attribution, probes, induction heads, activation patching, superposition and sparse autoencoders</p>
-<a class="reference internal image-reference" href="_images/readme_interpretability.png"><img alt="An induction head's attention pattern, five features stored in two dimensions by superposition, and grokking on modular addition" src="_images/readme_interpretability.png" style="width: 100%;" />
-</a>
-</li>
-<li><p><a class="reference internal" href="api/evaluation.html#module-generativeaikit.evaluation" title="generativeaikit.evaluation"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.evaluation</span></code></a> – perplexity and calibration, text metrics, generative-model metrics and ratings from comparisons</p>
-<a class="reference internal image-reference" href="_images/readme_evaluation.png"><img alt="A reliability diagram before temperature scaling, Elo ratings over many games, and precision-recall curves for distributions" src="_images/readme_evaluation.png" style="width: 100%;" />
-</a>
-</li>
-</ul>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>This is teaching software, and <strong>everything runs offline</strong>: no API calls, no
-downloaded weights, no network access. Tiny models reproduce mechanisms and
-qualitative curves, not fluent output. For production work, use the
-dedicated tools (<a class="reference external" href="https://pytorch.org/">PyTorch</a>,
-<a class="reference external" href="https://docs.jax.dev/">JAX</a>,
-<a class="reference external" href="https://huggingface.co/docs/transformers">Hugging Face Transformers</a>
-and the like) directly.</p>
+<div class="toctree-wrapper compound">
 </div>
-<section id="install">
-<h2>Install<a class="headerlink" href="#install" title="Link to this heading">#</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>generativeaikit<span class="w">            </span><span class="c1"># NumPy only</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"generativeaikit[plot]"</span><span class="w">    </span><span class="c1"># adds Matplotlib for the visualizers</span>
+<p><strong>Build language models and generative AI from scratch, small enough to read, train
+and take apart on a laptop.</strong> 19 subpackages go from n-grams and
+tokenizers to attention, diffusion, alignment, reasoning and interpretability, in
+plain NumPy.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"generativeaikit[plot]"</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">generativeaikit</span></code> loads NumPy and never Matplotlib. <a class="reference internal" href="contributing.html"><span class="doc">Developing generativeaikit</span></a> covers
-development.</p>
-<p>New to the topic? Begin with <a class="reference internal" href="start_here.html"><span class="doc">Start here: language models without the jargon</span></a> and <a class="reference internal" href="quickstart.html"><span class="doc">Quickstart: four models in four domains</span></a> (also a
-<a class="reference external" href="https://colab.research.google.com/github/cpoli/generativeaikit/blob/main/notebooks/quickstart.ipynb">notebook</a>
-that runs in Colab), keep the <a class="reference internal" href="glossary.html"><span class="doc">Glossary</span></a> nearby, and follow the
-<a class="reference internal" href="tutorials/index.html"><span class="doc">tutorials</span></a> with their <a class="reference internal" href="exercises/index.html"><span class="doc">exercises</span></a>.
-Going on to PyTorch or JAX? <a class="reference internal" href="frameworks/index.html"><span class="doc">From NumPy to PyTorch and JAX</span></a> shows the kit’s code beside theirs.</p>
-<p>Train a 25k-parameter GPT on Shakespeare in a few seconds:</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-auto sd-row-cols-xs-auto sd-row-cols-sm-auto sd-row-cols-md-auto sd-row-cols-lg-auto sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<p><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary reference internal" href="getting_started/index.html"><span>Get started</span></a></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-primary reference internal" href="examples/index.html"><span>Browse the examples</span></a></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-primary reference internal" href="history/index.html"><span>Read the history</span></a></p>
+</div>
+</div>
+</div>
+<a class="reference internal image-reference" href="_images/readme_hero.png"><img alt="DDPM samples on a ring of Gaussians, the attention pattern of an induction head, and grokking on modular addition, all drawn with generativeaikit" src="_images/readme_hero.png" style="width: 100%;" />
+</a>
+<section id="train-a-first-gpt">
+<h2>Train a first GPT<a class="headerlink" href="#train-a-first-gpt" title="Link to this heading">#</a></h2>
+<p>This trains a 25k-parameter GPT on Shakespeare in a few seconds. The loss starts at a
+blind guess over 84 characters and falls to about half of that.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="w"> </span><span class="kn">import</span> <span class="n">datasets</span><span class="p">,</span> <span class="n">neural</span> <span class="k">as</span> <span class="n">nn</span>
 
 <span class="n">text</span> <span class="o">=</span> <span class="n">datasets</span><span class="o">.</span><span class="n">shakespeare</span><span class="p">(</span><span class="s2">"train"</span><span class="p">)</span>
@@ -581,16 +495,386 @@ Going on to PyTorch or JAX? <a class="reference internal" href="frameworks/index
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">losses</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">losses</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># 4.44 -&gt; 2.39</span>
 </pre></div>
 </div>
-<div class="toctree-wrapper compound">
+<p>The <a class="reference internal" href="quickstart.html"><span class="doc">Quickstart: four models in four domains</span></a> goes on from here. To run it without installing anything, open
+the <a class="reference external" href="https://colab.research.google.com/github/cpoli/generativeaikit/blob/main/notebooks/quickstart.ipynb">quickstart notebook in Colab</a>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>This is teaching software, and <strong>everything runs offline</strong>: no API calls, no
+downloaded weights, no network access. Tiny models reproduce mechanisms and
+qualitative curves, not fluent output. For production work, use the
+dedicated tools (<a class="reference external" href="https://pytorch.org/">PyTorch</a>,
+<a class="reference external" href="https://docs.jax.dev/">JAX</a>,
+<a class="reference external" href="https://huggingface.co/docs/transformers">Hugging Face Transformers</a>
+and the like) directly.</p>
 </div>
-<div class="toctree-wrapper compound">
+</section>
+<section id="where-to-start">
+<h2>Where to start<a class="headerlink" href="#where-to-start" title="Link to this heading">#</a></h2>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+I am new to language models</div>
+<p class="sd-card-text">The ideas in plain words, with nothing to install.</p>
 </div>
-<div class="toctree-wrapper compound">
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="start_here.html"><span class="doc">Start here: language models without the jargon</span></a></div>
 </div>
-<div class="toctree-wrapper compound">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+I want to learn by doing</div>
+<p class="sd-card-text">Tutorials, and exercises with worked solutions.</p>
 </div>
-<div class="toctree-wrapper compound">
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="learn/index.html"><span class="doc">Learn</span></a></div>
 </div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+I know what I want to compute</div>
+<p class="sd-card-text">Tables from the task to the function and an example.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="find_a_function/index.html"><span class="doc">Find a function</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+I use PyTorch or JAX</div>
+<p class="sd-card-text">The kit’s code beside theirs.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="frameworks/index.html"><span class="doc">From NumPy to PyTorch and JAX</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+I want a script to adapt</div>
+<p class="sd-card-text">Runnable examples, each with its figure and its checks.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="examples/index.html"><span class="doc">Examples</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+I need the details of a function</div>
+<p class="sd-card-text">Every public class and function.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="api/index.html"><span class="doc">API reference</span></a></div>
+</div>
+</div>
+</div>
+</section>
+<section id="history-of-language-models-and-generative-ai">
+<h2>History of language models and generative AI<a class="headerlink" href="#history-of-language-models-and-generative-ai" title="Link to this heading">#</a></h2>
+<p>Each page follows one subject through its breakthroughs. Every breakthrough links to
+the code and to an example that reproduces it.</p>
+<p class="rubric">Foundations</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Neural networks</div>
+<p class="sd-card-text">Tape-based autodiff, layers, optimizers, a seeded training loop and a reference TinyGPT: the engine every other domain trains with.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/neural_breakthroughs.html"><span class="doc">Neural networks: breakthroughs</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+N-gram language models</div>
+<p class="sd-card-text">Markov chains of letters and words, smoothing and back-off, perplexity, and the count-based models that came before neural ones.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/ngrams_breakthroughs.html"><span class="doc">N-gram language models: breakthroughs</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Tokenization</div>
+<p class="sd-card-text">Characters, words, byte-pair encoding, WordPiece and unigram tokenizers, and word embeddings learned from co-occurrence.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/tokens_breakthroughs.html"><span class="doc">Tokenization: breakthroughs</span></a></div>
+</div>
+</div>
+</div>
+<p class="rubric">Architectures</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Attention and transformers</div>
+<p class="sd-card-text">Additive and dot-product attention, multi-head self-attention, positional encodings and the transformer block, built up piece by piece.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/attention_breakthroughs.html"><span class="doc">Attention and transformers: breakthroughs</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Recurrent networks</div>
+<p class="sd-card-text">Elman networks, backpropagation through time, vanishing gradients, LSTMs, GRUs, sequence-to-sequence models and state-space layers.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/recurrent_breakthroughs.html"><span class="doc">Recurrent networks: breakthroughs</span></a></div>
+</div>
+</div>
+</div>
+<p class="rubric">Generative models</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Autoencoders</div>
+<p class="sd-card-text">Linear and deep autoencoders, variational autoencoders and the reparameterization trick, and discrete latent codes.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/autoencoders_breakthroughs.html"><span class="doc">Autoencoders: breakthroughs</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Adversarial networks</div>
+<p class="sd-card-text">Generative adversarial networks on toy distributions, mode collapse, Wasserstein critics and conditional generators.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/adversarial_breakthroughs.html"><span class="doc">Adversarial networks: breakthroughs</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Normalizing flows</div>
+<p class="sd-card-text">Change of variables, coupling and autoregressive flows, exact likelihoods, and continuous flows trained by flow matching.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/flows_breakthroughs.html"><span class="doc">Normalizing flows: breakthroughs</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Diffusion models</div>
+<p class="sd-card-text">Score matching, DDPM, DDIM and SDE samplers, guidance, fast samplers, latent diffusion and DiT on exact 2D scores and shapes, and diffusion LMs on Dyck.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/diffusion_breakthroughs.html"><span class="doc">Diffusion models: breakthroughs</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Multimodal models</div>
+<p class="sd-card-text">Contrastive image-text pairs, captioning, vision transformers on patches, and text-conditioned generation of synthetic shapes.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/multimodal_breakthroughs.html"><span class="doc">Multimodal models: breakthroughs</span></a></div>
+</div>
+</div>
+</div>
+<p class="rubric">Training</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Pretraining</div>
+<p class="sd-card-text">Next-token and masked objectives, learning-rate schedules, data mixtures and the training curves of tiny language models.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/pretraining_breakthroughs.html"><span class="doc">Pretraining: breakthroughs</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Scaling laws</div>
+<p class="sd-card-text">Power laws in parameters, data and compute, compute-optimal allocation, and the curves fitted from sweeps of tiny models.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/scaling_breakthroughs.html"><span class="doc">Scaling laws: breakthroughs</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Alignment</div>
+<p class="sd-card-text">Supervised fine-tuning, reward models from preferences, RLHF with policy gradients, direct preference optimization, and RL from verifiable rewards.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/alignment_breakthroughs.html"><span class="doc">Alignment: breakthroughs</span></a></div>
+</div>
+</div>
+</div>
+<p class="rubric">Inference and use</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Decoding</div>
+<p class="sd-card-text">Greedy and beam search, temperature, top-k and nucleus sampling, and constrained generation from a trained model.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/decoding_breakthroughs.html"><span class="doc">Decoding: breakthroughs</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Efficiency</div>
+<p class="sd-card-text">Pruning, quantization from int8 to ternary, distillation, mixtures of experts, LoRA, FlashAttention and KV-cache serving, measured on a tiny GPT.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/efficiency_breakthroughs.html"><span class="doc">Efficiency: breakthroughs</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Reasoning</div>
+<p class="sd-card-text">Scratchpads and chain of thought, self-consistency, search over intermediate steps and verifiers, on synthetic arithmetic and puzzles.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/reasoning_breakthroughs.html"><span class="doc">Reasoning: breakthroughs</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Tool use and agents</div>
+<p class="sd-card-text">Retrieval, simulated calculators, key-value stores and toy databases, and agent loops acting in a gridworld, all offline.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/tools_breakthroughs.html"><span class="doc">Tool use and agents: breakthroughs</span></a></div>
+</div>
+</div>
+</div>
+<p class="rubric">Understanding</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Interpretability</div>
+<p class="sd-card-text">Probes, attention patterns, induction heads, activation patching, superposition and sparse dictionaries in tiny transformers.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/interpretability_breakthroughs.html"><span class="doc">Interpretability: breakthroughs</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Evaluation</div>
+<p class="sd-card-text">Perplexity and calibration, benchmark construction, contamination, model-graded scoring and the statistics of comparing models.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="history/evaluation_breakthroughs.html"><span class="doc">Evaluation: breakthroughs</span></a></div>
+</div>
+</div>
+</div>
+</section>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Link to this heading">#</a></h2>
+<p>Every panel is drawn by an example of the gallery.</p>
+<ul>
+<li><p><a class="reference internal" href="api/neural.html#module-generativeaikit.neural" title="generativeaikit.neural"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.neural</span></code></a> – tape-based autodiff, layers, optimizers, a seeded training loop and the reference TinyGPT</p>
+<a class="reference internal image-reference" href="_images/readme_neural.png"><img alt="A hidden layer solving XOR, a 32-unit network approximating a 2D target, and gradients through plain and residual deep networks" src="_images/readme_neural.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/neural.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/neural_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/neural/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/ngrams.html#module-generativeaikit.ngrams" title="generativeaikit.ngrams"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.ngrams</span></code></a> – Markov chains, smoothing and back-off, perplexity, and the count-based models before neural ones</p>
+<a class="reference internal image-reference" href="_images/readme_ngrams.png"><img alt="Zipf's law in Shakespeare, the entropy of English letters against context length, and trigram perplexity for seven smoothing methods" src="_images/readme_ngrams.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/ngrams.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/ngrams_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/ngrams/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/tokens.html#module-generativeaikit.tokens" title="generativeaikit.tokens"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.tokens</span></code></a> – byte-pair encoding, WordPiece, unigram and byte-level tokenizers, and word embeddings</p>
+<a class="reference internal image-reference" href="_images/readme_tokens.png"><img alt="Tokens per word against BPE merges, word-analogy ranks for three embeddings, and bytes per patch for entropy patching" src="_images/readme_tokens.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/tokens.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/tokens_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/tokens/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/attention.html#module-generativeaikit.attention" title="generativeaikit.attention"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.attention</span></code></a> – additive and dot-product attention, multi-head attention, positional encodings and the transformer block</p>
+<a class="reference internal image-reference" href="_images/readme_attention.png"><img alt="Why dot products are scaled, the relative-position score of rotary embeddings, and attention mass sinking onto the first token" src="_images/readme_attention.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/attention.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/attention_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/attention/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/recurrent.html#module-generativeaikit.recurrent" title="generativeaikit.recurrent"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.recurrent</span></code></a> – Hopfield memories, backpropagation through time, LSTMs, GRUs, linear attention and state-space layers</p>
+<a class="reference internal image-reference" href="_images/readme_recurrent.png"><img alt="Hopfield recall collapsing near its capacity, an LSTM learning a long-range task an Elman network cannot, and Mamba's selective scan" src="_images/readme_recurrent.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/recurrent.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/recurrent_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/recurrent/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/autoencoders.html#module-generativeaikit.autoencoders" title="generativeaikit.autoencoders"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.autoencoders</span></code></a> – Boltzmann machines, linear and deep autoencoders, VAEs and discrete latent codes</p>
+<a class="reference internal image-reference" href="_images/readme_autoencoders.png"><img alt="A VAE's decoded latent grid, VQ-VAE reconstructions of digits, and a masked autoencoder filling hidden patches" src="_images/readme_autoencoders.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/autoencoders.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/autoencoders_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/autoencoders/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/adversarial.html#module-generativeaikit.adversarial" title="generativeaikit.adversarial"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.adversarial</span></code></a> – GANs on toy distributions, mode collapse, Wasserstein critics and conditional generators</p>
+<a class="reference internal image-reference" href="_images/readme_adversarial.png"><img alt="A GAN covering eight Gaussian modes, a collapsed GAN stuck between modes, and StyleGAN samples with minibatch standard deviation" src="_images/readme_adversarial.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/adversarial.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/adversarial_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/adversarial/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/flows.html#module-generativeaikit.flows" title="generativeaikit.flows"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.flows</span></code></a> – coupling and autoregressive flows, exact likelihoods, continuous flows and flow matching</p>
+<a class="reference internal image-reference" href="_images/readme_flows.png"><img alt="A RealNVP density on two moons, a flow-matching vector field, and straighter paths after rectifying a flow" src="_images/readme_flows.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/flows.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/flows_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/flows/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/diffusion.html#module-generativeaikit.diffusion" title="generativeaikit.diffusion"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.diffusion</span></code></a> – score matching, DDPM, DDIM and SDE samplers, guidance, latent diffusion and diffusion language models</p>
+<a class="reference internal image-reference" href="_images/readme_diffusion.png"><img alt="DDPM samples on a ring of Gaussians, probability-flow ODE paths, and images generated with classifier-free guidance" src="_images/readme_diffusion.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/diffusion.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/diffusion_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/diffusion/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/multimodal.html#module-generativeaikit.multimodal" title="generativeaikit.multimodal"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.multimodal</span></code></a> – contrastive image-text pairs, captioning, vision transformers and text-to-image generation on synthetic shapes</p>
+<a class="reference internal image-reference" href="_images/readme_multimodal.png"><img alt="CLIP's image-caption similarity matrix, ViT accuracy with and without positions, and WaveNet-generated tones" src="_images/readme_multimodal.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/multimodal.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/multimodal_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/multimodal/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/pretraining.html#module-generativeaikit.pretraining" title="generativeaikit.pretraining"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.pretraining</span></code></a> – next-token and masked objectives, learning-rate schedules, μP and data mixtures</p>
+<a class="reference internal image-reference" href="_images/readme_pretraining.png"><img alt="Masked against left-to-right objectives, warmup-stable-decay against cosine schedules, and a learning rate that transfers across widths under μP" src="_images/readme_pretraining.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/pretraining.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/pretraining_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/pretraining/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/scaling.html#module-generativeaikit.scaling" title="generativeaikit.scaling"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.scaling</span></code></a> – power laws in parameters, data and compute, compute-optimal allocation and double descent</p>
+<a class="reference internal image-reference" href="_images/readme_scaling.png"><img alt="Kaplan's loss surface in parameters and data, Chinchilla isoFLOP slices, and double descent in random features" src="_images/readme_scaling.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/scaling.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/scaling_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/scaling/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/alignment.html#module-generativeaikit.alignment" title="generativeaikit.alignment"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.alignment</span></code></a> – reward models from preferences, RLHF, DPO and reinforcement learning from verifiable rewards</p>
+<a class="reference internal image-reference" href="_images/readme_alignment.png"><img alt="Bradley-Terry strengths recovered from duels, and proxy against gold reward under best-of-n and PPO showing reward overoptimization" src="_images/readme_alignment.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/alignment.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/alignment_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/alignment/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/decoding.html#module-generativeaikit.decoding" title="generativeaikit.decoding"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.decoding</span></code></a> – greedy and beam search, temperature, top-k and nucleus sampling, speculative decoding and watermarks</p>
+<a class="reference internal image-reference" href="_images/readme_decoding.png"><img alt="Top-k against nucleus truncation, wider beams finding better sequences, and the detection z-scores of a green-list watermark" src="_images/readme_decoding.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/decoding.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/decoding_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/decoding/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/efficiency.html#module-generativeaikit.efficiency" title="generativeaikit.efficiency"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.efficiency</span></code></a> – pruning, quantization to ternary weights, distillation, mixtures of experts, LoRA and FlashAttention</p>
+<a class="reference internal image-reference" href="_images/readme_efficiency.png"><img alt="Training a ternary BitNet, the memory traffic saved by FlashAttention, and LoRA fine-tuning at several ranks" src="_images/readme_efficiency.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/efficiency.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/efficiency_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/efficiency/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/reasoning.html#module-generativeaikit.reasoning" title="generativeaikit.reasoning"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.reasoning</span></code></a> – scratchpads and chain of thought, self-consistency, tree search and verifiers, on synthetic arithmetic</p>
+<a class="reference internal image-reference" href="_images/readme_reasoning.png"><img alt="Chain-of-thought prompting on two-digit addition, self-consistency over sampled paths, and UCT finding winning moves" src="_images/readme_reasoning.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/reasoning.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/reasoning_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/reasoning/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/tools.html#module-generativeaikit.tools" title="generativeaikit.tools"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.tools</span></code></a> – sparse and dense retrieval, nearest-neighbour search, retrieval-augmented generation and simulated agents</p>
+<a class="reference internal image-reference" href="_images/readme_tools.png"><img alt="BM25 against TF-IDF retrieval, HNSW against LSH recall, and accuracy lost in the middle of a long context" src="_images/readme_tools.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/tools.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/tools_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/tools/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/interpretability.html#module-generativeaikit.interpretability" title="generativeaikit.interpretability"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.interpretability</span></code></a> – attribution, probes, induction heads, activation patching, superposition and sparse autoencoders</p>
+<a class="reference internal image-reference" href="_images/readme_interpretability.png"><img alt="An induction head's attention pattern, five features stored in two dimensions by superposition, and grokking on modular addition" src="_images/readme_interpretability.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/interpretability.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/interpretability_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/interpretability/index.html"><span class="doc">Examples</span></a></p>
+</li>
+<li><p><a class="reference internal" href="api/evaluation.html#module-generativeaikit.evaluation" title="generativeaikit.evaluation"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.evaluation</span></code></a> – perplexity and calibration, text metrics, generative-model metrics and ratings from comparisons</p>
+<a class="reference internal image-reference" href="_images/readme_evaluation.png"><img alt="A reliability diagram before temperature scaling, Elo ratings over many games, and precision-recall curves for distributions" src="_images/readme_evaluation.png" style="width: 100%;" />
+</a>
+<p><a class="reference internal" href="_generated/subpackages/evaluation.html"><span class="doc">Overview</span></a> · <a class="reference internal" href="history/evaluation_breakthroughs.html"><span class="doc">History</span></a> · <a class="reference internal" href="api/gallery/evaluation/index.html"><span class="doc">Examples</span></a></p>
+</li>
+</ul>
 <p class="rubric">Related toolkits</p>
 <p>Sibling Python toolkits for learning and teaching, built the same way:</p>
 <ul class="simple">
@@ -618,11 +902,11 @@ Going on to PyTorch or JAX? <a class="reference internal" href="frameworks/index
                   
 <div class="prev-next-area">
     <a class="right-next"
-       href="subpackages/index.html"
+       href="getting_started/index.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Subpackages</p>
+        <p class="prev-next-title">Get started</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -645,9 +929,10 @@ Going on to PyTorch or JAX? <a class="reference internal" href="frameworks/index
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install">Install</a><ul class="pst-show_toc_level nav section-nav flex-column">
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#train-a-first-gpt">Train a first GPT</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-start">Where to start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#history-of-language-models-and-generative-ai">History of language models and generative AI</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subpackages">Subpackages</a></li>
 </ul>
   </nav></div>
 
@@ -672,9 +957,9 @@ Going on to PyTorch or JAX? <a class="reference internal" href="frameworks/index
     </div>
   </div>
   
-  
-  <script defer src="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -707,7 +992,7 @@ Going on to PyTorch or JAX? <a class="reference internal" href="frameworks/index
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

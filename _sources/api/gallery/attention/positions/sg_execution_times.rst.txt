@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**02:11.890** total execution time for 5 files **from api/gallery/attention/positions**:
+**00:55.542** total execution time for 5 files **from api/gallery/attention/positions**:
 
 .. container::
 
@@ -32,18 +32,18 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_api_gallery_attention_positions_plot_09_position_interpolation.py` (``plot_09_position_interpolation.py``)
-     - 00:30.085
-     - 0.0
    * - :ref:`sphx_glr_api_gallery_attention_positions_plot_08_alibi.py` (``plot_08_alibi.py``)
-     - 00:29.941
+     - 00:13.559
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_attention_positions_plot_09_position_interpolation.py` (``plot_09_position_interpolation.py``)
+     - 00:12.886
      - 0.0
    * - :ref:`sphx_glr_api_gallery_attention_positions_plot_07_rotary_embeddings.py` (``plot_07_rotary_embeddings.py``)
-     - 00:25.534
+     - 00:10.557
      - 0.0
    * - :ref:`sphx_glr_api_gallery_attention_positions_plot_06_relative_positions.py` (``plot_06_relative_positions.py``)
-     - 00:24.009
+     - 00:10.039
      - 0.0
    * - :ref:`sphx_glr_api_gallery_attention_positions_plot_05_sinusoidal_positions.py` (``plot_05_sinusoidal_positions.py``)
-     - 00:22.322
+     - 00:08.502
      - 0.0

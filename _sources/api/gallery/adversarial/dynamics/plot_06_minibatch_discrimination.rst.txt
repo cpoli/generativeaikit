@@ -100,8 +100,8 @@ discriminator ten times slower than the generator (learning rates 2e-4 and
  .. code-block:: none
 
                        plain: 0 modes, 0% on a mode, 0.8 s
-            feature matching: 0 modes, 2% on a mode, 1.1 s
-    minibatch discrimination: 7 modes, 26% on a mode, 6.1 s
+            feature matching: 0 modes, 2% on a mode, 0.8 s
+    minibatch discrimination: 7 modes, 26% on a mode, 2.4 s
 
 
 
@@ -169,7 +169,7 @@ A worked solution is in :doc:`/exercises/adversarial`.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.479 seconds)
+   **Total running time of the script:** (0 minutes 4.100 seconds)
 
 
 .. _sphx_glr_download_api_gallery_adversarial_dynamics_plot_06_minibatch_discrimination.py:

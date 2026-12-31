@@ -1,0 +1,201 @@
+Generative models
+=================
+
+Autoencoders, GANs, normalizing flows, diffusion, and models that join images, sound and text.
+
+generativeaikit.autoencoders
+----------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 40 26
+
+   * - To
+     - Use
+     - Example
+   * - Compress data with an autoencoder
+     - :class:`~generativeaikit.autoencoders.Autoencoder`, :func:`~generativeaikit.autoencoders.train_autoencoder`
+     - :doc:`/api/gallery/autoencoders/deterministic/plot_03_linear_autoencoder_pca`
+   * - Train a variational autoencoder
+     - :class:`~generativeaikit.autoencoders.VAE`, :func:`~generativeaikit.autoencoders.train_vae`
+     - :doc:`/api/gallery/autoencoders/variational/plot_09_variational_autoencoder`
+   * - Bound the likelihood
+     - :func:`~generativeaikit.autoencoders.elbo`, :func:`~generativeaikit.autoencoders.iwae_bound`
+     - :doc:`/api/gallery/autoencoders/variational/plot_10_importance_weighted_autoencoder`
+   * - Learn discrete codes
+     - :class:`~generativeaikit.autoencoders.VQVAE`, :func:`~generativeaikit.autoencoders.train_vqvae`
+     - :doc:`/api/gallery/autoencoders/discrete/plot_13_vq_vae`
+   * - Check how many codes are used
+     - :func:`~generativeaikit.autoencoders.codebook_perplexity`
+     - :doc:`/api/gallery/autoencoders/discrete/plot_13_vq_vae`
+   * - Learn by filling in masked patches
+     - :class:`~generativeaikit.autoencoders.MAE`, :func:`~generativeaikit.autoencoders.train_mae`
+     - :doc:`/api/gallery/autoencoders/masked/plot_15_masked_autoencoder`
+   * - Train a restricted Boltzmann machine
+     - :func:`~generativeaikit.autoencoders.init_rbm`, :func:`~generativeaikit.autoencoders.train_rbm`
+     - :doc:`/api/gallery/autoencoders/energy/plot_06_contrastive_divergence`
+   * - Explore a latent space
+     - :func:`~generativeaikit.autoencoders.latent_traversal`
+     - :doc:`/api/gallery/autoencoders/variational/plot_12_beta_vae`
+   * - Score disentanglement
+     - :func:`~generativeaikit.autoencoders.disentanglement_score`
+     - :doc:`/api/gallery/autoencoders/variational/plot_12_beta_vae`
+
+Everything else: :doc:`API reference </api/autoencoders>` · :doc:`examples </api/gallery/autoencoders/index>` · :doc:`exercises </exercises/autoencoders>`.
+
+generativeaikit.adversarial
+---------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 40 26
+
+   * - To
+     - Use
+     - Example
+   * - Train a GAN
+     - :func:`~generativeaikit.adversarial.train_gan`, :func:`~generativeaikit.adversarial.mlp_generator`, :class:`~generativeaikit.adversarial.Critic`
+     - :doc:`/api/gallery/adversarial/foundations/plot_02_gan`
+   * - Count the modes a GAN covers
+     - :func:`~generativeaikit.adversarial.mode_coverage`
+     - :doc:`/api/gallery/adversarial/dynamics/plot_07_unrolled_gan`
+   * - Compute the optimal discriminator
+     - :func:`~generativeaikit.adversarial.optimal_discriminator`, :func:`~generativeaikit.adversarial.jensen_shannon`
+     - :doc:`/api/gallery/adversarial/foundations/plot_02_gan`
+   * - Train with the Wasserstein distance
+     - :func:`~generativeaikit.adversarial.gradient_penalty`, :func:`~generativeaikit.adversarial.estimate_wasserstein`
+     - :doc:`/api/gallery/adversarial/dynamics/plot_09_wgan_gp`
+   * - Study why GAN training oscillates
+     - :func:`~generativeaikit.adversarial.dirac_gan`, :func:`~generativeaikit.adversarial.dirac_jacobian`
+     - :doc:`/api/gallery/adversarial/dynamics/plot_15_r1_dirac_gan`
+   * - Translate between images
+     - :func:`~generativeaikit.adversarial.train_pix2pix`, :func:`~generativeaikit.adversarial.train_cyclegan`
+     - :doc:`/api/gallery/adversarial/images/plot_11_pix2pix`
+   * - Grow the resolution during training
+     - :func:`~generativeaikit.adversarial.train_progressive`
+     - :doc:`/api/gallery/adversarial/images/plot_13_progressive_growing`
+   * - Control styles
+     - :class:`~generativeaikit.adversarial.StyleGenerator`, :func:`~generativeaikit.adversarial.style_mix`, :func:`~generativeaikit.adversarial.truncate_w`
+     - :doc:`/api/gallery/adversarial/images/plot_16_stylegan`
+   * - Generate from a learned codebook
+     - :func:`~generativeaikit.adversarial.train_vqgan`
+     - :doc:`/api/gallery/adversarial/images/plot_18_vqgan`
+
+Everything else: :doc:`API reference </api/adversarial>` · :doc:`examples </api/gallery/adversarial/index>` · :doc:`exercises </exercises/adversarial>`.
+
+generativeaikit.flows
+---------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 40 26
+
+   * - To
+     - Use
+     - Example
+   * - Fit a flow by maximum likelihood
+     - :func:`~generativeaikit.flows.fit_flow`, :func:`~generativeaikit.flows.coupling_stack`
+     - :doc:`/api/gallery/flows/foundations/plot_05_realnvp`
+   * - Evaluate a density or draw samples
+     - :func:`~generativeaikit.flows.log_prob`, :func:`~generativeaikit.flows.sample`
+     - :doc:`/api/gallery/flows/foundations/plot_05_realnvp`
+   * - Build an autoregressive flow
+     - :class:`~generativeaikit.flows.MAF`, :class:`~generativeaikit.flows.IAF`, :class:`~generativeaikit.flows.MADE`
+     - :doc:`/api/gallery/flows/autoregressive/plot_07_maf`
+   * - Use a continuous-time flow
+     - :class:`~generativeaikit.flows.CNF`, :func:`~generativeaikit.flows.integrate`
+     - :doc:`/api/gallery/flows/continuous/plot_09_neural_ode`
+   * - Train by flow matching
+     - :func:`~generativeaikit.flows.fit_matching`, :func:`~generativeaikit.flows.matching_targets`
+     - :doc:`/api/gallery/flows/matching/plot_14_flow_matching`
+   * - Straighten the paths
+     - :func:`~generativeaikit.flows.reflow_pairs`, :func:`~generativeaikit.flows.steps_report`
+     - :doc:`/api/gallery/flows/matching/plot_15_rectified_flow`
+   * - Sample a physical energy
+     - :func:`~generativeaikit.flows.fit_boltzmann`, :func:`~generativeaikit.flows.reweight`
+     - :doc:`/api/gallery/flows/variational/plot_13_boltzmann_generators`
+   * - Check a log-determinant by brute force
+     - :func:`~generativeaikit.flows.brute_force_log_det`
+     - :doc:`/api/gallery/flows/continuous/plot_11_iresnet`
+
+Everything else: :doc:`API reference </api/flows>` · :doc:`examples </api/gallery/flows/index>` · :doc:`exercises </exercises/flows>`.
+
+generativeaikit.diffusion
+-------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 40 26
+
+   * - To
+     - Use
+     - Example
+   * - Choose a noise schedule
+     - :func:`~generativeaikit.diffusion.linear_schedule`, :func:`~generativeaikit.diffusion.cosine_schedule`
+     - :doc:`/api/gallery/diffusion/sampling/plot_04_sohl_dickstein`
+   * - Train a denoiser
+     - :func:`~generativeaikit.diffusion.ddpm_loss`
+     - :doc:`/api/gallery/diffusion/sampling/plot_06_ddpm`
+   * - Sample step by step
+     - :func:`~generativeaikit.diffusion.ddpm_sample`
+     - :doc:`/api/gallery/diffusion/sampling/plot_06_ddpm`
+   * - Sample in fewer steps
+     - :func:`~generativeaikit.diffusion.ddim_sample`, :func:`~generativeaikit.diffusion.consistency_sample`
+     - :doc:`/api/gallery/diffusion/sampling/plot_07_ddim`
+   * - Learn the score
+     - :func:`~generativeaikit.diffusion.dsm_loss`, :func:`~generativeaikit.diffusion.annealed_langevin`
+     - :doc:`/api/gallery/diffusion/score/plot_05_ncsn`
+   * - Sample with the SDE or the ODE
+     - :func:`~generativeaikit.diffusion.reverse_sde_sample`, :func:`~generativeaikit.diffusion.probability_flow_sample`
+     - :doc:`/api/gallery/diffusion/sampling/plot_08_score_sde`
+   * - Steer samples towards a class
+     - :func:`~generativeaikit.diffusion.cfg_eps`, :func:`~generativeaikit.diffusion.classifier_guided_eps`
+     - :doc:`/api/gallery/diffusion/guidance/plot_13_cfg`
+   * - Get the exact score to compare with
+     - :func:`~generativeaikit.diffusion.mixture_score`
+     - :doc:`/api/gallery/diffusion/sampling/plot_08_score_sde`
+   * - Diffuse over tokens
+     - :func:`~generativeaikit.diffusion.d3pm_sample`, :func:`~generativeaikit.diffusion.llada_sample`
+     - :doc:`/api/gallery/diffusion/text/plot_11_d3pm`
+   * - Compare samples with data
+     - :func:`~generativeaikit.diffusion.mmd`
+     - :doc:`/api/gallery/diffusion/score/plot_01_anderson`
+
+Everything else: :doc:`API reference </api/diffusion>` · :doc:`examples </api/gallery/diffusion/index>` · :doc:`exercises </exercises/diffusion>`.
+
+generativeaikit.multimodal
+--------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 40 26
+
+   * - To
+     - Use
+     - Example
+   * - Match images and captions
+     - :class:`~generativeaikit.multimodal.DualEncoder`, :func:`~generativeaikit.multimodal.train_dual_encoder`, :func:`~generativeaikit.multimodal.retrieval_accuracy`
+     - :doc:`/api/gallery/multimodal/alignment/plot_10_clip`
+   * - Classify images with a Transformer
+     - :class:`~generativeaikit.multimodal.ViT`, :func:`~generativeaikit.multimodal.train_vit`
+     - :doc:`/api/gallery/multimodal/conditioning/plot_09_vit`
+   * - Caption an image
+     - :class:`~generativeaikit.multimodal.ShowAndTell`, :class:`~generativeaikit.multimodal.ShowAttendTell`, :func:`~generativeaikit.multimodal.train_captioner`
+     - :doc:`/api/gallery/multimodal/captioning/plot_03_show_and_tell`
+   * - Connect images to a language model
+     - :class:`~generativeaikit.multimodal.LLaVA`, :class:`~generativeaikit.multimodal.Flamingo`, :class:`~generativeaikit.multimodal.BLIP2`, :func:`~generativeaikit.multimodal.train_bridge`
+     - :doc:`/api/gallery/multimodal/bridges/plot_15_llava`
+   * - Answer questions about an image
+     - :class:`~generativeaikit.multimodal.FiLMNet`, :func:`~generativeaikit.multimodal.train_vqa`
+     - :doc:`/api/gallery/multimodal/conditioning/plot_08_film`
+   * - Generate images from text
+     - :class:`~generativeaikit.multimodal.TextGAN`, :func:`~generativeaikit.multimodal.train_text_gan`
+     - :doc:`/api/gallery/multimodal/generation/plot_07_gan_cls`
+   * - Model pixels or audio samples in order
+     - :class:`~generativeaikit.multimodal.PixelCNN`, :class:`~generativeaikit.multimodal.WaveNet`
+     - :doc:`/api/gallery/multimodal/generation/plot_06_pixelcnn`
+   * - Encode audio as tokens
+     - :func:`~generativeaikit.multimodal.fit_rvq`, :func:`~generativeaikit.multimodal.rvq_encode`, :func:`~generativeaikit.multimodal.mu_law_encode`
+     - :doc:`/api/gallery/multimodal/audio/plot_12_soundstream`
+
+Everything else: :doc:`API reference </api/multimodal>` · :doc:`examples </api/gallery/multimodal/index>` · :doc:`exercises </exercises/multimodal>`.

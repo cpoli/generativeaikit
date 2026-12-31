@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:43.743** total execution time for 5 files **from api/gallery/alignment/rlhf**:
+**00:27.420** total execution time for 5 files **from api/gallery/alignment/rlhf**:
 
 .. container::
 
@@ -33,17 +33,17 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_api_gallery_alignment_rlhf_plot_05_kl_control.py` (``plot_05_kl_control.py``)
-     - 00:14.973
-     - 0.0
-   * - :ref:`sphx_glr_api_gallery_alignment_rlhf_plot_04_ppo.py` (``plot_04_ppo.py``)
-     - 00:08.809
-     - 0.0
-   * - :ref:`sphx_glr_api_gallery_alignment_rlhf_plot_07_instructgpt.py` (``plot_07_instructgpt.py``)
-     - 00:08.798
+     - 00:08.906
      - 0.0
    * - :ref:`sphx_glr_api_gallery_alignment_rlhf_plot_09_overoptimization.py` (``plot_09_overoptimization.py``)
-     - 00:07.455
+     - 00:06.387
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_rlhf_plot_07_instructgpt.py` (``plot_07_instructgpt.py``)
+     - 00:05.375
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_alignment_rlhf_plot_04_ppo.py` (``plot_04_ppo.py``)
+     - 00:03.961
      - 0.0
    * - :ref:`sphx_glr_api_gallery_alignment_rlhf_plot_02_reinforce.py` (``plot_02_reinforce.py``)
-     - 00:03.707
+     - 00:02.791
      - 0.0
