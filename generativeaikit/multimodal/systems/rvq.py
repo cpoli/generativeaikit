@@ -13,7 +13,19 @@ __all__ = ["fit_rvq", "frames", "rvq_decode", "rvq_encode", "snr_db"]
 
 
 def frames(waves: FloatArray, size: int) -> FloatArray:
-    """Cut ``(k, samples)`` waves into ``(k * (samples // size), size)`` frames.
+    """Cut waves into consecutive frames, dropping the samples left over at the end.
+
+    Parameters
+    ----------
+    waves : numpy.ndarray
+        ``(k, samples)`` waves.
+    size : int
+        Samples per frame.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(k * (samples // size), size)`` frames, wave after wave.
 
     Examples
     --------
@@ -35,11 +47,29 @@ def _nearest(x: FloatArray, codebook: FloatArray) -> IntArray:
 def fit_rvq(
     x: FloatArray, stages: int, k: int, steps: int = 20, seed: int = 0
 ) -> ResidualCodebooks:
-    """Fit ``stages`` codebooks of ``k`` codes, each by k-means on the previous residual.
+    """Fit residual codebooks, each by k-means on what the previous ones left over.
 
-    Stage ``s`` quantizes :math:`r_s = x - \\sum_{j<s} q_j`, so the error can only shrink
-    as stages are added, and decoding with the first few stages gives a coarser signal at
-    a lower bitrate (SoundStream's quantizer dropout trains for exactly that).
+    Stage ``s`` quantizes :math:`r_s = x - \\sum_{j<s} q_j`, so on ``x`` itself the error
+    can only shrink as stages are added. Decoding with the first few stages gives a coarser
+    signal at a lower bitrate (SoundStream's quantizer dropout trains for exactly that).
+
+    Parameters
+    ----------
+    x : numpy.ndarray
+        ``(n, d)`` frames to fit.
+    stages : int
+        Number of codebooks ``S``.
+    k : int
+        Codes per codebook, at most ``n``.
+    steps : int, default 20
+        Lloyd iterations per codebook.
+    seed : int, default 0
+        Seed of the first k-means start; stage ``s`` uses ``seed + s``.
+
+    Returns
+    -------
+    ResidualCodebooks
+        The fitted codebooks.
 
     Examples
     --------
@@ -59,7 +89,20 @@ def fit_rvq(
 
 
 def rvq_encode(rvq: ResidualCodebooks, x: FloatArray) -> IntArray:
-    """``(n, S)`` codes, chosen greedily stage by stage."""
+    """Encode frames greedily, stage by stage.
+
+    Parameters
+    ----------
+    rvq : ResidualCodebooks
+        The codebooks.
+    x : numpy.ndarray
+        ``(n, d)`` frames.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, S)`` codes, one column per stage.
+    """
     r = np.array(x, dtype=np.float64)
     codes = np.empty((len(r), rvq.stages), dtype=np.int64)
     for s, book in enumerate(rvq.codebooks):
@@ -69,7 +112,26 @@ def rvq_encode(rvq: ResidualCodebooks, x: FloatArray) -> IntArray:
 
 
 def rvq_decode(rvq: ResidualCodebooks, codes: IntArray, stages: int | None = None) -> FloatArray:
-    """Sum of the codewords of the first ``stages`` stages (all by default).
+    """Rebuild frames as the sum of their codewords.
+
+    Parameters
+    ----------
+    rvq : ResidualCodebooks
+        The codebooks.
+    codes : numpy.ndarray
+        ``(n, S)`` codes from :func:`rvq_encode`.
+    stages : int, optional
+        Number of leading stages to add up; all by default, and 0 gives zeros.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, d)`` frames.
+
+    Raises
+    ------
+    ValueError
+        ``stages`` exceeds the number of codebooks.
 
     Examples
     --------
@@ -91,6 +153,18 @@ def rvq_decode(rvq: ResidualCodebooks, codes: IntArray, stages: int | None = Non
 
 def snr_db(x: FloatArray, y: FloatArray) -> float:
     """Signal-to-noise ratio :math:`10 \\log_{10} (\\sum x^2 / \\sum (x - y)^2)` in dB.
+
+    Parameters
+    ----------
+    x : numpy.ndarray
+        The clean signal.
+    y : numpy.ndarray
+        Its reconstruction, in the same shape.
+
+    Returns
+    -------
+    float
+        The ratio in dB; infinite when the two are equal.
 
     Examples
     --------

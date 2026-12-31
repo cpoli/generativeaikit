@@ -5,8 +5,9 @@ Exercises: generativeaikit.multimodal
 
 Each problem comes from the exercise at the end of a gallery example. Try it in the
 example's notebook first, then open the solution. Every solution is run by the
-documentation build, so its code is known to work. The problems follow the order of
-:doc:`the history page </history/multimodal_breakthroughs>`; each takes a few seconds.
+documentation build, so its code is known to work. Problems 1 to 6 and 7 to 13 each follow
+the order of :doc:`the history page </history/multimodal_breakthroughs>`; each takes a few
+seconds.
 
 .. testsetup:: *
 
@@ -181,3 +182,208 @@ From :doc:`/api/gallery/multimodal/generation/plot_17_chameleon`. Train on
    :math:`p(\text{later} \mid \text{earlier})` and nothing else; early fusion pays off
    only when the training data contains both directions, which is why Chameleon trains
    on interleaved documents.
+
+7. Canonical correlation: a ridge against overfitting
+-----------------------------------------------------
+
+From :doc:`/api/gallery/multimodal/alignment/plot_18_cca`. With 100 pairs, how does ``reg``
+change the training and held-out correlations?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> data, test = mm.image_text(100, seed=0), mm.image_text(500, seed=1)
+      >>> x, y = data.pixels, mm.caption_counts(data)
+      >>> tx, ty = test.pixels, mm.caption_counts(test)
+      >>> train, held_out = {}, {}
+      >>> for reg in (0.0, 0.01, 1.0):
+      ...     r = mm.cca(x, y, 3, reg=reg)
+      ...     a, b = r.project_x(tx), r.project_y(ty)
+      ...     train[reg] = r.correlations.mean()
+      ...     held_out[reg] = np.mean([np.corrcoef(a[:, j], b[:, j])[0, 1] for j in range(3)])
+      >>> bool(train[0.0] > 0.99 and held_out[0.0] < 0.7)  # perfect in training only
+      True
+      >>> bool(train[0.01] > 0.9 and held_out[0.01] > 0.8)
+      True
+      >>> bool(train[1.0] < 0.5 and held_out[1.0] > 0.75)
+      True
+
+   There are 192 pixels and 100 pairs, so without a ridge some combination of pixels fits
+   any target exactly: the training correlations are 1 and mean nothing. ``reg`` adds a
+   constant to every variance, which makes directions of tiny variance expensive. At 0.01
+   the held-out correlations are close to 0.9. At 1.0 they are nearly as good, but the
+   *reported* correlations drop to about 0.4, because the ridge inflates the variances they
+   are divided by. Choose ``reg`` on held-out pairs, not on the reported value.
+
+8. CTC: what the blank is for
+-----------------------------
+
+From :doc:`/api/gallery/multimodal/audio/plot_19_ctc`. The network trained on the true
+timing makes more errors than CTC. Which ones, and why?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> data, test = mm.tone_speech(600, seed=0), mm.tone_speech(200, seed=1)
+      >>> y = test.labels
+      >>> twice = ((y[:, 1:] == y[:, :-1]) & (y[:, 1:] > 0)).any(axis=1)
+      >>> def error(paths, rows):
+      ...     return mm.label_error_rate([p for p, r in zip(paths, rows) if r], y[rows])
+      >>> model = mm.CTCNet(seed=0)
+      >>> _ = mm.train_ctc(model, data, data.alignment, steps=300, seed=0)
+      >>> read = mm.transcribe(model, test.features)
+      >>> error(read, twice) > 0.15, error(read, ~twice) < 0.03
+      (True, True)
+      >>> perfect = [mm.collapse(path) for path in test.alignment]  # every frame right
+      >>> round(error(perfect, twice), 2), error(perfect, ~twice)
+      (0.22, 0.0)
+
+   Nearly all of them are repeated symbols. When a symbol is said twice without a pause, the
+   true timing reads "2 2 2 2 2 2" and collapses to a single 2, so even a network that gets
+   every frame right loses 22% of the symbols in those utterances. CTC is trained on the
+   transcript, and its only way to write "2 2" is to put a blank between them, so it learns to
+   detect the start of each tone rather than to label its whole length.
+
+9. Visual question answering: habits and evidence
+-------------------------------------------------
+
+From :doc:`/api/gallery/multimodal/conditioning/plot_20_vqa`. Remove the pixel noise. Does the
+model that sees the image still lean on habits?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> data, test = mm.image_text(6000, seed=0), mm.image_text(3000, seed=1)
+      >>> habits = mm.ask_open_questions(data, 8000, bias=0.8, seed=1)
+      >>> same = mm.ask_open_questions(test, 2000, bias=0.8, seed=5)
+      >>> new = mm.ask_open_questions(test, 2000, bias=0.8, shift=1, seed=5)
+      >>> drop = {}
+      >>> for noise in (0.0, 0.6):
+      ...     rng = np.random.default_rng(0)
+      ...     x = data.pixels + noise * rng.normal(size=data.pixels.shape)
+      ...     tx = test.pixels + noise * rng.normal(size=test.pixels.shape)
+      ...     model = mm.VQANet(seed=0)
+      ...     _ = mm.train_open_vqa(model, x, habits, steps=500, seed=0)
+      ...     drop[noise] = (mm.open_vqa_accuracy(model, tx, same)
+      ...                    - mm.open_vqa_accuracy(model, tx, new))
+      >>> drop[0.0] < 0.05, drop[0.6] > 0.1
+      (True, True)
+
+   Hardly: on clean images it is right about 99% of the time whichever habits hold. A habit
+   is a prior, and a model that weighs evidence properly uses its prior only where the
+   evidence is weak. With noise the prior is worth having, as long as the test set shares it.
+   So a language shortcut shows up most where the vision part is poor, and a test with the same
+   habits as the training set hides it.
+
+10. wav2vec 2.0: a fairer baseline
+----------------------------------
+
+From :doc:`/api/gallery/multimodal/audio/plot_21_wav2vec`. The untrained network sees the same
+frames. Is a wider window of raw spectrum a fairer baseline?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> from dataclasses import replace
+      >>> labelled = mm.tone_speech(300, noise=0.6, seed=20)
+      >>> test = mm.tone_speech(300, noise=0.6, seed=1)
+      >>> def widen(data, w):
+      ...     f, t = np.pad(data.features, ((0, 0), (w, w), (0, 0))), data.features.shape[1]
+      ...     stacked = [f[:, k : k + t] for k in range(2 * w + 1)]
+      ...     return replace(data, features=np.concatenate(stacked, axis=2))
+      >>> error = [mm.readout_error(None, widen(labelled, w), widen(test, w)) for w in (0, 1, 2)]
+      >>> error[0] > error[1] > error[2]
+      True
+      >>> error[0] > 0.25, error[2] < 0.15
+      (True, True)
+
+   Yes. With all 300 labelled utterances, a window of five frames cuts the error of the raw
+   spectrum from 0.29 to 0.12, which is *below* the 0.18 of the pre-trained network; with 10
+   utterances it reaches 0.21 against 0.23. Averaging neighbouring frames removes noise, and
+   that is most of what pre-training discovered here. The sounds are steady tones, for which
+   the spectrum is already the right representation. Real speech is not like that, which is
+   where the paper's gains come from. A baseline should be given the same context as the model.
+
+11. Perceiver: how many latents?
+--------------------------------
+
+From :doc:`/api/gallery/multimodal/conditioning/plot_22_perceiver`. How many latents does the
+task need? Try 1, 2 and 16.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> def pairs(n, seed):
+      ...     d = mm.image_text(n, seed=seed)
+      ...     tone = np.random.default_rng(seed + 100).integers(0, 4, n)
+      ...     waves = ds.tones(500.0 + 400.0 * tone, seconds=0.1, noise=0.3, seed=seed + 200).waves
+      ...     elements = [mm.image_elements(d.images), mm.audio_elements(waves)]
+      ...     return np.concatenate(elements, axis=1), 4 * d.shape + tone
+      >>> (x, y), (tx, ty) = pairs(3000, 0), pairs(600, 1)
+      >>> accuracy = []
+      >>> for n_latents in (1, 2, 16):
+      ...     model = mm.Perceiver(16, n_latents=n_latents, seed=0)
+      ...     _ = mm.train_perceiver(model, x, y, steps=300, seed=0)
+      ...     accuracy.append(mm.perceiver_accuracy(model, tx, ty))
+      >>> min(accuracy) > 0.7  # chance is 1/16
+      True
+      >>> max(accuracy) - min(accuracy) < 0.15
+      True
+
+   One is almost enough: about 0.82 with one latent and 0.85 with two or sixteen. The answer is
+   one of 16 classes, which fits easily in one vector of 32 numbers, and the latent reads the
+   input twice. The number of latents bounds how much of the
+   input can be kept, not how large the input may be. The paper uses 512 for ImageNet.
+
+12. Modality gap: two encoders, one modality
+--------------------------------------------
+
+From :doc:`/api/gallery/multimodal/alignment/plot_23_modality_gap`. Is the gap a property of the
+two modalities? Embed the same images with two untrained encoders.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> pixels = mm.image_text(400, seed=1).pixels
+      >>> def embed(seed):
+      ...     encoder = mm.DualEncoder(192, 32, seed=seed)
+      ...     return mm.normalize(encoder.embed_images(pixels)).data
+      >>> clouds = [embed(seed) for seed in range(4)]
+      >>> min(mm.modality_gap(clouds[0], c) for c in clouds[1:]) > 0.6
+      True
+      >>> u, v = np.random.default_rng(0).normal(size=(2, 400, 32))
+      >>> mm.modality_gap(u, v) < 0.1  # without a cone there is no gap
+      True
+
+   No. Two encoders of the *same* images, differing only in their random weights, are 0.69 to
+   0.83 apart, as far as images are from captions (0.79). Each untrained network sends all of its
+   inputs in roughly one direction, and two random directions in 32 dimensions are nearly
+   perpendicular. The gap comes from having two networks, not from having two modalities.
+
+13. Object hallucination: the model that always says yes
+--------------------------------------------------------
+
+From :doc:`/api/gallery/multimodal/bridges/plot_24_pope`. A model that answers "yes" to
+everything: what are its recall, accuracy and F1?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> scenes = mm.object_scenes(500, seed=0)
+      >>> _, _, answer = mm.pope_questions(scenes)
+      >>> s = mm.poll_scores(np.ones(len(answer), dtype=int), answer)
+      >>> s.recall, s.accuracy, round(s.f1, 3), s.hallucination_rate
+      (1.0, 0.5, 0.667, 1.0)
+
+   The poll is balanced, so accuracy is :math:`1/2` and precision is :math:`1/2`, and
+   :math:`F_1 = 2 \cdot \tfrac12 \cdot 1 / (\tfrac12 + 1) = 2/3`. An F1 of 0.67 looks like
+   partial skill and is none at all, which is why POPE also reports the share of "yes"
+   answers. The hallucination rate, the share of absent objects said to be there, shows the
+   problem directly.

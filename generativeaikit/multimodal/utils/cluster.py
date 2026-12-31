@@ -9,7 +9,30 @@ from generativeaikit.multimodal.core.base import FloatArray, IntArray
 
 
 def kmeans(x: FloatArray, k: int, steps: int = 20, seed: int = 0) -> tuple[FloatArray, IntArray]:
-    """``(k, d)`` centres and ``(n,)`` labels of ``(n, d)`` points.
+    """Cluster points with Lloyd's algorithm, started from k-means++ centres.
+
+    Parameters
+    ----------
+    x : numpy.ndarray
+        ``(n, d)`` points.
+    k : int
+        Number of clusters, at most ``n``.
+    steps : int, default 20
+        Lloyd iterations; there is no early stop.
+    seed : int, default 0
+        Seed of the starting centres.
+
+    Returns
+    -------
+    centres : numpy.ndarray
+        ``(k, d)`` cluster centres.
+    labels : numpy.ndarray
+        ``(n,)`` index of the centre nearest to each point.
+
+    Raises
+    ------
+    ValueError
+        ``k`` exceeds the number of points.
 
     Examples
     --------

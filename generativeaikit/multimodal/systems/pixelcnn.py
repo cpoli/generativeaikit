@@ -21,6 +21,17 @@ __all__ = [
 def binarize(data: ImageText) -> IntArray:
     """``(n, H, W)`` silhouettes: 1 where any colour channel is lit.
 
+    Parameters
+    ----------
+    data : ImageText
+        The images.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, H, W)`` array of 0 and 1, where 1 marks a pixel whose brightest channel is
+        above 0.5.
+
     Examples
     --------
     >>> from generativeaikit.multimodal import image_text
@@ -31,10 +42,24 @@ def binarize(data: ImageText) -> IntArray:
 
 
 def mask_offsets(kind: str, radius: int = 1) -> tuple[tuple[int, int], ...]:
-    """The ``(dy, dx)`` a masked ``(2r+1) x (2r+1)`` kernel may read.
+    """Offsets that a masked ``(2r+1) x (2r+1)`` kernel may read.
 
-    Type ``"A"`` (first layer) sees only pixels strictly before the centre in raster
-    order; type ``"B"`` also sees the centre, which by then holds only earlier pixels.
+    Parameters
+    ----------
+    kind : {'A', 'B'}
+        Mask type.
+    radius : int, default 1
+        Kernel radius ``r``.
+
+    Returns
+    -------
+    tuple of tuple of int
+        The ``(dy, dx)`` offsets from the centre, rows first.
+
+    Raises
+    ------
+    ValueError
+        Unknown ``kind``.
 
     Examples
     --------
@@ -86,14 +111,14 @@ class PixelCNN(nn.Module):
 
     Parameters
     ----------
-    channels
+    channels : int, default 16
         Hidden channels.
-    n_layers
+    n_layers : int, default 3
         Type-B layers after the first.
-    cond_dim
+    cond_dim : int, default 0
         Width of the conditioning vector; 0 for none.
-    seed
-        Initialization seed.
+    seed : int, default 0
+        Seed of the initial weights.
 
     References
     ----------
@@ -124,7 +149,25 @@ class PixelCNN(nn.Module):
         self.head = nn.Linear(channels, 2, rng=rng)
 
     def forward(self, x: IntArray, h: FloatArray | None = None) -> nn.Tensor:
-        """``(B, H, W, 2)`` logits of each pixel given the earlier ones."""
+        """Logits of each pixel given the earlier ones.
+
+        Parameters
+        ----------
+        x : numpy.ndarray
+            ``(B, H, W)`` binary images.
+        h : numpy.ndarray, optional
+            ``(B, cond_dim)`` conditioning vectors; needed when ``cond_dim`` is not 0.
+
+        Returns
+        -------
+        Tensor
+            ``(B, H, W, 2)`` logits of the values 0 and 1.
+
+        Raises
+        ------
+        ValueError
+            The model is conditioned and ``h`` is missing.
+        """
         if self.cond_dim and h is None:
             raise ValueError("this PixelCNN is conditioned: pass h")
         B = np.asarray(x).shape[0]
@@ -142,16 +185,59 @@ class PixelCNN(nn.Module):
         return out
 
     def loss(self, x: IntArray, h: FloatArray | None = None) -> nn.Tensor:
-        """Mean negative log-likelihood per pixel, in nats."""
+        """Mean negative log-likelihood per pixel, in nats.
+
+        Parameters
+        ----------
+        x : numpy.ndarray
+            ``(B, H, W)`` binary images.
+        h : numpy.ndarray, optional
+            ``(B, cond_dim)`` conditioning vectors.
+
+        Returns
+        -------
+        Tensor
+            The scalar loss.
+        """
         return nn.cross_entropy(self(x, h), np.asarray(x, dtype=np.int64))
 
     def bits_per_pixel(self, x: IntArray, h: FloatArray | None = None) -> float:
-        """Negative log-likelihood per pixel in bits."""
+        """Mean negative log-likelihood per pixel, in bits.
+
+        Parameters
+        ----------
+        x : numpy.ndarray
+            ``(B, H, W)`` binary images.
+        h : numpy.ndarray, optional
+            ``(B, cond_dim)`` conditioning vectors.
+
+        Returns
+        -------
+        float
+            Bits per pixel; a fair coin per pixel costs 1.
+        """
         with nn.no_grad():
             return float(self.loss(x, h).item() / np.log(2))
 
     def sample(self, n: int, size: int = 8, h: FloatArray | None = None, seed: int = 0) -> IntArray:
-        """Draw ``n`` images pixel by pixel in raster order."""
+        """Draw images pixel by pixel, in raster order.
+
+        Parameters
+        ----------
+        n : int
+            Number of images.
+        size : int, default 8
+            Image side.
+        h : numpy.ndarray, optional
+            ``(n, cond_dim)`` conditioning vectors, one per image.
+        seed : int, default 0
+            Seed of the draws.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, size, size)`` binary images.
+        """
         _validation.integer(n, "n", 1)
         rng = np.random.default_rng(seed)
         x = np.zeros((n, size, size), dtype=np.int64)
@@ -169,6 +255,18 @@ def independent_bits(train: IntArray, test: IntArray) -> float:
 
     The baseline a PixelCNN must beat: it knows where pixels tend to be lit, but not that
     neighbouring pixels agree. Frequencies are Laplace-smoothed.
+
+    Parameters
+    ----------
+    train : numpy.ndarray
+        ``(n, H, W)`` binary images that give the frequencies.
+    test : numpy.ndarray
+        ``(m, H, W)`` binary images to score.
+
+    Returns
+    -------
+    float
+        Bits per pixel.
 
     Examples
     --------
@@ -191,7 +289,30 @@ def train_pixelcnn(
     lr: float = 1e-2,
     seed: int = 0,
 ) -> nn.TrainResult:
-    """Adam on random mini-batches of ``(n, H, W)`` binary images ``x``."""
+    """Train on random mini-batches of binary images with Adam.
+
+    Parameters
+    ----------
+    model : PixelCNN
+        The model to train, in place.
+    x : numpy.ndarray
+        ``(n, H, W)`` binary images.
+    h : numpy.ndarray, optional
+        ``(n, cond_dim)`` conditioning vectors, one per image.
+    steps : int, default 300
+        Adam steps.
+    batch : int, default 32
+        Images per step, drawn with replacement.
+    lr : float, default 0.01
+        Learning rate.
+    seed : int, default 0
+        Seed of the batches.
+
+    Returns
+    -------
+    TrainResult
+        The record of the run.
+    """
 
     def sample(r: np.random.Generator) -> IntArray:
         return r.integers(0, len(x), batch)

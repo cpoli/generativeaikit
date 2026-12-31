@@ -20,6 +20,20 @@ def gan_cls_loss(right: nn.Tensor, wrong: nn.Tensor, fake: nn.Tensor) -> nn.Tens
     caption and :math:`s_f` a generated image with its caption: the discriminator must
     judge the pairing, not only realism (Reed et al., 2016, Algorithm 1).
 
+    Parameters
+    ----------
+    right : Tensor
+        ``(B,)`` logits of real images with their own captions.
+    wrong : Tensor
+        ``(B,)`` logits of real images with other captions.
+    fake : Tensor
+        ``(B,)`` logits of generated images with the captions they were made from.
+
+    Returns
+    -------
+    Tensor
+        Scalar loss, averaged over the batch.
+
     Examples
     --------
     >>> import numpy as np
@@ -40,16 +54,16 @@ class TextGAN(nn.Module):
 
     Parameters
     ----------
-    image_size
-        Image side.
-    noise
-        Noise width.
-    hidden
+    image_size : int, default 8
+        Image side in pixels.
+    noise : int, default 8
+        Numbers in the noise vector.
+    hidden : int, default 64
         Hidden width of both networks.
-    text_dim
+    text_dim : int, default 16
         Width of the learned text embedding.
-    seed
-        Initialization seed.
+    seed : int, default 0
+        Seed of the initial weights.
 
     References
     ----------
@@ -84,11 +98,23 @@ class TextGAN(nn.Module):
         self.d2 = nn.Linear(hidden, 1, rng=rng)
 
     def generator_parameters(self) -> list[nn.Tensor]:
-        """Parameters of the generator half."""
+        """The parameters that the generator's optimizer updates.
+
+        Returns
+        -------
+        list of Tensor
+            Weights and biases of the generator and its text embedding.
+        """
         return [*self.g_text.parameters(), *self.g1.parameters(), *self.g2.parameters()]
 
     def discriminator_parameters(self) -> list[nn.Tensor]:
-        """Parameters of the discriminator half."""
+        """The parameters that the discriminator's optimizer updates.
+
+        Returns
+        -------
+        list of Tensor
+            Weights and biases of the discriminator and its text embedding.
+        """
         return [*self.d_text.parameters(), *self.d1.parameters(), *self.d2.parameters()]
 
     def _generate(self, tokens: IntArray, z: FloatArray) -> nn.Tensor:
@@ -97,13 +123,39 @@ class TextGAN(nn.Module):
         return nn.sigmoid(self.g2(h))
 
     def score(self, pixels: nn.Tensor, tokens: IntArray) -> nn.Tensor:
-        """``(B,)`` discriminator logits of (flattened image, caption) pairs."""
+        """Discriminator logits: high for a real image that matches its caption.
+
+        Parameters
+        ----------
+        pixels : Tensor
+            ``(B, H * W * 3)`` flattened images.
+        tokens : numpy.ndarray
+            ``(B, 10)`` caption ids.
+
+        Returns
+        -------
+        Tensor
+            ``(B,)`` logits.
+        """
         t = nn.relu(self.d_text(nn.Tensor(_bag(tokens))))
         h = nn.relu(self.d1(nn.concat([pixels, t], axis=1)))
         return nn.reshape(self.d2(h), (-1,))
 
     def generate(self, tokens: IntArray, seed: int = 0) -> FloatArray:
-        """``(n, H, W, 3)`` images for the captions ``tokens``."""
+        """Draw one image for each caption.
+
+        Parameters
+        ----------
+        tokens : numpy.ndarray
+            ``(n, 10)`` caption ids.
+        seed : int, default 0
+            Seed of the noise.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, H, W, 3)`` images in ``[0, 1]``.
+        """
         z = np.random.default_rng(seed).standard_normal((len(tokens), self.noise))
         with nn.no_grad():
             x = self._generate(tokens, z).data
@@ -124,10 +176,33 @@ def train_text_gan(
     matching_aware: bool = True,
     seed: int = 0,
 ) -> FloatArray:
-    """Alternate one discriminator and one generator Adam step; returns ``(steps, 2)`` losses.
+    """Train the two networks in turn, one Adam step each.
 
     With ``matching_aware=False`` the discriminator never sees mismatched pairs (the
     plain conditional GAN that Reed et al. compare against).
+
+    Parameters
+    ----------
+    model : TextGAN
+        The model to train, in place.
+    data : ImageText
+        The pairs to learn from. Every row is used; the ``train`` mask is ignored.
+    steps : int, default 500
+        Steps of each network.
+    batch : int, default 32
+        Pairs per step, drawn with replacement.
+    lr : float, default 0.002
+        Learning rate of both optimizers.
+    matching_aware : bool, default True
+        Show the discriminator real images with captions drawn at random from ``data``. A
+        few of these match by chance.
+    seed : int, default 0
+        Seed of the batches and the noise.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(steps, 2)`` discriminator and generator loss at each step.
     """
     _validation.integer(steps, "steps", 1)
     rng = np.random.default_rng(seed)
@@ -161,10 +236,25 @@ def train_text_gan(
 
 
 def image_attributes(images: FloatArray, reference: ImageText) -> tuple[IntArray, IntArray]:
-    """Read ``(colour, position)`` back off images, calibrated on real ``reference`` images.
+    """Read colour and position back off images, calibrated on real images.
 
     Colour is the nearest class mean of the lit pixels' mean RGB; position is the quadrant
-    of the lit pixels' centroid. Returns ``(-1, -1)`` for a blank image.
+    of the lit pixels' centroid.
+
+    Parameters
+    ----------
+    images : numpy.ndarray
+        ``(n, H, W, 3)`` images to read. Pixels whose brightest channel is above 0.5 count
+        as lit.
+    reference : ImageText
+        Real images that give the mean RGB of each colour. All six colours must occur in it.
+
+    Returns
+    -------
+    colour : numpy.ndarray
+        ``(n,)`` index into ``COLOURS``, -1 for a blank image.
+    position : numpy.ndarray
+        ``(n,)`` index into ``POSITIONS``, -1 for a blank image.
 
     Examples
     --------

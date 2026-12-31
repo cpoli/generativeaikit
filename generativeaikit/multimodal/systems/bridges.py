@@ -33,7 +33,19 @@ __all__ = [
 
 
 def keywords(tokens: IntArray, seed: int = 0) -> IntArray:
-    """``(n, 5)`` the size, colour, shape and two position words of each caption, shuffled.
+    """The size, colour, shape and two position words of each caption, in random order.
+
+    Parameters
+    ----------
+    tokens : numpy.ndarray
+        ``(n, 10)`` caption ids from :func:`~generativeaikit.multimodal.encode_captions`.
+    seed : int, default 0
+        Seed of the order, drawn separately for each row.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, 5)`` word ids.
 
     Examples
     --------
@@ -63,6 +75,28 @@ def caption_lm(
     with no position embeddings (see :func:`~generativeaikit.multimodal.utils.lm.lm_forward`), and
     one batch in four has no prefix. This stands in for the general skill a pretrained
     LM brings to a bridge, copying from its context; it never sees an image.
+
+    Batches hold 64 captions. The model has two attention heads and a context of 16 words.
+
+    Parameters
+    ----------
+    data : ImageText
+        The captions to learn; every row is used, held-out ones included.
+    d_model : int, default 32
+        Width of the residual stream.
+    n_layers : int, default 1
+        Number of transformer blocks.
+    steps : int, default 300
+        Adam steps.
+    lr : float, default 0.003
+        Learning rate.
+    seed : int, default 0
+        Seed of the initial weights and of the batches.
+
+    Returns
+    -------
+    TinyGPT
+        The trained model, over the 22-word caption vocabulary.
     """
     lm = nn.TinyGPT(len(CAPTION_WORDS), d_model, n_layers, 2, 16, seed=seed)
     ids = data.tokens
@@ -86,7 +120,20 @@ def caption_lm(
 
 
 def text_only_captions(lm: nn.TinyGPT, n: int) -> tuple[str, ...]:
-    """``n`` greedy captions of the language model with no image to look at."""
+    """Greedy captions of the language model with no image to look at.
+
+    Parameters
+    ----------
+    lm : TinyGPT
+        A caption model, such as one from :func:`caption_lm`.
+    n : int
+        Number of captions. They are all the same, because greedy decoding is deterministic.
+
+    Returns
+    -------
+    tuple of str
+        The ``n`` captions.
+    """
     ids = greedy(lm, np.full((n, 1), BOS), 9)
     return decode_captions(ids)
 
@@ -113,7 +160,20 @@ class CrossAttention(nn.Module):
         self.weights: FloatArray = np.zeros((0, 0, 0))
 
     def forward(self, x: nn.Tensor, memory: nn.Tensor) -> nn.Tensor:
-        """Attend from ``x`` to ``memory``; ``self.weights`` keeps the ``(B, T, S)`` map."""
+        """Attend from ``x`` to ``memory``; ``self.weights`` keeps the ``(B, T, S)`` map.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(B, T, d)`` vectors that ask.
+        memory : Tensor
+            ``(B, S, d_kv)`` vectors that are looked up.
+
+        Returns
+        -------
+        Tensor
+            ``(B, T, d)`` output, without a residual connection.
+        """
         q, k = self.q(x), self.k(memory)
         scores = (q @ k.transpose(0, 2, 1)) * (1.0 / np.sqrt(q.shape[-1]))
         self.weights = nn.softmax(scores, axis=-1).data
@@ -141,7 +201,20 @@ class GatedCrossAttention(nn.Module):
         self.alpha = nn.Tensor(np.zeros(1), requires_grad=True)
 
     def forward(self, x: nn.Tensor, memory: nn.Tensor) -> nn.Tensor:
-        """The gated residual update of ``x``."""
+        """The gated residual update of ``x``.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(B, T, d)`` residual stream of the language model.
+        memory : Tensor
+            ``(B, S, d_kv)`` image tokens.
+
+        Returns
+        -------
+        Tensor
+            ``(B, T, d)`` updated stream, equal to ``x`` while the gate is zero.
+        """
         update: nn.Tensor = self.attn(self.ln(x), memory)
         return x + nn.tanh(self.alpha) * update
 
@@ -151,6 +224,13 @@ class CaptionBridge(nn.Module):
 
     Subclasses define :meth:`prefix` (soft tokens before the words) or :meth:`hook`
     (a change to the residual stream before each LM block).
+
+    Parameters
+    ----------
+    vit : ViT
+        The vision encoder. It is frozen in place.
+    lm : TinyGPT
+        The caption model. It is frozen in place.
     """
 
     def __init__(self, vit: ViT, lm: nn.TinyGPT) -> None:
@@ -161,36 +241,120 @@ class CaptionBridge(nn.Module):
         self.d_lm = lm.config.d_model
 
     def features(self, images: FloatArray) -> nn.Tensor:
-        """``(B, 1 + P, d_vision)`` frozen ViT tokens, with no tape back into the ViT."""
+        """Image tokens of the frozen ViT, with no gradient back into it.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(B, H, W, 3)`` images in ``[0, 1]``.
+
+        Returns
+        -------
+        Tensor
+            ``(B, 1 + P, d_vision)``: the class token, then one token per patch.
+        """
         with nn.no_grad():
             return nn.Tensor(self.vit.tokens(images).data)
 
     def prefix(self, memory: nn.Tensor) -> nn.Tensor | None:
-        """Soft prefix tokens ``(B, P, d_lm)``; ``None`` for no prefix."""
+        """Soft tokens to place before the words; the base class has none.
+
+        Parameters
+        ----------
+        memory : Tensor
+            ``(B, 1 + P, d_vision)`` image tokens from :meth:`features`.
+
+        Returns
+        -------
+        Tensor or None
+            ``(B, Q, d_lm)`` prefix of ``Q`` tokens, or ``None`` for no prefix.
+        """
         return None
 
     def hook(self, memory: nn.Tensor, i: int, x: nn.Tensor) -> nn.Tensor:
-        """The residual stream entering LM block ``i``; unchanged by default."""
+        """The residual stream entering a block of the language model; unchanged in the base
+        class.
+
+        Parameters
+        ----------
+        memory : Tensor
+            ``(B, 1 + P, d_vision)`` image tokens from :meth:`features`.
+        i : int
+            Index of the block.
+        x : Tensor
+            ``(B, T, d_lm)`` stream about to enter it, prefix included.
+
+        Returns
+        -------
+        Tensor
+            The stream to use instead, of the same shape.
+        """
         return x
 
     def forward(self, images: FloatArray, ids: IntArray) -> nn.Tensor:
-        """``(B, T, vocab)`` next-word logits at the word positions of ``ids``."""
+        """Next-word logits for images and the words so far.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(B, H, W, 3)`` images in ``[0, 1]``.
+        ids : numpy.ndarray
+            ``(B, T)`` word ids, starting with ``<bos>``.
+
+        Returns
+        -------
+        Tensor
+            ``(B, T, vocab)`` logits at the word positions.
+        """
         memory = self.features(images)
         hook = lambda i, x: self.hook(memory, i, x)  # noqa: E731
         return lm_forward(self.lm, ids, self.prefix(memory), hook)
 
     def loss(self, images: FloatArray, tokens: IntArray) -> nn.Tensor:
-        """Teacher-forced caption cross-entropy."""
+        """Mean next-word cross-entropy, with the true previous words as input.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(B, H, W, 3)`` images in ``[0, 1]``.
+        tokens : numpy.ndarray
+            ``(B, 10)`` caption ids.
+
+        Returns
+        -------
+        Tensor
+            Scalar loss in nats per word.
+        """
         return nn.cross_entropy(self(images, tokens[:, :-1]), tokens[:, 1:])
 
     def caption(self, images: FloatArray) -> tuple[str, ...]:
-        """Greedy captions of ``images``."""
+        """Describe images, taking the most likely word at every step.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(B, H, W, 3)`` images in ``[0, 1]``.
+
+        Returns
+        -------
+        tuple of str
+            One caption per image.
+        """
         start = np.full((len(images), 1), BOS)
         return decode_captions(greedy(lambda ids: self(images, ids), start, 9))
 
 
 class LLaVA(CaptionBridge):
     """Every ViT token mapped by one linear layer into a word-embedding-sized prefix.
+
+    Parameters
+    ----------
+    vit : ViT
+        The vision encoder. It is frozen in place.
+    lm : TinyGPT
+        The caption model. It is frozen in place.
+    seed : int, default 0
+        Seed of the projection's initial weights.
 
     References
     ----------
@@ -212,7 +376,18 @@ class LLaVA(CaptionBridge):
         self.project = nn.Linear(self.d_vision, self.d_lm, rng=np.random.default_rng(seed))
 
     def prefix(self, memory: nn.Tensor) -> nn.Tensor:
-        """``(B, 1 + P, d_lm)`` projected ViT tokens."""
+        """Every image token, projected to the width of a word embedding.
+
+        Parameters
+        ----------
+        memory : Tensor
+            ``(B, 1 + P, d_vision)`` image tokens.
+
+        Returns
+        -------
+        Tensor
+            ``(B, 1 + P, d_lm)`` prefix.
+        """
         out: nn.Tensor = self.project(memory)
         return out
 
@@ -221,6 +396,19 @@ class BLIP2(CaptionBridge):
     """A Q-Former: learned queries cross-attend to the ViT and become a short prefix.
 
     Only ``n_queries`` tokens reach the LM, however many patches the image has.
+
+    Parameters
+    ----------
+    vit : ViT
+        The vision encoder. It is frozen in place.
+    lm : TinyGPT
+        The caption model. It is frozen in place.
+    n_queries : int, default 2
+        Number of learned queries, which is the length of the prefix.
+    d_query : int, default 16
+        Width of the queries.
+    seed : int, default 0
+        Seed of the initial weights.
 
     References
     ----------
@@ -250,7 +438,18 @@ class BLIP2(CaptionBridge):
         self.project = nn.Linear(d_query, self.d_lm, rng=rng)
 
     def prefix(self, memory: nn.Tensor) -> nn.Tensor:
-        """``(B, n_queries, d_lm)`` query outputs."""
+        """The learned queries after they have attended to the image.
+
+        Parameters
+        ----------
+        memory : Tensor
+            ``(B, 1 + P, d_vision)`` image tokens.
+
+        Returns
+        -------
+        Tensor
+            ``(B, n_queries, d_lm)`` prefix.
+        """
         q = nn.Tensor(np.ones((memory.shape[0], 1, 1))) * self.queries
         q = q + self.attn(q, memory)
         q = q + self.mlp(self.ln(q))
@@ -262,6 +461,15 @@ class Flamingo(CaptionBridge):
     """Tanh-gated cross-attention layers inserted before every frozen LM block.
 
     The gates start at zero, so before training the model is exactly the frozen LM.
+
+    Parameters
+    ----------
+    vit : ViT
+        The vision encoder. It is frozen in place.
+    lm : TinyGPT
+        The caption model. It is frozen in place.
+    seed : int, default 0
+        Seed of the initial cross-attention weights.
 
     References
     ----------
@@ -282,7 +490,22 @@ class Flamingo(CaptionBridge):
         self.gates = [GatedCrossAttention(self.d_lm, self.d_vision, rng) for _ in lm.blocks]
 
     def hook(self, memory: nn.Tensor, i: int, x: nn.Tensor) -> nn.Tensor:
-        """Apply gated cross-attention layer ``i``."""
+        """Apply the gated cross-attention layer that sits before block ``i``.
+
+        Parameters
+        ----------
+        memory : Tensor
+            ``(B, 1 + P, d_vision)`` image tokens.
+        i : int
+            Index of the block.
+        x : Tensor
+            ``(B, T, d_lm)`` stream about to enter it.
+
+        Returns
+        -------
+        Tensor
+            ``(B, T, d_lm)`` stream with what the layer read from the image added.
+        """
         out: nn.Tensor = self.gates[i](x, memory)
         return out
 
@@ -295,7 +518,29 @@ def train_bridge(
     lr: float = 3e-3,
     seed: int = 0,
 ) -> nn.TrainResult:
-    """Train only the bridge parameters on the caption loss of ``data``."""
+    """Train the bridge on the caption loss with Adam, leaving the ViT and the language model
+    as they are.
+
+    Parameters
+    ----------
+    bridge : CaptionBridge
+        The model to train, in place.
+    data : ImageText
+        The pairs to learn from. Every row is used; the ``train`` mask is ignored.
+    steps : int, default 300
+        Adam steps.
+    batch : int, default 32
+        Pairs per step, drawn with replacement.
+    lr : float, default 0.003
+        Learning rate.
+    seed : int, default 0
+        Seed of the batches.
+
+    Returns
+    -------
+    TrainResult
+        The record of the run.
+    """
 
     def loss_fn(m: nn.Module, b: IntArray) -> nn.Tensor:
         return bridge.loss(data.images[b], data.tokens[b])

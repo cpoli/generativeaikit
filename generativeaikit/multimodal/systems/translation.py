@@ -31,12 +31,31 @@ CONTENT_SLOTS: tuple[int, ...] = (2, 3, 4)
 
 
 def segment_blobs(images: FloatArray, k: int = 8, patch: int = 2, seed: int = 0) -> Blobs:
-    """Cluster the mean colour and fill of every non-empty ``patch`` x ``patch`` region.
+    """Cluster the non-empty square regions of images into discrete "blobs".
+
+    Each region is described by the mean colour of its lit pixels and the share of the region
+    that they fill.
+
+    Parameters
+    ----------
+    images : numpy.ndarray
+        ``(n, H, W, 3)`` images on a black background.
+    k : int, default 8
+        Number of blob types.
+    patch : int, default 2
+        Side of a region in pixels; it must divide the image side.
+    seed : int, default 0
+        Seed of the k-means start.
+
+    Returns
+    -------
+    Blobs
+        The blob of each region, and the cluster centres.
 
     Raises
     ------
     ValueError
-        Fewer non-empty patches than ``k``.
+        Fewer non-empty regions than ``k``, or ``patch`` does not divide the image side.
 
     Examples
     --------
@@ -60,7 +79,20 @@ def segment_blobs(images: FloatArray, k: int = 8, patch: int = 2, seed: int = 0)
 
 
 def word_counts(data: ImageText, slots: tuple[int, ...] = CONTENT_SLOTS) -> FloatArray:
-    """``(n, V)`` counts of the caption words at token positions ``slots``."""
+    """Count the caption words found at chosen token positions.
+
+    Parameters
+    ----------
+    data : ImageText
+        The captioned images.
+    slots : tuple of int, default CONTENT_SLOTS
+        Token positions to count; the default covers size, colour and shape.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, V)`` counts over the ``V = 22`` caption words.
+    """
     out = np.zeros((len(data.captions), len(CAPTION_WORDS)))
     for s in slots:
         np.add.at(out, (np.arange(len(out)), data.tokens[:, s]), 1.0)
@@ -77,10 +109,11 @@ def ibm_model1(bags: FloatArray, words: FloatArray, iterations: int = 20) -> Lex
     Parameters
     ----------
     bags : numpy.ndarray
-        ``(n, k + 1)`` blob indicators, as :attr:`~generativeaikit.multimodal.core.base.Blobs.bags`.
+        ``(n, k + 1)`` blob indicators, as
+        :attr:`~generativeaikit.multimodal.core.base.Blobs.bags`.
     words : numpy.ndarray
         ``(n, V)`` word counts.
-    iterations
+    iterations : int, default 20
         EM iterations.
 
     Returns
@@ -117,7 +150,22 @@ def ibm_model1(bags: FloatArray, words: FloatArray, iterations: int = 20) -> Lex
 
 
 def content_words(kind: str) -> IntArray:
-    """Word ids of one attribute: ``"size"``, ``"colour"`` or ``"shape"``.
+    """Word ids of one attribute.
+
+    Parameters
+    ----------
+    kind : {'size', 'colour', 'shape'}
+        The attribute.
+
+    Returns
+    -------
+    numpy.ndarray
+        Ids into ``CAPTION_WORDS``, in the order of the attribute's values.
+
+    Raises
+    ------
+    ValueError
+        Unknown ``kind``.
 
     Examples
     --------
@@ -131,6 +179,21 @@ def content_words(kind: str) -> IntArray:
 
 
 def annotate(lexicon: Lexicon, bags: FloatArray, kind: str) -> IntArray:
-    """For each image, the index (within ``kind``) of the most probable word of that kind."""
+    """Name one attribute of each image: the most probable word of that kind.
+
+    Parameters
+    ----------
+    lexicon : Lexicon
+        The translation table.
+    bags : numpy.ndarray
+        ``(n, k + 1)`` blob indicators of the images.
+    kind : {'size', 'colour', 'shape'}
+        The attribute to name.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` indices into ``content_words(kind)``.
+    """
     ids = content_words(kind)
     return np.asarray(np.argmax((bags @ lexicon.table)[:, ids], axis=1), dtype=np.int64)

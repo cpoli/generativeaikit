@@ -11,31 +11,70 @@ Multimodal models: breakthroughs
 
 A multimodal model has to put two kinds of signal in one place. This page follows the
 three ways that has been done. The first is *alignment*: map images and words into one
-space, whether by translating image regions into words with EM (Barnard, 2003), by
-regressing images onto word vectors (DeViSE) or by training two encoders against each
-other on a batch of pairs (CLIP, SigLIP). The second is *conditioning*: one modality
-steers a network for the other, as a caption decoder reads image features (Show and
-Tell, Show, Attend and Tell), a question rescales a CNN's feature maps (FiLM), or a
-caption conditions a generator (Reed's GAN-CLS, conditional PixelCNN). The third is
+space, whether by finding the directions in which they correlate most (Hotelling, 1936),
+by translating image regions into words with EM (Barnard, 2003), by regressing images onto
+word vectors (DeViSE) or by training two encoders against each other on a batch of pairs
+(CLIP, SigLIP). Speech and its transcript are aligned in time instead, by summing over
+every possible timing (CTC). The second is *conditioning*: one modality steers a network
+for the other, as a caption decoder reads image features (Show and Tell, Show, Attend and
+Tell), a question decides what to look for in an image (VQA, FiLM), or a caption
+conditions a generator (Reed's GAN-CLS, conditional PixelCNN). The third is
 *tokens*: once images and sounds are sequences of discrete codes (PixelCNN and WaveNet
 generate them one value at a time; VQ-VAE and SoundStream's residual quantizer make the
 codes), a single transformer can model text and image tokens together (DALL·E,
 Chameleon). Between them sit the bridges of 2022-2023 (Flamingo, BLIP-2, LLaVA), which
 leave a pretrained vision encoder and language model frozen and train only the
-connection, and the vision transformer that most of them use as the encoder.
+connection, and the vision transformer that most of them use as the encoder. Two more
+encoders change what goes in: wav2vec 2.0 learns speech from sound without transcripts, and
+the Perceiver reads pixels and sound with the same network. Three entries are about what
+goes wrong: models that answer from habit without looking (VQA), a shared space that is not
+quite shared (the modality gap), and objects that are named but not there (POPE).
 
-Every image is a synthetic 8x8 coloured shape from ``generativeaikit.datasets.shapes``, with
-a caption of the fixed grammar "a {size} {colour} {shape} in the {position}"; every
-sound is a synthetic tone from ``generativeaikit.datasets.tones``. Because the grammar is
+Almost every image is a synthetic 8x8 coloured shape from
+``generativeaikit.datasets.shapes``, with a caption of the fixed grammar "a {size} {colour}
+{shape} in the {position}"; only the POPE entry uses scenes of several small icons. Every
+sound is made of synthetic tones, including the "speech" of CTC and wav2vec 2.0, whose
+symbols are tones of different pitch. Because the grammar is
 fixed, a generated caption is scored attribute by attribute, a generated image is read
 back by its colour and position, and four (colour, shape) combinations are held out of
 training so that every alignment model is tested on pairs it has never seen. The
-models have at most about 30k parameters and train in seconds; what they reproduce is
+models have at most about 60k parameters and train in seconds; what they reproduce is
 the mechanism and the comparison each paper made, not its scale.
 
 .. contents:: Timeline
    :local:
    :depth: 1
+
+1936 -- Hotelling: canonical correlation analysis
+-------------------------------------------------
+
+Hotelling asked how two sets of measurements on the same items are related, his example
+being reading and arithmetic scores of schoolchildren. His answer is the pair of weighted
+sums, one per set, that correlate the most, then the best pair uncorrelated with the first,
+and so on:
+
+.. math::
+
+   \rho_1 = \max_{a, b} \frac{a^\top C_{xy} b}
+   {\sqrt{a^\top C_{xx} a}\; \sqrt{b^\top C_{yy} b}}.
+
+The solution is a singular value decomposition of
+:math:`C_{xx}^{-1/2} C_{xy} C_{yy}^{-1/2}`. With images on one side and captions on the
+other, the weighted sums are a shared space, found without any gradient descent. It was the
+standard way to match images and text until neural encoders replaced the weighted sums.
+
+*Implementation:* :func:`~generativeaikit.multimodal.systems.cca.cca` works on data and :func:`~generativeaikit.multimodal.systems.cca.cca_from_covariance` on
+covariances, which reproduces the two correlations of Hotelling's own example, 0.3945 and
+0.0688. On flattened images and word counts (:func:`~generativeaikit.multimodal.systems.cca.caption_counts`), 100 pairs give
+training correlations of 1 that do not hold on new pairs. With 4000 pairs they do, and
+:func:`~generativeaikit.multimodal.systems.cca.cca_retrieval` finds the right caption among 500 for 89% of images.
+
+*References:* H. Hotelling, "Relations between two sets of variates", *Biometrika*
+**28** (3-4), 321-377, 1936. D. R. Hardoon, S. Szedmak and J. Shawe-Taylor, "Canonical
+correlation analysis: an overview with application to learning methods", *Neural
+Computation* **16** (12), 2639-2664, 2004.
+
+.. minigallery:: ../../examples/multimodal/alignment/plot_18_cca.py
 
 2003 -- Barnard et al.: matching words and pictures
 ---------------------------------------------------
@@ -61,6 +100,36 @@ Jordan, "Matching words and pictures", *Journal of Machine Learning Research* 3,
 1107--1135, 2003.
 
 .. minigallery:: ../../examples/multimodal/alignment/plot_01_barnard.py
+
+2006 -- CTC: speech recognition without aligned labels
+------------------------------------------------------
+
+A recording comes with its transcript, but not with the time of each sound. Graves et al.
+let a network output, at every frame, either a symbol or a *blank*, and collapse the result
+by merging repeats and then dropping blanks. Many paths :math:`\pi` collapse to the same
+transcript :math:`y`, and the loss adds up all of them,
+
+.. math::
+
+   L = -\log \sum_{\pi:\, \mathrm{collapse}(\pi) = y} \; \prod_{t=1}^{T} p_t(\pi_t),
+
+in time proportional to :math:`T` with the forward-backward recursion of hidden Markov
+models. The timing is then something the network finds, not something it is given.
+
+*Implementation:* :func:`~generativeaikit.multimodal.systems.ctc.ctc_loss` runs the recursion and its exact gradient,
+:func:`~generativeaikit.multimodal.systems.ctc.ctc_posterior` shows which symbol each frame is credited with, and
+:class:`~generativeaikit.multimodal.systems.ctc.CTCNet` is a small convolutional network where the paper used a recurrent one. It
+transcribes the tones of :func:`~generativeaikit.multimodal.systems.ctc.tone_speech` with 1.3% of symbols wrong
+(:func:`~generativeaikit.multimodal.systems.ctc.label_error_rate`), from transcripts alone. Trained frame by frame on a guessed,
+evenly spread timing, the same network fails. Trained on the true timing it reaches 13%,
+because without a blank a symbol said twice in a row collapses to one. Decoding takes the best
+symbol per frame, not the paper's prefix search.
+
+*References:* A. Graves, S. Fernández, F. Gomez and J. Schmidhuber, "Connectionist
+temporal classification: labelling unsegmented sequence data with recurrent neural
+networks", *ICML*, 369-376, 2006.
+
+.. minigallery:: ../../examples/multimodal/audio/plot_19_ctc.py
 
 2013 -- DeViSE: images in the space of word vectors
 ---------------------------------------------------
@@ -131,6 +200,36 @@ and Y. Bengio, "Show, attend and tell: neural image caption generation with visu
 attention", *ICML*, 2015.
 
 .. minigallery:: ../../examples/multimodal/captioning/plot_04_show_attend_tell.py
+
+2015 -- VQA: any question about an image
+----------------------------------------
+
+Antol et al. collected images with free questions and answers, so that one model has to find
+whatever is asked for instead of describing the image in general. A strong simple model
+multiplies features of the image by features of the question,
+
+.. math::
+
+   p(\text{answer} \mid I, q) = \mathrm{softmax}\bigl(W (f(I) \odot g(q))\bigr).
+
+The benchmark also became a warning. Most bananas are yellow, so a model can score well from
+the question alone. Goyal et al. balanced the data, with similar images that have different
+answers to the same question, and the scores of existing models fell.
+
+*Implementation:* :func:`~generativeaikit.multimodal.systems.vqa.ask_open_questions` asks for the colour, size or position of a
+shape, with answers that follow a habit 80% of the time, and :class:`~generativeaikit.multimodal.systems.vqa.VQANet` is the model
+above. Without the image it still answers 86% of questions correctly, and 6% once the habits
+change. With the image it scores 91%, then 70%; trained on balanced questions, 86% and 85%.
+The pixels are noisy, which is what makes the habit worth using. Questions come from three
+templates, not from people, and the data are balanced by drawing answers uniformly rather than
+by pairing similar images.
+
+*References:* S. Antol, A. Agrawal, J. Lu, M. Mitchell, D. Batra, C. L. Zitnick and D. Parikh,
+"VQA: visual question answering", *ICCV*, 2425-2433, 2015. Y. Goyal, T. Khot, D. Summers-Stay,
+D. Batra and D. Parikh, "Making the V in VQA matter: elevating the role of image understanding
+in visual question answering", *CVPR*, 6325-6334, 2017.
+
+.. minigallery:: ../../examples/multimodal/conditioning/plot_20_vqa.py
 
 2016 -- WaveNet: raw audio one sample at a time
 -----------------------------------------------
@@ -225,6 +324,38 @@ visual reasoning with a general conditioning layer", arXiv:1709.07871, 2017 (*AA
 2018).
 
 .. minigallery:: ../../examples/multimodal/conditioning/plot_08_film.py
+
+2020 -- wav2vec 2.0: speech from unlabelled audio
+-------------------------------------------------
+
+Transcripts are scarce and recordings are not. Baevski et al. hid stretches of the encoded
+sound and trained a transformer to pick, from its context :math:`c_t`, the true quantized
+content :math:`q_t` of a hidden frame out of a line-up with distractors from the same
+utterance,
+
+.. math::
+
+   L = -\log \frac{\exp(\cos(c_t, q_t) / \kappa)}
+   {\sum_{q \in \{q_t\} \cup \text{distractors}} \exp(\cos(c_t, q) / \kappa)}.
+
+Fine-tuned with CTC, the paper's model needs ten minutes of labelled speech for a usable
+recognizer. The loss is that of contrastive predictive coding, applied to masked frames.
+
+*Implementation:* :class:`~generativeaikit.multimodal.systems.wav2vec.Wav2Vec` has a convolutional encoder, one learned codebook
+and a transformer; :func:`~generativeaikit.multimodal.systems.wav2vec.span_mask` hides the frames and
+:func:`~generativeaikit.multimodal.systems.wav2vec.pretrain_wav2vec` trains it on sound alone. It starts from spectral frames, not
+the raw waveform, and has one codebook where the paper has two. A linear readout of the
+frames (:func:`~generativeaikit.multimodal.systems.wav2vec.readout_error`) stands in for fine-tuning: with 10 labelled utterances
+it makes 23% errors, against 37% for the untrained network and 34% for single frames of raw
+spectrum. Steady tones are easy, though, and a wider window of raw spectrum does better still,
+as the :doc:`exercise </exercises/multimodal>` shows.
+
+*References:* A. Baevski, H. Zhou, A. Mohamed and M. Auli, "wav2vec 2.0: a framework for
+self-supervised learning of speech representations", *NeurIPS*, 2020. arXiv:2006.11477.
+A. van den Oord, Y. Li and O. Vinyals, "Representation learning with contrastive predictive
+coding", arXiv:1807.03748, 2018.
+
+.. minigallery:: ../../examples/multimodal/audio/plot_21_wav2vec.py
 
 2020 -- ViT: an image is a sequence of patches
 ----------------------------------------------
@@ -323,6 +454,66 @@ Speech, and Language Processing* 30, 495--507, 2022 (arXiv:2107.03312, 2021).
 
 .. minigallery:: ../../examples/multimodal/audio/plot_12_soundstream.py
 
+2021 -- Perceiver: one network for any input
+--------------------------------------------
+
+A transformer compares every input element with every other, which is hopeless for the 50,000
+pixels of a photograph, so each modality had its own architecture to shrink it first. Jaegle
+et al. let a small array of :math:`N` learned latents read the :math:`M` input elements by
+cross-attention, and think among themselves in between:
+
+.. math::
+
+   \underbrace{O(M^2)}_{\text{self-attention}} \;\longrightarrow\;
+   \underbrace{O(M N)}_{\text{reading}} + \underbrace{O(N^2)}_{\text{thinking}},
+   \qquad N \ll M.
+
+The input is a plain set of elements, each tagged with its position and modality, so pixels,
+sound and both together go through the same network. Flamingo's image resampler and
+BLIP-2's Q-Former use the same idea.
+
+*Implementation:* :class:`~generativeaikit.multimodal.systems.perceiver.Perceiver` with 8 latents reads the input twice with shared
+weights. :func:`~generativeaikit.multimodal.systems.perceiver.image_elements` and :func:`~generativeaikit.multimodal.systems.perceiver.audio_elements` turn pixels and
+stretches of sound into elements with Fourier position features. Asked for a shape and a tone at
+once, it is right 88% of the time with both inputs and about 25% with either alone, and
+shuffling the elements changes nothing. :func:`~generativeaikit.multimodal.systems.perceiver.attention_pairs` counts the saving. The
+paper's version has 512 latents and is trained on ImageNet, audio with video, and point clouds.
+
+*References:* A. Jaegle, F. Gimeno, A. Brock, A. Zisserman, O. Vinyals and J. Carreira,
+"Perceiver: general perception with iterative attention", *ICML*, 2021.
+arXiv:2103.03206.
+
+.. minigallery:: ../../examples/multimodal/conditioning/plot_22_perceiver.py
+
+2022 -- Modality gap: the shared space has two halves
+-----------------------------------------------------
+
+CLIP is said to put images and texts in one space. Liang et al. looked, and found two separate
+clouds. They measured the distance between the mean image and the mean text embedding, both
+of unit length,
+
+.. math::
+
+   \Delta = \Bigl\| \frac{1}{n} \sum_i x_i - \frac{1}{n} \sum_i y_i \Bigr\|,
+
+and traced it to two causes. An untrained network maps all its inputs into a narrow cone, so
+two encoders start in two different cones. The contrastive loss then does little to join them
+when its temperature is low. Moving the clouds changes accuracy, and closing the gap is not
+always best.
+
+*Implementation:* :func:`~generativeaikit.multimodal.systems.modality_gap.modality_gap` and :func:`~generativeaikit.multimodal.systems.modality_gap.cone_cosine`
+measure the gap and the cones of CLIP's
+:class:`~generativeaikit.multimodal.systems.contrastive.DualEncoder` on the synthetic pairs. The gap is 0.79 before training; it
+falls to 0.05 at temperature 0.2 and stays at 0.62 at 0.01.
+:func:`~generativeaikit.multimodal.systems.modality_gap.shift_along_gap` moves the clouds, and matching accuracy is best with the
+gap slightly wider than training left it. The temperature is fixed here, where CLIP learns it.
+
+*References:* W. Liang, Y. Zhang, Y. Kwon, S. Yeung and J. Zou, "Mind the gap: understanding
+the modality gap in multi-modal contrastive representation learning", *NeurIPS*, 2022.
+arXiv:2203.02053.
+
+.. minigallery:: ../../examples/multimodal/alignment/plot_23_modality_gap.py
+
 2022 -- Flamingo: gated cross-attention into a frozen LM
 --------------------------------------------------------
 
@@ -414,6 +605,37 @@ held-out combinations.
 language image pre-training", *ICCV*, 2023.
 
 .. minigallery:: ../../examples/multimodal/alignment/plot_16_siglip.py
+
+2023 -- POPE: polling a model for objects that are not there
+------------------------------------------------------------
+
+Models that describe images fluently also mention things that are not in them. Rohrbach et al.
+counted such words in captions; Li et al. found a simpler and steadier test, a poll. Ask "is
+there a fork in the image?" for objects that are there and as many that are not, and choose
+the absent ones *at random*, among the most *popular* objects, or among those that usually
+accompany what is in the image (*adversarial*). The share of absent objects said to be there,
+
+.. math::
+
+   h = P(\text{"yes"} \mid \text{object absent}),
+
+rose from the first choice to the last in the models they tested: part of what looks like
+seeing is expecting.
+
+*Implementation:* :func:`~generativeaikit.multimodal.systems.hallucination.object_scenes` draws scenes in which plates come with
+forks and roads with cars, :func:`~generativeaikit.multimodal.systems.hallucination.pope_questions` makes the three polls and
+:func:`~generativeaikit.multimodal.systems.hallucination.poll_scores` scores them. :class:`~generativeaikit.multimodal.systems.hallucination.ObjectPoller` is a small
+classifier of noisy images, not a language model. It invents 4.5%, 7.1% and 9.5% of absent
+objects in the three polls. An absent object is "seen" 35% of the time when its companion is in
+the image and 3% when it is not. Trained on scenes without such pairs, the model loses this
+pattern, but it makes more mistakes overall because it has no context to help it.
+
+*References:* Y. Li, Y. Du, K. Zhou, J. Wang, W. X. Zhao and J.-R. Wen, "Evaluating object
+hallucination in large vision-language models", *EMNLP*, 292-305, 2023. A. Rohrbach,
+L. A. Hendricks, K. Burns, T. Darrell and K. Saenko, "Object hallucination in image
+captioning", *EMNLP*, 4035-4045, 2018.
+
+.. minigallery:: ../../examples/multimodal/bridges/plot_24_pope.py
 
 2024 -- Chameleon: early fusion in one vocabulary
 -------------------------------------------------

@@ -59,26 +59,55 @@ class _Captioner(nn.Module):
     """Shared teacher-forced loss and greedy decoding."""
 
     def loss(self, images: FloatArray, tokens: IntArray) -> nn.Tensor:
-        """Mean next-word cross-entropy."""
+        """Mean next-word cross-entropy, with the true previous words as input.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(B, H, W, 3)`` images in ``[0, 1]``.
+        tokens : numpy.ndarray
+            ``(B, 10)`` caption ids.
+
+        Returns
+        -------
+        Tensor
+            Scalar loss in nats per word.
+        """
         return nn.cross_entropy(self(images, tokens[:, :-1]), tokens[:, 1:])
 
     def caption(self, images: FloatArray) -> tuple[str, ...]:
-        """Greedy captions of ``images``."""
+        """Describe images, taking the most likely word at every step.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(B, H, W, 3)`` images in ``[0, 1]``.
+
+        Returns
+        -------
+        tuple of str
+            One caption per image.
+        """
         start = np.full((len(images), 1), BOS)
         return decode_captions(greedy(lambda ids: self(images, ids), start, 9))
 
 
 class ShowAndTell(_Captioner):
-    """A CNN-style image vector fed once as the LSTM's first input, then the words.
+    """An image vector fed once as the LSTM's first input, then the words.
+
+    The image vector is one linear map of the raw pixels, in place of the paper's pretrained
+    convolutional network.
 
     Parameters
     ----------
-    in_dim
-        Flattened image size.
-    embed, hidden
-        Word and image embedding width, LSTM width.
-    seed
-        Initialization seed.
+    in_dim : int, default 192
+        Numbers per flattened image, ``H * W * 3``.
+    embed : int, default 16
+        Width of the word embeddings and of the image vector.
+    hidden : int, default 32
+        Width of the LSTM.
+    seed : int, default 0
+        Seed of the initial weights.
 
     References
     ----------
@@ -102,7 +131,20 @@ class ShowAndTell(_Captioner):
         self.readout = nn.Linear(hidden, _V, rng=rng)
 
     def forward(self, images: FloatArray, ids: IntArray) -> nn.Tensor:
-        """``(B, T, vocab)`` logits after each word of ``ids``."""
+        """Next-word logits for images and the words so far.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(B, H, W, 3)`` images in ``[0, 1]``.
+        ids : numpy.ndarray
+            ``(B, T)`` word ids, starting with ``<bos>``.
+
+        Returns
+        -------
+        Tensor
+            ``(B, T, vocab)`` logits after each word of ``ids``.
+        """
         x = nn.Tensor(np.asarray(images, dtype=np.float64).reshape(len(images), -1))
         state = self.lstm(self.image(x))
         emb = self.words(ids)
@@ -119,6 +161,21 @@ class ShowAttendTell(_Captioner):
 
     The annotation vectors are linear maps of ``patch`` x ``patch`` pixel regions, a
     4 x 4 grid on an 8 x 8 image, in place of the paper's 14 x 14 conv features.
+
+    Parameters
+    ----------
+    patch : int, default 2
+        Side of a region in pixels; it must divide the image side.
+    channels : int, default 3
+        Image channels.
+    annot : int, default 16
+        Width of the annotation vectors.
+    embed : int, default 16
+        Width of the word embeddings.
+    hidden : int, default 32
+        Width of the LSTM.
+    seed : int, default 0
+        Seed of the initial weights.
 
     Attributes
     ----------
@@ -163,7 +220,20 @@ class ShowAttendTell(_Captioner):
         self.alphas: FloatArray = np.zeros((0, 0, 0))
 
     def forward(self, images: FloatArray, ids: IntArray) -> nn.Tensor:
-        """``(B, T, vocab)`` logits; also records ``self.alphas``."""
+        """Next-word logits for images and the words so far; also records ``self.alphas``.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(B, H, W, channels)`` images in ``[0, 1]``.
+        ids : numpy.ndarray
+            ``(B, T)`` word ids, starting with ``<bos>``.
+
+        Returns
+        -------
+        Tensor
+            ``(B, T, vocab)`` logits after each word of ``ids``.
+        """
         a = nn.tanh(self.annotate(nn.Tensor(patches(images, self.patch))))
         mean = nn.mean(a, axis=1)
         state = (nn.tanh(self.init_h(mean)), nn.tanh(self.init_c(mean)))
@@ -187,7 +257,28 @@ def train_captioner(
     lr: float = 1e-2,
     seed: int = 0,
 ) -> nn.TrainResult:
-    """Train a captioner with Adam on all of ``data``."""
+    """Train a captioner on the next-word loss with Adam.
+
+    Parameters
+    ----------
+    model : ShowAndTell or ShowAttendTell
+        The model to train, in place.
+    data : ImageText
+        The pairs to learn from. Every row is used; the ``train`` mask is ignored.
+    steps : int, default 300
+        Adam steps.
+    batch : int, default 32
+        Pairs per step, drawn with replacement.
+    lr : float, default 0.01
+        Learning rate.
+    seed : int, default 0
+        Seed of the batches.
+
+    Returns
+    -------
+    TrainResult
+        The record of the run.
+    """
 
     def loss_fn(m: nn.Module, b: IntArray) -> nn.Tensor:
         return model.loss(data.images[b], data.tokens[b])

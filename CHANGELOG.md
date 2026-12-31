@@ -32,6 +32,17 @@
   `train_cross_encoder`, `rerank`, `RealmModel`, `document_gain`, `train_realm`,
   `word_problems`, `write_program`, `run_program`, `train_arithmetic`, `mental_arithmetic`,
   `injection_tasks`, `run_assistant` and `injection_rates`.
+- `multimodal`: seven more breakthroughs in the history, each with an example and an exercise:
+  canonical correlation analysis, connectionist temporal classification, visual question
+  answering, wav2vec 2.0, the Perceiver, the modality gap and object hallucination (POPE).
+  New functions and classes: `cca`, `cca_from_covariance`, `caption_counts`, `cca_retrieval`,
+  `tone_speech`, `collapse`, `ctc_loss`, `ctc_posterior`, `uniform_alignment`, `CTCNet`,
+  `train_ctc`, `transcribe`, `label_error_rate`, `ask_open_questions`, `question_text`,
+  `VQANet`, `train_open_vqa`, `open_vqa_accuracy`, `span_mask`, `Wav2Vec`,
+  `pretrain_wav2vec`, `readout_error`, `image_elements`, `audio_elements`,
+  `attention_pairs`, `Perceiver`, `train_perceiver`, `perceiver_accuracy`, `modality_gap`,
+  `cone_cosine`, `shift_along_gap`, `matching_accuracy`, `object_scenes`, `co_occurrence`,
+  `pope_questions`, `ObjectPoller`, `train_poller` and `poll_scores`.
 
 ### Changed
 
@@ -43,6 +54,8 @@
 - `diffusion`: the API reference describes every parameter, with its shape and default, and
   what each function returns.
 - `tools`: the API reference describes every parameter, with its shape and default, and
+  what each function returns.
+- `multimodal`: the API reference describes every parameter, with its shape and default, and
   what each function returns.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for
   fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time

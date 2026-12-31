@@ -18,6 +18,18 @@ def mu_law_encode(x: FloatArray, levels: int = 256) -> IntArray:
     :math:`F(x) = \\mathrm{sign}(x) \\ln(1 + \\mu |x|) / \\ln(1 + \\mu)` with
     :math:`\\mu = \\text{levels} - 1`.
 
+    Parameters
+    ----------
+    x : numpy.ndarray
+        Samples of any shape; values outside ``[-1, 1]`` are clipped.
+    levels : int, default 256
+        Number of bins, at least 2.
+
+    Returns
+    -------
+    numpy.ndarray
+        Bin of each sample, from 0 to ``levels - 1``, in the shape of ``x``.
+
     Examples
     --------
     >>> import numpy as np
@@ -34,6 +46,18 @@ def mu_law_encode(x: FloatArray, levels: int = 256) -> IntArray:
 def mu_law_decode(q: IntArray, levels: int = 256) -> FloatArray:
     """Invert :func:`mu_law_encode` to the centre of each bin.
 
+    Parameters
+    ----------
+    q : numpy.ndarray
+        Bins of any shape, from 0 to ``levels - 1``.
+    levels : int, default 256
+        Number of bins used to encode.
+
+    Returns
+    -------
+    numpy.ndarray
+        Samples in ``[-1, 1]``, in the shape of ``q``.
+
     Examples
     --------
     >>> import numpy as np
@@ -48,6 +72,16 @@ def mu_law_decode(q: IntArray, levels: int = 256) -> FloatArray:
 
 def receptive_field(dilations: tuple[int, ...]) -> int:
     """Samples a stack of kernel-2 causal convolutions sees: :math:`1 + \\sum_l d_l`.
+
+    Parameters
+    ----------
+    dilations : tuple of int
+        Dilation :math:`d_l` of each layer.
+
+    Returns
+    -------
+    int
+        Number of samples, the current one included.
 
     Examples
     --------
@@ -75,16 +109,16 @@ class WaveNet(nn.Module):
 
     Parameters
     ----------
-    levels
+    levels : int, default 32
         Mu-law quantisation levels; the model is a ``levels``-way classifier per sample.
-    channels
+    channels : int, default 16
         Residual channels.
-    dilations : tuple of int
-        Dilation of each layer.
-    n_classes
+    dilations : tuple of int, optional
+        Dilation of each layer; ``(1, 2, 4, 8, 16)`` by default.
+    n_classes : int, default 0
         Number of global conditioning classes; 0 for none.
-    seed
-        Initialization seed.
+    seed : int, default 0
+        Seed of the initial weights.
 
     References
     ----------
@@ -126,7 +160,25 @@ class WaveNet(nn.Module):
         self.out2 = nn.Linear(channels, levels, rng=rng)
 
     def forward(self, q: IntArray, labels: IntArray | None = None) -> nn.Tensor:
-        """``(B, T, levels)`` logits; position ``t`` predicts sample ``t + 1``."""
+        """Next-sample logits at every position.
+
+        Parameters
+        ----------
+        q : numpy.ndarray
+            ``(B, T)`` quantised samples.
+        labels : numpy.ndarray, optional
+            ``(B,)`` class of each wave; needed when ``n_classes`` is not 0.
+
+        Returns
+        -------
+        Tensor
+            ``(B, T, levels)`` logits; position ``t`` predicts sample ``t + 1``.
+
+        Raises
+        ------
+        ValueError
+            The model is conditioned and ``labels`` is missing.
+        """
         x = self.embed(q)
         C = x.shape[-1]
         h = None
@@ -150,7 +202,20 @@ class WaveNet(nn.Module):
         return out
 
     def loss(self, q: IntArray, labels: IntArray | None = None) -> nn.Tensor:
-        """Next-sample cross-entropy over ``(B, T)`` quantised audio."""
+        """Mean next-sample cross-entropy, in nats.
+
+        Parameters
+        ----------
+        q : numpy.ndarray
+            ``(B, T)`` quantised samples, ``T`` at least 2.
+        labels : numpy.ndarray, optional
+            ``(B,)`` class of each wave.
+
+        Returns
+        -------
+        Tensor
+            The scalar loss.
+        """
         return nn.cross_entropy(self(q[:, :-1], labels), q[:, 1:])
 
     def generate(
@@ -161,7 +226,26 @@ class WaveNet(nn.Module):
         temperature: float = 1.0,
         seed: int = 0,
     ) -> IntArray:
-        """Sample ``steps`` more samples after ``(B, T0)`` ``start``, one at a time."""
+        """Continue waves by sampling one value at a time.
+
+        Parameters
+        ----------
+        start : numpy.ndarray
+            ``(B, T0)`` quantised samples to continue, ``T0`` at least 1.
+        steps : int
+            Samples to add.
+        labels : numpy.ndarray, optional
+            ``(B,)`` class of each wave.
+        temperature : float, default 1.0
+            Divides the logits; 0 takes the most likely value.
+        seed : int, default 0
+            Seed of the draws.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(B, T0 + steps)`` quantised samples, ``start`` included.
+        """
         _validation.integer(steps, "steps", 1)
         rng = np.random.default_rng(seed)
         rf = receptive_field(self.dilations)
@@ -184,7 +268,32 @@ def train_wavenet(
     lr: float = 1e-2,
     seed: int = 0,
 ) -> nn.TrainResult:
-    """Train on random ``window``-sample crops of the ``(k, samples)`` quantised waves ``q``."""
+    """Train on random crops of quantised waves with Adam.
+
+    Parameters
+    ----------
+    model : WaveNet
+        The model to train, in place.
+    q : numpy.ndarray
+        ``(k, samples)`` quantised waves, longer than ``window``.
+    labels : numpy.ndarray, optional
+        ``(k,)`` class of each wave.
+    steps : int, default 300
+        Adam steps.
+    window : int, default 64
+        Predictions per crop; a crop holds ``window + 1`` samples.
+    batch : int, default 16
+        Crops per step.
+    lr : float, default 0.01
+        Learning rate.
+    seed : int, default 0
+        Seed of the crops.
+
+    Returns
+    -------
+    TrainResult
+        The record of the run.
+    """
     k, n = q.shape
 
     def sample(r: np.random.Generator) -> tuple[IntArray, IntArray | None]:

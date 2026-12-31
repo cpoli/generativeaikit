@@ -19,12 +19,25 @@ ATTRIBUTE_CLASSES: tuple[int, ...] = (4, 6, 2, 4)
 
 
 def patches(images: FloatArray, patch: int) -> FloatArray:
-    """``(n, P, patch * patch * C)`` non-overlapping patches of ``(n, H, W, C)`` images, row-major.
+    """Cut images into non-overlapping square patches, in row-major order.
+
+    Parameters
+    ----------
+    images : numpy.ndarray
+        ``(n, H, W, C)`` images.
+    patch : int
+        Patch side in pixels.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, P, patch * patch * C)`` flattened patches, with ``P = (H // patch) * (W //
+        patch)``.
 
     Raises
     ------
     ValueError
-        ``patch`` does not divide the image side.
+        ``patch`` does not divide the image height and width.
 
     Examples
     --------
@@ -46,18 +59,31 @@ class ViT(nn.Module):
 
     Parameters
     ----------
-    image_size, patch, channels
-        Square image side, patch side and colour channels.
-    d_model, n_layers, n_heads
-        Transformer width, depth and heads.
-    n_classes
-        Width of the linear head on the ``[CLS]`` output; the default is the four
-        attribute heads of :data:`ATTRIBUTE_CLASSES` side by side.
-    positions
-        Add learned position embeddings. Without them the model cannot tell where a
-        patch was: its ``[CLS]`` output is invariant to shuffling the patches.
-    seed
-        Initialization seed.
+    image_size : int, default 8
+        Side of the square images.
+    patch : int, default 4
+        Side of a patch; it must divide ``image_size``.
+    channels : int, default 3
+        Colour channels.
+    d_model : int, default 32
+        Width of the transformer.
+    n_layers : int, default 2
+        Number of blocks.
+    n_heads : int, default 2
+        Attention heads per block.
+    n_classes : int, default 16
+        Width of the linear head on the ``[CLS]`` output. The default
+        holds the four attribute heads of :data:`ATTRIBUTE_CLASSES` side by side.
+    positions : bool, default True
+        Add learned position embeddings. Without them the model cannot tell where a patch
+        was: its ``[CLS]`` output is invariant to shuffling the patches.
+    seed : int, default 0
+        Seed of the initial weights.
+
+    Raises
+    ------
+    ValueError
+        ``patch`` does not divide ``image_size``.
 
     References
     ----------
@@ -100,7 +126,18 @@ class ViT(nn.Module):
         self.head = nn.Linear(d_model, n_classes, rng=rng)
 
     def tokens(self, images: FloatArray) -> nn.Tensor:
-        """``(B, 1 + P, d_model)`` output tokens, ``[CLS]`` first."""
+        """Output tokens of the last block, after layer normalization.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(B, H, W, C)`` images.
+
+        Returns
+        -------
+        Tensor
+            ``(B, 1 + P, d_model)`` tokens, ``[CLS]`` first.
+        """
         p = nn.Tensor(patches(images, self.patch))
         x = self.embed(p)
         cls = nn.Tensor(np.ones((x.shape[0], 1, 1))) * self.cls
@@ -113,7 +150,18 @@ class ViT(nn.Module):
         return out
 
     def forward(self, images: FloatArray) -> nn.Tensor:
-        """``(B, n_classes)`` logits from the ``[CLS]`` token."""
+        """Class logits, read from the ``[CLS]`` token.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(B, H, W, C)`` images.
+
+        Returns
+        -------
+        Tensor
+            ``(B, n_classes)`` logits.
+        """
         out: nn.Tensor = self.head(nn.getitem(self.tokens(images), (slice(None), 0)))
         return out
 
@@ -123,7 +171,22 @@ def _targets(data: ImageText, idx: IntArray) -> list[IntArray]:
 
 
 def attribute_loss(logits: nn.Tensor, data: ImageText, idx: IntArray) -> nn.Tensor:
-    """Sum of the four cross-entropies of the attribute heads on examples ``idx``."""
+    """Sum of the four cross-entropies of the attribute heads.
+
+    Parameters
+    ----------
+    logits : Tensor
+        ``(B, 16)`` logits: shape, colour, size and position side by side.
+    data : ImageText
+        The images' true attributes.
+    idx : numpy.ndarray
+        ``(B,)`` rows of ``data`` that ``logits`` belong to.
+
+    Returns
+    -------
+    Tensor
+        The scalar loss, in nats.
+    """
     total: nn.Tensor | None = None
     start = 0
     for k, y in zip(ATTRIBUTE_CLASSES, _targets(data, idx), strict=True):
@@ -137,7 +200,28 @@ def attribute_loss(logits: nn.Tensor, data: ImageText, idx: IntArray) -> nn.Tens
 def train_vit(
     model: ViT, data: ImageText, steps: int = 300, batch: int = 64, lr: float = 3e-3, seed: int = 0
 ) -> nn.TrainResult:
-    """Train the attribute heads with Adam on all of ``data``."""
+    """Train the attribute heads with Adam.
+
+    Parameters
+    ----------
+    model : ViT
+        The model to train, in place.
+    data : ImageText
+        The images. Every row is used; the ``train`` mask is ignored.
+    steps : int, default 300
+        Adam steps.
+    batch : int, default 64
+        Images per step, drawn with replacement.
+    lr : float, default 0.003
+        Learning rate.
+    seed : int, default 0
+        Seed of the batches.
+
+    Returns
+    -------
+    TrainResult
+        The record of the run.
+    """
     n = len(data.captions)
 
     def loss_fn(m: nn.Module, b: IntArray) -> nn.Tensor:
@@ -150,7 +234,20 @@ def train_vit(
 
 
 def vit_scores(model: ViT, data: ImageText) -> AttributeScores:
-    """Accuracy of each attribute head, and of all four together."""
+    """Accuracy of each attribute head, and of all four together.
+
+    Parameters
+    ----------
+    model : ViT
+        The model to score.
+    data : ImageText
+        The images and their true attributes.
+
+    Returns
+    -------
+    AttributeScores
+        Fractions correct; ``exact`` needs all four right.
+    """
     with nn.no_grad():
         logits = model(data.images).data
     hits, start = [], 0

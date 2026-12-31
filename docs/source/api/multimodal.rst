@@ -92,6 +92,48 @@ Bridges: Flamingo, BLIP-2 and LLaVA
 .. automodule:: generativeaikit.multimodal.systems.bridges
    :members:
 
+Canonical correlation analysis
+------------------------------
+
+.. automodule:: generativeaikit.multimodal.systems.cca
+   :members:
+
+Connectionist temporal classification
+-------------------------------------
+
+.. automodule:: generativeaikit.multimodal.systems.ctc
+   :members:
+
+Visual question answering
+-------------------------
+
+.. automodule:: generativeaikit.multimodal.systems.vqa
+   :members:
+
+wav2vec 2.0
+-----------
+
+.. automodule:: generativeaikit.multimodal.systems.wav2vec
+   :members:
+
+Perceiver
+---------
+
+.. automodule:: generativeaikit.multimodal.systems.perceiver
+   :members:
+
+Modality gap
+------------
+
+.. automodule:: generativeaikit.multimodal.systems.modality_gap
+   :members:
+
+Object hallucination
+--------------------
+
+.. automodule:: generativeaikit.multimodal.systems.hallucination
+   :members:
+
 Utilities: k-means
 ------------------
 

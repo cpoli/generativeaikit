@@ -67,7 +67,18 @@ HELD_OUT: tuple[tuple[str, str], ...] = (
 
 
 def encode_captions(captions: Sequence[str]) -> IntArray:
-    """``(n, 10)`` ids: ``<bos>``, the eight words of each caption, ``<eos>``.
+    """Word ids of captions that follow the grammar.
+
+    Parameters
+    ----------
+    captions : sequence of str
+        Captions such as ``"a small red circle in the top left"``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, 10)`` positions in ``CAPTION_WORDS``: ``<bos>``, the eight words of each
+        caption, ``<eos>``.
 
     Raises
     ------
@@ -91,6 +102,18 @@ def encode_captions(captions: Sequence[str]) -> IntArray:
 def decode_captions(ids: IntArray) -> tuple[str, ...]:
     """Words of each row of ``(n, T)`` ids, skipping ``<bos>`` and stopping at ``<eos>``.
 
+    ``<pad>`` and ids outside the vocabulary are skipped too.
+
+    Parameters
+    ----------
+    ids : numpy.ndarray
+        ``(n, T)`` integer ids, positions in ``CAPTION_WORDS``.
+
+    Returns
+    -------
+    tuple of str
+        One text per row, its words joined by spaces.
+
     Examples
     --------
     >>> decode_captions(encode_captions(["a large cyan bar in the bottom right"]))
@@ -112,6 +135,17 @@ def decode_captions(ids: IntArray) -> tuple[str, ...]:
 def parse_caption(text: str) -> dict[str, str] | None:
     """The attributes of a caption, or ``None`` if it breaks the grammar.
 
+    Parameters
+    ----------
+    text : str
+        The caption to read.
+
+    Returns
+    -------
+    dict or None
+        The words under the keys ``"size"``, ``"colour"``, ``"shape"`` and ``"position"``,
+        or ``None``.
+
     Examples
     --------
     >>> parse_caption("a small blue bar in the top right")["position"]
@@ -131,6 +165,22 @@ def parse_caption(text: str) -> dict[str, str] | None:
 
 def caption_of(data: ImageText, i: int, colour: int | None = None, shape: int | None = None) -> str:
     """Caption of example ``i``, optionally with its colour or shape index replaced.
+
+    Parameters
+    ----------
+    data : ImageText
+        The pairs to describe.
+    i : int
+        Row of the example.
+    colour : int, optional
+        Index into ``COLOURS`` to use instead of the true colour.
+    shape : int, optional
+        Index into ``SHAPES`` to use instead of the true shape.
+
+    Returns
+    -------
+    str
+        The caption.
 
     Examples
     --------
@@ -158,13 +208,13 @@ def image_text(
 
     Parameters
     ----------
-    n
+    n : int
         Number of pairs.
-    size
-        Image side, 8 or 16.
-    held_out : sequence of tuple of str
+    size : int, default 8
+        Image side in pixels, 8 or 16.
+    held_out : sequence of tuple of str, default HELD_OUT
         (colour, shape) pairs whose images get ``train = False``.
-    seed
+    seed : int, default 0
         Seed of ``generativeaikit.datasets.shapes``.
 
     Returns
@@ -208,6 +258,19 @@ def image_text(
 
 def attribute_scores(captions: Sequence[str], data: ImageText) -> AttributeScores:
     """Score generated ``captions`` against the true attributes of ``data``.
+
+    Parameters
+    ----------
+    captions : sequence of str
+        One generated caption per example of ``data``.
+    data : ImageText
+        The examples the captions describe.
+
+    Returns
+    -------
+    AttributeScores
+        Fraction right for each attribute and for all four together. A caption that breaks
+        the grammar is wrong on every attribute.
 
     Raises
     ------

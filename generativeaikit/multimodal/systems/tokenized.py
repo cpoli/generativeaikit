@@ -33,7 +33,27 @@ def fit_image_tokenizer(
     steps: int = 2000,
     seed: int = 0,
 ) -> VQVAE:
-    """Train an ``generativeaikit.autoencoders.VQVAE`` turning each image into ``n_codes`` tokens.
+    """Train a VQ-VAE that turns each image into a few discrete tokens.
+
+    Parameters
+    ----------
+    data : ImageText
+        The images. Every row is used; the ``train`` mask is ignored.
+    codebook_size : int, default 32
+        Number of distinct image tokens.
+    n_codes : int, default 4
+        Tokens per image.
+    hidden : int, default 64
+        Width of the encoder's and decoder's hidden layer.
+    steps : int, default 2000
+        Training steps.
+    seed : int, default 0
+        Seed of the initial weights and the batches.
+
+    Returns
+    -------
+    VQVAE
+        The trained tokenizer.
 
     Examples
     --------
@@ -66,12 +86,16 @@ class MixedModal:
 
     Parameters
     ----------
-    tokenizer : generativeaikit.autoencoders.VQVAE
+    tokenizer : VQVAE
         A trained image tokenizer.
-    d_model, n_layers, n_heads
-        Size of the ``generativeaikit.neural.TinyGPT`` over the mixed sequence.
-    seed
-        Initialization seed.
+    d_model : int, default 32
+        Width of the ``generativeaikit.neural.TinyGPT`` over the mixed sequence.
+    n_layers : int, default 2
+        Number of blocks.
+    n_heads : int, default 2
+        Attention heads per block.
+    seed : int, default 0
+        Seed of the initial weights.
 
     References
     ----------
@@ -106,27 +130,79 @@ class MixedModal:
 
     @property
     def text_ids(self) -> IntArray:
-        """Ids of the caption words that can appear in a caption."""
+        """Ids of the words that can appear in a caption.
+
+        Returns
+        -------
+        numpy.ndarray
+            The word ids, without the special tokens.
+        """
         return np.arange(3, _V, dtype=np.int64)
 
     @property
     def image_ids(self) -> IntArray:
-        """Ids of the image codes."""
+        """Ids of the image codes.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(codebook_size,)`` ids, just after the caption words.
+        """
         return np.arange(_V, _V + self.codebook_size, dtype=np.int64)
 
     def image_tokens(self, images: FloatArray) -> IntArray:
-        """``(n, n_codes)`` mixed-vocabulary ids of ``(n, H, W, 3)`` images."""
+        """Tokenize images.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(n, H, W, 3)`` images in ``[0, 1]``.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, n_codes)`` ids in the mixed vocabulary.
+        """
         codes = self.tokenizer.encode(images.reshape(len(images), -1))
         return np.asarray(codes + _V, dtype=np.int64)
 
     def decode_images(self, ids: IntArray) -> FloatArray:
-        """``(n, H, W, 3)`` images, clipped to ``[0, 1]``, from mixed-vocabulary ids."""
+        """Turn image tokens back into images.
+
+        Parameters
+        ----------
+        ids : numpy.ndarray
+            ``(n, n_codes)`` image ids in the mixed vocabulary.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, H, W, 3)`` images, clipped to ``[0, 1]``.
+        """
         x = self.tokenizer.decode(np.asarray(ids) - _V)
         side = int(round(np.sqrt(x.shape[1] / 3)))
         return np.asarray(np.clip(x, 0, 1).reshape(-1, side, side, 3), dtype=np.float64)
 
     def sequences(self, data: ImageText, order: str) -> IntArray:
-        """``(n, length)`` training sequences in ``order``, one of :data:`ORDERS`."""
+        """Training sequences of captioned images.
+
+        Parameters
+        ----------
+        data : ImageText
+            The pairs.
+        order : {'text-image', 'image-text'}
+            Which comes first, the caption or the image.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, n_codes + 12)`` ids in the mixed vocabulary.
+
+        Raises
+        ------
+        ValueError
+            Unknown ``order``.
+        """
         if order not in ORDERS:
             raise ValueError(f"order must be one of {ORDERS}, not {order!r}")
         n = len(data.captions)
@@ -157,9 +233,23 @@ class MixedModal:
         return ids[:, np.asarray(prompt).shape[1] :]
 
     def generate(self, tokens: IntArray, temperature: float = 0.0, seed: int = 0) -> FloatArray:
-        """``(n, H, W, 3)`` images drawn for the ``(n, 10)`` captions ``tokens``.
+        """Draw an image for each caption.
 
         Only image codes may be sampled after ``<img>`` (a logit mask, as in DALL·E).
+
+        Parameters
+        ----------
+        tokens : numpy.ndarray
+            ``(n, 10)`` caption ids.
+        temperature : float, default 0.0
+            Divides the logits; 0 takes the most likely code.
+        seed : int, default 0
+            Seed of the draws.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, H, W, 3)`` images in ``[0, 1]``.
         """
         n = len(tokens)
         prompt = np.concatenate([tokens[:, :9], np.full((n, 1), self.img)], axis=1)
@@ -167,7 +257,20 @@ class MixedModal:
         return self.decode_images(codes)
 
     def caption(self, images: FloatArray) -> tuple[str, ...]:
-        """Greedy captions of ``(n, H, W, 3)`` images, read from the image-text order."""
+        """Write a caption for each image, taking the most likely word each time.
+
+        The model must have been trained on the ``"image-text"`` order.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(n, H, W, 3)`` images in ``[0, 1]``.
+
+        Returns
+        -------
+        tuple of str
+            ``n`` captions of eight words.
+        """
         n = len(images)
         prompt = np.concatenate(
             [
@@ -192,9 +295,31 @@ def train_mixed_modal(
     lr: float = 3e-3,
     seed: int = 0,
 ) -> nn.TrainResult:
-    """Next-token cross-entropy over sequences in each of ``orders``, mixed in every batch.
+    """Train on next-token cross-entropy with Adam, mixing the orders in every batch.
 
     ``orders=("text-image",)`` trains DALL·E's text-to-image model.
+
+    Parameters
+    ----------
+    model : MixedModal
+        The model to train, in place. Its image tokenizer stays fixed.
+    data : ImageText
+        The pairs. Every row is used; the ``train`` mask is ignored.
+    orders : tuple of str, default ORDERS
+        Sequence orders to train on; both by default.
+    steps : int, default 500
+        Adam steps.
+    batch : int, default 32
+        Sequences per step, drawn with replacement.
+    lr : float, default 0.003
+        Learning rate.
+    seed : int, default 0
+        Seed of the batches.
+
+    Returns
+    -------
+    TrainResult
+        The record of the run.
     """
     _validation.integer(steps, "steps", 1)
     seqs = np.concatenate([model.sequences(data, o) for o in orders])

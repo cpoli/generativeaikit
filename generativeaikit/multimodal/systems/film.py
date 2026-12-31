@@ -27,10 +27,24 @@ _VALUES: tuple[tuple[str, ...], ...] = (ds.SHAPES, ds.COLOURS, SIZES, POSITIONS)
 
 
 def make_questions(data: ImageText, per_image: int = 1, seed: int = 0) -> Questions:
-    """``per_image`` balanced yes/no questions per image: "is it ``value``?".
+    """Balanced yes/no questions about images, of the form "is it ``value``?".
 
     Each asks about a random attribute. Half ask the true value and the rest a different
     value of the same attribute, so a question-blind model is at chance.
+
+    Parameters
+    ----------
+    data : ImageText
+        The images to ask about.
+    per_image : int, default 1
+        Questions per image.
+    seed : int, default 0
+        Seed of the attributes and values asked.
+
+    Returns
+    -------
+    Questions
+        ``n * per_image`` questions, those about one image next to each other.
 
     Examples
     --------
@@ -56,9 +70,21 @@ def make_questions(data: ImageText, per_image: int = 1, seed: int = 0) -> Questi
 
 
 def film(x: nn.Tensor, gamma: nn.Tensor, beta: nn.Tensor) -> nn.Tensor:
-    """Feature-wise linear modulation :math:`\\gamma_c x_{b,c,h,w} + \\beta_c`.
+    """Feature-wise linear modulation :math:`\\gamma_{b,c}\\, x_{b,c,h,w} + \\beta_{b,c}`.
 
-    ``x`` is ``(B, C, H, W)``; ``gamma`` and ``beta`` are ``(B, C)``, one pair per example.
+    Parameters
+    ----------
+    x : Tensor
+        ``(B, C, H, W)`` feature maps.
+    gamma : Tensor
+        ``(B, C)`` scales, one per example and channel.
+    beta : Tensor
+        ``(B, C)`` shifts, one per example and channel.
+
+    Returns
+    -------
+    Tensor
+        ``(B, C, H, W)`` modulated maps.
 
     Examples
     --------
@@ -82,14 +108,20 @@ class FiLMNet(nn.Module):
 
     Parameters
     ----------
-    channels
-        Conv channels.
-    hidden
-        Question-encoder width.
-    conditioning
-        One of :data:`CONDITIONINGS`.
-    seed
-        Initialization seed.
+    channels : int, default 16
+        Channels of both convolutions.
+    hidden : int, default 16
+        Width of the question encoder.
+    conditioning : {'film', 'concat', 'none'}, default 'film'
+        How the question is used: to modulate both layers, joined to the pooled features, or
+        ignored.
+    seed : int, default 0
+        Seed of the initial weights.
+
+    Raises
+    ------
+    ValueError
+        Unknown ``conditioning``.
 
     References
     ----------
@@ -124,7 +156,18 @@ class FiLMNet(nn.Module):
         self.head = nn.Linear(channels, 2, rng=rng)
 
     def encode_question(self, tokens: IntArray) -> nn.Tensor:
-        """``(B, hidden)`` final GRU state over the question words."""
+        """Summary of a question: the last state of the GRU that reads its words.
+
+        Parameters
+        ----------
+        tokens : numpy.ndarray
+            ``(B, 2)`` word ids from :func:`make_questions`.
+
+        Returns
+        -------
+        Tensor
+            ``(B, hidden)`` states.
+        """
         e = self.embed(np.asarray(tokens))
         h: nn.Tensor | None = None
         for t in range(e.shape[1]):
@@ -133,14 +176,42 @@ class FiLMNet(nn.Module):
         return h
 
     def modulation(self, tokens: IntArray, layer: int) -> tuple[nn.Tensor, nn.Tensor]:
-        """``(gamma, beta)``, each ``(B, channels)``, for conv layer ``layer``."""
+        """The scales and shifts a question asks of one convolution.
+
+        Parameters
+        ----------
+        tokens : numpy.ndarray
+            ``(B, 2)`` word ids.
+        layer : int
+            The convolution, 0 or 1.
+
+        Returns
+        -------
+        gamma : Tensor
+            ``(B, channels)`` scales, near 1 before training.
+        beta : Tensor
+            ``(B, channels)`` shifts, near 0 before training.
+        """
         gb = self.films[layer](self.encode_question(tokens))
         C = self.channels
         gamma = nn.getitem(gb, (slice(None), slice(0, C))) + 1.0
         return gamma, nn.getitem(gb, (slice(None), slice(C, 2 * C)))
 
     def forward(self, images: FloatArray, tokens: IntArray) -> nn.Tensor:
-        """``(B, 2)`` no/yes logits for ``(B, H, W, 3)`` images and ``(B, 2)`` questions."""
+        """Answer logits for pairs of an image and a question.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(B, H, W, 3)`` images in ``[0, 1]``.
+        tokens : numpy.ndarray
+            ``(B, 2)`` word ids, one question per image.
+
+        Returns
+        -------
+        Tensor
+            ``(B, 2)`` logits of no and yes.
+        """
         x = np.asarray(images, dtype=np.float64).transpose(0, 3, 1, 2)
         B, _, H, W = x.shape
         ys, xs = np.mgrid[0:H, 0:W] / np.array(H - 1.0) * 2 - 1
@@ -169,7 +240,30 @@ def train_vqa(
     lr: float = 5e-3,
     seed: int = 0,
 ) -> nn.TrainResult:
-    """Adam on the yes/no cross-entropy of random question batches."""
+    """Train a question answerer on the yes/no cross-entropy with Adam.
+
+    Parameters
+    ----------
+    model : FiLMNet
+        The model to train, in place.
+    data : ImageText
+        The images.
+    qs : Questions
+        Questions about ``data``.
+    steps : int, default 300
+        Adam steps.
+    batch : int, default 32
+        Questions per step, drawn with replacement.
+    lr : float, default 0.005
+        Learning rate.
+    seed : int, default 0
+        Seed of the batches.
+
+    Returns
+    -------
+    TrainResult
+        The record of the run.
+    """
 
     def sample(r: np.random.Generator) -> IntArray:
         return r.integers(0, len(qs.index), batch)
@@ -184,7 +278,23 @@ def train_vqa(
 
 
 def vqa_accuracy(model: FiLMNet, data: ImageText, qs: Questions) -> FloatArray:
-    """``(5,)`` accuracy overall and per question kind (shape, colour, size, position)."""
+    """Fraction of questions answered correctly, overall and by kind.
+
+    Parameters
+    ----------
+    model : FiLMNet
+        The model to score.
+    data : ImageText
+        The images.
+    qs : Questions
+        Questions about ``data``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(5,)`` accuracy on all questions, then on those about shape, colour, size and
+        position. A kind with no questions gives NaN.
+    """
     with nn.no_grad():
         pred = np.argmax(model(data.images[qs.index], qs.tokens).data, axis=1)
     hit = pred == qs.answer

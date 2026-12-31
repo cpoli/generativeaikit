@@ -27,9 +27,23 @@ def _axes(ax: Axes | None) -> Axes:
 def plot_image_grid(
     images: FloatArray, cols: int = 8, titles: Sequence[str] | None = None, ax: Axes | None = None
 ) -> Axes:
-    """Tile ``(n, H, W, 3)`` images (or ``(n, H, W)`` masks) into one picture, one-pixel gaps.
+    """Tile images into one picture, with one-pixel gaps.
 
-    ``titles``, if given, label the columns of the first row.
+    Parameters
+    ----------
+    images : numpy.ndarray
+        ``(n, H, W, 3)`` images in ``[0, 1]``, or ``(n, H, W)`` masks.
+    cols : int, default 8
+        Images per row.
+    titles : sequence of str, optional
+        Labels for the columns of the first row.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; the current axes by default.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
 
     Examples
     --------
@@ -62,7 +76,25 @@ def plot_similarity(
     cols: Sequence[str] | None = None,
     ax: Axes | None = None,
 ) -> Axes:
-    """Heat map of an image-by-text similarity matrix, the matched pairs on the diagonal.
+    """Heat map of an image-by-text similarity matrix.
+
+    When row ``i`` and column ``i`` belong together, the matched pairs lie on the diagonal.
+
+    Parameters
+    ----------
+    sim : numpy.ndarray
+        ``(images, texts)`` similarities.
+    rows : sequence of str, optional
+        Tick labels of the images.
+    cols : sequence of str, optional
+        Tick labels of the texts.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; the current axes by default.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
 
     Examples
     --------

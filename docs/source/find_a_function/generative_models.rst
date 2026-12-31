@@ -218,5 +218,26 @@ generativeaikit.multimodal
    * - Encode audio as tokens
      - :func:`~generativeaikit.multimodal.fit_rvq`, :func:`~generativeaikit.multimodal.rvq_encode`, :func:`~generativeaikit.multimodal.mu_law_encode`
      - :doc:`/api/gallery/multimodal/audio/plot_12_soundstream`
+   * - Find what two data sets share
+     - :func:`~generativeaikit.multimodal.cca`, :func:`~generativeaikit.multimodal.cca_retrieval`
+     - :doc:`/api/gallery/multimodal/alignment/plot_18_cca`
+   * - Measure the gap between two sets of embeddings
+     - :func:`~generativeaikit.multimodal.modality_gap`, :func:`~generativeaikit.multimodal.shift_along_gap`
+     - :doc:`/api/gallery/multimodal/alignment/plot_23_modality_gap`
+   * - Transcribe sound without aligned labels
+     - :class:`~generativeaikit.multimodal.CTCNet`, :func:`~generativeaikit.multimodal.ctc_loss`, :func:`~generativeaikit.multimodal.transcribe`
+     - :doc:`/api/gallery/multimodal/audio/plot_19_ctc`
+   * - Learn from unlabelled audio
+     - :class:`~generativeaikit.multimodal.Wav2Vec`, :func:`~generativeaikit.multimodal.pretrain_wav2vec`, :func:`~generativeaikit.multimodal.readout_error`
+     - :doc:`/api/gallery/multimodal/audio/plot_21_wav2vec`
+   * - Check whether a model looks at the image
+     - :func:`~generativeaikit.multimodal.ask_open_questions`, :func:`~generativeaikit.multimodal.open_vqa_accuracy`
+     - :doc:`/api/gallery/multimodal/conditioning/plot_20_vqa`
+   * - Read images and sound with one network
+     - :class:`~generativeaikit.multimodal.Perceiver`, :func:`~generativeaikit.multimodal.image_elements`, :func:`~generativeaikit.multimodal.audio_elements`
+     - :doc:`/api/gallery/multimodal/conditioning/plot_22_perceiver`
+   * - Count objects a model invents
+     - :func:`~generativeaikit.multimodal.pope_questions`, :func:`~generativeaikit.multimodal.poll_scores`
+     - :doc:`/api/gallery/multimodal/bridges/plot_24_pope`
 
 Everything else: :doc:`API reference </api/multimodal>` · :doc:`examples </api/gallery/multimodal/index>` · :doc:`exercises </exercises/multimodal>`.

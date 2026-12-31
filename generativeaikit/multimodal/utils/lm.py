@@ -17,14 +17,38 @@ M = TypeVar("M", bound=nn.Module)
 
 
 def freeze(module: M) -> M:
-    """Stop gradients into every parameter of ``module`` and return it."""
+    """Stop gradients into every parameter of ``module`` and return it.
+
+    The module is changed in place.
+
+    Parameters
+    ----------
+    module : Module
+        The module to freeze.
+
+    Returns
+    -------
+    Module
+        The same object, so that the call can be used inside an expression.
+    """
     for p in module.parameters():
         p.requires_grad = False
     return module
 
 
 def trainable(module: nn.Module) -> list[nn.Tensor]:
-    """The parameters of ``module`` that still take gradients."""
+    """The parameters of ``module`` that still take gradients.
+
+    Parameters
+    ----------
+    module : Module
+        The module to inspect.
+
+    Returns
+    -------
+    list of Tensor
+        Its parameters with ``requires_grad`` set, ready to pass to an optimizer.
+    """
     return [p for p in module.parameters() if p.requires_grad]
 
 
@@ -41,6 +65,28 @@ def lm_forward(
     change the residual stream before block ``i``. The words keep positions ``0 .. T-1``
     and the prefix gets no position embedding, so a language model that only ever saw
     captions from position 0 still sees them there.
+
+    Parameters
+    ----------
+    lm : TinyGPT
+        The language model.
+    ids : numpy.ndarray
+        ``(B, T)`` word ids, with ``T`` at most the context of ``lm``.
+    prefix : Tensor, optional
+        ``(B, P, d)`` vectors placed before the word embeddings; they do not count towards
+        the context.
+    before_block : callable, optional
+        ``before_block(i, x)`` returns the residual stream to feed to block ``i``.
+
+    Returns
+    -------
+    Tensor
+        ``(B, T, vocab)`` logits at the word positions; those of the prefix are dropped.
+
+    Raises
+    ------
+    ValueError
+        ``T`` exceeds the context.
     """
     n_pos = np.asarray(ids).shape[1]
     if n_pos > lm.config.context:
@@ -63,7 +109,22 @@ def lm_forward(
 
 
 def greedy(logits_fn: Callable[[IntArray], nn.Tensor], start: IntArray, steps: int) -> IntArray:
-    """Append ``steps`` argmax tokens to ``(B, T)`` ``start``, recomputing the logits each step."""
+    """Extend sequences by their most likely next token, recomputing the logits at every step.
+
+    Parameters
+    ----------
+    logits_fn : callable
+        Maps ``(B, T)`` ids to ``(B, T, vocab)`` logits.
+    start : numpy.ndarray
+        ``(B, T0)`` ids to continue.
+    steps : int
+        Number of tokens to add.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(B, T0 + steps)`` ids: ``start`` followed by the new tokens.
+    """
     _validation.integer(steps, "steps", 1)
     ids = np.asarray(start, dtype=np.int64)
     with nn.no_grad():
