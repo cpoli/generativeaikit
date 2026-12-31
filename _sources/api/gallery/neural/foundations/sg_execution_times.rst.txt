@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:03.214** total execution time for 9 files **from api/gallery/neural/foundations**:
+**00:05.119** total execution time for 11 files **from api/gallery/neural/foundations**:
 
 .. container::
 
@@ -32,8 +32,14 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_20_stochastic_gradient_descent.py` (``plot_20_stochastic_gradient_descent.py``)
+     - 00:01.017
+     - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_08_universal_approximation.py` (``plot_08_universal_approximation.py``)
      - 00:00.940
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_21_momentum.py` (``plot_21_momentum.py``)
+     - 00:00.887
      - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_foundations_plot_09_convolution.py` (``plot_09_convolution.py``)
      - 00:00.712

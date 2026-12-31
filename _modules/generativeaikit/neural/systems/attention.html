@@ -490,6 +490,18 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">sinusoidal_positions</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Fixed position codes: ``PE[p, 2i] = sin(p / 10000^(2i/d))``, ``PE[p, 2i+1] = cos(.)``.</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n : int</span>
+<span class="sd">        Number of positions.</span>
+<span class="sd">    dim : int</span>
+<span class="sd">        Length of each position vector.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        Encodings, of shape ``(n, dim)``.</span>
+
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
 <span class="sd">    A. Vaswani et al., "Attention is all you need", *NeurIPS*, 2017, sec. 3.5.</span>
@@ -539,7 +551,18 @@
 <div class="viewcode-block" id="KVCache.update">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.attention.KVCache.update">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">Tensor</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Append the new positions and return all keys and values so far."""</span>
+<span class="w">        </span><span class="sd">"""Append the new positions and return all keys and values so far.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        k, v : Tensor</span>
+<span class="sd">            Keys and values of the new tokens, of shape ``(batch, heads, new, head_dim)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        k, v : Tensor</span>
+<span class="sd">            All keys and values so far, of shape ``(batch, heads, length, head_dim)``.</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">=</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span>
         <span class="k">else</span><span class="p">:</span>
@@ -611,7 +634,23 @@
         <span class="n">mask</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">kv_cache</span><span class="p">:</span> <span class="n">KVCache</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Attend over ``x`` of shape ``(B, T, d_model)``."""</span>
+<span class="w">        </span><span class="sd">"""Attend over ``x`` of shape ``(B, T, d_model)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input, of shape ``(batch, time, d_model)``.</span>
+<span class="sd">        mask : array_like of bool, optional</span>
+<span class="sd">            True where attention is blocked. It broadcasts to ``(batch, heads, time, source)``,</span>
+<span class="sd">            where ``source`` counts the cached tokens too.</span>
+<span class="sd">        kv_cache : KVCache, optional</span>
+<span class="sd">            Keys and values of the earlier tokens, extended in place.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Same shape as `x`.</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span> <span class="ow">or</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_model</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected input (B, T, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">d_model</span><span class="si">}</span><span class="s2">), not </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">D</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
@@ -668,6 +707,21 @@
 <span class="sd">    which lets deep stacks train without warmup tricks (Xiong et al. 2020). With</span>
 <span class="sd">    ``causal=False`` every position attends to every other, as in an encoder.</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    d_model : int</span>
+<span class="sd">        Width of the block.</span>
+<span class="sd">    n_heads : int</span>
+<span class="sd">        Number of attention heads, a divisor of `d_model`.</span>
+<span class="sd">    rng : numpy.random.Generator or int, optional</span>
+<span class="sd">        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.</span>
+<span class="sd">    mlp_ratio : int, default 4</span>
+<span class="sd">        Hidden width of the MLP, in units of `d_model`.</span>
+<span class="sd">    dropout : float, default 0.0</span>
+<span class="sd">        Dropout probability, in ``[0, 1)``.</span>
+<span class="sd">    causal : bool, default True</span>
+<span class="sd">        Block attention to later tokens.</span>
+
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
 <span class="sd">    R. Xiong et al., "On layer normalization in the Transformer architecture", *ICML*,</span>
@@ -708,7 +762,23 @@
         <span class="n">mask</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">kv_cache</span><span class="p">:</span> <span class="n">KVCache</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Apply the block to ``x`` of shape ``(B, T, d_model)``."""</span>
+<span class="w">        </span><span class="sd">"""Apply the block to ``x`` of shape ``(B, T, d_model)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input, of shape ``(batch, time, d_model)``.</span>
+<span class="sd">        mask : array_like of bool, optional</span>
+<span class="sd">            True where attention is blocked. It broadcasts to ``(batch, heads, time, source)``,</span>
+<span class="sd">            where ``source`` counts the cached tokens too.</span>
+<span class="sd">        kv_cache : KVCache, optional</span>
+<span class="sd">            Keys and values of the earlier tokens, extended in place.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Same shape as `x`.</span>
+<span class="sd">        """</span>
         <span class="n">h</span><span class="p">:</span> <span class="n">Tensor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ln1</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">mask</span><span class="p">,</span> <span class="n">kv_cache</span><span class="p">))</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">h</span>
         <span class="n">out</span><span class="p">:</span> <span class="n">Tensor</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mlp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ln2</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>

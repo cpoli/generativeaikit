@@ -565,6 +565,18 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">perceptron_predict</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="n">PerceptronResult</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Classify ``X`` with a trained perceptron: ``sign(w.x + b)``, with 0 mapped to -1.</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    result : PerceptronResult</span>
+<span class="sd">        A trained perceptron.</span>
+<span class="sd">    X : numpy.ndarray</span>
+<span class="sd">        Inputs, of shape ``(n, d)``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        Predicted labels, -1 or 1, of shape ``(n,)``.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
@@ -587,6 +599,22 @@
 <span class="sd">    ``R`` is the largest norm of an augmented input ``(x, 1)`` and ``gamma`` the</span>
 <span class="sd">    smallest margin ``y (w.x + b) / ||(w, b)||`` of any separating hyperplane</span>
 <span class="sd">    ``(weights, bias)``; the bound holds for every visiting order.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    X : numpy.ndarray</span>
+<span class="sd">        Inputs, of shape ``(n, d)``.</span>
+<span class="sd">    y : numpy.ndarray</span>
+<span class="sd">        Labels, -1 or 1, of shape ``(n,)``.</span>
+<span class="sd">    weights : numpy.ndarray</span>
+<span class="sd">        Weights of a separating hyperplane, of shape ``(d,)``.</span>
+<span class="sd">    bias : float</span>
+<span class="sd">        Its bias.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        Largest number of mistakes the perceptron can make.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -686,6 +714,19 @@
 <a class="viewcode-back" href="../../../../../api/neural.html#generativeaikit.neural.systems.history.perceptron.least_squares">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">least_squares</span><span class="p">(</span><span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Array</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""The weights and bias that minimize the squared error in closed form, LMS's target.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    X : numpy.ndarray</span>
+<span class="sd">        Inputs, of shape ``(n, d)``.</span>
+<span class="sd">    d : numpy.ndarray</span>
+<span class="sd">        Targets, of shape ``(n,)``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    weights : numpy.ndarray</span>
+<span class="sd">        Of shape ``(d,)``.</span>
+<span class="sd">    bias : float</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>

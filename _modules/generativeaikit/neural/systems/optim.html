@@ -493,6 +493,13 @@
 <span class="sd">    ``step()`` updates every parameter that has a ``grad`` and skips the rest; the</span>
 <span class="sd">    learning rate may be changed between steps (see :func:`~generativeaikit.neural.train`).</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    params : iterable of Tensor</span>
+<span class="sd">        Parameters to update, for example ``model.parameters()``.</span>
+<span class="sd">    lr : float</span>
+<span class="sd">        Learning rate.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from generativeaikit import neural as nn</span>
@@ -541,6 +548,17 @@
 
 <span class="sd">    ``v &lt;- mu v + g``, ``p &lt;- p - lr v`` with ``g = grad + wd p`` (the PyTorch form of</span>
 <span class="sd">    Polyak momentum; ``mu = 0`` is plain SGD).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    params : iterable of Tensor</span>
+<span class="sd">        Parameters to update, for example ``model.parameters()``.</span>
+<span class="sd">    lr : float, default 0.01</span>
+<span class="sd">        Learning rate.</span>
+<span class="sd">    momentum : float, default 0.0</span>
+<span class="sd">        Fraction of the previous step kept in the velocity.</span>
+<span class="sd">    weight_decay : float, default 0.0</span>
+<span class="sd">        L2 penalty, added to the gradient.</span>
 
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
@@ -593,6 +611,20 @@
 <span class="sd">    ``p &lt;- p - lr m_hat / (sqrt(v_hat) + eps)``. ``weight_decay`` adds ``wd p`` to the</span>
 <span class="sd">    gradient (coupled L2); use :class:`AdamW` for decoupled decay.</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    params : iterable of Tensor</span>
+<span class="sd">        Parameters to update, for example ``model.parameters()``.</span>
+<span class="sd">    lr : float, default 1e-3</span>
+<span class="sd">        Learning rate.</span>
+<span class="sd">    betas : tuple of float, optional</span>
+<span class="sd">        Decay rates of the running means of the gradient and of its square.</span>
+<span class="sd">        Defaults to ``(0.9, 0.999)``.</span>
+<span class="sd">    eps : float, default 1e-8</span>
+<span class="sd">        Added to the denominator, to avoid a division by zero.</span>
+<span class="sd">    weight_decay : float, default 0.0</span>
+<span class="sd">        L2 penalty, added to the gradient.</span>
+
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
 <span class="sd">    D. P. Kingma and J. Ba, "Adam: a method for stochastic optimization", *ICLR*, 2015,</span>
@@ -605,7 +637,7 @@
 <span class="sd">    &gt;&gt;&gt; p = nn.Tensor(np.array([1.0]), requires_grad=True)</span>
 <span class="sd">    &gt;&gt;&gt; p.grad = np.array([5.0])</span>
 <span class="sd">    &gt;&gt;&gt; nn.Adam([p], lr=0.1).step()</span>
-<span class="sd">    &gt;&gt;&gt; bool(abs(p.data[0] - 0.9) &lt; 1e-6)</span>
+<span class="sd">    &gt;&gt;&gt; bool(np.isclose(p.data[0], 0.9, rtol=1e-6))</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
 
@@ -655,6 +687,20 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">AdamW</span><span class="p">(</span><span class="n">Adam</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Adam with decoupled weight decay: ``p &lt;- p - lr wd p`` beside the Adam step.</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    params : iterable of Tensor</span>
+<span class="sd">        Parameters to update, for example ``model.parameters()``.</span>
+<span class="sd">    lr : float, default 1e-3</span>
+<span class="sd">        Learning rate.</span>
+<span class="sd">    betas : tuple of float, optional</span>
+<span class="sd">        Decay rates of the running means of the gradient and of its square.</span>
+<span class="sd">        Defaults to ``(0.9, 0.999)``.</span>
+<span class="sd">    eps : float, default 1e-8</span>
+<span class="sd">        Added to the denominator, to avoid a division by zero.</span>
+<span class="sd">    weight_decay : float, default 0.01</span>
+<span class="sd">        Decoupled decay: each step shrinks the weights by ``lr * weight_decay``.</span>
+
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
 <span class="sd">    I. Loshchilov and F. Hutter, "Decoupled weight decay regularization", *ICLR*, 2019,</span>
@@ -693,7 +739,19 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">clip_grad_norm</span><span class="p">(</span><span class="n">params</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Tensor</span><span class="p">],</span> <span class="n">max_norm</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Scale all gradients together so their global L2 norm is at most ``max_norm``.</span>
 
-<span class="sd">    Returns the norm before clipping. Parameters without a gradient are ignored.</span>
+<span class="sd">    Parameters without a gradient are ignored.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    params : iterable of Tensor</span>
+<span class="sd">        Parameters whose gradients are scaled in place, for example ``model.parameters()``.</span>
+<span class="sd">    max_norm : float</span>
+<span class="sd">        Largest global norm allowed.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        The norm before clipping.</span>
 
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>

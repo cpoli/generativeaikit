@@ -480,6 +480,18 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">constant</span><span class="p">(</span><span class="n">step</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">lr</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The same rate at every step.</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    step : int</span>
+<span class="sd">        Current step, counted from 0.</span>
+<span class="sd">    lr : float</span>
+<span class="sd">        Learning rate.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        `lr`, at every step.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from generativeaikit import neural as nn</span>
@@ -496,6 +508,20 @@
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.schedules.linear_warmup">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">linear_warmup</span><span class="p">(</span><span class="n">step</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">lr</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">warmup</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``lr * min(1, (step + 1) / warmup)``: a linear ramp, then constant.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    step : int</span>
+<span class="sd">        Current step, counted from 0.</span>
+<span class="sd">    lr : float</span>
+<span class="sd">        Learning rate after the warmup.</span>
+<span class="sd">    warmup : int</span>
+<span class="sd">        Number of warmup steps, at least 1.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        Learning rate at `step`.</span>
 
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
@@ -521,6 +547,24 @@
 <span class="w">    </span><span class="sd">"""Linear warmup over ``warmup`` steps, then a half cosine from ``lr`` to ``min_lr``.</span>
 
 <span class="sd">    After ``total`` steps the rate stays at ``min_lr``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    step : int</span>
+<span class="sd">        Current step, counted from 0.</span>
+<span class="sd">    lr : float</span>
+<span class="sd">        Peak learning rate.</span>
+<span class="sd">    total : int</span>
+<span class="sd">        Step at which the rate reaches `min_lr`.</span>
+<span class="sd">    warmup : int, default 0</span>
+<span class="sd">        Number of linear warmup steps, fewer than `total`.</span>
+<span class="sd">    min_lr : float, default 0.0</span>
+<span class="sd">        Final learning rate, between 0 and `lr`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        Learning rate at `step`.</span>
 
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>

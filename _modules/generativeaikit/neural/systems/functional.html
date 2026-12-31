@@ -501,7 +501,7 @@
 
 
 <div class="viewcode-block" id="linear">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.progressive.linear">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.functional.linear">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">linear</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">weight</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">bias</span><span class="p">:</span> <span class="n">Tensor</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``x @ weight + bias`` over the last axis of ``x``, as one 2-D matrix product.</span>
 
@@ -560,13 +560,29 @@
 
 
 <div class="viewcode-block" id="layer_norm">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.progressive.layer_norm">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.functional.layer_norm">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">layer_norm</span><span class="p">(</span>
     <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">gain</span><span class="p">:</span> <span class="n">Tensor</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">bias</span><span class="p">:</span> <span class="n">Tensor</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">eps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-5</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Normalize the last axis to zero mean and unit variance, then scale and shift.</span>
 
 <span class="sd">    ``y = (x - mean) / sqrt(var + eps) * gain + bias``, with the biased variance.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x : Tensor</span>
+<span class="sd">        Input, of shape ``(..., dim)``.</span>
+<span class="sd">    gain : Tensor, optional</span>
+<span class="sd">        Learned scale, of shape ``(dim,)``. The default applies none.</span>
+<span class="sd">    bias : Tensor, optional</span>
+<span class="sd">        Learned shift, of shape ``(dim,)``. The default applies none.</span>
+<span class="sd">    eps : float, default 1e-5</span>
+<span class="sd">        Added to the variance, to avoid a division by zero.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Tensor</span>
+<span class="sd">        Same shape as `x`.</span>
 
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
@@ -577,7 +593,7 @@
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; from generativeaikit import neural as nn</span>
 <span class="sd">    &gt;&gt;&gt; y = nn.layer_norm(nn.Tensor([[1.0, 2.0, 3.0]]))</span>
-<span class="sd">    &gt;&gt;&gt; bool(abs(y.data.mean()) &lt; 1e-12)</span>
+<span class="sd">    &gt;&gt;&gt; bool(np.isclose(y.data.mean(), 0, atol=1e-12))</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="n">D</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
@@ -638,11 +654,25 @@
 
 
 <div class="viewcode-block" id="rms_norm">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.progressive.rms_norm">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.functional.rms_norm">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rms_norm</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">gain</span><span class="p">:</span> <span class="n">Tensor</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">eps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Divide the last axis by its root mean square, then scale: no centring, no bias.</span>
 
 <span class="sd">    ``y = x / sqrt(mean(x^2) + eps) * gain``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x : Tensor</span>
+<span class="sd">        Input, of shape ``(..., dim)``.</span>
+<span class="sd">    gain : Tensor, optional</span>
+<span class="sd">        Learned scale, of shape ``(dim,)``. The default applies none.</span>
+<span class="sd">    eps : float, default 1e-6</span>
+<span class="sd">        Added to the mean square, to avoid a division by zero.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Tensor</span>
+<span class="sd">        Same shape as `x`.</span>
 
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
@@ -673,7 +703,7 @@
 
 
 <div class="viewcode-block" id="scaled_dot_product_attention">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.progressive.scaled_dot_product_attention">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.functional.scaled_dot_product_attention">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">scaled_dot_product_attention</span><span class="p">(</span>
     <span class="n">q</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">mask</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
@@ -799,12 +829,24 @@
 
 
 <div class="viewcode-block" id="upsample">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.progressive.upsample">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.functional.upsample">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">upsample</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Nearest-neighbour upsampling of the trailing spatial axes of ``(B, C, *spatial)``.</span>
 
 <span class="sd">    Each value is repeated ``scale`` times along every spatial axis; the gradient sums</span>
 <span class="sd">    each ``scale``-sized block back into one entry.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x : Tensor</span>
+<span class="sd">        Input, of shape ``(batch, channels, *spatial)``.</span>
+<span class="sd">    scale : int</span>
+<span class="sd">        Number of times each entry is repeated along every spatial axis.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Tensor</span>
+<span class="sd">        Output, with every spatial axis `scale` times longer.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -839,9 +881,21 @@
 
 
 <div class="viewcode-block" id="avg_pool">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.progressive.avg_pool">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.functional.avg_pool">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">avg_pool</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Mean over non-overlapping ``size``-sided blocks of the spatial axes of ``(B, C, *spatial)``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x : Tensor</span>
+<span class="sd">        Input, of shape ``(batch, channels, *spatial)``.</span>
+<span class="sd">    size : int, default 2</span>
+<span class="sd">        Side of the window, which is also the stride.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Tensor</span>
+<span class="sd">        Window means, with every spatial axis `size` times shorter.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>

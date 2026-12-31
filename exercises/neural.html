@@ -834,6 +834,178 @@ Only an optimizer that rescales the gradient, as Adam does, separates the
 two, because it rescales <span class="math notranslate nohighlight">\(\lambda\theta\)</span> as well.</p>
 </div>
 </details></section>
+<section id="stochastic-gradient-descent-steps-1-t">
+<h2>12. Stochastic gradient descent: steps 1/t<a class="headerlink" href="#stochastic-gradient-descent-steps-1-t" title="Link to this heading">#</a></h2>
+<p>From
+<a class="reference internal" href="../api/gallery/neural/foundations/plot_20_stochastic_gradient_descent.html"><span class="doc">Stochastic gradient descent (Robbins and Monro 1951)</span></a>.
+Which estimator do the steps <span class="math notranslate nohighlight">\(a_t = 1/t\)</span> compute when the measurement is
+<span class="math notranslate nohighlight">\(g_t = \theta_t - x_t\)</span>, with <span class="math notranslate nohighlight">\(x_t\)</span> a noisy sample?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">theta</span> <span class="o">=</span> <span class="mf">10.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">sample</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">theta</span> <span class="o">-=</span> <span class="p">(</span><span class="n">theta</span> <span class="o">-</span> <span class="n">sample</span><span class="p">)</span> <span class="o">/</span> <span class="n">t</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">))</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The sample mean: <span class="math notranslate nohighlight">\(\theta_t = \frac{t-1}{t}\theta_{t-1} + \frac{1}{t}x_t\)</span>. The
+first step, of size 1, erases the starting point. The mean squared error of a mean of
+<span class="math notranslate nohighlight">\(t\)</span> samples with unit variance is <span class="math notranslate nohighlight">\(1/t\)</span>, the line in the example’s figure.</p>
+</div>
+</details></section>
+<section id="momentum-a-constant-slope">
+<h2>13. Momentum: a constant slope<a class="headerlink" href="#momentum-a-constant-slope" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/neural/foundations/plot_21_momentum.html"><span class="doc">Momentum (Polyak 1964, Nesterov 1983)</span></a>. How far does
+momentum <span class="math notranslate nohighlight">\(\mu\)</span> carry each step along a constant slope, compared with
+plain gradient descent?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">last_step</span><span class="p">(</span><span class="n">momentum</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">200</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">p</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">opt</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">SGD</span><span class="p">([</span><span class="n">p</span><span class="p">],</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">momentum</span><span class="o">=</span><span class="n">momentum</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="n">before</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="gp">... </span>        <span class="n">p</span><span class="o">.</span><span class="n">grad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="n">opt</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="nb">float</span><span class="p">((</span><span class="n">before</span> <span class="o">-</span> <span class="n">p</span><span class="o">.</span><span class="n">data</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">mu</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">last_step</span><span class="p">(</span><span class="n">mu</span><span class="p">)</span> <span class="o">/</span> <span class="n">last_step</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="go">0.5 2.0</span>
+<span class="go">0.9 10.0</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The velocity converges to <span class="math notranslate nohighlight">\(g(1 + \mu + \mu^2 + \dots) = g/(1-\mu)\)</span>, so
+<span class="math notranslate nohighlight">\(\mu = 0.9\)</span> multiplies the step by 10. This is why a learning rate tuned without
+momentum is too large with it.</p>
+</div>
+</details></section>
+<section id="he-initialization-the-leaky-rectifier">
+<h2>14. He initialization: the leaky rectifier<a class="headerlink" href="#he-initialization-the-leaky-rectifier" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/neural/deep/plot_22_he_initialization.html"><span class="doc">He initialization (He et al. 2015)</span></a>. A leaky
+rectifier multiplies negative inputs by <span class="math notranslate nohighlight">\(a\)</span> instead of 0. Which gain
+<span class="math notranslate nohighlight">\(g\)</span>, with <span class="math notranslate nohighlight">\(\operatorname{Var}(W) = g^2/n_\text{in}\)</span>, keeps the
+size of the signal?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">kept</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">z</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">gain</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">gain</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">gain</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">kept</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)))</span>
+<span class="go">0.0 1.414 True</span>
+<span class="go">0.2 1.387 True</span>
+<span class="go">1.0 1.0 True</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Half of the mean square passes unchanged and the other half is multiplied by
+<span class="math notranslate nohighlight">\(a^2\)</span>, so a fraction <span class="math notranslate nohighlight">\((1 + a^2)/2\)</span> is left and <span class="math notranslate nohighlight">\(g = \sqrt{2/(1 + a^2)}\)</span>.
+It is He’s <span class="math notranslate nohighlight">\(\sqrt 2\)</span> for a rectifier and 1 for a linear unit.</p>
+</div>
+</details></section>
+<section id="adagrad-and-rmsprop-the-distance-travelled">
+<h2>15. AdaGrad and RMSProp: the distance travelled<a class="headerlink" href="#adagrad-and-rmsprop-the-distance-travelled" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/neural/deep/plot_23_adagrad_rmsprop.html"><span class="doc">AdaGrad and RMSProp (Duchi et al. 2011, Tieleman and Hinton 2012)</span></a>. Under a constant
+gradient, how far does AdaGrad travel in <span class="math notranslate nohighlight">\(t\)</span> steps, and how far does
+RMSProp?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">travel</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">steps</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">p</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">opt</span> <span class="o">=</span> <span class="n">method</span><span class="p">([</span><span class="n">p</span><span class="p">],</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="n">p</span><span class="o">.</span><span class="n">grad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="n">opt</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="o">-</span><span class="n">p</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">steps</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">10_000</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">steps</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">travel</span><span class="p">(</span><span class="n">history</span><span class="o">.</span><span class="n">AdaGrad</span><span class="p">,</span> <span class="n">steps</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">travel</span><span class="p">(</span><span class="n">history</span><span class="o">.</span><span class="n">RMSProp</span><span class="p">,</span> <span class="n">steps</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="go">100 1.86 10.9</span>
+<span class="go">10000 19.85 1000.9</span>
+</pre></div>
+</div>
+<p class="sd-card-text">AdaGrad’s steps add up to <span class="math notranslate nohighlight">\(\eta\sum 1/\sqrt{t} \approx 2\eta\sqrt{t}\)</span>, and
+RMSProp’s to about <span class="math notranslate nohighlight">\(\eta t\)</span>. Both can reach any point, but AdaGrad needs four times
+as many steps to go twice as far.</p>
+</div>
+</details></section>
+<section id="gradient-clipping-the-direction-of-the-step">
+<h2>16. Gradient clipping: the direction of the step<a class="headerlink" href="#gradient-clipping-the-direction-of-the-step" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/neural/deep/plot_24_gradient_clipping.html"><span class="doc">Gradient clipping (Pascanu et al. 2013)</span></a>. Does clipping
+the norm change the direction of the step? Compare it with clipping each
+component to <span class="math notranslate nohighlight">\([-c, c]\)</span>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">30.0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">grad</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">norm</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">clip_grad_norm</span><span class="p">([</span><span class="n">p</span><span class="p">],</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">cosine</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">u</span> <span class="o">@</span> <span class="n">v</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">cosine</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">grad</span><span class="p">,</span> <span class="n">g</span><span class="p">),</span> <span class="mi">1</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">))</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">cosine</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">g</span><span class="p">)),</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">0.93</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Clipping the norm multiplies the whole gradient by one number, so the step is still a
+descent direction, only shorter. Clipping each component turns it towards the small
+components.</p>
+</div>
+</details></section>
+<section id="random-labels-counting-labellings">
+<h2>17. Random labels: counting labellings<a class="headerlink" href="#random-labels-counting-labellings" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/neural/deep/plot_25_random_labels.html"><span class="doc">Networks that memorize random labels (Zhang et al. 2017)</span></a>. How many
+labellings of <span class="math notranslate nohighlight">\(n\)</span> samples in 10 classes must a network be able to
+produce if it can memorize any of them? How many bits is that per sample?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">n</span> <span class="o">=</span> <span class="mi">300</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="n">n</span><span class="p">))</span> <span class="o">-</span> <span class="mi">1</span>  <span class="c1"># the power of ten</span>
+<span class="go">300</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="mi">10</span><span class="p">)),</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># bits per sample</span>
+<span class="go">3.32</span>
+</pre></div>
+</div>
+<p class="sd-card-text">All <span class="math notranslate nohighlight">\(10^n\)</span> of them, or <span class="math notranslate nohighlight">\(n \log_2 10\)</span> bits: about 1000 bits for the 300
+digits of the example, stored in 19210 parameters. A bound that depends only on the
+number of functions the network can represent is then empty, because it must also hold
+for the random labels, where the test accuracy is at chance.</p>
+</div>
+</details></section>
+<section id="the-neural-tangent-kernel-what-is-learned-first">
+<h2>18. The neural tangent kernel: what is learned first<a class="headerlink" href="#the-neural-tangent-kernel-what-is-learned-first" title="Link to this heading">#</a></h2>
+<p>From <a class="reference internal" href="../api/gallery/neural/deep/plot_26_neural_tangent_kernel.html"><span class="doc">The neural tangent kernel (Jacot et al. 2018)</span></a>. Which part
+of the error does training with a constant kernel remove first?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">eigenvalues</span><span class="p">,</span> <span class="n">modes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">history</span><span class="o">.</span><span class="n">relu_ntk</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">start</span> <span class="o">=</span> <span class="n">residual</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># the same amount of each mode</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">K</span><span class="p">,</span> <span class="n">lr</span> <span class="o">=</span> <span class="n">history</span><span class="o">.</span><span class="n">relu_ntk</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">eigenvalues</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">residual</span> <span class="o">=</span> <span class="n">residual</span> <span class="o">-</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">K</span> <span class="o">@</span> <span class="n">residual</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">left</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">residual</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">eigenvalues</span><span class="p">)</span> <span class="o">**</span> <span class="mi">10</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">))</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">left</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">1e-12</span><span class="p">))</span>  <span class="c1"># less is left of the larger eigenvalues</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The components along the eigenvectors with the largest eigenvalues: each one shrinks by
+its own factor <span class="math notranslate nohighlight">\(1 - \eta\lambda\)</span> per step. For the usual kernels these are the
+smooth functions, so a wide network fits the broad trend before the details, and
+stopping early leaves the details out.</p>
+</div>
+</details></section>
 </section>
 
 
@@ -894,6 +1066,13 @@ two, because it rescales <span class="math notranslate nohighlight">\(\lambda\th
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#normalization-what-each-one-ignores">9. Normalization: what each one ignores</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gradient-checkpointing-recursive-segments">10. Gradient checkpointing: recursive segments</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weight-decay-sgd-makes-no-distinction">11. Weight decay: SGD makes no distinction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stochastic-gradient-descent-steps-1-t">12. Stochastic gradient descent: steps 1/t</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#momentum-a-constant-slope">13. Momentum: a constant slope</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#he-initialization-the-leaky-rectifier">14. He initialization: the leaky rectifier</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adagrad-and-rmsprop-the-distance-travelled">15. AdaGrad and RMSProp: the distance travelled</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gradient-clipping-the-direction-of-the-step">16. Gradient clipping: the direction of the step</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#random-labels-counting-labellings">17. Random labels: counting labellings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-neural-tangent-kernel-what-is-learned-first">18. The neural tangent kernel: what is learned first</a></li>
 </ul>
   </nav></div>
 

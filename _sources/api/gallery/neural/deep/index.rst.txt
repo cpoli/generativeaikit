@@ -6,8 +6,9 @@ Training deep networks, 1991--2019
 ----------------------------------
 
 Why deep stacks are hard to train and the fixes that made them work: initialization,
-rectifiers, dropout, adaptive optimizers, normalization, residual connections,
-checkpointing and decoupled weight decay.
+rectifiers, adaptive optimizers, gradient clipping, dropout, normalization, residual
+connections, checkpointing and decoupled weight decay. Then two results on why trained
+networks work: memorized random labels and the neural tangent kernel.
 
 
 .. raw:: html
@@ -191,6 +192,91 @@ checkpointing and decoupled weight decay.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A rectifier sets half of its inputs to zero, and with them half of the signal&#x27;s mean square. Weights with the variance of Glorot and Bengio, 1/n for square layers, then shrink the signal by 1/\sqrt{2} per layer. He et al. double the variance:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_22_he_initialization_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_22_he_initialization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">He initialization (He et al. 2015)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="One learning rate rarely suits every parameter. AdaGrad divides each parameter&#x27;s step by the root of the sum of its squared gradients, so parameters that seldom receive a gradient keep large steps. RMSProp replaces the sum by a running average:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_23_adagrad_rmsprop_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_23_adagrad_rmsprop`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">AdaGrad and RMSProp (Duchi et al. 2011, Tieleman and Hinton 2012)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A recurrent network applies the same weights many times, and its loss can have cliffs: narrow walls where the gradient is hundreds of times larger than around them. One step taken on the wall throws the weights far away. Pascanu, Mikolov and Bengio limit the length of the gradient and keep its direction:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_24_gradient_clipping_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_24_gradient_clipping`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gradient clipping (Pascanu et al. 2013)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Classical bounds explain generalization by the limited capacity of the model. Zhang et al. replace the training labels by random ones: the same network, with the same optimizer, still reaches zero training error. Its capacity is enough to memorize the training set, so capacity alone cannot explain why it generalizes on the true labels.">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_25_random_labels_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_25_random_labels`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Networks that memorize random labels (Zhang et al. 2017)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Gradient descent moves the outputs of a network through the kernel formed by the gradients of its outputs:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/deep/images/thumb/sphx_glr_plot_26_neural_tangent_kernel_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/deep/plot_26_neural_tangent_kernel`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The neural tangent kernel (Jacot et al. 2018)</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -211,4 +297,9 @@ checkpointing and decoupled weight decay.
    /api/gallery/neural/deep/plot_17_layer_norm
    /api/gallery/neural/deep/plot_18_checkpointing
    /api/gallery/neural/deep/plot_19_adamw
+   /api/gallery/neural/deep/plot_22_he_initialization
+   /api/gallery/neural/deep/plot_23_adagrad_rmsprop
+   /api/gallery/neural/deep/plot_24_gradient_clipping
+   /api/gallery/neural/deep/plot_25_random_labels
+   /api/gallery/neural/deep/plot_26_neural_tangent_kernel
 

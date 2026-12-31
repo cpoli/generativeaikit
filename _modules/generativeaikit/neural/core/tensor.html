@@ -514,6 +514,11 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">is_grad_enabled</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Whether new operations are recorded on the tape (see :class:`no_grad`).</span>
 
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        False inside :func:`no_grad`, True otherwise.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from generativeaikit import neural as nn</span>
@@ -656,6 +661,11 @@
 <span class="sd">            Maps the output gradient ``g`` to one gradient (or ``None``) per parent,</span>
 <span class="sd">            each with that parent's shape.</span>
 
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            The result, linked to its parents when gradients are recorded and a parent needs one.</span>
+
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import numpy as np</span>
@@ -663,7 +673,7 @@
 <span class="sd">        &gt;&gt;&gt; x = nn.Tensor([1.0, 2.0], requires_grad=True)</span>
 <span class="sd">        &gt;&gt;&gt; y = nn.Tensor.from_op(np.sin(x.data), (x,), lambda g: (g * np.cos(x.data),))</span>
 <span class="sd">        &gt;&gt;&gt; y.sum().backward()</span>
-<span class="sd">        &gt;&gt;&gt; bool(np.allclose(x.grad, np.cos([1.0, 2.0])))</span>
+<span class="sd">        &gt;&gt;&gt; bool(np.allclose(x.grad, np.cos([1.0, 2.0]), rtol=1e-6))</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="n">out</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
@@ -708,28 +718,52 @@
 <div class="viewcode-block" id="Tensor.item">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.tensor.Tensor.item">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">item</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The single value of a one-element tensor as a Python float."""</span>
+<span class="w">        </span><span class="sd">"""The single value of a one-element tensor as a Python float.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        float</span>
+<span class="sd">            The value.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">item</span><span class="p">())</span></div>
 
 
 <div class="viewcode-block" id="Tensor.numpy">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.tensor.Tensor.numpy">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">numpy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The underlying array (not a copy)."""</span>
+<span class="w">        </span><span class="sd">"""The underlying array (not a copy).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        numpy.ndarray</span>
+<span class="sd">            The data itself, not a copy: writing to it changes the tensor.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span></div>
 
 
 <div class="viewcode-block" id="Tensor.detach">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.tensor.Tensor.detach">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">detach</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""A constant tensor sharing ``data``, cut off from the tape."""</span>
+<span class="w">        </span><span class="sd">"""A constant tensor sharing ``data``, cut off from the tape.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            A constant that shares this tensor's data.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">Tensor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Tensor.retain_grad">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.tensor.Tensor.retain_grad">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">retain_grad</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Keep ``grad`` on this intermediate after :meth:`backward`; returns ``self``."""</span>
+<span class="w">        </span><span class="sd">"""Keep ``grad`` on this intermediate after :meth:`backward`; returns ``self``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            This tensor, so that calls can be chained.</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_retain</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">return</span> <span class="bp">self</span></div>
 
@@ -864,21 +898,60 @@
 <div class="viewcode-block" id="Tensor.sum">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.tensor.Tensor.sum">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">keepdims</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.sum`."""</span>
+<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.sum`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        axis : int, tuple of int or None, default None</span>
+<span class="sd">            Axis or axes to reduce. None reduces over all of them.</span>
+<span class="sd">        keepdims : bool, default False</span>
+<span class="sd">            Keep the reduced axes, with length 1.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Sum over `axis`.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_ops</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="n">keepdims</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Tensor.mean">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.tensor.Tensor.mean">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">keepdims</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.mean`."""</span>
+<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.mean`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        axis : int, tuple of int or None, default None</span>
+<span class="sd">            Axis or axes to reduce. None reduces over all of them.</span>
+<span class="sd">        keepdims : bool, default False</span>
+<span class="sd">            Keep the reduced axes, with length 1.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Mean over `axis`.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_ops</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="n">keepdims</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Tensor.max">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.tensor.Tensor.max">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">keepdims</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.max`."""</span>
+<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.max`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        axis : int, tuple of int or None, default None</span>
+<span class="sd">            Axis or axes to reduce. None reduces over all of them.</span>
+<span class="sd">        keepdims : bool, default False</span>
+<span class="sd">            Keep the reduced axes, with length 1.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Maximum over `axis`.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_ops</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="n">keepdims</span><span class="p">)</span></div>
 
 
@@ -886,7 +959,18 @@
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.tensor.Tensor.reshape">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">reshape</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">shape</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.reshape`; accepts ``reshape(2, 3)`` or ``reshape((2,</span>
-<span class="sd">        3))``."""</span>
+<span class="sd">        3))``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        *shape : int or sequence of int</span>
+<span class="sd">            New shape, as separate integers or one sequence. One entry may be -1.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            The same values, in the new shape.</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">list</span><span class="p">)):</span>
             <span class="n">shape</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
         <span class="k">return</span> <span class="n">_ops</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">shape</span><span class="p">)</span></div>
@@ -895,28 +979,72 @@
 <div class="viewcode-block" id="Tensor.transpose">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.tensor.Tensor.transpose">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">axes</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.transpose`; no arguments reverses the axes."""</span>
+<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.transpose`; no arguments reverses the axes.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        *axes : int</span>
+<span class="sd">            Permutation of the axes. With none given, their order is reversed.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            This tensor with its axes permuted.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_ops</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axes</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Tensor.softmax">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.tensor.Tensor.softmax">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">softmax</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.softmax`."""</span>
+<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.softmax`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        axis : int, default -1</span>
+<span class="sd">            Axis to normalize over.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Probabilities along `axis`, of the same shape.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_ops</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Tensor.log_softmax">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.tensor.Tensor.log_softmax">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">log_softmax</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.log_softmax`."""</span>
+<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.log_softmax`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        axis : int, default -1</span>
+<span class="sd">            Axis to normalize over.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Log-probabilities along `axis`, of the same shape.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_ops</span><span class="o">.</span><span class="n">log_softmax</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Tensor.astype">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.core.tensor.Tensor.astype">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">astype</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dtype</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">DTypeLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.astype`."""</span>
+<span class="w">        </span><span class="sd">"""See :func:`generativeaikit.neural.astype`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        dtype : dtype</span>
+<span class="sd">            ``float16``, ``float32`` or ``float64``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            This tensor in the new precision.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_ops</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dtype</span><span class="p">)</span></div>
 </div>
 

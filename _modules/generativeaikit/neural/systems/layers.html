@@ -519,7 +519,7 @@
 
 
 <div class="viewcode-block" id="Linear">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.Linear">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.Linear">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Linear</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""``y = x @ weight + bias`` on the last axis.</span>
 
@@ -558,20 +558,42 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">bias</span> <span class="o">=</span> <span class="n">_param</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">out_features</span><span class="p">))</span> <span class="k">if</span> <span class="n">bias</span> <span class="k">else</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="Linear.forward">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.Linear.forward">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.Linear.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Apply the layer to ``x`` of shape ``(..., in_features)``."""</span>
+<span class="w">        </span><span class="sd">"""Apply the layer to ``x`` of shape ``(..., in_features)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input, of shape ``(..., in_features)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Output, of shape ``(..., out_features)``.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">F</span><span class="o">.</span><span class="n">linear</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bias</span><span class="p">)</span></div>
 </div>
 
 
 
 <div class="viewcode-block" id="Embedding">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.Embedding">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.Embedding">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Embedding</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A lookup table: integer ids ``(...)`` to vectors ``(..., dim)``.</span>
 
 <span class="sd">    The weight starts as ``N(0, std^2)``; its gradient scatter-adds into the rows used.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    num_embeddings : int</span>
+<span class="sd">        Number of rows, for example the vocabulary size.</span>
+<span class="sd">    dim : int</span>
+<span class="sd">        Length of each vector.</span>
+<span class="sd">    rng : numpy.random.Generator or int, optional</span>
+<span class="sd">        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.</span>
+<span class="sd">    std : float, default 0.02</span>
+<span class="sd">        Standard deviation of the initial weights.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -590,9 +612,19 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">weight</span> <span class="o">=</span> <span class="n">_param</span><span class="p">(</span><span class="n">init_normal</span><span class="p">((</span><span class="n">num_embeddings</span><span class="p">,</span> <span class="n">dim</span><span class="p">),</span> <span class="n">as_rng</span><span class="p">(</span><span class="n">rng</span><span class="p">),</span> <span class="n">std</span><span class="p">))</span>
 
 <div class="viewcode-block" id="Embedding.forward">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.Embedding.forward">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.Embedding.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Look up integer ``ids`` in ``[0, num_embeddings)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        ids : array_like of int</span>
+<span class="sd">            Row indices, of any shape ``(...)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            The selected rows, of shape ``(..., dim)``.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -610,16 +642,23 @@
 
 
 <div class="viewcode-block" id="LayerNorm">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.LayerNorm">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.LayerNorm">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LayerNorm</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Layer normalization over the last axis with a learned gain and bias (Ba et al. 2016).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    dim : int</span>
+<span class="sd">        Length of the last axis, which is normalized.</span>
+<span class="sd">    eps : float, default 1e-5</span>
+<span class="sd">        Added under the square root, to avoid a division by zero.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; from generativeaikit import neural as nn</span>
 <span class="sd">    &gt;&gt;&gt; y = nn.LayerNorm(3)(nn.Tensor([[1.0, 2.0, 6.0]]))</span>
-<span class="sd">    &gt;&gt;&gt; bool(abs(y.data.std() - 1) &lt; 1e-4)</span>
+<span class="sd">    &gt;&gt;&gt; bool(np.isclose(y.data.std(), 1, rtol=1e-6, atol=1e-4))</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
 
@@ -632,18 +671,36 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">bias</span> <span class="o">=</span> <span class="n">_param</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">dim</span><span class="p">))</span>
 
 <div class="viewcode-block" id="LayerNorm.forward">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.LayerNorm.forward">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.LayerNorm.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Normalize ``x`` of shape ``(..., dim)``."""</span>
+<span class="w">        </span><span class="sd">"""Normalize ``x`` of shape ``(..., dim)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input, of shape ``(..., dim)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Same shape as `x`.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">F</span><span class="o">.</span><span class="n">layer_norm</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gain</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bias</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">)</span></div>
 </div>
 
 
 
 <div class="viewcode-block" id="RMSNorm">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.RMSNorm">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.RMSNorm">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RMSNorm</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Root-mean-square normalization with a learned gain (Zhang &amp; Sennrich 2019).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    dim : int</span>
+<span class="sd">        Length of the last axis, which is normalized.</span>
+<span class="sd">    eps : float, default 1e-6</span>
+<span class="sd">        Added under the square root, to avoid a division by zero.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -660,22 +717,42 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">gain</span> <span class="o">=</span> <span class="n">_param</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">dim</span><span class="p">))</span>
 
 <div class="viewcode-block" id="RMSNorm.forward">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.RMSNorm.forward">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.RMSNorm.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Normalize ``x`` of shape ``(..., dim)``."""</span>
+<span class="w">        </span><span class="sd">"""Normalize ``x`` of shape ``(..., dim)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input, of shape ``(..., dim)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Same shape as `x`.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">F</span><span class="o">.</span><span class="n">rms_norm</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gain</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">)</span></div>
 </div>
 
 
 
 <div class="viewcode-block" id="BatchNorm">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.BatchNorm">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.BatchNorm">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BatchNorm</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Batch normalization over every axis but the channel axis 1 (Ioffe &amp; Szegedy 2015).</span>
 
 <span class="sd">    Training mode normalizes with the batch mean and biased variance and moves the</span>
 <span class="sd">    running averages by ``running = (1 - momentum) running + momentum batch``; evaluation</span>
 <span class="sd">    mode uses the running averages.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    channels : int</span>
+<span class="sd">        Number of channels, the length of axis 1.</span>
+<span class="sd">    momentum : float, default 0.1</span>
+<span class="sd">        Weight of the current batch in the running mean and variance.</span>
+<span class="sd">    eps : float, default 1e-5</span>
+<span class="sd">        Added to the variance, to avoid a division by zero.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -696,7 +773,7 @@
 <span class="sd">    &gt;&gt;&gt; from generativeaikit import neural as nn</span>
 <span class="sd">    &gt;&gt;&gt; bn = nn.BatchNorm(2)</span>
 <span class="sd">    &gt;&gt;&gt; y = bn(nn.Tensor(np.random.default_rng(0).normal(3, 2, size=(64, 2, 4, 4))))</span>
-<span class="sd">    &gt;&gt;&gt; bool(np.allclose(y.data.mean(axis=(0, 2, 3)), 0))</span>
+<span class="sd">    &gt;&gt;&gt; bool(np.allclose(y.data.mean(axis=(0, 2, 3)), 0, atol=1e-12))</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
 
@@ -711,9 +788,20 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">eps</span> <span class="o">=</span> <span class="n">eps</span>
 
 <div class="viewcode-block" id="BatchNorm.forward">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.BatchNorm.forward">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.BatchNorm.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Normalize ``x`` of shape ``(B, C, ...)``."""</span>
+<span class="w">        </span><span class="sd">"""Normalize ``x`` of shape ``(B, C, ...)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input, of shape ``(batch, channels, ...)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Same shape as `x`.</span>
+<span class="sd">        """</span>
         <span class="n">axes</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">*</span><span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span><span class="p">))</span>
         <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="p">,)</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">training</span><span class="p">:</span>
@@ -784,12 +872,27 @@
 
 
 <div class="viewcode-block" id="Conv2d">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.Conv2d">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.Conv2d">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Conv2d</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""2-D cross-correlation by im2col: one matrix product over all patches.</span>
 
 <span class="sd">    Input ``(B, C_in, H, W)``, weight ``(C_out, C_in, k, k)``, output</span>
 <span class="sd">    ``(B, C_out, (H + 2p - k) // s + 1, (W + 2p - k) // s + 1)``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    in_channels, out_channels : int</span>
+<span class="sd">        Number of channels of the input and of the output.</span>
+<span class="sd">    kernel_size : int</span>
+<span class="sd">        Side of the square kernel.</span>
+<span class="sd">    stride : int, default 1</span>
+<span class="sd">        Step of the kernel over the input.</span>
+<span class="sd">    padding : int, default 0</span>
+<span class="sd">        Zeros added on each side of the input.</span>
+<span class="sd">    bias : bool, default True</span>
+<span class="sd">        Add a learned bias per output channel.</span>
+<span class="sd">    rng : numpy.random.Generator or int, optional</span>
+<span class="sd">        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.</span>
 
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
@@ -827,9 +930,21 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">bias</span> <span class="o">=</span> <span class="n">_param</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">out_channels</span><span class="p">))</span> <span class="k">if</span> <span class="n">bias</span> <span class="k">else</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="Conv2d.forward">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.Conv2d.forward">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.Conv2d.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Convolve ``x`` of shape ``(B, C_in, H, W)``."""</span>
+<span class="w">        </span><span class="sd">"""Convolve ``x`` of shape ``(B, C_in, H, W)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input, of shape ``(batch, in_channels, height, width)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Output, of shape ``(batch, out_channels, H, W)``, where</span>
+<span class="sd">            ``H = (height + 2 * padding - kernel_size) // stride + 1`` and likewise for ``W``.</span>
+<span class="sd">        """</span>
         <span class="n">s</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stride</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">padding</span>
         <span class="k">return</span> <span class="n">_conv2d</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">bias</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="p">),</span> <span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span></div>
 </div>
@@ -837,7 +952,7 @@
 
 
 <div class="viewcode-block" id="ConvTranspose2d">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.ConvTranspose2d">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.ConvTranspose2d">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ConvTranspose2d</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Transposed convolution: the adjoint of :class:`Conv2d`, which upsamples by ``stride``.</span>
 
@@ -846,6 +961,21 @@
 <span class="sd">    copy of the kernel to the output; a kernel size that the stride does not divide</span>
 <span class="sd">    overlaps unevenly and leaves checkerboard artefacts (Odena, Dumoulin &amp; Olah 2016),</span>
 <span class="sd">    which :class:`Upsample` followed by :class:`Conv2d` avoids.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    in_channels, out_channels : int</span>
+<span class="sd">        Number of channels of the input and of the output.</span>
+<span class="sd">    kernel_size : int</span>
+<span class="sd">        Side of the square kernel.</span>
+<span class="sd">    stride : int, default 1</span>
+<span class="sd">        Spacing of the input entries in the output.</span>
+<span class="sd">    padding : int, default 0</span>
+<span class="sd">        Entries cropped from each side of the output.</span>
+<span class="sd">    bias : bool, default True</span>
+<span class="sd">        Add a learned bias per output channel.</span>
+<span class="sd">    rng : numpy.random.Generator or int, optional</span>
+<span class="sd">        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.</span>
 
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
@@ -884,9 +1014,21 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">bias</span> <span class="o">=</span> <span class="n">_param</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">out_channels</span><span class="p">))</span> <span class="k">if</span> <span class="n">bias</span> <span class="k">else</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="ConvTranspose2d.forward">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.ConvTranspose2d.forward">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.ConvTranspose2d.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Upsample ``x`` of shape ``(B, C_in, H, W)``."""</span>
+<span class="w">        </span><span class="sd">"""Upsample ``x`` of shape ``(B, C_in, H, W)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input, of shape ``(batch, in_channels, height, width)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Output, of shape ``(batch, out_channels, H, W)``, where</span>
+<span class="sd">            ``H = (height - 1) * stride - 2 * padding + kernel_size`` and likewise for ``W``.</span>
+<span class="sd">        """</span>
         <span class="n">C</span><span class="p">,</span> <span class="n">O</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">shape</span>
         <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">4</span> <span class="ow">or</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">C</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected input (B, </span><span class="si">{</span><span class="n">C</span><span class="si">}</span><span class="s2">, H, W), not </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -907,9 +1049,24 @@
 
 
 <div class="viewcode-block" id="Conv1d">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.Conv1d">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.Conv1d">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Conv1d</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""1-D cross-correlation over ``(B, C_in, L)``: a :class:`Conv2d` with height 1.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    in_channels, out_channels : int</span>
+<span class="sd">        Number of channels of the input and of the output.</span>
+<span class="sd">    kernel_size : int</span>
+<span class="sd">        Length of the kernel.</span>
+<span class="sd">    stride : int, default 1</span>
+<span class="sd">        Step of the kernel over the input.</span>
+<span class="sd">    padding : int, default 0</span>
+<span class="sd">        Zeros added on each side of the input.</span>
+<span class="sd">    bias : bool, default True</span>
+<span class="sd">        Add a learned bias per output channel.</span>
+<span class="sd">    rng : numpy.random.Generator or int, optional</span>
+<span class="sd">        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -941,9 +1098,21 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">bias</span> <span class="o">=</span> <span class="n">_param</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">out_channels</span><span class="p">))</span> <span class="k">if</span> <span class="n">bias</span> <span class="k">else</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="Conv1d.forward">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.Conv1d.forward">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.Conv1d.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Convolve ``x`` of shape ``(B, C_in, L)``."""</span>
+<span class="w">        </span><span class="sd">"""Convolve ``x`` of shape ``(B, C_in, L)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input, of shape ``(batch, in_channels, length)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Output, of shape ``(batch, out_channels, L)``, where</span>
+<span class="sd">            ``L = (length + 2 * padding - kernel_size) // stride + 1``.</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected input (B, C, L), not </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">O</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">shape</span>
@@ -956,12 +1125,17 @@
 
 
 <div class="viewcode-block" id="Upsample">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.Upsample">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.Upsample">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Upsample</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Nearest-neighbour upsampling by an integer ``scale`` (see :func:`upsample`).</span>
 
 <span class="sd">    Followed by a :class:`Conv2d`, it replaces a transposed convolution without its</span>
 <span class="sd">    checkerboard artefacts (Odena, Dumoulin &amp; Olah, *Distill*, 2016).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    scale : int</span>
+<span class="sd">        Number of times each entry is repeated along every spatial axis.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -977,18 +1151,36 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">scale</span> <span class="o">=</span> <span class="n">scale</span>
 
 <div class="viewcode-block" id="Upsample.forward">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.Upsample.forward">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.Upsample.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Upsample ``x`` of shape ``(B, C, *spatial)``."""</span>
+<span class="w">        </span><span class="sd">"""Upsample ``x`` of shape ``(B, C, *spatial)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input, of shape ``(batch, channels, *spatial)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Output, with every spatial axis `scale` times longer.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">F</span><span class="o">.</span><span class="n">upsample</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale</span><span class="p">)</span></div>
 </div>
 
 
 
 <div class="viewcode-block" id="Dropout">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.Dropout">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.Dropout">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Dropout</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Inverted dropout in training mode, the identity in evaluation mode.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    p : float</span>
+<span class="sd">        Probability of zeroing an entry, in ``[0, 1)``.</span>
+<span class="sd">    rng : numpy.random.Generator or int, optional</span>
+<span class="sd">        Generator, or seed, for the masks. Defaults to ``DEFAULT_SEED``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -1008,21 +1200,41 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">rng</span> <span class="o">=</span> <span class="n">as_rng</span><span class="p">(</span><span class="n">rng</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Dropout.forward">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.Dropout.forward">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.Dropout.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Drop entries of ``x`` (training mode only)."""</span>
+<span class="w">        </span><span class="sd">"""Drop entries of ``x`` (training mode only).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input, of any shape.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Same shape as `x`; in evaluation mode, `x` itself.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">ops</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">training</span> <span class="k">else</span> <span class="n">x</span></div>
 </div>
 
 
 
 <div class="viewcode-block" id="LSTMCell">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.LSTMCell">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.LSTMCell">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LSTMCell</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""One step of a long short-term memory cell; gates in the order i, f, g, o.</span>
 
 <span class="sd">    ``c' = f * c + i * g`` and ``h' = o * tanh(c')``, with ``i, f, o`` sigmoids and ``g`` a</span>
 <span class="sd">    tanh of ``x W_x + h W_h + b``. The forget-gate bias starts at 1 (Jozefowicz et al. 2015).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    input_size : int</span>
+<span class="sd">        Length of the input vector at each step.</span>
+<span class="sd">    hidden_size : int</span>
+<span class="sd">        Length of the hidden state.</span>
+<span class="sd">    rng : numpy.random.Generator or int, optional</span>
+<span class="sd">        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.</span>
 
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
@@ -1053,11 +1265,24 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">bias</span> <span class="o">=</span> <span class="n">_param</span><span class="p">(</span><span class="n">bias</span><span class="p">)</span>
 
 <div class="viewcode-block" id="LSTMCell.forward">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.LSTMCell.forward">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.LSTMCell.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">Tensor</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">Tensor</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Advance ``(h, c)`` (zeros by default) by one input ``x`` of shape ``(B, in)``."""</span>
+<span class="w">        </span><span class="sd">"""Advance ``(h, c)`` (zeros by default) by one input ``x`` of shape ``(B, in)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input at this step, of shape ``(batch, input_size)``.</span>
+<span class="sd">        state : tuple of Tensor, optional</span>
+<span class="sd">            Hidden and cell states ``(h, c)`` of the previous step. The default is zeros.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        h, c : Tensor</span>
+<span class="sd">            The new states, each of shape ``(batch, hidden_size)``.</span>
+<span class="sd">        """</span>
         <span class="n">H</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hidden_size</span>
         <span class="k">if</span> <span class="n">state</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">zeros</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">H</span><span class="p">)))</span>
@@ -1075,12 +1300,21 @@
 
 
 <div class="viewcode-block" id="GRUCell">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.GRUCell">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.GRUCell">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GRUCell</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""One step of a gated recurrent unit.</span>
 
 <span class="sd">    ``r, z = sigmoid(.)``, ``n = tanh(x W_n + b_n + r * (h U_n + c_n))`` and</span>
 <span class="sd">    ``h' = (1 - z) * n + z * h``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    input_size : int</span>
+<span class="sd">        Length of the input vector at each step.</span>
+<span class="sd">    hidden_size : int</span>
+<span class="sd">        Length of the hidden state.</span>
+<span class="sd">    rng : numpy.random.Generator or int, optional</span>
+<span class="sd">        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.</span>
 
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
@@ -1108,9 +1342,22 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">bias_h</span> <span class="o">=</span> <span class="n">_param</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">H</span><span class="p">))</span>
 
 <div class="viewcode-block" id="GRUCell.forward">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.GRUCell.forward">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.GRUCell.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="n">Tensor</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Advance ``h`` (zeros by default) by one input ``x`` of shape ``(B, in)``."""</span>
+<span class="w">        </span><span class="sd">"""Advance ``h`` (zeros by default) by one input ``x`` of shape ``(B, in)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input at this step, of shape ``(batch, input_size)``.</span>
+<span class="sd">        h : Tensor, optional</span>
+<span class="sd">            Hidden state of the previous step. The default is zeros.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            The new hidden state, of shape ``(batch, hidden_size)``.</span>
+<span class="sd">        """</span>
         <span class="n">H</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hidden_size</span>
         <span class="k">if</span> <span class="n">h</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">h</span> <span class="o">=</span> <span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">H</span><span class="p">)))</span>
@@ -1125,7 +1372,7 @@
 
 
 <div class="viewcode-block" id="MLP">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.MLP">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.MLP">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MLP</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Linear layers of the given ``sizes`` with an activation between them (not after).</span>
 
@@ -1133,9 +1380,12 @@
 <span class="sd">    ----------</span>
 <span class="sd">    sizes : sequence of int</span>
 <span class="sd">        Widths from input to output, at least two.</span>
-<span class="sd">    activation : {"gelu", "relu", "sigmoid", "silu", "tanh"}</span>
-<span class="sd">    rng : numpy.random.Generator or int</span>
-<span class="sd">    bias : bool</span>
+<span class="sd">    activation : {"gelu", "relu", "sigmoid", "silu", "tanh"}, default "gelu"</span>
+<span class="sd">        Function applied after every layer but the last.</span>
+<span class="sd">    rng : numpy.random.Generator or int, optional</span>
+<span class="sd">        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.</span>
+<span class="sd">    bias : bool, default True</span>
+<span class="sd">        Add a learned bias in every layer.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -1165,9 +1415,20 @@
         <span class="p">]</span>
 
 <div class="viewcode-block" id="MLP.forward">
-<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.adversarial.systems.networks.MLP.forward">[docs]</a>
+<a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.layers.MLP.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Apply the stack to ``x`` of shape ``(..., sizes[0])``."""</span>
+<span class="w">        </span><span class="sd">"""Apply the stack to ``x`` of shape ``(..., sizes[0])``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        x : Tensor</span>
+<span class="sd">            Input, of shape ``(..., sizes[0])``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Output, of shape ``(..., sizes[-1])``.</span>
+<span class="sd">        """</span>
         <span class="n">act</span> <span class="o">=</span> <span class="n">ACTIVATIONS</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">activation</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">layer</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">):</span>
             <span class="n">x</span> <span class="o">=</span> <span class="n">layer</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>

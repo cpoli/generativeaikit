@@ -528,44 +528,52 @@ from earlier, simpler methods such as the perceptron-convergence procedure.”
 </div></blockquote>
 <p>Every model in generativeaikit is a neural network trained by gradient descent on
 <a class="reference internal" href="../api/neural.html#module-generativeaikit.neural" title="generativeaikit.neural"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.neural</span></code></a>, a few thousand lines of NumPy. This page follows the ideas that
-engine is made of. It starts with the logical neuron of 1943 and the learning rules of
-the perceptron era. Next come the limits Minsky and Papert proved for one layer, and
+engine is made of. It starts with the logical neuron of 1943, stochastic approximation,
+the learning rules of the perceptron era and momentum. Next come the limits Minsky and Papert proved for one layer, and
 the two halves of automatic differentiation, forward and reverse mode. Backpropagation
 then made hidden layers trainable, and universal approximation and convolution showed
 what those layers could represent.</p>
 <p>The second half is about depth. Hochreiter showed in 1991 why gradients vanish through
 many layers. The fixes arrived two decades later, and each is now a line in a modern
-training script: variance-preserving initialization, rectifiers, dropout, Adam, batch
-and layer normalization, residual connections, gradient checkpointing and decoupled
-weight decay.</p>
+training script: variance-preserving initialization, rectifiers, adaptive learning rates,
+gradient clipping, dropout, batch and layer normalization, residual connections, gradient
+checkpointing and decoupled weight decay. The last two entries ask why the result works:
+networks can memorize random labels, and very wide ones behave like kernels.</p>
 <p>Each entry gives the problem, the method and its key equation, and links the code and
 a gallery example that reproduce it on a toy problem. The examples run in seconds:
 networks of at most a few tens of thousands of parameters trained on 2D points, 8x8
 digits or random inputs, never the original benchmarks. Mechanisms the engine does not
-ship (the perceptron rule, dual numbers, batch norm, checkpointing) live in
+ship (the perceptron rule, dual numbers, AdaGrad, batch norm, checkpointing) live in
 <a class="reference internal" href="../api/neural.html#module-generativeaikit.neural.systems.history" title="generativeaikit.neural.systems.history"><code class="xref py py-mod docutils literal notranslate"><span class="pre">generativeaikit.neural.systems.history</span></code></a>.</p>
 <nav class="contents local" id="timeline">
 <p class="topic-title">Timeline</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#mcculloch-and-pitts-s-threshold-neuron" id="id1">1943 – McCulloch and Pitts’s threshold neuron</a></p></li>
-<li><p><a class="reference internal" href="#rosenblatt-s-perceptron-and-its-convergence-theorem" id="id2">1958 – Rosenblatt’s perceptron and its convergence theorem</a></p></li>
-<li><p><a class="reference internal" href="#widrow-and-hoff-s-lms-rule-adaline" id="id3">1960 – Widrow and Hoff’s LMS rule (ADALINE)</a></p></li>
-<li><p><a class="reference internal" href="#wengert-s-forward-mode-automatic-differentiation" id="id4">1964 – Wengert’s forward-mode automatic differentiation</a></p></li>
-<li><p><a class="reference internal" href="#minsky-and-papert-a-single-layer-perceptron-cannot-learn-xor" id="id5">1969 – Minsky and Papert: a single-layer perceptron cannot learn XOR</a></p></li>
-<li><p><a class="reference internal" href="#linnainmaa-s-reverse-mode-differentiation" id="id6">1970 – Linnainmaa’s reverse-mode differentiation</a></p></li>
-<li><p><a class="reference internal" href="#rumelhart-hinton-and-williams-backpropagation-learns-hidden-representations" id="id7">1986 – Rumelhart, Hinton and Williams: backpropagation learns hidden representations</a></p></li>
-<li><p><a class="reference internal" href="#cybenko-s-universal-approximation-theorem" id="id8">1989 – Cybenko’s universal approximation theorem</a></p></li>
-<li><p><a class="reference internal" href="#lecun-s-convolutional-network-trained-by-backpropagation" id="id9">1989 – LeCun’s convolutional network trained by backpropagation</a></p></li>
-<li><p><a class="reference internal" href="#hochreiter-s-vanishing-gradients-diploma-thesis" id="id10">1991 – Hochreiter’s vanishing gradients (diploma thesis)</a></p></li>
-<li><p><a class="reference internal" href="#glorot-and-bengio-s-initialization" id="id11">2010 – Glorot and Bengio’s initialization</a></p></li>
-<li><p><a class="reference internal" href="#nair-and-hinton-s-rectified-linear-units" id="id12">2010 – Nair and Hinton’s rectified linear units</a></p></li>
-<li><p><a class="reference internal" href="#dropout-srivastava-et-al" id="id13">2014 – Dropout (Srivastava et al.)</a></p></li>
-<li><p><a class="reference internal" href="#adam-kingma-and-ba" id="id14">2014 – Adam (Kingma and Ba)</a></p></li>
-<li><p><a class="reference internal" href="#batch-normalization-ioffe-and-szegedy" id="id15">2015 – Batch normalization (Ioffe and Szegedy)</a></p></li>
-<li><p><a class="reference internal" href="#he-initialization-and-residual-networks" id="id16">2015 – He initialization and residual networks</a></p></li>
-<li><p><a class="reference internal" href="#layer-normalization-ba-kiros-and-hinton" id="id17">2016 – Layer normalization (Ba, Kiros and Hinton)</a></p></li>
-<li><p><a class="reference internal" href="#gradient-checkpointing-chen-et-al" id="id18">2016 – Gradient checkpointing (Chen et al.)</a></p></li>
-<li><p><a class="reference internal" href="#adamw-decoupled-weight-decay-loshchilov-and-hutter" id="id19">2017 – AdamW: decoupled weight decay (Loshchilov and Hutter)</a></p></li>
+<li><p><a class="reference internal" href="#robbins-and-monro-s-stochastic-approximation-sgd" id="id2">1951 – Robbins and Monro’s stochastic approximation (SGD)</a></p></li>
+<li><p><a class="reference internal" href="#rosenblatt-s-perceptron-and-its-convergence-theorem" id="id3">1958 – Rosenblatt’s perceptron and its convergence theorem</a></p></li>
+<li><p><a class="reference internal" href="#widrow-and-hoff-s-lms-rule-adaline" id="id4">1960 – Widrow and Hoff’s LMS rule (ADALINE)</a></p></li>
+<li><p><a class="reference internal" href="#wengert-s-forward-mode-automatic-differentiation" id="id5">1964 – Wengert’s forward-mode automatic differentiation</a></p></li>
+<li><p><a class="reference internal" href="#momentum-polyak-1964-nesterov-1983" id="id6">1964 – Momentum (Polyak 1964, Nesterov 1983)</a></p></li>
+<li><p><a class="reference internal" href="#minsky-and-papert-a-single-layer-perceptron-cannot-learn-xor" id="id7">1969 – Minsky and Papert: a single-layer perceptron cannot learn XOR</a></p></li>
+<li><p><a class="reference internal" href="#linnainmaa-s-reverse-mode-differentiation" id="id8">1970 – Linnainmaa’s reverse-mode differentiation</a></p></li>
+<li><p><a class="reference internal" href="#rumelhart-hinton-and-williams-backpropagation-learns-hidden-representations" id="id9">1986 – Rumelhart, Hinton and Williams: backpropagation learns hidden representations</a></p></li>
+<li><p><a class="reference internal" href="#cybenko-s-universal-approximation-theorem" id="id10">1989 – Cybenko’s universal approximation theorem</a></p></li>
+<li><p><a class="reference internal" href="#lecun-s-convolutional-network-trained-by-backpropagation" id="id11">1989 – LeCun’s convolutional network trained by backpropagation</a></p></li>
+<li><p><a class="reference internal" href="#hochreiter-s-vanishing-gradients-diploma-thesis" id="id12">1991 – Hochreiter’s vanishing gradients (diploma thesis)</a></p></li>
+<li><p><a class="reference internal" href="#glorot-and-bengio-s-initialization" id="id13">2010 – Glorot and Bengio’s initialization</a></p></li>
+<li><p><a class="reference internal" href="#nair-and-hinton-s-rectified-linear-units" id="id14">2010 – Nair and Hinton’s rectified linear units</a></p></li>
+<li><p><a class="reference internal" href="#adagrad-and-rmsprop-duchi-et-al-2011-tieleman-and-hinton-2012" id="id15">2011 – AdaGrad and RMSProp (Duchi et al. 2011, Tieleman and Hinton 2012)</a></p></li>
+<li><p><a class="reference internal" href="#gradient-clipping-pascanu-mikolov-and-bengio" id="id16">2013 – Gradient clipping (Pascanu, Mikolov and Bengio)</a></p></li>
+<li><p><a class="reference internal" href="#dropout-srivastava-et-al" id="id17">2014 – Dropout (Srivastava et al.)</a></p></li>
+<li><p><a class="reference internal" href="#adam-kingma-and-ba" id="id18">2014 – Adam (Kingma and Ba)</a></p></li>
+<li><p><a class="reference internal" href="#batch-normalization-ioffe-and-szegedy" id="id19">2015 – Batch normalization (Ioffe and Szegedy)</a></p></li>
+<li><p><a class="reference internal" href="#he-initialization-he-et-al" id="id20">2015 – He initialization (He et al.)</a></p></li>
+<li><p><a class="reference internal" href="#residual-networks-he-et-al" id="id21">2015 – Residual networks (He et al.)</a></p></li>
+<li><p><a class="reference internal" href="#layer-normalization-ba-kiros-and-hinton" id="id22">2016 – Layer normalization (Ba, Kiros and Hinton)</a></p></li>
+<li><p><a class="reference internal" href="#gradient-checkpointing-chen-et-al" id="id23">2016 – Gradient checkpointing (Chen et al.)</a></p></li>
+<li><p><a class="reference internal" href="#adamw-decoupled-weight-decay-loshchilov-and-hutter" id="id24">2017 – AdamW: decoupled weight decay (Loshchilov and Hutter)</a></p></li>
+<li><p><a class="reference internal" href="#networks-that-memorize-random-labels-zhang-et-al" id="id25">2017 – Networks that memorize random labels (Zhang et al.)</a></p></li>
+<li><p><a class="reference internal" href="#the-neural-tangent-kernel-jacot-gabriel-and-hongler" id="id26">2018 – The neural tangent kernel (Jacot, Gabriel and Hongler)</a></p></li>
 </ul>
 </nav>
 <section id="mcculloch-and-pitts-s-threshold-neuron">
@@ -589,8 +597,31 @@ nervous activity”, <em>Bulletin of Mathematical Biophysics</em> 5, 115–133, 
 <p><a class="reference internal" href="../api/gallery/neural/foundations/plot_01_threshold_logic.html"><span class="doc">McCulloch-Pitts threshold logic (1943)</span></a></p>
   <div class="sphx-glr-thumbnail-title">McCulloch-Pitts threshold logic (1943)</div>
 </div></div></section>
+<section id="robbins-and-monro-s-stochastic-approximation-sgd">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">1951 – Robbins and Monro’s stochastic approximation (SGD)</a><a class="headerlink" href="#robbins-and-monro-s-stochastic-approximation-sgd" title="Link to this heading">#</a></h2>
+<p>Herbert Robbins and Sutton Monro looked for the root of a function <span class="math notranslate nohighlight">\(M(\theta)\)</span>
+that can only be measured with noise. Instead of averaging many measurements at each
+point, they moved after every one, with shrinking steps:</p>
+<div class="math notranslate nohighlight">
+\[\theta_{t+1} = \theta_t - a_t\, g_t, \qquad \mathbb{E}[g_t] = M(\theta_t), \qquad
+\sum_t a_t = \infty, \quad \sum_t a_t^2 &lt; \infty.\]</div>
+<p>The first condition lets the iterate travel any distance, and the second lets the noise
+average out. When <span class="math notranslate nohighlight">\(M\)</span> is the gradient of a loss and <span class="math notranslate nohighlight">\(g_t\)</span> the gradient on a
+few samples, this is stochastic gradient descent. A small batch gives a noisy gradient
+that is right on average, so a network can take many steps in the time one full-batch
+gradient would need.</p>
+<p><em>Implementation:</em> the recursion on a linear <span class="math notranslate nohighlight">\(M\)</span> with three step-size schedules,
+then <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.optim.SGD" title="generativeaikit.neural.systems.optim.SGD"><code class="xref py py-class docutils literal notranslate"><span class="pre">SGD</span></code></a> on softmax regression with full batches and
+batches of 20. The original treated a general increasing function of one variable, not a
+loss.</p>
+<p><em>References:</em> H. Robbins and S. Monro, “A stochastic approximation method”, <em>Annals of
+Mathematical Statistics</em> 22 (3), 400–407, 1951.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Robbins and Monro look for the root of a function M(\theta) that can only be measured with noise. They step against each noisy measurement, with shrinking steps:"><img alt="" src="../_images/sphx_glr_plot_20_stochastic_gradient_descent_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/foundations/plot_20_stochastic_gradient_descent.html"><span class="doc">Stochastic gradient descent (Robbins and Monro 1951)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Stochastic gradient descent (Robbins and Monro 1951)</div>
+</div></div></section>
 <section id="rosenblatt-s-perceptron-and-its-convergence-theorem">
-<h2><a class="toc-backref" href="#id2" role="doc-backlink">1958 – Rosenblatt’s perceptron and its convergence theorem</a><a class="headerlink" href="#rosenblatt-s-perceptron-and-its-convergence-theorem" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">1958 – Rosenblatt’s perceptron and its convergence theorem</a><a class="headerlink" href="#rosenblatt-s-perceptron-and-its-convergence-theorem" title="Link to this heading">#</a></h2>
 <p>Frank Rosenblatt made the threshold unit learn. After each mistake on an example
 <span class="math notranslate nohighlight">\((x, y)\)</span> with <span class="math notranslate nohighlight">\(y \in \{-1, +1\}\)</span>, the perceptron adds the example to its
 weights:</p>
@@ -613,7 +644,7 @@ Mathematical Theory of Automata</em>, 1962.</p>
   <div class="sphx-glr-thumbnail-title">Rosenblatt's perceptron (1958)</div>
 </div></div></section>
 <section id="widrow-and-hoff-s-lms-rule-adaline">
-<h2><a class="toc-backref" href="#id3" role="doc-backlink">1960 – Widrow and Hoff’s LMS rule (ADALINE)</a><a class="headerlink" href="#widrow-and-hoff-s-lms-rule-adaline" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">1960 – Widrow and Hoff’s LMS rule (ADALINE)</a><a class="headerlink" href="#widrow-and-hoff-s-lms-rule-adaline" title="Link to this heading">#</a></h2>
 <p>Bernard Widrow and Ted Hoff’s ADALINE learned from the linear output before the
 threshold, not from the thresholded decision. Their rule is stochastic gradient descent
 on the squared error:</p>
@@ -631,7 +662,7 @@ Convention Record</em>, part 4, 96–104, 1960.</p>
   <div class="sphx-glr-thumbnail-title">ADALINE and the LMS rule (1960)</div>
 </div></div></section>
 <section id="wengert-s-forward-mode-automatic-differentiation">
-<h2><a class="toc-backref" href="#id4" role="doc-backlink">1964 – Wengert’s forward-mode automatic differentiation</a><a class="headerlink" href="#wengert-s-forward-mode-automatic-differentiation" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">1964 – Wengert’s forward-mode automatic differentiation</a><a class="headerlink" href="#wengert-s-forward-mode-automatic-differentiation" title="Link to this heading">#</a></h2>
 <p>R. E. Wengert wrote a program as a list of elementary assignments and carried each
 derivative along with its value, applying the chain rule one line at a time. This
 computes derivatives exactly, with neither symbolic algebra nor finite differences. In
@@ -650,8 +681,36 @@ the derivative code; here operator overloading propagates the duals.</p>
 <p><a class="reference internal" href="../api/gallery/neural/foundations/plot_04_forward_mode.html"><span class="doc">Wengert’s forward-mode differentiation (1964)</span></a></p>
   <div class="sphx-glr-thumbnail-title">Wengert's forward-mode differentiation (1964)</div>
 </div></div></section>
+<section id="momentum-polyak-1964-nesterov-1983">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">1964 – Momentum (Polyak 1964, Nesterov 1983)</a><a class="headerlink" href="#momentum-polyak-1964-nesterov-1983" title="Link to this heading">#</a></h2>
+<p>On a loss whose curvatures run from <span class="math notranslate nohighlight">\(\ell\)</span> to <span class="math notranslate nohighlight">\(L\)</span>, gradient descent needs a
+number of steps proportional to the condition number <span class="math notranslate nohighlight">\(\kappa = L/\ell\)</span>. Boris
+Polyak gave the iterate inertia, like a heavy ball rolling down the loss. In 1983 Yurii
+Nesterov took the gradient where the velocity is about to lead:</p>
+<div class="math notranslate nohighlight">
+\[v \leftarrow \mu v + \nabla f(\theta) \quad\text{or}\quad
+v \leftarrow \mu v + \nabla f(\theta - \eta\mu v), \qquad
+\theta \leftarrow \theta - \eta v.\]</div>
+<p>On a quadratic, both need a number of steps proportional to <span class="math notranslate nohighlight">\(\sqrt{\kappa}\)</span>. The
+heavy ball’s constants for quadratics can fail on other convex functions, where it may
+cycle forever. Nesterov’s method keeps its guarantee on all smooth convex functions.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.optim.SGD" title="generativeaikit.neural.systems.optim.SGD"><code class="xref py py-class docutils literal notranslate"><span class="pre">SGD</span></code></a> with <code class="docutils literal notranslate"><span class="pre">momentum</span></code> is the heavy
+ball, and <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.optimizers.Nesterov" title="generativeaikit.neural.systems.history.optimizers.Nesterov"><code class="xref py py-class docutils literal notranslate"><span class="pre">Nesterov</span></code></a> the second form, on
+quadratics with <span class="math notranslate nohighlight">\(\kappa\)</span> up to <span class="math notranslate nohighlight">\(10^4\)</span> and on the counterexample of Lessard,
+Recht and Packard. Nesterov’s 1983 method varies the momentum from step to step; here it
+is constant, the usual choice for strongly convex functions.</p>
+<p><em>References:</em> B. T. Polyak, “Some methods of speeding up the convergence of iteration
+methods”, <em>USSR Computational Mathematics and Mathematical Physics</em> 4 (5), 1–17, 1964;
+Yu. E. Nesterov, “A method of solving a convex programming problem with convergence rate
+<span class="math notranslate nohighlight">\(O(1/k^2)\)</span>”, <em>Doklady Akademii Nauk SSSR</em> 269 (3), 543–547, 1983 (in Russian);
+L. Lessard, B. Recht and A. Packard, “Analysis and design of optimization algorithms via
+integral quadratic constraints”, <em>SIAM Journal on Optimization</em> 26 (1), 57–95, 2016.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="On a loss whose curvatures run from \ell to L, gradient descent needs a number of steps proportional to the condition number \kappa = L/\ell. Polyak&#x27;s heavy ball keeps a velocity; Nesterov also takes the gradient where that velocity leads:"><img alt="" src="../_images/sphx_glr_plot_21_momentum_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/foundations/plot_21_momentum.html"><span class="doc">Momentum (Polyak 1964, Nesterov 1983)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Momentum (Polyak 1964, Nesterov 1983)</div>
+</div></div></section>
 <section id="minsky-and-papert-a-single-layer-perceptron-cannot-learn-xor">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">1969 – Minsky and Papert: a single-layer perceptron cannot learn XOR</a><a class="headerlink" href="#minsky-and-papert-a-single-layer-perceptron-cannot-learn-xor" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">1969 – Minsky and Papert: a single-layer perceptron cannot learn XOR</a><a class="headerlink" href="#minsky-and-papert-a-single-layer-perceptron-cannot-learn-xor" title="Link to this heading">#</a></h2>
 <p>Marvin Minsky and Seymour Papert’s <em>Perceptrons</em> proved what single-layer perceptrons
 cannot compute. The simplest case is XOR. A single threshold unit would need</p>
 <div class="math notranslate nohighlight">
@@ -670,7 +729,7 @@ Geometry</em>, MIT Press, 1969.</p>
   <div class="sphx-glr-thumbnail-title">Minsky and Papert: XOR needs a hidden layer (1969)</div>
 </div></div></section>
 <section id="linnainmaa-s-reverse-mode-differentiation">
-<h2><a class="toc-backref" href="#id6" role="doc-backlink">1970 – Linnainmaa’s reverse-mode differentiation</a><a class="headerlink" href="#linnainmaa-s-reverse-mode-differentiation" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">1970 – Linnainmaa’s reverse-mode differentiation</a><a class="headerlink" href="#linnainmaa-s-reverse-mode-differentiation" title="Link to this heading">#</a></h2>
 <p>Seppo Linnainmaa’s master’s thesis studied how rounding errors propagate through an
 algorithm. Along the way it gave the reverse mode of automatic differentiation: record
 the computation, then sweep it backwards and accumulate adjoints
@@ -692,7 +751,7 @@ thesis, University of Helsinki, 1970.</p>
   <div class="sphx-glr-thumbnail-title">Linnainmaa's reverse mode (1970)</div>
 </div></div></section>
 <section id="rumelhart-hinton-and-williams-backpropagation-learns-hidden-representations">
-<h2><a class="toc-backref" href="#id7" role="doc-backlink">1986 – Rumelhart, Hinton and Williams: backpropagation learns hidden representations</a><a class="headerlink" href="#rumelhart-hinton-and-williams-backpropagation-learns-hidden-representations" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">1986 – Rumelhart, Hinton and Williams: backpropagation learns hidden representations</a><a class="headerlink" href="#rumelhart-hinton-and-williams-backpropagation-learns-hidden-representations" title="Link to this heading">#</a></h2>
 <p>David Rumelhart, Geoffrey Hinton and Ronald Williams showed that reverse-mode gradients
 train networks with hidden layers, and that the hidden units then discover useful
 features of their own. The error signal moves backwards layer by layer:</p>
@@ -711,7 +770,7 @@ representations by back-propagating errors”, <em>Nature</em> 323, 533–536, 1
   <div class="sphx-glr-thumbnail-title">Backpropagation learns representations (1986)</div>
 </div></div></section>
 <section id="cybenko-s-universal-approximation-theorem">
-<h2><a class="toc-backref" href="#id8" role="doc-backlink">1989 – Cybenko’s universal approximation theorem</a><a class="headerlink" href="#cybenko-s-universal-approximation-theorem" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">1989 – Cybenko’s universal approximation theorem</a><a class="headerlink" href="#cybenko-s-universal-approximation-theorem" title="Link to this heading">#</a></h2>
 <p>George Cybenko proved that one hidden layer is enough in principle. Finite sums</p>
 <div class="math notranslate nohighlight">
 \[G(x) = \sum_{j=1}^{N} \alpha_j\, \sigma\big(w_j^\top x + b_j\big)\]</div>
@@ -729,7 +788,7 @@ constructions are illustrations.</p>
   <div class="sphx-glr-thumbnail-title">Universal approximation (Cybenko 1989)</div>
 </div></div></section>
 <section id="lecun-s-convolutional-network-trained-by-backpropagation">
-<h2><a class="toc-backref" href="#id9" role="doc-backlink">1989 – LeCun’s convolutional network trained by backpropagation</a><a class="headerlink" href="#lecun-s-convolutional-network-trained-by-backpropagation" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">1989 – LeCun’s convolutional network trained by backpropagation</a><a class="headerlink" href="#lecun-s-convolutional-network-trained-by-backpropagation" title="Link to this heading">#</a></h2>
 <p>Yann LeCun and colleagues at Bell Labs built the prior knowledge of images into the
 architecture. Each hidden unit sees only a small patch, and all units of a feature map
 share their weights, so the layer is a convolution:</p>
@@ -751,7 +810,7 @@ and L. D. Jackel, “Backpropagation applied to handwritten zip code recognition
   <div class="sphx-glr-thumbnail-title">Convolutional networks read digits (LeCun et al. 1989)</div>
 </div></div></section>
 <section id="hochreiter-s-vanishing-gradients-diploma-thesis">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">1991 – Hochreiter’s vanishing gradients (diploma thesis)</a><a class="headerlink" href="#hochreiter-s-vanishing-gradients-diploma-thesis" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">1991 – Hochreiter’s vanishing gradients (diploma thesis)</a><a class="headerlink" href="#hochreiter-s-vanishing-gradients-diploma-thesis" title="Link to this heading">#</a></h2>
 <p>Sepp Hochreiter’s diploma thesis, supervised by Jürgen Schmidhuber in Wilfried Brauer’s
 group at TU München, analysed why backpropagation through time fails on long sequences.
 The error signal reaching an early step or layer is a product of Jacobians,</p>
@@ -772,7 +831,7 @@ thesis, Institut für Informatik, Technische Universität München, 1991.</p>
   <div class="sphx-glr-thumbnail-title">Vanishing gradients (Hochreiter 1991)</div>
 </div></div></section>
 <section id="glorot-and-bengio-s-initialization">
-<h2><a class="toc-backref" href="#id11" role="doc-backlink">2010 – Glorot and Bengio’s initialization</a><a class="headerlink" href="#glorot-and-bengio-s-initialization" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">2010 – Glorot and Bengio’s initialization</a><a class="headerlink" href="#glorot-and-bengio-s-initialization" title="Link to this heading">#</a></h2>
 <p>Xavier Glorot and Yoshua Bengio tracked the variance of activations and gradients
 through deep networks at initialization. Activations keep their scale going forward if
 <span class="math notranslate nohighlight">\(n_\text{in} \operatorname{Var}(W) = 1\)</span>, and gradients keep theirs going backward
@@ -792,7 +851,7 @@ feedforward neural networks”, <em>AISTATS</em>, PMLR 9, 249–256, 2010.</p>
   <div class="sphx-glr-thumbnail-title">Glorot and Bengio initialization (2010)</div>
 </div></div></section>
 <section id="nair-and-hinton-s-rectified-linear-units">
-<h2><a class="toc-backref" href="#id12" role="doc-backlink">2010 – Nair and Hinton’s rectified linear units</a><a class="headerlink" href="#nair-and-hinton-s-rectified-linear-units" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">2010 – Nair and Hinton’s rectified linear units</a><a class="headerlink" href="#nair-and-hinton-s-rectified-linear-units" title="Link to this heading">#</a></h2>
 <p>Vinod Nair and Geoffrey Hinton replaced the binary units of restricted Boltzmann
 machines with rectified linear units. A year later Glorot, Bordes and Bengio showed that
 deep supervised rectifier networks train without unsupervised pretraining. The
@@ -811,8 +870,56 @@ rectifier neural networks”, <em>AISTATS</em>, PMLR 15, 315–323, 2011.</p>
 <p><a class="reference internal" href="../api/gallery/neural/deep/plot_12_relu.html"><span class="doc">Rectified linear units (Nair and Hinton 2010; Glorot et al. 2011)</span></a></p>
   <div class="sphx-glr-thumbnail-title">Rectified linear units (Nair and Hinton 2010; Glorot et al. 2011)</div>
 </div></div></section>
+<section id="adagrad-and-rmsprop-duchi-et-al-2011-tieleman-and-hinton-2012">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">2011 – AdaGrad and RMSProp (Duchi et al. 2011, Tieleman and Hinton 2012)</a><a class="headerlink" href="#adagrad-and-rmsprop-duchi-et-al-2011-tieleman-and-hinton-2012" title="Link to this heading">#</a></h2>
+<p>A parameter tied to a rare feature seldom receives a gradient, yet it shares its
+learning rate with all the others. John Duchi, Elad Hazan and Yoram Singer divided each
+parameter’s step by the root of the sum of its squared gradients. Tijmen Tieleman and
+Geoffrey Hinton replaced the sum by a running average:</p>
+<div class="math notranslate nohighlight">
+\[s_t = s_{t-1} + g_t^2 \quad\text{or}\quad s_t = \rho\, s_{t-1} + (1 - \rho)\, g_t^2,
+\qquad \theta \leftarrow \theta - \eta\, \frac{g_t}{\sqrt{s_t} + \epsilon}.\]</div>
+<p>In both, the step does not depend on the scale of the gradient. AdaGrad’s sum only
+grows, so its steps fade, which suits convex problems but can stall a long training run.
+RMSProp forgets old gradients and keeps moving. Adam is RMSProp with momentum and a
+correction for the first steps.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.optimizers.AdaGrad" title="generativeaikit.neural.systems.history.optimizers.AdaGrad"><code class="xref py py-class docutils literal notranslate"><span class="pre">AdaGrad</span></code></a> on a linear
+regression whose features are present with probability 1 down to 0.01, against
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.optim.SGD" title="generativeaikit.neural.systems.optim.SGD"><code class="xref py py-class docutils literal notranslate"><span class="pre">SGD</span></code></a>, and the step sizes of AdaGrad and
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.optimizers.RMSProp" title="generativeaikit.neural.systems.history.optimizers.RMSProp"><code class="xref py py-class docutils literal notranslate"><span class="pre">RMSProp</span></code></a> under a constant gradient. Only
+AdaGrad’s diagonal form is implemented; the paper also analyses a full matrix.</p>
+<p><em>References:</em> J. Duchi, E. Hazan and Y. Singer, “Adaptive subgradient methods for online
+learning and stochastic optimization”, <em>Journal of Machine Learning Research</em> 12,
+2121–2159, 2011; T. Tieleman and G. Hinton, “Lecture 6.5-rmsprop: Divide the gradient by
+a running average of its recent magnitude”, <em>COURSERA: Neural Networks for Machine
+Learning</em>, 2012.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="One learning rate rarely suits every parameter. AdaGrad divides each parameter&#x27;s step by the root of the sum of its squared gradients, so parameters that seldom receive a gradient keep large steps. RMSProp replaces the sum by a running average:"><img alt="" src="../_images/sphx_glr_plot_23_adagrad_rmsprop_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_23_adagrad_rmsprop.html"><span class="doc">AdaGrad and RMSProp (Duchi et al. 2011, Tieleman and Hinton 2012)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">AdaGrad and RMSProp (Duchi et al. 2011, Tieleman and Hinton 2012)</div>
+</div></div></section>
+<section id="gradient-clipping-pascanu-mikolov-and-bengio">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">2013 – Gradient clipping (Pascanu, Mikolov and Bengio)</a><a class="headerlink" href="#gradient-clipping-pascanu-mikolov-and-bengio" title="Link to this heading">#</a></h2>
+<p>Gradients through many layers or time steps can explode as well as vanish. Razvan
+Pascanu, Tomas Mikolov and Yoshua Bengio showed what this looks like in a recurrent
+network: the loss has cliffs, narrow walls where the gradient is far larger than around
+them. One step taken on the wall throws the weights far away. They limited the length of
+the gradient and kept its direction:</p>
+<div class="math notranslate nohighlight">
+\[g \leftarrow g\, \min\Big(1, \frac{c}{\lVert g \rVert}\Big).\]</div>
+<p>Below the threshold <span class="math notranslate nohighlight">\(c\)</span> nothing changes, and no step is ever longer than
+<span class="math notranslate nohighlight">\(\eta c\)</span>. The same line is still in the training scripts of large language models.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.optim.clip_grad_norm" title="generativeaikit.neural.systems.optim.clip_grad_norm"><code class="xref py py-func docutils literal notranslate"><span class="pre">clip_grad_norm()</span></code></a> on the paper’s own
+illustration, one recurrent unit run for 50 steps, where plain gradient descent leaves
+through the cliff and clipped descent follows it to the minimum. The paper also adds a
+regularizer against vanishing gradients, which is not implemented.</p>
+<p><em>References:</em> R. Pascanu, T. Mikolov and Y. Bengio, “On the difficulty of training
+recurrent neural networks”, <em>ICML</em>, PMLR 28, 1310–1318, 2013.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A recurrent network applies the same weights many times, and its loss can have cliffs: narrow walls where the gradient is hundreds of times larger than around them. One step taken on the wall throws the weights far away. Pascanu, Mikolov and Bengio limit the length of the gradient and keep its direction:"><img alt="" src="../_images/sphx_glr_plot_24_gradient_clipping_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_24_gradient_clipping.html"><span class="doc">Gradient clipping (Pascanu et al. 2013)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gradient clipping (Pascanu et al. 2013)</div>
+</div></div></section>
 <section id="dropout-srivastava-et-al">
-<h2><a class="toc-backref" href="#id13" role="doc-backlink">2014 – Dropout (Srivastava et al.)</a><a class="headerlink" href="#dropout-srivastava-et-al" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">2014 – Dropout (Srivastava et al.)</a><a class="headerlink" href="#dropout-srivastava-et-al" title="Link to this heading">#</a></h2>
 <p>Dropout, introduced by Hinton and colleagues in 2012 and analysed at length by
 Srivastava et al., removes each hidden unit with probability <span class="math notranslate nohighlight">\(p\)</span> at every
 training step. The survivors are rescaled so the expected activation is unchanged:</p>
@@ -834,7 +941,7 @@ arXiv:1207.0580, 2012.</p>
   <div class="sphx-glr-thumbnail-title">Dropout (Hinton et al. 2012; Srivastava et al. 2014)</div>
 </div></div></section>
 <section id="adam-kingma-and-ba">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink">2014 – Adam (Kingma and Ba)</a><a class="headerlink" href="#adam-kingma-and-ba" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">2014 – Adam (Kingma and Ba)</a><a class="headerlink" href="#adam-kingma-and-ba" title="Link to this heading">#</a></h2>
 <p>Diederik Kingma and Jimmy Ba combined momentum with a per-parameter step size taken from
 a running average of squared gradients, as in RMSProp. Both averages are corrected for
 their bias toward zero at the start:</p>
@@ -857,7 +964,7 @@ arXiv:1412.6980, 2014; <em>ICLR</em>, 2015.</p>
   <div class="sphx-glr-thumbnail-title">Adam (Kingma and Ba 2014)</div>
 </div></div></section>
 <section id="batch-normalization-ioffe-and-szegedy">
-<h2><a class="toc-backref" href="#id15" role="doc-backlink">2015 – Batch normalization (Ioffe and Szegedy)</a><a class="headerlink" href="#batch-normalization-ioffe-and-szegedy" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">2015 – Batch normalization (Ioffe and Szegedy)</a><a class="headerlink" href="#batch-normalization-ioffe-and-szegedy" title="Link to this heading">#</a></h2>
 <p>Sergey Ioffe and Christian Szegedy normalized every pre-activation over the mini-batch,
 then let the network rescale it:</p>
 <div class="math notranslate nohighlight">
@@ -878,35 +985,50 @@ training by reducing internal covariate shift”, <em>ICML</em>, PMLR 37, 448–
 <p><a class="reference internal" href="../api/gallery/neural/deep/plot_15_batch_norm.html"><span class="doc">Batch normalization (Ioffe and Szegedy 2015)</span></a></p>
   <div class="sphx-glr-thumbnail-title">Batch normalization (Ioffe and Szegedy 2015)</div>
 </div></div></section>
-<section id="he-initialization-and-residual-networks">
-<h2><a class="toc-backref" href="#id16" role="doc-backlink">2015 – He initialization and residual networks</a><a class="headerlink" href="#he-initialization-and-residual-networks" title="Link to this heading">#</a></h2>
-<p>Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun first corrected Glorot’s variance
-for rectifiers, which zero half their inputs: <span class="math notranslate nohighlight">\(\operatorname{Var}(W) = 2 /
-n_\text{in}\)</span>. Even so, plain networks with more layers trained worse. Their residual
-networks then made each block learn a correction to the identity:</p>
+<section id="he-initialization-he-et-al">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">2015 – He initialization (He et al.)</a><a class="headerlink" href="#he-initialization-he-et-al" title="Link to this heading">#</a></h2>
+<p>Glorot and Bengio’s variance assumes units that are roughly linear around zero. A
+rectifier sets half of its inputs to zero, and with them half of the signal’s mean
+square, so a deep ReLU network with their weights shrinks the signal by
+<span class="math notranslate nohighlight">\(1/\sqrt{2}\)</span> per layer. Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun
+doubled the variance to make up for it:</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{Var}(W) = \frac{2}{n_\text{in}}.\]</div>
+<p>The signal then keeps its size at any depth. The factor looks minor, but it compounds:
+over 30 layers the wrong one costs four orders of magnitude, and training never starts.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.init.he_normal" title="generativeaikit.neural.systems.init.he_normal"><code class="xref py py-func docutils literal notranslate"><span class="pre">he_normal()</span></code></a> against
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.init.xavier_normal" title="generativeaikit.neural.systems.init.xavier_normal"><code class="xref py py-func docutils literal notranslate"><span class="pre">xavier_normal()</span></code></a>, with
+<a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.initialization.activation_scales" title="generativeaikit.neural.systems.history.initialization.activation_scales"><code class="xref py py-func docutils literal notranslate"><span class="pre">activation_scales()</span></code></a> on 30 ReLU layers, then
+a 20-layer network on 8x8 digits that trains only with the first. The paper trained a
+30-layer convolutional network on ImageNet and also introduced the parametric rectifier.</p>
+<p><em>References:</em> K. He, X. Zhang, S. Ren and J. Sun, “Delving deep into rectifiers:
+surpassing human-level performance on ImageNet classification”, <em>ICCV</em>, 1026–1034, 2015.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A rectifier sets half of its inputs to zero, and with them half of the signal&#x27;s mean square. Weights with the variance of Glorot and Bengio, 1/n for square layers, then shrink the signal by 1/\sqrt{2} per layer. He et al. double the variance:"><img alt="" src="../_images/sphx_glr_plot_22_he_initialization_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_22_he_initialization.html"><span class="doc">He initialization (He et al. 2015)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">He initialization (He et al. 2015)</div>
+</div></div></section>
+<section id="residual-networks-he-et-al">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">2015 – Residual networks (He et al.)</a><a class="headerlink" href="#residual-networks-he-et-al" title="Link to this heading">#</a></h2>
+<p>Even with a good initialization, plain networks with more layers trained worse than
+shallower ones. In the same year, the four authors made each block learn a correction to
+the identity:</p>
 <div class="math notranslate nohighlight">
 \[h_{l+1} = h_l + F(h_l), \qquad
 \frac{\partial h_{l+1}}{\partial h_l} = I + \frac{\partial F}{\partial h_l}.\]</div>
 <p>The identity path carries the gradient through every block unchanged. A 152-layer
 residual network won ImageNet 2015.</p>
-<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.init.he_normal" title="generativeaikit.neural.systems.init.he_normal"><code class="xref py py-func docutils literal notranslate"><span class="pre">he_normal()</span></code></a> in the ReLU stacks of the
-vanishing-gradient example, and the same depth sweep of
+<p><em>Implementation:</em> a depth sweep of
 <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.depth.layer_gradient_norms" title="generativeaikit.neural.systems.history.depth.layer_gradient_norms"><code class="xref py py-func docutils literal notranslate"><span class="pre">layer_gradient_norms()</span></code></a> with and without skip
-connections, plus a 16-layer sigmoid network on two spirals that trains only with skips.
+connections, and a 16-layer sigmoid network on two spirals that trains only with skips.
 The paper’s blocks were convolutional, with batch norm and projection shortcuts.</p>
-<p><em>References:</em> K. He, X. Zhang, S. Ren and J. Sun, “Delving deep into rectifiers:
-surpassing human-level performance on ImageNet classification”, <em>ICCV</em>, 2015; K. He, X.
-Zhang, S. Ren and J. Sun, “Deep residual learning for image recognition”,
-arXiv:1512.03385, 2015; <em>CVPR</em>, 2016.</p>
-<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hochreiter&#x27;s diploma thesis analysed why error signals die out when they are propagated through many steps of a recurrent network, or equivalently through many layers. The gradient that reaches layer k is a product of Jacobians,"><img alt="" src="../_images/sphx_glr_plot_10_vanishing_gradients_thumb.png" />
-<p><a class="reference internal" href="../api/gallery/neural/deep/plot_10_vanishing_gradients.html"><span class="doc">Vanishing gradients (Hochreiter 1991)</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Vanishing gradients (Hochreiter 1991)</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="A residual block adds its input back to its output, so the layer only has to learn a correction:"><img alt="" src="../_images/sphx_glr_plot_16_resnet_thumb.png" />
+<p><em>References:</em> K. He, X. Zhang, S. Ren and J. Sun, “Deep residual learning for image
+recognition”, arXiv:1512.03385, 2015; <em>CVPR</em>, 2016.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A residual block adds its input back to its output, so the layer only has to learn a correction:"><img alt="" src="../_images/sphx_glr_plot_16_resnet_thumb.png" />
 <p><a class="reference internal" href="../api/gallery/neural/deep/plot_16_resnet.html"><span class="doc">Residual networks (He et al. 2015)</span></a></p>
   <div class="sphx-glr-thumbnail-title">Residual networks (He et al. 2015)</div>
 </div></div></section>
 <section id="layer-normalization-ba-kiros-and-hinton">
-<h2><a class="toc-backref" href="#id17" role="doc-backlink">2016 – Layer normalization (Ba, Kiros and Hinton)</a><a class="headerlink" href="#layer-normalization-ba-kiros-and-hinton" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">2016 – Layer normalization (Ba, Kiros and Hinton)</a><a class="headerlink" href="#layer-normalization-ba-kiros-and-hinton" title="Link to this heading">#</a></h2>
 <p>Jimmy Ba, Jamie Kiros and Geoffrey Hinton moved the normalization statistics from the
 batch to the features of one sample:</p>
 <div class="math notranslate nohighlight">
@@ -927,7 +1049,7 @@ arXiv:1607.06450, 2016.</p>
   <div class="sphx-glr-thumbnail-title">Layer normalization (Ba, Kiros and Hinton 2016)</div>
 </div></div></section>
 <section id="gradient-checkpointing-chen-et-al">
-<h2><a class="toc-backref" href="#id18" role="doc-backlink">2016 – Gradient checkpointing (Chen et al.)</a><a class="headerlink" href="#gradient-checkpointing-chen-et-al" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id23" role="doc-backlink">2016 – Gradient checkpointing (Chen et al.)</a><a class="headerlink" href="#gradient-checkpointing-chen-et-al" title="Link to this heading">#</a></h2>
 <p>Tianqi Chen, Bing Xu, Chiyuan Zhang and Carlos Guestrin traded compute for memory. They
 stored only the inputs of <span class="math notranslate nohighlight">\(k\)</span> segments of an <span class="math notranslate nohighlight">\(n\)</span>-layer network and
 recomputed each segment during the backward pass:</p>
@@ -948,7 +1070,7 @@ sublinear memory cost”, arXiv:1604.06174, 2016.</p>
   <div class="sphx-glr-thumbnail-title">Gradient checkpointing (Chen et al. 2016)</div>
 </div></div></section>
 <section id="adamw-decoupled-weight-decay-loshchilov-and-hutter">
-<h2><a class="toc-backref" href="#id19" role="doc-backlink">2017 – AdamW: decoupled weight decay (Loshchilov and Hutter)</a><a class="headerlink" href="#adamw-decoupled-weight-decay-loshchilov-and-hutter" title="Link to this heading">#</a></h2>
+<h2><a class="toc-backref" href="#id24" role="doc-backlink">2017 – AdamW: decoupled weight decay (Loshchilov and Hutter)</a><a class="headerlink" href="#adamw-decoupled-weight-decay-loshchilov-and-hutter" title="Link to this heading">#</a></h2>
 <p>Ilya Loshchilov and Frank Hutter observed that L2 regularization and weight decay are
 the same for SGD but not for Adam. Inside Adam, the L2 gradient <span class="math notranslate nohighlight">\(\lambda\theta\)</span>
 is divided by <span class="math notranslate nohighlight">\(\sqrt{\hat v_t}\)</span> like every other gradient, so the effective decay
@@ -968,6 +1090,52 @@ arXiv:1711.05101, 2017; <em>ICLR</em>, 2019.</p>
 <div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="For SGD, adding \tfrac{\lambda}{2}\|\theta\|^2 to the loss and shrinking the weights by \eta\lambda\theta each step are the same thing. For Adam they are not: the L2 gradient \lambda\theta is divided by \sqrt{\hat v_t} like every other gradient, so weights with large gradients are barely regularized. AdamW takes the decay out of the adaptive step:"><img alt="" src="../_images/sphx_glr_plot_19_adamw_thumb.png" />
 <p><a class="reference internal" href="../api/gallery/neural/deep/plot_19_adamw.html"><span class="doc">Decoupled weight decay (Loshchilov and Hutter 2017)</span></a></p>
   <div class="sphx-glr-thumbnail-title">Decoupled weight decay (Loshchilov and Hutter 2017)</div>
+</div></div></section>
+<section id="networks-that-memorize-random-labels-zhang-et-al">
+<h2><a class="toc-backref" href="#id25" role="doc-backlink">2017 – Networks that memorize random labels (Zhang et al.)</a><a class="headerlink" href="#networks-that-memorize-random-labels-zhang-et-al" title="Link to this heading">#</a></h2>
+<p>Classical bounds explain generalization by the limited capacity of a model. Chiyuan
+Zhang and colleagues tested that explanation by replacing the training labels with
+random ones. The same network, with the same optimizer, still reached zero training
+error, where by construction there is nothing to generalize:</p>
+<div class="math notranslate nohighlight">
+\[\text{training error} = 0, \qquad \text{test error} = 1 - \frac{1}{\text{classes}}.\]</div>
+<p>So the network has the capacity to memorize its training set, and capacity alone cannot
+explain why it does well on true labels. The question of what does explain it opened a
+line of research on implicit regularization and overparametrized models.</p>
+<p><em>Implementation:</em> an <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.layers.MLP" title="generativeaikit.neural.systems.layers.MLP"><code class="xref py py-class docutils literal notranslate"><span class="pre">MLP</span></code></a> with 64 parameters per sample
+on 300 noisy 8x8 digits, with a fraction of random labels from 0 to 1. The paper trained
+convolutional networks on CIFAR-10 and ImageNet.</p>
+<p><em>References:</em> C. Zhang, S. Bengio, M. Hardt, B. Recht and O. Vinyals, “Understanding deep
+learning requires rethinking generalization”, arXiv:1611.03530, 2016; <em>ICLR</em>, 2017; the
+same authors, “Understanding deep learning (still) requires rethinking generalization”,
+<em>Communications of the ACM</em> 64 (3), 107–115, 2021.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Classical bounds explain generalization by the limited capacity of the model. Zhang et al. replace the training labels by random ones: the same network, with the same optimizer, still reaches zero training error. Its capacity is enough to memorize the training set, so capacity alone cannot explain why it generalizes on the true labels."><img alt="" src="../_images/sphx_glr_plot_25_random_labels_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_25_random_labels.html"><span class="doc">Networks that memorize random labels (Zhang et al. 2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Networks that memorize random labels (Zhang et al. 2017)</div>
+</div></div></section>
+<section id="the-neural-tangent-kernel-jacot-gabriel-and-hongler">
+<h2><a class="toc-backref" href="#id26" role="doc-backlink">2018 – The neural tangent kernel (Jacot, Gabriel and Hongler)</a><a class="headerlink" href="#the-neural-tangent-kernel-jacot-gabriel-and-hongler" title="Link to this heading">#</a></h2>
+<p>Gradient descent on the squared error moves the outputs <span class="math notranslate nohighlight">\(f\)</span> of a network on its
+training set through the kernel formed by the gradients of those outputs:</p>
+<div class="math notranslate nohighlight">
+\[K(x, x') = \nabla_\theta f(x) \cdot \nabla_\theta f(x'), \qquad
+f_{t+1} - y \approx (1 - \eta K)\,(f_t - y).\]</div>
+<p>Arthur Jacot, Franck Gabriel and Clément Hongler showed that as the width grows,
+<span class="math notranslate nohighlight">\(K\)</span> no longer depends on the random initial weights and stays constant during
+training. A very wide network trained this way is therefore kernel regression, with a
+training curve known in advance. The same limit shows what it leaves out: with a fixed
+kernel the network learns no features.</p>
+<p><em>Implementation:</em> <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.tangent_kernel.empirical_ntk" title="generativeaikit.neural.systems.history.tangent_kernel.empirical_ntk"><code class="xref py py-func docutils literal notranslate"><span class="pre">empirical_ntk()</span></code></a> of a
+two-layer <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.tangent_kernel.NTKNet" title="generativeaikit.neural.systems.history.tangent_kernel.NTKNet"><code class="xref py py-class docutils literal notranslate"><span class="pre">NTKNet</span></code></a> against its
+infinite-width limit <a class="reference internal" href="../api/neural.html#generativeaikit.neural.systems.history.tangent_kernel.relu_ntk" title="generativeaikit.neural.systems.history.tangent_kernel.relu_ntk"><code class="xref py py-func docutils literal notranslate"><span class="pre">relu_ntk()</span></code></a>, for widths
+from 64 to 4096. The paper treats any depth and studies gradient flow, not finite steps.</p>
+<p><em>References:</em> A. Jacot, F. Gabriel and C. Hongler, “Neural tangent kernel: convergence and
+generalization in neural networks”, <em>NeurIPS</em> 31, 2018, arXiv:1806.07572; Y. Cho and
+L. K. Saul, “Kernel methods for deep learning”, <em>NeurIPS</em> 22, 2009, for the closed form of
+the ReLU kernel.</p>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Gradient descent moves the outputs of a network through the kernel formed by the gradients of its outputs:"><img alt="" src="../_images/sphx_glr_plot_26_neural_tangent_kernel_thumb.png" />
+<p><a class="reference internal" href="../api/gallery/neural/deep/plot_26_neural_tangent_kernel.html"><span class="doc">The neural tangent kernel (Jacot et al. 2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The neural tangent kernel (Jacot et al. 2018)</div>
 </div></div></section>
 </section>
 
@@ -1019,9 +1187,11 @@ arXiv:1711.05101, 2017; <em>ICLR</em>, 2019.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mcculloch-and-pitts-s-threshold-neuron">1943 – McCulloch and Pitts’s threshold neuron</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#robbins-and-monro-s-stochastic-approximation-sgd">1951 – Robbins and Monro’s stochastic approximation (SGD)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rosenblatt-s-perceptron-and-its-convergence-theorem">1958 – Rosenblatt’s perceptron and its convergence theorem</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#widrow-and-hoff-s-lms-rule-adaline">1960 – Widrow and Hoff’s LMS rule (ADALINE)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wengert-s-forward-mode-automatic-differentiation">1964 – Wengert’s forward-mode automatic differentiation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#momentum-polyak-1964-nesterov-1983">1964 – Momentum (Polyak 1964, Nesterov 1983)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#minsky-and-papert-a-single-layer-perceptron-cannot-learn-xor">1969 – Minsky and Papert: a single-layer perceptron cannot learn XOR</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linnainmaa-s-reverse-mode-differentiation">1970 – Linnainmaa’s reverse-mode differentiation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rumelhart-hinton-and-williams-backpropagation-learns-hidden-representations">1986 – Rumelhart, Hinton and Williams: backpropagation learns hidden representations</a></li>
@@ -1030,13 +1200,18 @@ arXiv:1711.05101, 2017; <em>ICLR</em>, 2019.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hochreiter-s-vanishing-gradients-diploma-thesis">1991 – Hochreiter’s vanishing gradients (diploma thesis)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#glorot-and-bengio-s-initialization">2010 – Glorot and Bengio’s initialization</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nair-and-hinton-s-rectified-linear-units">2010 – Nair and Hinton’s rectified linear units</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adagrad-and-rmsprop-duchi-et-al-2011-tieleman-and-hinton-2012">2011 – AdaGrad and RMSProp (Duchi et al. 2011, Tieleman and Hinton 2012)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gradient-clipping-pascanu-mikolov-and-bengio">2013 – Gradient clipping (Pascanu, Mikolov and Bengio)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dropout-srivastava-et-al">2014 – Dropout (Srivastava et al.)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adam-kingma-and-ba">2014 – Adam (Kingma and Ba)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-normalization-ioffe-and-szegedy">2015 – Batch normalization (Ioffe and Szegedy)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#he-initialization-and-residual-networks">2015 – He initialization and residual networks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#he-initialization-he-et-al">2015 – He initialization (He et al.)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#residual-networks-he-et-al">2015 – Residual networks (He et al.)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#layer-normalization-ba-kiros-and-hinton">2016 – Layer normalization (Ba, Kiros and Hinton)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gradient-checkpointing-chen-et-al">2016 – Gradient checkpointing (Chen et al.)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adamw-decoupled-weight-decay-loshchilov-and-hutter">2017 – AdamW: decoupled weight decay (Loshchilov and Hutter)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#networks-that-memorize-random-labels-zhang-et-al">2017 – Networks that memorize random labels (Zhang et al.)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-neural-tangent-kernel-jacot-gabriel-and-hongler">2018 – The neural tangent kernel (Jacot, Gabriel and Hongler)</a></li>
 </ul>
   </nav></div>
 

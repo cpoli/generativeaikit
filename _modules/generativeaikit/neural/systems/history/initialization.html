@@ -509,6 +509,20 @@
 <span class="sd">    distribution is uniform (Haar). Usable as the ``init`` of</span>
 <span class="sd">    :class:`~generativeaikit.neural.Linear`.</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shape : tuple of int</span>
+<span class="sd">        ``(rows, columns)``.</span>
+<span class="sd">    rng : numpy.random.Generator</span>
+<span class="sd">        Source of the random numbers.</span>
+<span class="sd">    gain : float, default 1.0</span>
+<span class="sd">        Factor on the matrix.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        Weights of shape `shape`, in float64.</span>
+
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
 <span class="sd">    A. M. Saxe, J. L. McClelland and S. Ganguli, "Exact solutions to the nonlinear</span>
@@ -519,7 +533,7 @@
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; from generativeaikit.neural.systems.history import orthogonal</span>
 <span class="sd">    &gt;&gt;&gt; q = orthogonal((4, 4), np.random.default_rng(0))</span>
-<span class="sd">    &gt;&gt;&gt; bool(np.allclose(q.T @ q, np.eye(4)))</span>
+<span class="sd">    &gt;&gt;&gt; bool(np.allclose(q.T @ q, np.eye(4), rtol=1e-6, atol=1e-12))</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="n">shape</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
@@ -548,6 +562,22 @@
     <span class="n">depth</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">init</span><span class="p">:</span> <span class="n">Initializer</span> <span class="o">=</span> <span class="n">xavier_normal</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_SEED</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Linear</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""``depth`` bias-free ``width x width`` engine layers drawn from one seeded generator.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    depth : int</span>
+<span class="sd">        Number of layers.</span>
+<span class="sd">    width : int</span>
+<span class="sd">        Inputs and outputs of each layer.</span>
+<span class="sd">    init : callable, default xavier_normal</span>
+<span class="sd">        Initializer, called as ``init(shape, rng)``.</span>
+<span class="sd">    seed : int, optional</span>
+<span class="sd">        Seed for the weights. Defaults to ``DEFAULT_SEED``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of Linear</span>
+<span class="sd">        The layers, from input to output.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>

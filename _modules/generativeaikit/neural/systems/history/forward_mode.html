@@ -571,7 +571,13 @@
 <div class="viewcode-block" id="Dual.sum">
 <a class="viewcode-back" href="../../../../../api/neural.html#generativeaikit.neural.systems.history.forward_mode.Dual.sum">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The sum of all entries."""</span>
+<span class="w">        </span><span class="sd">"""The sum of all entries.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Dual</span>
+<span class="sd">            Sums of the value and of the tangent.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">tangent</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span></div>
 </div>
 
@@ -584,7 +590,18 @@
 <div class="viewcode-block" id="dual_exp">
 <a class="viewcode-back" href="../../../../../api/neural.html#generativeaikit.neural.systems.history.forward_mode.dual_exp">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">dual_exp</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Dual</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""``exp`` on a dual number."""</span>
+<span class="w">    </span><span class="sd">"""``exp`` on a dual number.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x : Dual</span>
+<span class="sd">        Argument.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Dual</span>
+<span class="sd">        Value and tangent of the result.</span>
+<span class="sd">    """</span>
     <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">_unary</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span></div>
 
@@ -593,7 +610,18 @@
 <div class="viewcode-block" id="dual_log">
 <a class="viewcode-back" href="../../../../../api/neural.html#generativeaikit.neural.systems.history.forward_mode.dual_log">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">dual_log</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Dual</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""``log`` on a dual number."""</span>
+<span class="w">    </span><span class="sd">"""``log`` on a dual number.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x : Dual</span>
+<span class="sd">        Argument, with a positive value.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Dual</span>
+<span class="sd">        Value and tangent of the result.</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_unary</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">value</span><span class="p">),</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">x</span><span class="o">.</span><span class="n">value</span><span class="p">)</span></div>
 
 
@@ -601,7 +629,18 @@
 <div class="viewcode-block" id="dual_sin">
 <a class="viewcode-back" href="../../../../../api/neural.html#generativeaikit.neural.systems.history.forward_mode.dual_sin">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">dual_sin</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Dual</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""``sin`` on a dual number."""</span>
+<span class="w">    </span><span class="sd">"""``sin`` on a dual number.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x : Dual</span>
+<span class="sd">        Argument.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Dual</span>
+<span class="sd">        Value and tangent of the result.</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_unary</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">value</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">value</span><span class="p">))</span></div>
 
 
@@ -609,7 +648,18 @@
 <div class="viewcode-block" id="dual_tanh">
 <a class="viewcode-back" href="../../../../../api/neural.html#generativeaikit.neural.systems.history.forward_mode.dual_tanh">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">dual_tanh</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Dual</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dual</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""``tanh`` on a dual number."""</span>
+<span class="w">    </span><span class="sd">"""``tanh`` on a dual number.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x : Dual</span>
+<span class="sd">        Argument.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Dual</span>
+<span class="sd">        Value and tangent of the result.</span>
+<span class="sd">    """</span>
     <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">_unary</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">t</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span></div>
 
@@ -619,6 +669,20 @@
 <a class="viewcode-back" href="../../../../../api/neural.html#generativeaikit.neural.systems.history.forward_mode.jvp">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">jvp</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Dual</span><span class="p">],</span> <span class="n">Dual</span><span class="p">],</span> <span class="n">x</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Array</span><span class="p">,</span> <span class="n">Array</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""One forward pass: ``f(x)`` and the directional derivative ``J(x) v``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    f : callable</span>
+<span class="sd">        Function of a :class:`Dual` that returns a :class:`Dual`.</span>
+<span class="sd">    x : array_like</span>
+<span class="sd">        Point at which to differentiate.</span>
+<span class="sd">    v : array_like</span>
+<span class="sd">        Direction, of the same shape as `x`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    value, derivative : numpy.ndarray</span>
+<span class="sd">        ``f(x)`` and its derivative along `v`.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -642,6 +706,18 @@
 
 <span class="sd">    The cost grows with the number of inputs, which is why reverse mode (Linnainmaa</span>
 <span class="sd">    1970), one sweep for the whole gradient, wins for training a network.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    f : callable</span>
+<span class="sd">        Scalar function of a :class:`Dual`.</span>
+<span class="sd">    x : numpy.ndarray</span>
+<span class="sd">        Point at which to differentiate.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ForwardGradient</span>
+<span class="sd">        The value, the gradient and the number of passes: one per entry of `x`.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>

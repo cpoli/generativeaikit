@@ -517,7 +517,7 @@
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
 <span class="sd">    &gt;&gt;&gt; from generativeaikit.neural.systems.history import staircase</span>
 <span class="sd">    &gt;&gt;&gt; net = staircase(np.sin, 0.0, np.pi, 50)</span>
-<span class="sd">    &gt;&gt;&gt; net.n_units, bool(abs(net(np.pi / 2) - 1.0) &lt; 1e-6)</span>
+<span class="sd">    &gt;&gt;&gt; net.n_units, bool(np.isclose(net(np.pi / 2), 1.0, rtol=1e-6))</span>
 <span class="sd">    (50, True)</span>
 <span class="sd">    """</span>
     <span class="n">_validation</span><span class="o">.</span><span class="n">integer</span><span class="p">(</span><span class="n">n_units</span><span class="p">,</span> <span class="s2">"n_units"</span><span class="p">,</span> <span class="n">minimum</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -544,6 +544,20 @@
     <span class="n">net</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]],</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">],</span> <span class="n">f</span><span class="p">:</span> <span class="n">Fn</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``max |net(x) - f(x)|`` over the sample points ``x``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    net : callable</span>
+<span class="sd">        The approximation.</span>
+<span class="sd">    f : callable</span>
+<span class="sd">        The function it approximates.</span>
+<span class="sd">    x : numpy.ndarray</span>
+<span class="sd">        Points to compare them at, 1-D.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        Largest absolute difference over `x`.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>

@@ -556,14 +556,26 @@
 <div class="viewcode-block" id="Module.parameters">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.module.Module.parameters">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Every parameter tensor, in :meth:`named_parameters` order."""</span>
+<span class="w">        </span><span class="sd">"""Every parameter tensor, in :meth:`named_parameters` order.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list of Tensor</span>
+<span class="sd">            In the order of :meth:`named_parameters`.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">named_parameters</span><span class="p">()]</span></div>
 
 
 <div class="viewcode-block" id="Module.num_parameters">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.module.Module.num_parameters">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">num_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The total number of scalar parameters."""</span>
+<span class="w">        </span><span class="sd">"""The total number of scalar parameters.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            Total number of scalar parameters.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">size</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span></div>
 
 
@@ -578,7 +590,18 @@
 <div class="viewcode-block" id="Module.train">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.module.Module.train">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Module</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Set training mode (or evaluation mode for ``False``) recursively; returns ``self``."""</span>
+<span class="w">        </span><span class="sd">"""Set training mode (or evaluation mode for ``False``) recursively; returns ``self``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        mode : bool, default True</span>
+<span class="sd">            True for training mode, False for evaluation mode.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Module</span>
+<span class="sd">            This module.</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">training</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">():</span>
             <span class="n">child</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span>
@@ -588,14 +611,26 @@
 <div class="viewcode-block" id="Module.eval">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.module.Module.eval">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Module</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Set evaluation mode recursively; returns ``self``."""</span>
+<span class="w">        </span><span class="sd">"""Set evaluation mode recursively; returns ``self``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Module</span>
+<span class="sd">            This module.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Module.state_dict">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.module.Module.state_dict">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">state_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Array</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""A copy of every parameter's values, keyed by dotted name."""</span>
+<span class="w">        </span><span class="sd">"""A copy of every parameter's values, keyed by dotted name.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict</span>
+<span class="sd">            Copies of the arrays, keyed by dotted parameter name.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">named_parameters</span><span class="p">()}</span></div>
 
 
@@ -603,6 +638,11 @@
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.module.Module.load_state_dict">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">load_state_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Array</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Copy values into the parameters in place (so optimizers keep their references).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        state : dict</span>
+<span class="sd">            Arrays keyed by dotted parameter name, as :meth:`state_dict` returns them.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>

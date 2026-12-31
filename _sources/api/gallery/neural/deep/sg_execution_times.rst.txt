@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:22.472** total execution time for 10 files **from api/gallery/neural/deep**:
+**00:32.922** total execution time for 15 files **from api/gallery/neural/deep**:
 
 .. container::
 
@@ -41,11 +41,23 @@ Computation times
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_15_batch_norm.py` (``plot_15_batch_norm.py``)
      - 00:03.487
      - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_24_gradient_clipping.py` (``plot_24_gradient_clipping.py``)
+     - 00:02.635
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_22_he_initialization.py` (``plot_22_he_initialization.py``)
+     - 00:02.479
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_26_neural_tangent_kernel.py` (``plot_26_neural_tangent_kernel.py``)
+     - 00:02.310
+     - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_19_adamw.py` (``plot_19_adamw.py``)
      - 00:02.280
      - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_12_relu.py` (``plot_12_relu.py``)
      - 00:02.233
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_25_random_labels.py` (``plot_25_random_labels.py``)
+     - 00:01.973
      - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_13_dropout.py` (``plot_13_dropout.py``)
      - 00:01.659
@@ -55,6 +67,9 @@ Computation times
      - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_11_xavier_init.py` (``plot_11_xavier_init.py``)
      - 00:01.508
+     - 0.0
+   * - :ref:`sphx_glr_api_gallery_neural_deep_plot_23_adagrad_rmsprop.py` (``plot_23_adagrad_rmsprop.py``)
+     - 00:01.053
      - 0.0
    * - :ref:`sphx_glr_api_gallery_neural_deep_plot_10_vanishing_gradients.py` (``plot_10_vanishing_gradients.py``)
      - 00:00.394

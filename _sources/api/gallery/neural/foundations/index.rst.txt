@@ -5,8 +5,8 @@
 Foundations, 1943--1989
 -----------------------
 
-Threshold logic, the first learning rules, automatic differentiation, backpropagation,
-universal approximation and convolution.
+Threshold logic, stochastic gradient descent, the first learning rules, momentum,
+automatic differentiation, backpropagation, universal approximation and convolution.
 
 
 .. raw:: html
@@ -173,6 +173,40 @@ universal approximation and convolution.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Robbins and Monro look for the root of a function M(\theta) that can only be measured with noise. They step against each noisy measurement, with shrinking steps:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_20_stochastic_gradient_descent_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_20_stochastic_gradient_descent`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Stochastic gradient descent (Robbins and Monro 1951)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="On a loss whose curvatures run from \ell to L, gradient descent needs a number of steps proportional to the condition number \kappa = L/\ell. Polyak&#x27;s heavy ball keeps a velocity; Nesterov also takes the gradient where that velocity leads:">
+
+.. only:: html
+
+  .. image:: /api/gallery/neural/foundations/images/thumb/sphx_glr_plot_21_momentum_thumb.png
+    :alt:
+
+  :doc:`/api/gallery/neural/foundations/plot_21_momentum`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Momentum (Polyak 1964, Nesterov 1983)</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -192,4 +226,6 @@ universal approximation and convolution.
    /api/gallery/neural/foundations/plot_07_backprop_encoder
    /api/gallery/neural/foundations/plot_08_universal_approximation
    /api/gallery/neural/foundations/plot_09_convolution
+   /api/gallery/neural/foundations/plot_20_stochastic_gradient_descent
+   /api/gallery/neural/foundations/plot_21_momentum
 

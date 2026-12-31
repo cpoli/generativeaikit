@@ -1376,23 +1376,26 @@ sec. 3) recommend instead; <code class="docutils literal notranslate"><span clas
 <span class="sig-prename descclassname"><span class="pre">generativeaikit.adversarial.systems.losses.</span></span><span class="sig-name descname"><span class="pre">leaky_relu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/generativeaikit/neural/core/ops.html#leaky_relu"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#generativeaikit.adversarial.systems.losses.leaky_relu" title="Link to this definition">#</a></dt>
 <dd><p>Elementwise <code class="docutils literal notranslate"><span class="pre">x</span></code> for <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">slope</span> <span class="pre">*</span> <span class="pre">x</span></code> elsewhere (Maas et al. 2013).</p>
 <p>The default slope is the DCGAN discriminator’s (Radford et al. 2016).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.neural.core.tensor.Tensor</span></code></a>) – Input, of any shape.</p></li>
+<li><p><strong>slope</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">0.2</span></code>) – Slope for negative inputs.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Same shape as <cite>x</cite>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.neural.core.tensor.Tensor</span></code></a></p>
+</dd>
+</dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="w"> </span><span class="kn">import</span> <span class="n">neural</span> <span class="k">as</span> <span class="n">nn</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">nn</span><span class="o">.</span><span class="n">leaky_relu</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">([</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]))</span><span class="o">.</span><span class="n">data</span>
 <span class="go">array([-0.2,  2. ])</span>
 </pre></div>
 </div>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>x</strong> (<a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><em>Tensor</em></a>)</p></li>
-<li><p><strong>slope</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><em>Tensor</em></a></p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -1401,20 +1404,23 @@ sec. 3) recommend instead; <code class="docutils literal notranslate"><span clas
 <dd><p>Elementwise <code class="docutils literal notranslate"><span class="pre">log(1</span> <span class="pre">+</span> <span class="pre">exp(x))</span></code>, computed without overflow; its derivative is the sigmoid.</p>
 <p><code class="docutils literal notranslate"><span class="pre">-log</span> <span class="pre">sigmoid(t)</span> <span class="pre">=</span> <span class="pre">softplus(-t)</span></code> and <code class="docutils literal notranslate"><span class="pre">-log(1</span> <span class="pre">-</span> <span class="pre">sigmoid(t))</span> <span class="pre">=</span> <span class="pre">softplus(t)</span></code>, so
 binary cross-entropies on logits are softplus terms (Dugas et al. 2001).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>x</strong> (<a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.neural.core.tensor.Tensor</span></code></a>) – Input, of any shape.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Same shape as <cite>x</cite>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.neural.core.tensor.Tensor</span></code></a></p>
+</dd>
+</dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="w"> </span><span class="kn">import</span> <span class="n">neural</span> <span class="k">as</span> <span class="n">nn</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">nn</span><span class="o">.</span><span class="n">softplus</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">([</span><span class="o">-</span><span class="mf">800.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">800.0</span><span class="p">]))</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
 <span class="go">array([0.000e+00, 6.931e-01, 8.000e+02])</span>
 </pre></div>
 </div>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>x</strong> (<a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><em>Tensor</em></a>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><em>Tensor</em></a></p>
-</dd>
-</dl>
 </dd></dl>
 
 </section>
@@ -1799,18 +1805,18 @@ with respect to the parameters. The frozen engine has no double backward
 running averages by <code class="docutils literal notranslate"><span class="pre">running</span> <span class="pre">=</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">momentum)</span> <span class="pre">running</span> <span class="pre">+</span> <span class="pre">momentum</span> <span class="pre">batch</span></code>; evaluation
 mode uses the running averages.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
+<li><p><strong>channels</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Number of channels, the length of axis 1.</p></li>
+<li><p><strong>momentum</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">0.1</span></code>) – Weight of the current batch in the running mean and variance.</p></li>
+<li><p><strong>eps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">1e-5</span></code>) – Added to the variance, to avoid a division by zero.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Variables<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
 <li><p><strong>running_mean</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The running mean of each channel. The running averages are not parameters, so
 <code class="docutils literal notranslate"><span class="pre">state_dict</span></code> does not save them.</p></li>
 <li><p><strong>running_var</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>) – The running variance of each channel.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>channels</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
-<li><p><strong>momentum</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
-<li><p><strong>eps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -1822,7 +1828,7 @@ reducing internal covariate shift”, <em>ICML</em>, 2015.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">generativeaikit</span><span class="w"> </span><span class="kn">import</span> <span class="n">neural</span> <span class="k">as</span> <span class="n">nn</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">bn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">bn</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="mi">0</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">))</span>
 <span class="go">True</span>
 </pre></div>
 </div>
@@ -1832,10 +1838,13 @@ reducing internal covariate shift”, <em>ICML</em>, 2015.</p>
 <dd><p>Normalize <code class="docutils literal notranslate"><span class="pre">x</span></code> of shape <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">C,</span> <span class="pre">...)</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>x</strong> (<a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><em>Tensor</em></a>)</p>
+<dd class="field-odd"><p><strong>x</strong> (<a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.neural.core.tensor.Tensor</span></code></a>) – Input, of shape <code class="docutils literal notranslate"><span class="pre">(batch,</span> <span class="pre">channels,</span> <span class="pre">...)</span></code>.</p>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><em>Tensor</em></a></p>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Same shape as <cite>x</cite>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.neural.core.tensor.Tensor</span></code></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -2837,18 +2846,21 @@ lets it see how varied a batch is.</p>
 <span class="sig-prename descclassname"><span class="pre">generativeaikit.adversarial.systems.progressive.</span></span><span class="sig-name descname"><span class="pre">avg_pool</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/generativeaikit/neural/systems/functional.html#avg_pool"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#generativeaikit.adversarial.systems.progressive.avg_pool" title="Link to this definition">#</a></dt>
 <dd><p>Mean over non-overlapping <code class="docutils literal notranslate"><span class="pre">size</span></code>-sided blocks of the spatial axes of <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">C,</span> <span class="pre">*spatial)</span></code>.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – <code class="docutils literal notranslate"><span class="pre">x</span></code> has no spatial axis, <code class="docutils literal notranslate"><span class="pre">size</span> <span class="pre">&lt;</span> <span class="pre">1</span></code>, or <code class="docutils literal notranslate"><span class="pre">size</span></code> does not divide every
-    spatial length.</p>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>x</strong> (<a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><em>Tensor</em></a>)</p></li>
-<li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.neural.core.tensor.Tensor</span></code></a>) – Input, of shape <code class="docutils literal notranslate"><span class="pre">(batch,</span> <span class="pre">channels,</span> <span class="pre">*spatial)</span></code>.</p></li>
+<li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">2</span></code>) – Side of the window, which is also the stride.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Window means, with every spatial axis <cite>size</cite> times shorter.</p>
+</dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><em>Tensor</em></a></p>
+<dd class="field-odd"><p><a class="reference internal" href="neural.html#generativeaikit.neural.core.tensor.Tensor" title="generativeaikit.neural.core.tensor.Tensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">generativeaikit.neural.core.tensor.Tensor</span></code></a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – <code class="docutils literal notranslate"><span class="pre">x</span></code> has no spatial axis, <code class="docutils literal notranslate"><span class="pre">size</span> <span class="pre">&lt;</span> <span class="pre">1</span></code>, or <code class="docutils literal notranslate"><span class="pre">size</span></code> does not divide every
+    spatial length.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>

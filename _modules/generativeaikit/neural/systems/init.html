@@ -499,6 +499,17 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">fans</span><span class="p">(</span><span class="n">shape</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""``(fan_in, fan_out)`` of a weight shape (see the module docstring).</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shape : tuple of int</span>
+<span class="sd">        ``(fan_in, fan_out)`` for a matrix, ``(out_channels, in_channels, *kernel)`` for a</span>
+<span class="sd">        convolution kernel.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    fan_in, fan_out : int</span>
+<span class="sd">        Number of inputs to, and outputs from, each unit.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from generativeaikit import neural as nn</span>
@@ -520,6 +531,20 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">init_normal</span><span class="p">(</span><span class="n">shape</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span> <span class="n">std</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.02</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``N(0, std^2)`` entries; ``std = 0.02`` is the GPT-2 choice (Radford et al. 2019).</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shape : tuple of int</span>
+<span class="sd">        Shape of the weights.</span>
+<span class="sd">    rng : numpy.random.Generator</span>
+<span class="sd">        Source of the random numbers.</span>
+<span class="sd">    std : float, default 0.02</span>
+<span class="sd">        Standard deviation.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        Weights of shape `shape`, in float64.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
@@ -539,6 +564,21 @@
 <span class="w">    </span><span class="sd">"""``U(-a, a)`` with ``a = gain * sqrt(6 / (fan_in + fan_out))``.</span>
 
 <span class="sd">    Keeps the activation and gradient variances equal across a linear-tanh stack.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shape : tuple of int</span>
+<span class="sd">        ``(fan_in, fan_out)`` for a matrix, ``(out_channels, in_channels, *kernel)`` for a</span>
+<span class="sd">        convolution kernel.</span>
+<span class="sd">    rng : numpy.random.Generator</span>
+<span class="sd">        Source of the random numbers.</span>
+<span class="sd">    gain : float, default 1.0</span>
+<span class="sd">        Factor on the scale, to compensate for the activation.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        Weights of shape `shape`, in float64.</span>
 
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
@@ -565,6 +605,21 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">xavier_normal</span><span class="p">(</span><span class="n">shape</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">,</span> <span class="n">gain</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``N(0, s^2)`` with ``s = gain * sqrt(2 / (fan_in + fan_out))`` (Glorot &amp; Bengio 2010).</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shape : tuple of int</span>
+<span class="sd">        ``(fan_in, fan_out)`` for a matrix, ``(out_channels, in_channels, *kernel)`` for a</span>
+<span class="sd">        convolution kernel.</span>
+<span class="sd">    rng : numpy.random.Generator</span>
+<span class="sd">        Source of the random numbers.</span>
+<span class="sd">    gain : float, default 1.0</span>
+<span class="sd">        Factor on the scale, to compensate for the activation.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        Weights of shape `shape`, in float64.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
@@ -583,6 +638,19 @@
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.init.he_normal">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">he_normal</span><span class="p">(</span><span class="n">shape</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``N(0, 2 / fan_in)``: keeps the variance constant through ReLU layers.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shape : tuple of int</span>
+<span class="sd">        ``(fan_in, fan_out)`` for a matrix, ``(out_channels, in_channels, *kernel)`` for a</span>
+<span class="sd">        convolution kernel.</span>
+<span class="sd">    rng : numpy.random.Generator</span>
+<span class="sd">        Source of the random numbers.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        Weights of shape `shape`, in float64.</span>
 
 <span class="sd">    References</span>
 <span class="sd">    ----------</span>
@@ -605,6 +673,19 @@
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.init.he_uniform">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">he_uniform</span><span class="p">(</span><span class="n">shape</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">rng</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">Generator</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Array</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""``U(-a, a)`` with ``a = sqrt(6 / fan_in)``, the same variance as :func:`he_normal`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shape : tuple of int</span>
+<span class="sd">        ``(fan_in, fan_out)`` for a matrix, ``(out_channels, in_channels, *kernel)`` for a</span>
+<span class="sd">        convolution kernel.</span>
+<span class="sd">    rng : numpy.random.Generator</span>
+<span class="sd">        Source of the random numbers.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        Weights of shape `shape`, in float64.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>

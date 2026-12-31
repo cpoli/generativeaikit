@@ -311,3 +311,182 @@ L2 regularization with :math:`\lambda` and decoupled decay with
    decay is :math:`(\theta - \eta\lambda\theta) - \eta g`: the same numbers.
    Only an optimizer that rescales the gradient, as Adam does, separates the
    two, because it rescales :math:`\lambda\theta` as well.
+
+12. Stochastic gradient descent: steps 1/t
+------------------------------------------
+
+From
+:doc:`/api/gallery/neural/foundations/plot_20_stochastic_gradient_descent`.
+Which estimator do the steps :math:`a_t = 1/t` compute when the measurement is
+:math:`g_t = \theta_t - x_t`, with :math:`x_t` a noisy sample?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> x = np.random.default_rng(0).normal(loc=2.0, size=500)
+      >>> theta = 10.0
+      >>> for t, sample in enumerate(x, start=1):
+      ...     theta -= (theta - sample) / t
+      >>> bool(np.isclose(theta, x.mean(), rtol=1e-6))
+      True
+
+   The sample mean: :math:`\theta_t = \frac{t-1}{t}\theta_{t-1} + \frac{1}{t}x_t`. The
+   first step, of size 1, erases the starting point. The mean squared error of a mean of
+   :math:`t` samples with unit variance is :math:`1/t`, the line in the example's figure.
+
+13. Momentum: a constant slope
+------------------------------
+
+From :doc:`/api/gallery/neural/foundations/plot_21_momentum`. How far does
+momentum :math:`\mu` carry each step along a constant slope, compared with
+plain gradient descent?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> def last_step(momentum, steps=200):
+      ...     p = nn.Tensor(np.zeros(1), requires_grad=True)
+      ...     opt = nn.SGD([p], lr=0.1, momentum=momentum)
+      ...     for _ in range(steps):
+      ...         before = p.data.copy()
+      ...         p.grad = np.ones(1)
+      ...         opt.step()
+      ...     return float((before - p.data)[0])
+      >>> for mu in (0.5, 0.9):
+      ...     print(mu, round(last_step(mu) / last_step(0.0), 3))
+      0.5 2.0
+      0.9 10.0
+
+   The velocity converges to :math:`g(1 + \mu + \mu^2 + \dots) = g/(1-\mu)`, so
+   :math:`\mu = 0.9` multiplies the step by 10. This is why a learning rate tuned without
+   momentum is too large with it.
+
+14. He initialization: the leaky rectifier
+------------------------------------------
+
+From :doc:`/api/gallery/neural/deep/plot_22_he_initialization`. A leaky
+rectifier multiplies negative inputs by :math:`a` instead of 0. Which gain
+:math:`g`, with :math:`\operatorname{Var}(W) = g^2/n_\text{in}`, keeps the
+size of the signal?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> z = np.random.default_rng(0).normal(size=1_000_000)
+      >>> for a in (0.0, 0.2, 1.0):
+      ...     kept = np.mean(np.where(z > 0, z, a * z) ** 2)
+      ...     gain = np.sqrt(2 / (1 + a**2))
+      ...     print(a, round(float(gain), 3), bool(np.isclose(gain**2 * kept, 1, rtol=1e-6, atol=0.01)))
+      0.0 1.414 True
+      0.2 1.387 True
+      1.0 1.0 True
+
+   Half of the mean square passes unchanged and the other half is multiplied by
+   :math:`a^2`, so a fraction :math:`(1 + a^2)/2` is left and :math:`g = \sqrt{2/(1 + a^2)}`.
+   It is He's :math:`\sqrt 2` for a rectifier and 1 for a linear unit.
+
+15. AdaGrad and RMSProp: the distance travelled
+-----------------------------------------------
+
+From :doc:`/api/gallery/neural/deep/plot_23_adagrad_rmsprop`. Under a constant
+gradient, how far does AdaGrad travel in :math:`t` steps, and how far does
+RMSProp?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> def travel(method, steps):
+      ...     p = nn.Tensor(np.zeros(1), requires_grad=True)
+      ...     opt = method([p], lr=0.1)
+      ...     for _ in range(steps):
+      ...         p.grad = np.ones(1)
+      ...         opt.step()
+      ...     return float(-p.data[0])
+      >>> for steps in (100, 10_000):
+      ...     print(steps, round(travel(history.AdaGrad, steps), 2), round(travel(history.RMSProp, steps), 1))
+      100 1.86 10.9
+      10000 19.85 1000.9
+
+   AdaGrad's steps add up to :math:`\eta\sum 1/\sqrt{t} \approx 2\eta\sqrt{t}`, and
+   RMSProp's to about :math:`\eta t`. Both can reach any point, but AdaGrad needs four times
+   as many steps to go twice as far.
+
+16. Gradient clipping: the direction of the step
+------------------------------------------------
+
+From :doc:`/api/gallery/neural/deep/plot_24_gradient_clipping`. Does clipping
+the norm change the direction of the step? Compare it with clipping each
+component to :math:`[-c, c]`.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> p = nn.Tensor(np.zeros(2), requires_grad=True)
+      >>> g = np.array([30.0, 0.4])
+      >>> p.grad = g.copy()
+      >>> norm = nn.clip_grad_norm([p], 1.0)
+      >>> def cosine(u, v):
+      ...     return u @ v / (np.linalg.norm(u) * np.linalg.norm(v))
+      >>> bool(np.isclose(cosine(p.grad, g), 1, rtol=1e-6))
+      True
+      >>> round(float(cosine(np.clip(g, -1, 1), g)), 2)
+      0.93
+
+   Clipping the norm multiplies the whole gradient by one number, so the step is still a
+   descent direction, only shorter. Clipping each component turns it towards the small
+   components.
+
+17. Random labels: counting labellings
+--------------------------------------
+
+From :doc:`/api/gallery/neural/deep/plot_25_random_labels`. How many
+labellings of :math:`n` samples in 10 classes must a network be able to
+produce if it can memorize any of them? How many bits is that per sample?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> n = 300
+      >>> len(str(10**n)) - 1  # the power of ten
+      300
+      >>> round(float(np.log2(10)), 2)  # bits per sample
+      3.32
+
+   All :math:`10^n` of them, or :math:`n \log_2 10` bits: about 1000 bits for the 300
+   digits of the example, stored in 19210 parameters. A bound that depends only on the
+   number of functions the network can represent is then empty, because it must also hold
+   for the random labels, where the test accuracy is at chance.
+
+18. The neural tangent kernel: what is learned first
+----------------------------------------------------
+
+From :doc:`/api/gallery/neural/deep/plot_26_neural_tangent_kernel`. Which part
+of the error does training with a constant kernel remove first?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> x = np.random.default_rng(0).normal(size=(20, 10))
+      >>> x /= np.linalg.norm(x, axis=1, keepdims=True)
+      >>> eigenvalues, modes = np.linalg.eigh(history.relu_ntk(x, x))
+      >>> start = residual = modes.sum(axis=1)  # the same amount of each mode
+      >>> K, lr = history.relu_ntk(x, x), 1 / eigenvalues[-1]
+      >>> for _ in range(10):
+      ...     residual = residual - lr * K @ residual
+      >>> left = modes.T @ residual
+      >>> bool(np.allclose(left, (1 - lr * eigenvalues) ** 10, rtol=1e-6, atol=1e-12))
+      True
+      >>> bool(np.all(np.diff(left) <= 1e-12))  # less is left of the larger eigenvalues
+      True
+
+   The components along the eigenvectors with the largest eigenvalues: each one shrinks by
+   its own factor :math:`1 - \eta\lambda` per step. For the usual kernels these are the
+   smooth functions, so a wide network fits the broad trend before the details, and
+   stopping early leaves the details out.

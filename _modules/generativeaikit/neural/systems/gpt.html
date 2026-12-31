@@ -500,6 +500,20 @@
 
 <span class="sd">    Uses one uniform draw and the inverse CDF, so a fixed ``rng`` gives a fixed sample.</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    logits : numpy.ndarray</span>
+<span class="sd">        Unnormalized log-probabilities, of shape ``(vocab,)``.</span>
+<span class="sd">    temperature : float</span>
+<span class="sd">        Divides the logits; 0 takes the most likely token.</span>
+<span class="sd">    rng : numpy.random.Generator</span>
+<span class="sd">        Source of the random draw.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        The sampled token.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
@@ -595,7 +609,20 @@
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.gpt.TinyGPT.from_config">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_config</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">GPTConfig</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_SEED</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TinyGPT</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Build a model of the given shape, such as :data:`TINY_25K`."""</span>
+<span class="w">        </span><span class="sd">"""Build a model of the given shape, such as :data:`TINY_25K`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        config : GPTConfig</span>
+<span class="sd">            Sizes of the model.</span>
+<span class="sd">        seed : int, optional</span>
+<span class="sd">            Seed for the initial weights. Defaults to ``DEFAULT_SEED``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        TinyGPT</span>
+<span class="sd">            A new, untrained model.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
             <span class="n">config</span><span class="o">.</span><span class="n">vocab</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">d_model</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">n_layers</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">n_heads</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">context</span><span class="p">,</span> <span class="n">seed</span>
         <span class="p">)</span></div>
@@ -604,14 +631,26 @@
 <div class="viewcode-block" id="TinyGPT.non_embedding_parameters">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.gpt.TinyGPT.non_embedding_parameters">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">non_embedding_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Parameters outside the token and position embeddings (Kaplan et al. 2020)."""</span>
+<span class="w">        </span><span class="sd">"""Parameters outside the token and position embeddings (Kaplan et al. 2020).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            Number of scalar parameters outside the embeddings.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">size</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">named_parameters</span><span class="p">()</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">"tok."</span><span class="p">,</span> <span class="s2">"pos."</span><span class="p">)))</span></div>
 
 
 <div class="viewcode-block" id="TinyGPT.new_cache">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.gpt.TinyGPT.new_cache">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">new_cache</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">KVCache</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""One empty :class:`~generativeaikit.neural.KVCache` per block."""</span>
+<span class="w">        </span><span class="sd">"""One empty :class:`~generativeaikit.neural.KVCache` per block.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list of KVCache</span>
+<span class="sd">            One empty cache per block.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">KVCache</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="p">]</span></div>
 
 
@@ -621,6 +660,18 @@
 <span class="w">        </span><span class="sd">"""Logits ``(B, T, vocab)`` for integer ``ids`` ``(B, T)``.</span>
 
 <span class="sd">        With ``kv_cache``, ``ids`` are the positions after the cached ones.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        ids : array_like of int</span>
+<span class="sd">            Tokens, of shape ``(batch, time)``.</span>
+<span class="sd">        kv_cache : list of KVCache, optional</span>
+<span class="sd">            Caches from :meth:`new_cache`, extended in place. `ids` then holds only the new tokens.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Logits for the next token, of shape ``(batch, time, vocab)``.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -650,7 +701,20 @@
 <div class="viewcode-block" id="TinyGPT.loss">
 <a class="viewcode-back" href="../../../../api/neural.html#generativeaikit.neural.systems.gpt.TinyGPT.loss">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">loss</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="n">Array</span><span class="p">,</span> <span class="n">targets</span><span class="p">:</span> <span class="n">Array</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Mean next-token cross-entropy of ``targets`` ``(B, T)`` given ``ids`` ``(B, T)``."""</span>
+<span class="w">        </span><span class="sd">"""Mean next-token cross-entropy of ``targets`` ``(B, T)`` given ``ids`` ``(B, T)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        ids : array_like of int</span>
+<span class="sd">            Tokens, of shape ``(batch, time)``.</span>
+<span class="sd">        targets : array_like of int</span>
+<span class="sd">            The token that follows each of `ids`, of the same shape.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Tensor</span>
+<span class="sd">            Mean cross-entropy in nats, a scalar.</span>
+<span class="sd">        """</span>
         <span class="n">logits</span> <span class="o">=</span> <span class="bp">self</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">ops</span><span class="o">.</span><span class="n">cross_entropy</span><span class="p">(</span><span class="n">logits</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">vocab</span><span class="p">),</span> <span class="n">targets</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span></div>
 
@@ -674,6 +738,25 @@
 <span class="sd">        one token through the :class:`~generativeaikit.neural.KVCache`; when the window is full the</span>
 <span class="sd">        cache is rebuilt from the last ``context`` tokens, so both paths see the same</span>
 <span class="sd">        window and agree. ``rng`` defaults to ``default_rng(DEFAULT_SEED)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        prompt : array_like of int</span>
+<span class="sd">            Tokens to continue, of shape ``(length,)`` or ``(batch, length)``.</span>
+<span class="sd">        steps : int</span>
+<span class="sd">            Number of tokens to generate.</span>
+<span class="sd">        temperature : float, default 1.0</span>
+<span class="sd">            Divides the logits; 0 always takes the most likely token.</span>
+<span class="sd">        rng : numpy.random.Generator, optional</span>
+<span class="sd">            Source of the random draws. The default is seeded with ``DEFAULT_SEED``.</span>
+<span class="sd">        use_cache : bool, default True</span>
+<span class="sd">            Reuse the keys and values of earlier tokens instead of recomputing them.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        numpy.ndarray of int</span>
+<span class="sd">            The prompt followed by the new tokens, of shape ``(length + steps,)`` or</span>
+<span class="sd">            ``(batch, length + steps)``.</span>
 <span class="sd">        """</span>
         <span class="n">given</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">given</span><span class="o">.</span><span class="n">ndim</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>

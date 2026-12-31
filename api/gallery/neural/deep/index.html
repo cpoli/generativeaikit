@@ -10,8 +10,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cpoli.github.io/generativeaikit/api/gallery/neural/deep/index.html" />
 <meta property="og:site_name" content="generativeaikit" />
-<meta property="og:description" content="Why deep stacks are hard to train and the fixes that made them work: initialization, rectifiers, dropout, adaptive optimizers, normalization, residual connections, checkpointing and decoupled weigh..." />
-<meta name="description" content="Why deep stacks are hard to train and the fixes that made them work: initialization, rectifiers, dropout, adaptive optimizers, normalization, residual connections, checkpointing and decoupled weigh..." />
+<meta property="og:description" content="Why deep stacks are hard to train and the fixes that made them work: initialization, rectifiers, adaptive optimizers, gradient clipping, dropout, normalization, residual connections, checkpointing ..." />
+<meta name="description" content="Why deep stacks are hard to train and the fixes that made them work: initialization, rectifiers, adaptive optimizers, gradient clipping, dropout, normalization, residual connections, checkpointing ..." />
 
     <title>Training deep networks, 1991–2019 &#8212; generativeaikit</title>
   
@@ -643,8 +643,9 @@
   <section id="training-deep-networks-1991-2019">
 <span id="sphx-glr-api-gallery-neural-deep"></span><h1>Training deep networks, 1991–2019<a class="headerlink" href="#training-deep-networks-1991-2019" title="Link to this heading">#</a></h1>
 <p>Why deep stacks are hard to train and the fixes that made them work: initialization,
-rectifiers, dropout, adaptive optimizers, normalization, residual connections,
-checkpointing and decoupled weight decay.</p>
+rectifiers, adaptive optimizers, gradient clipping, dropout, normalization, residual
+connections, checkpointing and decoupled weight decay. Then two results on why trained
+networks work: memorized random labels and the neural tangent kernel.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Hochreiter&#x27;s diploma thesis analysed why error signals die out when they are propagated through many steps of a recurrent network, or equivalently through many layers. The gradient that reaches layer k is a product of Jacobians,"><img alt="" src="../../../../_images/sphx_glr_plot_10_vanishing_gradients_thumb.png" />
 <p><a class="reference internal" href="plot_10_vanishing_gradients.html"><span class="doc">Vanishing gradients (Hochreiter 1991)</span></a></p>
   <div class="sphx-glr-thumbnail-title">Vanishing gradients (Hochreiter 1991)</div>
@@ -675,6 +676,21 @@ checkpointing and decoupled weight decay.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="For SGD, adding \tfrac{\lambda}{2}\|\theta\|^2 to the loss and shrinking the weights by \eta\lambda\theta each step are the same thing. For Adam they are not: the L2 gradient \lambda\theta is divided by \sqrt{\hat v_t} like every other gradient, so weights with large gradients are barely regularized. AdamW takes the decay out of the adaptive step:"><img alt="" src="../../../../_images/sphx_glr_plot_19_adamw_thumb.png" />
 <p><a class="reference internal" href="plot_19_adamw.html"><span class="doc">Decoupled weight decay (Loshchilov and Hutter 2017)</span></a></p>
   <div class="sphx-glr-thumbnail-title">Decoupled weight decay (Loshchilov and Hutter 2017)</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A rectifier sets half of its inputs to zero, and with them half of the signal&#x27;s mean square. Weights with the variance of Glorot and Bengio, 1/n for square layers, then shrink the signal by 1/\sqrt{2} per layer. He et al. double the variance:"><img alt="" src="../../../../_images/sphx_glr_plot_22_he_initialization_thumb.png" />
+<p><a class="reference internal" href="plot_22_he_initialization.html"><span class="doc">He initialization (He et al. 2015)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">He initialization (He et al. 2015)</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="One learning rate rarely suits every parameter. AdaGrad divides each parameter&#x27;s step by the root of the sum of its squared gradients, so parameters that seldom receive a gradient keep large steps. RMSProp replaces the sum by a running average:"><img alt="" src="../../../../_images/sphx_glr_plot_23_adagrad_rmsprop_thumb.png" />
+<p><a class="reference internal" href="plot_23_adagrad_rmsprop.html"><span class="doc">AdaGrad and RMSProp (Duchi et al. 2011, Tieleman and Hinton 2012)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">AdaGrad and RMSProp (Duchi et al. 2011, Tieleman and Hinton 2012)</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A recurrent network applies the same weights many times, and its loss can have cliffs: narrow walls where the gradient is hundreds of times larger than around them. One step taken on the wall throws the weights far away. Pascanu, Mikolov and Bengio limit the length of the gradient and keep its direction:"><img alt="" src="../../../../_images/sphx_glr_plot_24_gradient_clipping_thumb.png" />
+<p><a class="reference internal" href="plot_24_gradient_clipping.html"><span class="doc">Gradient clipping (Pascanu et al. 2013)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gradient clipping (Pascanu et al. 2013)</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Classical bounds explain generalization by the limited capacity of the model. Zhang et al. replace the training labels by random ones: the same network, with the same optimizer, still reaches zero training error. Its capacity is enough to memorize the training set, so capacity alone cannot explain why it generalizes on the true labels."><img alt="" src="../../../../_images/sphx_glr_plot_25_random_labels_thumb.png" />
+<p><a class="reference internal" href="plot_25_random_labels.html"><span class="doc">Networks that memorize random labels (Zhang et al. 2017)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Networks that memorize random labels (Zhang et al. 2017)</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Gradient descent moves the outputs of a network through the kernel formed by the gradients of its outputs:"><img alt="" src="../../../../_images/sphx_glr_plot_26_neural_tangent_kernel_thumb.png" />
+<p><a class="reference internal" href="plot_26_neural_tangent_kernel.html"><span class="doc">The neural tangent kernel (Jacot et al. 2018)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The neural tangent kernel (Jacot et al. 2018)</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>

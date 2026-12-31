@@ -533,6 +533,18 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">gate</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IntArray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Apply the logic gate ``name`` from :data:`GATES` as a single threshold unit.</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Name of the gate, a key of :data:`GATES`.</span>
+<span class="sd">    x : numpy.ndarray</span>
+<span class="sd">        Pairs of 0 or 1, of shape ``(n, 2)``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray of int</span>
+<span class="sd">        Outputs, 0 or 1, of shape ``(n,)``.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import numpy as np</span>
@@ -553,6 +565,16 @@
 <span class="w">    </span><span class="sd">"""XOR as two layers of threshold units: ``AND(OR(a, b), NAND(a, b))``.</span>
 
 <span class="sd">    No single unit computes XOR (Minsky and Papert, 1969), but a hidden layer does.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x : numpy.ndarray</span>
+<span class="sd">        Pairs of 0 or 1, of shape ``(n, 2)``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray of int</span>
+<span class="sd">        Outputs, 0 or 1, of shape ``(n,)``.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>

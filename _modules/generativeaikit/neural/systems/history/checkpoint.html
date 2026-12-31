@@ -486,6 +486,18 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">segment_boundaries</span><span class="p">(</span><span class="n">n_layers</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">segments</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Start indices of ``segments`` near-equal runs of ``n_layers`` layers.</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n_layers : int</span>
+<span class="sd">        Number of layers.</span>
+<span class="sd">    segments : int</span>
+<span class="sd">        Number of segments, at most `n_layers`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple of int</span>
+<span class="sd">        Index of the first layer of each segment.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from generativeaikit.neural.systems.history import segment_boundaries</span>
