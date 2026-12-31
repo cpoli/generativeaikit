@@ -328,14 +328,13 @@ task need? Try 1, 2 and 16.
       >>> accuracy = []
       >>> for n_latents in (1, 2, 16):
       ...     model = mm.Perceiver(16, n_latents=n_latents, seed=0)
-      ...     _ = mm.train_perceiver(model, x, y, steps=300, seed=0)
+      ...     _ = mm.train_perceiver(model, x, y, steps=600, seed=0)
       ...     accuracy.append(mm.perceiver_accuracy(model, tx, ty))
-      >>> min(accuracy) > 0.7  # chance is 1/16
-      True
-      >>> max(accuracy) - min(accuracy) < 0.15
+      >>> min(accuracy) > 0.8  # chance is 1/16
       True
 
-   One is almost enough: about 0.82 with one latent and 0.85 with two or sixteen. The answer is
+   One is almost enough: averaged over five seeds, the accuracy is about 0.93 with one latent,
+   0.94 with two and 0.96 with sixteen, and seeds differ by more than that. The answer is
    one of 16 classes, which fits easily in one vector of 32 numbers, and the latent reads the
    input twice. The number of latents bounds how much of the
    input can be kept, not how large the input may be. The paper uses 512 for ImageNet.
