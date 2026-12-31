@@ -146,6 +146,21 @@ Each name links to its history page; each figure is drawn by gallery examples.
 
   ![A reliability diagram before temperature scaling, Elo ratings over many games, and precision-recall curves for distributions](https://raw.githubusercontent.com/cpoli/generativeaikit/main/docs/source/_static/images/readme_evaluation.png)
 
+## Related toolkits
+
+generativeaikit belongs to a family of Python toolkits for learning and teaching,
+built the same way:
+
+- [blockchainkit](https://github.com/cpoli/blockchainkit) -- cryptography, consensus and blockchain systems
+- [chemistrykit](https://github.com/cpoli/chemistrykit) -- computational chemistry
+- [cybersecuritykit](https://github.com/cpoli/cybersecuritykit) -- cybersecurity
+- [earthsciencekit](https://github.com/cpoli/earthsciencekit) -- Earth-system science
+- [engineeringkit](https://github.com/cpoli/engineeringkit) -- computational engineering
+- [financialkit](https://github.com/cpoli/financialkit) -- quantitative finance
+- [mathematicskit](https://github.com/cpoli/mathematicskit) -- computational mathematics
+- [physicskit](https://github.com/cpoli/physicskit) -- computational physics
+- [tbkit](https://github.com/cpoli/tbkit) -- tight-binding models, band topology and quantum transport
+
 ## Citation
 
 If you use generativeaikit in your research or teaching, please cite it; see
