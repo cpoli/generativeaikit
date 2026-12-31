@@ -11,19 +11,22 @@ Diffusion models: breakthroughs
 
 A diffusion model destroys data with noise, step by step, until nothing but a Gaussian is
 left, and learns to run the destruction backwards. The mathematics was in place long before
-the models: Anderson showed in 1982 that a diffusion has a reverse-time diffusion whose
-drift needs only the *score* :math:`\nabla_x \log p_t(x)`, and Hyvärinen (2005) and Vincent
-(2011) showed how to fit a score from samples without ever normalizing a density. Sohl-
+the models: Robbins (1956) showed that the distribution of the noisy data is enough to
+denoise it, Anderson (1982) that a diffusion has a reverse-time diffusion whose drift needs
+only the *score* :math:`\nabla_x \log p_t(x)`, and Hyvärinen (2005) and Vincent (2011) how to
+fit a score from samples without ever normalizing a density. Sohl-
 Dickstein's 2015 paper put the pieces together as a latent-variable model with a
 variational bound; Song and Ermon's noise-conditional networks (2019) and Ho's DDPM (2020)
 made it work on images. What followed split three ways. *Faster sampling*: deterministic
-DDIM steps, the probability flow ODE, EDM's second-order solver and Karras noise levels,
-then distillation and consistency models down to one or two network calls. *Control*:
-classifier guidance, then classifier-free guidance, the trick behind text-to-image models.
+DDIM steps, the probability flow ODE, EDM's second-order solver and Karras noise levels, the
+exponential integrators of DPM-Solver, then distillation, consistency models and distribution
+matching down to one or two network calls. *Control*: classifier guidance, then
+classifier-free guidance, the trick behind text-to-image models, editing and inverse problems
+with a pretrained model, and ControlNet's added conditions.
 *Scale and new data*: latent diffusion moved the work to an autoencoder's latent space,
 diffusion transformers replaced the U-Net, and discrete and latent-space diffusion reached
-text, first as D3PM, then as masked diffusion language models (LLaDA) and continuous latent
-diffusion language models (Cola DLM).
+text, first as D3PM, then as masked and score-entropy diffusion (SEDD, MDLM), large masked
+language models (LLaDA) and continuous latent diffusion language models (Cola DLM).
 
 This chronology traces the ideas behind :mod:`generativeaikit.diffusion`. The theory runs on a ring
 of eight 2D Gaussians, a :class:`~generativeaikit.diffusion.core.base.GaussianMixture` whose noised
@@ -37,6 +40,38 @@ only a sampler.
 .. contents:: Timeline
    :local:
    :depth: 1
+
+1956 -- Denoising from the score (Tweedie's formula)
+----------------------------------------------------
+
+Herbert Robbins asked how to estimate many unknown means, each seen once through noise, when
+their prior is unknown too. His answer was that the prior is not needed: the distribution of
+the *noisy* data is enough. For Poisson counts the best estimate is
+:math:`(k+1)\,p(k+1)/p(k)`, which can be read off the histogram. For Gaussian noise the
+formula, which Robbins credited to Maurice Tweedie, uses the score of the noisy density. With
+:math:`x = \alpha x_0 + \sigma\varepsilon`,
+
+.. math::
+
+   \mathbb E[x_0 \mid x] = \frac{x + \sigma^2\,\nabla_x \log p(x)}{\alpha} .
+
+Denoising and knowing the score are therefore the same thing. This identity is what lets a
+diffusion model predict the noise, the clean data or the score interchangeably.
+
+*Implementation:* :func:`~generativeaikit.diffusion.systems.denoising.robbins_estimate` and
+:func:`~generativeaikit.diffusion.systems.denoising.tweedie`. On 20,000 Poisson counts Robbins' estimate has a mean squared error of
+1.07, against 2.03 for the counts themselves and 1.01 for the exact posterior mean. On
+Gaussian data, a score fitted to noisy values only denoises them to an error of 0.38, from
+1.00, where the exact score gives 0.35. The smoothing of the histogram that later empirical
+Bayes work added is left out.
+
+*References:* H. Robbins, "An empirical Bayes approach to statistics", *Proceedings of the
+Third Berkeley Symposium on Mathematical Statistics and Probability* 1, 157-163 (1956).
+B. Efron, "Tweedie's formula and selection bias", *Journal of the American Statistical
+Association* 106(496), 1602-1614 (2011),
+`DOI <https://doi.org/10.1198/jasa.2011.tm11181>`__.
+
+.. minigallery:: ../../examples/diffusion/score/plot_20_tweedie.py
 
 1982 -- Reverse-time diffusion
 ------------------------------
@@ -357,6 +392,35 @@ denoising diffusion models in discrete state-spaces", *NeurIPS* (2021),
 
 .. minigallery:: ../../examples/diffusion/text/plot_11_d3pm.py
 
+2021 -- Variational diffusion models
+------------------------------------
+
+Diederik Kingma, Tim Salimans, Ben Poole and Jonathan Ho wrote the variational bound in terms
+of the signal-to-noise ratio :math:`\mathrm{SNR}(t) = \alpha_t^2/\sigma_t^2`. With infinitely
+many steps the diffusion loss is one integral:
+
+.. math::
+
+   \mathcal L_\infty(x_0) = -\tfrac12 \int_0^1 \mathrm{SNR}'(t)\;
+   \mathbb E\,\big\|x_0 - \hat x_0(z_t; t)\big\|^2\, dt .
+
+A change of variables from :math:`t` to the SNR removes the schedule, so the bound depends
+only on the SNR at the two ends. The schedule still sets the variance of the estimate, so it
+can be learned to reduce it. The paper reached state-of-the-art likelihoods on images and
+explained how the many weighted losses in use relate to one bound.
+
+*Implementation:* :func:`~generativeaikit.diffusion.systems.vdm.vdm_loss`, :func:`~generativeaikit.diffusion.systems.vdm.vdm_bound` and
+:func:`~generativeaikit.diffusion.systems.vdm.low_variance_gamma`. With the ring's exact denoiser the bound falls from 4.87 nats at 30
+steps to 1.76 at 1000 and 1.73 in continuous time, where the exact negative log-likelihood is
+1.70. Three schedules give the same loss within the Monte Carlo error, and the fitted one
+halves its variance. The schedule is fitted from binned errors instead of a monotone network,
+and the Fourier features of the paper are left out.
+
+*References:* D. P. Kingma, T. Salimans, B. Poole and J. Ho, "Variational diffusion models",
+*NeurIPS* (2021), `arXiv:2107.00630 <https://arxiv.org/abs/2107.00630>`__.
+
+.. minigallery:: ../../examples/diffusion/sampling/plot_23_vdm.py
+
 2022 -- Latent diffusion models
 -------------------------------
 
@@ -411,6 +475,40 @@ Workshop on Deep Generative Models* (2021, arXiv 2022),
 
 .. minigallery:: ../../examples/diffusion/guidance/plot_13_cfg.py
 
+2022 -- Editing and inverse problems
+------------------------------------
+
+A model trained only to generate can also edit, fill in and reconstruct, without any further
+training. SDEdit (Chenlin Meng and co-authors, 2021) adds noise to a rough guide and denoises
+it: the starting level trades faithfulness for realism. RePaint (Andreas Lugmayr and
+co-authors) fills in missing pixels by overwriting the known ones, suitably noised, at every
+step, and goes back and forth to make the two parts agree. Diffusion posterior sampling
+(Hyungjin Chung and co-authors) handles any measurement :math:`y = A x_0 + n` by correcting
+each step with the gradient of the misfit of the denoised estimate:
+
+.. math::
+
+   x_{t-1} \leftarrow x_{t-1} - \zeta\, \nabla_{x_t} \big\|y - A\,\hat x_0(x_t)\big\| .
+
+The pretrained model acts as a prior, and only the measurement changes from task to task.
+
+*Implementation:* :func:`~generativeaikit.diffusion.systems.inverse.sdedit`, :func:`~generativeaikit.diffusion.systems.inverse.repaint_sample` and
+:func:`~generativeaikit.diffusion.systems.inverse.dps_sample`, compared with the exact posterior of
+:func:`~generativeaikit.diffusion.systems.inverse.linear_posterior`. Given one coordinate of a point on the ring, two modes are
+possible. RePaint puts 85% of its samples near a mode in one pass and 90% in ten. DPS puts
+nearly all of them there, but misses the measured coordinate by 0.11 on average. The gradient
+through the denoiser is a finite difference, not backpropagation, and nothing here is an image.
+
+*References:* C. Meng et al., "SDEdit: Guided image synthesis and editing with stochastic
+differential equations", *ICLR* (2022), `arXiv:2108.01073 <https://arxiv.org/abs/2108.01073>`__.
+A. Lugmayr et al., "RePaint: Inpainting using denoising diffusion probabilistic models",
+*CVPR* 11451-11461 (2022), `arXiv:2201.09865 <https://arxiv.org/abs/2201.09865>`__.
+H. Chung, J. Kim, M. T. McCann, M. L. Klasky and J. C. Ye, "Diffusion posterior sampling for
+general noisy inverse problems", *ICLR* (2023),
+`arXiv:2209.14687 <https://arxiv.org/abs/2209.14687>`__.
+
+.. minigallery:: ../../examples/diffusion/guidance/plot_22_inverse_problems.py
+
 2022 -- Elucidating the design space (EDM)
 ------------------------------------------
 
@@ -441,6 +539,37 @@ diffusion-based generative models", *NeurIPS* (2022),
 `arXiv:2206.00364 <https://arxiv.org/abs/2206.00364>`__.
 
 .. minigallery:: ../../examples/diffusion/fast/plot_14_edm.py
+
+2022 -- Fast ODE solvers (DPM-Solver)
+-------------------------------------
+
+Cheng Lu and co-authors noticed that half of the probability flow ODE is linear and can be
+solved exactly. In terms of the half log-SNR :math:`\lambda = \log(\alpha/\sigma)`, what
+remains is an exponentially weighted integral of the network:
+
+.. math::
+
+   x_t = \frac{\alpha_t}{\alpha_s}\, x_s - \alpha_t \int_{\lambda_s}^{\lambda_t}
+   e^{-\lambda}\, \hat\varepsilon_\theta(\hat x_\lambda, \lambda)\, d\lambda .
+
+Expanding the network in :math:`\lambda` gives solvers of order one, two and three, and the
+first is DDIM. DPM-Solver++ predicts the clean data instead and reuses the previous
+evaluation, which keeps it stable under strong guidance. These solvers brought sampling from
+hundreds of network calls to about 10 to 20, with no retraining.
+
+*Implementation:* :func:`~generativeaikit.diffusion.systems.solvers.dpm_solver_sample` and
+:func:`~generativeaikit.diffusion.systems.solvers.dpm_solver_pp_sample`. With the ring's exact score the measured orders are 1.0, 2.0
+and 2.7, and 1.9 for the multistep solver. High order does not help at every budget: with 12
+evaluations DPM-Solver-3 is worse than DDIM (0.33 against 0.15) and the multistep solver is
+best (0.07). The adaptive step size and the thresholding of the papers are left out.
+
+*References:* C. Lu, Y. Zhou, F. Bao, J. Chen, C. Li and J. Zhu, "DPM-Solver: A fast ODE solver
+for diffusion probabilistic model sampling in around 10 steps", *NeurIPS* (2022),
+`arXiv:2206.00927 <https://arxiv.org/abs/2206.00927>`__. C. Lu et al., "DPM-Solver++: Fast
+solver for guided sampling of diffusion probabilistic models" (2022),
+`arXiv:2211.01095 <https://arxiv.org/abs/2211.01095>`__.
+
+.. minigallery:: ../../examples/diffusion/fast/plot_21_dpm_solver.py
 
 2022 -- Progressive distillation
 --------------------------------
@@ -494,6 +623,36 @@ denoising loss (0.029) is half the U-Net's (0.059), with twice the parameters.
 
 .. minigallery:: ../../examples/diffusion/images/plot_16_dit.py
 
+2023 -- ControlNet
+------------------
+
+Lvmin Zhang, Anyi Rao and Maneesh Agrawala taught a finished text-to-image model to follow
+edges, depth maps and poses. The pretrained network is frozen. A trainable copy of its layers
+also reads the condition :math:`c`, and rejoins it through layers :math:`Z` whose weights start
+at zero:
+
+.. math::
+
+   h_l = F_l(h_{l-1}; \theta) + Z_l\big(\tilde F_l(\tilde h_{l-1}, c; \theta_c)\big),
+   \qquad Z_l = 0 \text{ at the start.}
+
+Training therefore starts at the pretrained model and cannot damage it. One base model can
+serve many conditions, each a separate add-on, which is how the method spread.
+
+*Implementation:* :class:`~generativeaikit.diffusion.systems.controlnet.ControlNet` wraps a
+:class:`~generativeaikit.diffusion.systems.networks.ScoreMLP`. The base is trained on the ring
+without labels, and the condition is a direction, learned from 256 pairs. Samples on the
+requested mode go from 12% to 99%, and the base is unchanged to the last bit. The network is
+small and fully connected, without the U-Net's skip connections. On this toy problem the
+control is no better than a conditional model trained from scratch: the saving the paper
+reports is for large models.
+
+*References:* L. Zhang, A. Rao and M. Agrawala, "Adding conditional control to text-to-image
+diffusion models", *ICCV* 3813-3824 (2023),
+`arXiv:2302.05543 <https://arxiv.org/abs/2302.05543>`__.
+
+.. minigallery:: ../../examples/diffusion/guidance/plot_25_controlnet.py
+
 2023 -- Consistency models
 --------------------------
 
@@ -521,6 +680,70 @@ a squared-error metric in place of LPIPS. One step gives an MMD of 0.055 and thr
 (2023), `arXiv:2303.01469 <https://arxiv.org/abs/2303.01469>`__.
 
 .. minigallery:: ../../examples/diffusion/fast/plot_17_consistency.py
+
+2023 -- Masked and score-entropy text diffusion (SEDD, MDLM)
+------------------------------------------------------------
+
+Tokens have no gradient, so a discrete model needs a substitute for the score. Aaron Lou,
+Chenlin Meng and Stefano Ermon learned the *ratios*
+:math:`s_\theta(x)_y \approx r_y = p_t(y)/p_t(x)` between sequences that differ in one token,
+with a loss that keeps them positive:
+
+.. math::
+
+   \mathcal L_{\text{SE}} = \mathbb E \sum_{y \ne x} w_{xy}
+   \Big( s_y - r_y - r_y \log \frac{s_y}{r_y} \Big) .
+
+Subham Sahoo and co-authors (MDLM, 2024) then showed that when the noise only masks tokens,
+the bound becomes a weighted average of ordinary masked-language-model losses. These models
+came close to autoregressive ones of the same size, and prepared the large masked models that
+followed.
+
+*Implementation:* :func:`~generativeaikit.diffusion.systems.sedd.score_entropy`, :func:`~generativeaikit.diffusion.systems.sedd.absorbing_ratios` and
+:func:`~generativeaikit.diffusion.systems.sedd.mdlm_sample`, on the 14 balanced bracket strings of length 8, whose exact conditionals
+come from :func:`~generativeaikit.diffusion.systems.sedd.exact_logits`. The example checks that the score entropy is the masked
+cross-entropy times :math:`(1-t)/t`, and that the masked bound gives 2.65 nats where the exact
+entropy is :math:`\log 14 = 2.64`. Balanced samples rise from 29% in one step to 98% in 64,
+because tokens revealed together are drawn independently. No network is trained here.
+
+*References:* A. Lou, C. Meng and S. Ermon, "Discrete diffusion modeling by estimating the
+ratios of the data distribution", *ICML* (2024),
+`arXiv:2310.16834 <https://arxiv.org/abs/2310.16834>`__. S. S. Sahoo et al., "Simple and
+effective masked diffusion language models", *NeurIPS* (2024),
+`arXiv:2406.07524 <https://arxiv.org/abs/2406.07524>`__.
+
+.. minigallery:: ../../examples/diffusion/text/plot_24_masked_text_diffusion.py
+
+2023 -- Distribution matching distillation
+------------------------------------------
+
+Tianwei Yin and co-authors dropped the requirement that a one-step student follow its
+teacher's trajectories, and asked only that the distribution of its samples be right. The
+gradient of the divergence between generated and real points, both noised, is a difference of
+two scores:
+
+.. math::
+
+   \nabla_\theta\, \mathrm{KL}(p_{\text{fake}} \,\Vert\, p_{\text{real}}) = \mathbb E\Big[
+   w_t\,\alpha_t \big(s_{\text{fake}}(x_t) - s_{\text{real}}(x_t)\big)
+   \frac{\partial G_\theta(z)}{\partial \theta}\Big] .
+
+The pretrained model gives the real score, and a second model, trained along the way on the
+student's own output, gives the fake one. A regression loss on a few teacher pairs keeps the
+student from dropping modes. The result was one-step image generation close in quality to the
+many-step teacher.
+
+*Implementation:* :func:`~generativeaikit.diffusion.systems.dmd.dmd_gradient`, :func:`~generativeaikit.diffusion.systems.dmd.dmd_loss` and :func:`~generativeaikit.diffusion.systems.dmd.x_loss`. A student
+trained on 16 teacher pairs alone puts 57% of its samples on a mode, with an MMD of 0.038.
+Adding the distribution matching gradient gives 72% and 0.013, with the modes evenly covered.
+The teacher with 32 steps reaches 99% and 0.001, so one step still leaves points between the
+modes. The regression uses a squared error instead of the paper's perceptual loss.
+
+*References:* T. Yin, M. Gharbi, R. Zhang, E. Shechtman, F. Durand, W. T. Freeman and T. Park,
+"One-step diffusion with distribution matching distillation", *CVPR* 6613-6623 (2024),
+`arXiv:2311.18828 <https://arxiv.org/abs/2311.18828>`__.
+
+.. minigallery:: ../../examples/diffusion/fast/plot_26_dmd.py
 
 2025 -- Large language diffusion models (LLaDA)
 -----------------------------------------------

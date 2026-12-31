@@ -36,11 +36,31 @@ def langevin_sample(
     Its stationary law approaches ``p`` as ``eps -> 0``; for a standard normal it is
     exactly ``N(0, 2 / (2 - eps))``.
 
+    Parameters
+    ----------
+    score_fn : callable
+        Score ``s(x)``: points ``(n, d)`` in, gradients of the log density ``(n, d)`` out.
+    x0 : ndarray
+        Starting points, shape ``(n, d)``, one independent chain per row.
+    step : float
+        Step size ``eps``, positive.
+    n_steps : int
+        Number of steps.
+    rng : numpy.random.Generator
+        Source of the noise.
+    save_every : int, default 0
+        Steps between two saved states; 0 keeps only the start and the end.
+
+    Returns
+    -------
+    Samples
+        Final points, saved states and number of score evaluations, `n_steps`.
+
     Examples
     --------
     >>> rng = np.random.default_rng(0)
     >>> out = langevin_sample(lambda x: -x, np.zeros((20000, 1)), 0.5, 200, rng)
-    >>> bool(abs(out.x.var() - 2 / 1.5) < 0.05)
+    >>> bool(np.isclose(out.x.var(), 2 / 1.5, rtol=1e-6, atol=0.05))
     True
     """
     x = np.array(x0, dtype=np.float64)
@@ -66,6 +86,27 @@ def annealed_langevin(
 
     The step at level ``i`` is ``alpha_i = eps sigma_i^2 / sigma_L^2``; ``path`` holds the
     state after each level. Large noise mixes between modes, small noise sharpens them.
+
+    Parameters
+    ----------
+    score_fn : callable
+        Score ``s(x, sigma)`` of the data noised at level ``sigma``.
+    x0 : ndarray
+        Starting points, shape ``(n, d)``, one independent chain per row.
+    sigmas : ndarray
+        Noise levels in decreasing order, such as those of
+        :func:`~generativeaikit.diffusion.ncsn_sigmas`.
+    rng : numpy.random.Generator
+        Source of the noise.
+    steps_per_level : int, default 100
+        Langevin steps at each noise level.
+    eps : float, default 2e-5
+        Step size at the smallest noise level.
+
+    Returns
+    -------
+    Samples
+        Final points, the state after each level and the number of score evaluations.
     """
     x = np.array(x0, dtype=np.float64)
     path = [x]

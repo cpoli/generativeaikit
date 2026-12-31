@@ -19,6 +19,7 @@ from generativeaikit.diffusion.core.base import FloatArray, GaussianMixture, Int
 from generativeaikit.diffusion.systems.schedules import EpsFn, q_sample
 
 GradFn = Callable[[FloatArray, int], FloatArray]
+"""A classifier gradient ``grad log p(y | x_t)`` as a function of ``(x_t, t)``."""
 
 __all__ = [
     "GradFn",
@@ -42,6 +43,24 @@ def classifier_guided_eps(
 
     The score of ``p(x_t) p(y | x_t)^s`` is ``-eps / sqrt(1 - abar) + s grad log p(y | x_t)``.
     ``t`` is an original timestep, as passed by the samplers on a respaced schedule.
+
+    Parameters
+    ----------
+    eps_fn : callable
+        Unconditional noise predictor ``eps(x_t, t)``.
+    grad_fn : callable
+        Gradient ``grad log p(y | x_t)`` as a function of ``(x_t, t)``, from :func:`classifier_grad`
+        or :func:`exact_classifier_grad`.
+    scale : float
+        Guidance scale ``s``: 0 is unguided, 1 is the exact conditional, and above 1 trades
+        diversity for fidelity to the class.
+    schedule : NoiseSchedule
+        Forward process used for sampling. It must contain every timestep the sampler visits.
+
+    Returns
+    -------
+    callable
+        Guided noise predictor ``eps(x_t, t)``, to pass to a sampler.
     """
     ab = _alpha_bar_lookup(schedule)
 
@@ -57,6 +76,20 @@ def exact_classifier_grad(mixture: GaussianMixture, schedule: NoiseSchedule, y: 
 
     ``log p(y | x_t) = log p(x_t | y) + log pi_y - log p(x_t)``, so the gradient is the
     component score minus the mixture score of the noised mixture.
+
+    Parameters
+    ----------
+    mixture : GaussianMixture
+        Distribution of the clean data, one component per class.
+    schedule : NoiseSchedule
+        Forward process, containing every timestep the sampler visits.
+    y : int
+        Class to steer toward, an index into the components.
+
+    Returns
+    -------
+    callable
+        Gradient as a function of ``(x_t, t)``, same shape as ``x_t``.
 
     Examples
     --------
@@ -79,7 +112,26 @@ def exact_classifier_grad(mixture: GaussianMixture, schedule: NoiseSchedule, y: 
 def classifier_loss(
     model: nn.Module, x0: FloatArray, y: IntArray, schedule: NoiseSchedule, rng: np.random.Generator
 ) -> nn.Tensor:
-    """Cross-entropy of a noisy classifier ``p_phi(y | x_t, t)`` on forward samples ``x_t``."""
+    """Cross-entropy of a noisy classifier ``p_phi(y | x_t, t)`` on forward samples ``x_t``.
+
+    Parameters
+    ----------
+    model : Module
+        Classifier called as ``model(x_t, t / T)``, returning logits ``(n, classes)``.
+    x0 : ndarray
+        Batch of clean data, shape ``(n, ...)``.
+    y : ndarray
+        Class of each example, integers, shape ``(n,)``.
+    schedule : NoiseSchedule
+        Forward process.
+    rng : numpy.random.Generator
+        Source of the timesteps and the noise.
+
+    Returns
+    -------
+    Tensor
+        Scalar mean cross-entropy, in nats.
+    """
     t = rng.integers(1, schedule.T + 1, size=len(x0))
     xt = q_sample(x0, t, schedule, rng.standard_normal(x0.shape))
     out: nn.Tensor = nn.cross_entropy(model(nn.Tensor(xt), t / schedule.T), y)
@@ -87,7 +139,22 @@ def classifier_loss(
 
 
 def classifier_grad(model: nn.Module, T: int, y: int) -> GradFn:
-    """``grad_x log p_phi(y | x, t)`` of a trained noisy classifier, by backpropagation."""
+    """``grad_x log p_phi(y | x, t)`` of a trained noisy classifier, by backpropagation.
+
+    Parameters
+    ----------
+    model : Module
+        Classifier trained with :func:`classifier_loss`.
+    T : int
+        Number of steps of the schedule the classifier was trained on.
+    y : int
+        Class to steer toward.
+
+    Returns
+    -------
+    callable
+        Gradient as a function of ``(x_t, t)``, same shape as ``x_t``.
+    """
 
     def grad(x: FloatArray, t: int) -> FloatArray:
         xt = nn.Tensor(x, requires_grad=True)
@@ -104,6 +171,21 @@ def cfg_eps(eps_cond: EpsFn, eps_uncond: EpsFn, w: float) -> EpsFn:
     """Classifier-free guidance ``(1 + w) eps(x, y) - w eps(x)`` (Ho & Salimans 2022, eq. 6).
 
     ``w = 0`` is the conditional model; the implicit classifier is ``p(x | y) / p(x)``.
+
+    Parameters
+    ----------
+    eps_cond : callable
+        Noise predictor ``eps(x_t, t)`` conditioned on the class.
+    eps_uncond : callable
+        Unconditional noise predictor ``eps(x_t, t)``.
+    w : float
+        Guidance weight: -1 is the unconditional model, 0 the conditional one, and above 0 trades
+        diversity for fidelity to the class.
+
+    Returns
+    -------
+    callable
+        Guided noise predictor ``eps(x_t, t)``, to pass to a sampler.
 
     Examples
     --------

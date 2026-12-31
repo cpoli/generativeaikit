@@ -30,7 +30,20 @@ ScoreFn = Callable[[FloatArray, float], FloatArray]
 
 
 def mixture_score(mixture: GaussianMixture, sde: VPSDE | VESDE) -> ScoreFn:
-    """The exact score of the SDE's marginal ``p_t`` when the data is ``mixture``."""
+    """The exact score of the SDE's marginal ``p_t`` when the data is ``mixture``.
+
+    Parameters
+    ----------
+    mixture : GaussianMixture
+        Distribution of the clean data.
+    sde : VPSDE or VESDE
+        Forward process.
+
+    Returns
+    -------
+    callable
+        Score ``s(x, t)``: points ``(n, d)`` and a time in ``[0, 1]`` in, ``(n, d)`` out.
+    """
 
     def score(x: FloatArray, t: float) -> FloatArray:
         return mixture.noised(*sde.marginal(t)).score(x)
@@ -51,6 +64,29 @@ def reverse_sde_sample(
 
     Anderson (1982): the reversal of a diffusion is a diffusion whose drift is corrected by
     the score; Song et al. (2021) learn that score.
+
+    Parameters
+    ----------
+    score_fn : callable
+        Score ``s(x, t)`` of the noised data, with ``t`` in ``[0, 1]``.
+    sde : VPSDE or VESDE
+        Forward process to reverse.
+    x_T : ndarray
+        Starting points at ``t = 1``, shape ``(n, d)``, normal with standard deviation
+        ``sde.prior_std()``.
+    steps : int
+        Number of equal time steps.
+    rng : numpy.random.Generator
+        Source of the noise.
+    t_min : float, default 1e-3
+        Time at which to stop, above 0, where the score can diverge.
+    save_every : int, default 0
+        Steps between two saved states; 0 keeps only the start and the end.
+
+    Returns
+    -------
+    Samples
+        Samples, saved states and number of score evaluations, `steps`.
 
     Examples
     --------
@@ -93,6 +129,27 @@ def probability_flow_sample(
     """Heun's method on the probability flow ODE ``dx/dt = f - g^2/2 grad log p_t``, 1 to ``t_min``.
 
     The ODE has the same marginals as the SDE but is deterministic (Song et al. 2021, eq. 13).
+
+    Parameters
+    ----------
+    score_fn : callable
+        Score ``s(x, t)`` of the noised data, with ``t`` in ``[0, 1]``.
+    sde : VPSDE or VESDE
+        Forward process to reverse.
+    x_T : ndarray
+        Starting points at ``t = 1``, shape ``(n, d)``, normal with standard deviation
+        ``sde.prior_std()``.
+    steps : int
+        Number of equal time steps.
+    t_min : float, default 1e-3
+        Time at which to stop, above 0, where the score can diverge.
+    save_every : int, default 0
+        Steps between two saved states; 0 keeps only the start and the end.
+
+    Returns
+    -------
+    Samples
+        Samples, saved states and number of score evaluations, ``2 * steps``.
     """
     ts = np.linspace(1.0, t_min, steps + 1)
     x = np.array(x_T, dtype=np.float64)
@@ -113,6 +170,20 @@ def fd_divergence(
     fn: Callable[[FloatArray], FloatArray], x: FloatArray, h: float = 1e-4
 ) -> FloatArray:
     """``tr d fn / dx`` per row of ``(n, d)`` points by central differences (``2 d`` calls).
+
+    Parameters
+    ----------
+    fn : callable
+        Vector field: points ``(n, d)`` in, vectors ``(n, d)`` out.
+    x : ndarray
+        Points, shape ``(n, d)``.
+    h : float, default 1e-4
+        Half-width of the difference, in the units of `x`.
+
+    Returns
+    -------
+    ndarray
+        Divergence at each point, shape ``(n,)``.
 
     Examples
     --------
@@ -141,12 +212,33 @@ def ode_log_likelihood(
     integrated with Heun's method (Song et al. 2021, appendix D.2; Chen et al. 2018).
     ``divergence(x, t)`` is ``tr grad s``; it defaults to finite differences of ``score_fn``.
 
+    Parameters
+    ----------
+    score_fn : callable
+        Score ``s(x, t)`` of the noised data, with ``t`` in ``[0, 1]``.
+    sde : VPSDE or VESDE
+        Forward process.
+    x : ndarray
+        Points to evaluate, shape ``(n, d)``.
+    steps : int, default 100
+        Number of equal time steps.
+    t_min : float, default 1e-3
+        Time at which `x` lives, above 0, where the score can diverge.
+    divergence : callable, optional
+        Divergence of the score as a function of ``(x, t)``, shape ``(n,)``. Default: finite
+        differences, which cost ``2 d`` score calls each.
+
+    Returns
+    -------
+    ndarray
+        Log likelihoods in nats, shape ``(n,)``.
+
     Examples
     --------
     >>> m = GaussianMixture(np.array([[-1.0, 0.0], [1.0, 1.0]]), np.ones(2) / 2, 0.5)
     >>> sde, x = VPSDE(), m.sample(5, 0)[0]
     >>> ll = ode_log_likelihood(mixture_score(m, sde), sde, x, 200)
-    >>> bool(np.abs(ll - m.noised(*sde.marginal(1e-3)).log_prob(x)).max() < 0.01)
+    >>> np.allclose(ll, m.noised(*sde.marginal(1e-3)).log_prob(x), rtol=1e-6, atol=0.01)
     True
     """
     d = x.shape[1]

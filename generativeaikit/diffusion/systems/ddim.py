@@ -22,6 +22,18 @@ def ddim_sigma(schedule: NoiseSchedule, eta: float = 0.0) -> FloatArray:
     ``eta = 1`` is the DDPM posterior standard deviation ``sqrt(beta~_t)``; ``eta = 0`` is the
     deterministic DDIM (Song et al. 2021, eq. 16).
 
+    Parameters
+    ----------
+    schedule : NoiseSchedule
+        Forward process, possibly respaced.
+    eta : float, default 0.0
+        Amount of noise, from 0 (deterministic) to 1 (DDPM).
+
+    Returns
+    -------
+    ndarray
+        Standard deviations for ``t = 1 .. T``, shape ``(T,)``.
+
     Examples
     --------
     >>> from generativeaikit.diffusion import linear_schedule
@@ -46,6 +58,26 @@ def ddim_sample(
 
     Pass a respaced schedule to skip steps; ``eta = 0`` makes the map ``x_T -> x_0``
     deterministic, which is what :func:`ddim_invert` runs backwards.
+
+    Parameters
+    ----------
+    eps_fn : callable
+        Noise predictor ``eps(x_t, t)``, with ``t`` a timestep of the original process.
+    x_T : ndarray
+        Starting noise, shape ``(n, ...)``.
+    schedule : NoiseSchedule
+        Forward process to reverse, possibly respaced.
+    eta : float, default 0.0
+        Amount of noise, from 0 (deterministic) to 1 (DDPM).
+    rng : numpy.random.Generator, optional
+        Source of the noise, required when `eta` is above 0.
+    save_every : int, default 0
+        Steps between two saved states; 0 keeps only the start and the end.
+
+    Returns
+    -------
+    Samples
+        Samples, saved states and number of network evaluations, ``T``.
     """
     sig = ddim_sigma(schedule, eta)
     if eta > 0 and rng is None:
@@ -73,6 +105,20 @@ def ddim_invert(eps_fn: EpsFn, x0: FloatArray, schedule: NoiseSchedule) -> Sampl
     Each step reuses the noise predicted at the current point, so inverting then sampling
     with the same schedule reconstructs ``x0`` up to the discretization error.
 
+    Parameters
+    ----------
+    eps_fn : callable
+        Noise predictor ``eps(x_t, t)``, with ``t`` a timestep of the original process.
+    x0 : ndarray
+        Clean data, shape ``(n, ...)``.
+    schedule : NoiseSchedule
+        Forward process, possibly respaced. More steps make the inversion more accurate.
+
+    Returns
+    -------
+    Samples
+        Latents ``x_T`` in `x` and every intermediate state in `path`, shape ``(T + 1, n, ...)``.
+
     Examples
     --------
     >>> from generativeaikit.diffusion import GaussianMixture, linear_schedule, mixture_eps, respace
@@ -81,7 +127,7 @@ def ddim_invert(eps_fn: EpsFn, x0: FloatArray, schedule: NoiseSchedule) -> Sampl
     >>> fn, s = mixture_eps(m, base), respace(base, 100)
     >>> x0 = m.sample(50, 0)[0]
     >>> back = ddim_sample(fn, ddim_invert(fn, x0, s).x, s).x
-    >>> bool(np.abs(back - x0).max() < 0.05)
+    >>> np.allclose(back, x0, rtol=1e-6, atol=0.05)
     True
     """
     ab = schedule.alpha_bars

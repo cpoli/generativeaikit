@@ -16,6 +16,7 @@ from generativeaikit import neural as nn
 from generativeaikit.diffusion.core.base import DiscreteDiffusion, FloatArray, IntArray
 
 X0Fn = Callable[[IntArray, int], FloatArray]
+"""A predictor ``p(x_0 | x_t)`` of the clean tokens, as a function of ``(x_t, t)``."""
 
 __all__ = [
     "X0Fn",
@@ -44,6 +45,18 @@ def _process(Q: FloatArray, kind: str) -> DiscreteDiffusion:
 def uniform_process(K: int, T: int) -> DiscreteDiffusion:
     """``Q_t = (1 - beta_t) I + beta_t 11^T / K`` (Austin et al. 2021, section 3.1).
 
+    Parameters
+    ----------
+    K : int
+        Number of token values.
+    T : int
+        Number of steps.
+
+    Returns
+    -------
+    DiscreteDiffusion
+        Process whose tokens are uniform at ``t = T``.
+
     Examples
     --------
     >>> p = uniform_process(4, 10)
@@ -60,6 +73,18 @@ def absorbing_process(K: int, T: int) -> DiscreteDiffusion:
 
     Every token is masked by ``t = T``; the mask state is ``K`` and the process has ``K + 1``.
 
+    Parameters
+    ----------
+    K : int
+        Number of token values, without the mask.
+    T : int
+        Number of steps.
+
+    Returns
+    -------
+    DiscreteDiffusion
+        Process with ``K + 1`` states whose tokens are all masked at ``t = T``.
+
     Examples
     --------
     >>> p = absorbing_process(3, 5)
@@ -74,7 +99,20 @@ def absorbing_process(K: int, T: int) -> DiscreteDiffusion:
 
 
 def categorical(probs: FloatArray, rng: np.random.Generator) -> IntArray:
-    """One draw per row of ``probs`` (last axis), vectorized by inverse CDF."""
+    """One draw per row of ``probs`` (last axis), vectorized by inverse CDF.
+
+    Parameters
+    ----------
+    probs : ndarray
+        Probabilities, shape ``(..., K)``, summing to 1 over the last axis.
+    rng : numpy.random.Generator
+        Source of the draws.
+
+    Returns
+    -------
+    ndarray
+        Drawn indices, integers, shape ``(...)``.
+    """
     u = rng.random(probs.shape[:-1] + (1,))
     idx = (np.cumsum(probs, -1) < u).sum(-1)
     out: IntArray = np.minimum(idx, probs.shape[-1] - 1).astype(np.int64)
@@ -93,6 +131,25 @@ def d3pm_loss(
     The network maps ``(x_t, t / T)`` to logits of ``p(x0 | x_t)`` over the ``k0`` data
     states. ``p(x_{t-1} | x_t) = sum_x0 q(x_{t-1} | x_t, x0) p(x0 | x_t)`` is compared with the
     true posterior by KL; at ``t = 1`` that KL is the reconstruction term ``-log p(x0 | x_1)``.
+
+    Parameters
+    ----------
+    model : Module
+        Network called as ``model(x_t, t / T)``, returning logits ``(n, L, k0)``, such as a
+        :class:`~generativeaikit.diffusion.TokenDenoiser`.
+    x0 : ndarray
+        Batch of clean tokens, integers, shape ``(n, L)``.
+    process : DiscreteDiffusion
+        Forward process.
+    rng : numpy.random.Generator
+        Source of the timesteps and the corruption.
+    lam : float, default 0.01
+        Weight of the cross-entropy term.
+
+    Returns
+    -------
+    Tensor
+        Scalar loss in nats per token.
 
     Examples
     --------
@@ -119,7 +176,21 @@ def d3pm_loss(
 
 
 def model_x0_probs(model: nn.Module, T: int) -> X0Fn:
-    """Wrap a trained network as ``p(x0 | x_t)`` (softmax of its logits, no gradients)."""
+    """Wrap a trained network as ``p(x0 | x_t)`` (softmax of its logits, no gradients).
+
+    Parameters
+    ----------
+    model : Module
+        Network trained with :func:`d3pm_loss`.
+    T : int
+        Number of steps of the process it was trained on.
+
+    Returns
+    -------
+    callable
+        Predictor ``p(x_t, t)``: tokens ``(n, L)`` and one timestep in, probabilities ``(n, L, k0)``
+        out.
+    """
 
     def probs(xt: IntArray, t: int) -> FloatArray:
         with nn.no_grad():
@@ -133,6 +204,22 @@ def d3pm_sample(
     x0_fn: X0Fn, process: DiscreteDiffusion, shape: tuple[int, int], rng: np.random.Generator
 ) -> IntArray:
     """Ancestral sampling from ``x_T`` (all masks, or uniform tokens) down to ``x_0``.
+
+    Parameters
+    ----------
+    x0_fn : callable
+        Predictor of the clean tokens ``p(x_t, t)``, from :func:`model_x0_probs` or an exact one.
+    process : DiscreteDiffusion
+        Forward process to reverse.
+    shape : tuple of int
+        Number and length of the sequences, ``(n, L)``.
+    rng : numpy.random.Generator
+        Source of the starting tokens and of each step.
+
+    Returns
+    -------
+    ndarray
+        Sampled tokens, integers, shape ``(n, L)``.
 
     Examples
     --------

@@ -14,6 +14,15 @@
   initialization (until now part of the ResNet entry), random labels and the neural tangent
   kernel. `neural.systems.history` gains `Nesterov`, `AdaGrad`, `RMSProp`, `NTKNet`,
   `empirical_ntk` and `relu_ntk`.
+- `diffusion`: seven more breakthroughs in the history, each with an example and an exercise:
+  denoising from the score (Robbins and Tweedie), variational diffusion models, editing and
+  inverse problems (SDEdit, RePaint, DPS), DPM-Solver, ControlNet, masked and score-entropy
+  text diffusion (SEDD, MDLM) and distribution matching distillation. New functions:
+  `robbins_estimate`, `tweedie`, `vdm_loss`, `vdm_bound`, `linear_gamma`,
+  `low_variance_gamma`, `gamma_scales`, `sdedit`, `repaint_sample`, `dps_sample`,
+  `linear_posterior`, `dpm_solver_sample`, `dpm_solver_pp_sample`, `half_log_snr`,
+  `time_from_half_log_snr`, `ControlNet`, `exact_logits`, `absorbing_ratios`,
+  `score_entropy`, `mdlm_sample`, `x_loss`, `dmd_gradient` and `dmd_loss`.
 
 ### Changed
 
@@ -22,6 +31,8 @@
   listed, are now in the navigation; no address changed.
 - `neural`: the API reference describes every parameter, with its shape and default, and
   what each function returns. In the history, each example belongs to one breakthrough.
+- `diffusion`: the API reference describes every parameter, with its shape and default, and
+  what each function returns.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for
   fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time
   and peak memory falls by about 40%; results are bit-identical. Up to 256 MiB of freed

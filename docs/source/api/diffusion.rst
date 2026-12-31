@@ -114,6 +114,48 @@ Continuous latent diffusion language models
 .. automodule:: generativeaikit.diffusion.systems.cola
    :members:
 
+Denoising from the score
+------------------------
+
+.. automodule:: generativeaikit.diffusion.systems.denoising
+   :members:
+
+Fast ODE solvers
+----------------
+
+.. automodule:: generativeaikit.diffusion.systems.solvers
+   :members:
+
+Editing and inverse problems
+----------------------------
+
+.. automodule:: generativeaikit.diffusion.systems.inverse
+   :members:
+
+Variational diffusion models
+----------------------------
+
+.. automodule:: generativeaikit.diffusion.systems.vdm
+   :members:
+
+Masked and score-entropy text diffusion
+---------------------------------------
+
+.. automodule:: generativeaikit.diffusion.systems.sedd
+   :members:
+
+ControlNet
+----------
+
+.. automodule:: generativeaikit.diffusion.systems.controlnet
+   :members:
+
+Distribution matching distillation
+----------------------------------
+
+.. automodule:: generativeaikit.diffusion.systems.dmd
+   :members:
+
 Networks
 --------
 

@@ -142,21 +142,42 @@ generativeaikit.diffusion
    * - Sample in fewer steps
      - :func:`~generativeaikit.diffusion.ddim_sample`, :func:`~generativeaikit.diffusion.consistency_sample`
      - :doc:`/api/gallery/diffusion/sampling/plot_07_ddim`
+   * - Sample with a high-order solver
+     - :func:`~generativeaikit.diffusion.dpm_solver_sample`, :func:`~generativeaikit.diffusion.dpm_solver_pp_sample`
+     - :doc:`/api/gallery/diffusion/fast/plot_21_dpm_solver`
+   * - Distill to one step
+     - :func:`~generativeaikit.diffusion.dmd_gradient`, :func:`~generativeaikit.diffusion.dmd_loss`
+     - :doc:`/api/gallery/diffusion/fast/plot_26_dmd`
    * - Learn the score
      - :func:`~generativeaikit.diffusion.dsm_loss`, :func:`~generativeaikit.diffusion.annealed_langevin`
      - :doc:`/api/gallery/diffusion/score/plot_05_ncsn`
+   * - Denoise with a score
+     - :func:`~generativeaikit.diffusion.tweedie`
+     - :doc:`/api/gallery/diffusion/score/plot_20_tweedie`
    * - Sample with the SDE or the ODE
      - :func:`~generativeaikit.diffusion.reverse_sde_sample`, :func:`~generativeaikit.diffusion.probability_flow_sample`
      - :doc:`/api/gallery/diffusion/sampling/plot_08_score_sde`
    * - Steer samples towards a class
      - :func:`~generativeaikit.diffusion.cfg_eps`, :func:`~generativeaikit.diffusion.classifier_guided_eps`
      - :doc:`/api/gallery/diffusion/guidance/plot_13_cfg`
+   * - Edit, fill in or reconstruct data
+     - :func:`~generativeaikit.diffusion.sdedit`, :func:`~generativeaikit.diffusion.repaint_sample`, :func:`~generativeaikit.diffusion.dps_sample`
+     - :doc:`/api/gallery/diffusion/guidance/plot_22_inverse_problems`
+   * - Add a condition to a trained model
+     - :class:`~generativeaikit.diffusion.ControlNet`
+     - :doc:`/api/gallery/diffusion/guidance/plot_25_controlnet`
+   * - Bound the likelihood
+     - :func:`~generativeaikit.diffusion.vdm_bound`, :func:`~generativeaikit.diffusion.vdm_loss`
+     - :doc:`/api/gallery/diffusion/sampling/plot_23_vdm`
    * - Get the exact score to compare with
      - :func:`~generativeaikit.diffusion.mixture_score`
      - :doc:`/api/gallery/diffusion/sampling/plot_08_score_sde`
    * - Diffuse over tokens
      - :func:`~generativeaikit.diffusion.d3pm_sample`, :func:`~generativeaikit.diffusion.llada_sample`
      - :doc:`/api/gallery/diffusion/text/plot_11_d3pm`
+   * - Sample masked text exactly
+     - :func:`~generativeaikit.diffusion.mdlm_sample`, :func:`~generativeaikit.diffusion.exact_logits`
+     - :doc:`/api/gallery/diffusion/text/plot_24_masked_text_diffusion`
    * - Compare samples with data
      - :func:`~generativeaikit.diffusion.mmd`
      - :doc:`/api/gallery/diffusion/score/plot_01_anderson`

@@ -17,6 +17,7 @@ from generativeaikit.diffusion.core.base import FloatArray, Samples
 from generativeaikit.diffusion.systems.edm import DenoiseFn, edm_precondition
 
 ConsistencyFn = Callable[[FloatArray, float], FloatArray]
+"""A consistency function ``f(x, sigma)``, the clean end of the trajectory through ``x``."""
 
 __all__ = [
     "ConsistencyFn",
@@ -37,6 +38,22 @@ def consistency_coeffs(
     Appendix C of Song et al. (2023): ``c_skip(smin) = 1`` and ``c_out(smin) = 0``, so the
     boundary condition ``f(x, smin) = x`` holds for every network.
 
+    Parameters
+    ----------
+    sigma : float or ndarray
+        Noise level, at least `sigma_min`.
+    sigma_data : float, default 0.5
+        Standard deviation of the clean data.
+    sigma_min : float, default 0.002
+        Smallest noise level, where the network must return its input.
+
+    Returns
+    -------
+    c_skip : ndarray
+        Factor of the input, same shape as `sigma`.
+    c_out : ndarray
+        Factor of the network output, same shape as `sigma`.
+
     Examples
     --------
     >>> [float(c) for c in consistency_coeffs(0.002)]
@@ -55,7 +72,26 @@ def consistency_forward(
     sigma_data: float = 0.5,
     sigma_min: float = 0.002,
 ) -> nn.Tensor:
-    """``f(x, sigma) = c_skip x + c_out F(c_in x, c_noise)`` per row, with gradients."""
+    """``f(x, sigma) = c_skip x + c_out F(c_in x, c_noise)`` per row, with gradients.
+
+    Parameters
+    ----------
+    model : Module
+        Network ``F``, called as ``model(c_in * x, c_noise)``.
+    x : ndarray
+        Noised points, shape ``(n, d)``.
+    sigma : ndarray
+        Noise level of each point, shape ``(n,)``.
+    sigma_data : float, default 0.5
+        Standard deviation of the clean data.
+    sigma_min : float, default 0.002
+        Smallest noise level, where ``f(x, sigma_min) = x``.
+
+    Returns
+    -------
+    Tensor
+        Predicted trajectory origins, shape ``(n, d)``.
+    """
     c_skip, c_out = consistency_coeffs(sigma, sigma_data, sigma_min)
     c = edm_precondition(sigma, sigma_data)
     F = model(nn.Tensor(c.c_in[:, None] * x), c.c_noise)
@@ -66,7 +102,23 @@ def consistency_forward(
 def consistency_fn(
     model: nn.Module, sigma_data: float = 0.5, sigma_min: float = 0.002
 ) -> ConsistencyFn:
-    """Wrap a consistency network as ``f(x, sigma)`` (no gradients)."""
+    """Wrap a consistency network as ``f(x, sigma)`` (no gradients).
+
+    Parameters
+    ----------
+    model : Module
+        Trained network ``F``.
+    sigma_data : float, default 0.5
+        Standard deviation of the clean data, as in training.
+    sigma_min : float, default 0.002
+        Smallest noise level, as in training.
+
+    Returns
+    -------
+    callable
+        Consistency function ``f(x, sigma)``: points ``(n, d)`` and one noise level in, ``(n, d)``
+        out.
+    """
 
     def f(x: FloatArray, sigma: float) -> FloatArray:
         with nn.no_grad():
@@ -91,6 +143,28 @@ def consistency_loss(
 
     ``sigmas`` ascend from ``sigma_min``. ``x^_n`` is one Euler step of the PF-ODE with the
     ``teacher`` denoiser, and ``f^-`` is the EMA ``target`` network, without gradients.
+
+    Parameters
+    ----------
+    model : Module
+        Network being trained.
+    target : Module
+        Moving average of `model`, updated with :func:`ema_update`.
+    teacher : callable
+        Denoiser ``D(x, sigma)``, trained or exact.
+    x : ndarray
+        Batch of clean data, shape ``(n, d)``.
+    sigmas : ndarray
+        Increasing noise levels, starting at the smallest one, shape ``(levels,)``.
+    rng : numpy.random.Generator
+        Source of the noise levels and the noise.
+    sigma_data : float, default 0.5
+        Standard deviation of the clean data.
+
+    Returns
+    -------
+    Tensor
+        Scalar loss: summed over the coordinates, averaged over the examples.
     """
     n = rng.integers(0, len(sigmas) - 1, size=len(x))
     s_hi, s_lo = sigmas[n + 1], sigmas[n]
@@ -110,6 +184,15 @@ def consistency_loss(
 
 def ema_update(target: nn.Module, online: nn.Module, mu: float) -> None:
     """``theta^- <- mu theta^- + (1 - mu) theta``, in place.
+
+    Parameters
+    ----------
+    target : Module
+        Averaged network, changed in place.
+    online : Module
+        Network being trained, with the same architecture.
+    mu : float
+        Decay, in ``[0, 1]``: 0 copies `online` and 1 leaves `target` unchanged.
 
     Examples
     --------
@@ -134,6 +217,24 @@ def consistency_sample(
 
     ``x = f(sigmas[0] z, sigmas[0])``; each later level re-noises to ``sigma`` and maps back.
     One level is one-step generation.
+
+    Parameters
+    ----------
+    f : callable
+        Consistency function ``f(x, sigma)``, from :func:`consistency_fn`.
+    z : ndarray
+        Starting noise, standard normal, shape ``(n, d)``.
+    sigmas : ndarray
+        Decreasing noise levels, the first being the largest one used in training.
+    rng : numpy.random.Generator
+        Source of the noise added between levels.
+    sigma_min : float, default 0.002
+        Smallest noise level, as in training.
+
+    Returns
+    -------
+    Samples
+        Samples, the prediction at each level and the number of evaluations, ``len(sigmas)``.
     """
     x = f(sigmas[0] * np.asarray(z, dtype=np.float64), float(sigmas[0]))
     path = [x]

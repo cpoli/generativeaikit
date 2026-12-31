@@ -19,6 +19,7 @@ from generativeaikit.diffusion.core.base import FloatArray, IntArray
 from generativeaikit.diffusion.systems.d3pm import categorical
 
 LogitsFn = Callable[[IntArray], FloatArray]
+"""A token predictor, giving logits ``(n, L, vocab)`` from ids ``(n, L)``."""
 
 __all__ = ["LogitsFn", "llada_sample", "masked_loss", "model_logits"]
 
@@ -37,12 +38,32 @@ def masked_loss(
     probability ``t``; the first ``prompt_len`` tokens are never masked (eq. 5, SFT). It
     upper-bounds the negative log-likelihood.
 
+    Parameters
+    ----------
+    model : Module
+        Network that maps ids ``(n, L)`` to logits ``(n, L, vocab)``.
+    x0 : ndarray
+        Batch of clean tokens, integers, shape ``(n, L)``.
+    mask_id : int
+        Id of the mask token.
+    rng : numpy.random.Generator
+        Source of the masking probabilities and the masks.
+    prompt_len : int, default 0
+        Number of leading tokens that are never masked.
+    eps : float, default 1e-3
+        Smallest masking probability, which bounds the weight ``1 / t``.
+
+    Returns
+    -------
+    Tensor
+        Scalar loss in nats, averaged over all ``n L`` tokens, prompt included.
+
     Examples
     --------
     >>> uniform = lambda ids: nn.Tensor(np.zeros(ids.shape + (5,)))
     >>> x0 = np.random.default_rng(0).integers(0, 5, (4000, 1))
     >>> loss = masked_loss(uniform, x0, 5, np.random.default_rng(1))
-    >>> bool(abs(loss.item() - np.log(5)) < 0.1)
+    >>> bool(np.isclose(loss.item(), np.log(5), rtol=1e-6, atol=0.1))
     True
     """
     n, L = x0.shape
@@ -57,7 +78,18 @@ def masked_loss(
 
 
 def model_logits(model: nn.Module) -> LogitsFn:
-    """Wrap a bidirectional token network as ``ids -> logits`` (no gradients)."""
+    """Wrap a bidirectional token network as ``ids -> logits`` (no gradients).
+
+    Parameters
+    ----------
+    model : Module
+        Network trained with :func:`masked_loss`.
+
+    Returns
+    -------
+    callable
+        Function from ids ``(n, L)`` to logits ``(n, L, vocab)``.
+    """
 
     def logits(ids: IntArray) -> FloatArray:
         with nn.no_grad():
@@ -82,6 +114,31 @@ def llada_sample(
     At each of ``steps`` steps every masked token is predicted (greedy at
     ``temperature = 0``), then ``length * s`` of them are masked again for the next time
     ``s``: the least confident (``"low_confidence"``) or a random subset (``"random"``).
+
+    Parameters
+    ----------
+    logits_fn : callable
+        Function from ids ``(n, L)`` to logits, from :func:`model_logits`. Logits at `mask_id` and
+        above are ignored.
+    prompt : ndarray
+        Prompt tokens, integers, shape ``(n, P)``. ``P`` can be 0.
+    length : int
+        Number of tokens to generate.
+    mask_id : int
+        Id of the mask token, above every ordinary token.
+    steps : int
+        Number of network evaluations.
+    rng : numpy.random.Generator
+        Source of the draws and of random remasking.
+    remasking : str, default "low_confidence"
+        Which tokens to mask again: ``"low_confidence"`` or ``"random"``.
+    temperature : float, default 0.0
+        Sampling temperature; 0 takes the most probable token.
+
+    Returns
+    -------
+    ndarray
+        Prompt and response, integers, shape ``(n, P + length)``.
 
     Examples
     --------

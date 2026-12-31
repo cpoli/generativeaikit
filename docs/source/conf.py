@@ -64,6 +64,18 @@ napoleon_type_aliases = {
     "ndarray": "numpy.ndarray",
     "sequence": "collections.abc.Sequence",
     "Tensor": "generativeaikit.neural.core.tensor.Tensor",
+    "DiscreteDiffusion": "generativeaikit.diffusion.core.base.DiscreteDiffusion",
+    "GaussianMixture": "generativeaikit.diffusion.core.base.GaussianMixture",
+    "Module": "generativeaikit.neural.systems.module.Module",
+    "NoiseSchedule": "generativeaikit.diffusion.core.base.NoiseSchedule",
+    "Preconditioning": "generativeaikit.diffusion.core.base.Preconditioning",
+    "Samples": "generativeaikit.diffusion.core.base.Samples",
+    "ScoreMLP": "generativeaikit.diffusion.systems.networks.ScoreMLP",
+    "ScoreMatchingFit": "generativeaikit.diffusion.core.base.ScoreMatchingFit",
+    "TextVAE": "generativeaikit.diffusion.systems.networks.TextVAE",
+    "VariationalBound": "generativeaikit.diffusion.core.base.VariationalBound",
+    "VESDE": "generativeaikit.diffusion.core.base.VESDE",
+    "VPSDE": "generativeaikit.diffusion.core.base.VPSDE",
 }
 
 autodoc_default_options = {

@@ -16,6 +16,7 @@ from generativeaikit import neural as nn
 from generativeaikit.diffusion.core.base import FloatArray, Preconditioning, Samples
 
 DenoiseFn = Callable[[FloatArray, float], FloatArray]
+"""A denoiser ``D(x, sigma)``, the expected clean data given ``x`` at noise level ``sigma``."""
 
 __all__ = [
     "DenoiseFn",
@@ -34,6 +35,22 @@ def karras_sigmas(
 
     Karras et al. (2022, eq. 5): ``rho = 7`` spends more steps at low noise.
 
+    Parameters
+    ----------
+    n : int
+        Number of positive noise levels.
+    sigma_min : float, default 0.002
+        Smallest positive noise level.
+    sigma_max : float, default 80.0
+        Largest noise level.
+    rho : float, default 7.0
+        Curvature of the spacing: 1 is uniform, and larger values put more levels at low noise.
+
+    Returns
+    -------
+    ndarray
+        Decreasing noise levels ending with 0, shape ``(n + 1,)``.
+
     Examples
     --------
     >>> karras_sigmas(3, 0.01, 1.0).round(4).tolist()
@@ -47,6 +64,18 @@ def karras_sigmas(
 
 def edm_precondition(sigma: FloatArray | float, sigma_data: float = 0.5) -> Preconditioning:
     """Table 1 of Karras et al. (2022): unit-variance input and target for ``F``.
+
+    Parameters
+    ----------
+    sigma : float or ndarray
+        Noise level, positive.
+    sigma_data : float, default 0.5
+        Standard deviation of the clean data.
+
+    Returns
+    -------
+    Preconditioning
+        The four coefficients, each with the shape of `sigma`.
 
     Examples
     --------
@@ -72,6 +101,26 @@ def edm_loss(
     ``ln sigma ~ N(p_mean, p_std^2)``; the weight ``lambda = 1 / c_out^2`` makes the
     effective loss on ``F`` unweighted.
 
+    Parameters
+    ----------
+    model : Module
+        Network ``F`` called as ``model(c_in * y, c_noise)``, returning ``(n, d)``.
+    x : ndarray
+        Batch of clean data, shape ``(n, d)``.
+    rng : numpy.random.Generator
+        Source of the noise levels and the noise.
+    sigma_data : float, default 0.5
+        Standard deviation of the clean data.
+    p_mean : float, default -1.2
+        Mean of ``ln sigma``.
+    p_std : float, default 1.2
+        Standard deviation of ``ln sigma``.
+
+    Returns
+    -------
+    Tensor
+        Scalar loss: summed over the coordinates, averaged over the examples.
+
     Examples
     --------
     >>> from generativeaikit.diffusion import ScoreMLP
@@ -88,7 +137,21 @@ def edm_loss(
 
 
 def edm_denoiser(model: nn.Module, sigma_data: float = 0.5) -> DenoiseFn:
-    """Wrap an :func:`edm_loss`-trained ``F`` as ``D(x, sigma)`` (no gradients)."""
+    """Wrap an :func:`edm_loss`-trained ``F`` as ``D(x, sigma)`` (no gradients).
+
+    Parameters
+    ----------
+    model : Module
+        Trained network ``F``.
+    sigma_data : float, default 0.5
+        Standard deviation of the clean data, as in training.
+
+    Returns
+    -------
+    callable
+        Denoiser ``D(x, sigma)``: noised points ``(n, d)`` and one noise level in, estimated clean
+        points ``(n, d)`` out.
+    """
 
     def denoise(x: FloatArray, sigma: float) -> FloatArray:
         c = edm_precondition(sigma, sigma_data)
@@ -108,6 +171,23 @@ def edm_sample(
     ``x`` is the starting state at ``sigmas[0]``. ``"heun"`` adds Heun's correction on
     every step but the last; ``"euler"`` is first order.
 
+    Parameters
+    ----------
+    denoise_fn : callable
+        Denoiser ``D(x, sigma)``, from :func:`edm_denoiser` or an exact one.
+    x : ndarray
+        Starting points, shape ``(n, d)``, normal with standard deviation ``sigmas[0]``.
+    sigmas : ndarray
+        Decreasing noise levels ending with 0, such as those of :func:`karras_sigmas`.
+    solver : str, default "heun"
+        ``"heun"`` (second order) or ``"euler"`` (first order).
+
+    Returns
+    -------
+    Samples
+        Samples, the state at every noise level and the number of denoiser evaluations: ``2 n - 1``
+        for Heun and ``n`` for Euler, with ``n`` positive levels.
+
     Examples
     --------
     >>> from generativeaikit.diffusion import GaussianMixture
@@ -115,8 +195,10 @@ def edm_sample(
     >>> D = lambda x, s: m.denoise(x, 1.0, s)
     >>> x = 20.0 * np.random.default_rng(0).standard_normal((4000, 1))
     >>> out = edm_sample(D, x, karras_sigmas(18, 0.002, 20.0))
-    >>> bool(abs(out.x.mean() - 2) < 0.1), bool(abs(out.x.std() - 0.5) < 0.05), out.nfe
-    (True, True, 35)
+    >>> bool(np.isclose(out.x.mean(), 2, rtol=1e-6, atol=0.1)), out.nfe
+    (True, 35)
+    >>> bool(np.isclose(out.x.std(), 0.5, rtol=1e-6, atol=0.05))
+    True
     """
     if solver not in ("heun", "euler"):
         raise ValueError(f"solver must be 'heun' or 'euler', not {solver!r}")

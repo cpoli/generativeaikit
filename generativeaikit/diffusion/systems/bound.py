@@ -20,6 +20,23 @@ __all__ = ["gaussian_kl", "variational_bound"]
 def gaussian_kl(m1: FloatArray, v1: FloatArray, m2: FloatArray, v2: FloatArray) -> FloatArray:
     """``KL(N(m1, v1) || N(m2, v2))`` elementwise for diagonal Gaussians.
 
+    Parameters
+    ----------
+    m1 : ndarray
+        Means of the first Gaussian.
+    v1 : ndarray
+        Variances of the first Gaussian, positive.
+    m2 : ndarray
+        Means of the second Gaussian.
+    v2 : ndarray
+        Variances of the second Gaussian, positive.
+
+    Returns
+    -------
+    ndarray
+        Divergence of each coordinate in nats, with the broadcast shape of the inputs. Sum over the
+        coordinates for the divergence of the vectors.
+
     Examples
     --------
     >>> float(gaussian_kl(np.zeros(1), np.ones(1), np.zeros(1), np.ones(1))[0])
@@ -49,6 +66,24 @@ def variational_bound(
     is replaced by ``beta_1``. When the reverse kernels are the true ones, as for Gaussian
     data with :func:`~generativeaikit.diffusion.gaussian_reverse_variance`, the bound is tight up to
     the prior mismatch.
+
+    Parameters
+    ----------
+    eps_fn : callable
+        Noise predictor ``eps(x_t, t)``, with ``t`` a timestep of the original process.
+    x0 : ndarray
+        Clean data, shape ``(n, ...)``.
+    schedule : NoiseSchedule
+        Forward process, with at least 2 steps.
+    rng : numpy.random.Generator
+        Source of the noise.
+    variance : str or ndarray, default "beta"
+        Reverse variances: ``"beta"``, ``"posterior"`` or an array of shape ``(T,)``.
+
+    Returns
+    -------
+    VariationalBound
+        Terms of the bound, averaged over the data, in nats per example.
 
     Examples
     --------

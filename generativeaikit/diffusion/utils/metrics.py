@@ -12,6 +12,16 @@ __all__ = ["dyck_valid", "mmd", "mode_coverage"]
 def dyck_valid(tokens: IntArray) -> np.ndarray:
     """Whether each row is a balanced bracket string (type ``j`` opens ``2j``, closes ``2j+1``).
 
+    Parameters
+    ----------
+    tokens : ndarray
+        Bracket strings, integers, shape ``(n, L)``.
+
+    Returns
+    -------
+    ndarray
+        Booleans, shape ``(n,)``.
+
     Examples
     --------
     >>> dyck_valid(np.array([[0, 2, 3, 1], [0, 3, 2, 1], [0, 0, 1, 1]])).tolist()
@@ -39,6 +49,21 @@ def mode_coverage(x: FloatArray, mixture: GaussianMixture, radius: float = 3.0) 
     Each sample goes to its nearest mean; samples farther than ``radius * std`` from every
     mean count as off-manifold and land in no mode.
 
+    Parameters
+    ----------
+    x : ndarray
+        Samples, shape ``(n, d)``.
+    mixture : GaussianMixture
+        Target distribution.
+    radius : float, default 3.0
+        Largest distance to a mean, in units of the component's standard deviation.
+
+    Returns
+    -------
+    ndarray
+        Fraction of the samples in each component, shape ``(components,)``. The sum is below 1 when
+        some samples are off-manifold.
+
     Examples
     --------
     >>> m = GaussianMixture(np.array([[0.0], [5.0]]), np.ones(2), 0.5)
@@ -56,6 +81,20 @@ def mmd(x: FloatArray, y: FloatArray, bandwidth: float = 0.5) -> float:
     """The (biased) squared maximum mean discrepancy with a Gaussian kernel.
 
     Zero exactly when the two empirical distributions coincide (Gretton et al. 2012).
+
+    Parameters
+    ----------
+    x : ndarray
+        First sample, shape ``(n, d)``.
+    y : ndarray
+        Second sample, shape ``(m, d)``.
+    bandwidth : float, default 0.5
+        Standard deviation of the kernel, in the units of the data.
+
+    Returns
+    -------
+    float
+        Squared discrepancy, 0 or more.
 
     Examples
     --------

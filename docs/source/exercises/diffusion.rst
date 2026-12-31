@@ -5,8 +5,9 @@ Exercises: generativeaikit.diffusion
 
 Each problem comes from the exercise at the end of a gallery example. Try it
 in the example's notebook first, then open the solution. Every solution is
-run by the documentation build, so its code is known to work. The problems
-follow the order of :doc:`the history page </history/diffusion_breakthroughs>`.
+run by the documentation build, so its code is known to work. Problems 1 to 8
+and 9 to 15 each follow the order of
+:doc:`the history page </history/diffusion_breakthroughs>`.
 They use the exact mixture or a bundled checkpoint and each runs in under a
 second; the exercises that need training are left to the notebooks.
 
@@ -259,3 +260,188 @@ many intermediate strings are balanced?
    the line falls between the clusters the VAE uses for valid strings. A
    prior is needed to sample latents, which is why decoding moment-matched
    Gaussian latents gives far fewer balanced strings than the diffusion prior.
+
+9. Tweedie's formula: rare counts
+---------------------------------
+
+From :doc:`/api/gallery/diffusion/score/plot_20_tweedie`. Robbins' estimate is
+noisy where few units share a count. Compare its squared error with the exact
+posterior mean's on the units with a count of 8 or more.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> rng = np.random.default_rng(0)
+      >>> means = rng.gamma(2.0, 1.0, 20000)
+      >>> counts = rng.poisson(means)
+      >>> robbins, bayes = df.robbins_estimate(counts), (counts + 2) / 2
+      >>> def error(estimate, rows):
+      ...     return float(np.mean((estimate[rows] - means[rows]) ** 2))
+      >>> rare = counts >= 8
+      >>> int(rare.sum())
+      420
+      >>> print(f"{error(robbins, rare):.2f} against {error(bayes, rare):.2f}")
+      5.34 against 2.82
+      >>> print(f"{error(robbins, ~rare):.2f} against {error(bayes, ~rare):.2f}")
+      0.98 against 0.97
+
+   The error on the rare counts is nearly twice the best possible, while on the other
+   counts the two agree. The estimate is a ratio of two histogram bins, and here the bins
+   hold few units. Diffusion models have the same weakness: a score is poorly known where
+   there is little data.
+
+10. Variational diffusion: the endpoints
+----------------------------------------
+
+From :doc:`/api/gallery/diffusion/sampling/plot_23_vdm`. The continuous loss depends
+on the endpoints. Lower ``gamma_max`` from 10 to 0 in
+:func:`~generativeaikit.diffusion.linear_gamma`: which of the three terms of
+the bound now grows?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> x0 = ring.sample(4000, 0)[0]
+      >>> def terms(gamma_max):
+      ...     g = df.linear_gamma(-10, gamma_max)
+      ...     alpha, sigma = df.gamma_scales(gamma_max)
+      ...     prior = 0.5 * (alpha**2 * (x0**2).sum(1) + 2 * (sigma**2 - 1 - np.log(sigma**2)))
+      ...     loss = df.vdm_loss(ring.denoise, x0, g, np.random.default_rng(0))
+      ...     return prior.mean(), loss.mean()
+      >>> for gamma_max in (10, 0):
+      ...     print("prior {:.2f}, diffusion {:.1f}".format(*terms(gamma_max)))
+      prior 0.00, diffusion 8.9
+      prior 1.21, diffusion 7.7
+
+   The prior term grows. At :math:`\gamma = 0` half of the variance is still signal, so
+   :math:`z_1` is not a standard Gaussian. The diffusion loss falls by about as much, because
+   the integral stops earlier, and the bound hardly changes with an exact denoiser. Sampling
+   is what suffers, since it starts from the wrong distribution. The reconstruction term
+   depends only on ``gamma_min``.
+
+11. Inverse problems: the step size of DPS
+------------------------------------------
+
+From :doc:`/api/gallery/diffusion/guidance/plot_22_inverse_problems`. Set ``scale=0.5`` in
+:func:`~generativeaikit.diffusion.dps_sample`: what happens to the error on the
+measurement and to the fraction of samples on the two modes?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> s = df.linear_schedule(200, 5e-4, 0.1)
+      >>> y, A = np.full((300, 1), np.sqrt(2)), np.array([[1.0, 0.0]])
+      >>> for scale in (0.1, 0.5):
+      ...     x = df.dps_sample(df.mixture_eps(ring, s), y, A, s, np.random.default_rng(0), scale=scale)
+      ...     near = np.linalg.norm(x[:, None] - ring.means, axis=2).min(1) < 3 * ring.std
+      ...     print(f"error {np.abs(x @ A.T - y).mean():.1f}, near a mode {near.mean():.0%}")
+      error 0.1, near a mode 100%
+      error 0.5, near a mode 79%
+
+   Both get worse. The correction has a fixed length, whatever the size of the misfit, so a
+   large step jumps over the measurement and back. The last steps, where the noise is small,
+   can no longer repair it. The scale has to be tuned for each problem.
+
+12. DPM-Solver: what DDIM would need
+------------------------------------
+
+From :doc:`/api/gallery/diffusion/fast/plot_21_dpm_solver`. How many DDIM steps does it take
+to match the error of DPM-Solver++(2M) with 24 evaluations?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> sde = df.VPSDE()
+      >>> score = df.mixture_score(ring, sde)
+      >>> start = np.random.default_rng(0).standard_normal((500, 2))
+      >>> reference = df.dpm_solver_sample(score, sde, start, 400, order=3).x
+      >>> def error(samples):
+      ...     return float(np.sqrt(np.mean(np.sum((samples.x - reference) ** 2, axis=1))))
+      >>> target = error(df.dpm_solver_pp_sample(score, sde, start, 24))
+      >>> print(f"{target:.3f}")
+      0.015
+      >>> [n for n in (24, 48, 96, 120)
+      ...  if error(df.dpm_solver_sample(score, sde, start, n, order=1)) < target]
+      [120]
+
+   About 110, more than four times as many. DDIM is of order one: its error halves when the
+   steps double, so it falls from 0.071 at 24 steps to 0.017 at 96. The second-order solver
+   divides its error by about four instead.
+
+13. ControlNet: how training starts
+-----------------------------------
+
+From :doc:`/api/gallery/diffusion/guidance/plot_25_controlnet`. If every joining layer starts
+at zero, how does training ever start? Find which parameters of a new network
+have a nonzero gradient at the first step.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> net = df.ControlNet(df.ScoreMLP(2, 32, depth=2, rng=0), cond_dim=2)
+      >>> s = df.linear_schedule(200, 1e-3, 0.05)
+      >>> x0, labels = ring.sample(256, 0)
+      >>> def controlled(x, t, y=None):
+      ...     return net(x, t, cond=ring.means[labels] / 2)
+      >>> df.ddpm_loss(controlled, x0, s, np.random.default_rng(0)).backward()
+      >>> [name for name, p in net.named_parameters() if np.abs(p.grad).max() > 0]
+      ['zero_out.0.weight', 'zero_out.0.bias', 'zero_out.1.weight', 'zero_out.1.bias']
+
+   Only the joining layers. For :math:`h = Zg` the gradient of :math:`Z` is proportional to
+   :math:`g`, which is not zero, while the gradient of :math:`g` is proportional to :math:`Z`,
+   which is. After one step :math:`Z` has moved, and the copy starts to learn too.
+
+14. Masked text diffusion: one step
+-----------------------------------
+
+From :doc:`/api/gallery/diffusion/text/plot_24_masked_text_diffusion`. With one step, every
+position is drawn from its own marginal. Compute from ``dyck`` the probability
+that the result is balanced, and compare it with the sampler.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> from itertools import product
+      >>> every = np.array(list(product((0, 1), repeat=8)))
+      >>> dyck = every[df.dyck_valid(every)]
+      >>> p = dyck.mean(0)  # probability of a closing bracket at each position
+      >>> exact = np.where(dyck == 1, p, 1 - p).prod(axis=1).sum()
+      >>> print(f"{exact:.3f}")
+      0.286
+      >>> logits = df.exact_logits(dyck, np.ones(14) / 14, vocab=3, mask_id=2)
+      >>> x = df.mdlm_sample(logits, 5000, 8, 2, steps=1, rng=np.random.default_rng(0))
+      >>> bool(np.isclose(df.dyck_valid(x).mean(), exact, rtol=1e-6, atol=0.03))
+      True
+
+   The first bracket always opens and the last always closes, so those two are right. The six
+   in between are drawn independently, and match each other only by chance. More steps let
+   each token depend on the ones already revealed.
+
+15. Distribution matching: the fixed point
+------------------------------------------
+
+From :doc:`/api/gallery/diffusion/fast/plot_26_dmd`. The gradient compares two
+denoisers. What is it, on average, when the fake model equals the real one? Check
+with :func:`~generativeaikit.diffusion.dmd_gradient`.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> def real(z, t):
+      ...     alpha, sigma = np.cos(np.pi * t / 2), np.sin(np.pi * t / 2)
+      ...     return ring.denoise(z, alpha, sigma)
+      >>> x = ring.sample(500, 0)[0]
+      >>> gradient = df.dmd_gradient(x, real, real, np.random.default_rng(0))
+      >>> bool(np.allclose(gradient, 0, rtol=1e-6, atol=1e-12))
+      True
+
+   It is zero for every point, not only on average. Both denoisers see the same noised point,
+   so the noise cancels, and the generator stops moving once its distribution is right. In
+   practice the fake model lags behind the generator, which is why it is updated at every step.

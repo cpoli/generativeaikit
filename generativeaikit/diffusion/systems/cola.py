@@ -29,6 +29,18 @@ __all__ = ["decode_latents", "encode_latents", "latent_kl", "latent_sample", "va
 def latent_kl(mu: nn.Tensor, logvar: nn.Tensor) -> nn.Tensor:
     """``KL(N(mu, diag e^logvar) || N(0, I))`` averaged over rows; never negative.
 
+    Parameters
+    ----------
+    mu : Tensor
+        Means, shape ``(n, latent)``.
+    logvar : Tensor
+        Log-variances, shape ``(n, latent)``.
+
+    Returns
+    -------
+    Tensor
+        Scalar divergence in nats, summed over the latent and averaged over the rows.
+
     Examples
     --------
     >>> latent_kl(nn.Tensor(np.zeros((3, 2))), nn.Tensor(np.zeros((3, 2)))).item()
@@ -44,6 +56,22 @@ def vae_loss(vae: TextVAE, ids: IntArray, rng: np.random.Generator, beta: float 
 
     A small ``beta`` keeps the latent informative; the cross-entropy is per token.
 
+    Parameters
+    ----------
+    vae : TextVAE
+        Autoencoder to train.
+    ids : ndarray
+        Batch of tokens, integers, shape ``(n, L)``.
+    rng : numpy.random.Generator
+        Source of the latent noise.
+    beta : float, default 0.1
+        Weight of the KL term.
+
+    Returns
+    -------
+    Tensor
+        Scalar loss, in nats.
+
     Examples
     --------
     >>> vae = TextVAE(4, 6, latent=3, hidden=16, rng=0)
@@ -58,14 +86,40 @@ def vae_loss(vae: TextVAE, ids: IntArray, rng: np.random.Generator, beta: float 
 
 
 def encode_latents(vae: TextVAE, ids: IntArray) -> FloatArray:
-    """The posterior means ``(n, latent)``: the data of the diffusion prior."""
+    """The posterior means ``(n, latent)``: the data of the diffusion prior.
+
+    Parameters
+    ----------
+    vae : TextVAE
+        Trained autoencoder.
+    ids : ndarray
+        Tokens, integers, shape ``(n, L)``.
+
+    Returns
+    -------
+    ndarray
+        Latents, shape ``(n, latent)``. No gradients are recorded.
+    """
     with nn.no_grad():
         out: FloatArray = vae.encode(ids)[0].data
     return out
 
 
 def decode_latents(vae: TextVAE, z: FloatArray) -> IntArray:
-    """Greedy (argmax) decoding of latents to ``(n, L)`` tokens."""
+    """Greedy (argmax) decoding of latents to ``(n, L)`` tokens.
+
+    Parameters
+    ----------
+    vae : TextVAE
+        Trained autoencoder.
+    z : ndarray
+        Latents, shape ``(n, latent)``.
+
+    Returns
+    -------
+    ndarray
+        Tokens, integers, shape ``(n, L)``.
+    """
     with nn.no_grad():
         out: IntArray = vae.decode(nn.Tensor(z)).data.argmax(-1).astype(np.int64)
     return out
@@ -80,6 +134,29 @@ def latent_sample(
     std: FloatArray,
     rng: np.random.Generator,
 ) -> IntArray:
-    """DDIM-sample normalized latents with the prior, rescale by ``mean``/``std``, decode."""
+    """DDIM-sample normalized latents with the prior, rescale by ``mean``/``std``, decode.
+
+    Parameters
+    ----------
+    eps_fn : callable
+        Noise predictor ``eps(z_t, t)`` of the prior trained on normalized latents.
+    vae : TextVAE
+        Trained autoencoder.
+    schedule : NoiseSchedule
+        Forward process of the prior.
+    n : int
+        Number of sequences.
+    mean : ndarray
+        Mean of the training latents, shape ``(latent,)``.
+    std : ndarray
+        Standard deviation of the training latents, shape ``(latent,)``.
+    rng : numpy.random.Generator
+        Source of the starting noise; the sampler itself is deterministic.
+
+    Returns
+    -------
+    ndarray
+        Sampled tokens, integers, shape ``(n, L)``.
+    """
     z = ddim_sample(eps_fn, rng.standard_normal((n, vae.latent)), schedule).x
     return decode_latents(vae, z * std + mean)

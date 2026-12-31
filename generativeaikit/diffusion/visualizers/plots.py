@@ -38,7 +38,26 @@ def plot_points(
     reference: FloatArray | None = None,
     title: str = "",
 ) -> Axes:
-    """A 2D scatter of samples, coloured by ``labels``, over optional ``reference`` points."""
+    """A 2D scatter of samples, coloured by ``labels``, over optional ``reference`` points.
+
+    Parameters
+    ----------
+    x : ndarray
+        Samples, shape ``(n, 2)``.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+    labels : ndarray, optional
+        Integer label of each sample, shape ``(n,)``. Default: one colour.
+    reference : ndarray, optional
+        Points drawn in grey behind the samples, shape ``(m, 2)``.
+    title : str, default ""
+        Title of the axes.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     if reference is not None:
         ax.scatter(reference[:, 0], reference[:, 1], s=4, c=_REFERENCE, alpha=0.4, label="data")
@@ -58,7 +77,26 @@ def plot_score_field(
     n: int = 15,
     color: str = _OBSERVED,
 ) -> Axes:
-    """Arrows of a 2D score ``grad log p`` on an ``n x n`` grid over ``[-lim, lim]^2``."""
+    """Arrows of a 2D score ``grad log p`` on an ``n x n`` grid over ``[-lim, lim]^2``.
+
+    Parameters
+    ----------
+    score_fn : callable
+        Score ``s(x)``: points ``(m, 2)`` in, ``(m, 2)`` out.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+    lim : float, default 3.0
+        Half-width of the plotted square.
+    n : int, default 15
+        Number of arrows along each side.
+    color : str, optional
+        Colour of the arrows. Default: blue.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     g = np.linspace(-lim, lim, n)
     X, Y = np.meshgrid(g, g)
@@ -70,7 +108,20 @@ def plot_score_field(
 
 
 def plot_schedule(schedules: dict[str, NoiseSchedule], ax: Axes | None = None) -> Axes:
-    """``abar_t`` against ``t / T``, one line per schedule."""
+    """``abar_t`` against ``t / T``, one line per schedule.
+
+    Parameters
+    ----------
+    schedules : dict
+        A :class:`~generativeaikit.diffusion.NoiseSchedule` for each legend label.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     for name, s in schedules.items():
         ax.plot(np.arange(s.T + 1) / s.T, s.alpha_bars, label=name)
@@ -83,7 +134,25 @@ def plot_schedule(schedules: dict[str, NoiseSchedule], ax: Axes | None = None) -
 def plot_images(
     images: FloatArray, ax: Axes | None = None, cols: int = 8, titles: list[str] | None = None
 ) -> Axes:
-    """Tile ``(n, H, W, C)`` or ``(n, C, H, W)`` images in ``[-1, 1]`` or ``[0, 1]`` in a grid."""
+    """Tile ``(n, H, W, C)`` or ``(n, C, H, W)`` images in ``[-1, 1]`` or ``[0, 1]`` in a grid.
+
+    Parameters
+    ----------
+    images : ndarray
+        Images, shape ``(n, H, W, C)`` or ``(n, C, H, W)``, with 1 or 3 channels. Any negative value
+        means the range is ``[-1, 1]``.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+    cols : int, default 8
+        Number of images per row.
+    titles : list of str, optional
+        Captions, joined into one title above the grid.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     x = np.asarray(images, dtype=np.float64)
     if x.shape[1] in (1, 3) and x.shape[-1] not in (1, 3):
@@ -105,7 +174,22 @@ def plot_images(
 
 
 def plot_trajectories(path: FloatArray, ax: Axes | None = None, max_paths: int = 50) -> Axes:
-    """2D sampler trajectories ``(steps, n, 2)``: lines from start (grey) to end (red)."""
+    """2D sampler trajectories ``(steps, n, 2)``: lines from start (grey) to end (red).
+
+    Parameters
+    ----------
+    path : ndarray
+        Saved states of a sampler, shape ``(steps, n, 2)``, as in ``Samples.path``.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+    max_paths : int, default 50
+        Largest number of trajectories to draw.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     p = path[:, :max_paths]
     for j in range(p.shape[1]):
@@ -123,7 +207,26 @@ def plot_curve(
     label: str | None = None,
     logy: bool = False,
 ) -> Axes:
-    """A line, e.g. a loss curve or an error against steps; a legend appears with ``label``."""
+    """A line, e.g. a loss curve or an error against steps; a legend appears with ``label``.
+
+    Parameters
+    ----------
+    y : ndarray
+        Values, shape ``(n,)``.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+    x : ndarray, optional
+        Horizontal positions, shape ``(n,)``. Default: ``0 .. n - 1``.
+    label : str, optional
+        Legend label. Default: no legend.
+    logy : bool, default False
+        Whether the vertical axis is logarithmic.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     ax.plot(np.arange(len(y)) if x is None else x, y, label=label)
     if logy:
@@ -134,7 +237,22 @@ def plot_curve(
 
 
 def plot_tokens(tokens: IntArray, ax: Axes | None = None, mask_id: int | None = None) -> Axes:
-    """Token sequences ``(n, L)`` as a heatmap; ``mask_id`` cells are drawn in white."""
+    """Token sequences ``(n, L)`` as a heatmap; ``mask_id`` cells are drawn in white.
+
+    Parameters
+    ----------
+    tokens : ndarray
+        Token sequences, integers, shape ``(n, L)``.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on. Default: a new figure.
+    mask_id : int, optional
+        Id drawn in white. Default: none.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes.
+    """
     ax = _axes(ax)
     data = np.ma.masked_equal(tokens, -1 if mask_id is None else mask_id)
     ax.imshow(data, cmap="viridis", aspect="auto", interpolation="nearest")

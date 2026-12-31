@@ -19,6 +19,7 @@ from generativeaikit import neural as nn
 from generativeaikit.diffusion.core.base import FloatArray, Samples
 
 XFn = Callable[[FloatArray, float], FloatArray]
+"""A clean-data predictor ``x_hat(z, t)``, ``t`` a continuous time in ``[0, 1]``."""
 
 __all__ = [
     "XFn",
@@ -32,13 +33,43 @@ __all__ = [
 
 
 def cosine_alpha_sigma(t: FloatArray | float) -> tuple[FloatArray, FloatArray]:
-    """``(cos(pi t / 2), sin(pi t / 2))``: a variance-preserving schedule on ``[0, 1]``."""
+    """``(cos(pi t / 2), sin(pi t / 2))``: a variance-preserving schedule on ``[0, 1]``.
+
+    Parameters
+    ----------
+    t : float or ndarray
+        Time in ``[0, 1]``: 0 is clean data and 1 is pure noise.
+
+    Returns
+    -------
+    alpha : ndarray
+        Factor of the clean data, same shape as `t`.
+    sigma : ndarray
+        Standard deviation of the noise, same shape as `t`.
+    """
     tt = np.asarray(t, dtype=np.float64)
     return np.cos(np.pi * tt / 2), np.sin(np.pi * tt / 2)
 
 
 def ddim_step(x_hat: FloatArray, z: FloatArray, t: float, s: float) -> FloatArray:
-    """Deterministic DDIM from ``t`` to ``s < t``: ``z_s = a_s x + s_s (z_t - a_t x) / s_t``."""
+    """Deterministic DDIM from ``t`` to ``s < t``: ``z_s = a_s x + s_s (z_t - a_t x) / s_t``.
+
+    Parameters
+    ----------
+    x_hat : ndarray
+        Predicted clean data at time `t`, shape ``(n, d)``.
+    z : ndarray
+        Noised data at time `t`, shape ``(n, d)``.
+    t : float
+        Current time, in ``(0, 1]``.
+    s : float
+        Time to step to, in ``[0, t)``.
+
+    Returns
+    -------
+    ndarray
+        Noised data at time `s`, shape ``(n, d)``.
+    """
     a_t, s_t = cosine_alpha_sigma(t)
     a_s, s_s = cosine_alpha_sigma(s)
     out: FloatArray = a_s * x_hat + s_s * (z - a_t * x_hat) / s_t
@@ -51,6 +82,22 @@ def distillation_target(
     """The ``x~`` for which one DDIM step from ``(z, t)`` lands on ``(z2, t2)`` (algorithm 2).
 
     ``x~ = (z2 - (s2 / s) z) / (a2 - (s2 / s) a)``.
+
+    Parameters
+    ----------
+    z : ndarray
+        Noised data at time `t`, shape ``(n, d)``.
+    t : float or ndarray
+        Starting time, one for all rows or shape ``(n,)``.
+    z2 : ndarray
+        Point the teacher reaches at time `t2`, shape ``(n, d)``.
+    t2 : float or ndarray
+        Arrival time, below `t`, with the same shape as `t`.
+
+    Returns
+    -------
+    ndarray
+        Clean-data prediction the student should make at `t`, shape ``(n, d)``.
 
     Examples
     --------
@@ -75,6 +122,24 @@ def distillation_loss(
 
     The teacher takes two DDIM steps of ``1 / (2 steps)``; the student, run with ``steps``
     steps, learns to cover both in one. Truncated SNR weighting keeps ``t = 1`` trainable.
+
+    Parameters
+    ----------
+    student : Module
+        Network called as ``student(z, t)``, predicting the clean data.
+    teacher : callable
+        Clean-data predictor ``x_hat(z, t)``, from :func:`model_x` or an exact one.
+    x : ndarray
+        Batch of clean data, shape ``(n, d)``.
+    steps : int
+        Number of sampling steps of the student; the teacher takes twice as many.
+    rng : numpy.random.Generator
+        Source of the times and the noise.
+
+    Returns
+    -------
+    Tensor
+        Scalar loss: summed over the coordinates, averaged over the examples.
     """
     n = len(x)
     i = rng.integers(1, steps + 1, size=n)
@@ -95,7 +160,18 @@ def distillation_loss(
 
 
 def model_x(model: nn.Module) -> XFn:
-    """Wrap an ``x``-predicting network as ``x_hat(z, t)`` (no gradients)."""
+    """Wrap an ``x``-predicting network as ``x_hat(z, t)`` (no gradients).
+
+    Parameters
+    ----------
+    model : Module
+        Trained network, called as ``model(z, t)``.
+
+    Returns
+    -------
+    callable
+        Predictor ``x_hat(z, t)``: points ``(n, d)`` and one time in ``[0, 1]`` in, ``(n, d)`` out.
+    """
 
     def x_hat(z: FloatArray, t: float) -> FloatArray:
         with nn.no_grad():
@@ -107,6 +183,20 @@ def model_x(model: nn.Module) -> XFn:
 
 def denoiser_sample(x_fn: XFn, z: FloatArray, steps: int) -> Samples:
     """Deterministic DDIM with ``steps`` equal steps from ``t = 1`` (``z ~ N(0, I)``) to 0.
+
+    Parameters
+    ----------
+    x_fn : callable
+        Clean-data predictor ``x_hat(z, t)``.
+    z : ndarray
+        Starting noise, standard normal, shape ``(n, d)``.
+    steps : int
+        Number of equal time steps.
+
+    Returns
+    -------
+    Samples
+        Samples, the state after every step and the number of evaluations, `steps`.
 
     Examples
     --------

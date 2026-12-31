@@ -40,6 +40,19 @@ __all__ = [
 def monomials(dim: int, degree: int) -> IntArray:
     """Exponent vectors ``alpha`` with ``1 <= |alpha| <= degree``, shape ``(m, dim)``.
 
+    Parameters
+    ----------
+    dim : int
+        Number of variables ``d``.
+    degree : int
+        Largest total degree, at least 1.
+
+    Returns
+    -------
+    ndarray
+        Integer exponents, one monomial per row. The constant is left out, since it does not change
+        the score.
+
     Examples
     --------
     >>> monomials(2, 2).tolist()
@@ -70,14 +83,40 @@ def _grad_lap(x: FloatArray, degree: int) -> tuple[FloatArray, FloatArray]:
 
 
 def polynomial_score(fit: ScoreMatchingFit, x: FloatArray) -> FloatArray:
-    """The fitted score ``sum_j theta_j grad T_j(x)``, shape ``(n, d)``."""
+    """The fitted score ``sum_j theta_j grad T_j(x)``, shape ``(n, d)``.
+
+    Parameters
+    ----------
+    fit : ScoreMatchingFit
+        Fit from :func:`ism_fit` or :func:`dsm_fit`.
+    x : ndarray
+        Points, shape ``(n, d)``, with the ``d`` of the fitted data.
+
+    Returns
+    -------
+    ndarray
+        Score at each point, shape ``(n, d)``.
+    """
     grad, _ = _grad_lap(x, fit.degree)
     out: FloatArray = np.einsum("nmd,m->nd", grad, fit.theta)
     return out
 
 
 def polynomial_log_density(fit: ScoreMatchingFit, x: FloatArray) -> FloatArray:
-    """The unnormalized log density ``theta . T(x)``, shape ``(n,)``."""
+    """The unnormalized log density ``theta . T(x)``, shape ``(n,)``.
+
+    Parameters
+    ----------
+    fit : ScoreMatchingFit
+        Fit from :func:`ism_fit` or :func:`dsm_fit`.
+    x : ndarray
+        Points, shape ``(n, d)``, with the ``d`` of the fitted data.
+
+    Returns
+    -------
+    ndarray
+        Log density up to an additive constant, in nats, shape ``(n,)``.
+    """
     out: FloatArray = _powers(x, monomials(x.shape[1], fit.degree)) @ fit.theta
     return out
 
@@ -89,6 +128,20 @@ def ism_fit(x: FloatArray, degree: int = 2, ridge: float = 1e-8) -> ScoreMatchin
     ``E ||s - grad log p||^2 / 2``, without knowing ``grad log p``. With ``A = E[grad T grad
     T^T]`` and ``b = E[lap T]`` the minimizer is ``theta = -A^{-1} b``. At ``degree = 2`` the
     fit is the Gaussian with the sample mean and covariance.
+
+    Parameters
+    ----------
+    x : ndarray
+        Data, shape ``(n, d)``.
+    degree : int, default 2
+        Largest total degree of the statistics ``T``.
+    ridge : float, default 1e-8
+        Value added to the diagonal of ``A`` to keep it invertible.
+
+    Returns
+    -------
+    ScoreMatchingFit
+        Parameters, with the objective at the minimum.
 
     Examples
     --------
@@ -113,6 +166,24 @@ def dsm_fit(
     density ``q_sigma`` up to a constant, and its target ``-(x~ - x)/sigma^2`` needs no
     derivatives of the model. Least squares in ``theta``.
 
+    Parameters
+    ----------
+    x : ndarray
+        Data, shape ``(n, d)``.
+    sigma : float
+        Standard deviation of the added noise, positive.
+    rng : numpy.random.Generator
+        Source of the noise.
+    degree : int, default 2
+        Largest total degree of the statistics ``T``.
+    draws : int, default 1
+        Noise draws per data point; more draws make the fit less noisy.
+
+    Returns
+    -------
+    ScoreMatchingFit
+        Parameters of the score of the noised density, with the objective at the minimum.
+
     Examples
     --------
     >>> x = np.random.default_rng(0).normal(0.0, 1.0, (4000, 1))
@@ -133,13 +204,39 @@ def dsm_fit(
 
 
 def ncsn_sigmas(sigma_max: float = 3.0, sigma_min: float = 0.01, levels: int = 10) -> FloatArray:
-    """Geometric noise levels from ``sigma_max`` down to ``sigma_min`` (Song & Ermon 2019)."""
+    """Geometric noise levels from ``sigma_max`` down to ``sigma_min`` (Song & Ermon 2019).
+
+    Parameters
+    ----------
+    sigma_max : float, default 3.0
+        Largest noise level, comparable to the spread of the data.
+    sigma_min : float, default 0.01
+        Smallest noise level, positive.
+    levels : int, default 10
+        Number of noise levels.
+
+    Returns
+    -------
+    ndarray
+        Decreasing noise levels, shape ``(levels,)``.
+    """
     out: FloatArray = np.geomspace(sigma_max, sigma_min, levels)
     return out
 
 
 def noise_level(sigma: FloatArray | float) -> FloatArray:
-    """The network's noise input ``log(sigma) / 4`` (as in Karras et al. 2022)."""
+    """The network's noise input ``log(sigma) / 4`` (as in Karras et al. 2022).
+
+    Parameters
+    ----------
+    sigma : float or ndarray
+        Noise standard deviation, positive.
+
+    Returns
+    -------
+    ndarray
+        Network input, same shape as `sigma`.
+    """
     out: FloatArray = np.log(np.asarray(sigma, dtype=np.float64)) / 4
     return out
 
@@ -152,6 +249,22 @@ def dsm_loss(
     The network outputs ``F = sigma s_theta``, so the weighted loss is ``||F + z||^2``
     (Song & Ermon 2019, eq. 6, with the ``s = F / sigma`` parameterization of Song & Ermon
     2020). One noise level from ``sigmas`` is drawn per example.
+
+    Parameters
+    ----------
+    model : Module
+        Network called as ``model(x~, log(sigma) / 4)``, returning ``(n, d)``.
+    x : ndarray
+        Batch of clean data, shape ``(n, d)``.
+    sigmas : ndarray
+        Noise levels to draw from, shape ``(levels,)``.
+    rng : numpy.random.Generator
+        Source of the noise levels and the noise.
+
+    Returns
+    -------
+    Tensor
+        Scalar loss: summed over the coordinates, averaged over the examples.
 
     Examples
     --------
@@ -168,7 +281,19 @@ def dsm_loss(
 
 
 def model_score(model: nn.Module) -> Callable[[FloatArray, float], FloatArray]:
-    """Wrap a :func:`dsm_loss`-trained network as ``s(x, sigma) = F(x, sigma) / sigma``."""
+    """Wrap a :func:`dsm_loss`-trained network as ``s(x, sigma) = F(x, sigma) / sigma``.
+
+    Parameters
+    ----------
+    model : Module
+        Trained network.
+
+    Returns
+    -------
+    callable
+        Score ``s(x, sigma)``: points ``(n, d)`` and one noise level in, ``(n, d)`` out. No
+        gradients are recorded.
+    """
 
     def score(x: FloatArray, sigma: float) -> FloatArray:
         with nn.no_grad():

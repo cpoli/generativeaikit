@@ -43,6 +43,18 @@ def time_features(t: FloatArray, dim: int = 16) -> FloatArray:
     Frequencies are geometric from 1/4 to 32 cycles per unit (Vaswani et al. 2017; Ho et al.
     2020 condition on ``t`` the same way).
 
+    Parameters
+    ----------
+    t : ndarray
+        Noise level of each example, about ``[0, 1]``, shape ``(n,)``.
+    dim : int, default 16
+        Number of features, even.
+
+    Returns
+    -------
+    ndarray
+        Features, shape ``(n, dim)``: the sines, then the cosines.
+
     Examples
     --------
     >>> time_features(np.zeros(3), 4).tolist()[0]
@@ -76,18 +88,18 @@ class ScoreMLP(nn.Module):
 
     Parameters
     ----------
-    dim
+    dim : int
         Input size.
-    hidden
+    hidden : int, default 128
         Width.
-    depth
+    depth : int, default 3
         Number of hidden layers.
-    n_classes
+    n_classes : int, default 0
         Number of labels (0 for unconditional); label ``n_classes`` is the null label.
-    out
+    out : int, optional
         Output size; defaults to ``dim`` (a score, noise or denoised point). Use
         ``n_classes`` for a noisy classifier.
-    rng
+    rng : numpy.random.Generator or int, optional
         Seed or generator.
 
     Examples
@@ -114,7 +126,22 @@ class ScoreMLP(nn.Module):
         self.out = nn.Linear(hidden, dim if out is None else out, rng=g)
 
     def forward(self, x: nn.Tensor, t: FloatArray, y: IntArray | None = None) -> nn.Tensor:
-        """Map ``(n, dim)`` inputs at levels ``t`` to ``(n, out)``."""
+        """Map ``(n, dim)`` inputs at levels ``t`` to ``(n, out)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Noised vectors, shape ``(n, dim)``.
+        t : ndarray
+            Noise level of each example, shape ``(n,)``.
+        y : ndarray, optional
+            Class labels, integers, shape ``(n,)``. Default: the null label.
+
+        Returns
+        -------
+        Tensor
+            Network output, shape ``(n, out)``.
+        """
         h = self.inp(x) + self.cond(t, y)
         for layer in self.layers:
             h = h + layer(nn.silu(h))
@@ -128,6 +155,17 @@ class ConvDenoiser(nn.Module):
     ``16 -> 8`` by a stride-2 convolution, a residual block at ``8x8``, nearest upsampling
     and a skip connection back at ``16x16`` (Ronneberger et al. 2015; Ho et al. 2020 use a
     deeper version with attention). About 50k parameters at ``width=24``.
+
+    Parameters
+    ----------
+    channels : int, default 3
+        Number of image channels ``C``.
+    width : int, default 24
+        Number of feature maps at full resolution; twice as many at half resolution.
+    n_classes : int, default 0
+        Number of labels (0 for unconditional); label ``n_classes`` is the null label.
+    rng : numpy.random.Generator or int, optional
+        Seed or generator of the initial weights.
 
     Examples
     --------
@@ -150,7 +188,22 @@ class ConvDenoiser(nn.Module):
         self.width = w
 
     def forward(self, x: nn.Tensor, t: FloatArray, y: IntArray | None = None) -> nn.Tensor:
-        """Predict the noise (or a denoised image) of the same shape as ``x``."""
+        """Predict the noise (or a denoised image) of the same shape as ``x``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Noised images, shape ``(n, C, H, W)``, with even ``H`` and ``W``.
+        t : ndarray
+            Noise level of each example, shape ``(n,)``.
+        y : ndarray, optional
+            Class labels, integers, shape ``(n,)``. Default: the null label.
+
+        Returns
+        -------
+        Tensor
+            Prediction, same shape as `x`.
+        """
         n, w = x.shape[0], self.width
         c = self.cond(t, y)
         h1 = nn.silu(self.c1(x) + c[:, :w].reshape(n, w, 1, 1))
@@ -188,6 +241,25 @@ class TinyDiT(nn.Module):
     layer norm, and every residual branch and the output layer start at zero, so the
     network starts as the zero function.
 
+    Parameters
+    ----------
+    channels : int, default 3
+        Number of image channels ``C``.
+    size : int, default 16
+        Height and width of the images, a multiple of `patch`.
+    patch : int, default 4
+        Height and width of a patch.
+    d : int, default 32
+        Width of the token embeddings, a multiple of `heads`.
+    layers : int, default 3
+        Number of transformer blocks.
+    heads : int, default 4
+        Number of attention heads.
+    n_classes : int, default 0
+        Number of labels (0 for unconditional); label ``n_classes`` is the null label.
+    rng : numpy.random.Generator or int, optional
+        Seed or generator of the initial weights.
+
     Examples
     --------
     >>> net = TinyDiT(3, 16, patch=4, d=16, layers=1, heads=2, n_classes=4, rng=0)
@@ -221,7 +293,22 @@ class TinyDiT(nn.Module):
         self.d = d
 
     def forward(self, x: nn.Tensor, t: FloatArray, y: IntArray | None = None) -> nn.Tensor:
-        """Predict ``(n, C, H, W)`` from ``(n, C, H, W)``."""
+        """Predict ``(n, C, H, W)`` from ``(n, C, H, W)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Noised images, shape ``(n, C, size, size)``.
+        t : ndarray
+            Noise level of each example, shape ``(n,)``.
+        y : ndarray, optional
+            Class labels, integers, shape ``(n,)``. Default: the null label.
+
+        Returns
+        -------
+        Tensor
+            Prediction, same shape as `x`.
+        """
         n, C, p, k = x.shape[0], self.channels, self.patch, self.size // self.patch
         tok = x.reshape(n, C, k, p, k, p).transpose(0, 2, 4, 1, 3, 5).reshape(n, k * k, -1)
         h = self.embed(tok) + self.pos
@@ -241,6 +328,17 @@ class ConvAutoencoder(nn.Module):
 
     Two stride-2 convolutions down, two nearest upsamplings up (Rombach et al. 2022 use a
     KL- or VQ-regularized autoencoder; here a small L2 penalty on the latent plays that role).
+
+    Parameters
+    ----------
+    channels : int, default 3
+        Number of image channels ``C``.
+    latent : int, default 4
+        Number of latent channels.
+    width : int, default 16
+        Number of feature maps of the first layer; twice as many in the second.
+    rng : numpy.random.Generator or int, optional
+        Seed or generator of the initial weights.
 
     Examples
     --------
@@ -263,19 +361,52 @@ class ConvAutoencoder(nn.Module):
         self.d3 = nn.Conv2d(w, channels, 3, padding=1, rng=g)
 
     def encode(self, x: nn.Tensor) -> nn.Tensor:
-        """Image to latent."""
+        """Image to latent.
+
+        Parameters
+        ----------
+        x : Tensor
+            Images, shape ``(n, C, H, W)``, with ``H`` and ``W`` multiples of 4.
+
+        Returns
+        -------
+        Tensor
+            Latents, shape ``(n, latent, H / 4, W / 4)``.
+        """
         out: nn.Tensor = self.e3(nn.silu(self.e2(nn.silu(self.e1(x)))))
         return out
 
     def decode(self, z: nn.Tensor) -> nn.Tensor:
-        """Latent to image."""
+        """Latent to image.
+
+        Parameters
+        ----------
+        z : Tensor
+            Latents, shape ``(n, latent, h, w)``.
+
+        Returns
+        -------
+        Tensor
+            Images, shape ``(n, C, 4 h, 4 w)``.
+        """
         h = nn.upsample(nn.silu(self.d1(z)), 2)
         h = nn.upsample(nn.silu(self.d2(h)), 2)
         out: nn.Tensor = self.d3(h)
         return out
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """Reconstruct ``x``."""
+        """Reconstruct ``x``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Images, shape ``(n, C, H, W)``, with ``H`` and ``W`` multiples of 4.
+
+        Returns
+        -------
+        Tensor
+            Reconstructions, same shape as `x`.
+        """
         return self.decode(self.encode(x))
 
 
@@ -284,6 +415,25 @@ class TokenDenoiser(nn.Module):
 
     Used as the ``x0``-predictor of D3PM (with a time embedding) and as the mask predictor
     of a masked diffusion language model (without one, as in LLaDA).
+
+    Parameters
+    ----------
+    vocab : int
+        Number of input ids, mask included.
+    out : int
+        Number of output classes.
+    length : int
+        Longest sequence.
+    d : int, default 32
+        Width of the token embeddings, a multiple of `heads`.
+    layers : int, default 2
+        Number of transformer blocks.
+    heads : int, default 4
+        Number of attention heads.
+    timed : bool, default True
+        Whether the network is told the noise level.
+    rng : numpy.random.Generator or int, optional
+        Seed or generator of the initial weights.
 
     Examples
     --------
@@ -314,7 +464,20 @@ class TokenDenoiser(nn.Module):
         self.head = nn.Linear(d, out, rng=g)
 
     def forward(self, ids: IntArray, t: FloatArray | None = None) -> nn.Tensor:
-        """Logits over the ``out`` classes at every position."""
+        """Logits over the ``out`` classes at every position.
+
+        Parameters
+        ----------
+        ids : ndarray
+            Token ids, integers, shape ``(n, L)``, with ``L`` at most `length`.
+        t : ndarray, optional
+            Noise level of each sequence, shape ``(n,)``. Default: 0. Ignored when `timed` is False.
+
+        Returns
+        -------
+        Tensor
+            Logits, shape ``(n, L, out)``.
+        """
         n, L = ids.shape
         h = self.tok(ids) + self.pos(np.arange(L))
         if self.cond is not None:
@@ -332,6 +495,21 @@ class TextVAE(nn.Module):
     The encoder embeds and flattens the tokens; the decoder maps ``z`` to ``(n, L, vocab)``
     logits that factorize over positions given ``z`` (the text VAE of a continuous latent
     diffusion language model, in miniature).
+
+    Parameters
+    ----------
+    vocab : int
+        Number of token values.
+    length : int
+        Length ``L`` of every sequence.
+    latent : int, default 8
+        Size of the latent.
+    hidden : int, default 128
+        Width of the hidden layers.
+    embed : int, default 8
+        Width of the token embeddings.
+    rng : numpy.random.Generator or int, optional
+        Seed or generator of the initial weights.
 
     Examples
     --------
@@ -358,12 +536,36 @@ class TextVAE(nn.Module):
         self.dec = nn.MLP([latent, hidden, hidden, length * vocab], activation="silu", rng=g)
 
     def encode(self, ids: IntArray) -> tuple[nn.Tensor, nn.Tensor]:
-        """The posterior mean and log-variance, each ``(n, latent)``."""
+        """The posterior mean and log-variance, each ``(n, latent)``.
+
+        Parameters
+        ----------
+        ids : ndarray
+            Tokens, integers, shape ``(n, L)``.
+
+        Returns
+        -------
+        mu : Tensor
+            Posterior means, shape ``(n, latent)``.
+        logvar : Tensor
+            Posterior log-variances, shape ``(n, latent)``.
+        """
         n = ids.shape[0]
         h = self.enc(self.tok(ids).reshape(n, -1))
         return h[:, : self.latent], h[:, self.latent :]
 
     def decode(self, z: nn.Tensor) -> nn.Tensor:
-        """Logits ``(n, L, vocab)``."""
+        """Logits ``(n, L, vocab)``.
+
+        Parameters
+        ----------
+        z : Tensor
+            Latents, shape ``(n, latent)``.
+
+        Returns
+        -------
+        Tensor
+            Logits, shape ``(n, L, vocab)``.
+        """
         out: nn.Tensor = self.dec(z).reshape(z.shape[0], self.length, self.vocab)
         return out
