@@ -49,7 +49,7 @@ def staircase(f: Fn, a: float, b: float, n_units: int, steepness: float | None =
     >>> import numpy as np
     >>> from generativeaikit.neural.systems.history import staircase
     >>> net = staircase(np.sin, 0.0, np.pi, 50)
-    >>> net.n_units, bool(abs(net(np.pi / 2) - 1.0) < 1e-6)
+    >>> net.n_units, bool(np.isclose(net(np.pi / 2), 1.0, rtol=1e-6))
     (50, True)
     """
     _validation.integer(n_units, "n_units", minimum=1)
@@ -73,6 +73,20 @@ def sup_error(
     net: Callable[[npt.NDArray[np.float64]], npt.ArrayLike], f: Fn, x: np.ndarray
 ) -> float:
     """``max |net(x) - f(x)|`` over the sample points ``x``.
+
+    Parameters
+    ----------
+    net : callable
+        The approximation.
+    f : callable
+        The function it approximates.
+    x : numpy.ndarray
+        Points to compare them at, 1-D.
+
+    Returns
+    -------
+    float
+        Largest absolute difference over `x`.
 
     Examples
     --------

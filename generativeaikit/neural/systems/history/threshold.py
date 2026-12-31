@@ -62,6 +62,18 @@ def threshold_unit(x: np.ndarray, weights: Sequence[float], threshold: float) ->
 def gate(name: str, x: np.ndarray) -> IntArray:
     """Apply the logic gate ``name`` from :data:`GATES` as a single threshold unit.
 
+    Parameters
+    ----------
+    name : str
+        Name of the gate, a key of :data:`GATES`.
+    x : numpy.ndarray
+        Pairs of 0 or 1, of shape ``(n, 2)``.
+
+    Returns
+    -------
+    numpy.ndarray of int
+        Outputs, 0 or 1, of shape ``(n,)``.
+
     Examples
     --------
     >>> import numpy as np
@@ -79,6 +91,16 @@ def xor_network(x: np.ndarray) -> IntArray:
     """XOR as two layers of threshold units: ``AND(OR(a, b), NAND(a, b))``.
 
     No single unit computes XOR (Minsky and Papert, 1969), but a hidden layer does.
+
+    Parameters
+    ----------
+    x : numpy.ndarray
+        Pairs of 0 or 1, of shape ``(n, 2)``.
+
+    Returns
+    -------
+    numpy.ndarray of int
+        Outputs, 0 or 1, of shape ``(n,)``.
 
     Examples
     --------

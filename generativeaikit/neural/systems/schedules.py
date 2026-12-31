@@ -12,6 +12,18 @@ __all__ = ["constant", "cosine", "linear_warmup"]
 def constant(step: int, lr: float) -> float:
     """The same rate at every step.
 
+    Parameters
+    ----------
+    step : int
+        Current step, counted from 0.
+    lr : float
+        Learning rate.
+
+    Returns
+    -------
+    float
+        `lr`, at every step.
+
     Examples
     --------
     >>> from generativeaikit import neural as nn
@@ -25,6 +37,20 @@ def constant(step: int, lr: float) -> float:
 
 def linear_warmup(step: int, lr: float, warmup: int) -> float:
     """``lr * min(1, (step + 1) / warmup)``: a linear ramp, then constant.
+
+    Parameters
+    ----------
+    step : int
+        Current step, counted from 0.
+    lr : float
+        Learning rate after the warmup.
+    warmup : int
+        Number of warmup steps, at least 1.
+
+    Returns
+    -------
+    float
+        Learning rate at `step`.
 
     References
     ----------
@@ -47,6 +73,24 @@ def cosine(step: int, lr: float, total: int, warmup: int = 0, min_lr: float = 0.
     """Linear warmup over ``warmup`` steps, then a half cosine from ``lr`` to ``min_lr``.
 
     After ``total`` steps the rate stays at ``min_lr``.
+
+    Parameters
+    ----------
+    step : int
+        Current step, counted from 0.
+    lr : float
+        Peak learning rate.
+    total : int
+        Step at which the rate reaches `min_lr`.
+    warmup : int, default 0
+        Number of linear warmup steps, fewer than `total`.
+    min_lr : float, default 0.0
+        Final learning rate, between 0 and `lr`.
+
+    Returns
+    -------
+    float
+        Learning rate at `step`.
 
     References
     ----------

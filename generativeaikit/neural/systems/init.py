@@ -31,6 +31,17 @@ def _check(shape: Sequence[int], rng: np.random.Generator) -> tuple[int, ...]:
 def fans(shape: Sequence[int]) -> tuple[int, int]:
     """``(fan_in, fan_out)`` of a weight shape (see the module docstring).
 
+    Parameters
+    ----------
+    shape : tuple of int
+        ``(fan_in, fan_out)`` for a matrix, ``(out_channels, in_channels, *kernel)`` for a
+        convolution kernel.
+
+    Returns
+    -------
+    fan_in, fan_out : int
+        Number of inputs to, and outputs from, each unit.
+
     Examples
     --------
     >>> from generativeaikit import neural as nn
@@ -49,6 +60,20 @@ def fans(shape: Sequence[int]) -> tuple[int, int]:
 def init_normal(shape: Sequence[int], rng: np.random.Generator, std: float = 0.02) -> Array:
     """``N(0, std^2)`` entries; ``std = 0.02`` is the GPT-2 choice (Radford et al. 2019).
 
+    Parameters
+    ----------
+    shape : tuple of int
+        Shape of the weights.
+    rng : numpy.random.Generator
+        Source of the random numbers.
+    std : float, default 0.02
+        Standard deviation.
+
+    Returns
+    -------
+    numpy.ndarray
+        Weights of shape `shape`, in float64.
+
     Examples
     --------
     >>> import numpy as np
@@ -65,6 +90,21 @@ def xavier_uniform(shape: Sequence[int], rng: np.random.Generator, gain: float =
     """``U(-a, a)`` with ``a = gain * sqrt(6 / (fan_in + fan_out))``.
 
     Keeps the activation and gradient variances equal across a linear-tanh stack.
+
+    Parameters
+    ----------
+    shape : tuple of int
+        ``(fan_in, fan_out)`` for a matrix, ``(out_channels, in_channels, *kernel)`` for a
+        convolution kernel.
+    rng : numpy.random.Generator
+        Source of the random numbers.
+    gain : float, default 1.0
+        Factor on the scale, to compensate for the activation.
+
+    Returns
+    -------
+    numpy.ndarray
+        Weights of shape `shape`, in float64.
 
     References
     ----------
@@ -88,6 +128,21 @@ def xavier_uniform(shape: Sequence[int], rng: np.random.Generator, gain: float =
 def xavier_normal(shape: Sequence[int], rng: np.random.Generator, gain: float = 1.0) -> Array:
     """``N(0, s^2)`` with ``s = gain * sqrt(2 / (fan_in + fan_out))`` (Glorot & Bengio 2010).
 
+    Parameters
+    ----------
+    shape : tuple of int
+        ``(fan_in, fan_out)`` for a matrix, ``(out_channels, in_channels, *kernel)`` for a
+        convolution kernel.
+    rng : numpy.random.Generator
+        Source of the random numbers.
+    gain : float, default 1.0
+        Factor on the scale, to compensate for the activation.
+
+    Returns
+    -------
+    numpy.ndarray
+        Weights of shape `shape`, in float64.
+
     Examples
     --------
     >>> import numpy as np
@@ -103,6 +158,19 @@ def xavier_normal(shape: Sequence[int], rng: np.random.Generator, gain: float = 
 
 def he_normal(shape: Sequence[int], rng: np.random.Generator) -> Array:
     """``N(0, 2 / fan_in)``: keeps the variance constant through ReLU layers.
+
+    Parameters
+    ----------
+    shape : tuple of int
+        ``(fan_in, fan_out)`` for a matrix, ``(out_channels, in_channels, *kernel)`` for a
+        convolution kernel.
+    rng : numpy.random.Generator
+        Source of the random numbers.
+
+    Returns
+    -------
+    numpy.ndarray
+        Weights of shape `shape`, in float64.
 
     References
     ----------
@@ -122,6 +190,19 @@ def he_normal(shape: Sequence[int], rng: np.random.Generator) -> Array:
 
 def he_uniform(shape: Sequence[int], rng: np.random.Generator) -> Array:
     """``U(-a, a)`` with ``a = sqrt(6 / fan_in)``, the same variance as :func:`he_normal`.
+
+    Parameters
+    ----------
+    shape : tuple of int
+        ``(fan_in, fan_out)`` for a matrix, ``(out_channels, in_channels, *kernel)`` for a
+        convolution kernel.
+    rng : numpy.random.Generator
+        Source of the random numbers.
+
+    Returns
+    -------
+    numpy.ndarray
+        Weights of shape `shape`, in float64.
 
     Examples
     --------

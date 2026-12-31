@@ -18,8 +18,8 @@ is stable (PLAN.md D4): changes to it are additions that keep existing calls wor
 the historical mechanisms, written to show the idea rather than to train with, used by the
 :doc:`/history/neural_breakthroughs` and their gallery examples: threshold logic, the
 perceptron and LMS rules, forward-mode dual numbers, a constructive universal
-approximator, depth and initialization probes, batch normalization and gradient
-checkpointing. Plotting helpers live in :mod:`generativeaikit.neural.visualizers.plots`, which
+approximator, depth and initialization probes, Nesterov's momentum, AdaGrad and RMSProp,
+batch normalization, gradient checkpointing and the neural tangent kernel. Plotting helpers live in :mod:`generativeaikit.neural.visualizers.plots`, which
 ``import generativeaikit`` does not load.
 
 Results
@@ -148,6 +148,12 @@ Per-layer gradients
 .. automodule:: generativeaikit.neural.systems.history.depth
    :members:
 
+Momentum and adaptive learning rates
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. automodule:: generativeaikit.neural.systems.history.optimizers
+   :members:
+
 Batch normalization
 ~~~~~~~~~~~~~~~~~~~
 
@@ -158,6 +164,12 @@ Gradient checkpointing
 ~~~~~~~~~~~~~~~~~~~~~~
 
 .. automodule:: generativeaikit.neural.systems.history.checkpoint
+   :members:
+
+Neural tangent kernel
+~~~~~~~~~~~~~~~~~~~~~
+
+.. automodule:: generativeaikit.neural.systems.history.tangent_kernel
    :members:
 
 Plots

@@ -9,12 +9,19 @@
   (citation, how results are checked).
 - A test runs the Python blocks of the README and the hand-written documentation pages
   and checks the values they print.
+- `neural`: seven more breakthroughs in the history, each with an example and an exercise:
+  stochastic gradient descent, momentum, AdaGrad and RMSProp, gradient clipping, He
+  initialization (until now part of the ResNet entry), random labels and the neural tangent
+  kernel. `neural.systems.history` gains `Nesterov`, `AdaGrad`, `RMSProp`, `NTKNet`,
+  `empirical_ntk` and `relu_ntk`.
 
 ### Changed
 
 - The documentation homepage leads with a first model, cards by what the reader wants, and
   the history. The start-here, quickstart, glossary and contributing pages, which no menu
   listed, are now in the navigation; no address changed.
+- `neural`: the API reference describes every parameter, with its shape and default, and
+  what each function returns. In the history, each example belongs to one breakthrough.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for
   fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time
   and peak memory falls by about 40%; results are bit-identical. Up to 256 MiB of freed

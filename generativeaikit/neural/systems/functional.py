@@ -97,6 +97,22 @@ def layer_norm(
 
     ``y = (x - mean) / sqrt(var + eps) * gain + bias``, with the biased variance.
 
+    Parameters
+    ----------
+    x : Tensor
+        Input, of shape ``(..., dim)``.
+    gain : Tensor, optional
+        Learned scale, of shape ``(dim,)``. The default applies none.
+    bias : Tensor, optional
+        Learned shift, of shape ``(dim,)``. The default applies none.
+    eps : float, default 1e-5
+        Added to the variance, to avoid a division by zero.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
+
     References
     ----------
     J. L. Ba, J. R. Kiros and G. E. Hinton, "Layer normalization", arXiv:1607.06450, 2016.
@@ -106,7 +122,7 @@ def layer_norm(
     >>> import numpy as np
     >>> from generativeaikit import neural as nn
     >>> y = nn.layer_norm(nn.Tensor([[1.0, 2.0, 3.0]]))
-    >>> bool(abs(y.data.mean()) < 1e-12)
+    >>> bool(np.isclose(y.data.mean(), 0, atol=1e-12))
     True
     """
     D = x.shape[-1]
@@ -169,6 +185,20 @@ def rms_norm(x: Tensor, gain: Tensor | None = None, eps: float = 1e-6) -> Tensor
     """Divide the last axis by its root mean square, then scale: no centring, no bias.
 
     ``y = x / sqrt(mean(x^2) + eps) * gain``.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of shape ``(..., dim)``.
+    gain : Tensor, optional
+        Learned scale, of shape ``(dim,)``. The default applies none.
+    eps : float, default 1e-6
+        Added to the mean square, to avoid a division by zero.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
 
     References
     ----------
@@ -326,6 +356,18 @@ def upsample(x: Tensor, scale: int) -> Tensor:
     Each value is repeated ``scale`` times along every spatial axis; the gradient sums
     each ``scale``-sized block back into one entry.
 
+    Parameters
+    ----------
+    x : Tensor
+        Input, of shape ``(batch, channels, *spatial)``.
+    scale : int
+        Number of times each entry is repeated along every spatial axis.
+
+    Returns
+    -------
+    Tensor
+        Output, with every spatial axis `scale` times longer.
+
     Raises
     ------
     ValueError
@@ -359,6 +401,18 @@ def upsample(x: Tensor, scale: int) -> Tensor:
 
 def avg_pool(x: Tensor, size: int = 2) -> Tensor:
     """Mean over non-overlapping ``size``-sided blocks of the spatial axes of ``(B, C, *spatial)``.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of shape ``(batch, channels, *spatial)``.
+    size : int, default 2
+        Side of the window, which is also the stride.
+
+    Returns
+    -------
+    Tensor
+        Window means, with every spatial axis `size` times shorter.
 
     Raises
     ------

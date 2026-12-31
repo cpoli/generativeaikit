@@ -101,7 +101,13 @@ class Dual:
         return Dual(m @ self.value, m @ self.tangent)
 
     def sum(self) -> Dual:
-        """The sum of all entries."""
+        """The sum of all entries.
+
+        Returns
+        -------
+        Dual
+            Sums of the value and of the tangent.
+        """
         return Dual(self.value.sum(), self.tangent.sum())
 
 
@@ -110,29 +116,87 @@ def _unary(x: Dual, value: Array, derivative: Array) -> Dual:
 
 
 def dual_exp(x: Dual) -> Dual:
-    """``exp`` on a dual number."""
+    """``exp`` on a dual number.
+
+    Parameters
+    ----------
+    x : Dual
+        Argument.
+
+    Returns
+    -------
+    Dual
+        Value and tangent of the result.
+    """
     e = np.exp(x.value)
     return _unary(x, e, e)
 
 
 def dual_log(x: Dual) -> Dual:
-    """``log`` on a dual number."""
+    """``log`` on a dual number.
+
+    Parameters
+    ----------
+    x : Dual
+        Argument, with a positive value.
+
+    Returns
+    -------
+    Dual
+        Value and tangent of the result.
+    """
     return _unary(x, np.log(x.value), 1.0 / x.value)
 
 
 def dual_sin(x: Dual) -> Dual:
-    """``sin`` on a dual number."""
+    """``sin`` on a dual number.
+
+    Parameters
+    ----------
+    x : Dual
+        Argument.
+
+    Returns
+    -------
+    Dual
+        Value and tangent of the result.
+    """
     return _unary(x, np.sin(x.value), np.cos(x.value))
 
 
 def dual_tanh(x: Dual) -> Dual:
-    """``tanh`` on a dual number."""
+    """``tanh`` on a dual number.
+
+    Parameters
+    ----------
+    x : Dual
+        Argument.
+
+    Returns
+    -------
+    Dual
+        Value and tangent of the result.
+    """
     t = np.tanh(x.value)
     return _unary(x, t, 1.0 - t * t)
 
 
 def jvp(f: Callable[[Dual], Dual], x: npt.ArrayLike, v: npt.ArrayLike) -> tuple[Array, Array]:
     """One forward pass: ``f(x)`` and the directional derivative ``J(x) v``.
+
+    Parameters
+    ----------
+    f : callable
+        Function of a :class:`Dual` that returns a :class:`Dual`.
+    x : array_like
+        Point at which to differentiate.
+    v : array_like
+        Direction, of the same shape as `x`.
+
+    Returns
+    -------
+    value, derivative : numpy.ndarray
+        ``f(x)`` and its derivative along `v`.
 
     Examples
     --------
@@ -153,6 +217,18 @@ def forward_gradient(f: Callable[[Dual], Dual], x: np.ndarray) -> ForwardGradien
 
     The cost grows with the number of inputs, which is why reverse mode (Linnainmaa
     1970), one sweep for the whole gradient, wins for training a network.
+
+    Parameters
+    ----------
+    f : callable
+        Scalar function of a :class:`Dual`.
+    x : numpy.ndarray
+        Point at which to differentiate.
+
+    Returns
+    -------
+    ForwardGradient
+        The value, the gradient and the number of passes: one per entry of `x`.
 
     Examples
     --------

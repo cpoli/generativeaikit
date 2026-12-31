@@ -15,23 +15,24 @@ Neural networks: breakthroughs
 
 Every model in generativeaikit is a neural network trained by gradient descent on
 :mod:`generativeaikit.neural`, a few thousand lines of NumPy. This page follows the ideas that
-engine is made of. It starts with the logical neuron of 1943 and the learning rules of
-the perceptron era. Next come the limits Minsky and Papert proved for one layer, and
+engine is made of. It starts with the logical neuron of 1943, stochastic approximation,
+the learning rules of the perceptron era and momentum. Next come the limits Minsky and Papert proved for one layer, and
 the two halves of automatic differentiation, forward and reverse mode. Backpropagation
 then made hidden layers trainable, and universal approximation and convolution showed
 what those layers could represent.
 
 The second half is about depth. Hochreiter showed in 1991 why gradients vanish through
 many layers. The fixes arrived two decades later, and each is now a line in a modern
-training script: variance-preserving initialization, rectifiers, dropout, Adam, batch
-and layer normalization, residual connections, gradient checkpointing and decoupled
-weight decay.
+training script: variance-preserving initialization, rectifiers, adaptive learning rates,
+gradient clipping, dropout, batch and layer normalization, residual connections, gradient
+checkpointing and decoupled weight decay. The last two entries ask why the result works:
+networks can memorize random labels, and very wide ones behave like kernels.
 
 Each entry gives the problem, the method and its key equation, and links the code and
 a gallery example that reproduce it on a toy problem. The examples run in seconds:
 networks of at most a few tens of thousands of parameters trained on 2D points, 8x8
 digits or random inputs, never the original benchmarks. Mechanisms the engine does not
-ship (the perceptron rule, dual numbers, batch norm, checkpointing) live in
+ship (the perceptron rule, dual numbers, AdaGrad, batch norm, checkpointing) live in
 :mod:`generativeaikit.neural.systems.history`.
 
 .. contents:: Timeline
@@ -63,6 +64,34 @@ inputs, which a negative weight replaces here.
 nervous activity", *Bulletin of Mathematical Biophysics* 5, 115--133, 1943.
 
 .. minigallery:: ../../examples/neural/foundations/plot_01_threshold_logic.py
+
+1951 -- Robbins and Monro's stochastic approximation (SGD)
+----------------------------------------------------------
+
+Herbert Robbins and Sutton Monro looked for the root of a function :math:`M(\theta)`
+that can only be measured with noise. Instead of averaging many measurements at each
+point, they moved after every one, with shrinking steps:
+
+.. math::
+
+    \theta_{t+1} = \theta_t - a_t\, g_t, \qquad \mathbb{E}[g_t] = M(\theta_t), \qquad
+    \sum_t a_t = \infty, \quad \sum_t a_t^2 < \infty.
+
+The first condition lets the iterate travel any distance, and the second lets the noise
+average out. When :math:`M` is the gradient of a loss and :math:`g_t` the gradient on a
+few samples, this is stochastic gradient descent. A small batch gives a noisy gradient
+that is right on average, so a network can take many steps in the time one full-batch
+gradient would need.
+
+*Implementation:* the recursion on a linear :math:`M` with three step-size schedules,
+then :class:`~generativeaikit.neural.SGD` on softmax regression with full batches and
+batches of 20. The original treated a general increasing function of one variable, not a
+loss.
+
+*References:* H. Robbins and S. Monro, "A stochastic approximation method", *Annals of
+Mathematical Statistics* 22 (3), 400--407, 1951.
+
+.. minigallery:: ../../examples/neural/foundations/plot_20_stochastic_gradient_descent.py
 
 1958 -- Rosenblatt's perceptron and its convergence theorem
 -----------------------------------------------------------
@@ -139,6 +168,39 @@ the derivative code; here operator overloading propagates the duals.
 *Communications of the ACM* 7 (8), 463--464, 1964.
 
 .. minigallery:: ../../examples/neural/foundations/plot_04_forward_mode.py
+
+1964 -- Momentum (Polyak 1964, Nesterov 1983)
+---------------------------------------------
+
+On a loss whose curvatures run from :math:`\ell` to :math:`L`, gradient descent needs a
+number of steps proportional to the condition number :math:`\kappa = L/\ell`. Boris
+Polyak gave the iterate inertia, like a heavy ball rolling down the loss. In 1983 Yurii
+Nesterov took the gradient where the velocity is about to lead:
+
+.. math::
+
+    v \leftarrow \mu v + \nabla f(\theta) \quad\text{or}\quad
+    v \leftarrow \mu v + \nabla f(\theta - \eta\mu v), \qquad
+    \theta \leftarrow \theta - \eta v.
+
+On a quadratic, both need a number of steps proportional to :math:`\sqrt{\kappa}`. The
+heavy ball's constants for quadratics can fail on other convex functions, where it may
+cycle forever. Nesterov's method keeps its guarantee on all smooth convex functions.
+
+*Implementation:* :class:`~generativeaikit.neural.SGD` with ``momentum`` is the heavy
+ball, and :class:`~generativeaikit.neural.systems.history.Nesterov` the second form, on
+quadratics with :math:`\kappa` up to :math:`10^4` and on the counterexample of Lessard,
+Recht and Packard. Nesterov's 1983 method varies the momentum from step to step; here it
+is constant, the usual choice for strongly convex functions.
+
+*References:* B. T. Polyak, "Some methods of speeding up the convergence of iteration
+methods", *USSR Computational Mathematics and Mathematical Physics* 4 (5), 1--17, 1964;
+Yu. E. Nesterov, "A method of solving a convex programming problem with convergence rate
+:math:`O(1/k^2)`", *Doklady Akademii Nauk SSSR* 269 (3), 543--547, 1983 (in Russian);
+L. Lessard, B. Recht and A. Packard, "Analysis and design of optimization algorithms via
+integral quadratic constraints", *SIAM Journal on Optimization* 26 (1), 57--95, 2016.
+
+.. minigallery:: ../../examples/neural/foundations/plot_21_momentum.py
 
 1969 -- Minsky and Papert: a single-layer perceptron cannot learn XOR
 ---------------------------------------------------------------------
@@ -341,6 +403,64 @@ rectifier neural networks", *AISTATS*, PMLR 15, 315--323, 2011.
 
 .. minigallery:: ../../examples/neural/deep/plot_12_relu.py
 
+2011 -- AdaGrad and RMSProp (Duchi et al. 2011, Tieleman and Hinton 2012)
+-------------------------------------------------------------------------
+
+A parameter tied to a rare feature seldom receives a gradient, yet it shares its
+learning rate with all the others. John Duchi, Elad Hazan and Yoram Singer divided each
+parameter's step by the root of the sum of its squared gradients. Tijmen Tieleman and
+Geoffrey Hinton replaced the sum by a running average:
+
+.. math::
+
+    s_t = s_{t-1} + g_t^2 \quad\text{or}\quad s_t = \rho\, s_{t-1} + (1 - \rho)\, g_t^2,
+    \qquad \theta \leftarrow \theta - \eta\, \frac{g_t}{\sqrt{s_t} + \epsilon}.
+
+In both, the step does not depend on the scale of the gradient. AdaGrad's sum only
+grows, so its steps fade, which suits convex problems but can stall a long training run.
+RMSProp forgets old gradients and keeps moving. Adam is RMSProp with momentum and a
+correction for the first steps.
+
+*Implementation:* :class:`~generativeaikit.neural.systems.history.AdaGrad` on a linear
+regression whose features are present with probability 1 down to 0.01, against
+:class:`~generativeaikit.neural.SGD`, and the step sizes of AdaGrad and
+:class:`~generativeaikit.neural.systems.history.RMSProp` under a constant gradient. Only
+AdaGrad's diagonal form is implemented; the paper also analyses a full matrix.
+
+*References:* J. Duchi, E. Hazan and Y. Singer, "Adaptive subgradient methods for online
+learning and stochastic optimization", *Journal of Machine Learning Research* 12,
+2121--2159, 2011; T. Tieleman and G. Hinton, "Lecture 6.5-rmsprop: Divide the gradient by
+a running average of its recent magnitude", *COURSERA: Neural Networks for Machine
+Learning*, 2012.
+
+.. minigallery:: ../../examples/neural/deep/plot_23_adagrad_rmsprop.py
+
+2013 -- Gradient clipping (Pascanu, Mikolov and Bengio)
+-------------------------------------------------------
+
+Gradients through many layers or time steps can explode as well as vanish. Razvan
+Pascanu, Tomas Mikolov and Yoshua Bengio showed what this looks like in a recurrent
+network: the loss has cliffs, narrow walls where the gradient is far larger than around
+them. One step taken on the wall throws the weights far away. They limited the length of
+the gradient and kept its direction:
+
+.. math::
+
+    g \leftarrow g\, \min\Big(1, \frac{c}{\lVert g \rVert}\Big).
+
+Below the threshold :math:`c` nothing changes, and no step is ever longer than
+:math:`\eta c`. The same line is still in the training scripts of large language models.
+
+*Implementation:* :func:`~generativeaikit.neural.clip_grad_norm` on the paper's own
+illustration, one recurrent unit run for 50 steps, where plain gradient descent leaves
+through the cliff and clipped descent follows it to the minimum. The paper also adds a
+regularizer against vanishing gradients, which is not implemented.
+
+*References:* R. Pascanu, T. Mikolov and Y. Bengio, "On the difficulty of training
+recurrent neural networks", *ICML*, PMLR 28, 1310--1318, 2013.
+
+.. minigallery:: ../../examples/neural/deep/plot_24_gradient_clipping.py
+
 2014 -- Dropout (Srivastava et al.)
 -----------------------------------
 
@@ -423,13 +543,39 @@ training by reducing internal covariate shift", *ICML*, PMLR 37, 448--456, 2015.
 
 .. minigallery:: ../../examples/neural/deep/plot_15_batch_norm.py
 
-2015 -- He initialization and residual networks
------------------------------------------------
+2015 -- He initialization (He et al.)
+-------------------------------------
 
-Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun first corrected Glorot's variance
-for rectifiers, which zero half their inputs: :math:`\operatorname{Var}(W) = 2 /
-n_\text{in}`. Even so, plain networks with more layers trained worse. Their residual
-networks then made each block learn a correction to the identity:
+Glorot and Bengio's variance assumes units that are roughly linear around zero. A
+rectifier sets half of its inputs to zero, and with them half of the signal's mean
+square, so a deep ReLU network with their weights shrinks the signal by
+:math:`1/\sqrt{2}` per layer. Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun
+doubled the variance to make up for it:
+
+.. math::
+
+    \operatorname{Var}(W) = \frac{2}{n_\text{in}}.
+
+The signal then keeps its size at any depth. The factor looks minor, but it compounds:
+over 30 layers the wrong one costs four orders of magnitude, and training never starts.
+
+*Implementation:* :func:`~generativeaikit.neural.he_normal` against
+:func:`~generativeaikit.neural.xavier_normal`, with
+:func:`~generativeaikit.neural.systems.history.activation_scales` on 30 ReLU layers, then
+a 20-layer network on 8x8 digits that trains only with the first. The paper trained a
+30-layer convolutional network on ImageNet and also introduced the parametric rectifier.
+
+*References:* K. He, X. Zhang, S. Ren and J. Sun, "Delving deep into rectifiers:
+surpassing human-level performance on ImageNet classification", *ICCV*, 1026--1034, 2015.
+
+.. minigallery:: ../../examples/neural/deep/plot_22_he_initialization.py
+
+2015 -- Residual networks (He et al.)
+-------------------------------------
+
+Even with a good initialization, plain networks with more layers trained worse than
+shallower ones. In the same year, the four authors made each block learn a correction to
+the identity:
 
 .. math::
 
@@ -439,19 +585,15 @@ networks then made each block learn a correction to the identity:
 The identity path carries the gradient through every block unchanged. A 152-layer
 residual network won ImageNet 2015.
 
-*Implementation:* :func:`~generativeaikit.neural.he_normal` in the ReLU stacks of the
-vanishing-gradient example, and the same depth sweep of
+*Implementation:* a depth sweep of
 :func:`~generativeaikit.neural.systems.history.layer_gradient_norms` with and without skip
-connections, plus a 16-layer sigmoid network on two spirals that trains only with skips.
+connections, and a 16-layer sigmoid network on two spirals that trains only with skips.
 The paper's blocks were convolutional, with batch norm and projection shortcuts.
 
-*References:* K. He, X. Zhang, S. Ren and J. Sun, "Delving deep into rectifiers:
-surpassing human-level performance on ImageNet classification", *ICCV*, 2015; K. He, X.
-Zhang, S. Ren and J. Sun, "Deep residual learning for image recognition",
-arXiv:1512.03385, 2015; *CVPR*, 2016.
+*References:* K. He, X. Zhang, S. Ren and J. Sun, "Deep residual learning for image
+recognition", arXiv:1512.03385, 2015; *CVPR*, 2016.
 
 .. minigallery:: ../../examples/neural/deep/plot_16_resnet.py
-   ../../examples/neural/deep/plot_10_vanishing_gradients.py
 
 2016 -- Layer normalization (Ba, Kiros and Hinton)
 --------------------------------------------------
@@ -531,3 +673,59 @@ multiplier and tested on CIFAR-10 and ImageNet32.
 arXiv:1711.05101, 2017; *ICLR*, 2019.
 
 .. minigallery:: ../../examples/neural/deep/plot_19_adamw.py
+
+2017 -- Networks that memorize random labels (Zhang et al.)
+-----------------------------------------------------------
+
+Classical bounds explain generalization by the limited capacity of a model. Chiyuan
+Zhang and colleagues tested that explanation by replacing the training labels with
+random ones. The same network, with the same optimizer, still reached zero training
+error, where by construction there is nothing to generalize:
+
+.. math::
+
+    \text{training error} = 0, \qquad \text{test error} = 1 - \frac{1}{\text{classes}}.
+
+So the network has the capacity to memorize its training set, and capacity alone cannot
+explain why it does well on true labels. The question of what does explain it opened a
+line of research on implicit regularization and overparametrized models.
+
+*Implementation:* an :class:`~generativeaikit.neural.MLP` with 64 parameters per sample
+on 300 noisy 8x8 digits, with a fraction of random labels from 0 to 1. The paper trained
+convolutional networks on CIFAR-10 and ImageNet.
+
+*References:* C. Zhang, S. Bengio, M. Hardt, B. Recht and O. Vinyals, "Understanding deep
+learning requires rethinking generalization", arXiv:1611.03530, 2016; *ICLR*, 2017; the
+same authors, "Understanding deep learning (still) requires rethinking generalization",
+*Communications of the ACM* 64 (3), 107--115, 2021.
+
+.. minigallery:: ../../examples/neural/deep/plot_25_random_labels.py
+
+2018 -- The neural tangent kernel (Jacot, Gabriel and Hongler)
+--------------------------------------------------------------
+
+Gradient descent on the squared error moves the outputs :math:`f` of a network on its
+training set through the kernel formed by the gradients of those outputs:
+
+.. math::
+
+    K(x, x') = \nabla_\theta f(x) \cdot \nabla_\theta f(x'), \qquad
+    f_{t+1} - y \approx (1 - \eta K)\,(f_t - y).
+
+Arthur Jacot, Franck Gabriel and Clément Hongler showed that as the width grows,
+:math:`K` no longer depends on the random initial weights and stays constant during
+training. A very wide network trained this way is therefore kernel regression, with a
+training curve known in advance. The same limit shows what it leaves out: with a fixed
+kernel the network learns no features.
+
+*Implementation:* :func:`~generativeaikit.neural.systems.history.empirical_ntk` of a
+two-layer :class:`~generativeaikit.neural.systems.history.NTKNet` against its
+infinite-width limit :func:`~generativeaikit.neural.systems.history.relu_ntk`, for widths
+from 64 to 4096. The paper treats any depth and studies gradient flow, not finite steps.
+
+*References:* A. Jacot, F. Gabriel and C. Hongler, "Neural tangent kernel: convergence and
+generalization in neural networks", *NeurIPS* 31, 2018, arXiv:1806.07572; Y. Cho and
+L. K. Saul, "Kernel methods for deep learning", *NeurIPS* 22, 2009, for the closed form of
+the ReLU kernel.
+
+.. minigallery:: ../../examples/neural/deep/plot_26_neural_tangent_kernel.py

@@ -90,7 +90,18 @@ class Linear(Module):
         self.bias = _param(np.zeros(out_features)) if bias else None
 
     def forward(self, x: Tensor) -> Tensor:
-        """Apply the layer to ``x`` of shape ``(..., in_features)``."""
+        """Apply the layer to ``x`` of shape ``(..., in_features)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input, of shape ``(..., in_features)``.
+
+        Returns
+        -------
+        Tensor
+            Output, of shape ``(..., out_features)``.
+        """
         return F.linear(x, self.weight, self.bias)
 
 
@@ -98,6 +109,17 @@ class Embedding(Module):
     """A lookup table: integer ids ``(...)`` to vectors ``(..., dim)``.
 
     The weight starts as ``N(0, std^2)``; its gradient scatter-adds into the rows used.
+
+    Parameters
+    ----------
+    num_embeddings : int
+        Number of rows, for example the vocabulary size.
+    dim : int
+        Length of each vector.
+    rng : numpy.random.Generator or int, optional
+        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.
+    std : float, default 0.02
+        Standard deviation of the initial weights.
 
     Examples
     --------
@@ -118,6 +140,16 @@ class Embedding(Module):
     def forward(self, ids: Array) -> Tensor:
         """Look up integer ``ids`` in ``[0, num_embeddings)``.
 
+        Parameters
+        ----------
+        ids : array_like of int
+            Row indices, of any shape ``(...)``.
+
+        Returns
+        -------
+        Tensor
+            The selected rows, of shape ``(..., dim)``.
+
         Raises
         ------
         TypeError
@@ -134,12 +166,19 @@ class Embedding(Module):
 class LayerNorm(Module):
     """Layer normalization over the last axis with a learned gain and bias (Ba et al. 2016).
 
+    Parameters
+    ----------
+    dim : int
+        Length of the last axis, which is normalized.
+    eps : float, default 1e-5
+        Added under the square root, to avoid a division by zero.
+
     Examples
     --------
     >>> import numpy as np
     >>> from generativeaikit import neural as nn
     >>> y = nn.LayerNorm(3)(nn.Tensor([[1.0, 2.0, 6.0]]))
-    >>> bool(abs(y.data.std() - 1) < 1e-4)
+    >>> bool(np.isclose(y.data.std(), 1, rtol=1e-6, atol=1e-4))
     True
     """
 
@@ -152,12 +191,30 @@ class LayerNorm(Module):
         self.bias = _param(np.zeros(dim))
 
     def forward(self, x: Tensor) -> Tensor:
-        """Normalize ``x`` of shape ``(..., dim)``."""
+        """Normalize ``x`` of shape ``(..., dim)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input, of shape ``(..., dim)``.
+
+        Returns
+        -------
+        Tensor
+            Same shape as `x`.
+        """
         return F.layer_norm(x, self.gain, self.bias, self.eps)
 
 
 class RMSNorm(Module):
     """Root-mean-square normalization with a learned gain (Zhang & Sennrich 2019).
+
+    Parameters
+    ----------
+    dim : int
+        Length of the last axis, which is normalized.
+    eps : float, default 1e-6
+        Added under the square root, to avoid a division by zero.
 
     Examples
     --------
@@ -174,7 +231,18 @@ class RMSNorm(Module):
         self.gain = _param(np.ones(dim))
 
     def forward(self, x: Tensor) -> Tensor:
-        """Normalize ``x`` of shape ``(..., dim)``."""
+        """Normalize ``x`` of shape ``(..., dim)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input, of shape ``(..., dim)``.
+
+        Returns
+        -------
+        Tensor
+            Same shape as `x`.
+        """
         return F.rms_norm(x, self.gain, self.eps)
 
 
@@ -184,6 +252,15 @@ class BatchNorm(Module):
     Training mode normalizes with the batch mean and biased variance and moves the
     running averages by ``running = (1 - momentum) running + momentum batch``; evaluation
     mode uses the running averages.
+
+    Parameters
+    ----------
+    channels : int
+        Number of channels, the length of axis 1.
+    momentum : float, default 0.1
+        Weight of the current batch in the running mean and variance.
+    eps : float, default 1e-5
+        Added to the variance, to avoid a division by zero.
 
     Attributes
     ----------
@@ -204,7 +281,7 @@ class BatchNorm(Module):
     >>> from generativeaikit import neural as nn
     >>> bn = nn.BatchNorm(2)
     >>> y = bn(nn.Tensor(np.random.default_rng(0).normal(3, 2, size=(64, 2, 4, 4))))
-    >>> bool(np.allclose(y.data.mean(axis=(0, 2, 3)), 0))
+    >>> bool(np.allclose(y.data.mean(axis=(0, 2, 3)), 0, atol=1e-12))
     True
     """
 
@@ -219,7 +296,18 @@ class BatchNorm(Module):
         self.eps = eps
 
     def forward(self, x: Tensor) -> Tensor:
-        """Normalize ``x`` of shape ``(B, C, ...)``."""
+        """Normalize ``x`` of shape ``(B, C, ...)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input, of shape ``(batch, channels, ...)``.
+
+        Returns
+        -------
+        Tensor
+            Same shape as `x`.
+        """
         axes = (0, *range(2, x.ndim))
         shape = (1, -1) + (1,) * (x.ndim - 2)
         if self.training:
@@ -293,6 +381,21 @@ class Conv2d(Module):
     Input ``(B, C_in, H, W)``, weight ``(C_out, C_in, k, k)``, output
     ``(B, C_out, (H + 2p - k) // s + 1, (W + 2p - k) // s + 1)``.
 
+    Parameters
+    ----------
+    in_channels, out_channels : int
+        Number of channels of the input and of the output.
+    kernel_size : int
+        Side of the square kernel.
+    stride : int, default 1
+        Step of the kernel over the input.
+    padding : int, default 0
+        Zeros added on each side of the input.
+    bias : bool, default True
+        Add a learned bias per output channel.
+    rng : numpy.random.Generator or int, optional
+        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.
+
     References
     ----------
     K. Chellapilla, S. Puri and P. Simard, "High performance convolutional neural networks
@@ -329,7 +432,19 @@ class Conv2d(Module):
         self.bias = _param(np.zeros(out_channels)) if bias else None
 
     def forward(self, x: Tensor) -> Tensor:
-        """Convolve ``x`` of shape ``(B, C_in, H, W)``."""
+        """Convolve ``x`` of shape ``(B, C_in, H, W)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input, of shape ``(batch, in_channels, height, width)``.
+
+        Returns
+        -------
+        Tensor
+            Output, of shape ``(batch, out_channels, H, W)``, where
+            ``H = (height + 2 * padding - kernel_size) // stride + 1`` and likewise for ``W``.
+        """
         s, p = self.stride, self.padding
         return _conv2d(x, self.weight, self.bias, (s, s), (p, p))
 
@@ -342,6 +457,21 @@ class ConvTranspose2d(Module):
     copy of the kernel to the output; a kernel size that the stride does not divide
     overlaps unevenly and leaves checkerboard artefacts (Odena, Dumoulin & Olah 2016),
     which :class:`Upsample` followed by :class:`Conv2d` avoids.
+
+    Parameters
+    ----------
+    in_channels, out_channels : int
+        Number of channels of the input and of the output.
+    kernel_size : int
+        Side of the square kernel.
+    stride : int, default 1
+        Spacing of the input entries in the output.
+    padding : int, default 0
+        Entries cropped from each side of the output.
+    bias : bool, default True
+        Add a learned bias per output channel.
+    rng : numpy.random.Generator or int, optional
+        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.
 
     References
     ----------
@@ -380,7 +510,19 @@ class ConvTranspose2d(Module):
         self.bias = _param(np.zeros(out_channels)) if bias else None
 
     def forward(self, x: Tensor) -> Tensor:
-        """Upsample ``x`` of shape ``(B, C_in, H, W)``."""
+        """Upsample ``x`` of shape ``(B, C_in, H, W)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input, of shape ``(batch, in_channels, height, width)``.
+
+        Returns
+        -------
+        Tensor
+            Output, of shape ``(batch, out_channels, H, W)``, where
+            ``H = (height - 1) * stride - 2 * padding + kernel_size`` and likewise for ``W``.
+        """
         C, O, k, _ = self.weight.shape
         if x.ndim != 4 or x.shape[1] != C:
             raise ValueError(f"expected input (B, {C}, H, W), not {x.shape}")
@@ -400,6 +542,21 @@ class ConvTranspose2d(Module):
 
 class Conv1d(Module):
     """1-D cross-correlation over ``(B, C_in, L)``: a :class:`Conv2d` with height 1.
+
+    Parameters
+    ----------
+    in_channels, out_channels : int
+        Number of channels of the input and of the output.
+    kernel_size : int
+        Length of the kernel.
+    stride : int, default 1
+        Step of the kernel over the input.
+    padding : int, default 0
+        Zeros added on each side of the input.
+    bias : bool, default True
+        Add a learned bias per output channel.
+    rng : numpy.random.Generator or int, optional
+        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.
 
     Examples
     --------
@@ -431,7 +588,19 @@ class Conv1d(Module):
         self.bias = _param(np.zeros(out_channels)) if bias else None
 
     def forward(self, x: Tensor) -> Tensor:
-        """Convolve ``x`` of shape ``(B, C_in, L)``."""
+        """Convolve ``x`` of shape ``(B, C_in, L)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input, of shape ``(batch, in_channels, length)``.
+
+        Returns
+        -------
+        Tensor
+            Output, of shape ``(batch, out_channels, L)``, where
+            ``L = (length + 2 * padding - kernel_size) // stride + 1``.
+        """
         if x.ndim != 3:
             raise ValueError(f"expected input (B, C, L), not {x.shape}")
         O, C, k = self.weight.shape
@@ -447,6 +616,11 @@ class Upsample(Module):
     Followed by a :class:`Conv2d`, it replaces a transposed convolution without its
     checkerboard artefacts (Odena, Dumoulin & Olah, *Distill*, 2016).
 
+    Parameters
+    ----------
+    scale : int
+        Number of times each entry is repeated along every spatial axis.
+
     Examples
     --------
     >>> import numpy as np
@@ -461,12 +635,30 @@ class Upsample(Module):
         self.scale = scale
 
     def forward(self, x: Tensor) -> Tensor:
-        """Upsample ``x`` of shape ``(B, C, *spatial)``."""
+        """Upsample ``x`` of shape ``(B, C, *spatial)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input, of shape ``(batch, channels, *spatial)``.
+
+        Returns
+        -------
+        Tensor
+            Output, with every spatial axis `scale` times longer.
+        """
         return F.upsample(x, self.scale)
 
 
 class Dropout(Module):
     """Inverted dropout in training mode, the identity in evaluation mode.
+
+    Parameters
+    ----------
+    p : float
+        Probability of zeroing an entry, in ``[0, 1)``.
+    rng : numpy.random.Generator or int, optional
+        Generator, or seed, for the masks. Defaults to ``DEFAULT_SEED``.
 
     Examples
     --------
@@ -486,7 +678,18 @@ class Dropout(Module):
         self.rng = as_rng(rng)
 
     def forward(self, x: Tensor) -> Tensor:
-        """Drop entries of ``x`` (training mode only)."""
+        """Drop entries of ``x`` (training mode only).
+
+        Parameters
+        ----------
+        x : Tensor
+            Input, of any shape.
+
+        Returns
+        -------
+        Tensor
+            Same shape as `x`; in evaluation mode, `x` itself.
+        """
         return ops.dropout(x, self.p, self.rng) if self.training else x
 
 
@@ -495,6 +698,15 @@ class LSTMCell(Module):
 
     ``c' = f * c + i * g`` and ``h' = o * tanh(c')``, with ``i, f, o`` sigmoids and ``g`` a
     tanh of ``x W_x + h W_h + b``. The forget-gate bias starts at 1 (Jozefowicz et al. 2015).
+
+    Parameters
+    ----------
+    input_size : int
+        Length of the input vector at each step.
+    hidden_size : int
+        Length of the hidden state.
+    rng : numpy.random.Generator or int, optional
+        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.
 
     References
     ----------
@@ -527,7 +739,20 @@ class LSTMCell(Module):
     def forward(
         self, x: Tensor, state: tuple[Tensor, Tensor] | None = None
     ) -> tuple[Tensor, Tensor]:
-        """Advance ``(h, c)`` (zeros by default) by one input ``x`` of shape ``(B, in)``."""
+        """Advance ``(h, c)`` (zeros by default) by one input ``x`` of shape ``(B, in)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input at this step, of shape ``(batch, input_size)``.
+        state : tuple of Tensor, optional
+            Hidden and cell states ``(h, c)`` of the previous step. The default is zeros.
+
+        Returns
+        -------
+        h, c : Tensor
+            The new states, each of shape ``(batch, hidden_size)``.
+        """
         H = self.hidden_size
         if state is None:
             zeros = Tensor(np.zeros((x.shape[0], H)))
@@ -547,6 +772,15 @@ class GRUCell(Module):
 
     ``r, z = sigmoid(.)``, ``n = tanh(x W_n + b_n + r * (h U_n + c_n))`` and
     ``h' = (1 - z) * n + z * h``.
+
+    Parameters
+    ----------
+    input_size : int
+        Length of the input vector at each step.
+    hidden_size : int
+        Length of the hidden state.
+    rng : numpy.random.Generator or int, optional
+        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.
 
     References
     ----------
@@ -574,7 +808,20 @@ class GRUCell(Module):
         self.bias_h = _param(np.zeros(3 * H))
 
     def forward(self, x: Tensor, h: Tensor | None = None) -> Tensor:
-        """Advance ``h`` (zeros by default) by one input ``x`` of shape ``(B, in)``."""
+        """Advance ``h`` (zeros by default) by one input ``x`` of shape ``(B, in)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input at this step, of shape ``(batch, input_size)``.
+        h : Tensor, optional
+            Hidden state of the previous step. The default is zeros.
+
+        Returns
+        -------
+        Tensor
+            The new hidden state, of shape ``(batch, hidden_size)``.
+        """
         H = self.hidden_size
         if h is None:
             h = Tensor(np.zeros((x.shape[0], H)))
@@ -593,9 +840,12 @@ class MLP(Module):
     ----------
     sizes : sequence of int
         Widths from input to output, at least two.
-    activation : {"gelu", "relu", "sigmoid", "silu", "tanh"}
-    rng : numpy.random.Generator or int
-    bias : bool
+    activation : {"gelu", "relu", "sigmoid", "silu", "tanh"}, default "gelu"
+        Function applied after every layer but the last.
+    rng : numpy.random.Generator or int, optional
+        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.
+    bias : bool, default True
+        Add a learned bias in every layer.
 
     Examples
     --------
@@ -625,7 +875,18 @@ class MLP(Module):
         ]
 
     def forward(self, x: Tensor) -> Tensor:
-        """Apply the stack to ``x`` of shape ``(..., sizes[0])``."""
+        """Apply the stack to ``x`` of shape ``(..., sizes[0])``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input, of shape ``(..., sizes[0])``.
+
+        Returns
+        -------
+        Tensor
+            Output, of shape ``(..., sizes[-1])``.
+        """
         act = ACTIVATIONS[self.activation]
         for i, layer in enumerate(self.layers):
             x = layer(x)

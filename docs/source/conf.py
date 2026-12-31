@@ -58,10 +58,12 @@ napoleon_attr_annotations = False
 napoleon_type_aliases = {
     "array_like": ":term:`numpy:array_like`",
     "callable": "collections.abc.Callable",
+    "dtype": "numpy.dtype",
     "iterable": "collections.abc.Iterable",
     "mapping": "collections.abc.Mapping",
     "ndarray": "numpy.ndarray",
     "sequence": "collections.abc.Sequence",
+    "Tensor": "generativeaikit.neural.core.tensor.Tensor",
 }
 
 autodoc_default_options = {

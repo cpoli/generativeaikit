@@ -32,6 +32,20 @@ def sample_logits(logits: Array, temperature: float, rng: np.random.Generator) -
 
     Uses one uniform draw and the inverse CDF, so a fixed ``rng`` gives a fixed sample.
 
+    Parameters
+    ----------
+    logits : numpy.ndarray
+        Unnormalized log-probabilities, of shape ``(vocab,)``.
+    temperature : float
+        Divides the logits; 0 takes the most likely token.
+    rng : numpy.random.Generator
+        Source of the random draw.
+
+    Returns
+    -------
+    int
+        The sampled token.
+
     Examples
     --------
     >>> import numpy as np
@@ -122,23 +136,60 @@ class TinyGPT(Module):
 
     @classmethod
     def from_config(cls, config: GPTConfig, seed: int = DEFAULT_SEED) -> TinyGPT:
-        """Build a model of the given shape, such as :data:`TINY_25K`."""
+        """Build a model of the given shape, such as :data:`TINY_25K`.
+
+        Parameters
+        ----------
+        config : GPTConfig
+            Sizes of the model.
+        seed : int, optional
+            Seed for the initial weights. Defaults to ``DEFAULT_SEED``.
+
+        Returns
+        -------
+        TinyGPT
+            A new, untrained model.
+        """
         return cls(
             config.vocab, config.d_model, config.n_layers, config.n_heads, config.context, seed
         )
 
     def non_embedding_parameters(self) -> int:
-        """Parameters outside the token and position embeddings (Kaplan et al. 2020)."""
+        """Parameters outside the token and position embeddings (Kaplan et al. 2020).
+
+        Returns
+        -------
+        int
+            Number of scalar parameters outside the embeddings.
+        """
         return sum(t.size for n, t in self.named_parameters() if not n.startswith(("tok.", "pos.")))
 
     def new_cache(self) -> list[KVCache]:
-        """One empty :class:`~generativeaikit.neural.KVCache` per block."""
+        """One empty :class:`~generativeaikit.neural.KVCache` per block.
+
+        Returns
+        -------
+        list of KVCache
+            One empty cache per block.
+        """
         return [KVCache() for _ in self.blocks]
 
     def forward(self, ids: Array, kv_cache: Sequence[KVCache] | None = None) -> Tensor:
         """Logits ``(B, T, vocab)`` for integer ``ids`` ``(B, T)``.
 
         With ``kv_cache``, ``ids`` are the positions after the cached ones.
+
+        Parameters
+        ----------
+        ids : array_like of int
+            Tokens, of shape ``(batch, time)``.
+        kv_cache : list of KVCache, optional
+            Caches from :meth:`new_cache`, extended in place. `ids` then holds only the new tokens.
+
+        Returns
+        -------
+        Tensor
+            Logits for the next token, of shape ``(batch, time, vocab)``.
 
         Raises
         ------
@@ -165,7 +216,20 @@ class TinyGPT(Module):
         return out
 
     def loss(self, ids: Array, targets: Array) -> Tensor:
-        """Mean next-token cross-entropy of ``targets`` ``(B, T)`` given ``ids`` ``(B, T)``."""
+        """Mean next-token cross-entropy of ``targets`` ``(B, T)`` given ``ids`` ``(B, T)``.
+
+        Parameters
+        ----------
+        ids : array_like of int
+            Tokens, of shape ``(batch, time)``.
+        targets : array_like of int
+            The token that follows each of `ids`, of the same shape.
+
+        Returns
+        -------
+        Tensor
+            Mean cross-entropy in nats, a scalar.
+        """
         logits = self(ids)
         return ops.cross_entropy(logits.reshape(-1, self.config.vocab), targets.reshape(-1))
 
@@ -186,6 +250,25 @@ class TinyGPT(Module):
         one token through the :class:`~generativeaikit.neural.KVCache`; when the window is full the
         cache is rebuilt from the last ``context`` tokens, so both paths see the same
         window and agree. ``rng`` defaults to ``default_rng(DEFAULT_SEED)``.
+
+        Parameters
+        ----------
+        prompt : array_like of int
+            Tokens to continue, of shape ``(length,)`` or ``(batch, length)``.
+        steps : int
+            Number of tokens to generate.
+        temperature : float, default 1.0
+            Divides the logits; 0 always takes the most likely token.
+        rng : numpy.random.Generator, optional
+            Source of the random draws. The default is seeded with ``DEFAULT_SEED``.
+        use_cache : bool, default True
+            Reuse the keys and values of earlier tokens instead of recomputing them.
+
+        Returns
+        -------
+        numpy.ndarray of int
+            The prompt followed by the new tokens, of shape ``(length + steps,)`` or
+            ``(batch, length + steps)``.
         """
         given = np.asarray(prompt)
         if given.ndim > 2:

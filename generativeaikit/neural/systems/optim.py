@@ -25,6 +25,13 @@ class Optimizer:
     ``step()`` updates every parameter that has a ``grad`` and skips the rest; the
     learning rate may be changed between steps (see :func:`~generativeaikit.neural.train`).
 
+    Parameters
+    ----------
+    params : iterable of Tensor
+        Parameters to update, for example ``model.parameters()``.
+    lr : float
+        Learning rate.
+
     Examples
     --------
     >>> from generativeaikit import neural as nn
@@ -64,6 +71,17 @@ class SGD(Optimizer):
 
     ``v <- mu v + g``, ``p <- p - lr v`` with ``g = grad + wd p`` (the PyTorch form of
     Polyak momentum; ``mu = 0`` is plain SGD).
+
+    Parameters
+    ----------
+    params : iterable of Tensor
+        Parameters to update, for example ``model.parameters()``.
+    lr : float, default 0.01
+        Learning rate.
+    momentum : float, default 0.0
+        Fraction of the previous step kept in the velocity.
+    weight_decay : float, default 0.0
+        L2 penalty, added to the gradient.
 
     References
     ----------
@@ -113,6 +131,20 @@ class Adam(Optimizer):
     ``p <- p - lr m_hat / (sqrt(v_hat) + eps)``. ``weight_decay`` adds ``wd p`` to the
     gradient (coupled L2); use :class:`AdamW` for decoupled decay.
 
+    Parameters
+    ----------
+    params : iterable of Tensor
+        Parameters to update, for example ``model.parameters()``.
+    lr : float, default 1e-3
+        Learning rate.
+    betas : tuple of float, optional
+        Decay rates of the running means of the gradient and of its square.
+        Defaults to ``(0.9, 0.999)``.
+    eps : float, default 1e-8
+        Added to the denominator, to avoid a division by zero.
+    weight_decay : float, default 0.0
+        L2 penalty, added to the gradient.
+
     References
     ----------
     D. P. Kingma and J. Ba, "Adam: a method for stochastic optimization", *ICLR*, 2015,
@@ -125,7 +157,7 @@ class Adam(Optimizer):
     >>> p = nn.Tensor(np.array([1.0]), requires_grad=True)
     >>> p.grad = np.array([5.0])
     >>> nn.Adam([p], lr=0.1).step()
-    >>> bool(abs(p.data[0] - 0.9) < 1e-6)
+    >>> bool(np.isclose(p.data[0], 0.9, rtol=1e-6))
     True
     """
 
@@ -172,6 +204,20 @@ class Adam(Optimizer):
 class AdamW(Adam):
     """Adam with decoupled weight decay: ``p <- p - lr wd p`` beside the Adam step.
 
+    Parameters
+    ----------
+    params : iterable of Tensor
+        Parameters to update, for example ``model.parameters()``.
+    lr : float, default 1e-3
+        Learning rate.
+    betas : tuple of float, optional
+        Decay rates of the running means of the gradient and of its square.
+        Defaults to ``(0.9, 0.999)``.
+    eps : float, default 1e-8
+        Added to the denominator, to avoid a division by zero.
+    weight_decay : float, default 0.01
+        Decoupled decay: each step shrinks the weights by ``lr * weight_decay``.
+
     References
     ----------
     I. Loshchilov and F. Hutter, "Decoupled weight decay regularization", *ICLR*, 2019,
@@ -207,7 +253,19 @@ class AdamW(Adam):
 def clip_grad_norm(params: Iterable[Tensor], max_norm: float) -> float:
     """Scale all gradients together so their global L2 norm is at most ``max_norm``.
 
-    Returns the norm before clipping. Parameters without a gradient are ignored.
+    Parameters without a gradient are ignored.
+
+    Parameters
+    ----------
+    params : iterable of Tensor
+        Parameters whose gradients are scaled in place, for example ``model.parameters()``.
+    max_norm : float
+        Largest global norm allowed.
+
+    Returns
+    -------
+    float
+        The norm before clipping.
 
     References
     ----------

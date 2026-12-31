@@ -77,11 +77,23 @@ class Module:
                         yield from item._walk(f"{prefix}{name}.{i}.")
 
     def parameters(self) -> list[Tensor]:
-        """Every parameter tensor, in :meth:`named_parameters` order."""
+        """Every parameter tensor, in :meth:`named_parameters` order.
+
+        Returns
+        -------
+        list of Tensor
+            In the order of :meth:`named_parameters`.
+        """
         return [t for _, t in self.named_parameters()]
 
     def num_parameters(self) -> int:
-        """The total number of scalar parameters."""
+        """The total number of scalar parameters.
+
+        Returns
+        -------
+        int
+            Total number of scalar parameters.
+        """
         return sum(t.size for t in self.parameters())
 
     def zero_grad(self) -> None:
@@ -90,22 +102,50 @@ class Module:
             t.grad = None
 
     def train(self, mode: bool = True) -> Module:
-        """Set training mode (or evaluation mode for ``False``) recursively; returns ``self``."""
+        """Set training mode (or evaluation mode for ``False``) recursively; returns ``self``.
+
+        Parameters
+        ----------
+        mode : bool, default True
+            True for training mode, False for evaluation mode.
+
+        Returns
+        -------
+        Module
+            This module.
+        """
         self.training = bool(mode)
         for _, child in self.children():
             child.train(mode)
         return self
 
     def eval(self) -> Module:
-        """Set evaluation mode recursively; returns ``self``."""
+        """Set evaluation mode recursively; returns ``self``.
+
+        Returns
+        -------
+        Module
+            This module.
+        """
         return self.train(False)
 
     def state_dict(self) -> dict[str, Array]:
-        """A copy of every parameter's values, keyed by dotted name."""
+        """A copy of every parameter's values, keyed by dotted name.
+
+        Returns
+        -------
+        dict
+            Copies of the arrays, keyed by dotted parameter name.
+        """
         return {name: t.data.copy() for name, t in self.named_parameters()}
 
     def load_state_dict(self, state: Mapping[str, Array]) -> None:
         """Copy values into the parameters in place (so optimizers keep their references).
+
+        Parameters
+        ----------
+        state : dict
+            Arrays keyed by dotted parameter name, as :meth:`state_dict` returns them.
 
         Raises
         ------

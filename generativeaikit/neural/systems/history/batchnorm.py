@@ -108,7 +108,18 @@ class BatchNorm1d(Module):
         self.running_var = np.ones(dim)
 
     def forward(self, x: Tensor) -> Tensor:
-        """Normalize ``x`` of shape ``(batch, dim)``."""
+        """Normalize ``x`` of shape ``(batch, dim)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input, of shape ``(batch, dim)``.
+
+        Returns
+        -------
+        Tensor
+            Same shape as `x`.
+        """
         if self.training:
             n = x.shape[0]
             y = batch_norm(x, self.gain, self.bias, self.eps)

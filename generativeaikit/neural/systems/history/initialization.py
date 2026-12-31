@@ -41,6 +41,20 @@ def orthogonal(shape: Sequence[int], rng: np.random.Generator, gain: float = 1.0
     distribution is uniform (Haar). Usable as the ``init`` of
     :class:`~generativeaikit.neural.Linear`.
 
+    Parameters
+    ----------
+    shape : tuple of int
+        ``(rows, columns)``.
+    rng : numpy.random.Generator
+        Source of the random numbers.
+    gain : float, default 1.0
+        Factor on the matrix.
+
+    Returns
+    -------
+    numpy.ndarray
+        Weights of shape `shape`, in float64.
+
     References
     ----------
     A. M. Saxe, J. L. McClelland and S. Ganguli, "Exact solutions to the nonlinear
@@ -51,7 +65,7 @@ def orthogonal(shape: Sequence[int], rng: np.random.Generator, gain: float = 1.0
     >>> import numpy as np
     >>> from generativeaikit.neural.systems.history import orthogonal
     >>> q = orthogonal((4, 4), np.random.default_rng(0))
-    >>> bool(np.allclose(q.T @ q, np.eye(4)))
+    >>> bool(np.allclose(q.T @ q, np.eye(4), rtol=1e-6, atol=1e-12))
     True
     """
     shape = tuple(shape)
@@ -77,6 +91,22 @@ def build_stack(
     depth: int, width: int, init: Initializer = xavier_normal, seed: int = DEFAULT_SEED
 ) -> list[Linear]:
     """``depth`` bias-free ``width x width`` engine layers drawn from one seeded generator.
+
+    Parameters
+    ----------
+    depth : int
+        Number of layers.
+    width : int
+        Inputs and outputs of each layer.
+    init : callable, default xavier_normal
+        Initializer, called as ``init(shape, rng)``.
+    seed : int, optional
+        Seed for the weights. Defaults to ``DEFAULT_SEED``.
+
+    Returns
+    -------
+    list of Linear
+        The layers, from input to output.
 
     Examples
     --------

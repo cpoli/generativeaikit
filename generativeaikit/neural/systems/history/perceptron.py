@@ -94,6 +94,18 @@ def perceptron(
 def perceptron_predict(result: PerceptronResult, X: np.ndarray) -> Array:
     """Classify ``X`` with a trained perceptron: ``sign(w.x + b)``, with 0 mapped to -1.
 
+    Parameters
+    ----------
+    result : PerceptronResult
+        A trained perceptron.
+    X : numpy.ndarray
+        Inputs, of shape ``(n, d)``.
+
+    Returns
+    -------
+    numpy.ndarray
+        Predicted labels, -1 or 1, of shape ``(n,)``.
+
     Examples
     --------
     >>> import numpy as np
@@ -113,6 +125,22 @@ def novikoff_bound(X: np.ndarray, y: np.ndarray, weights: np.ndarray, bias: floa
     ``R`` is the largest norm of an augmented input ``(x, 1)`` and ``gamma`` the
     smallest margin ``y (w.x + b) / ||(w, b)||`` of any separating hyperplane
     ``(weights, bias)``; the bound holds for every visiting order.
+
+    Parameters
+    ----------
+    X : numpy.ndarray
+        Inputs, of shape ``(n, d)``.
+    y : numpy.ndarray
+        Labels, -1 or 1, of shape ``(n,)``.
+    weights : numpy.ndarray
+        Weights of a separating hyperplane, of shape ``(d,)``.
+    bias : float
+        Its bias.
+
+    Returns
+    -------
+    float
+        Largest number of mistakes the perceptron can make.
 
     Raises
     ------
@@ -206,6 +234,19 @@ def lms(
 
 def least_squares(X: np.ndarray, d: np.ndarray) -> tuple[Array, float]:
     """The weights and bias that minimize the squared error in closed form, LMS's target.
+
+    Parameters
+    ----------
+    X : numpy.ndarray
+        Inputs, of shape ``(n, d)``.
+    d : numpy.ndarray
+        Targets, of shape ``(n,)``.
+
+    Returns
+    -------
+    weights : numpy.ndarray
+        Of shape ``(d,)``.
+    bias : float
 
     Examples
     --------

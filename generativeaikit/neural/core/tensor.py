@@ -46,6 +46,11 @@ _MODE = _Mode()
 def is_grad_enabled() -> bool:
     """Whether new operations are recorded on the tape (see :class:`no_grad`).
 
+    Returns
+    -------
+    bool
+        False inside :func:`no_grad`, True otherwise.
+
     Examples
     --------
     >>> from generativeaikit import neural as nn
@@ -180,6 +185,11 @@ class Tensor:
             Maps the output gradient ``g`` to one gradient (or ``None``) per parent,
             each with that parent's shape.
 
+        Returns
+        -------
+        Tensor
+            The result, linked to its parents when gradients are recorded and a parent needs one.
+
         Examples
         --------
         >>> import numpy as np
@@ -187,7 +197,7 @@ class Tensor:
         >>> x = nn.Tensor([1.0, 2.0], requires_grad=True)
         >>> y = nn.Tensor.from_op(np.sin(x.data), (x,), lambda g: (g * np.cos(x.data),))
         >>> y.sum().backward()
-        >>> bool(np.allclose(x.grad, np.cos([1.0, 2.0])))
+        >>> bool(np.allclose(x.grad, np.cos([1.0, 2.0]), rtol=1e-6))
         True
         """
         out = cls(data)
@@ -229,19 +239,43 @@ class Tensor:
         return f"Tensor({body}{dtype}{grad})"
 
     def item(self) -> float:
-        """The single value of a one-element tensor as a Python float."""
+        """The single value of a one-element tensor as a Python float.
+
+        Returns
+        -------
+        float
+            The value.
+        """
         return float(self.data.item())
 
     def numpy(self) -> Array:
-        """The underlying array (not a copy)."""
+        """The underlying array (not a copy).
+
+        Returns
+        -------
+        numpy.ndarray
+            The data itself, not a copy: writing to it changes the tensor.
+        """
         return self.data
 
     def detach(self) -> Tensor:
-        """A constant tensor sharing ``data``, cut off from the tape."""
+        """A constant tensor sharing ``data``, cut off from the tape.
+
+        Returns
+        -------
+        Tensor
+            A constant that shares this tensor's data.
+        """
         return Tensor(self.data)
 
     def retain_grad(self) -> Tensor:
-        """Keep ``grad`` on this intermediate after :meth:`backward`; returns ``self``."""
+        """Keep ``grad`` on this intermediate after :meth:`backward`; returns ``self``.
+
+        Returns
+        -------
+        Tensor
+            This tensor, so that calls can be chained.
+        """
         self._retain = True
         return self
 
@@ -370,38 +404,132 @@ class Tensor:
         return _ops.getitem(self, index)
 
     def sum(self, axis: int | tuple[int, ...] | None = None, keepdims: bool = False) -> Tensor:
-        """See :func:`generativeaikit.neural.sum`."""
+        """See :func:`generativeaikit.neural.sum`.
+
+        Parameters
+        ----------
+        axis : int, tuple of int or None, default None
+            Axis or axes to reduce. None reduces over all of them.
+        keepdims : bool, default False
+            Keep the reduced axes, with length 1.
+
+        Returns
+        -------
+        Tensor
+            Sum over `axis`.
+        """
         return _ops.sum(self, axis=axis, keepdims=keepdims)
 
     def mean(self, axis: int | tuple[int, ...] | None = None, keepdims: bool = False) -> Tensor:
-        """See :func:`generativeaikit.neural.mean`."""
+        """See :func:`generativeaikit.neural.mean`.
+
+        Parameters
+        ----------
+        axis : int, tuple of int or None, default None
+            Axis or axes to reduce. None reduces over all of them.
+        keepdims : bool, default False
+            Keep the reduced axes, with length 1.
+
+        Returns
+        -------
+        Tensor
+            Mean over `axis`.
+        """
         return _ops.mean(self, axis=axis, keepdims=keepdims)
 
     def max(self, axis: int | tuple[int, ...] | None = None, keepdims: bool = False) -> Tensor:
-        """See :func:`generativeaikit.neural.max`."""
+        """See :func:`generativeaikit.neural.max`.
+
+        Parameters
+        ----------
+        axis : int, tuple of int or None, default None
+            Axis or axes to reduce. None reduces over all of them.
+        keepdims : bool, default False
+            Keep the reduced axes, with length 1.
+
+        Returns
+        -------
+        Tensor
+            Maximum over `axis`.
+        """
         return _ops.max(self, axis=axis, keepdims=keepdims)
 
     def reshape(self, *shape: Any) -> Tensor:
         """See :func:`generativeaikit.neural.reshape`; accepts ``reshape(2, 3)`` or ``reshape((2,
-        3))``."""
+        3))``.
+
+        Parameters
+        ----------
+        *shape : int or sequence of int
+            New shape, as separate integers or one sequence. One entry may be -1.
+
+        Returns
+        -------
+        Tensor
+            The same values, in the new shape.
+        """
         if len(shape) == 1 and isinstance(shape[0], (tuple, list)):
             shape = tuple(shape[0])
         return _ops.reshape(self, shape)
 
     def transpose(self, *axes: int) -> Tensor:
-        """See :func:`generativeaikit.neural.transpose`; no arguments reverses the axes."""
+        """See :func:`generativeaikit.neural.transpose`; no arguments reverses the axes.
+
+        Parameters
+        ----------
+        *axes : int
+            Permutation of the axes. With none given, their order is reversed.
+
+        Returns
+        -------
+        Tensor
+            This tensor with its axes permuted.
+        """
         return _ops.transpose(self, axes or None)
 
     def softmax(self, axis: int = -1) -> Tensor:
-        """See :func:`generativeaikit.neural.softmax`."""
+        """See :func:`generativeaikit.neural.softmax`.
+
+        Parameters
+        ----------
+        axis : int, default -1
+            Axis to normalize over.
+
+        Returns
+        -------
+        Tensor
+            Probabilities along `axis`, of the same shape.
+        """
         return _ops.softmax(self, axis=axis)
 
     def log_softmax(self, axis: int = -1) -> Tensor:
-        """See :func:`generativeaikit.neural.log_softmax`."""
+        """See :func:`generativeaikit.neural.log_softmax`.
+
+        Parameters
+        ----------
+        axis : int, default -1
+            Axis to normalize over.
+
+        Returns
+        -------
+        Tensor
+            Log-probabilities along `axis`, of the same shape.
+        """
         return _ops.log_softmax(self, axis=axis)
 
     def astype(self, dtype: npt.DTypeLike) -> Tensor:
-        """See :func:`generativeaikit.neural.astype`."""
+        """See :func:`generativeaikit.neural.astype`.
+
+        Parameters
+        ----------
+        dtype : dtype
+            ``float16``, ``float32`` or ``float64``.
+
+        Returns
+        -------
+        Tensor
+            This tensor in the new precision.
+        """
         return _ops.astype(self, dtype)
 
 

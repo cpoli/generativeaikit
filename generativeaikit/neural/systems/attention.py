@@ -22,6 +22,18 @@ Rng = np.random.Generator | int
 def sinusoidal_positions(n: int, dim: int) -> Array:
     """Fixed position codes: ``PE[p, 2i] = sin(p / 10000^(2i/d))``, ``PE[p, 2i+1] = cos(.)``.
 
+    Parameters
+    ----------
+    n : int
+        Number of positions.
+    dim : int
+        Length of each position vector.
+
+    Returns
+    -------
+    numpy.ndarray
+        Encodings, of shape ``(n, dim)``.
+
     References
     ----------
     A. Vaswani et al., "Attention is all you need", *NeurIPS*, 2017, sec. 3.5.
@@ -66,7 +78,18 @@ class KVCache:
         return 0 if self.k is None else self.k.shape[-2]
 
     def update(self, k: Tensor, v: Tensor) -> tuple[Tensor, Tensor]:
-        """Append the new positions and return all keys and values so far."""
+        """Append the new positions and return all keys and values so far.
+
+        Parameters
+        ----------
+        k, v : Tensor
+            Keys and values of the new tokens, of shape ``(batch, heads, new, head_dim)``.
+
+        Returns
+        -------
+        k, v : Tensor
+            All keys and values so far, of shape ``(batch, heads, length, head_dim)``.
+        """
         if self.k is None or self.v is None:
             self.k, self.v = k, v
         else:
@@ -132,7 +155,23 @@ class CausalSelfAttention(Module):
         mask: npt.ArrayLike | None = None,
         kv_cache: KVCache | None = None,
     ) -> Tensor:
-        """Attend over ``x`` of shape ``(B, T, d_model)``."""
+        """Attend over ``x`` of shape ``(B, T, d_model)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input, of shape ``(batch, time, d_model)``.
+        mask : array_like of bool, optional
+            True where attention is blocked. It broadcasts to ``(batch, heads, time, source)``,
+            where ``source`` counts the cached tokens too.
+        kv_cache : KVCache, optional
+            Keys and values of the earlier tokens, extended in place.
+
+        Returns
+        -------
+        Tensor
+            Same shape as `x`.
+        """
         if x.ndim != 3 or x.shape[-1] != self.d_model:
             raise ValueError(f"expected input (B, T, {self.d_model}), not {x.shape}")
         B, T, D = x.shape
@@ -185,6 +224,21 @@ class TransformerBlock(Module):
     which lets deep stacks train without warmup tricks (Xiong et al. 2020). With
     ``causal=False`` every position attends to every other, as in an encoder.
 
+    Parameters
+    ----------
+    d_model : int
+        Width of the block.
+    n_heads : int
+        Number of attention heads, a divisor of `d_model`.
+    rng : numpy.random.Generator or int, optional
+        Generator, or seed, for the initial weights. Defaults to ``DEFAULT_SEED``.
+    mlp_ratio : int, default 4
+        Hidden width of the MLP, in units of `d_model`.
+    dropout : float, default 0.0
+        Dropout probability, in ``[0, 1)``.
+    causal : bool, default True
+        Block attention to later tokens.
+
     References
     ----------
     R. Xiong et al., "On layer normalization in the Transformer architecture", *ICML*,
@@ -223,7 +277,23 @@ class TransformerBlock(Module):
         mask: npt.ArrayLike | None = None,
         kv_cache: KVCache | None = None,
     ) -> Tensor:
-        """Apply the block to ``x`` of shape ``(B, T, d_model)``."""
+        """Apply the block to ``x`` of shape ``(B, T, d_model)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            Input, of shape ``(batch, time, d_model)``.
+        mask : array_like of bool, optional
+            True where attention is blocked. It broadcasts to ``(batch, heads, time, source)``,
+            where ``source`` counts the cached tokens too.
+        kv_cache : KVCache, optional
+            Keys and values of the earlier tokens, extended in place.
+
+        Returns
+        -------
+        Tensor
+            Same shape as `x`.
+        """
         h: Tensor = self.drop(self.attn(self.ln1(x), mask, kv_cache))
         x = x + h
         out: Tensor = x + self.drop(self.mlp(self.ln2(x)))

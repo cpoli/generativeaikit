@@ -18,6 +18,18 @@ Layer = Callable[[Tensor], Tensor]
 def segment_boundaries(n_layers: int, segments: int) -> tuple[int, ...]:
     """Start indices of ``segments`` near-equal runs of ``n_layers`` layers.
 
+    Parameters
+    ----------
+    n_layers : int
+        Number of layers.
+    segments : int
+        Number of segments, at most `n_layers`.
+
+    Returns
+    -------
+    tuple of int
+        Index of the first layer of each segment.
+
     Examples
     --------
     >>> from generativeaikit.neural.systems.history import segment_boundaries

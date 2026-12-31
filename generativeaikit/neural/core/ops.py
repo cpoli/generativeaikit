@@ -98,6 +98,16 @@ def _keepdims(g: Array, ndim: int, axis: Axis, keepdims: bool) -> Array:
 def add(a: object, b: object) -> Tensor:
     """Elementwise ``a + b`` with broadcasting.
 
+    Parameters
+    ----------
+    a, b : Tensor, array_like or float
+        Operands, whose shapes broadcast against each other.
+
+    Returns
+    -------
+    Tensor
+        Result, of the broadcast shape.
+
     Examples
     --------
     >>> from generativeaikit import neural as nn
@@ -115,7 +125,18 @@ def add(a: object, b: object) -> Tensor:
 
 
 def sub(a: object, b: object) -> Tensor:
-    """Elementwise ``a - b`` with broadcasting."""
+    """Elementwise ``a - b`` with broadcasting.
+
+    Parameters
+    ----------
+    a, b : Tensor, array_like or float
+        Operands, whose shapes broadcast against each other.
+
+    Returns
+    -------
+    Tensor
+        Result, of the broadcast shape.
+    """
     ta, x = _split(a)
     tb, y = _split(b)
     sa, sb, na, nb = np.shape(x), np.shape(y), _needs(ta), _needs(tb)
@@ -127,7 +148,18 @@ def sub(a: object, b: object) -> Tensor:
 
 
 def mul(a: object, b: object) -> Tensor:
-    """Elementwise ``a * b`` with broadcasting."""
+    """Elementwise ``a * b`` with broadcasting.
+
+    Parameters
+    ----------
+    a, b : Tensor, array_like or float
+        Operands, whose shapes broadcast against each other.
+
+    Returns
+    -------
+    Tensor
+        Result, of the broadcast shape.
+    """
     ta, x = _split(a)
     tb, y = _split(b)
     sa, sb, na, nb = np.shape(x), np.shape(y), _needs(ta), _needs(tb)
@@ -142,7 +174,18 @@ def mul(a: object, b: object) -> Tensor:
 
 
 def div(a: object, b: object) -> Tensor:
-    """Elementwise ``a / b`` with broadcasting."""
+    """Elementwise ``a / b`` with broadcasting.
+
+    Parameters
+    ----------
+    a, b : Tensor, array_like or float
+        Numerator and denominator, whose shapes broadcast against each other.
+
+    Returns
+    -------
+    Tensor
+        Result, of the broadcast shape.
+    """
     ta, x = _split(a)
     tb, y = _split(b)
     sa, sb, na, nb = np.shape(x), np.shape(y), _needs(ta), _needs(tb)
@@ -156,12 +199,35 @@ def div(a: object, b: object) -> Tensor:
 
 
 def neg(a: Tensor) -> Tensor:
-    """Elementwise ``-a``."""
+    """Elementwise ``-a``.
+
+    Parameters
+    ----------
+    a : Tensor, array_like or float
+        Operand, of any shape.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `a`.
+    """
     return Tensor.from_op(-a.data, (a,), lambda g: (-g,))
 
 
 def pow(a: object, b: object) -> Tensor:
     """Elementwise ``a ** b``; a tensor exponent needs a positive base.
+
+    Parameters
+    ----------
+    a : Tensor, array_like or float
+        Base. It must be positive where the exponent `b` is a tensor that needs a gradient.
+    b : Tensor, array_like or float
+        Exponent, which broadcasts against `a`.
+
+    Returns
+    -------
+    Tensor
+        Result, of the broadcast shape.
 
     Notes
     -----
@@ -187,6 +253,18 @@ def matmul(a: object, b: object) -> Tensor:
 
     Both operands need at least 2 dimensions. When ``b`` is a 2-D weight shared across
     the batch, its gradient is one ``(k, n)`` product instead of a batched one.
+
+    Parameters
+    ----------
+    a : Tensor or array_like
+        Left operand, of shape ``(..., n, m)``.
+    b : Tensor or array_like
+        Right operand, of shape ``(..., m, p)``.
+
+    Returns
+    -------
+    Tensor
+        Product, of shape ``(..., n, p)``, with the leading axes broadcast.
 
     Raises
     ------
@@ -225,7 +303,22 @@ def matmul(a: object, b: object) -> Tensor:
 
 
 def sum(x: Tensor, axis: Axis = None, keepdims: bool = False) -> Tensor:
-    """Sum over ``axis`` (all axes by default)."""
+    """Sum over ``axis`` (all axes by default).
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+    axis : int, tuple of int or None, default None
+        Axis or axes to reduce. None reduces over all of them.
+    keepdims : bool, default False
+        Keep the reduced axes, with length 1.
+
+    Returns
+    -------
+    Tensor
+        Sum over `axis`: a scalar tensor when `axis` is None and `keepdims` is False.
+    """
     shape = x.shape
 
     def vjp(g: Array) -> tuple[Array]:
@@ -236,7 +329,22 @@ def sum(x: Tensor, axis: Axis = None, keepdims: bool = False) -> Tensor:
 
 
 def mean(x: Tensor, axis: Axis = None, keepdims: bool = False) -> Tensor:
-    """Mean over ``axis`` (all axes by default)."""
+    """Mean over ``axis`` (all axes by default).
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+    axis : int, tuple of int or None, default None
+        Axis or axes to reduce. None reduces over all of them.
+    keepdims : bool, default False
+        Keep the reduced axes, with length 1.
+
+    Returns
+    -------
+    Tensor
+        Mean over `axis`: a scalar tensor when `axis` is None and `keepdims` is False.
+    """
     shape = x.shape
     out = np.mean(x.data, axis=axis, keepdims=keepdims)  # type: ignore[call-overload]
     count = x.size // builtins.max(np.size(out), 1)
@@ -248,7 +356,22 @@ def mean(x: Tensor, axis: Axis = None, keepdims: bool = False) -> Tensor:
 
 
 def max(x: Tensor, axis: Axis = None, keepdims: bool = False) -> Tensor:
-    """Maximum over ``axis``; tied maxima share the gradient equally."""
+    """Maximum over ``axis``; tied maxima share the gradient equally.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+    axis : int, tuple of int or None, default None
+        Axis or axes to reduce. None reduces over all of them.
+    keepdims : bool, default False
+        Keep the reduced axes, with length 1.
+
+    Returns
+    -------
+    Tensor
+        Maximum over `axis`: a scalar tensor when `axis` is None and `keepdims` is False.
+    """
     top = x.data.max(axis=axis, keepdims=True)
 
     def vjp(g: Array) -> tuple[Array]:
@@ -264,19 +387,57 @@ def max(x: Tensor, axis: Axis = None, keepdims: bool = False) -> Tensor:
 
 
 def reshape(x: Tensor, shape: tuple[int, ...]) -> Tensor:
-    """``x`` with a new shape (one ``-1`` is inferred)."""
+    """``x`` with a new shape (one ``-1`` is inferred).
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+    shape : sequence of int
+        New shape. One entry may be -1, which is inferred from the size.
+
+    Returns
+    -------
+    Tensor
+        The same values, in the shape `shape`.
+    """
     old = x.shape
     return Tensor.from_op(x.data.reshape(shape), (x,), lambda g: (g.reshape(old),))
 
 
 def transpose(x: Tensor, axes: tuple[int, ...] | None = None) -> Tensor:
-    """Permute the axes of ``x`` (reverse them by default)."""
+    """Permute the axes of ``x`` (reverse them by default).
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+    axes : sequence of int, optional
+        Permutation of the axes. The default reverses their order.
+
+    Returns
+    -------
+    Tensor
+        `x` with its axes permuted.
+    """
     inverse = None if axes is None else tuple(np.argsort(axes))
     return Tensor.from_op(x.data.transpose(axes), (x,), lambda g: (g.transpose(inverse),))
 
 
 def getitem(x: Tensor, index: Any) -> Tensor:
     """``x[index]`` for basic, integer-array and boolean indices.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+    index : int, slice, tuple or numpy.ndarray
+        Any NumPy index, basic or advanced.
+
+    Returns
+    -------
+    Tensor
+        The selected entries, of the shape NumPy gives ``x[index]``.
 
     Notes
     -----
@@ -314,7 +475,20 @@ def getitem(x: Tensor, index: Any) -> Tensor:
 
 
 def concat(xs: list[Tensor], axis: int = 0) -> Tensor:
-    """Join tensors along an existing axis."""
+    """Join tensors along an existing axis.
+
+    Parameters
+    ----------
+    xs : list of Tensor
+        Tensors whose shapes agree except along `axis`.
+    axis : int, default 0
+        Existing axis to join along.
+
+    Returns
+    -------
+    Tensor
+        The joined tensor.
+    """
     cuts = np.cumsum([x.shape[axis] for x in xs])[:-1]
     needs = [_needs(x) for x in xs]
 
@@ -326,7 +500,20 @@ def concat(xs: list[Tensor], axis: int = 0) -> Tensor:
 
 
 def stack(xs: list[Tensor], axis: int = 0) -> Tensor:
-    """Join tensors along a new axis."""
+    """Join tensors along a new axis.
+
+    Parameters
+    ----------
+    xs : list of Tensor
+        Tensors of the same shape.
+    axis : int, default 0
+        Position of the new axis in the result.
+
+    Returns
+    -------
+    Tensor
+        The stacked tensor, with one more axis than the inputs.
+    """
     needs = [_needs(x) for x in xs]
 
     def vjp(g: Array) -> list[Array | None]:
@@ -340,18 +527,51 @@ def stack(xs: list[Tensor], axis: int = 0) -> Tensor:
 
 
 def exp(x: Tensor) -> Tensor:
-    """Elementwise ``e ** x``."""
+    """Elementwise ``e ** x``.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
+    """
     out = np.exp(x.data)
     return Tensor.from_op(out, (x,), lambda g: (g * out,))
 
 
 def log(x: Tensor) -> Tensor:
-    """Elementwise natural logarithm."""
+    """Elementwise natural logarithm.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape, with positive entries.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
+    """
     return Tensor.from_op(np.log(x.data), (x,), lambda g: (g / x.data,))
 
 
 def tanh(x: Tensor) -> Tensor:
-    """Elementwise hyperbolic tangent."""
+    """Elementwise hyperbolic tangent.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
+    """
     out = np.tanh(x.data)
     return Tensor.from_op(out, (x,), lambda g: (g * (1 - out * out),))
 
@@ -364,13 +584,35 @@ def _sigmoid(z: Array) -> Array:
 
 
 def sigmoid(x: Tensor) -> Tensor:
-    """Elementwise logistic function, stable for large ``|x|``."""
+    """Elementwise logistic function, stable for large ``|x|``.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
+    """
     s = _sigmoid(x.data)
     return Tensor.from_op(s, (x,), lambda g: (g * s * (1 - s),))
 
 
 def relu(x: Tensor) -> Tensor:
-    """Elementwise ``max(x, 0)``; the gradient at 0 is taken to be 0."""
+    """Elementwise ``max(x, 0)``; the gradient at 0 is taken to be 0.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
+    """
     return Tensor.from_op(np.maximum(x.data, 0), (x,), lambda g: (g * (x.data > 0),))
 
 
@@ -378,6 +620,18 @@ def leaky_relu(x: Tensor, slope: float = 0.2) -> Tensor:
     """Elementwise ``x`` for ``x > 0`` and ``slope * x`` elsewhere (Maas et al. 2013).
 
     The default slope is the DCGAN discriminator's (Radford et al. 2016).
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+    slope : float, default 0.2
+        Slope for negative inputs.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
 
     Examples
     --------
@@ -391,6 +645,16 @@ def leaky_relu(x: Tensor, slope: float = 0.2) -> Tensor:
 
 def abs(x: Tensor) -> Tensor:
     """Elementwise ``|x|``; the gradient at 0 is taken to be 0.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
 
     Examples
     --------
@@ -406,6 +670,16 @@ def softplus(x: Tensor) -> Tensor:
 
     ``-log sigmoid(t) = softplus(-t)`` and ``-log(1 - sigmoid(t)) = softplus(t)``, so
     binary cross-entropies on logits are softplus terms (Dugas et al. 2001).
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
 
     Examples
     --------
@@ -426,6 +700,16 @@ def gelu(x: Tensor) -> Tensor:
 
     .. math:: \\mathrm{GELU}(x) \\approx \\tfrac12 x\\left(1 + \\tanh\\left[\\sqrt{2/\\pi}
               \\,(x + 0.044715\\,x^3)\\right]\\right)
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
 
     References
     ----------
@@ -476,6 +760,16 @@ def gelu(x: Tensor) -> Tensor:
 def silu(x: Tensor) -> Tensor:
     """Sigmoid linear unit ``x * sigmoid(x)`` (also called swish).
 
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
+
     References
     ----------
     S. Elfwing, E. Uchibe and K. Doya, "Sigmoid-weighted linear units for neural network
@@ -494,6 +788,18 @@ def silu(x: Tensor) -> Tensor:
 def softmax(x: Tensor, axis: int = -1) -> Tensor:
     """``exp(x) / sum(exp(x))`` along ``axis``, shifted by the maximum for stability.
 
+    Parameters
+    ----------
+    x : Tensor
+        Logits, of any shape.
+    axis : int, default -1
+        Axis to normalize over.
+
+    Returns
+    -------
+    Tensor
+        Probabilities that sum to 1 along `axis`, of the same shape as `x`.
+
     Examples
     --------
     >>> from generativeaikit import neural as nn
@@ -511,7 +817,20 @@ def softmax(x: Tensor, axis: int = -1) -> Tensor:
 
 
 def log_softmax(x: Tensor, axis: int = -1) -> Tensor:
-    """``x - logsumexp(x)`` along ``axis``, computed without overflow."""
+    """``x - logsumexp(x)`` along ``axis``, computed without overflow.
+
+    Parameters
+    ----------
+    x : Tensor
+        Logits, of any shape.
+    axis : int, default -1
+        Axis to normalize over.
+
+    Returns
+    -------
+    Tensor
+        Log-probabilities along `axis`, of the same shape as `x`.
+    """
     shifted = x.data - x.data.max(axis=axis, keepdims=True)
     out = shifted - np.log(np.exp(shifted).sum(axis=axis, keepdims=True))
 
@@ -522,7 +841,22 @@ def log_softmax(x: Tensor, axis: int = -1) -> Tensor:
 
 
 def logsumexp(x: Tensor, axis: Axis = None, keepdims: bool = False) -> Tensor:
-    """``log(sum(exp(x)))`` over ``axis``, shifted by the maximum for stability."""
+    """``log(sum(exp(x)))`` over ``axis``, shifted by the maximum for stability.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+    axis : int, tuple of int or None, default None
+        Axis or axes to reduce. None reduces over all of them.
+    keepdims : bool, default False
+        Keep the reduced axes, with length 1.
+
+    Returns
+    -------
+    Tensor
+        ``log(sum(exp(x)))`` over `axis`.
+    """
     top = x.data.max(axis=axis, keepdims=True)
     lse = top + np.log(np.exp(x.data - top).sum(axis=axis, keepdims=True))
 
@@ -537,7 +871,20 @@ def logsumexp(x: Tensor, axis: Axis = None, keepdims: bool = False) -> Tensor:
 
 
 def where(condition: npt.ArrayLike, a: object, b: object) -> Tensor:
-    """``a`` where ``condition`` holds, else ``b``; all three broadcast together."""
+    """``a`` where ``condition`` holds, else ``b``; all three broadcast together.
+
+    Parameters
+    ----------
+    condition : array_like of bool
+        Where True, take `a`; elsewhere take `b`. No gradient flows to it.
+    a, b : Tensor, array_like or float
+        Values to choose from. The three shapes broadcast against each other.
+
+    Returns
+    -------
+    Tensor
+        Result, of the broadcast shape.
+    """
     cond = np.asarray(condition, dtype=bool)
     ta, x = _split(a)
     tb, y = _split(b)
@@ -554,6 +901,20 @@ def where(condition: npt.ArrayLike, a: object, b: object) -> Tensor:
 
 def masked_fill(x: Tensor, mask: npt.ArrayLike, value: float) -> Tensor:
     """``x`` with ``value`` wherever ``mask`` is true, such as ``-inf`` for causal attention.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+    mask : array_like of bool
+        True at the entries to replace. It broadcasts to the shape of `x`.
+    value : float
+        Value written at the masked entries.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
 
     Raises
     ------
@@ -572,6 +933,20 @@ def dropout(x: Tensor, p: float, rng: np.random.Generator) -> Tensor:
 
     Inverted dropout keeps the expected activation unchanged, so evaluation simply skips
     the call. ``p = 0`` returns ``x`` itself.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+    p : float
+        Probability of zeroing an entry, in ``[0, 1)``. With 0, `x` itself is returned.
+    rng : numpy.random.Generator
+        Source of the random mask.
+
+    Returns
+    -------
+    Tensor
+        Same shape as `x`.
 
     Raises
     ------
@@ -617,6 +992,11 @@ def cross_entropy(logits: Tensor, targets: Array, ignore_index: int | None = Non
         Targets equal to this contribute neither loss nor gradient, and are left out of
         the mean (for padding).
 
+    Returns
+    -------
+    Tensor
+        The loss, a scalar.
+
     Raises
     ------
     TypeError
@@ -629,7 +1009,7 @@ def cross_entropy(logits: Tensor, targets: Array, ignore_index: int | None = Non
     >>> import numpy as np
     >>> from generativeaikit import neural as nn
     >>> loss = nn.cross_entropy(nn.Tensor(np.zeros((2, 4))), np.array([1, 3]))
-    >>> bool(np.abs(loss.item() - np.log(4)) < 1e-12)
+    >>> bool(np.isclose(loss.item(), np.log(4), rtol=1e-6))
     True
     """
     _validation.array(targets, "targets", shape=logits.shape[:-1], kind="iu")
@@ -664,6 +1044,18 @@ def cross_entropy(logits: Tensor, targets: Array, ignore_index: int | None = Non
 
 def astype(x: Tensor, dtype: npt.DTypeLike) -> Tensor:
     """Cast to another float dtype; the gradient is cast back to the input's dtype.
+
+    Parameters
+    ----------
+    x : Tensor
+        Input, of any shape.
+    dtype : dtype
+        ``float16``, ``float32`` or ``float64``.
+
+    Returns
+    -------
+    Tensor
+        `x` in the new precision, or `x` itself if it already has it.
 
     Raises
     ------

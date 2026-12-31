@@ -36,10 +36,10 @@ generativeaikit.neural
      - :doc:`/api/gallery/pretraining/schedules/plot_02_sgdr`
    * - Clip gradients
      - :func:`~generativeaikit.neural.clip_grad_norm`
-     - ``train(..., clip=1.0)``
+     - :doc:`/api/gallery/neural/deep/plot_24_gradient_clipping`
    * - Initialize weights
      - :func:`~generativeaikit.neural.he_normal`, :func:`~generativeaikit.neural.xavier_normal`
-     - :doc:`/api/gallery/neural/deep/plot_12_relu`
+     - :doc:`/api/gallery/neural/deep/plot_22_he_initialization`
    * - Compute a classification loss
      - :func:`~generativeaikit.neural.cross_entropy`
      - :doc:`/api/gallery/neural/foundations/plot_07_backprop_encoder`
