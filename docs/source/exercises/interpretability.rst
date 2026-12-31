@@ -4,7 +4,8 @@ Exercises: generativeaikit.interpretability
 .. include:: /_generated/nav/interpretability.rst
 
 Worked solutions to the exercises at the end of the gallery examples. Each solution
-loads the bundled checkpoint that its example uses and runs in about a second.
+loads the bundled checkpoint that its example uses, or trains a small model, and runs in
+a few seconds.
 
 1. Is a token attracted to itself?
 ----------------------------------
@@ -244,3 +245,228 @@ of the total, and count them. How many of the graph's nodes does the explanation
       >>> n = int(np.searchsorted(np.cumsum(ranked), 0.8 * ranked.sum()) + 1)
       >>> n, len(graph.labels)
       (15, 134)
+
+9. One favourite image or several?
+----------------------------------
+
+From :doc:`/api/gallery/interpretability/features/plot_20_activation_maximization`.
+Start the search from five different seeds. Does it always end at the same image?
+
+.. dropdown:: Solution
+
+   Yes, with and without the penalty: the five images of the triangle class are the same up
+   to small differences. This logit has a single peak that the search can find. In a deep
+   vision network, different starts often end at different images.
+
+   .. doctest::
+
+      >>> import numpy as np
+      >>> from generativeaikit.interpretability import maximize_activation
+      >>> from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+      >>> model = unpack(checkpoint("image"), "model")
+      >>> for smoothness in (0.0, 1.0):
+      ...     images = [
+      ...         maximize_activation(lambda x: model(x)[:, 2], smoothness=smoothness, seed=s).image
+      ...         for s in range(5)
+      ...     ]
+      ...     print(bool(np.corrcoef([image.ravel() for image in images]).min() > 0.99))
+      True
+      True
+
+10. What the stabilizer absorbs
+-------------------------------
+
+From :doc:`/api/gallery/interpretability/attribution/plot_21_relevance_propagation`.
+The rule adds a small ``eps`` to each denominator. Raise it from ``1e-6`` to 10 with the
+``"zplus"`` rule. What happens to the conservation of relevance?
+
+.. dropdown:: Solution
+
+   The stabilizer takes a share of the relevance at every neuron, and more from weakly
+   excited ones. The map keeps all of the score at ``1e-6``, about two thirds at 1, and less
+   than a fifth at 10. A large value removes weak contributions and makes a map cleaner, but
+   the map no longer accounts for the whole score.
+
+   .. doctest::
+
+      >>> import numpy as np
+      >>> from generativeaikit import neural as nn
+      >>> from generativeaikit.interpretability import lrp, shape_images
+      >>> from generativeaikit.interpretability.utils.checkpoints import checkpoint, unpack
+      >>> model = unpack(checkpoint("image"), "model")
+      >>> x, y, _ = shape_images(400, seed=7)
+      >>> score = model(nn.Tensor(x)).data[np.arange(400), y]
+      >>> kept = [
+      ...     (lrp(model, x, y, rule="zplus", eps=eps).sum(axis=1) / score).mean()
+      ...     for eps in (1e-6, 1.0, 10.0)
+      ... ]
+      >>> bool(kept[0] > 0.999), bool(0.6 < kept[1] < 0.75), bool(kept[2] < 0.2)
+      (True, True, True)
+
+11. Is influence needed to find wrong labels?
+---------------------------------------------
+
+From :doc:`/api/gallery/interpretability/attribution/plot_22_influence_functions`.
+Rank the 400 training examples by their loss instead. Does self-influence find the wrong
+labels any better than this simpler score?
+
+.. dropdown:: Solution
+
+   No. Both find about half of the wrong labels in the top 40, and in the top 80 the loss is
+   ahead, about 34 to 28. Self-influence multiplies the size of the error by how unusual the input is,
+   so rare but correct images also rank high. Compare with the simple score before using the
+   expensive one. What influence adds is the link from a given test example to the training data.
+
+   .. doctest::
+
+      >>> import numpy as np
+      >>> from generativeaikit.interpretability import fit_softmax, self_influence, shape_images
+      >>> x, y, _ = shape_images(400, seed=2)
+      >>> mean = x.mean(axis=0)
+      >>> components = np.linalg.svd(x - mean, full_matrices=False)[2][:20]
+      >>> z = np.column_stack([(x - mean) @ components.T, np.ones(400)])
+      >>> rng = np.random.default_rng(0)
+      >>> flipped = rng.choice(400, 40, replace=False)
+      >>> y[flipped] = (y[flipped] + rng.integers(1, 4, 40)) % 4
+      >>> weight = fit_softmax(z, y, 4)
+      >>> logits = z @ weight
+      >>> loss = np.log(np.exp(logits).sum(axis=1)) - logits[np.arange(400), y]
+      >>> def found(score, n):
+      ...     return int(np.isin(np.argsort(-score)[:n], flipped).sum())
+      >>> influence = self_influence(weight, z, y)
+      >>> abs(found(influence, 40) - 20) <= 4, abs(found(loss, 40) - 20) <= 4
+      (True, True)
+      >>> found(loss, 80) > found(influence, 80)
+      True
+
+12. A map of something that is not there
+----------------------------------------
+
+From :doc:`/api/gallery/interpretability/attribution/plot_23_grad_cam`.
+Ask for a shape that is *not* in the scene. Is the map empty?
+
+.. dropdown:: Solution
+
+   Never. The absent class still has weak evidence somewhere, such as a shared corner or edge,
+   and the map shows it. Its peak is lower on average than for a present shape, but plots usually
+   rescale each map to its own maximum, which hides the difference. The logit says it plainly:
+   positive for present shapes on average, negative for absent ones. Look at the score before
+   the map.
+
+   .. doctest::
+
+      >>> import numpy as np
+      >>> from generativeaikit import neural as nn
+      >>> from generativeaikit.interpretability import grad_cam, shape_scenes, train_shape_cnn
+      >>> model = train_shape_cnn()
+      >>> scenes, labels = shape_scenes(400, seed=5)
+      >>> absent = np.array([min(set(range(4)) - set(pair)) for pair in labels.tolist()])
+      >>> peak = grad_cam(model, scenes, absent).max(axis=(1, 2))
+      >>> int((peak == 0).sum())
+      0
+      >>> bool(peak.mean() < 0.8 * grad_cam(model, scenes, labels[:, 0]).max(axis=(1, 2)).mean())
+      True
+      >>> with nn.no_grad():
+      ...     logits = model(scenes).data
+      >>> rows = np.arange(400)
+      >>> bool(logits[rows, labels[:, 0]].mean() > 0 > logits[rows, absent].mean())
+      True
+
+13. Does relevance notice the output layer?
+-------------------------------------------
+
+From :doc:`/api/gallery/interpretability/attribution/plot_24_saliency_sanity_checks`.
+Run the test on :func:`~generativeaikit.interpretability.lrp` with the ``"zplus"`` rule, on
+the inked entries only. Randomize the output layer, then every layer.
+
+.. dropdown:: Solution
+
+   With the output layer random, the map keeps its pattern: only its scale changes, and often
+   its sign, because the score it adds up to can now be negative. The rule
+   uses positive weights only, and passing back through several such layers mixes everything into
+   nearly one fixed pattern, whatever the output layer asks for. Sixt, Granz and Landgraf
+   analysed this effect in "When explanations lie" (*ICML*, 2020). Only when the lower layers
+   are random too does the map change. So this rule shows which pixels the lower layers use,
+   not why the network chose this class.
+
+   .. doctest::
+
+      >>> import numpy as np
+      >>> from generativeaikit import neural as nn
+      >>> from generativeaikit.interpretability import lrp, randomize_top_layers, shape_images
+      >>> x, y, _ = shape_images(2000, seed=0)
+      >>> model = nn.MLP([192, 64, 64, 64, 4], activation="relu", rng=0)
+      >>> opt = nn.AdamW(list(model.parameters()), lr=5e-3)
+      >>> rng = np.random.default_rng(0)
+      >>> for _ in range(400):
+      ...     i = rng.integers(0, 2000, 64)
+      ...     loss = nn.cross_entropy(model(nn.Tensor(x[i])), y[i])
+      ...     opt.zero_grad()
+      ...     loss.backward()
+      ...     opt.step()
+      >>> x, y, _ = shape_images(40, seed=1)
+      >>> trained = lrp(model, x, y, rule="zplus")
+      >>> def similarity(n_layers):
+      ...     maps = lrp(randomize_top_layers(model, n_layers), x, y, rule="zplus")
+      ...     pairs = zip(trained, maps, x > 0)
+      ...     return np.mean([abs(np.corrcoef(a[ink], b[ink])[0, 1]) for a, b, ink in pairs])
+      >>> bool(similarity(1) > 0.95), bool(similarity(4) < 0.4)
+      (True, True)
+
+14. Probing words the probe never saw
+-------------------------------------
+
+From :doc:`/api/gallery/interpretability/representations/plot_25_control_tasks`.
+Train the probes on 70% of the words and test them on the others. What happens to the
+control task, and to the word classes?
+
+.. dropdown:: Solution
+
+   The control falls to chance, 0.25, for both probes: a random label cannot be guessed for a
+   new word. The word classes are still read without error, even by the large probe, so the model
+   does place words of one class together. Holding out words is a second way to rule out
+   memorizing, and it gives the large probe credit that selectivity denied it.
+
+   .. doctest::
+
+      >>> import numpy as np
+      >>> from generativeaikit import neural as nn
+      >>> from generativeaikit.interpretability import (
+      ...     probe_selectivity, residual_streams, train_word_model, word_corpus
+      ... )
+      >>> model = train_word_model()
+      >>> train, classes = word_corpus(300, 11)
+      >>> test, _ = word_corpus(200, 12)
+      >>> with nn.no_grad():
+      ...     h, h_test = residual_streams(model, train)[0], residual_streams(model, test)[0]
+      >>> seen = np.random.default_rng(0).random(200) < 0.7
+      >>> a, b = seen[train], ~seen[test]
+      >>> for hidden in (0, 64):
+      ...     r = probe_selectivity(h[a], train[a], h_test[b], test[b], classes, hidden=hidden)
+      ...     print(bool(r.task > 0.95), bool(abs(r.control - 0.25) < 0.1))
+      True True
+      True True
+
+15. Where the variable lives
+----------------------------
+
+From :doc:`/api/gallery/interpretability/circuits/plot_26_causal_abstraction`.
+In the interchange-trained network, search layers 1, 2 and 3 for a one-dimensional
+subspace that acts as :math:`v_1`. In which layers does the variable exist?
+
+.. dropdown:: Solution
+
+   In layer 2, where it was trained to be, and mostly in layer 1, where it is already
+   forming (about 0.9). In layer 3 it is gone: the network has combined the two equalities
+   into the answer, and no swap there changes one without the other. A causal claim is about a
+   place in the network as well as a variable.
+
+   .. doctest::
+
+      >>> from generativeaikit.interpretability import (
+      ...     align_subspace, interchange_accuracy, train_equality
+      ... )
+      >>> model = train_equality(interchange_layer=2)
+      >>> accuracy = [interchange_accuracy(model, i, align_subspace(model, i)) for i in (1, 2, 3)]
+      >>> [bool(a > 0.8) for a in accuracy]
+      [True, True, False]

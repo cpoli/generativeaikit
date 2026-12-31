@@ -42,6 +42,17 @@ class ModularMLP(nn.Module):
 
     Hook points: ``hook_hidden`` (after the ReLU).
 
+    Parameters
+    ----------
+    p : int
+        The modulus: the number of input tokens and of output classes.
+    d_embed : int, default 32
+        Size of each number's embedding.
+    hidden : int, default 64
+        Number of ReLU units.
+    seed : int, default 0
+        Seed of the initial weights.
+
     Examples
     --------
     >>> import numpy as np
@@ -61,6 +72,18 @@ class ModularMLP(nn.Module):
         self.hook_hidden = HookPoint()
 
     def forward(self, pairs: np.ndarray) -> nn.Tensor:
+        """The logits of every possible sum.
+
+        Parameters
+        ----------
+        pairs : numpy.ndarray of int
+            ``(n, 2)`` numbers ``(a, b)``, each from 0 to ``p - 1``.
+
+        Returns
+        -------
+        Tensor
+            ``(n, p)`` logits.
+        """
         e = self.embed(np.asarray(pairs))
         h = self.hook_hidden(nn.relu(self.hidden(e.reshape(len(pairs), -1))))
         out: nn.Tensor = self.unembed(h)
@@ -68,7 +91,17 @@ class ModularMLP(nn.Module):
 
 
 def all_pairs(p: int) -> IntArray:
-    """Every ``(a, b)`` in row-major order, ``(p * p, 2)``.
+    """Every pair ``(a, b)`` in row-major order.
+
+    Parameters
+    ----------
+    p : int
+        The modulus.
+
+    Returns
+    -------
+    numpy.ndarray of int
+        ``(p * p, 2)`` pairs; row ``a * p + b`` is ``(a, b)``.
 
     Examples
     --------
@@ -81,6 +114,21 @@ def all_pairs(p: int) -> IntArray:
 
 def fourier_basis(p: int) -> FloatArray:
     """The orthonormal real Fourier basis of ``Z_p``: rows ``1, cos(w_1 x), sin(w_1 x), ...``.
+
+    Parameters
+    ----------
+    p : int
+        The modulus, odd.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(p, p)`` orthonormal rows; rows ``2 k - 1`` and ``2 k`` have frequency ``k``.
+
+    Raises
+    ------
+    ValueError
+        If ``p`` is even.
 
     Examples
     --------
@@ -104,6 +152,16 @@ def fourier_basis(p: int) -> FloatArray:
 def fourier_norms(embedding: FloatArray) -> FloatArray:
     """The embedding's norm at each frequency ``k = 1 .. (p - 1) / 2``.
 
+    Parameters
+    ----------
+    embedding : numpy.ndarray
+        ``(p, d)`` embedding, one row per number.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``((p - 1) / 2,)`` norms, frequency 1 first.
+
     Examples
     --------
     >>> import numpy as np
@@ -120,14 +178,38 @@ def fourier_norms(embedding: FloatArray) -> FloatArray:
 
 
 def key_frequencies(embedding: FloatArray, n: int = 3) -> IntArray:
-    """The ``n`` frequencies ``k`` with the largest embedding norm, in decreasing order."""
+    """The ``n`` frequencies ``k`` with the largest embedding norm, in decreasing order.
+
+    Parameters
+    ----------
+    embedding : numpy.ndarray
+        ``(p, d)`` embedding, one row per number.
+    n : int, default 3
+        How many frequencies to return.
+
+    Returns
+    -------
+    numpy.ndarray of int
+        ``(n,)`` frequencies, from 1 to ``(p - 1) / 2``.
+    """
     _validation.integer(n, "n", minimum=1)
     out: IntArray = (np.argsort(fourier_norms(embedding))[::-1][:n] + 1).astype(np.int64)
     return out
 
 
 def logit_table(model: ModularMLP) -> FloatArray:
-    """The logits of every pair, ``(p * p, p)`` in :func:`all_pairs` order."""
+    """The logits of every pair, in :func:`all_pairs` order.
+
+    Parameters
+    ----------
+    model : ModularMLP
+        The model to tabulate.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(p * p, p)`` logits.
+    """
     with nn.no_grad():
         out: FloatArray = model(all_pairs(model.p)).data
     return out
@@ -136,10 +218,17 @@ def logit_table(model: ModularMLP) -> FloatArray:
 def frequency_directions(p: int, freqs: IntArray) -> FloatArray:
     """Orthonormal functions of ``(a, b)``: ``cos(w_k (a + b))`` and ``sin(w_k (a + b))``.
 
+    Parameters
+    ----------
+    p : int
+        The modulus.
+    freqs : numpy.ndarray of int
+        The frequencies ``k``, from 1 to ``(p - 1) / 2``.
+
     Returns
     -------
-    ndarray
-        Shape ``(2 * len(freqs), p * p)``.
+    numpy.ndarray
+        ``(2 * len(freqs), p * p)`` directions, over pairs in :func:`all_pairs` order.
 
     Examples
     --------
@@ -161,6 +250,18 @@ def frequency_directions(p: int, freqs: IntArray) -> FloatArray:
 def restricted_logits(logits: FloatArray, freqs: IntArray) -> FloatArray:
     """Keep only the mean and the key-frequency components over ``(a, b)`` of each logit.
 
+    Parameters
+    ----------
+    logits : numpy.ndarray
+        ``(p * p, p)`` table from :func:`logit_table`.
+    freqs : numpy.ndarray of int
+        The key frequencies to keep.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(p * p, p)`` logits.
+
     Examples
     --------
     >>> import numpy as np
@@ -177,7 +278,20 @@ def restricted_logits(logits: FloatArray, freqs: IntArray) -> FloatArray:
 
 
 def excluded_logits(logits: FloatArray, freqs: IntArray) -> FloatArray:
-    """Remove the key-frequency components over ``(a, b)`` from each logit."""
+    """Remove the key-frequency components over ``(a, b)`` from each logit.
+
+    Parameters
+    ----------
+    logits : numpy.ndarray
+        ``(p * p, p)`` table from :func:`logit_table`.
+    freqs : numpy.ndarray of int
+        The key frequencies to remove.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(p * p, p)`` logits.
+    """
     L = np.asarray(logits, dtype=float)
     D = frequency_directions(L.shape[1], freqs)
     out: FloatArray = L - D.T @ (D @ L)
@@ -185,7 +299,19 @@ def excluded_logits(logits: FloatArray, freqs: IntArray) -> FloatArray:
 
 
 def table_loss(logits: FloatArray, rows: IntArray | None = None) -> float:
-    """Cross-entropy of a logit table against ``(a + b) mod p`` on ``rows`` (all by default).
+    """Cross-entropy of a logit table against ``(a + b) mod p``.
+
+    Parameters
+    ----------
+    logits : numpy.ndarray
+        ``(p * p, p)`` table from :func:`logit_table`.
+    rows : numpy.ndarray of int, optional
+        The pairs to average over, as row indices; all by default.
+
+    Returns
+    -------
+    float
+        Mean loss in nats; ``log p`` for a uniform guess.
 
     Examples
     --------
@@ -218,6 +344,34 @@ def train_grokking(
 
     The key frequencies are those of the final embedding; the restricted loss is measured
     on every pair and the excluded loss on the training pairs, as in Nanda et al.
+
+    Parameters
+    ----------
+    p : int, default 31
+        The modulus, odd.
+    d_embed : int, default 32
+        Size of each number's embedding.
+    hidden : int, default 64
+        Number of ReLU units.
+    train_fraction : float, default 0.5
+        Share of the ``p * p`` pairs used for training; the rest are the test set.
+    steps : int, default 2000
+        Optimizer steps.
+    lr : float, default 0.01
+        Learning rate.
+    weight_decay : float, default 0.5
+        AdamW weight decay, which drives the late generalization.
+    log_every : int, default 50
+        Steps between two logged measurements.
+    n_key : int, default 3
+        Number of key frequencies.
+    seed : int, default 0
+        Seed of the split and the initial weights.
+
+    Returns
+    -------
+    GrokRun
+        The trained model with its curves and progress measures.
 
     Examples
     --------

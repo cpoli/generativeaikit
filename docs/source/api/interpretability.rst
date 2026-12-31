@@ -10,10 +10,14 @@ Tools for opening up the models of the other domains, at a size where every clai
 checked against the truth. Hooks expose any activation of a model for caching or
 replacement. The attribution methods (saliency, occlusion, the deconvnet, LIME, SHAP,
 integrated gradients and TCAV) explain a small convolutional classifier of shape images,
-and Kernel SHAP is checked against exact Shapley values on four features. The
+and Kernel SHAP is checked against exact Shapley values on four features. Relevance
+propagation and DeepLIFT split a score exactly, Grad-CAM locates it in a convolutional
+network, influence functions trace it to training examples, and randomizing the weights
+tests whether a map depends on the model at all. The
 representation tools are linear probes, the logit and tuned lenses, and steering and
-reading vectors. The circuit tools cover the QK and OV circuits, composition scores,
-induction heads, activation patching, causal tracing and ROME. The feature tools are toy
+reading vectors, with control tasks to tell what a probe memorized. The circuit tools cover the QK and OV circuits, composition scores,
+induction heads, activation patching, causal tracing, ROME and interchange interventions, which test a
+whole algorithm. The feature tools are activation maximization, toy
 models of superposition, sparse autoencoders and transcoders, and attribution graphs
 built from transcoders. Grokking comes with its Fourier progress measures.
 
@@ -52,6 +56,30 @@ Gradient and perturbation attribution
 .. automodule:: generativeaikit.interpretability.systems.attribution
    :members:
 
+Relevance propagation and DeepLIFT
+----------------------------------
+
+.. automodule:: generativeaikit.interpretability.systems.relevance
+   :members:
+
+Grad-CAM
+--------
+
+.. automodule:: generativeaikit.interpretability.systems.gradcam
+   :members:
+
+Sanity checks for saliency maps
+-------------------------------
+
+.. automodule:: generativeaikit.interpretability.systems.sanity
+   :members:
+
+Influence functions
+-------------------
+
+.. automodule:: generativeaikit.interpretability.systems.influence
+   :members:
+
 Surrogates and Shapley values
 -----------------------------
 
@@ -76,6 +104,12 @@ Probes and lenses
 .. automodule:: generativeaikit.interpretability.systems.probes
    :members:
 
+Control tasks for probes
+------------------------
+
+.. automodule:: generativeaikit.interpretability.systems.control
+   :members:
+
 Circuits
 --------
 
@@ -88,10 +122,22 @@ Activation patching and causal tracing
 .. automodule:: generativeaikit.interpretability.systems.patching
    :members:
 
+Causal abstraction
+------------------
+
+.. automodule:: generativeaikit.interpretability.systems.abstraction
+   :members:
+
 Model editing and steering
 --------------------------
 
 .. automodule:: generativeaikit.interpretability.systems.editing
+   :members:
+
+Activation maximization
+-----------------------
+
+.. automodule:: generativeaikit.interpretability.systems.visualization
    :members:
 
 Superposition

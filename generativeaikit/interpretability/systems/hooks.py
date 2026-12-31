@@ -44,12 +44,33 @@ class HookPoint(nn.Module):
     """
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """Return ``x`` unchanged."""
+        """Return ``x`` unchanged.
+
+        Parameters
+        ----------
+        x : Tensor
+            The activation, of any shape.
+
+        Returns
+        -------
+        Tensor
+            The same tensor.
+        """
         return x
 
 
 def named_modules(model: nn.Module) -> dict[str, nn.Module]:
     """Every sub-module of ``model`` by dotted name (the root itself is ``""``).
+
+    Parameters
+    ----------
+    model : ~generativeaikit.neural.Module
+        The root module.
+
+    Returns
+    -------
+    dict
+        ``{dotted name: module}``.
 
     Examples
     --------
@@ -69,7 +90,18 @@ def named_modules(model: nn.Module) -> dict[str, nn.Module]:
 
 
 def hook_names(model: nn.Module) -> list[str]:
-    """The names of every :class:`HookPoint` in ``model``, sorted."""
+    """The names of every :class:`HookPoint` in ``model``, sorted.
+
+    Parameters
+    ----------
+    model : ~generativeaikit.neural.Module
+        The root module.
+
+    Returns
+    -------
+    list of str
+        Dotted names, valid for :func:`hooks` and :func:`run_with_cache`.
+    """
     return [n for n, m in named_modules(model).items() if isinstance(m, HookPoint)]
 
 
@@ -80,10 +112,11 @@ def hooks(model: nn.Module, fns: Mapping[str, Hook]) -> Iterator[None]:
     Parameters
     ----------
     model : ~generativeaikit.neural.Module
+        The model to run inside the block.
     fns : mapping
-        ``{dotted module name: hook}``; a hook returns a replacement
-        :class:`~generativeaikit.neural.Tensor` or ``None``. Hooks see and return tensors, so a
-        replacement built from ``neural`` operations keeps gradients flowing.
+        ``{dotted module name: hook}``; a hook is called as ``hook(output, name)`` and returns a
+        replacement :class:`~generativeaikit.neural.Tensor` or ``None``. Hooks see and return
+        tensors, so a replacement built from ``neural`` operations keeps gradients flowing.
 
     Raises
     ------
@@ -142,13 +175,14 @@ def run_with_cache(
     Parameters
     ----------
     model : ~generativeaikit.neural.Module
+        The model to call.
     *args
         The model's inputs.
     names : sequence of str, optional
         What to cache; every :class:`HookPoint` by default.
     fns : mapping, optional
-        Extra hooks that run first (for example a patch), so the cache records what
-        downstream modules actually saw.
+        Extra hooks that run first (for example a patch), so the cache records what downstream
+        modules actually saw.
 
     Returns
     -------
@@ -184,12 +218,17 @@ def patch_hook(value: np.ndarray, index: Any = Ellipsis) -> Hook:
 
     Parameters
     ----------
-    value : ndarray
-        An activation of the same shape as the hooked output, usually from a cache of
-        another run.
-    index
-        Which entries to overwrite, as a NumPy index (for example
-        ``(slice(None), -1, 2)`` for head 2 at the last position).
+    value : numpy.ndarray
+        An activation of the same shape as the hooked output, usually from a cache of another run.
+    index : optional
+        Which entries to overwrite, as a NumPy index (for example ``(slice(None), -1, 2)`` for
+        head 2 at the last position); all by default.
+
+    Returns
+    -------
+    callable
+        A hook for :func:`hooks`. It raises :class:`ValueError` when the hooked output does not
+        have the shape of ``value``.
 
     Examples
     --------

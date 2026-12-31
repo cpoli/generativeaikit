@@ -12,22 +12,26 @@ Interpretability: breakthroughs
 
 Interpretability asks why a trained network gives the answer it gives. This page follows
 two lines of work. The first explains a single *output*: it assigns credit for one
-prediction to the input, through gradients (saliency, integrated gradients),
+prediction to the input, through gradients (saliency, integrated gradients, Grad-CAM),
+relevance passed back layer by layer (LRP, DeepLIFT),
 perturbations (occlusion, LIME), cooperative game theory (SHAP) or human concepts
-(TCAV). It ends with a warning that a plausible heat map, attention included, is not
-always a faithful one.
+(TCAV), or to the training data (influence functions). It ends with two warnings that a
+plausible heat map, attention included, is not always a faithful one.
 
-The second line explains the *mechanism*. Probes and the logit lens read what the
+The second line explains the *mechanism*. Activation maximization asks what a unit
+responds to. Probes, with their control tasks, and the logit lens read what the
 intermediate layers represent. The transformer-circuits framework and induction heads
 read whole algorithms off the weights. Activation patching, causal tracing and ROME
-find where a behaviour lives and rewrite it there. Superposition explains why single
+find where a behaviour lives and rewrite it there, and causal abstraction tests whether a
+network follows a given algorithm. Superposition explains why single
 neurons are hard to read, and sparse autoencoders, transcoders and attribution graphs
 undo it, so that a prompt's computation can be drawn as a graph of features.
 
 Each entry links the code and a gallery example. The models are tiny: an MLP that
 classifies 8x8 shape images, and transformers of one to three layers trained on
 induction sequences, indirect-object prompts, 6x6 Othello and a table of 48 synthetic
-facts. At that size the exact checks are possible: Kernel SHAP against the exact
+facts. A small convolutional network, an equality network and a one-layer word model are
+trained inside their examples in a few seconds. At that size the exact checks are possible: Kernel SHAP against the exact
 Shapley values, completeness of integrated gradients, an SAE against the known feature
 directions, an attribution graph that reproduces the model's logit to 1e-8. The
 mechanisms the papers found in large models are not always the ones a tiny model
@@ -36,6 +40,32 @@ learns. Where they differ, the entries say so.
 .. contents:: Timeline
    :local:
    :depth: 1
+
+2009 -- Erhan, Bengio, Courville and Vincent's activation maximization
+----------------------------------------------------------------------
+
+Which input does a unit respond to most? Erhan and colleagues found it by gradient ascent
+on the input itself, with the weights held fixed:
+
+.. math::
+
+    x^* = \arg\max_{x \in [0, 1]^d} \; a(x) - \lambda \sum_{i \sim j} (x_i - x_j)^2 .
+
+They constrained the norm of :math:`x`. The penalty on differences between neighbouring
+pixels shown here is one of the later regularizers. Olah, Mordvintsev and Schubert (2017)
+showed that suppressing such high frequencies makes the images of large vision networks
+readable. Without it, the search finds noise that excites the unit and resembles no data.
+
+*Implementation:* :func:`~generativeaikit.interpretability.systems.visualization.maximize_activation` and
+:func:`~generativeaikit.interpretability.systems.visualization.roughness` on the logits of
+the 8x8 shape classifier. The optimized images excite each class at least twice as much as
+the best of 3000 real images, but none looks like a clean drawing of its shape.
+
+*References:* D. Erhan, Y. Bengio, A. Courville and P. Vincent, "Visualizing higher-layer
+features of a deep network", Technical Report 1341, Université de Montréal, 2009. C. Olah,
+A. Mordvintsev and L. Schubert, "Feature visualization", *Distill*, 2(11), 2017.
+
+.. minigallery:: ../../examples/interpretability/features/plot_20_activation_maximization.py
 
 2013 -- Simonyan, Vedaldi and Zisserman's saliency maps
 -------------------------------------------------------
@@ -85,6 +115,36 @@ logit more than twice as much as hiding random ones.
 networks", *ECCV*, 818--833, 2014.
 
 .. minigallery:: ../../examples/interpretability/attribution/plot_02_occlusion_deconvnet.py
+
+2015 -- Bach et al.'s layer-wise relevance propagation
+------------------------------------------------------
+
+A gradient says how a score would change. Bach and colleagues asked how the score is made
+up, and sent it back through the network so that each layer passes on what it receives:
+
+.. math::
+
+    R_i = \sum_j \frac{a_i w_{ij}}{\sum_{i'} a_{i'} w_{i'j} + b_j}\, R_j,
+    \qquad \sum_i R_i \approx f(x).
+
+In a ReLU network this basic rule equals gradient times input, so it still misses a
+saturated unit. DeepLIFT (Shrikumar, Greenside and Kundaje, 2017) propagates the difference
+from a reference input instead, and its contributions add up to :math:`f(x) - f(x')`
+exactly.
+
+*Implementation:* :func:`~generativeaikit.interpretability.systems.relevance.lrp` with the
+epsilon and positive-weight rules, and
+:func:`~generativeaikit.interpretability.systems.relevance.deeplift` with the rescale rule, on the
+shape classifier. Blackening the four most relevant pixels lowers the score more than three
+times as much as blackening four random pixels of the shape.
+
+*References:* S. Bach, A. Binder, G. Montavon, F. Klauschen, K.-R. Müller and W. Samek, "On
+pixel-wise explanations for non-linear classifier decisions by layer-wise relevance
+propagation", *PLOS ONE*, 10(7), e0130140, 2015. A. Shrikumar, P. Greenside and A. Kundaje,
+"Learning important features through propagating activation differences", *ICML*,
+3145--3153, 2017.
+
+.. minigallery:: ../../examples/interpretability/attribution/plot_21_relevance_propagation.py
 
 2016 -- Ribeiro, Singh and Guestrin's LIME
 ------------------------------------------
@@ -187,6 +247,60 @@ predictions", *NeurIPS*, 4765--4774, 2017; L. S. Shapley, "A value for n-person 
 
 .. minigallery:: ../../examples/interpretability/attribution/plot_06_shap.py
 
+2017 -- Koh and Liang's influence functions
+-------------------------------------------
+
+A prediction can be explained by the data instead of the input: which training examples is
+it owed to? Leaving out example :math:`i` and retraining would tell. The influence function,
+introduced in robust statistics by Hampel (1974), estimates the change to first order,
+
+.. math::
+
+    \ell_{\mathrm{test}}(\theta_{-i}) - \ell_{\mathrm{test}}(\theta) \approx
+    \frac{1}{n}\, \nabla \ell_{\mathrm{test}}^\top H^{-1} \nabla \ell_i ,
+
+with :math:`H` the Hessian of the training loss. Koh and Liang made it practical for large
+models with Hessian-vector products, and used it to find mislabelled examples.
+
+*Implementation:* :func:`~generativeaikit.interpretability.systems.influence.influence_on_loss`,
+:func:`~generativeaikit.interpretability.systems.influence.self_influence` and
+:func:`~generativeaikit.interpretability.systems.influence.leave_one_out` for softmax
+regression, where the Hessian is exact and every prediction can be checked by retraining.
+The correlation with the truth is 0.99, though the changes are underestimated by about a
+quarter. Self-influence finds wrong labels, but here no better than the training loss does.
+
+*References:* P. W. Koh and P. Liang, "Understanding black-box predictions via influence
+functions", *ICML*, 2017. F. R. Hampel, "The influence curve and its role in robust
+estimation", *Journal of the American Statistical Association*, 69(346), 383--393, 1974.
+
+.. minigallery:: ../../examples/interpretability/attribution/plot_22_influence_functions.py
+
+2017 -- Selvaraju et al.'s Grad-CAM
+-----------------------------------
+
+The last convolutional layer still knows where things are and already responds to what they
+are. Grad-CAM weights its channels :math:`A^k` by the average gradient of the class score:
+
+.. math::
+
+    \alpha_k = \frac{1}{Z} \sum_{ij} \frac{\partial y_c}{\partial A^k_{ij}},
+    \qquad L_c = \mathrm{relu}\Bigl(\sum_k \alpha_k A^k\Bigr).
+
+The class activation map of Zhou and colleagues (2016) needed a network that ends in average
+pooling and one linear layer. Grad-CAM gives the same map there and applies to any
+convolutional network.
+
+*Implementation:* :func:`~generativeaikit.interpretability.systems.gradcam.grad_cam` on a small
+convolutional network trained on single shapes. In scenes with two shapes, most of the map
+falls on the side of the shape it is asked about in about 95% of cases.
+
+*References:* R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh and D. Batra,
+"Grad-CAM: Visual explanations from deep networks via gradient-based localization", *ICCV*,
+618--626, 2017. B. Zhou, A. Khosla, A. Lapedriza, A. Oliva and A. Torralba, "Learning deep
+features for discriminative localization", *CVPR*, 2921--2929, 2016.
+
+.. minigallery:: ../../examples/interpretability/attribution/plot_23_grad_cam.py
+
 2018 -- Kim et al.'s testing with concept activation vectors
 ------------------------------------------------------------
 
@@ -213,6 +327,32 @@ concept activation vectors (TCAV)", *ICML*, 2668--2677, 2018.
 
 .. minigallery:: ../../examples/interpretability/representations/plot_07_tcav.py
 
+2018 -- Adebayo et al.'s sanity checks for saliency maps
+--------------------------------------------------------
+
+A saliency map can look right and say nothing about the model. Adebayo and colleagues
+replaced the trained weights by random ones, from the output layer down, and compared the
+maps by rank correlation:
+
+.. math::
+
+    \rho\bigl(|M(x; \theta)|, |M(x; \theta_{\mathrm{random}})|\bigr).
+
+A map that explains what the network learned must change. The plain gradient and Grad-CAM
+passed. Guided backpropagation did not: it acts partly as an edge detector.
+
+*Implementation:* :func:`~generativeaikit.interpretability.systems.sanity.randomize_top_layers` and
+:func:`~generativeaikit.interpretability.systems.sanity.rank_correlation` on a four-layer shape
+classifier. The gradient's map is forgotten layer by layer. Gradient times input still
+scores 0.98 with every weight random, because it shows the input. On the inked pixels alone
+nothing is left. Guided backpropagation reacts more slowly than the gradient but, in this
+small dense network, does change in the end.
+
+*References:* J. Adebayo, J. Gilmer, M. Muelly, I. Goodfellow, M. Hardt and B. Kim, "Sanity
+checks for saliency maps", *NeurIPS*, 2018.
+
+.. minigallery:: ../../examples/interpretability/attribution/plot_24_saliency_sanity_checks.py
+
 2019 -- Jain and Wallace: attention is not explanation
 ------------------------------------------------------
 
@@ -237,6 +377,30 @@ text classification datasets.
 3543--3556, 2019.
 
 .. minigallery:: ../../examples/interpretability/attribution/plot_08_attention_explanation.py
+
+2019 -- Hewitt and Liang's control tasks for probes
+---------------------------------------------------
+
+A probe that reads a property with high accuracy may have learned the property itself.
+Hewitt and Liang gave every word type a random label and trained the same probe on those.
+Only memorizing the words can solve this control task, so
+
+.. math::
+
+    \text{selectivity} = \text{accuracy}_\text{property} - \text{accuracy}_\text{control}
+
+measures how far the probe's success reflects the representation.
+
+*Implementation:* :func:`~generativeaikit.interpretability.systems.control.probe_selectivity` on
+the states of a small transformer trained on a language with four hidden word classes,
+instead of ELMo and part-of-speech tags. Every probe reads the class perfectly. A probe with
+64 hidden units also learns the random labels from the embeddings, so its selectivity there
+is zero; the linear probe's is 0.54.
+
+*References:* J. Hewitt and P. Liang, "Designing and interpreting probes with control tasks",
+*EMNLP-IJCNLP*, 2733--2743, 2019.
+
+.. minigallery:: ../../examples/interpretability/representations/plot_25_control_tasks.py
 
 2020 -- nostalgebraist's logit lens
 -----------------------------------
@@ -293,6 +457,37 @@ baseline for every score.
 transformer circuits", Transformer Circuits Thread, 2021.
 
 .. minigallery:: ../../examples/interpretability/circuits/plot_10_circuits_framework.py
+
+2021 -- Geiger et al.'s causal abstraction
+------------------------------------------
+
+Does a network that solves a task use the algorithm we have in mind? If a part
+:math:`\Pi h` of its hidden state plays the role of a variable of the algorithm, then
+copying that part from a source input into a base input,
+
+.. math::
+
+    h \leftarrow h_{\mathrm{base}} + \Pi\,(h_{\mathrm{source}} - h_{\mathrm{base}}),
+
+must change the output exactly as changing the variable changes the algorithm. The share of
+agreement is the interchange intervention accuracy. Later work trained networks to pass the
+test (2022) and searched for the subspace :math:`\Pi` by gradient descent (2023).
+
+*Implementation:* :func:`~generativeaikit.interpretability.systems.abstraction.interchange_accuracy`,
+:func:`~generativeaikit.interpretability.systems.abstraction.align_subspace` and
+:func:`~generativeaikit.interpretability.systems.abstraction.train_equality` on the task
+:math:`(a = b) = (c = d)`, instead of the paper's language-inference models. The ordinary
+network solves the task, yet no subspace found in its second hidden layer acts as
+:math:`a = b`: accuracy stays below 0.7, against 0.53 for no swap. After interchange
+training a single direction does, with accuracy 1.
+
+*References:* A. Geiger, H. Lu, T. Icard and C. Potts, "Causal abstractions of neural
+networks", *NeurIPS*, 2021. A. Geiger et al., "Inducing causal structure for interpretable
+neural networks", *ICML*, 7324--7338, 2022. A. Geiger, Z. Wu, C. Potts, T. Icard and N. D.
+Goodman, "Finding alignments between interpretable causal variables and distributed neural
+representations", arXiv:2303.02536, 2023.
+
+.. minigallery:: ../../examples/interpretability/circuits/plot_26_causal_abstraction.py
 
 2022 -- Olsson et al.'s induction heads
 ---------------------------------------

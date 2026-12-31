@@ -2,5 +2,6 @@ Attribution
 -----------
 
 Which inputs a prediction depends on: gradients, occlusion, local surrogates, Shapley
-values and path integrals on a small shape classifier, and whether attention weights
-explain a prediction.
+values, path integrals, relevance propagation and Grad-CAM on small shape classifiers.
+Influence functions trace a prediction to the training data, and two examples ask whether
+attention weights and saliency maps explain anything.

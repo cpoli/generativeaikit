@@ -36,9 +36,23 @@ def _attention_only(model: HookedTransformer) -> None:
 
 
 def qk_circuit(model: HookedTransformer, layer: int, head: int) -> FloatArray:
-    """Token-to-token attention scores ``W_E W_Q W_K^T W_E^T`` ``(vocab, vocab)``.
+    """Token-to-token attention scores ``W_E W_Q W_K^T W_E^T`` of one head.
 
-    Row: the query token; column: the key token (positional embeddings left out).
+    Positional embeddings and the ``1 / sqrt(d_head)`` factor are left out.
+
+    Parameters
+    ----------
+    model : HookedTransformer
+        The model. Its MLPs and norms are ignored, so the result is exact only without them.
+    layer : int
+        The head's block.
+    head : int
+        The head within the block.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(vocab, vocab)`` scores: the query token by row, the key token by column.
     """
     Wq, Wk, _, _ = head_weights(model.blocks[layer].attn)
     E = model.tok.weight.data
@@ -47,7 +61,22 @@ def qk_circuit(model: HookedTransformer, layer: int, head: int) -> FloatArray:
 
 
 def ov_circuit(model: HookedTransformer, layer: int, head: int) -> FloatArray:
-    """What attending to a token does to the logits: ``W_E W_V W_O W_U`` ``(vocab, n_out)``."""
+    """What attending to a token does to the logits: ``W_E W_V W_O W_U`` of one head.
+
+    Parameters
+    ----------
+    model : HookedTransformer
+        The model. Its MLPs and norms are ignored, so the result is exact only without them.
+    layer : int
+        The head's block.
+    head : int
+        The head within the block.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(vocab, n_out)`` logit changes: the attended token by row, the output by column.
+    """
     _, _, Wv, Wo = head_weights(model.blocks[layer].attn)
     E = model.tok.weight.data
     out: FloatArray = E @ Wv[head] @ Wo[head] @ model.unembed.weight.data
@@ -56,6 +85,16 @@ def ov_circuit(model: HookedTransformer, layer: int, head: int) -> FloatArray:
 
 def copying_score(matrix: FloatArray) -> float:
     """``sum(eigenvalues) / sum(|eigenvalues|)``: near 1 for a head that copies tokens.
+
+    Parameters
+    ----------
+    matrix : numpy.ndarray
+        ``(vocab, vocab)`` OV circuit.
+
+    Returns
+    -------
+    float
+        From -1 to 1; positive when attending to a token raises its own logit on the whole.
 
     Examples
     --------
@@ -69,6 +108,18 @@ def copying_score(matrix: FloatArray) -> float:
 
 def composition_score(first: FloatArray, second: FloatArray) -> float:
     """``||A B||_F / (||A||_F ||B||_F)``: how much of ``B`` reads what ``A`` writes.
+
+    Parameters
+    ----------
+    first : numpy.ndarray
+        ``(d, d)`` matrix ``A`` of the earlier head, acting on row vectors.
+    second : numpy.ndarray
+        ``(d, d)`` matrix ``B`` of the later head.
+
+    Returns
+    -------
+    float
+        From 0 (``B`` ignores what ``A`` writes) to 1.
 
     Examples
     --------
@@ -84,12 +135,26 @@ def composition_score(first: FloatArray, second: FloatArray) -> float:
 def composition_scores(model: HookedTransformer, kind: str, earlier: int = 0) -> FloatArray:
     """Q-, K- or V-composition of every head of layer ``earlier`` into the next layer.
 
+    Parameters
+    ----------
+    model : HookedTransformer
+        The model. Its MLPs and norms are ignored, so the result is exact only without them.
+    kind : {"q", "k", "v"}
+        Which input of the later heads to test.
+    earlier : int, default 0
+        The earlier layer; it is compared with layer ``earlier + 1``.
+
     Returns
     -------
-    ndarray
-        Shape ``(H, H)``, ``[h_earlier, h_later]``. With row vectors, K-composition is
-        ``score(W_OV^1, (W_QK^2)^T)``, Q-composition ``score(W_OV^1, W_QK^2)`` and
-        V-composition ``score(W_OV^1, W_OV^2)``.
+    numpy.ndarray
+        ``(H, H)`` scores, ``[h_earlier, h_later]``. With row vectors, K-composition is
+        ``score(W_OV^1, (W_QK^2)^T)``, Q-composition ``score(W_OV^1, W_QK^2)`` and V-composition
+        ``score(W_OV^1, W_OV^2)``.
+
+    Raises
+    ------
+    ValueError
+        If ``kind`` is unknown.
     """
     if kind not in ("q", "k", "v"):
         raise ValueError(f"kind must be 'q', 'k' or 'v', got {kind!r}")
@@ -112,6 +177,23 @@ def path_logits(model: HookedTransformer, ids: IntArray) -> dict[str, FloatArray
     The attention patterns are taken from the actual run and held fixed, so each path is
     linear: ``"direct"`` is the embedding read by the unembedding, ``"L0H1"`` one head,
     ``"L0H1>L1H0"`` a virtual head through two layers. The values sum to the logits.
+
+    Parameters
+    ----------
+    model : HookedTransformer
+        An attention-only model without norms.
+    ids : numpy.ndarray of int
+        ``(B, T)`` tokens.
+
+    Returns
+    -------
+    dict
+        ``{path: logits}``, each array ``(B, T, n_out)``.
+
+    Raises
+    ------
+    ValueError
+        If the model has MLPs or norms.
 
     Examples
     --------
@@ -143,9 +225,17 @@ def path_logits(model: HookedTransformer, ids: IntArray) -> dict[str, FloatArray
 
 
 def previous_token_scores(pattern: FloatArray) -> FloatArray:
-    """Mean attention from each position to the one before, per head: ``(H,)``.
+    """Mean attention of each head from a position to the one before it.
 
-    ``pattern`` is a cached ``hook_pattern`` ``(B, H, T, T)``.
+    Parameters
+    ----------
+    pattern : numpy.ndarray
+        ``(B, H, T, T)`` attention, a cached ``hook_pattern``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(H,)`` scores in ``[0, 1]``.
     """
     p = np.asarray(pattern)
     T = p.shape[-1]
@@ -154,8 +244,22 @@ def previous_token_scores(pattern: FloatArray) -> FloatArray:
 
 
 def induction_scores(pattern: FloatArray, half: int) -> FloatArray:
-    """Mean attention, on a sequence repeated after ``half`` tokens, to the token that
-    followed the earlier copy of the current one: ``(H,)``.
+    """Mean attention of each head to the token that followed the earlier copy.
+
+    Measured on sequences repeated after ``half`` tokens, such as those of
+    :func:`~generativeaikit.interpretability.repeated_tokens`.
+
+    Parameters
+    ----------
+    pattern : numpy.ndarray
+        ``(B, H, T, T)`` attention, a cached ``hook_pattern``.
+    half : int
+        Length of the repeated block.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(H,)`` scores in ``[0, 1]``; an induction head is near 1.
 
     Examples
     --------

@@ -66,6 +66,23 @@ def _build(config: list[int]) -> nn.Module:
 def pack(model: nn.Module, prefix: str) -> dict[str, npt.NDArray[Any]]:
     """The arrays that store ``model`` under ``prefix``.
 
+    Parameters
+    ----------
+    model : ~generativeaikit.neural.Module
+        A model of one of the kinds the checkpoints use.
+    prefix : str
+        The name to store it under, so that one file can hold several models.
+
+    Returns
+    -------
+    dict
+        ``{key: array}``: the configuration, and the weights as float32.
+
+    Raises
+    ------
+    TypeError
+        If this kind of model cannot be packed.
+
     Examples
     --------
     >>> m = ToyModel(4, 2, seed=0)
@@ -83,10 +100,20 @@ def unpack(arrays: Mapping[str, npt.NDArray[Any]], prefix: str) -> Any:
 
     Parameters
     ----------
-    arrays : mapping of str to ndarray
-        Arrays from :func:`pack` or :func:`checkpoint`.
+    arrays : mapping
+        ``{key: array}`` from :func:`pack` or :func:`checkpoint`.
     prefix : str
         The name the model was packed under.
+
+    Returns
+    -------
+    ~generativeaikit.neural.Module
+        The model, ready to run.
+
+    Raises
+    ------
+    ValueError
+        If the stored kind of model is unknown.
 
     Examples
     --------
@@ -107,5 +134,16 @@ def unpack(arrays: Mapping[str, npt.NDArray[Any]], prefix: str) -> Any:
 
 
 def checkpoint(slug: str) -> dict[str, npt.NDArray[Any]]:
-    """Load ``generativeaikit/_checkpoints/interpretability_<slug>.npz``."""
+    """Load ``generativeaikit/_checkpoints/interpretability_<slug>.npz``.
+
+    Parameters
+    ----------
+    slug : str
+        The part of the file name after ``interpretability_``.
+
+    Returns
+    -------
+    dict
+        ``{key: array}``, to be read with :func:`unpack`.
+    """
     return _checkpoints.load(f"interpretability_{slug}")

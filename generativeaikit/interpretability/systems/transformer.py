@@ -32,6 +32,15 @@ class HeadAttention(nn.Module):
     Hook points: ``hook_pattern`` ``(B, H, T, T)``, ``hook_z`` ``(B, T, H, d_head)`` (the
     weighted values before the output projection).
 
+    Parameters
+    ----------
+    d_model : int
+        Size of the residual stream, a multiple of ``n_heads``.
+    n_heads : int
+        Number of heads ``H``; each has ``d_head = d_model // n_heads``.
+    rng : int or numpy.random.Generator, optional
+        Seed or generator of the initial weights.
+
     Examples
     --------
     >>> import numpy as np
@@ -48,7 +57,18 @@ class HeadAttention(nn.Module):
         self.hook_z = HookPoint()
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """Attend over ``x`` of shape ``(B, T, d_model)``."""
+        """Attend over ``x``; each position sees itself and earlier ones.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(B, T, d_model)`` activations.
+
+        Returns
+        -------
+        Tensor
+            ``(B, T, d_model)`` sum of the heads' outputs.
+        """
         B, T, D = x.shape
         H, d = self.n_heads, self.d_head
         qkv = self.attn.qkv(x).reshape(B, T, 3, H, d)
@@ -66,6 +86,19 @@ class HookedBlock(nn.Module):
 
     Hook points: ``hook_resid_pre``, ``hook_attn_out``, ``hook_resid_mid``,
     ``hook_mlp_in``, ``hook_mlp_out``, ``hook_resid_post`` (the MLP ones only with an MLP).
+
+    Parameters
+    ----------
+    d_model : int
+        Size of the residual stream, a multiple of ``n_heads``.
+    n_heads : int
+        Number of attention heads.
+    rng : int or numpy.random.Generator, optional
+        Seed or generator of the initial weights.
+    mlp : bool, default True
+        Include the MLP sublayer.
+    norm : bool, default True
+        Include the layer norms.
     """
 
     def __init__(
@@ -91,7 +124,18 @@ class HookedBlock(nn.Module):
         self.hook_resid_post = HookPoint()
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """Apply the block to ``(B, T, d_model)``."""
+        """Add the attention's output, then the MLP's, to the residual stream.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(B, T, d_model)`` residual stream.
+
+        Returns
+        -------
+        Tensor
+            ``(B, T, d_model)`` updated stream.
+        """
         x = self.hook_resid_pre(x)
         h = x if self.ln1 is None else self.ln1(x)
         x = self.hook_resid_mid(x + self.hook_attn_out(self.attn(h)))
@@ -107,13 +151,21 @@ class HookedTransformer(nn.Module):
 
     Parameters
     ----------
-    vocab, d_model, n_layers, n_heads, context : int
-        The shape.
-    seed : int
+    vocab : int
+        Number of distinct tokens.
+    d_model : int
+        Size of the residual stream, a multiple of ``n_heads``.
+    n_layers : int
+        Number of blocks ``L``.
+    n_heads : int
+        Attention heads per block ``H``.
+    context : int
+        Longest sequence the learned positions cover.
+    seed : int, default 2026
         Seed of the initial weights.
-    mlp, norm : bool
-        Include the MLP sublayers and the layer norms (``False, False`` gives the
-        attention-only model of Elhage et al. 2021).
+    mlp, norm : bool, default True
+        Include the MLP sublayers and the layer norms (``False, False`` gives the attention-only
+        model of Elhage et al. 2021).
     n_out : int, optional
         Output classes; ``vocab`` by default.
 
@@ -168,7 +220,23 @@ class HookedTransformer(nn.Module):
         self.hook_resid_final = HookPoint()
 
     def residual(self, ids: Array) -> nn.Tensor:
-        """The residual stream after the last block, before ``ln_f``."""
+        """The residual stream after the last block, before ``ln_f``.
+
+        Parameters
+        ----------
+        ids : numpy.ndarray of int
+            ``(B, T)`` tokens.
+
+        Returns
+        -------
+        Tensor
+            ``(B, T, d_model)`` activations.
+
+        Raises
+        ------
+        ValueError
+            If ``T`` exceeds ``context``.
+        """
         _validation.array(ids, "ids", ndim=2, kind="iu")
         T = ids.shape[1]
         if self.context < T:
@@ -180,18 +248,57 @@ class HookedTransformer(nn.Module):
         return out
 
     def unembed_residual(self, x: nn.Tensor) -> nn.Tensor:
-        """``ln_f`` then the unembedding: the logit lens of any residual ``x``."""
+        """``ln_f`` then the unembedding: the logit lens of any residual ``x``.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(..., d_model)`` residual stream of any layer.
+
+        Returns
+        -------
+        Tensor
+            ``(..., n_out)`` logits.
+        """
         h = self.hook_resid_final(x if self.ln_f is None else self.ln_f(x))
         out: nn.Tensor = self.unembed(h)
         return out
 
     def forward(self, ids: Array) -> nn.Tensor:
-        """Logits ``(B, T, n_out)`` for integer ``ids`` ``(B, T)``."""
+        """The logits of the next token (or class) at every position.
+
+        Parameters
+        ----------
+        ids : numpy.ndarray of int
+            ``(B, T)`` tokens.
+
+        Returns
+        -------
+        Tensor
+            ``(B, T, n_out)`` logits.
+
+        Raises
+        ------
+        ValueError
+            If ``T`` exceeds ``context``.
+        """
         return self.unembed_residual(self.residual(ids))
 
 
 def head_weights(attention: HeadAttention) -> tuple[Array, Array, Array, Array]:
-    """Per-head ``W_Q, W_K, W_V`` ``(H, d_model, d_head)`` and ``W_O`` ``(H, d_head, d_model)``.
+    """The weight matrices of each head, as copies.
+
+    Parameters
+    ----------
+    attention : HeadAttention
+        The attention layer to split.
+
+    Returns
+    -------
+    W_Q, W_K, W_V : numpy.ndarray
+        ``(H, d_model, d_head)`` query, key and value matrices.
+    W_O : numpy.ndarray
+        ``(H, d_head, d_model)`` output matrices.
 
     Examples
     --------

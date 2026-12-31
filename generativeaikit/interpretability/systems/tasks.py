@@ -41,6 +41,22 @@ def repeated_tokens(n: int, half: int, vocab: int, seed: int) -> IntArray:
     learning (Olsson et al. 2022); ``generativeaikit.datasets.induction`` is the
     single-query version of the same task.
 
+    Parameters
+    ----------
+    n : int
+        Number of sequences.
+    half : int
+        Length of the repeated block.
+    vocab : int
+        Number of distinct tokens.
+    seed : int
+        Seed of the tokens.
+
+    Returns
+    -------
+    numpy.ndarray of int
+        ``(n, 2 * half)`` tokens.
+
     Examples
     --------
     >>> x = repeated_tokens(2, 4, 10, seed=0)
@@ -74,6 +90,7 @@ class IOIPrompts:
         Shape ``(n,)``.
         Where the names sit (``s2`` is the repeated subject, always position 9).
     vocab : int
+        Number of distinct tokens, names and words.
     """
 
     tokens: IntArray
@@ -88,6 +105,20 @@ class IOIPrompts:
 
 def ioi_prompts(n: int, n_names: int = 8, seed: int = 0) -> IOIPrompts:
     """Seeded indirect-object prompts, half ``ABBA`` and half ``BABA`` order.
+
+    Parameters
+    ----------
+    n : int
+        Number of prompts.
+    n_names : int, default 8
+        Number of distinct names, at least 4.
+    seed : int, default 0
+        Seed of the names and the order.
+
+    Returns
+    -------
+    IOIPrompts
+        The prompts, their corrupted versions and the name positions.
 
     Examples
     --------
@@ -158,6 +189,27 @@ def facts(n_subjects: int = 24, n_parts: int = 8, n_objects: int = 12, seed: int
     A subject is a distinct pair (first part, second part), so the model has to combine
     both tokens before it can recall: the setting of causal tracing (Meng et al. 2022).
 
+    Parameters
+    ----------
+    n_subjects : int, default 24
+        Number of subjects, at most ``n_parts ** 2``.
+    n_parts : int, default 8
+        Distinct first parts, and distinct second parts.
+    n_objects : int, default 12
+        Number of possible answers.
+    seed : int, default 0
+        Seed of the subjects and the facts.
+
+    Returns
+    -------
+    FactTask
+        One row per subject and relation.
+
+    Raises
+    ------
+    ValueError
+        If ``n_subjects`` exceeds ``n_parts ** 2``.
+
     Examples
     --------
     >>> f = facts(4, 3, 5, seed=0)
@@ -226,6 +278,18 @@ def othello_task(n: int, seed: int) -> OthelloTask:
     The board labels are relative to the player about to move, the encoding under which
     Nanda et al. (2023) found the world model of Li et al. (2023) to be linear.
 
+    Parameters
+    ----------
+    n : int
+        Number of games.
+    seed : int
+        Seed of the games.
+
+    Returns
+    -------
+    OthelloTask
+        The games with their boards and legal moves.
+
     Examples
     --------
     >>> t = othello_task(2, seed=0)
@@ -254,10 +318,21 @@ def othello_task(n: int, seed: int) -> OthelloTask:
 def shape_images(n: int, seed: int) -> tuple[np.ndarray, IntArray, IntArray]:
     """Flattened ``8 x 8`` RGB ``generativeaikit.datasets.shapes`` images with their labels.
 
+    Parameters
+    ----------
+    n : int
+        Number of images.
+    seed : int
+        Seed of the images.
+
     Returns
     -------
-    tuple
-        ``x`` ``(n, 192)`` in ``[0, 1]``, the shape label and the colour label.
+    x : numpy.ndarray
+        ``(n, 192)`` pixels in ``[0, 1]``.
+    shape : numpy.ndarray of int
+        ``(n,)`` shape labels.
+    colour : numpy.ndarray of int
+        ``(n,)`` colour labels.
 
     Examples
     --------

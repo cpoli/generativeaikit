@@ -36,7 +36,19 @@ Metric = Callable[[FloatArray], float]
 
 
 def residual_names(model: HookedTransformer) -> list[str]:
-    """``blocks.0.hook_resid_pre`` then every block's ``hook_resid_post``.
+    """The hook points of the residual stream, from input to output.
+
+    ``blocks.0.hook_resid_pre``, then every block's ``hook_resid_post``.
+
+    Parameters
+    ----------
+    model : HookedTransformer
+        The model to name.
+
+    Returns
+    -------
+    list of str
+        ``L + 1`` names for ``L`` blocks.
 
     Examples
     --------
@@ -52,6 +64,22 @@ def logit_difference(
     logits: FloatArray, correct: IntArray, wrong: IntArray, position: int = -1
 ) -> float:
     """Mean of ``logits[i, position, correct[i]] - logits[i, position, wrong[i]]``.
+
+    Parameters
+    ----------
+    logits : numpy.ndarray
+        ``(B, T, n_out)`` logits.
+    correct : numpy.ndarray of int
+        ``(B,)`` right answers.
+    wrong : numpy.ndarray of int
+        ``(B,)`` wrong answers to compare them with.
+    position : int, default -1
+        The token position to read; the last by default.
+
+    Returns
+    -------
+    float
+        Positive when the right answers win on average.
 
     Examples
     --------
@@ -87,16 +115,27 @@ def patch_scan(
     Parameters
     ----------
     model : HookedTransformer
-    source, target : ndarray of int
-        Shape ``(B, T)``.
-        Paired inputs; ``source`` shows the behaviour that ``metric`` measures.
+        The model to run.
+    source : numpy.ndarray of int
+        ``(B, T)`` inputs that show the behaviour ``metric`` measures.
+    target : numpy.ndarray of int
+        ``(B, T)`` paired inputs that receive the patches.
     names : sequence of str
         Hook points whose outputs have the position on axis 1.
     metric : callable
-        ``logits (B, T, n_out) -> float``.
-    per_position : bool
-        Patch one position at a time (effects ``(len(names), T)``), or the whole
-        activation (``(len(names), 1)``).
+        Maps ``(B, T, n_out)`` logits to a float.
+    per_position : bool, default True
+        Patch one position at a time, or the whole activation at once.
+
+    Returns
+    -------
+    PatchingResult
+        ``effects`` is ``(len(names), T)``, or ``(len(names), 1)`` when ``per_position`` is false.
+
+    Raises
+    ------
+    ValueError
+        If ``source`` and ``target`` differ in shape.
 
     Examples
     --------
@@ -132,10 +171,26 @@ def patch_heads(
     metric: Metric,
     position: int | None = None,
 ) -> PatchingResult:
-    """Patch each head's output ``z`` from ``source`` into ``target``: effects ``(L, H)``.
+    """Patch each head's output ``z`` from ``source`` into ``target``.
 
-    ``position`` restricts the patch to one position (all positions by default). The
-    result's ``names`` are the layers' ``hook_z`` points.
+    Parameters
+    ----------
+    model : HookedTransformer
+        The model to run.
+    source : numpy.ndarray of int
+        ``(B, T)`` inputs that show the behaviour ``metric`` measures.
+    target : numpy.ndarray of int
+        ``(B, T)`` paired inputs that receive the patches.
+    metric : callable
+        Maps ``(B, T, n_out)`` logits to a float.
+    position : int, optional
+        The only position to patch; all by default.
+
+    Returns
+    -------
+    PatchingResult
+        ``effects`` is ``(L, H)``, one row per layer and one column per head, and ``names`` are
+        the layers' ``hook_z`` points.
 
     Examples
     --------
@@ -174,20 +229,27 @@ def causal_trace(
     Parameters
     ----------
     model : HookedTransformer
-    ids : ndarray of int
-        Shape ``(B, T)``.
-    target : ndarray of int
-        Shape ``(B,)``.
-        The token whose probability is measured (for example the fact's object).
+        The model to trace.
+    ids : numpy.ndarray of int
+        ``(B, T)`` prompts.
+    target : numpy.ndarray of int
+        ``(B,)`` tokens whose probability is measured (for example the fact's object).
     noise_positions : sequence of int
         The positions (the subject) whose token embeddings are noised.
     names : sequence of str, optional
         Activations to restore; the residual stream (:func:`residual_names`) by default.
     noise_scale : float, optional
-        Standard deviation of the noise; three times the embeddings' by default, as in
+        Standard deviation of the noise; three times that of the embedding table by default, as in
         the paper.
-    n_samples : int
+    n_samples : int, default 8
         Noise draws per prompt.
+    seed : int, default 0
+        Seed of the noise.
+
+    Returns
+    -------
+    CausalTrace
+        Probabilities averaged over prompts and noise draws.
 
     Examples
     --------

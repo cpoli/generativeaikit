@@ -36,6 +36,15 @@ class AttentionClassifier(nn.Module):
 
     Hook points: ``hook_embed`` ``(B, T, d)`` and ``hook_pattern`` ``(B, T)``.
 
+    Parameters
+    ----------
+    vocab : int
+        Number of distinct tokens.
+    d : int, default 16
+        Size of the embeddings and of the hidden states.
+    seed : int, default 0
+        Seed of the initial weights.
+
     Examples
     --------
     >>> import numpy as np
@@ -56,6 +65,18 @@ class AttentionClassifier(nn.Module):
         self.hook_pattern = HookPoint()
 
     def forward(self, ids: np.ndarray) -> nn.Tensor:
+        """The logits of the two classes.
+
+        Parameters
+        ----------
+        ids : numpy.ndarray of int
+            ``(B, T)`` tokens.
+
+        Returns
+        -------
+        Tensor
+            ``(B, 2)`` logits.
+        """
         B, T = np.shape(ids)
         h = nn.tanh(self.hidden(self.hook_embed(self.embed(np.asarray(ids)))))
         pattern = self.hook_pattern(nn.softmax(self.score(h).reshape(B, T)))
@@ -69,6 +90,31 @@ def attention_task(
 ) -> tuple[IntArray, IntArray]:
     """Uniform token sequences labelled 1 when tokens ``0..group-1`` outnumber
     ``group..2 group-1``; ties are resampled away.
+
+    Parameters
+    ----------
+    n : int
+        Number of sequences.
+    length : int, default 12
+        Tokens per sequence.
+    vocab : int, default 20
+        Number of distinct tokens; those from ``2 * group`` on are distractors.
+    group : int, default 4
+        Tokens in each of the two competing groups.
+    seed : int, default 0
+        Seed of the sequences.
+
+    Returns
+    -------
+    ids : numpy.ndarray of int
+        ``(n, length)`` tokens.
+    labels : numpy.ndarray of int
+        ``(n,)`` labels, 0 or 1.
+
+    Raises
+    ------
+    ValueError
+        If ``vocab`` is smaller than ``2 * group``.
 
     Examples
     --------
@@ -102,7 +148,30 @@ def train_attention_classifier(
     lr: float = 1e-2,
     seed: int = 0,
 ) -> AttentionClassifier:
-    """Full-batch Adam on cross-entropy."""
+    """Train an :class:`AttentionClassifier` with full-batch Adam on the cross-entropy.
+
+    Parameters
+    ----------
+    ids : numpy.ndarray of int
+        ``(n, T)`` training sequences.
+    labels : numpy.ndarray of int
+        ``(n,)`` labels, 0 or 1.
+    vocab : int
+        Number of distinct tokens.
+    d : int, default 16
+        Size of the embeddings and of the hidden states.
+    steps : int, default 300
+        Optimizer steps.
+    lr : float, default 0.01
+        Learning rate.
+    seed : int, default 0
+        Seed of the initial weights.
+
+    Returns
+    -------
+    AttentionClassifier
+        The trained model.
+    """
     _validation.integer(steps, "steps", minimum=1)
     model = AttentionClassifier(vocab, d, seed=seed)
     opt = nn.Adam(model.parameters(), lr=lr)
@@ -128,7 +197,20 @@ def _prob(
 
 
 def attention_weights(model: AttentionClassifier, ids: IntArray) -> FloatArray:
-    """The attention ``(B, T)`` the model puts on each token."""
+    """The attention the model puts on each token.
+
+    Parameters
+    ----------
+    model : AttentionClassifier
+        The model to read.
+    ids : numpy.ndarray of int
+        ``(B, T)`` tokens.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(B, T)`` weights; each row sums to 1.
+    """
     with nn.no_grad():
         _, cache = run_with_cache(model, ids, names=["hook_pattern"])
     out: FloatArray = cache["hook_pattern"]
@@ -136,7 +218,22 @@ def attention_weights(model: AttentionClassifier, ids: IntArray) -> FloatArray:
 
 
 def gradient_importance(model: AttentionClassifier, ids: IntArray) -> FloatArray:
-    """``|grad . e_t|``: gradient-times-input of the predicted class's logit per token ``(B, T)``.
+    """Gradient-times-input importance ``|grad . e_t|`` of each token.
+
+    The gradient is that of the predicted class's logit with respect to the embedding
+    ``e_t`` of token ``t``.
+
+    Parameters
+    ----------
+    model : AttentionClassifier
+        The model to explain.
+    ids : numpy.ndarray of int
+        ``(B, T)`` tokens.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(B, T)`` non-negative importances, not normalized.
 
     Examples
     --------
@@ -167,6 +264,25 @@ def gradient_importance(model: AttentionClassifier, ids: IntArray) -> FloatArray
 def kendall_tau(a: FloatArray, b: FloatArray) -> float:
     """Kendall's ``tau_a`` rank correlation of two vectors.
 
+    Concordant minus discordant pairs, over all pairs; a tied pair counts as neither.
+
+    Parameters
+    ----------
+    a : numpy.ndarray
+        ``(m,)`` values.
+    b : numpy.ndarray
+        ``(m,)`` values to compare with ``a``.
+
+    Returns
+    -------
+    float
+        From -1 (reversed order) to 1 (same order).
+
+    Raises
+    ------
+    ValueError
+        If the vectors differ in length or have fewer than 2 entries.
+
     Examples
     --------
     >>> kendall_tau([1, 2, 3, 4], [1, 2, 3, 4]), kendall_tau([1, 2, 3], [3, 2, 1])
@@ -183,6 +299,18 @@ def kendall_tau(a: FloatArray, b: FloatArray) -> float:
 
 def jensen_shannon(p: FloatArray, q: FloatArray) -> FloatArray:
     """Jensen-Shannon divergence (natural log) between rows of ``p`` and ``q``.
+
+    Parameters
+    ----------
+    p : numpy.ndarray
+        ``(..., m)`` probabilities along the last axis.
+    q : numpy.ndarray
+        ``(..., m)`` probabilities to compare with ``p``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(...)`` divergences, from 0 (equal) to ``log 2`` (disjoint).
 
     Examples
     --------
@@ -206,7 +334,26 @@ def jensen_shannon(p: FloatArray, q: FloatArray) -> FloatArray:
 def permutation_change(
     model: AttentionClassifier, ids: IntArray, n_permutations: int = 20, seed: int = 0
 ) -> FloatArray:
-    """Median ``|p' - p|`` over random permutations of each example's attention ``(B,)``.
+    """Median output change ``|p' - p|`` when each example's attention is shuffled.
+
+    ``p`` is the probability of class 1. A small change means the prediction does not depend
+    on which tokens got the attention.
+
+    Parameters
+    ----------
+    model : AttentionClassifier
+        The model to test.
+    ids : numpy.ndarray of int
+        ``(B, T)`` tokens.
+    n_permutations : int, default 20
+        Random permutations per example.
+    seed : int, default 0
+        Seed of the permutations.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(B,)`` medians over the permutations.
 
     Examples
     --------
@@ -242,6 +389,29 @@ def adversarial_attention(
     from a small perturbation of the model's own scores; the attention is injected at
     ``hook_pattern``. The best feasible iterate (output change within ``tolerance``) is
     kept per example.
+
+    Parameters
+    ----------
+    model : AttentionClassifier
+        The model to attack; its weights are not changed.
+    ids : numpy.ndarray of int
+        ``(B, T)`` tokens.
+    tolerance : float, default 0.01
+        Largest accepted change of the probability of class 1.
+    penalty : float, default 100.0
+        Weight of the output change beyond ``tolerance``.
+    steps : int, default 200
+        Optimizer steps.
+    lr : float, default 0.1
+        Learning rate on the adversarial logits.
+    seed : int, default 0
+        Seed of the starting perturbation.
+
+    Returns
+    -------
+    AdversarialAttention
+        Both attentions, their divergence and the output change. An example without a feasible
+        iterate keeps the model's attention, with a divergence of 0.
     """
     _validation.integer(steps, "steps", minimum=1)
     _validation.positive(tolerance, "tolerance")

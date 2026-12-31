@@ -14,7 +14,19 @@ __all__ = ["class_logit", "grid_segments", "mlp_head", "mlp_hidden", "targets_of
 
 
 def targets_of(target: int | IntArray, n: int) -> IntArray:
-    """Broadcast a class index or ``(n,)`` indices to ``(n,)``.
+    """One class index per row, from a single index or an array.
+
+    Parameters
+    ----------
+    target : int or numpy.ndarray of int
+        One class for all rows, or ``(n,)``.
+    n : int
+        Number of rows.
+
+    Returns
+    -------
+    numpy.ndarray of int
+        ``(n,)`` class indices.
 
     Examples
     --------
@@ -27,6 +39,18 @@ def targets_of(target: int | IntArray, n: int) -> IntArray:
 
 def class_logit(logits: nn.Tensor, target: int | IntArray) -> nn.Tensor:
     """The sum over the batch of ``logits[i, target[i]]``, as a scalar tensor to differentiate.
+
+    Parameters
+    ----------
+    logits : Tensor
+        ``(n, c)`` logits.
+    target : int or numpy.ndarray of int
+        One class for all rows, or ``(n,)``.
+
+    Returns
+    -------
+    Tensor
+        The sum, a scalar.
 
     Examples
     --------
@@ -42,6 +66,25 @@ def class_logit(logits: nn.Tensor, target: int | IntArray) -> nn.Tensor:
 
 def mlp_hidden(mlp: nn.MLP, x: FloatArray, layer: int) -> FloatArray:
     """Activations of ``mlp`` after hidden layer ``layer`` (0 is the input itself).
+
+    Parameters
+    ----------
+    mlp : ~generativeaikit.neural.MLP
+        The network to run.
+    x : numpy.ndarray
+        ``(n, d)`` inputs.
+    layer : int
+        Number of hidden layers to apply.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, width)`` activations.
+
+    Raises
+    ------
+    ValueError
+        If the network has no such hidden layer.
 
     Examples
     --------
@@ -65,6 +108,23 @@ def mlp_head(mlp: nn.MLP, layer: int) -> Callable[[nn.Tensor], nn.Tensor]:
     """The rest of ``mlp`` from the activations after hidden layer ``layer`` to the logits.
 
     ``mlp_head(mlp, k)(mlp_hidden(mlp, x, k))`` equals ``mlp(x)``.
+
+    Parameters
+    ----------
+    mlp : ~generativeaikit.neural.MLP
+        The network to split.
+    layer : int
+        Number of hidden layers to skip.
+
+    Returns
+    -------
+    callable
+        Maps ``(n, width)`` activations, as a tensor, to ``(n, c)`` logits.
+
+    Raises
+    ------
+    ValueError
+        If the network has no such hidden layer.
 
     Examples
     --------
@@ -96,6 +156,25 @@ def grid_segments(size: int = 8, patch: int = 4, channels: int = 3) -> IntArray:
 
     ``patch=4`` on an ``8 x 8`` image gives the four quadrants, few enough for exact
     Shapley values.
+
+    Parameters
+    ----------
+    size : int, default 8
+        Height and width of the image, in pixels.
+    patch : int, default 4
+        Side of each square patch, in pixels.
+    channels : int, default 3
+        Values per pixel.
+
+    Returns
+    -------
+    numpy.ndarray of int
+        ``(size * size * channels,)`` patch index of each input, row by row from 0.
+
+    Raises
+    ------
+    ValueError
+        If ``patch`` does not divide ``size``.
 
     Examples
     --------

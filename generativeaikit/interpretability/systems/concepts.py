@@ -32,6 +32,24 @@ def concept_activation_vector(
 ) -> FloatArray:
     """The unit normal of a logistic regression from ``random`` (0) to ``concept`` (1).
 
+    Parameters
+    ----------
+    concept : numpy.ndarray
+        ``(n, d)`` activations of the concept's examples at one layer.
+    random : numpy.ndarray
+        ``(m, d)`` activations of random examples at the same layer.
+    steps : int, default 300
+        Gradient-descent steps.
+    lr : float, default 0.5
+        Learning rate.
+    l2 : float, default 0.001
+        Weight of the squared-norm penalty.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(d,)`` unit vector pointing towards the concept.
+
     Examples
     --------
     >>> import numpy as np
@@ -62,6 +80,23 @@ def directional_derivatives(
 
     ``head`` maps the layer's activations to logits (see
     :func:`~generativeaikit.interpretability.utils.models.mlp_head`).
+
+    Parameters
+    ----------
+    head : callable
+        Maps ``(n, d)`` activations to ``(n, c)`` logits (see
+        :func:`~generativeaikit.interpretability.utils.models.mlp_head`).
+    activations : numpy.ndarray
+        ``(n, d)`` activations at the layer.
+    target : int
+        The class whose logit is differentiated.
+    cav : numpy.ndarray
+        ``(d,)`` concept direction.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` derivatives.
     """
     h = nn.Tensor(np.asarray(activations, dtype=float), requires_grad=True)
     class_logit(head(h), target).backward()
@@ -72,6 +107,16 @@ def directional_derivatives(
 
 def tcav_score(head: Head, activations: FloatArray, target: int, cav: FloatArray) -> float:
     """The fraction of rows whose target logit increases along ``cav``.
+
+    Parameters
+    ----------
+    head, activations, target, cav
+        As for :func:`directional_derivatives`.
+
+    Returns
+    -------
+    float
+        From 0 to 1.
 
     Examples
     --------
@@ -97,17 +142,23 @@ def tcav(
     Parameters
     ----------
     head, activations, target
-        As for :func:`tcav_score`; ``activations`` are the class's inputs at the layer.
-    concept : ndarray
-        The concept examples' activations at the layer.
-    randoms : sequence of ndarray
-        At least two sets of random examples' activations.
+        As for :func:`directional_derivatives`; ``activations`` are the class's inputs at the
+        layer.
+    concept : numpy.ndarray
+        ``(m, d)`` activations of the concept's examples at the layer.
+    randoms : sequence of numpy.ndarray
+        At least two ``(m, d)`` sets of random examples' activations.
 
     Returns
     -------
     TCAVResult
         ``scores`` from ``concept`` vs each random set and ``null`` from each random set
         vs the next.
+
+    Raises
+    ------
+    ValueError
+        If there are fewer than two random sets.
     """
     if len(randoms) < 2:
         raise ValueError("TCAV needs at least two random sets")

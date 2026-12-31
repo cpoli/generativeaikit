@@ -26,6 +26,20 @@ Model = Callable[[nn.Tensor], nn.Tensor]
 def input_gradient(model: Model, x: FloatArray, target: int | IntArray) -> FloatArray:
     """``d logit[target] / d x`` for each row of ``x``.
 
+    Parameters
+    ----------
+    model : callable
+        Maps a ``(n, d)`` tensor to ``(n, c)`` logits, one row at a time (no batch statistics).
+    x : numpy.ndarray
+        ``(n, d)`` inputs.
+    target : int or numpy.ndarray of int
+        The class to explain: one for all rows, or ``(n,)``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, d)`` gradients.
+
     Examples
     --------
     >>> import numpy as np
@@ -50,9 +64,13 @@ def saliency(model: Model, x: FloatArray, target: int | IntArray, channels: int 
     ----------
     model, x, target
         As for :func:`input_gradient`.
-    channels : int
-        Trailing channels of each flattened pixel (3 for RGB); the map has
-        ``d // channels`` entries per row.
+    channels : int, default 1
+        Trailing channels of each flattened pixel (3 for RGB).
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, d // channels)`` non-negative saliencies, one per pixel.
     """
     g = np.abs(input_gradient(model, x, target))
     return g.reshape(len(g), -1, channels).max(axis=2)
@@ -67,10 +85,20 @@ def occlusion(
 ) -> FloatArray:
     """Drop in the target logit when each segment is replaced by the baseline.
 
+    Parameters
+    ----------
+    model, x, target
+        As for :func:`input_gradient`.
+    segments : numpy.ndarray of int
+        ``(d,)`` segment index of each input, from 0 (see
+        :func:`~generativeaikit.interpretability.utils.models.grid_segments`).
+    baseline : float or numpy.ndarray, default 0.0
+        What replaces a hidden input: one value, or ``(d,)``.
+
     Returns
     -------
-    ndarray
-        Shape ``(n, n_segments)``. Positive where hiding the segment hurts the prediction.
+    numpy.ndarray
+        ``(n, n_segments)`` drops, positive where hiding the segment hurts the prediction.
 
     Examples
     --------
@@ -101,11 +129,27 @@ def deconvnet(
 
     Parameters
     ----------
+    mlp : ~generativeaikit.neural.MLP
+        A network with ReLU activations.
+    x : numpy.ndarray
+        ``(n, d)`` inputs.
+    target : int or numpy.ndarray of int
+        The class to explain: one for all rows, or ``(n,)``.
     rule : {"deconvnet", "guided", "gradient"}
         The backward rule at each ReLU for the incoming signal ``g`` and the forward
-        pre-activation ``z``: ``relu(g)`` (Zeiler and Fergus 2014), ``relu(g) * (z > 0)``
-        (guided backpropagation, Springenberg et al. 2015) or ``g * (z > 0)`` (the true
+        pre-activation ``z``: ``relu(g)`` (Zeiler and Fergus 2014, the default), ``relu(g) * (z >
+        0)`` (guided backpropagation, Springenberg et al. 2015) or ``g * (z > 0)`` (the true
         gradient).
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, d)`` projections, in the units of a gradient.
+
+    Raises
+    ------
+    ValueError
+        If ``mlp`` does not use ReLU, or ``rule`` is unknown.
 
     Examples
     --------
@@ -154,6 +198,20 @@ def integrated_gradients(
     ``(x - x') * mean_k grad f(x' + a_k (x - x'))``; the attributions of a row sum to
     ``f(x) - f(x')`` up to the quadrature error (exactly for a linear model). That
     *completeness* axiom is what saliency lacks.
+
+    Parameters
+    ----------
+    model, x, target
+        As for :func:`input_gradient`.
+    baseline : float or numpy.ndarray, default 0.0
+        The reference input ``x'``: one value, ``(d,)`` or ``(n, d)``.
+    steps : int, default 32
+        Points of the midpoint rule; more steps mean a smaller quadrature error.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, d)`` attributions.
 
     Examples
     --------

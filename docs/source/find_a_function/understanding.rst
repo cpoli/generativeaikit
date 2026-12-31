@@ -43,6 +43,27 @@ generativeaikit.interpretability
    * - Trace a circuit of features
      - :func:`~generativeaikit.interpretability.attribution_graph`
      - :doc:`/api/gallery/interpretability/features/plot_19_attribution_graphs`
+   * - Split a score over the inputs, layer by layer
+     - :func:`~generativeaikit.interpretability.lrp`, :func:`~generativeaikit.interpretability.deeplift`
+     - :doc:`/api/gallery/interpretability/attribution/plot_21_relevance_propagation`
+   * - See where a convolutional network looks
+     - :func:`~generativeaikit.interpretability.grad_cam`
+     - :doc:`/api/gallery/interpretability/attribution/plot_23_grad_cam`
+   * - Find the training examples behind a prediction, or wrong labels
+     - :func:`~generativeaikit.interpretability.influence_on_loss`, :func:`~generativeaikit.interpretability.self_influence`
+     - :doc:`/api/gallery/interpretability/attribution/plot_22_influence_functions`
+   * - Test whether a saliency map depends on the model
+     - :func:`~generativeaikit.interpretability.randomize_top_layers`, :func:`~generativeaikit.interpretability.rank_correlation`
+     - :doc:`/api/gallery/interpretability/attribution/plot_24_saliency_sanity_checks`
+   * - Find the input a unit likes best
+     - :func:`~generativeaikit.interpretability.maximize_activation`
+     - :doc:`/api/gallery/interpretability/features/plot_20_activation_maximization`
+   * - Check that a probe did not just memorize
+     - :func:`~generativeaikit.interpretability.probe_selectivity`
+     - :doc:`/api/gallery/interpretability/representations/plot_25_control_tasks`
+   * - Test whether a network follows a given algorithm
+     - :func:`~generativeaikit.interpretability.interchange_accuracy`, :func:`~generativeaikit.interpretability.align_subspace`
+     - :doc:`/api/gallery/interpretability/circuits/plot_26_causal_abstraction`
 
 Everything else: :doc:`API reference </api/interpretability>` · :doc:`examples </api/gallery/interpretability/index>` · :doc:`exercises </exercises/interpretability>`.
 

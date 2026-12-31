@@ -30,6 +30,15 @@ class ToyModel(nn.Module):
 
     Hook points: ``hook_hidden`` (the bottleneck ``h``).
 
+    Parameters
+    ----------
+    n_features : int
+        Number of input features.
+    n_hidden : int
+        Size of the bottleneck, smaller than ``n_features`` to force a choice.
+    seed : int, default 0
+        Seed of the initial weights.
+
     Examples
     --------
     >>> import numpy as np
@@ -48,12 +57,40 @@ class ToyModel(nn.Module):
         self.hook_hidden = HookPoint()
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
+        """Compress ``x`` through the bottleneck and reconstruct it.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, n_features)`` features.
+
+        Returns
+        -------
+        Tensor
+            ``(n, n_features)`` reconstruction.
+        """
         h = self.hook_hidden(x @ self.W)
         return nn.relu(h @ self.W.transpose() + self.b)
 
 
 def sparse_features(n: int, n_features: int, sparsity: float, seed: int = 0) -> FloatArray:
-    """``n`` samples where each feature is 0 with probability ``sparsity``, else ``U[0, 1]``.
+    """Samples whose features are 0 with probability ``sparsity``, else ``U[0, 1]``.
+
+    Parameters
+    ----------
+    n : int
+        Number of samples.
+    n_features : int
+        Features per sample.
+    sparsity : float
+        Probability that a feature is off, from 0 (dense) to 1.
+    seed : int, default 0
+        Seed of the samples.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, n_features)`` samples.
 
     Examples
     --------
@@ -85,6 +122,30 @@ def train_toy_model(
     The loss is ``mean_x sum_i I_i (x_i - x'_i)^2`` with ``I_i = importance_decay ** i``,
     so feature 0 matters most.
 
+    Parameters
+    ----------
+    n_features : int
+        Number of input features.
+    n_hidden : int
+        Size of the bottleneck.
+    sparsity : float
+        Probability that a feature is off, from 0 (dense) to 1.
+    importance_decay : float, default 0.9
+        Ratio of the importances of consecutive features; 1 makes them equal.
+    steps : int, default 1000
+        Optimizer steps.
+    batch : int, default 256
+        Fresh samples per step.
+    lr : float, default 0.01
+        Learning rate.
+    seed : int, default 0
+        Seed of the initial weights and the samples.
+
+    Returns
+    -------
+    ToyModel
+        The trained model.
+
     Examples
     --------
     >>> m = train_toy_model(2, 1, 0.0, steps=200, seed=0)
@@ -112,6 +173,16 @@ def feature_dimensionality(W: FloatArray) -> FloatArray:
 
     1 for a feature with a dimension to itself, 1/2 for an antipodal pair, ``m / n`` for
     ``n`` features sharing ``m`` dimensions evenly, and 0 for a feature not represented.
+
+    Parameters
+    ----------
+    W : numpy.ndarray
+        ``(n, m)`` embedding, one row per feature.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` dimensionalities in ``[0, 1]``.
 
     Examples
     --------

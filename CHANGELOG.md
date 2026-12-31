@@ -43,6 +43,15 @@
   `attention_pairs`, `Perceiver`, `train_perceiver`, `perceiver_accuracy`, `modality_gap`,
   `cone_cosine`, `shift_along_gap`, `matching_accuracy`, `object_scenes`, `co_occurrence`,
   `pope_questions`, `ObjectPoller`, `train_poller` and `poll_scores`.
+- `interpretability`: seven more breakthroughs in the history, each with an example and an
+  exercise: activation maximization, layer-wise relevance propagation with DeepLIFT, influence
+  functions, Grad-CAM, sanity checks for saliency maps, control tasks for probes and causal
+  abstraction. New functions and classes: `maximize_activation`, `roughness`,
+  `FeatureVisualization`, `lrp`, `deeplift`, `fit_softmax`, `influence_on_loss`,
+  `self_influence`, `leave_one_out`, `grad_cam`, `ShapeCNN`, `train_shape_cnn`, `shape_scenes`,
+  `randomize_top_layers`, `rank_correlation`, `word_corpus`, `train_word_model`,
+  `control_labels`, `probe_selectivity`, `Selectivity`, `equality_inputs`, `equality_label`,
+  `train_equality`, `interchange`, `interchange_accuracy` and `align_subspace`.
 
 ### Changed
 
@@ -57,6 +66,8 @@
   what each function returns.
 - `multimodal`: the API reference describes every parameter, with its shape and default, and
   what each function returns.
+- `interpretability`: the API reference describes every parameter, with its shape and default,
+  and what each function returns.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for
   fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time
   and peak memory falls by about 40%; results are bit-identical. Up to 256 MiB of freed

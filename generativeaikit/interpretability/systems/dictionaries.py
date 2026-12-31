@@ -43,6 +43,17 @@ class SparseDictionary(nn.Module):
     output and ``x`` its input. The decoder rows are normalized inside the forward pass,
     so the L1 penalty cannot be dodged by shrinking codes and growing directions.
 
+    Parameters
+    ----------
+    d_in : int
+        Size of the input activations.
+    n_latents : int
+        Number of dictionary directions; more than ``d_out`` for an overcomplete one.
+    d_out : int, optional
+        Size of the reconstructed activations; ``d_in`` by default.
+    seed : int, default 0
+        Seed of the initial weights.
+
     Examples
     --------
     >>> import numpy as np
@@ -70,7 +81,18 @@ class SparseDictionary(nn.Module):
         self.b_dec = nn.Tensor(np.zeros(d_out), requires_grad=True)
 
     def encode(self, x: nn.Tensor) -> nn.Tensor:
-        """The non-negative codes ``relu(x W_enc + b_enc)``."""
+        """The non-negative codes ``relu(x W_enc + b_enc)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d_in)`` activations.
+
+        Returns
+        -------
+        Tensor
+            ``(n, n_latents)`` codes.
+        """
         return nn.relu(x @ self.W_enc + self.b_enc)
 
     def _unit(self) -> nn.Tensor:
@@ -78,14 +100,43 @@ class SparseDictionary(nn.Module):
         return self.W_dec / norm
 
     def decode(self, codes: nn.Tensor) -> nn.Tensor:
-        """``codes @ unit(W_dec) + b_dec``."""
+        """The reconstruction ``codes @ unit(W_dec) + b_dec``.
+
+        Parameters
+        ----------
+        codes : Tensor
+            ``(n, n_latents)`` codes.
+
+        Returns
+        -------
+        Tensor
+            ``(n, d_out)`` activations.
+        """
         return codes @ self._unit() + self.b_dec
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
+        """Encode ``x``, then decode it.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d_in)`` activations.
+
+        Returns
+        -------
+        Tensor
+            ``(n, d_out)`` reconstruction.
+        """
         return self.decode(self.encode(x))
 
     def decoder(self) -> FloatArray:
-        """The unit-norm decoder directions ``(n_latents, d_out)``."""
+        """The decoder directions, normalized to unit length.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n_latents, d_out)`` directions, one per row.
+        """
         out: FloatArray = self._unit().data
         return out
 
@@ -100,15 +151,40 @@ def train_dictionary(
     lr: float = 3e-3,
     seed: int = 0,
 ) -> SparseDictionary:
-    """Train a sparse dictionary on cached activations with ``mse + l1 * |codes|_1``.
+    """Train a sparse dictionary on cached activations with an L1 penalty on the codes.
+
+    The loss is ``|y - y'|^2 + l1 * |codes|_1``, summed over dimensions and latents and
+    averaged over the batch, minimized with Adam.
 
     Parameters
     ----------
-    inputs : ndarray
-        Shape ``(n, d_in)``.
-    targets : ndarray, optional
-        Shape ``(n, d_out)``.
-        ``inputs`` for an SAE (the default), the MLP outputs for a transcoder.
+    inputs : numpy.ndarray
+        ``(n, d_in)`` activations to encode.
+    targets : numpy.ndarray, optional
+        ``(n, d_out)`` activations to reconstruct: ``inputs`` for an SAE (the default), the MLP
+        outputs for a transcoder.
+    n_latents : int, default 32
+        Number of dictionary directions.
+    l1 : float, default 0.01
+        Sparsity penalty; larger values give fewer active latents.
+    steps : int, default 1000
+        Optimizer steps.
+    batch : int, default 256
+        Rows per step, drawn with replacement.
+    lr : float, default 0.003
+        Learning rate.
+    seed : int, default 0
+        Seed of the initial weights and the batches.
+
+    Returns
+    -------
+    SparseDictionary
+        The trained dictionary.
+
+    Raises
+    ------
+    ValueError
+        If ``inputs`` and ``targets`` differ in length.
 
     Examples
     --------
@@ -146,7 +222,22 @@ def train_dictionary(
 def dictionary_stats(
     model: SparseDictionary, inputs: FloatArray, targets: FloatArray | None = None
 ) -> DictionaryStats:
-    """Reconstruction error, sparsity and dead latents of ``model`` on the data."""
+    """Reconstruction error, sparsity and dead latents of ``model`` on the data.
+
+    Parameters
+    ----------
+    model : SparseDictionary
+        The dictionary to evaluate.
+    inputs : numpy.ndarray
+        ``(n, d_in)`` activations to encode.
+    targets : numpy.ndarray, optional
+        ``(n, d_out)`` activations to reconstruct; ``inputs`` by default.
+
+    Returns
+    -------
+    DictionaryStats
+        Averages over the ``n`` rows.
+    """
     x = np.asarray(inputs, dtype=float)
     y = x if targets is None else np.asarray(targets, dtype=float)
     with nn.no_grad():
@@ -163,7 +254,19 @@ def dictionary_stats(
 
 
 def max_cosine(learned: FloatArray, true: FloatArray) -> FloatArray:
-    """For each true direction, the best cosine similarity with a learned one: ``(n_true,)``.
+    """For each true direction, its best cosine similarity with a learned one.
+
+    Parameters
+    ----------
+    learned : numpy.ndarray
+        ``(k, d)`` learned directions, of any length.
+    true : numpy.ndarray
+        ``(n_true, d)`` directions to recover, of any length.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n_true,)`` similarities; 1 means the direction was found.
 
     Examples
     --------
@@ -215,12 +318,23 @@ def attribution_graph(
         A model with an MLP in every block.
     transcoders : list of SparseDictionary
         One per block, from ``hook_mlp_in`` to ``hook_mlp_out``.
-    ids : ndarray of int
-        Shape ``(1, T)``.
+    ids : numpy.ndarray of int
+        ``(1, T)`` tokens of the prompt.
     target : int
-    threshold : float
-        Features with activations at or below it are dropped (their leaves stay zero,
-        which is exact because their activation is zero when the threshold is 0).
+        The output whose logit is explained.
+    threshold : float, default 0.0
+        Features with activations at or below it are dropped (their leaves stay zero, which is
+        exact because their activation is zero when the threshold is 0).
+
+    Returns
+    -------
+    AttributionGraph
+        The nodes and the direct effects between them.
+
+    Raises
+    ------
+    ValueError
+        If ``ids`` holds several prompts, or there is not one transcoder and one MLP per block.
     """
     _validation.array(ids, "ids", ndim=2, kind="iu")
     if ids.shape[0] != 1:
@@ -351,6 +465,16 @@ def graph_influence(graph: AttributionGraph) -> FloatArray:
     The absolute adjacency is normalized so each row sums to 1, and the influence is the
     logit row of ``(I - A)^{-1} - I``, the sum over all paths of the products of edge
     weights (Ameisen et al. 2025).
+
+    Parameters
+    ----------
+    graph : AttributionGraph
+        A graph from :func:`attribution_graph`.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(N,)`` non-negative influences, one per node.
 
     Examples
     --------

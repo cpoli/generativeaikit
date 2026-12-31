@@ -38,6 +38,25 @@ def rome_update(
 
     ``W' = W + u r^T / (u^T k)`` with ``u = C^{-1} k`` and ``r = value - (k W + b)``.
 
+    Parameters
+    ----------
+    W : numpy.ndarray
+        ``(d_key, d_out)`` weights of the layer.
+    b : numpy.ndarray
+        ``(d_out,)`` bias of the layer.
+    key : numpy.ndarray
+        ``(d_key,)`` input ``k`` to remap.
+    value : numpy.ndarray
+        ``(d_out,)`` output wanted for ``key``.
+    C : numpy.ndarray
+        ``(d_key, d_key)`` covariance of typical keys, invertible; it steers the update away from
+        them.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(d_key, d_out)`` new weights ``W'``.
+
     Examples
     --------
     >>> import numpy as np
@@ -54,9 +73,28 @@ def rome_update(
 
 
 def mlp_keys(model: HookedTransformer, ids: IntArray, layer: int) -> FloatArray:
-    """The MLP's hidden activations ``gelu(W_in x + b)`` at ``layer``: ``(B, T, 4 d)``.
+    """The MLP's hidden activations ``gelu(W_in x + b)`` in one block.
 
     These are the *keys* that the output matrix maps to values.
+
+    Parameters
+    ----------
+    model : HookedTransformer
+        A model with MLPs.
+    ids : numpy.ndarray of int
+        ``(B, T)`` tokens.
+    layer : int
+        The block to read.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(B, T, 4 * d_model)`` activations.
+
+    Raises
+    ------
+    ValueError
+        If the block has no MLP.
     """
     block = model.blocks[layer]
     if block.mlp is None:
@@ -85,25 +123,34 @@ def rome_edit(
     Parameters
     ----------
     model : HookedTransformer
-    ids : ndarray of int
-        Shape ``(1, T)``.
-        The prompt; the answer is read at the last position.
+        The model to edit; it is not changed.
+    ids : numpy.ndarray of int
+        ``(1, T)`` tokens of the prompt; the answer is read at the last position.
     new_object : int
+        The token that should become the answer.
     layer : int
         The block whose MLP output matrix is edited.
     subject_position : int
         The subject's last token, where the key is read.
-    stats_ids : ndarray of int
-        Shape ``(n, T)``.
-        Prompts for the key covariance ``C = K^T K / n + ridge I``.
-    steps, lr : int, float
-        Adam on the value: a vector ``delta`` added to the MLP output at the subject so
-        the new object wins, giving ``v* = v + delta``.
+    stats_ids : numpy.ndarray of int
+        ``(n, T)`` prompts for the key covariance ``C = K^T K / n + ridge I``.
+    steps : int, default 100
+        Adam steps on the value: a vector ``delta`` added to the MLP output at the subject so the
+        new object wins, giving ``v* = v + delta``.
+    lr : float, default 0.1
+        Learning rate of those steps.
+    ridge : float, default 0.01
+        Added to the diagonal of ``C`` to keep it invertible.
 
     Returns
     -------
     HookedTransformer
-        An edited deep copy; ``model`` itself is unchanged.
+        An edited deep copy.
+
+    Raises
+    ------
+    ValueError
+        If the block has no MLP.
     """
     _validation.integer(steps, "steps", minimum=1)
     key = mlp_keys(model, ids, layer)[0, subject_position]
@@ -148,6 +195,24 @@ def steering_vector(
 
     Activation addition (Turner et al. 2023) adds this vector back during a run.
 
+    Parameters
+    ----------
+    model : HookedTransformer
+        The model to read.
+    positive : numpy.ndarray of int
+        ``(B, T)`` prompts that show the behaviour.
+    negative : numpy.ndarray of int
+        ``(B, T)`` paired prompts that do not.
+    name : str
+        The hook point to read, for example ``"blocks.0.hook_resid_post"``.
+    position : int, default -1
+        The token position to read; the last by default.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(d,)`` mean of positive minus negative activations.
+
     Examples
     --------
     >>> import numpy as np
@@ -166,7 +231,21 @@ def steering_vector(
 def add_vector_hook(
     vector: FloatArray, scale: float = 1.0, positions: Sequence[int] | None = None
 ) -> Hook:
-    """A hook adding ``scale * vector`` to the output (at ``positions`` of axis 1, or all).
+    """A hook that adds ``scale * vector`` to an activation.
+
+    Parameters
+    ----------
+    vector : numpy.ndarray
+        ``(d,)`` direction to add.
+    scale : float, default 1.0
+        Its multiplier; negative values steer the other way.
+    positions : sequence of int, optional
+        Positions (axis 1) to change; all by default.
+
+    Returns
+    -------
+    callable
+        A hook for :func:`~generativeaikit.interpretability.hooks`.
 
     Examples
     --------
@@ -193,6 +272,16 @@ def reading_vector(differences: FloatArray) -> FloatArray:
 
     Representation engineering's reading vector (Zou et al. 2023), signed so that the
     mean difference projects positively.
+
+    Parameters
+    ----------
+    differences : numpy.ndarray
+        ``(n, d)`` activation differences, one per pair of prompts. They are not centred.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(d,)`` unit vector.
 
     Examples
     --------

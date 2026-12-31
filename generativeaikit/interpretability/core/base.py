@@ -15,9 +15,11 @@ __all__ = [
     "AttributionGraph",
     "CausalTrace",
     "DictionaryStats",
+    "FeatureVisualization",
     "GrokRun",
     "PatchingResult",
     "Probe",
+    "Selectivity",
     "ShapleyValues",
     "SurrogateFit",
     "TCAVResult",
@@ -75,7 +77,9 @@ class SurrogateFit:
     ----------
     coef : ndarray
         Shape ``(m,)``.
+        One coefficient per feature (segment): the effect of keeping it.
     intercept : float
+        The surrogate's score with every feature dropped.
     score : float
         Weighted :math:`R^2` of the fit on the sampled coalitions.
     """
@@ -107,7 +111,18 @@ class Probe:
     std: FloatArray
 
     def predict(self, features: FloatArray) -> IntArray:
-        """The most likely class of each row, ``(n,)`` or ``(n, k)``."""
+        """The most likely class of each row.
+
+        Parameters
+        ----------
+        features : numpy.ndarray
+            ``(n, d)`` features on their original scale; they are standardized here.
+
+        Returns
+        -------
+        numpy.ndarray of int
+            ``(n,)`` classes, or ``(n, k)`` for ``k`` probes.
+        """
         x = (np.asarray(features, dtype=float) - self.mean) / self.std
         logits = np.tensordot(x, self.weight, axes=(-1, 0)) + self.bias
         out: IntArray = np.argmax(logits, axis=-1)
@@ -157,8 +172,9 @@ class PatchingResult:
     names : tuple of str
         The patched hook points.
     effects : ndarray
-        Shape ``(len(names), n_positions)``.
-        The metric with that activation (at that position) patched.
+        Shape ``(len(names), T)``, or ``(len(names), 1)`` when whole activations are patched.
+        The metric with that activation (at that position) patched. From
+        :func:`~generativeaikit.interpretability.patch_heads`, ``(L, H)``: one column per head.
     clean, corrupt : float
         The metric on the source and on the unpatched target run.
     """
@@ -170,7 +186,10 @@ class PatchingResult:
 
     @property
     def normalized(self) -> FloatArray:
-        """``(effect - corrupt) / (clean - corrupt)``: 1 where patching restores the source."""
+        """The effects rescaled so that 0 is the unpatched target run and 1 the source run.
+
+        ``(effects - corrupt) / (clean - corrupt)``, with the shape of ``effects``.
+        """
         out: FloatArray = (self.effects - self.corrupt) / (self.clean - self.corrupt)
         return out
 
@@ -182,6 +201,7 @@ class CausalTrace:
     Attributes
     ----------
     names : tuple of str
+        The restored hook points.
     effects : ndarray
         Shape ``(len(names), T)``.
         Mean target probability with that clean activation restored in a noised run.
@@ -204,14 +224,19 @@ class GrokRun:
     model : ModularMLP
         The trained model.
     steps : ndarray of int
+        Shape ``(n_log,)``.
         The logged steps.
     train_loss, test_loss, train_accuracy, test_accuracy : ndarray
+        Shape ``(n_log,)``.
+        Mean cross-entropy (nats) and accuracy (0 to 1) on the training and held-out pairs.
     restricted_loss, excluded_loss : ndarray
-        The progress measures at each logged step.
+        Shape ``(n_log,)``.
+        The progress measures: the loss with only the key frequencies, and without them.
     frequency_norms : ndarray
         Shape ``(n_log, (p - 1) / 2)``.
         The embedding's norm at each frequency.
     key_frequencies : ndarray of int
+        Shape ``(n_key,)``.
         The final embedding's strongest frequencies.
     """
 
@@ -305,3 +330,44 @@ class AdversarialAttention:
     adversarial: FloatArray
     jsd: FloatArray
     output_change: FloatArray
+
+
+@dataclass(frozen=True)
+class FeatureVisualization:
+    """An image found by :func:`~generativeaikit.interpretability.maximize_activation`.
+
+    Attributes
+    ----------
+    image : ndarray
+        Shape ``(H, W, channels)``.
+        Pixels in ``[0, 1]``.
+    activation : float
+        Activation of the unit on the image, without the penalty.
+    roughness : float
+        Sum of squared differences between neighbouring pixels.
+    """
+
+    image: FloatArray
+    activation: float
+    roughness: float
+
+
+@dataclass(frozen=True)
+class Selectivity:
+    """A probe's accuracy on a real property and on a control task.
+
+    Attributes
+    ----------
+    task : float
+        Test accuracy on the real labels.
+    control : float
+        Test accuracy on random labels, one per word type.
+    """
+
+    task: float
+    control: float
+
+    @property
+    def selectivity(self) -> float:
+        """``task - control``: how much of the accuracy is not memorizing."""
+        return self.task - self.control

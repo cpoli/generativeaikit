@@ -40,13 +40,26 @@ def train_probe(
 
     Parameters
     ----------
-    features : ndarray
-        Shape ``(n, d)``.
-    labels : ndarray of int
-        Shape ``(n,)`` or ``(n, k)``.
-        One label, or ``k`` labels per row (one probe per column, trained jointly, as for
-        the 36 squares of an Othello board); ``-1`` marks a label to ignore.
+    features : numpy.ndarray
+        ``(n, d)`` activations.
+    labels : numpy.ndarray of int
+        ``(n,)`` or ``(n, k)``: one label, or ``k`` labels per row (one probe per column, trained
+        jointly, as for the 36 squares of an Othello board); ``-1`` marks a label to ignore.
     n_classes : int
+        Number of classes ``c``.
+    steps : int, default 200
+        Optimizer steps.
+    lr : float, default 0.05
+        Learning rate.
+    weight_decay : float, default 0.0
+        Weight decay, to limit what the probe can memorize.
+    seed : int, default 0
+        Seed of the initial weights.
+
+    Returns
+    -------
+    Probe
+        The trained probe with its standardization.
 
     Examples
     --------
@@ -82,7 +95,22 @@ def train_probe(
 
 
 def probe_accuracy(probe: Probe, features: FloatArray, labels: IntArray) -> float:
-    """Accuracy of ``probe`` on the labels that are not ``-1``."""
+    """Accuracy of ``probe`` on the labels that are not ``-1``.
+
+    Parameters
+    ----------
+    probe : Probe
+        The probe to evaluate.
+    features : numpy.ndarray
+        ``(n, d)`` activations.
+    labels : numpy.ndarray of int
+        ``(n,)`` or ``(n, k)`` labels, as for :func:`train_probe`.
+
+    Returns
+    -------
+    float
+        Share of labels predicted correctly, over all ``k`` columns together.
+    """
     y = np.asarray(labels)
     pred = probe.predict(np.asarray(features, dtype=float))
     keep = y >= 0
@@ -90,7 +118,19 @@ def probe_accuracy(probe: Probe, features: FloatArray, labels: IntArray) -> floa
 
 
 def residual_streams(model: HookedTransformer, ids: IntArray) -> FloatArray:
-    """The residual stream before block 0 and after every block: ``(L + 1, B, T, d)``.
+    """The residual stream before block 0 and after every block.
+
+    Parameters
+    ----------
+    model : HookedTransformer
+        The model to run.
+    ids : numpy.ndarray of int
+        ``(B, T)`` tokens.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(L + 1, B, T, d_model)`` activations for ``L`` blocks.
 
     Examples
     --------
@@ -112,9 +152,19 @@ def _decode(model: HookedTransformer, streams: FloatArray) -> FloatArray:
 
 
 def logit_lens(model: HookedTransformer, ids: IntArray) -> FloatArray:
-    """Logits ``(L + 1, B, T, n_out)`` from decoding each residual stream directly.
+    """The logits obtained by decoding each residual stream directly.
 
-    The last entry is the model's own output.
+    Parameters
+    ----------
+    model : HookedTransformer
+        The model to read.
+    ids : numpy.ndarray of int
+        ``(B, T)`` tokens.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(L + 1, B, T, n_out)`` logits; the last entry is the model's own output.
 
     Examples
     --------
@@ -138,9 +188,19 @@ def fit_tuned_lens(
 
     Parameters
     ----------
-    mask : ndarray of bool, optional
-        Shape ``(B, T)``.
-        Positions to fit on (for example, inside a game).
+    model : HookedTransformer
+        The model to read.
+    ids : numpy.ndarray of int
+        ``(B, T)`` tokens to fit on.
+    mask : numpy.ndarray of bool, optional
+        ``(B, T)`` positions to fit on (for example, inside a game); all by default.
+    ridge : float, default 0.001
+        Ridge penalty on the weights and the bias.
+
+    Returns
+    -------
+    TunedLens
+        One translator per residual stream before the last.
     """
     streams = residual_streams(model, ids)
     keep = np.ones(streams.shape[1:3], dtype=bool) if mask is None else np.asarray(mask, bool)
@@ -157,7 +217,22 @@ def fit_tuned_lens(
 
 
 def tuned_lens(model: HookedTransformer, lens: TunedLens, ids: IntArray) -> FloatArray:
-    """Logits ``(L + 1, B, T, n_out)`` with each layer translated first (the last untouched)."""
+    """The logits obtained by translating each residual stream, then decoding it.
+
+    Parameters
+    ----------
+    model : HookedTransformer
+        The model to read.
+    lens : TunedLens
+        Translators from :func:`fit_tuned_lens`.
+    ids : numpy.ndarray of int
+        ``(B, T)`` tokens.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(L + 1, B, T, n_out)`` logits; the last entry is the model's own output.
+    """
     streams = residual_streams(model, ids)
     moved = [s @ w + b for s, w, b in zip(streams[:-1], lens.weights, lens.biases, strict=True)]
     return _decode(model, np.stack([*moved, streams[-1]]))

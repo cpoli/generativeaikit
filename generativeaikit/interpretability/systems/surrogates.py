@@ -40,7 +40,21 @@ ValueFn = Callable[[FloatArray], FloatArray]
 def score_function(
     model: Callable[[nn.Tensor], nn.Tensor], target: int, prob: bool = False
 ) -> ValueFn:
-    """``f(inputs (k, d)) -> (k,)``: the target logit (or probability) of ``model``.
+    """The target logit (or probability) of ``model`` as a function of arrays.
+
+    Parameters
+    ----------
+    model : callable
+        Maps a ``(k, d)`` tensor to ``(k, c)`` logits.
+    target : int
+        The class to score.
+    prob : bool, default False
+        Return the softmax probability instead of the logit.
+
+    Returns
+    -------
+    callable
+        Maps ``(k, d)`` arrays to ``(k,)`` scores.
 
     Examples
     --------
@@ -63,7 +77,17 @@ def score_function(
 
 
 def all_coalitions(m: int) -> np.ndarray:
-    """Every one of the ``2**m`` coalitions of ``m`` features, as booleans ``(2**m, m)``.
+    """Every subset (coalition) of ``m`` features.
+
+    Parameters
+    ----------
+    m : int
+        Number of features.
+
+    Returns
+    -------
+    numpy.ndarray of bool
+        ``(2**m, m)`` flags, true for the features in the coalition.
 
     Examples
     --------
@@ -82,6 +106,24 @@ def coalition_values(
     baseline: float | FloatArray = 0.0,
 ) -> FloatArray:
     """``f`` on ``x`` with only the segments in each coalition kept.
+
+    Parameters
+    ----------
+    f : callable
+        Maps ``(k, d)`` arrays to ``(k,)`` scores (see :func:`score_function`).
+    x : numpy.ndarray
+        ``(d,)`` input to explain.
+    segments : numpy.ndarray of int
+        ``(d,)`` segment index of each input, from 0 to ``m - 1``.
+    coalitions : numpy.ndarray of bool
+        ``(k, m)`` flags of the segments to keep.
+    baseline : float or numpy.ndarray, default 0.0
+        What replaces a dropped input: one value, or ``(d,)``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(k,)`` scores.
 
     Examples
     --------
@@ -102,6 +144,16 @@ def exact_shapley(
     """Shapley values by enumerating all ``2**m`` coalitions (feasible for small ``m``).
 
     ``phi_i = sum_S |S|! (m - |S| - 1)! / m! * (v(S + i) - v(S))``.
+
+    Parameters
+    ----------
+    f, x, segments, baseline
+        As for :func:`coalition_values`.
+
+    Returns
+    -------
+    ShapleyValues
+        One value per segment.
 
     Examples
     --------
@@ -145,8 +197,23 @@ def kernel_shap(
 
     Parameters
     ----------
+    f, x, segments, baseline
+        As for :func:`coalition_values`; at least two segments.
     n_samples : int, optional
-        Random coalitions to use; every coalition (exact Shapley values) by default.
+        Random coalitions to draw; every coalition (exact Shapley values) by default. Empty and
+        full draws are discarded, so slightly fewer may be used.
+    seed : int, default 0
+        Seed of the draws.
+
+    Returns
+    -------
+    ShapleyValues
+        One value per segment.
+
+    Raises
+    ------
+    ValueError
+        If there are fewer than two segments.
 
     Examples
     --------
@@ -194,6 +261,24 @@ def lime(
 
     The proximity is ``exp(-d**2 / width**2)`` with ``d`` the cosine distance between the
     coalition and the all-kept one, the image default of Ribeiro et al.
+
+    Parameters
+    ----------
+    f, x, segments, baseline
+        As for :func:`coalition_values`.
+    n_samples : int, default 200
+        Random coalitions to draw; the all-kept one is always added.
+    kernel_width : float, default 0.25
+        The ``width`` of the proximity; smaller values fit closer to ``x``.
+    ridge : float, default 1.0
+        Ridge penalty on the coefficients, not on the intercept.
+    seed : int, default 0
+        Seed of the draws.
+
+    Returns
+    -------
+    SurrogateFit
+        The coefficients, one per segment, and the quality of the fit.
 
     Examples
     --------

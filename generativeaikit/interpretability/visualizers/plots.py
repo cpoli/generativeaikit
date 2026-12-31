@@ -54,17 +54,25 @@ def plot_heatmap(
 
     Parameters
     ----------
-    matrix : ndarray
-        Shape ``(r, c)``.
+    matrix : numpy.ndarray
+        ``(r, c)`` values.
     ax : matplotlib.axes.Axes, optional
-    xlabels, ylabels : sequence of str, optional
-    title : str
-    cmap : str
-    symmetric : bool
+        Axes to draw on; new ones by default.
+    xlabels : sequence of str, optional
+        One label per column.
+    ylabels : sequence of str, optional
+        One label per row.
+    title : str, optional
+        Title of the axes.
+    cmap : str, default "RdBu_r"
+        Matplotlib colour map.
+    symmetric : bool, default True
+        Centre the colour scale at zero.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     M = np.asarray(matrix, dtype=float)
@@ -83,18 +91,21 @@ def plot_heatmap(
 def plot_attention(
     pattern: np.ndarray, tokens: Sequence[str] | None = None, ax: Axes | None = None
 ) -> Axes:
-    """An attention pattern ``(query, key)``.
+    """An attention pattern: queries by row, keys by column.
 
     Parameters
     ----------
-    pattern : ndarray
-        Shape ``(T, T)``.
+    pattern : numpy.ndarray
+        ``(T, T)`` attention weights.
     tokens : sequence of str, optional
+        One label per position.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = plot_heatmap(pattern, ax, tokens, tokens, cmap="Blues", symmetric=False)
     ax.set_xlabel("key")
@@ -109,16 +120,19 @@ def plot_image_attribution(
 
     Parameters
     ----------
-    image : ndarray
-        Shape ``(H, W, 3)`` or ``(H, W)``.
-    attribution : ndarray
-        Shape ``(H, W)``.
+    image : numpy.ndarray
+        ``(H, W, 3)`` or ``(H, W)`` pixels.
+    attribution : numpy.ndarray
+        ``(H, W)`` attribution per pixel.
     ax : matplotlib.axes.Axes, optional
-    title : str
+        Axes to draw on; new ones by default.
+    title : str, optional
+        Title of the axes.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     img = np.asarray(image, dtype=float)
@@ -145,20 +159,23 @@ def plot_bars(
 
     Parameters
     ----------
-    values : ndarray
-        Shape ``(m,)``.
+    values : numpy.ndarray
+        ``(m,)`` bar heights.
     labels : sequence of str, optional
+        One label per bar.
     ax : matplotlib.axes.Axes, optional
-    errors : ndarray, optional
-        Shape ``(m,)``.
-    reference : ndarray, optional
-        Shape ``(m,)``.
-        Drawn as markers over the bars.
-    title : str
+        Axes to draw on; new ones by default.
+    errors : numpy.ndarray, optional
+        ``(m,)`` half-lengths of the error bars.
+    reference : numpy.ndarray, optional
+        ``(m,)`` values drawn as markers over the bars.
+    title : str, optional
+        Title of the axes.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     v = np.asarray(values, dtype=float)
@@ -181,12 +198,16 @@ def plot_shapley(
     Parameters
     ----------
     estimate : ShapleyValues
+        The attributions to draw as bars.
     exact : ShapleyValues, optional
+        Exact values to draw as markers.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ref = None if exact is None else exact.values
     labels = [f"x{i}" for i in range(len(estimate.values))]
@@ -208,15 +229,21 @@ def plot_curves(
 
     Parameters
     ----------
-    x : ndarray
-    curves : dict of str to ndarray
+    x : numpy.ndarray
+        ``(k,)`` shared horizontal values.
+    curves : dict of str to numpy.ndarray
+        ``{legend label: values}``, each ``(k,)``.
     ax : matplotlib.axes.Axes, optional
-    xlabel, ylabel : str
-    logy : bool
+        Axes to draw on; new ones by default.
+    xlabel, ylabel : str, optional
+        Axis labels.
+    logy : bool, default False
+        Use a logarithmic vertical axis.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     for name, y in curves.items():
@@ -235,12 +262,16 @@ def plot_grokking(run: GrokRun, ax: Axes | None = None, measures: bool = False) 
     Parameters
     ----------
     run : GrokRun
+        A run from :func:`~generativeaikit.interpretability.train_grokking`.
     ax : matplotlib.axes.Axes, optional
-    measures : bool
+        Axes to draw on; new ones by default.
+    measures : bool, default False
+        Draw the losses and progress measures instead of the accuracies.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     if measures:
         curves = {
@@ -259,13 +290,15 @@ def plot_fourier_norms(norms: np.ndarray, ax: Axes | None = None) -> Axes:
 
     Parameters
     ----------
-    norms : ndarray
-        Shape ``((p - 1) / 2,)``.
+    norms : numpy.ndarray
+        ``((p - 1) / 2,)`` norms from :func:`~generativeaikit.interpretability.fourier_norms`.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     n = np.asarray(norms, dtype=float)
     ax = plot_bars(n, [str(k) for k in range(1, len(n) + 1)], ax)
@@ -279,13 +312,15 @@ def plot_feature_geometry(W: np.ndarray, ax: Axes | None = None) -> Axes:
 
     Parameters
     ----------
-    W : ndarray
-        Shape ``(2, n)``.
+    W : numpy.ndarray
+        ``(2, n)`` embedding, one column per feature: the transpose of a ``ToyModel`` weight.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
 
     Raises
     ------
@@ -312,11 +347,14 @@ def plot_patching(result: PatchingResult, ax: Axes | None = None) -> Axes:
     Parameters
     ----------
     result : PatchingResult
+        Effects to draw, normalized to 0 (unpatched) and 1 (source run).
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; new ones by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     T = result.effects.shape[1]
     ax = plot_heatmap(result.normalized, ax, [str(t) for t in range(T)], list(result.names))
@@ -333,12 +371,16 @@ def plot_attribution_graph(graph: AttributionGraph, ax: Axes | None = None, top:
     Parameters
     ----------
     graph : AttributionGraph
+        The graph to draw.
     ax : matplotlib.axes.Axes, optional
-    top : int
+        Axes to draw on; new ones by default.
+    top : int, default 20
+        Number of edges to draw.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     n_layers = 1 + max(

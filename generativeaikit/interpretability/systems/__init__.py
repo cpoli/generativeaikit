@@ -2,6 +2,14 @@
 
 from __future__ import annotations
 
+from generativeaikit.interpretability.systems.abstraction import (
+    align_subspace,
+    equality_inputs,
+    equality_label,
+    interchange,
+    interchange_accuracy,
+    train_equality,
+)
 from generativeaikit.interpretability.systems.attention import (
     AttentionClassifier,
     adversarial_attention,
@@ -36,6 +44,12 @@ from generativeaikit.interpretability.systems.concepts import (
     tcav,
     tcav_score,
 )
+from generativeaikit.interpretability.systems.control import (
+    control_labels,
+    probe_selectivity,
+    train_word_model,
+    word_corpus,
+)
 from generativeaikit.interpretability.systems.dictionaries import (
     SparseDictionary,
     attribution_graph,
@@ -51,6 +65,12 @@ from generativeaikit.interpretability.systems.editing import (
     rome_edit,
     rome_update,
     steering_vector,
+)
+from generativeaikit.interpretability.systems.gradcam import (
+    ShapeCNN,
+    grad_cam,
+    shape_scenes,
+    train_shape_cnn,
 )
 from generativeaikit.interpretability.systems.grokking import (
     ModularMLP,
@@ -74,6 +94,12 @@ from generativeaikit.interpretability.systems.hooks import (
     patch_hook,
     run_with_cache,
 )
+from generativeaikit.interpretability.systems.influence import (
+    fit_softmax,
+    influence_on_loss,
+    leave_one_out,
+    self_influence,
+)
 from generativeaikit.interpretability.systems.patching import (
     causal_trace,
     logit_difference,
@@ -88,6 +114,14 @@ from generativeaikit.interpretability.systems.probes import (
     residual_streams,
     train_probe,
     tuned_lens,
+)
+from generativeaikit.interpretability.systems.relevance import (
+    deeplift,
+    lrp,
+)
+from generativeaikit.interpretability.systems.sanity import (
+    randomize_top_layers,
+    rank_correlation,
 )
 from generativeaikit.interpretability.systems.superposition import (
     ToyModel,
@@ -121,8 +155,36 @@ from generativeaikit.interpretability.systems.transformer import (
     HookedTransformer,
     head_weights,
 )
+from generativeaikit.interpretability.systems.visualization import (
+    maximize_activation,
+    roughness,
+)
 
 __all__ = [
+    "align_subspace",
+    "equality_inputs",
+    "equality_label",
+    "interchange",
+    "interchange_accuracy",
+    "train_equality",
+    "control_labels",
+    "probe_selectivity",
+    "train_word_model",
+    "word_corpus",
+    "ShapeCNN",
+    "grad_cam",
+    "shape_scenes",
+    "train_shape_cnn",
+    "fit_softmax",
+    "influence_on_loss",
+    "leave_one_out",
+    "self_influence",
+    "deeplift",
+    "lrp",
+    "randomize_top_layers",
+    "rank_correlation",
+    "maximize_activation",
+    "roughness",
     "AttentionClassifier",
     "FACT_RELATIONS",
     "FactTask",
