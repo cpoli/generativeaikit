@@ -1,0 +1,121 @@
+Training
+========
+
+Pretraining objectives, scaling laws, and learning from human preferences.
+
+generativeaikit.pretraining
+---------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 40 26
+
+   * - To
+     - Use
+     - Example
+   * - Set up a pretraining objective
+     - :func:`~generativeaikit.pretraining.causal_lm`, :func:`~generativeaikit.pretraining.mask_tokens`, :func:`~generativeaikit.pretraining.span_corruption`, :func:`~generativeaikit.pretraining.fill_in_the_middle`
+     - :doc:`/api/gallery/pretraining/objectives/plot_08_span_corruption`
+   * - Fine-tune a pretrained model
+     - :class:`~generativeaikit.pretraining.Classifier`, :func:`~generativeaikit.pretraining.slanted_triangular`
+     - :doc:`/api/gallery/pretraining/transfer/plot_05_ulmfit`
+   * - Probe what was learned
+     - :func:`~generativeaikit.pretraining.linear_probe`
+     - :doc:`/api/gallery/pretraining/transfer/plot_01_pretrain_then_finetune`
+   * - Remove duplicates and measure memorization
+     - :func:`~generativeaikit.pretraining.dedup_exact`, :func:`~generativeaikit.pretraining.extraction`
+     - :doc:`/api/gallery/pretraining/data/plot_10_memorization`
+   * - Schedule the learning rate
+     - :func:`~generativeaikit.pretraining.sgdr`, :func:`~generativeaikit.pretraining.wsd`, :func:`~generativeaikit.pretraining.goyal_warmup`
+     - :doc:`/api/gallery/pretraining/schedules/plot_02_sgdr`
+   * - Train with float16
+     - :func:`~generativeaikit.pretraining.mixed_precision_train`, :class:`~generativeaikit.pretraining.LossScaler`
+     - :doc:`/api/gallery/pretraining/precision/plot_03_mixed_precision`
+   * - Orthogonalize the updates (Muon)
+     - :class:`~generativeaikit.pretraining.Muon`, :func:`~generativeaikit.pretraining.newton_schulz`
+     - :doc:`/api/gallery/pretraining/optim/plot_16_muon`
+   * - Transfer a learning rate across widths
+     - :func:`~generativeaikit.pretraining.mup_sweep`
+     - :doc:`/api/gallery/pretraining/optim/plot_11_mup`
+   * - Weight the training sources
+     - :func:`~generativeaikit.pretraining.doremi`, :func:`~generativeaikit.pretraining.mixture_sampler`
+     - :doc:`/api/gallery/pretraining/data/plot_13_doremi`
+
+Everything else: :doc:`API reference </api/pretraining>` · :doc:`examples </api/gallery/pretraining/index>` · :doc:`exercises </exercises/pretraining>`.
+
+generativeaikit.scaling
+-----------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 40 26
+
+   * - To
+     - Use
+     - Example
+   * - Fit a power law
+     - :func:`~generativeaikit.scaling.fit_power_law`
+     - :doc:`/api/gallery/scaling/laws/plot_03_hestness`
+   * - Fit a scaling law in size and data
+     - :func:`~generativeaikit.scaling.fit_kaplan`, :func:`~generativeaikit.scaling.fit_chinchilla`, :func:`~generativeaikit.scaling.fit_isoflop`
+     - :doc:`/api/gallery/scaling/laws/plot_05_kaplan`
+   * - Put an uncertainty on the fit
+     - :func:`~generativeaikit.scaling.bootstrap_chinchilla`
+     - :doc:`/api/gallery/scaling/compute/plot_09_chinchilla`
+   * - Choose a model size with inference in mind
+     - :func:`~generativeaikit.scaling.inference_optimal`
+     - :doc:`/api/gallery/scaling/compute/plot_14_sardana_frankle`
+   * - See double descent
+     - :func:`~generativeaikit.scaling.random_features_curve`, :func:`~generativeaikit.scaling.least_squares_curve`
+     - :doc:`/api/gallery/scaling/theory/plot_04_double_descent`
+   * - Load a grokking run
+     - :func:`~generativeaikit.scaling.checkpoint_grokking`
+     - :doc:`/api/gallery/scaling/phenomena/plot_10_grokking`
+   * - Predict the gain from more samples
+     - :func:`~generativeaikit.scaling.pass_at_k`, :func:`~generativeaikit.scaling.majority_vote_accuracy`, :func:`~generativeaikit.scaling.best_of_n_accuracy`
+     - :doc:`/api/gallery/scaling/phenomena/plot_16_snell`
+   * - Estimate the dimension of data
+     - :func:`~generativeaikit.scaling.two_nn_dimension`
+     - :doc:`/api/gallery/scaling/theory/plot_06_manifold`
+
+Everything else: :doc:`API reference </api/scaling>` · :doc:`examples </api/gallery/scaling/index>` · :doc:`exercises </exercises/scaling>`.
+
+generativeaikit.alignment
+-------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 40 26
+
+   * - To
+     - Use
+     - Example
+   * - Collect preferences
+     - :func:`~generativeaikit.alignment.collect_preferences`, :func:`~generativeaikit.alignment.simulated_human`
+     - :doc:`/api/gallery/alignment/preferences/plot_03_reward_model`
+   * - Train a reward model
+     - :class:`~generativeaikit.alignment.RewardModel`, :func:`~generativeaikit.alignment.train_reward_model`
+     - :doc:`/api/gallery/alignment/preferences/plot_03_reward_model`
+   * - Optimize a policy on a reward (PPO, GRPO)
+     - :func:`~generativeaikit.alignment.optimize_policy`, :func:`~generativeaikit.alignment.grpo_advantages`
+     - :doc:`/api/gallery/alignment/rlvr/plot_14_grpo`
+   * - Optimize on preference pairs (DPO and variants)
+     - :func:`~generativeaikit.alignment.optimize_preferences`, :func:`~generativeaikit.alignment.ipo_loss`
+     - :doc:`/api/gallery/alignment/direct/plot_10_dpo`
+   * - Measure reward overoptimization
+     - :func:`~generativeaikit.alignment.fit_goodhart`, :func:`~generativeaikit.alignment.best_of_n`
+     - :doc:`/api/gallery/alignment/rlhf/plot_09_overoptimization`
+   * - Rank items from comparisons
+     - :func:`~generativeaikit.alignment.fit_bradley_terry`
+     - :doc:`/api/gallery/alignment/preferences/plot_01_bradley_terry`
+   * - Critique and revise answers
+     - :func:`~generativeaikit.alignment.critique`, :func:`~generativeaikit.alignment.revise`
+     - :doc:`/api/gallery/alignment/behaviour/plot_08_constitutional`
+   * - Reward answers that can be checked
+     - :func:`~generativeaikit.alignment.verifiable_reward`
+     - :doc:`/api/gallery/alignment/rlvr/plot_15_rlvr`
+   * - Load the bundled policies
+     - :func:`~generativeaikit.alignment.load_policy`, :func:`~generativeaikit.alignment.load_reward_model`
+     - :doc:`/api/gallery/alignment/rlhf/plot_07_instructgpt`
+
+Everything else: :doc:`API reference </api/alignment>` · :doc:`examples </api/gallery/alignment/index>` · :doc:`exercises </exercises/alignment>`.

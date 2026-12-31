@@ -1,0 +1,164 @@
+Inference and use
+=================
+
+Decoding, compression and serving, reasoning, and tools and retrieval.
+
+generativeaikit.decoding
+------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 40 26
+
+   * - To
+     - Use
+     - Example
+   * - Generate tokens from any language model
+     - :func:`~generativeaikit.decoding.generate`
+     - :doc:`/api/gallery/decoding/sampling/plot_02_top_k`
+   * - Sample with a cut-off
+     - :func:`~generativeaikit.decoding.sample_top_p`, :func:`~generativeaikit.decoding.top_k_filter`, :func:`~generativeaikit.decoding.min_p_filter`, :func:`~generativeaikit.decoding.typical_filter`
+     - :doc:`/api/gallery/decoding/sampling/plot_03_nucleus`
+   * - Search for the most likely sequence
+     - :func:`~generativeaikit.decoding.beam_search`, :func:`~generativeaikit.decoding.diverse_beam_search`
+     - :doc:`/api/gallery/decoding/search/plot_07_beam_search`
+   * - Find the best hidden path
+     - :func:`~generativeaikit.decoding.viterbi`
+     - :doc:`/api/gallery/decoding/search/plot_06_viterbi`
+   * - Decode faster with a draft model
+     - :func:`~generativeaikit.decoding.speculative_decode`, :func:`~generativeaikit.decoding.train_medusa`
+     - :doc:`/api/gallery/decoding/fast/plot_10_speculative`
+   * - Force the output to follow a grammar
+     - :func:`~generativeaikit.decoding.compile_regex`, :func:`~generativeaikit.decoding.grammar_processor`
+     - :doc:`/api/gallery/decoding/control/plot_16_grammar`
+   * - Watermark text and detect it
+     - :func:`~generativeaikit.decoding.watermark_processor`, :func:`~generativeaikit.decoding.detect_watermark`
+     - :doc:`/api/gallery/decoding/control/plot_15_watermark`
+   * - Measure repetition
+     - :func:`~generativeaikit.decoding.repetition_rate`
+     - :doc:`/api/gallery/decoding/sampling/plot_02_top_k`
+
+Everything else: :doc:`API reference </api/decoding>` · :doc:`examples </api/gallery/decoding/index>` · :doc:`exercises </exercises/decoding>`.
+
+generativeaikit.efficiency
+--------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 40 26
+
+   * - To
+     - Use
+     - Example
+   * - Quantize weights
+     - :func:`~generativeaikit.efficiency.absmax_quantize`, :func:`~generativeaikit.efficiency.gptq_quantize`, :func:`~generativeaikit.efficiency.awq_quantize`, :func:`~generativeaikit.efficiency.nf4_quantize`
+     - :doc:`/api/gallery/efficiency/quantization/plot_13_llm_int8`
+   * - Fine-tune a few parameters (LoRA)
+     - :func:`~generativeaikit.efficiency.apply_lora`, :func:`~generativeaikit.efficiency.merge_lora`
+     - :doc:`/api/gallery/efficiency/adaptation/plot_11_lora`
+   * - Prune weights
+     - :func:`~generativeaikit.efficiency.magnitude_prune`, :func:`~generativeaikit.efficiency.sparsegpt_prune`, :func:`~generativeaikit.efficiency.obs_prune`
+     - :doc:`/api/gallery/efficiency/pruning/plot_16_sparsegpt`
+   * - Find a lottery ticket
+     - :func:`~generativeaikit.efficiency.find_ticket`
+     - :doc:`/api/gallery/efficiency/pruning/plot_10_lottery_ticket`
+   * - Distil a model
+     - :func:`~generativeaikit.efficiency.distillation_loss`, :func:`~generativeaikit.efficiency.soft_targets`
+     - :doc:`/api/gallery/efficiency/distillation/plot_05_knowledge_distillation`
+   * - Route tokens to experts
+     - :class:`~generativeaikit.efficiency.MoELayer`, :class:`~generativeaikit.efficiency.MixtureOfExperts`
+     - :doc:`/api/gallery/efficiency/experts/plot_07_noisy_top_k`
+   * - Compute attention in blocks
+     - :func:`~generativeaikit.efficiency.flash_attention`
+     - :doc:`/api/gallery/efficiency/attention/plot_14_flash_attention`
+   * - Simulate a server under load
+     - :func:`~generativeaikit.efficiency.simulate_serving`, :func:`~generativeaikit.efficiency.request_trace`
+     - :doc:`/api/gallery/efficiency/serving/plot_18_paged_attention`
+   * - Shrink the KV cache
+     - :func:`~generativeaikit.efficiency.evict_attention`
+     - :doc:`/api/gallery/efficiency/serving/plot_17_h2o`
+
+Everything else: :doc:`API reference </api/efficiency>` · :doc:`examples </api/gallery/efficiency/index>` · :doc:`exercises </exercises/efficiency>`.
+
+generativeaikit.reasoning
+-------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 40 26
+
+   * - To
+     - Use
+     - Example
+   * - Prompt with worked steps
+     - :func:`~generativeaikit.reasoning.chain_prompting`
+     - :doc:`/api/gallery/reasoning/prompting/plot_05_chain_of_thought`
+   * - Vote over several answers
+     - :func:`~generativeaikit.reasoning.self_consistency`
+     - :doc:`/api/gallery/reasoning/verification/plot_07_self_consistency`
+   * - Choose between samples
+     - :func:`~generativeaikit.reasoning.best_of_n`, :func:`~generativeaikit.reasoning.sample_solutions`
+     - :doc:`/api/gallery/reasoning/verification/plot_12_process_reward`
+   * - Break a problem into smaller ones
+     - :func:`~generativeaikit.reasoning.least_to_most`
+     - :doc:`/api/gallery/reasoning/prompting/plot_08_least_to_most`
+   * - Search over partial solutions
+     - :func:`~generativeaikit.reasoning.tree_of_thoughts`, :func:`~generativeaikit.reasoning.uct_search`
+     - :doc:`/api/gallery/reasoning/search/plot_11_tree_of_thoughts`
+   * - Limit or extend the thinking
+     - :func:`~generativeaikit.reasoning.budget_curve`, :func:`~generativeaikit.reasoning.budget_processor`
+     - :doc:`/api/gallery/reasoning/prompting/plot_16_budget_forcing`
+   * - Train on the model's own correct reasoning
+     - :func:`~generativeaikit.reasoning.star`
+     - :doc:`/api/gallery/reasoning/training/plot_09_star`
+   * - Reason in latent space
+     - :func:`~generativeaikit.reasoning.train_coconut`
+     - :doc:`/api/gallery/reasoning/training/plot_15_coconut`
+   * - Compare in-context learning with gradient descent
+     - :func:`~generativeaikit.reasoning.gd_predictions`, :func:`~generativeaikit.reasoning.compare_icl`
+     - :doc:`/api/gallery/reasoning/analysis/plot_10_icl_regression`
+   * - Test whether the reasoning is faithful
+     - :func:`~generativeaikit.reasoning.bias_report`
+     - :doc:`/api/gallery/reasoning/analysis/plot_13_unfaithful_cot`
+
+Everything else: :doc:`API reference </api/reasoning>` · :doc:`examples </api/gallery/reasoning/index>` · :doc:`exercises </exercises/reasoning>`.
+
+generativeaikit.tools
+---------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 40 26
+
+   * - To
+     - Use
+     - Example
+   * - Search text by words
+     - :func:`~generativeaikit.tools.build_index`, :func:`~generativeaikit.tools.sparse_search`
+     - :doc:`/api/gallery/tools/search/plot_02_bm25`
+   * - Search by learned vectors
+     - :class:`~generativeaikit.tools.DualEncoder`, :func:`~generativeaikit.tools.train_retriever`, :func:`~generativeaikit.tools.dense_search`
+     - :doc:`/api/gallery/tools/dense/plot_08_dpr`
+   * - Search many vectors quickly
+     - :class:`~generativeaikit.tools.HNSW`, :class:`~generativeaikit.tools.ProductQuantizer`, :class:`~generativeaikit.tools.HyperplaneLSH`
+     - :doc:`/api/gallery/tools/search/plot_06_hnsw`
+   * - Measure retrieval
+     - :func:`~generativeaikit.tools.recall_at_k`, :func:`~generativeaikit.tools.success_at_k`
+     - :doc:`/api/gallery/tools/search/plot_06_hnsw`
+   * - Add retrieved text to a generator
+     - :func:`~generativeaikit.tools.rag_inputs`, :func:`~generativeaikit.tools.rag_marginal`
+     - :doc:`/api/gallery/tools/augmented/plot_09_rag`
+   * - Improve a model with nearest neighbours
+     - :func:`~generativeaikit.tools.build_datastore`, :func:`~generativeaikit.tools.knn_probs`
+     - :doc:`/api/gallery/tools/augmented/plot_07_knn_lm`
+   * - Run an agent that thinks and acts
+     - :func:`~generativeaikit.tools.react`, :func:`~generativeaikit.tools.reflexion`
+     - :doc:`/api/gallery/tools/agents/plot_12_react`
+   * - Teach a model to call a tool
+     - :func:`~generativeaikit.tools.augment`, :func:`~generativeaikit.tools.generate_with_tool`
+     - :doc:`/api/gallery/tools/agents/plot_13_toolformer`
+   * - Give agents a memory
+     - :class:`~generativeaikit.tools.MemoryStream`, :func:`~generativeaikit.tools.village`
+     - :doc:`/api/gallery/tools/memory/plot_17_generative_agents`
+
+Everything else: :doc:`API reference </api/tools>` · :doc:`examples </api/gallery/tools/index>` · :doc:`exercises </exercises/tools>`.

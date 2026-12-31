@@ -55,7 +55,8 @@ print(f"{result.losses[0]:.2f} -> {result.losses[-1]:.2f}")  # 4.44 -> 2.39
 The [quickstart notebook](https://github.com/cpoli/generativeaikit/blob/main/notebooks/quickstart.ipynb)
 counts letters, trains this GPT, finds the heads that copy, and turns noise into
 data. New to the topic? [Start here](https://cpoli.github.io/generativeaikit/start_here.html), then follow the
-[tutorials](https://cpoli.github.io/generativeaikit/tutorials/index.html).
+[tutorials](https://cpoli.github.io/generativeaikit/tutorials/index.html). Know what you want to compute?
+[Find a function](https://cpoli.github.io/generativeaikit/find_a_function/index.html).
 
 ## Subpackages
 

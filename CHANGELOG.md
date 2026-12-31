@@ -2,8 +2,19 @@
 
 ## [Unreleased]
 
+### Added
+
+- Documentation: "Get started" (installation, conventions, troubleshooting), "Find a
+  function" (tables from a task to the function and an example), "Learn" and "About"
+  (citation, how results are checked).
+- A test runs the Python blocks of the README and the hand-written documentation pages
+  and checks the values they print.
+
 ### Changed
 
+- The documentation homepage leads with a first model, cards by what the reader wants, and
+  the history. The start-here, quickstart, glossary and contributing pages, which no menu
+  listed, are now in the navigation; no address changed.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for
   fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time
   and peak memory falls by about 40%; results are bit-identical. Up to 256 MiB of freed

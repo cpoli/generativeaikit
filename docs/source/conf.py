@@ -378,6 +378,8 @@ html_theme_options = {
     "show_toc_level": 2,
     "navigation_with_keys": True,
     "navigation_depth": 2,
+    # The number of entries in index.rst's toctree, so that none falls into "More".
+    "header_links_before_dropdown": 8,
 }
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
@@ -424,7 +426,18 @@ def _generate_subpackage_docs(app):
     is entirely derived from SUBPACKAGES.
     """
     out = Path(app.srcdir) / "_generated"
-    _write(out / "vars.rst", f".. |num_subpackages| replace:: {len(SUBPACKAGES)}\n")
+    # The release's own Zenodo DOI, so that the citation always matches CITATION.cff.
+    cff = (Path(app.srcdir).parents[1] / "CITATION.cff").read_text()
+    cite = {
+        "cite_version": re.search(r'^version:\s*"?([^"\s]+)', cff, re.M).group(1),
+        "cite_year": re.search(r'^date-released:\s*"?(\d{4})', cff, re.M).group(1),
+        "cite_doi": re.search(r'^doi:\s*"?([^"\s]+)', cff, re.M).group(1),
+    }
+    _write(
+        out / "vars.rst",
+        f".. |num_subpackages| replace:: {len(SUBPACKAGES)}\n"
+        + "".join(f".. |{name}| replace:: {value}\n" for name, value in cite.items()),
+    )
     _write(out / "grid_api.rst", _grouped_grid(lambda s: f"/api/{s['name']}"))
     _write(out / "grid_examples.rst", _grouped_grid(lambda s: f"/{s['examples_doc']}"))
     _write(out / "grid_history.rst", _grouped_grid(lambda s: f"/history/{s['history_doc']}"))
