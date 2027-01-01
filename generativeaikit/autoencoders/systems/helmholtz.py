@@ -51,6 +51,11 @@ def init_helmholtz(
     seed : int
         The random seed.
 
+    Returns
+    -------
+    HelmholtzMachine
+        The initial machine.
+
     Examples
     --------
     >>> init_helmholtz((16, 8, 1), seed=0).sizes
@@ -80,6 +85,18 @@ def _log_bernoulli(x: FloatArray, logits: FloatArray) -> FloatArray:
 
 def helmholtz_log_likelihood(machine: HelmholtzMachine, visible: FloatArray) -> FloatArray:
     """The exact generative :math:`\\log p(v)` of each row, by enumerating the hidden layers.
+
+    Parameters
+    ----------
+    machine : HelmholtzMachine
+        A machine with at most 20 units in each hidden layer.
+    visible : numpy.ndarray
+        ``(n, sizes[0])`` binary vectors.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` log-probabilities in nats.
 
     Examples
     --------
@@ -111,6 +128,20 @@ def helmholtz_sample(
 ) -> tuple[FloatArray, ...]:
     """Dream: an ancestral sample of every layer of the generative net, data layer first.
 
+    Parameters
+    ----------
+    machine : HelmholtzMachine
+        The machine to sample from.
+    n : int
+        The number of samples.
+    seed : int
+        The seed of the sampler.
+
+    Returns
+    -------
+    tuple of numpy.ndarray
+        One binary ``(n, sizes[l])`` array per layer ``l``, the data layer first.
+
     Examples
     --------
     >>> [s.shape for s in helmholtz_sample(init_helmholtz((4, 3, 1), seed=0), 2, seed=0)]
@@ -137,6 +168,21 @@ def helmholtz_recognize(
     machine: HelmholtzMachine, visible: FloatArray, seed: int = DEFAULT_SEED
 ) -> tuple[FloatArray, ...]:
     """A bottom-up sample of every layer from the recognition net, the data first.
+
+    Parameters
+    ----------
+    machine : HelmholtzMachine
+        The machine whose recognition net is used.
+    visible : numpy.ndarray
+        ``(n, sizes[0])`` binary vectors.
+    seed : int
+        The seed of the sampler.
+
+    Returns
+    -------
+    tuple of numpy.ndarray
+        One binary ``(n, sizes[l])`` array per layer ``l``; the first is ``visible``
+        itself.
 
     Examples
     --------
@@ -251,6 +297,7 @@ def wake_sleep(
     Returns
     -------
     HelmholtzTraining
+        The trained machine and its recorded divergence from the data, in bits.
 
     Examples
     --------

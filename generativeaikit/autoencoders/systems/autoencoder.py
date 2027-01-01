@@ -84,12 +84,40 @@ class Autoencoder(nn.Module):
         self.decoder = nn.MLP(list(reversed(sizes)), activation=activation, rng=gen)
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """The decoder output (real values or logits) for a batch of inputs."""
+        """Encode and decode a batch, keeping the computation graph for training.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, sizes[0])`` inputs.
+
+        Returns
+        -------
+        Tensor
+            ``(n, sizes[0])`` real values (``"gaussian"``) or logits
+            (``"bernoulli"``).
+        """
         out: nn.Tensor = self.decoder(self.encoder(x))
         return out
 
     def loss(self, x: FloatArray, target: FloatArray) -> nn.Tensor:
-        """The mean per-example reconstruction loss of ``target`` from ``x``."""
+        """The reconstruction loss of ``target`` from ``x``, averaged over the batch.
+
+        Parameters
+        ----------
+        x : numpy.ndarray
+            ``(n, sizes[0])`` inputs, corrupted ones when training a denoiser.
+        target : numpy.ndarray
+            ``(n, sizes[0])`` clean values to reconstruct; ``x`` itself for a
+            plain autoencoder.
+
+        Returns
+        -------
+        Tensor
+            A scalar: the squared error (``"gaussian"``) or cross-entropy in
+            nats (``"bernoulli"``), summed over the features and averaged over
+            the rows.
+        """
         out = self(nn.Tensor(x))
         err = squared_error(out, target) if self.output == "gaussian" else bernoulli_nll(
             out, target)  # fmt: skip
@@ -97,13 +125,36 @@ class Autoencoder(nn.Module):
         return result
 
     def encode(self, x: FloatArray) -> FloatArray:
-        """The codes of ``x`` as an array."""
+        """Map inputs to their codes.
+
+        Parameters
+        ----------
+        x : numpy.ndarray
+            ``(n, sizes[0])`` inputs.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, sizes[-1])`` codes.
+        """
         with nn.no_grad():
             out: FloatArray = self.encoder(nn.Tensor(x)).data
         return out
 
     def decode(self, code: FloatArray) -> FloatArray:
-        """The reconstruction (means, or pixel probabilities) of a batch of codes."""
+        """Map codes back to the input space.
+
+        Parameters
+        ----------
+        code : numpy.ndarray
+            ``(n, sizes[-1])`` codes.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, sizes[0])`` means (``"gaussian"``) or pixel probabilities
+            (``"bernoulli"``).
+        """
         with nn.no_grad():
             out: FloatArray = self.decoder(nn.Tensor(code)).data
         if self.output == "bernoulli":
@@ -111,7 +162,18 @@ class Autoencoder(nn.Module):
         return out
 
     def reconstruct(self, x: FloatArray) -> FloatArray:
-        """``decode(encode(x))``."""
+        """Encode the inputs and decode them again: ``decode(encode(x))``.
+
+        Parameters
+        ----------
+        x : numpy.ndarray
+            ``(n, sizes[0])`` inputs.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, sizes[0])`` reconstructions.
+        """
         return self.decode(self.encode(x))
 
 
@@ -123,12 +185,20 @@ def corrupt(
     Parameters
     ----------
     x : numpy.ndarray
-        The clean inputs.
+        The clean inputs, of any shape.
     level : float
         The noise standard deviation (``"gaussian"``) or the fraction of entries set to
-        zero (``"masking"``, the corruption of Vincent et al. 2008).
+        zero, in ``[0, 1]`` (``"masking"``, the corruption of Vincent et al. 2008).
     kind : {"gaussian", "masking"}
+        The kind of corruption.
     seed : int
+        The seed of the noise or the mask.
+
+    Returns
+    -------
+    numpy.ndarray
+        A corrupted copy with the shape of ``x``; the entries that masking keeps are
+        not rescaled.
 
     Examples
     --------
@@ -185,6 +255,7 @@ def train_autoencoder(
     Returns
     -------
     AutoencoderTraining
+        The loss at every step and the final loss.
 
     Examples
     --------
@@ -227,6 +298,19 @@ def optimal_linear_denoiser(covariance: FloatArray, sigma: float) -> FloatArray:
     :math:`R = C (C + \\sigma^2 I)^{-1}`, the Wiener filter; along each principal axis of
     variance :math:`s^2` it shrinks by :math:`s^2 / (s^2 + \\sigma^2)`.
 
+    Parameters
+    ----------
+    covariance : numpy.ndarray
+        ``(d, d)`` covariance :math:`C` of the clean data.
+    sigma : float
+        The noise standard deviation, positive.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(d, d)`` the matrix :math:`R`; the denoised estimate of a vector ``x`` is
+        ``R @ x``.
+
     Examples
     --------
     >>> import numpy as np
@@ -246,6 +330,20 @@ def denoising_score(model: Autoencoder, x: FloatArray, sigma: float) -> FloatArr
     For the optimal denoiser this is exactly :math:`\\nabla \\log p_\\sigma(x)`, the score of
     the data density smoothed by the training noise (Tweedie's formula; Alain and Bengio
     2014, theorem 1).
+
+    Parameters
+    ----------
+    model : Autoencoder
+        An autoencoder trained with Gaussian corruption of level ``sigma``.
+    x : numpy.ndarray
+        ``(n, d)`` points at which to estimate the score.
+    sigma : float
+        The standard deviation of the training noise, positive.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, d)`` score vectors, one per point.
 
     Examples
     --------

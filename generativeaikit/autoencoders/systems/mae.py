@@ -35,6 +35,18 @@ __all__ = ["MAE", "patchify", "random_masking", "train_mae", "unpatchify"]
 def patchify(images: FloatArray, patch: int) -> FloatArray:
     """Cut ``(n, H, W)`` images into ``(n, (H/p)(W/p), p*p)`` patches, row-major.
 
+    Parameters
+    ----------
+    images : numpy.ndarray
+        ``(n, H, W)`` images.
+    patch : int
+        The patch side ``p`` in pixels; it must divide ``H`` and ``W``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, (H/p)(W/p), p*p)`` flattened patches.
+
     Examples
     --------
     >>> import numpy as np
@@ -53,6 +65,18 @@ def patchify(images: FloatArray, patch: int) -> FloatArray:
 
 def unpatchify(patches: FloatArray, size: int) -> FloatArray:
     """The inverse of :func:`patchify` for square ``size x size`` images.
+
+    Parameters
+    ----------
+    patches : numpy.ndarray
+        ``(n, count, p*p)`` flattened patches in row-major order.
+    size : int
+        The side of the images in pixels.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, size, size)`` images.
 
     Examples
     --------
@@ -76,6 +100,17 @@ def random_masking(
     n: int, count: int, mask_ratio: float, rng: np.random.Generator
 ) -> tuple[IntArray, IntArray, np.ndarray]:
     """Per-row random patch masks, as in He et al.: shuffle, keep the first ones.
+
+    Parameters
+    ----------
+    n : int
+        The number of images.
+    count : int
+        The number of patches per image.
+    mask_ratio : float
+        The fraction of patches to hide, in ``[0, 1]``.
+    rng : numpy.random.Generator
+        The source of the shuffles; it is advanced.
 
     Returns
     -------
@@ -111,13 +146,22 @@ class MAE(nn.Module):
 
     Parameters
     ----------
-    image_size, patch : int
-        Images are ``image_size`` square, cut into ``patch`` square pieces.
-    d_model, n_layers, n_heads : int
-        The encoder transformer.
-    decoder_dim, decoder_layers : int
-        The (narrower, shallower) decoder transformer.
+    image_size : int
+        The side of the square images in pixels.
+    patch : int
+        The side of the square patches in pixels; it must divide ``image_size``.
+    d_model : int
+        The width of the encoder.
+    n_layers : int
+        The number of encoder blocks.
+    n_heads : int
+        The attention heads of each encoder block; they must divide ``d_model``.
+    decoder_dim : int
+        The width of the decoder, usually narrower than the encoder.
+    decoder_layers : int
+        The number of decoder blocks, usually fewer than in the encoder.
     rng : int or numpy.random.Generator
+        The seed of the initial weights.
 
     Notes
     -----
@@ -169,7 +213,21 @@ class MAE(nn.Module):
         self._dec_pos = nn.sinusoidal_positions(self.count, decoder_dim)
 
     def encode(self, patches: FloatArray, keep: IntArray) -> nn.Tensor:
-        """Encode only the visible patches ``patches[i, keep[i]]``: ``(n, n_keep, d_model)``."""
+        """Encode the visible patches only.
+
+        Parameters
+        ----------
+        patches : numpy.ndarray
+            ``(n, count, p*p)`` all the patches, from :func:`patchify`.
+        keep : numpy.ndarray
+            ``(n, n_keep)`` indices of the visible patches, from
+            :func:`random_masking`.
+
+        Returns
+        -------
+        Tensor
+            ``(n, n_keep, d_model)`` encodings, in the order of ``keep``.
+        """
         rows = np.arange(len(patches))[:, None]
         x = self.embed(nn.Tensor(patches[rows, keep])) + self._enc_pos[keep]
         for block in self.blocks:
@@ -178,7 +236,20 @@ class MAE(nn.Module):
         return out
 
     def decode(self, latent: nn.Tensor, restore: IntArray) -> nn.Tensor:
-        """Pixel predictions ``(n, count, p*p)`` for every patch, from the visible encodings."""
+        """Predict the pixels of every patch from the encodings of the visible ones.
+
+        Parameters
+        ----------
+        latent : Tensor
+            ``(n, n_keep, d_model)`` encodings from :meth:`encode`.
+        restore : numpy.ndarray
+            ``(n, count)`` the inverse shuffle from :func:`random_masking`.
+
+        Returns
+        -------
+        Tensor
+            ``(n, count, p*p)`` pixel predictions, in patch order.
+        """
         n, n_keep = latent.shape[0], latent.shape[1]
         visible = self.to_decoder(latent)
         hidden = nn.Tensor(np.ones((n, self.count - n_keep, 1))) * self.mask_token
@@ -192,14 +263,48 @@ class MAE(nn.Module):
     def predict(
         self, images: FloatArray, mask_ratio: float, rng: np.random.Generator
     ) -> tuple[nn.Tensor, np.ndarray]:
-        """Mask, encode, decode: predictions ``(n, count, p*p)`` and the boolean mask."""
+        """Mask a batch at random, then encode and decode it.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(n, image_size, image_size)`` images.
+        mask_ratio : float
+            The fraction of patches to hide, in ``[0, 1]``.
+        rng : numpy.random.Generator
+            The source of the masks; it is advanced.
+
+        Returns
+        -------
+        prediction : Tensor
+            ``(n, count, p*p)`` pixel predictions for every patch, visible ones
+            included.
+        mask : numpy.ndarray
+            ``(n, count)`` boolean, ``True`` where the patch was hidden.
+        """
         _validation.array(images, "images", shape=(None, self.image_size, self.image_size))
         patches = patchify(images, self.patch)
         keep, restore, mask = random_masking(len(images), self.count, mask_ratio, rng)
         return self.decode(self.encode(patches, keep), restore), mask
 
     def loss(self, images: FloatArray, mask_ratio: float, rng: np.random.Generator) -> nn.Tensor:
-        """The mean squared error per pixel on the hidden patches only."""
+        """The reconstruction loss on the hidden patches of a randomly masked batch.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(n, image_size, image_size)`` images.
+        mask_ratio : float
+            The fraction of patches to hide; at least one patch must end up
+            hidden.
+        rng : numpy.random.Generator
+            The source of the masks; it is advanced.
+
+        Returns
+        -------
+        Tensor
+            A scalar: the mean squared error per hidden pixel.
+        """
         pred, mask = self.predict(images, mask_ratio, rng)
         target = patchify(images, self.patch)
         weight = mask[..., None] / (mask.sum() * self.patch * self.patch)
@@ -209,7 +314,25 @@ class MAE(nn.Module):
     def reconstruct(
         self, images: FloatArray, mask_ratio: float = 0.75, seed: int = DEFAULT_SEED
     ) -> tuple[FloatArray, np.ndarray]:
-        """Images with hidden patches filled by the model, and the patch mask."""
+        """Hide random patches and fill them in with the model's predictions.
+
+        Parameters
+        ----------
+        images : numpy.ndarray
+            ``(n, image_size, image_size)`` images.
+        mask_ratio : float
+            The fraction of patches to hide, in ``[0, 1]``.
+        seed : int
+            The seed of the masks.
+
+        Returns
+        -------
+        filled : numpy.ndarray
+            ``(n, image_size, image_size)`` images whose visible patches are
+            unchanged.
+        mask : numpy.ndarray
+            ``(n, count)`` boolean, ``True`` where the patch was hidden.
+        """
         _validation.seed(seed)
         with nn.no_grad():
             pred, mask = self.predict(images, mask_ratio, np.random.default_rng(seed))
@@ -234,15 +357,21 @@ def train_mae(
         Updated in place.
     images : numpy.ndarray
         ``(n, size, size)`` training images.
-    steps, lr, batch_size
-        Adam steps, learning rate and minibatch size (sampled with replacement).
+    steps : int
+        Adam steps.
+    lr : float
+        The Adam learning rate.
+    batch_size : int
+        Minibatch size (sampled with replacement).
     mask_ratio : float
         The fraction of patches hidden; He et al. find 0.75 best.
     seed : int
+        The seed of the minibatches and the masks.
 
     Returns
     -------
     MAETraining
+        The loss at every step and the mask ratio.
 
     Examples
     --------

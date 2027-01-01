@@ -44,7 +44,7 @@ def plot_image_grid(
     """Tile ``(n, H, W)`` grey images into one picture, one pixel of gap between them.
 
     ``NaN`` pixels (for example the hidden patches of a masked autoencoder) are drawn
-    in a light grey, apart from the colour map.
+    in pale yellow, apart from the grey scale.
 
     Parameters
     ----------
@@ -55,11 +55,14 @@ def plot_image_grid(
     vmin, vmax : float
         The grey-scale limits.
     title : str, optional
+        The title of the axes.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     if images.ndim == 4:
         rows, ncols = images.shape[:2]
@@ -102,14 +105,21 @@ def plot_curves(
         Label to ``(x, y)``.
     reference : float, optional
         A dashed line, such as an exact log-likelihood or entropy.
-    reference_label, xlabel, ylabel : str
+    reference_label : str
+        The legend label of the reference line.
+    xlabel : str
+        The label of the x axis.
+    ylabel : str
+        The label of the y axis.
     logx : bool
         A logarithmic x axis.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     if not curves:
         raise ValueError("curves must not be empty")
@@ -134,11 +144,14 @@ def plot_weights(weights: FloatArray, title: str | None = None, ax: Axes | None 
     weights : numpy.ndarray
         ``(rows, cols)`` weights.
     title : str, optional
+        The title of the axes.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     _validation.array(weights, "weights", ndim=2, kind="f")
     ax = _axes(ax)
@@ -167,10 +180,12 @@ def plot_directions(
     learned, reference : numpy.ndarray
         ``(2, k)`` directions drawn from the data mean, scaled to the data spread.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     _validation.array(x, "x", shape=(None, 2), kind="f")
     _validation.array(learned, "learned", shape=(2, None), kind="f")
@@ -209,11 +224,14 @@ def plot_latents(
     labels : numpy.ndarray, optional
         ``(n,)`` integer classes.
     title : str, optional
+        The title of the axes.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     _validation.array(z, "z", ndim=2, kind="f")
     if z.shape[1] < 2:
@@ -244,10 +262,12 @@ def plot_codebook_usage(
     labels : sequence of str, optional
         One label per level.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     counts = np.atleast_2d(usage)
     _validation.array(counts, "usage", ndim=2, kind="iu")
@@ -283,10 +303,12 @@ def plot_quantization(
     grad : numpy.ndarray, optional
         ``(n,)`` the gradient of ``z_q`` with respect to ``z`` used in training.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     _validation.array(z, "z", ndim=1, kind="f")
     _validation.array(z_q, "z_q", shape=z.shape, kind="f")

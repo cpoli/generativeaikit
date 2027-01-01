@@ -40,6 +40,27 @@ generativeaikit.autoencoders
    * - Score disentanglement
      - :func:`~generativeaikit.autoencoders.disentanglement_score`
      - :doc:`/api/gallery/autoencoders/variational/plot_12_beta_vae`
+   * - Learn a few local features per image
+     - :func:`~generativeaikit.autoencoders.train_sparse_coding`, :func:`~generativeaikit.autoencoders.sparse_codes`
+     - :doc:`/api/gallery/autoencoders/deterministic/plot_16_sparse_coding`
+   * - Fit PCA with a likelihood
+     - :func:`~generativeaikit.autoencoders.fit_ppca`, :func:`~generativeaikit.autoencoders.ppca_log_likelihood`
+     - :doc:`/api/gallery/autoencoders/variational/plot_17_probabilistic_pca`
+   * - Pretrain a deep autoencoder
+     - :func:`~generativeaikit.autoencoders.pretrain_stack`, :func:`~generativeaikit.autoencoders.unroll`
+     - :doc:`/api/gallery/autoencoders/deterministic/plot_18_deep_autoencoder`
+   * - Generate a chosen class, or learn from few labels
+     - :class:`~generativeaikit.autoencoders.ConditionalVAE`, :func:`~generativeaikit.autoencoders.train_conditional_vae`
+     - :doc:`/api/gallery/autoencoders/variational/plot_19_conditional_vae`
+   * - Match codes to a prior without a KL term
+     - :func:`~generativeaikit.autoencoders.train_wae`, :func:`~generativeaikit.autoencoders.mmd`
+     - :doc:`/api/gallery/autoencoders/deterministic/plot_20_wasserstein_autoencoder`
+   * - Pass gradients through a discrete choice
+     - :func:`~generativeaikit.autoencoders.gumbel_softmax`
+     - :doc:`/api/gallery/autoencoders/discrete/plot_21_gumbel_softmax`
+   * - Stack several layers of latents
+     - :class:`~generativeaikit.autoencoders.LadderVAE`, :func:`~generativeaikit.autoencoders.train_ladder_vae`
+     - :doc:`/api/gallery/autoencoders/variational/plot_22_ladder_vae`
 
 Everything else: :doc:`API reference </api/autoencoders>` · :doc:`examples </api/gallery/autoencoders/index>` · :doc:`exercises </exercises/autoencoders>`.
 

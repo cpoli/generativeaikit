@@ -20,19 +20,24 @@ __all__ = [
     "BarsDistribution",
     "BoltzmannMachine",
     "BoltzmannTraining",
+    "ConditionalVAETraining",
     "DBN",
     "DBNTraining",
     "HelmholtzMachine",
     "HelmholtzTraining",
+    "LadderTraining",
     "MAETraining",
+    "PPCA",
     "PriorTraining",
     "RBM",
     "RBMGradient",
     "RBMTraining",
+    "SparseCoding",
     "SpriteImages",
     "TopicSentences",
     "VAETraining",
     "VQTraining",
+    "WAETraining",
 ]
 
 if TYPE_CHECKING:
@@ -68,7 +73,7 @@ class BoltzmannMachine:
 
     @property
     def n_units(self) -> int:
-        """The total number of units."""
+        """The total number of units, visible plus hidden."""
         return int(self.bias.shape[0])
 
 
@@ -113,12 +118,12 @@ class RBM:
 
     @property
     def n_visible(self) -> int:
-        """The number of visible units."""
+        """The number of visible units, the rows of ``weights``."""
         return int(self.weights.shape[0])
 
     @property
     def n_hidden(self) -> int:
-        """The number of hidden units."""
+        """The number of hidden units, the columns of ``weights``."""
         return int(self.weights.shape[1])
 
 
@@ -221,7 +226,7 @@ class HelmholtzMachine:
 
     @property
     def sizes(self) -> tuple[int, ...]:
-        """The layer sizes, data first."""
+        """The number of units in each layer, from the data layer up to the top hidden layer."""
         return tuple(int(g.shape[0]) for g in self.generative_weights) + (
             int(self.top_bias.shape[0]),
         )
@@ -358,7 +363,7 @@ class BarsDistribution:
 
     @property
     def entropy_bits(self) -> float:
-        """The entropy of the distribution in bits, the best achievable code length."""
+        """The entropy in bits, the shortest possible average code length for the images."""
         p = self.probabilities
         return float(-(p * np.log2(p)).sum())
 
@@ -403,5 +408,107 @@ class TopicSentences:
     vocab: tuple[str, ...]
 
     def decode(self, ids: IntArray) -> str:
-        """Render one sentence of token ids, dropping the special tokens."""
+        """Render one sentence of token ids as text.
+
+        Parameters
+        ----------
+        ids : numpy.ndarray
+            ``(length,)`` token ids, e.g. one row of ``tokens``.
+
+        Returns
+        -------
+        str
+            The words joined by spaces, without the padding, start and end
+            symbols.
+        """
         return " ".join(self.vocab[int(i)] for i in ids if int(i) > 2)
+
+
+@dataclass(frozen=True)
+class SparseCoding:
+    """A dictionary learned by :func:`~generativeaikit.autoencoders.train_sparse_coding`.
+
+    Attributes
+    ----------
+    dictionary : numpy.ndarray
+        ``(k, d)`` atoms of unit length, one per row.
+    penalty : float
+        The weight of the L1 penalty used in training.
+    losses : numpy.ndarray
+        The minibatch objective (half the squared error plus the penalty) at every step.
+    """
+
+    dictionary: FloatArray
+    penalty: float
+    losses: FloatArray
+
+
+@dataclass(frozen=True)
+class PPCA:
+    """A probabilistic PCA model, :math:`x \\sim \\mathcal N(\\mu, W W^\\top + \\sigma^2 I)`.
+
+    Attributes
+    ----------
+    weights : numpy.ndarray
+        The ``(d, k)`` map :math:`W` from latents to features.
+    mean : numpy.ndarray
+        The ``(d,)`` mean of the features.
+    noise_var : float
+        The noise variance :math:`\\sigma^2`, the same for every feature.
+    """
+
+    weights: FloatArray
+    mean: FloatArray
+    noise_var: float
+
+
+@dataclass(frozen=True)
+class ConditionalVAETraining:
+    """The curves of :func:`~generativeaikit.autoencoders.train_conditional_vae`.
+
+    Attributes
+    ----------
+    losses : numpy.ndarray
+        The minibatch loss at every step, unlabelled term included.
+    bound : numpy.ndarray
+        The bound on :math:`\\log p(x, y)` of the labelled minibatch, in nats.
+    cross_entropy : numpy.ndarray
+        The classifier's cross-entropy on the labelled minibatch, in nats.
+    """
+
+    losses: FloatArray
+    bound: FloatArray
+    cross_entropy: FloatArray
+
+
+@dataclass(frozen=True)
+class WAETraining:
+    """The curves of :func:`~generativeaikit.autoencoders.train_wae`.
+
+    Attributes
+    ----------
+    reconstruction : numpy.ndarray
+        The minibatch reconstruction loss at every step.
+    prior_matching : numpy.ndarray
+        The unweighted prior-matching term at every step: the squared discrepancy
+        (``"mmd"``) or the loss of fooling the critic (``"adversarial"``).
+    """
+
+    reconstruction: FloatArray
+    prior_matching: FloatArray
+
+
+@dataclass(frozen=True)
+class LadderTraining:
+    """The curves of :func:`~generativeaikit.autoencoders.train_ladder_vae`, in nats.
+
+    Attributes
+    ----------
+    reconstruction : numpy.ndarray
+        The minibatch reconstruction loss at every step.
+    kl : numpy.ndarray
+        ``(steps, layers)`` information costs of the latent layers, from the bottom up.
+    """
+
+    reconstruction: FloatArray
+    kl: FloatArray

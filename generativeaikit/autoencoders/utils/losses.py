@@ -14,6 +14,18 @@ def bernoulli_nll(logits: nn.Tensor, target: FloatArray) -> nn.Tensor:
     Computed stably as :math:`\\max(l, 0) - l x + \\log(1 + e^{-|l|})`, which also accepts
     grey targets in ``[0, 1]`` (cross-entropy).
 
+    Parameters
+    ----------
+    logits : Tensor
+        ``(n, d)`` log-odds that each pixel is 1.
+    target : numpy.ndarray
+        ``(n, d)`` pixels in ``[0, 1]``.
+
+    Returns
+    -------
+    Tensor
+        ``(n,)`` negative log-likelihoods in nats.
+
     Examples
     --------
     >>> import numpy as np
@@ -31,6 +43,18 @@ def bernoulli_nll(logits: nn.Tensor, target: FloatArray) -> nn.Tensor:
 def squared_error(output: nn.Tensor, target: FloatArray) -> nn.Tensor:
     """The per-row sum of squared errors.
 
+    Parameters
+    ----------
+    output : Tensor
+        ``(n, d)`` predictions.
+    target : numpy.ndarray
+        ``(n, d)`` values to match.
+
+    Returns
+    -------
+    Tensor
+        ``(n,)`` errors, summed over the ``d`` features.
+
     Examples
     --------
     >>> import numpy as np
@@ -47,6 +71,18 @@ def gaussian_kl(mean: nn.Tensor, log_var: nn.Tensor) -> nn.Tensor:
     \\mathcal N(0, I))` in closed form (Kingma and Welling 2014, appendix B).
 
     :math:`\\tfrac12 \\sum_j (\\mu_j^2 + \\sigma_j^2 - \\log \\sigma_j^2 - 1)`.
+
+    Parameters
+    ----------
+    mean : Tensor
+        ``(n, k)`` means :math:`\\mu`.
+    log_var : Tensor
+        ``(n, k)`` log-variances :math:`\\log \\sigma^2`.
+
+    Returns
+    -------
+    Tensor
+        ``(n,)`` divergences in nats.
 
     Examples
     --------

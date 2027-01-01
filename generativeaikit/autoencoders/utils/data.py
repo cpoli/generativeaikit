@@ -169,6 +169,19 @@ def bars(
 ) -> FloatArray:
     """Sample ``n`` flattened images of the bars problem (see :func:`bars_distribution`).
 
+    Parameters
+    ----------
+    n : int
+        The number of images.
+    size : int
+        The side length in pixels.
+    p : float
+        The probability that each bar is on, in ``(0, 1)``.
+    p_vertical : float
+        The probability of the vertical orientation, in ``(0, 1)``.
+    seed : int
+        The seed of the draw.
+
     Returns
     -------
     numpy.ndarray
@@ -244,6 +257,22 @@ def render_sprites(
     scales: tuple[float, ...] = (0.7, 1.0, 1.4),
 ) -> FloatArray:
     """Draw the blob of each row of factor levels (column, row, scale), as in :func:`sprites`.
+
+    Parameters
+    ----------
+    factors : numpy.ndarray
+        ``(n, 3)`` integer levels of the column, row and scale, each counted from 0.
+    size : int
+        The side length in pixels.
+    positions : int
+        The number of levels of each of the column and row factors.
+    scales : tuple of float
+        The blob widths (standard deviations in pixels), one per scale level.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, size, size)`` images in ``[0, 1]``.
 
     Examples
     --------

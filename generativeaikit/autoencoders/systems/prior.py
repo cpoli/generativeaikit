@@ -39,6 +39,25 @@ def code_prior(
 
     The vocabulary is ``K + 1``: the codes and a start symbol ``K``; the context is ``L``.
 
+    Parameters
+    ----------
+    code_shape : tuple of int
+        ``(L, K)``: codes per input and codebook size, e.g.
+        :attr:`~generativeaikit.autoencoders.systems.vq.VQVAE.code_shape`.
+    d_model : int
+        The width of the transformer.
+    n_layers : int
+        The number of transformer blocks.
+    n_heads : int
+        The attention heads of each block.
+    seed : int
+        The seed of the initial weights.
+
+    Returns
+    -------
+    TinyGPT
+        The untrained prior.
+
     Examples
     --------
     >>> code_prior((5, 16), seed=0).config.vocab
@@ -71,6 +90,18 @@ def _code_logits(prior: nn.TinyGPT, codes: IntArray) -> nn.Tensor:
 def code_log_likelihood(prior: nn.TinyGPT, codes: IntArray) -> FloatArray:
     """:math:`\\log p(c)` in nats for each row of ``codes`` ``(n, L)``.
 
+    Parameters
+    ----------
+    prior : TinyGPT
+        A prior from :func:`code_prior`.
+    codes : numpy.ndarray
+        ``(n, L)`` integer codes in ``[0, K)``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` log-probabilities in nats, summed over the ``L`` positions.
+
     Examples
     --------
     >>> import numpy as np
@@ -97,16 +128,23 @@ def train_code_prior(
 
     Parameters
     ----------
-    prior : generativeaikit.neural.TinyGPT
+    prior : TinyGPT
         From :func:`code_prior`; updated in place.
     codes : numpy.ndarray
         ``(n, L)`` codes, e.g. from :meth:`~generativeaikit.autoencoders.VQVAE.encode`.
-    steps, lr, batch_size, seed
-        Adam steps, learning rate, minibatch size (with replacement) and seed.
+    steps : int
+        Adam steps.
+    lr : float
+        The Adam learning rate.
+    batch_size : int
+        Minibatch size (sampled with replacement).
+    seed : int
+        The seed of the minibatches.
 
     Returns
     -------
     PriorTraining
+        The loss at every step and the final negative log-likelihood.
 
     Examples
     --------
@@ -143,6 +181,23 @@ def sample_codes(
 
     The start symbol is never sampled. Pass the result to
     :meth:`~generativeaikit.autoencoders.VQVAE.decode`.
+
+    Parameters
+    ----------
+    prior : TinyGPT
+        A trained prior from :func:`code_prior`.
+    n : int
+        The number of sequences.
+    temperature : float
+        Divides the logits, positive: 1 samples the model, lower values favour
+        likely codes.
+    seed : int
+        The seed of the sampler.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, L)`` integer codes in ``[0, K)``.
 
     Examples
     --------

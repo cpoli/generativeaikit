@@ -20,6 +20,18 @@ __all__ = [
 def logsumexp(x: FloatArray, axis: int = -1) -> FloatArray:
     """``log(sum(exp(x)))`` along ``axis`` without overflow.
 
+    Parameters
+    ----------
+    x : numpy.ndarray
+        Log-values, of any shape.
+    axis : int
+        The axis to sum over.
+
+    Returns
+    -------
+    numpy.ndarray
+        The shape of ``x`` without ``axis``.
+
     Examples
     --------
     >>> import numpy as np
@@ -34,6 +46,18 @@ def logsumexp(x: FloatArray, axis: int = -1) -> FloatArray:
 def log_mean_exp(x: FloatArray, axis: int = -1) -> FloatArray:
     """``log(mean(exp(x)))`` along ``axis``: how importance-weighted bounds average.
 
+    Parameters
+    ----------
+    x : numpy.ndarray
+        Log-values, of any shape.
+    axis : int
+        The axis to average over.
+
+    Returns
+    -------
+    numpy.ndarray
+        The shape of ``x`` without ``axis``.
+
     Examples
     --------
     >>> import numpy as np
@@ -46,6 +70,16 @@ def log_mean_exp(x: FloatArray, axis: int = -1) -> FloatArray:
 
 def softplus(x: FloatArray) -> FloatArray:
     """``log(1 + exp(x))`` computed stably; ``-softplus(-x)`` is ``log sigmoid(x)``.
+
+    Parameters
+    ----------
+    x : numpy.ndarray
+        Values of any shape.
+
+    Returns
+    -------
+    numpy.ndarray
+        Positive values of the same shape.
 
     Examples
     --------

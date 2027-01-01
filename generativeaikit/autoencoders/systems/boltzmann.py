@@ -52,6 +52,19 @@ def encoder_mask(n: int = 4, n_hidden: int = 2) -> npt.NDArray[np.bool_]:
     connected to each other, and there are no ``V1``-``V2`` links: everything ``V2``
     learns about ``V1`` must pass through the hidden bottleneck.
 
+    Parameters
+    ----------
+    n : int
+        The size of each visible group, at least 2.
+    n_hidden : int
+        The number of hidden units, at least 1.
+
+    Returns
+    -------
+    numpy.ndarray
+        Symmetric boolean ``(2 n + n_hidden, 2 n + n_hidden)`` matrix, true where
+        two units are connected; pass it as ``mask`` to :func:`boltzmann_machine`.
+
     Examples
     --------
     >>> encoder_mask(2, 1).astype(int)
@@ -94,6 +107,7 @@ def boltzmann_machine(
     Returns
     -------
     BoltzmannMachine
+        The initial machine.
 
     Examples
     --------
@@ -120,6 +134,18 @@ def boltzmann_machine(
 def boltzmann_energy(machine: BoltzmannMachine, states: FloatArray) -> FloatArray:
     """The energy :math:`E(s) = -\\tfrac12 s^\\top W s - b^\\top s` of each row of ``states``.
 
+    Parameters
+    ----------
+    machine : BoltzmannMachine
+        The machine.
+    states : numpy.ndarray
+        ``(m, n_units)`` binary states, visible units first.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(m,)`` energies.
+
     Examples
     --------
     >>> import numpy as np
@@ -141,6 +167,16 @@ def _check_size(machine: BoltzmannMachine) -> None:
 
 def boltzmann_log_partition(machine: BoltzmannMachine) -> float:
     """The exact :math:`\\log Z = \\log \\sum_s e^{-E(s)}` by enumerating all states.
+
+    Parameters
+    ----------
+    machine : BoltzmannMachine
+        A machine of at most 20 units.
+
+    Returns
+    -------
+    float
+        :math:`\\log Z` in nats.
 
     Examples
     --------
@@ -180,6 +216,7 @@ def boltzmann_log_likelihood(machine: BoltzmannMachine, visible: FloatArray) -> 
     Parameters
     ----------
     machine : BoltzmannMachine
+        A machine of at most 20 units.
     visible : numpy.ndarray
         ``(n, n_visible)`` binary vectors.
 
@@ -216,12 +253,19 @@ def boltzmann_gradient(
     \\langle s_i s_j \\rangle_\\text{clamped} - \\langle s_i s_j \\rangle_\\text{free}`,
     where ``w_ij`` is the shared value of the symmetric pair (Ackley et al. 1985, eq. 9).
 
+    Parameters
+    ----------
+    machine : BoltzmannMachine
+        A machine of at most 20 units.
+    visible : numpy.ndarray
+        ``(m, n_visible)`` binary data vectors.
+
     Returns
     -------
     weights : numpy.ndarray
-        ``(n, n)`` symmetric, zero where the mask is false.
+        ``(n_units, n_units)`` symmetric, zero where the mask is false.
     bias : numpy.ndarray
-        ``(n,)``.
+        ``(n_units,)`` the gradient of the biases.
 
     Examples
     --------
@@ -257,6 +301,7 @@ def gibbs_sample(
     Parameters
     ----------
     machine : BoltzmannMachine
+        The machine to sample from.
     n_samples : int
         The number of independent chains.
     sweeps : int
@@ -308,6 +353,7 @@ def conditional_marginals(
     Parameters
     ----------
     machine : BoltzmannMachine
+        A machine of at most 20 units.
     visible : numpy.ndarray
         ``(n, n_visible)``; only the entries where ``known`` is true are read.
     known : numpy.ndarray
@@ -373,6 +419,7 @@ def train_boltzmann(
     Returns
     -------
     BoltzmannTraining
+        The trained machine and its recorded log-likelihood.
 
     Examples
     --------

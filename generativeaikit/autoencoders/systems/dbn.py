@@ -42,6 +42,17 @@ __all__ = [
 def transpose_rbm(rbm: RBM) -> RBM:
     """The same RBM with its layers swapped: weights :math:`W^\\top` and the biases exchanged.
 
+    Parameters
+    ----------
+    rbm : RBM
+        The machine to flip.
+
+    Returns
+    -------
+    RBM
+        An RBM whose visible units are the hidden units of ``rbm``, and the reverse;
+        it defines the same joint distribution.
+
     Examples
     --------
     >>> transpose_rbm(init_rbm(5, 2, seed=0)).weights.shape
@@ -90,6 +101,19 @@ def dbn_log_likelihood(dbn: DBN, visible: FloatArray) -> FloatArray:
 
     :math:`p(h_1)` comes from the top RBM passed down the directed layers, all enumerated.
 
+    Parameters
+    ----------
+    dbn : DBN
+        A network of at least two layers, with at most 20 units in each hidden
+        layer.
+    visible : numpy.ndarray
+        ``(n, n_visible)`` binary vectors.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` log-probabilities in nats.
+
     Examples
     --------
     >>> import numpy as np
@@ -114,6 +138,19 @@ def dbn_variational_bound(dbn: DBN, visible: FloatArray) -> FloatArray:
     :math:`\\log p(v) \\ge \\sum_{h_1} q(h_1 \\mid v)\\,[\\log p(h_1) + \\log p(v \\mid h_1)]
     + H(q)`, with :math:`q(h_{1j} = 1 \\mid v) = \\sigma(c_j + v^\\top W_{:j})`, computed exactly.
 
+    Parameters
+    ----------
+    dbn : DBN
+        A network of at least two layers, with at most 20 units in each hidden
+        layer.
+    visible : numpy.ndarray
+        ``(n, n_visible)`` binary vectors.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` lower bounds in nats, never above :func:`dbn_log_likelihood`.
+
     Examples
     --------
     >>> import numpy as np
@@ -136,6 +173,17 @@ def dbn_variational_bound(dbn: DBN, visible: FloatArray) -> FloatArray:
 
 def dbn_sample(dbn: DBN, n: int, gibbs_steps: int = 200, seed: int = DEFAULT_SEED) -> FloatArray:
     """Generate from a DBN: Gibbs sampling in the top RBM, then one top-down pass.
+
+    Parameters
+    ----------
+    dbn : DBN
+        A network of at least two layers.
+    n : int
+        The number of samples, each from its own chain.
+    gibbs_steps : int
+        Gibbs steps in the top RBM before the top-down pass.
+    seed : int
+        The seed of the sampler.
 
     Returns
     -------
@@ -186,8 +234,13 @@ def greedy_pretrain(
         The width of each hidden layer, bottom first.
     steps : int
         Training steps per layer (see :func:`~generativeaikit.autoencoders.train_rbm`).
-    lr, method, k :
-        Passed to :func:`~generativeaikit.autoencoders.train_rbm`.
+    lr : float
+        The learning rate.
+    method : {"cd", "pcd", "exact"}
+        The gradient estimate, as in
+        :func:`~generativeaikit.autoencoders.train_rbm`.
+    k : int
+        Gibbs steps per update.
     tied_init : bool
         Start each upper RBM as the transpose of the one below when the sizes allow
         (when ``hidden_sizes[l]`` equals the width two layers down), so the stack starts from the
@@ -202,6 +255,7 @@ def greedy_pretrain(
     Returns
     -------
     DBNTraining
+        The trained network and the training record of each layer.
 
     Examples
     --------

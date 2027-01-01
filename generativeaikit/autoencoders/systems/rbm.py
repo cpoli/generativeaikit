@@ -67,6 +67,7 @@ def init_rbm(
     Returns
     -------
     RBM
+        The initial machine.
 
     Examples
     --------
@@ -96,6 +97,18 @@ def _check(rbm: RBM, visible: FloatArray) -> None:
 def rbm_hidden_probabilities(rbm: RBM, visible: FloatArray) -> FloatArray:
     """:math:`p(h_j = 1 \\mid v) = \\sigma(c_j + \\sum_i v_i w_{ij})` for each row of ``visible``.
 
+    Parameters
+    ----------
+    rbm : RBM
+        The machine.
+    visible : numpy.ndarray
+        ``(n, n_visible)`` visible states.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, n_hidden)`` probabilities.
+
     Examples
     --------
     >>> import numpy as np
@@ -108,6 +121,18 @@ def rbm_hidden_probabilities(rbm: RBM, visible: FloatArray) -> FloatArray:
 
 def rbm_visible_probabilities(rbm: RBM, hidden: FloatArray) -> FloatArray:
     """:math:`p(v_i = 1 \\mid h) = \\sigma(b_i + \\sum_j w_{ij} h_j)` for each row of ``hidden``.
+
+    Parameters
+    ----------
+    rbm : RBM
+        The machine.
+    hidden : numpy.ndarray
+        ``(n, n_hidden)`` hidden states.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, n_visible)`` probabilities.
 
     Examples
     --------
@@ -123,6 +148,18 @@ def rbm_free_energy(rbm: RBM, visible: FloatArray) -> FloatArray:
     """The free energy :math:`F(v) = -b^\\top v - \\sum_j \\log(1 + e^{c_j + v^\\top W_{:j}})`.
 
     It satisfies :math:`p(v) = e^{-F(v)} / Z`: the hidden units are summed out exactly.
+
+    Parameters
+    ----------
+    rbm : RBM
+        The machine.
+    visible : numpy.ndarray
+        ``(n, n_visible)`` binary vectors.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` free energies in nats.
 
     Examples
     --------
@@ -154,6 +191,16 @@ def _enumerate_hidden(rbm: RBM) -> bool:
 def rbm_log_partition(rbm: RBM) -> float:
     """The exact :math:`\\log Z`, summing out one layer and enumerating the smaller one.
 
+    Parameters
+    ----------
+    rbm : RBM
+        A machine whose smaller layer has at most 20 units.
+
+    Returns
+    -------
+    float
+        :math:`\\log Z` in nats.
+
     Examples
     --------
     >>> import numpy as np
@@ -167,6 +214,18 @@ def rbm_log_partition(rbm: RBM) -> float:
 
 def rbm_log_likelihood(rbm: RBM, visible: FloatArray) -> FloatArray:
     """The exact :math:`\\log p(v) = -F(v) - \\log Z` of each row of ``visible``, in nats.
+
+    Parameters
+    ----------
+    rbm : RBM
+        A machine whose smaller layer has at most 20 units.
+    visible : numpy.ndarray
+        ``(n, n_visible)`` binary vectors.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` log-probabilities in nats.
 
     Examples
     --------
@@ -187,6 +246,18 @@ def rbm_exact_gradient(rbm: RBM, visible: FloatArray) -> RBMGradient:
     \\langle v_i\\, p(h_j{=}1 \\mid v) \\rangle_\\text{data}
     - \\langle v_i h_j \\rangle_\\text{model}`,
     with the model term computed by enumerating the smaller layer.
+
+    Parameters
+    ----------
+    rbm : RBM
+        A machine whose smaller layer has at most 20 units.
+    visible : numpy.ndarray
+        ``(n, n_visible)`` binary data vectors.
+
+    Returns
+    -------
+    RBMGradient
+        The gradient of the weights and of both biases.
 
     Examples
     --------
@@ -222,10 +293,21 @@ def rbm_exact_gradient(rbm: RBM, visible: FloatArray) -> RBMGradient:
 def rbm_gibbs(rbm: RBM, visible: FloatArray, k: int, seed: int = DEFAULT_SEED) -> FloatArray:
     """Run ``k`` steps of block Gibbs sampling :math:`v \\to h \\to v` from ``visible``.
 
+    Parameters
+    ----------
+    rbm : RBM
+        The machine to sample from.
+    visible : numpy.ndarray
+        ``(n, n_visible)`` starting states, one chain per row.
+    k : int
+        The number of Gibbs steps.
+    seed : int
+        The seed of the sampler.
+
     Returns
     -------
     numpy.ndarray
-        The binary visible states after ``k`` steps.
+        ``(n, n_visible)`` the binary visible states after ``k`` steps.
 
     Examples
     --------
@@ -265,18 +347,21 @@ def rbm_cd_gradient(
     Parameters
     ----------
     rbm : RBM
+        The machine.
     visible : numpy.ndarray
         ``(n, n_visible)`` a minibatch of data.
     k : int
         The number of Gibbs steps.
     chains : numpy.ndarray, optional
-        ``(m, n_visible)`` persistent fantasy particles.
+        ``(m, n_visible)`` persistent fantasy particles; by default the chains start from
+        ``visible``.
     seed : int
         The seed of the sampler.
 
     Returns
     -------
     gradient : RBMGradient
+        The estimated gradient of the weights and of both biases.
     negatives : numpy.ndarray
         The negative-phase visible states; pass them back as ``chains`` for PCD.
 
@@ -350,6 +435,7 @@ def train_rbm(
     Returns
     -------
     RBMTraining
+        The trained machine and its recorded log-likelihood.
 
     Examples
     --------

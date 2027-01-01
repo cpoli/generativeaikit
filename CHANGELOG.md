@@ -64,6 +64,16 @@
   `simulate_annotators`, `simulate_length_study`, `text_from_ranks`, `BootstrapComparison`,
   `BrierDecomposition`, `GuessingBounds`, `KappaResult`, `LengthControlFit`, `LengthStudy`,
   `NLIDataset`, `NaiveBayesClassifier` and `PrecisionRecallCurve`.
+- `autoencoders`: seven more breakthroughs in the history, each with an example and an
+  exercise: sparse coding, probabilistic PCA, deep autoencoders, conditional and
+  semi-supervised VAEs, adversarial and Wasserstein autoencoders, Gumbel-softmax and the ladder
+  VAE. New functions and classes: `dead_leaves_patches`, `whiten`, `sparse_codes`,
+  `train_sparse_coding`, `fit_ppca`, `fit_ppca_em`, `ppca_posterior`, `ppca_log_likelihood`,
+  `ppca_sample`, `pretrain_stack`, `unroll`, `train_conditional_vae`, `mmd`, `train_wae`,
+  `sample_wae`, `gumbel_noise`, `gumbel_softmax`, `exact_categorical_gradient`,
+  `categorical_gradients`, `precision_weighted`, `train_ladder_vae`, `ConditionalVAE`,
+  `ConditionalVAETraining`, `LadderTraining`, `LadderVAE`, `PPCA`, `SparseCoding` and
+  `WAETraining`.
 
 ### Changed
 
@@ -82,6 +92,8 @@
   and what each function returns.
 - `evaluation`: the API reference describes every parameter, with its shape and default, and
   what each function returns.
+- `autoencoders`: the API reference describes every parameter, with its shape, and what each
+  function returns.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for
   fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time
   and peak memory falls by about 40%; results are bit-identical. Up to 256 MiB of freed

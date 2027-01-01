@@ -51,6 +51,18 @@ __all__ = [
 def straight_through(z_e: nn.Tensor, z_q: nn.Tensor) -> nn.Tensor:
     """The value of ``z_q`` with the gradient of ``z_e``: :math:`z_e + \\mathrm{sg}[z_q - z_e]`.
 
+    Parameters
+    ----------
+    z_e : Tensor
+        The encoder output, which receives the gradient.
+    z_q : Tensor
+        The quantized values, same shape.
+
+    Returns
+    -------
+    Tensor
+        Equal to ``z_q`` in value, same shape.
+
     Examples
     --------
     >>> import numpy as np
@@ -66,6 +78,18 @@ def straight_through(z_e: nn.Tensor, z_q: nn.Tensor) -> nn.Tensor:
 
 def codebook_perplexity(codes: IntArray, codebook_size: int) -> float:
     """:math:`\\exp` of the entropy of the code histogram: the effective number of codes used.
+
+    Parameters
+    ----------
+    codes : numpy.ndarray
+        Integer codes in ``[0, codebook_size)``, of any shape.
+    codebook_size : int
+        ``K``, the number of codes available.
+
+    Returns
+    -------
+    float
+        From 1 (a single code is used) to ``codebook_size`` (all used equally).
 
     Examples
     --------
@@ -91,6 +115,7 @@ class VectorQuantizer(nn.Module):
     beta : float
         The commitment weight; van den Oord et al. use 0.25.
     rng : int or numpy.random.Generator
+        The seed of the initial code vectors.
 
     Examples
     --------
@@ -117,17 +142,40 @@ class VectorQuantizer(nn.Module):
         self.codebook = nn.Embedding(codebook_size, dim, rng=rng, std=1.0)
 
     def nearest(self, z: FloatArray) -> IntArray:
-        """The index of the closest code vector to each row of ``z`` ``(m, D)``."""
+        """Find the closest code vector to each row, in Euclidean distance.
+
+        Parameters
+        ----------
+        z : numpy.ndarray
+            ``(m, D)`` encodings.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(m,)`` indices into the codebook.
+        """
         e = self.codebook.weight.data
         d2 = (z**2).sum(axis=1, keepdims=True) - 2 * z @ e.T + (e**2).sum(axis=1)
         out: IntArray = d2.argmin(axis=1).astype(np.int64)
         return out
 
     def forward(self, z_e: nn.Tensor) -> tuple[nn.Tensor, IntArray, nn.Tensor]:
-        """Quantise ``(m, D)`` encodings: straight-through ``z_q``, codes and the VQ loss.
+        """Replace each encoding by its nearest code vector.
 
-        The loss is the mean over rows of the codebook term plus ``beta`` times the
-        commitment term.
+        Parameters
+        ----------
+        z_e : Tensor
+            ``(m, D)`` encodings.
+
+        Returns
+        -------
+        z_q : Tensor
+            ``(m, D)`` code vectors, with straight-through gradients to ``z_e``.
+        codes : numpy.ndarray
+            ``(m,)`` the index of each code vector.
+        loss : Tensor
+            A scalar: the codebook term plus ``beta`` times the commitment term,
+            averaged over the rows.
         """
         codes = self.nearest(z_e.data)
         e = self.codebook(codes)
@@ -151,14 +199,15 @@ class VQVAE(nn.Module):
     n_latents : int
         The number of code positions per input (a 2x2 grid for an 8x8 image is 4).
     codebook_size : int
-        ``K``.
+        ``K``, the number of code vectors.
     code_dim : int
-        ``D``.
+        ``D``, the length of each code vector.
     hidden : sequence of int
         Encoder hidden widths; the decoder uses them reversed.
     beta : float
         The commitment weight.
     rng : int or numpy.random.Generator
+        The seed of the initial weights.
 
     Examples
     --------
@@ -193,14 +242,35 @@ class VQVAE(nn.Module):
 
     @property
     def code_shape(self) -> tuple[int, int]:
-        """``(codes per input, codebook size)``: what a prior over the codes must model."""
+        """The codes per input and the values each can take, ``(n_latents, codebook_size)``.
+
+        Pass it to :func:`~generativeaikit.autoencoders.code_prior` to build a matching
+        prior.
+        """
         return self.n_latents, self.quantizer.codebook_size
 
     def _rows(self, z: nn.Tensor) -> nn.Tensor:
         return nn.reshape(z, (-1, self.code_dim))
 
     def losses(self, x: FloatArray) -> tuple[nn.Tensor, nn.Tensor, list[IntArray]]:
-        """The total loss, the reconstruction term and the codes of each level (one here)."""
+        """The training losses and the codes of a batch.
+
+        Parameters
+        ----------
+        x : numpy.ndarray
+            ``(n, data_dim)`` inputs.
+
+        Returns
+        -------
+        loss : Tensor
+            A scalar: the reconstruction term plus the VQ loss summed over the
+            code positions.
+        reconstruction : Tensor
+            A scalar: the reconstruction error summed over the pixels, averaged
+            over the rows.
+        codes : list of numpy.ndarray
+            One ``(n, n_latents)`` array, for the single level.
+        """
         _check_images(x, self.data_dim)
         z_q, codes, vq_loss = self.quantizer(self._rows(self.encoder(nn.Tensor(x))))
         out = self.decoder(nn.reshape(z_q, (len(x), -1)))
@@ -208,14 +278,36 @@ class VQVAE(nn.Module):
         return rec + vq_loss * self.n_latents, rec, [codes.reshape(len(x), -1)]
 
     def encode(self, x: FloatArray) -> IntArray:
-        """``(n, n_latents)`` integer codes of the inputs."""
+        """Compress each input to its discrete codes.
+
+        Parameters
+        ----------
+        x : numpy.ndarray
+            ``(n, data_dim)`` inputs.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, n_latents)`` integer codes in ``[0, codebook_size)``.
+        """
         _check_images(x, self.data_dim)
         with nn.no_grad():
             z = self.encoder(nn.Tensor(x)).data
         return self.quantizer.nearest(z.reshape(-1, self.code_dim)).reshape(len(x), -1)
 
     def decode(self, codes: IntArray) -> FloatArray:
-        """Reconstructions ``(n, data_dim)`` from ``(n, n_latents)`` codes."""
+        """Rebuild inputs from their codes.
+
+        Parameters
+        ----------
+        codes : numpy.ndarray
+            ``(n, n_latents)`` integer codes, from :meth:`encode` or a prior.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, data_dim)`` reconstructions.
+        """
         _validation.array(codes, "codes", shape=(None, self.n_latents), kind="iu")
         e = self.quantizer.codebook.weight.data[codes].reshape(len(codes), -1)
         with nn.no_grad():
@@ -223,7 +315,18 @@ class VQVAE(nn.Module):
         return out
 
     def reconstruct(self, x: FloatArray) -> FloatArray:
-        """``decode(encode(x))``."""
+        """Encode the inputs and decode them again: ``decode(encode(x))``.
+
+        Parameters
+        ----------
+        x : numpy.ndarray
+            ``(n, data_dim)`` inputs.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, data_dim)`` reconstructions.
+        """
         return self.decode(self.encode(x))
 
 
@@ -241,13 +344,16 @@ class HierarchicalVQVAE(nn.Module):
         The flattened input size.
     n_top, n_bottom : int
         Code positions per input at each level.
-    codebook_size, code_dim : int
-        Shared by both codebooks.
+    codebook_size : int
+        The number of code vectors in each of the two codebooks.
+    code_dim : int
+        The length of each code vector.
     hidden : int
         The width of the bottom features ``h``.
     beta : float
         The commitment weight.
     rng : int or numpy.random.Generator
+        The seed of the initial weights.
 
     Examples
     --------
@@ -291,7 +397,11 @@ class HierarchicalVQVAE(nn.Module):
 
     @property
     def code_shape(self) -> tuple[int, int]:
-        """``(n_top + n_bottom, codebook size)``; columns ``[:n_top]`` are the top codes."""
+        """The codes per input and the values each can take, ``(n_top + n_bottom, codebook_size)``.
+
+        The first ``n_top`` columns of the codes are the top level. Pass the shape to
+        :func:`~generativeaikit.autoencoders.code_prior` to build a matching prior.
+        """
         return self.n_top + self.n_bottom, self.top_quantizer.codebook_size
 
     def _decode(self, q_top: nn.Tensor, q_bottom: nn.Tensor, n: int) -> nn.Tensor:
@@ -300,7 +410,25 @@ class HierarchicalVQVAE(nn.Module):
         return out
 
     def losses(self, x: FloatArray) -> tuple[nn.Tensor, nn.Tensor, list[IntArray]]:
-        """The total loss, the reconstruction term, and the top and bottom codes."""
+        """The training losses and the codes of a batch.
+
+        Parameters
+        ----------
+        x : numpy.ndarray
+            ``(n, data_dim)`` inputs.
+
+        Returns
+        -------
+        loss : Tensor
+            A scalar: the reconstruction term plus the VQ losses of both levels,
+            summed over the code positions.
+        reconstruction : Tensor
+            A scalar: the reconstruction error summed over the pixels, averaged
+            over the rows.
+        codes : list of numpy.ndarray
+            The ``(n, n_top)`` top codes, then the ``(n, n_bottom)`` bottom
+            codes.
+        """
         _check_images(x, self.data_dim)
         n = len(x)
         h = nn.relu(self.encoder(nn.Tensor(x)))
@@ -317,13 +445,35 @@ class HierarchicalVQVAE(nn.Module):
         return rec + vq, rec, [top_codes.reshape(n, -1), bottom_codes.reshape(n, -1)]
 
     def encode(self, x: FloatArray) -> IntArray:
-        """``(n, n_top + n_bottom)`` codes, top first."""
+        """Compress each input to its discrete codes, both levels in one array.
+
+        Parameters
+        ----------
+        x : numpy.ndarray
+            ``(n, data_dim)`` inputs.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, n_top + n_bottom)`` integer codes, top level first.
+        """
         with nn.no_grad():
             _, _, (top, bottom) = self.losses(x)
         return np.concatenate([top, bottom], axis=1)
 
     def decode(self, codes: IntArray) -> FloatArray:
-        """Reconstructions from ``(n, n_top + n_bottom)`` codes."""
+        """Rebuild inputs from the codes of both levels.
+
+        Parameters
+        ----------
+        codes : numpy.ndarray
+            ``(n, n_top + n_bottom)`` integer codes, top level first.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, data_dim)`` reconstructions.
+        """
         _validation.array(codes, "codes", shape=(None, self.n_top + self.n_bottom), kind="iu")
         top = self.top_quantizer.codebook.weight.data[codes[:, : self.n_top]]
         bottom = self.bottom_quantizer.codebook.weight.data[codes[:, self.n_top :]]
@@ -332,7 +482,18 @@ class HierarchicalVQVAE(nn.Module):
         return out
 
     def decode_top_only(self, top_codes: IntArray) -> FloatArray:
-        """Decode with the bottom level zeroed: what the top codes alone carry."""
+        """Decode with the bottom level set to zero, to show what the top codes carry alone.
+
+        Parameters
+        ----------
+        top_codes : numpy.ndarray
+            ``(n, n_top)`` integer codes of the top level.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, data_dim)`` reconstructions.
+        """
         _validation.array(top_codes, "top_codes", shape=(None, self.n_top), kind="iu")
         top = self.top_quantizer.codebook.weight.data[top_codes]
         bottom = np.zeros((len(top_codes), self.n_bottom * self.code_dim))
@@ -341,7 +502,18 @@ class HierarchicalVQVAE(nn.Module):
         return out
 
     def reconstruct(self, x: FloatArray) -> FloatArray:
-        """``decode(encode(x))``."""
+        """Encode the inputs and decode them again: ``decode(encode(x))``.
+
+        Parameters
+        ----------
+        x : numpy.ndarray
+            ``(n, data_dim)`` inputs.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, data_dim)`` reconstructions.
+        """
         return self.decode(self.encode(x))
 
 
@@ -368,6 +540,7 @@ def train_vqvae(
     batch_size : int
         Minibatch size (sampled with replacement).
     seed : int
+        The seed of the minibatches.
 
     Returns
     -------

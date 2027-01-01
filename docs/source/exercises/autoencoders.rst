@@ -186,3 +186,209 @@ could they be revived?
    recent encoder output every few hundred steps, initialize the codebook from encoder
    outputs (k-means), or update the codes with an exponential moving average of their
    assigned vectors as in the VQ-VAE paper's appendix.
+
+7. The price of sparsity
+------------------------
+
+In :doc:`/api/gallery/autoencoders/deterministic/plot_16_sparse_coding`, the penalty is 0.5. Learn
+dictionaries with penalties of 0.1, 0.5 and 1. How do the number of active coefficients
+and the error change?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> from generativeaikit import autoencoders as ae
+      >>> x = ae.whiten(ae.dead_leaves_patches(2000, seed=0))
+      >>> active, error = [], []
+      >>> for penalty in (0.1, 0.5, 1.0):
+      ...     model = ae.train_sparse_coding(x, 64, penalty, steps=200, seed=0)
+      ...     codes = ae.sparse_codes(x[:300], model.dictionary, penalty)
+      ...     active.append(float((codes != 0).mean()))
+      ...     error.append(float(((codes @ model.dictionary - x[:300]) ** 2).mean()))
+      >>> active[0] > 0.6, active[2] < 0.2
+      (True, True)
+      >>> error[0] < error[1] < error[2]
+      True
+
+   At 0.1, three quarters of the coefficients are in use and the patches are rebuilt with
+   2% error, but the code explains little: almost every atom takes part in every patch. At
+   1, one coefficient in ten remains and 65% of the variance is lost. There is no correct
+   value; the penalty states how much error a simpler explanation is worth.
+
+8. Noise shrinks the latents
+----------------------------
+
+In :doc:`/api/gallery/autoencoders/variational/plot_17_probabilistic_pca`, the latents are inferred
+by a posterior, not by a projection. Compare the size of the posterior means with that of
+the least-squares projection for noise of 0.1, 1 and 3.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> from generativeaikit import autoencoders as ae
+      >>> rng = np.random.default_rng(0)
+      >>> z, W = rng.normal(size=(500, 2)), rng.normal(size=(6, 2))
+      >>> ratios = []
+      >>> for noise in (0.1, 1.0, 3.0):
+      ...     data = z @ W.T + noise * rng.normal(size=(500, 6))
+      ...     model = ae.fit_ppca(data, 2)
+      ...     mean, _ = ae.ppca_posterior(model, data)
+      ...     w = model.weights
+      ...     projection = (data - model.mean) @ w @ np.linalg.inv(w.T @ w)
+      ...     ratios.append(float(np.sqrt((mean**2).sum() / (projection**2).sum())))
+      >>> ratios[0] > 0.9, ratios[0] > ratios[1] > ratios[2], ratios[2] < 0.4
+      (True, True, True)
+
+   The posterior mean is :math:`(W^\top W + \sigma^2 I)^{-1} W^\top (x - \mu)`; without
+   the :math:`\sigma^2` it would be the projection. With little noise the data decides, and
+   the ratio is close to 1. With a lot of noise most of a large projection is noise, so the
+   model stays near the prior mean of zero.
+
+9. The gradient that never arrives
+----------------------------------
+
+In :doc:`/api/gallery/autoencoders/deterministic/plot_18_deep_autoencoder`, the randomly started
+network learns slowly. Before any fine-tuning, compare the gradient at the first layer
+with the one at the code layer, for both networks.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> from generativeaikit import autoencoders as ae
+      >>> from generativeaikit import neural as nn
+      >>> from generativeaikit.datasets import digits
+      >>> x = digits(500, seed=0).images.reshape(500, -1).astype(float)
+      >>> sizes = (64, 32, 16, 3)
+      >>> pretrained = ae.unroll(ae.pretrain_stack(x, sizes, steps=300, seed=0))
+      >>> scratch = ae.Autoencoder((64, *sizes), activation="sigmoid", output="bernoulli", rng=0)
+      >>> first = []
+      >>> for model in (pretrained, scratch):
+      ...     out = model.decoder(model.encoder(nn.Tensor(x)))
+      ...     loss = (nn.softplus(out) - out * x).sum(axis=-1).mean()
+      ...     loss.backward()
+      ...     grads = [np.abs(p.grad).mean() for p in model.encoder.parameters() if p.ndim == 2]
+      ...     first.append(float(grads[0]))
+      ...     print(bool(grads[0] < 0.1 * grads[-1]))
+      True
+      True
+      >>> first[0] > 50 * first[1]
+      True
+
+   The gradient fades on its way down in both networks, because each sigmoid multiplies it by
+   at most 1/4. From random weights it is also multiplied by small weights, and arrives
+   hundreds of times weaker than in the pretrained network, whose weights have already grown.
+   The pretrained first layer needs little change anyway: it already describes the images.
+
+10. What the latent keeps
+-------------------------
+
+In :doc:`/api/gallery/autoencoders/variational/plot_19_conditional_vae`, the label chooses the digit.
+Encode an 8 from the left edge and one from the right edge, then decode each latent with
+every label. What do the ten digits have in common?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> from generativeaikit import autoencoders as ae
+      >>> from generativeaikit import neural as nn
+      >>> from generativeaikit.datasets import digits
+      >>> data = digits(2000, seed=0)
+      >>> x = data.images.reshape(2000, -1).astype(float)
+      >>> model = ae.ConditionalVAE(64, 10, latent_dim=2, hidden=(64,), rng=0)
+      >>> _ = ae.train_conditional_vae(model, x, data.labels, 1500, lr=3e-3, batch_size=64)
+      >>> def column(images):
+      ...     ink = images.reshape(-1, 8, 8).sum(axis=1)
+      ...     return (ink * np.arange(8)).sum(axis=1) / ink.sum(axis=1)
+      >>> eights = np.unique(x[data.labels == 8], axis=0)
+      >>> places = []
+      >>> for image in (eights[column(eights).argmin()], eights[column(eights).argmax()]):
+      ...     stats = model.encoder(nn.Tensor(np.concatenate([image, np.eye(10)[8]])[None])).data
+      ...     code = np.concatenate([np.repeat(stats[:, :2], 10, axis=0), np.eye(10)], axis=1)
+      ...     places.append(column(nn.sigmoid(model.decoder(nn.Tensor(code))).data))
+      >>> bool(np.all(places[1] - places[0] > 2))
+      True
+
+   They share the position. The first latent puts all ten digits on the left and the second
+   puts them all on the right, about four columns apart. Nobody told the model that digits
+   have a position: once the label accounts for the shape, position is the only thing left
+   to encode.
+
+11. How many codes does the kernel need?
+----------------------------------------
+
+In :doc:`/api/gallery/autoencoders/deterministic/plot_20_wasserstein_autoencoder`, a kernel distance
+compares a batch of 64 codes with draws from the prior. How often would it notice codes
+with a standard deviation of 1.2 instead of 1, using 20, 100 or 500 samples?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> from generativeaikit import autoencoders as ae
+      >>> from generativeaikit import neural as nn
+      >>> def detected(n):
+      ...     same, wide = [], []
+      ...     for seed in range(40):
+      ...         rng = np.random.default_rng(seed)
+      ...         prior, codes, other = (rng.normal(size=(n, 2)) for _ in range(3))
+      ...         same.append(ae.mmd(nn.Tensor(codes), nn.Tensor(prior)).item())
+      ...         wide.append(ae.mmd(nn.Tensor(1.2 * other), nn.Tensor(prior)).item())
+      ...     return float((np.array(wide) > np.quantile(same, 0.95)).mean())
+      >>> rates = [detected(n) for n in (20, 100, 500)]
+      >>> rates[0] < 0.5, rates[2] > 0.9
+      (True, True)
+
+   With 20 samples the difference is lost in the noise, with 100 it is noticed about half
+   the time, and with 500 always. The estimate is unbiased, so training still moves the right
+   way on average, but small batches make the penalty noisy. In more dimensions the kernel
+   needs more samples still, which is one reason the method suits small latent spaces.
+
+12. How hard is the choice?
+---------------------------
+
+In :doc:`/api/gallery/autoencoders/discrete/plot_21_gumbel_softmax`, the temperature falls during
+training. Measure the average largest entry of a sample at temperatures 0.1, 1 and 10.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> from generativeaikit import autoencoders as ae
+      >>> from generativeaikit import neural as nn
+      >>> logits = nn.Tensor(np.tile([1.0, 0.0, -1.0], (20_000, 1)))
+      >>> noise = ae.gumbel_noise((20_000, 3), seed=0)
+      >>> [round(float(ae.gumbel_softmax(logits, noise, t).data.max(axis=1).mean()), 1)
+      ...  for t in (0.1, 1.0, 10.0)]
+      [1.0, 0.7, 0.4]
+
+   At 0.1 the sample is nearly one-hot, and at 10 it is close to an even split of 1/3 each. A
+   decoder trained only on such blends has never seen the hard choices used at test time.
+   Starting warm gives quiet gradients early on, and cooling down closes the gap to the hard
+   choice.
+
+13. Merging two beliefs
+-----------------------
+
+In :doc:`/api/gallery/autoencoders/variational/plot_22_ladder_vae`, the encoder and the layer above
+each propose a Gaussian for the same latent. Merge :math:`\mathcal N(0, 1)` with
+:math:`\mathcal N(1, 1/10)`. Where is the mean, and how large is the variance?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> from generativeaikit import autoencoders as ae
+      >>> from generativeaikit import neural as nn
+      >>> beliefs = [nn.Tensor(np.array([v])) for v in (0.0, 0.0, 1.0, -np.log(10.0))]
+      >>> mean, log_var = ae.precision_weighted(*beliefs)
+      >>> bool(np.allclose(mean.data, 10 / 11)), bool(np.allclose(np.exp(log_var.data), 1 / 11))
+      (True, True)
+
+   The mean lies ten elevenths of the way to the more precise belief. Precisions add, 1 + 10
+   = 11, so the merged variance is smaller than either: two independent pieces of evidence
+   never leave you less certain in this model. If the encoder has nothing to say, its
+   precision goes to zero, the result is the prior, and the layer costs nothing.

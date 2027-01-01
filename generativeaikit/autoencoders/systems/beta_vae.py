@@ -87,16 +87,21 @@ def factor_difference_batches(
         The number of (feature, label) examples.
     pairs : int
         ``L``, the pairs averaged per example.
-    size, positions, scales
-        The sprite parameters.
+    size : int
+        The sprite side in pixels.
+    positions : int
+        The number of levels of each of the column and row factors.
+    scales : tuple of float
+        The blob widths in pixels, one per scale level.
     seed : int
+        The seed of the factors and pairs.
 
     Returns
     -------
     features : numpy.ndarray
-        ``(n_batches, k)``.
+        ``(n_batches, k)`` mean absolute code differences.
     labels : numpy.ndarray
-        ``(n_batches,)`` the index of the fixed factor.
+        ``(n_batches,)`` the index of the fixed factor: 0 column, 1 row, 2 scale.
 
     Examples
     --------
@@ -154,6 +159,25 @@ def disentanglement_score(
     softmax classifier fit on one half predicts the fixed factor of the other. Chance is
     one third; a code that keeps each factor in its own coordinates scores 1 (Higgins et al.
     2017, section 3).
+
+    Parameters
+    ----------
+    encoder : callable
+        Maps ``(m, size * size)`` flattened images to ``(m, k)`` codes, e.g.
+        :meth:`VAE.posterior_mean`.
+    n_batches : int
+        The number of (feature, label) examples, at least 2; half are used to fit
+        the classifier.
+    pairs : int
+        The number of sprite pairs averaged per example.
+    size : int
+        The sprite side in pixels.
+    positions : int
+        The number of levels of each of the column and row factors.
+    scales : tuple of float
+        The blob widths in pixels, one per scale level.
+    seed : int
+        The seed of the factors and pairs.
 
     Returns
     -------

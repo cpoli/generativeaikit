@@ -105,18 +105,56 @@ class VAE(nn.Module):
         self.decoder = nn.MLP([latent_dim, *reversed(widths)], activation=activation, rng=gen)
 
     def encode(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
-        """The mean and log-variance of :math:`q(z \\mid x)`."""
+        """The mean and log-variance of :math:`q(z \\mid x)` for each input.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, data_dim)`` inputs.
+
+        Returns
+        -------
+        mean : Tensor
+            ``(n, latent_dim)`` posterior means.
+        log_var : Tensor
+            ``(n, latent_dim)`` posterior log-variances.
+        """
         out = self.encoder(x)
         k = self.latent_dim
         return out[:, :k], out[:, k:]
 
     def decode(self, z: nn.Tensor) -> nn.Tensor:
-        """The decoder output: logits (Bernoulli) or means (Gaussian)."""
+        """The raw decoder output for a batch of codes.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, latent_dim)`` codes.
+
+        Returns
+        -------
+        Tensor
+            ``(n, data_dim)`` logits (``"bernoulli"``) or means
+            (``"gaussian"``).
+        """
         out: nn.Tensor = self.decoder(z)
         return out
 
     def log_likelihood(self, output: nn.Tensor, x: FloatArray) -> nn.Tensor:
-        """The per-row :math:`\\log p(x \\mid z)` for decoder outputs ``output``."""
+        """The log-likelihood :math:`\\log p(x \\mid z)` of each row, given its decoder output.
+
+        Parameters
+        ----------
+        output : Tensor
+            ``(n, data_dim)`` decoder outputs from :meth:`decode`.
+        x : numpy.ndarray
+            ``(n, data_dim)`` observed inputs.
+
+        Returns
+        -------
+        Tensor
+            ``(n,)`` log-likelihoods in nats.
+        """
         if self.likelihood == "bernoulli":
             out: nn.Tensor = -bernoulli_nll(output, x)
             return out
@@ -126,7 +164,19 @@ class VAE(nn.Module):
         return log_lik
 
     def mean(self, z: FloatArray) -> FloatArray:
-        """The decoder mean (pixel probabilities, or real means) at codes ``z``."""
+        """The decoder mean at each code.
+
+        Parameters
+        ----------
+        z : numpy.ndarray
+            ``(n, latent_dim)`` codes.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, data_dim)`` pixel probabilities (``"bernoulli"``) or real
+            means (``"gaussian"``).
+        """
         with nn.no_grad():
             out: FloatArray = self.decode(nn.Tensor(z)).data
         if self.likelihood == "bernoulli":
@@ -134,13 +184,37 @@ class VAE(nn.Module):
         return out
 
     def posterior_mean(self, x: FloatArray) -> FloatArray:
-        """:math:`\\mathbb E_q[z \\mid x]` as an array."""
+        """The posterior mean :math:`\\mathbb E_q[z \\mid x]` of each input, its usual code.
+
+        Parameters
+        ----------
+        x : numpy.ndarray
+            ``(n, data_dim)`` inputs.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, latent_dim)`` codes.
+        """
         with nn.no_grad():
             out: FloatArray = self.encode(nn.Tensor(x))[0].data
         return out
 
     def sample(self, n: int, seed: int = DEFAULT_SEED) -> FloatArray:
-        """Decoder means at ``n`` draws of the prior."""
+        """Generate by decoding draws from the prior :math:`\\mathcal N(0, I)`.
+
+        Parameters
+        ----------
+        n : int
+            The number of samples.
+        seed : int
+            The seed of the prior draws.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, data_dim)`` decoder means; no pixel noise is added.
+        """
         z = np.random.default_rng(seed).standard_normal((n, self.latent_dim))
         return self.mean(z)
 
@@ -149,6 +223,20 @@ def reparameterize(mean: nn.Tensor, log_var: nn.Tensor, eps: FloatArray) -> nn.T
     """The differentiable sample :math:`z = \\mu + e^{\\log\\sigma^2 / 2} \\epsilon`.
 
     Kingma and Welling (2014), section 2.4.
+
+    Parameters
+    ----------
+    mean : Tensor
+        The means :math:`\\mu`, of any shape.
+    log_var : Tensor
+        The log-variances :math:`\\log\\sigma^2`, same shape.
+    eps : numpy.ndarray
+        Standard normal noise of the same shape.
+
+    Returns
+    -------
+    Tensor
+        The samples, same shape; gradients flow to ``mean`` and ``log_var``.
 
     Examples
     --------
@@ -188,6 +276,22 @@ def elbo(model: VAE, x: FloatArray, n_samples: int = 1, seed: int = DEFAULT_SEED
 
     The reconstruction term averages ``n_samples`` reparameterised draws; the KL is exact.
 
+    Parameters
+    ----------
+    model : VAE
+        The model.
+    x : numpy.ndarray
+        ``(n, data_dim)`` inputs.
+    n_samples : int
+        Posterior draws per input.
+    seed : int
+        The seed of the draws.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` estimated bounds in nats.
+
     Examples
     --------
     >>> import numpy as np
@@ -216,6 +320,22 @@ def iwae_bound(model: VAE, x: FloatArray, k: int = 50, seed: int = DEFAULT_SEED)
     in expectation and tends to :math:`\\log p(x)` (Burda et al. 2016, theorem 1); a large
     ``k`` is the usual importance-sampling estimate of the log-likelihood.
 
+    Parameters
+    ----------
+    model : VAE
+        The model.
+    x : numpy.ndarray
+        ``(n, data_dim)`` inputs.
+    k : int
+        The number of importance samples per input; ``1`` gives a one-sample ELBO.
+    seed : int
+        The seed of the draws.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` estimated bounds in nats.
+
     Examples
     --------
     >>> import numpy as np
@@ -238,6 +358,20 @@ def active_units(model: VAE, x: FloatArray, threshold: float = 1e-2) -> int:
     A unit is active when :math:`\\operatorname{Cov}_x(\\mathbb E_q[z_u \\mid x])` exceeds
     ``threshold`` (Burda et al. 2016, section 5.2); a collapsed unit copies the prior.
 
+    Parameters
+    ----------
+    model : VAE
+        The model.
+    x : numpy.ndarray
+        ``(n, data_dim)`` inputs over which the variance is taken.
+    threshold : float
+        The smallest variance that counts as active.
+
+    Returns
+    -------
+    int
+        The number of active units, from 0 to ``latent_dim``.
+
     Examples
     --------
     >>> import numpy as np
@@ -253,6 +387,18 @@ def kl_annealing(step: int, warmup: int) -> float:
 
     Bowman et al. (2016) raise the KL weight from 0 to 1 to keep a text VAE from ignoring
     its code; ``warmup = 0`` means no annealing.
+
+    Parameters
+    ----------
+    step : int
+        The current training step, from 0.
+    warmup : int
+        The step at which the weight reaches 1.
+
+    Returns
+    -------
+    float
+        The KL weight in ``[0, 1]``.
 
     Examples
     --------
@@ -303,6 +449,7 @@ def train_vae(
     Returns
     -------
     VAETraining
+        The loss, both ELBO terms and the KL weight at every step.
 
     Examples
     --------

@@ -39,8 +39,12 @@ class TextVAE(nn.Module):
     ----------
     vocab_size : int
         The number of token ids; id 0 is padding (and the dropped-word symbol).
-    latent_dim, embed_dim, hidden_dim : int
-        The widths of :math:`z`, the word embeddings and the GRU states.
+    latent_dim : int
+        The width of the code :math:`z`.
+    embed_dim : int
+        The width of the word embeddings.
+    hidden_dim : int
+        The width of the GRU states.
     rng : int or numpy.random.Generator
         The seed of the initial weights.
 
@@ -75,7 +79,21 @@ class TextVAE(nn.Module):
         self.readout = nn.Linear(hidden_dim, vocab_size, rng=gen)
 
     def encode(self, tokens: IntArray) -> tuple[nn.Tensor, nn.Tensor]:
-        """The mean and log-variance of :math:`q(z \\mid x)`; padding leaves the state as is."""
+        """The mean and log-variance of :math:`q(z \\mid x)` for each sentence.
+
+        Parameters
+        ----------
+        tokens : numpy.ndarray
+            ``(n, T)`` token ids; padding is skipped and does not change the
+            result.
+
+        Returns
+        -------
+        mean : Tensor
+            ``(n, latent_dim)`` posterior means.
+        log_var : Tensor
+            ``(n, latent_dim)`` posterior log-variances.
+        """
         h = None
         for t in range(tokens.shape[1]):
             new = self.encoder(self.embed(tokens[:, t]), h)
@@ -87,7 +105,21 @@ class TextVAE(nn.Module):
         return out[:, :k], out[:, k:]
 
     def decode_log_probs(self, z: nn.Tensor, inputs: IntArray) -> nn.Tensor:
-        """``(n, T, vocab)`` next-word log-probabilities given the code and input words."""
+        """Next-word log-probabilities given the code and the previous words.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, latent_dim)`` codes.
+        inputs : numpy.ndarray
+            ``(n, T)`` ids of the previous words, the start symbol first.
+
+        Returns
+        -------
+        Tensor
+            ``(n, T, vocab_size)`` log-probabilities in nats of the word after
+            each input.
+        """
         h = nn.tanh(self.to_state(z))
         steps = []
         for t in range(inputs.shape[1]):
@@ -99,7 +131,29 @@ class TextVAE(nn.Module):
         self, tokens: IntArray, eps: FloatArray, word_dropout: float = 0.0,
         rng: np.random.Generator | None = None,
     ) -> tuple[nn.Tensor, nn.Tensor]:  # fmt: skip
-        """Per-sentence :math:`\\log p(x \\mid z)` (in nats, padding excluded) and the KL."""
+        """The two terms of each sentence's evidence lower bound.
+
+        Parameters
+        ----------
+        tokens : numpy.ndarray
+            ``(n, T)`` token ids: start symbol, words, end symbol, padding.
+        eps : numpy.ndarray
+            ``(n, latent_dim)`` standard normal noise for the reparameterised
+            draw of :math:`z`.
+        word_dropout : float
+            The probability of replacing each decoder input word by padding; the
+            start symbol is always kept.
+        rng : numpy.random.Generator, optional
+            The source of the word dropout; an unseeded generator by default.
+
+        Returns
+        -------
+        log_likelihood : Tensor
+            ``(n,)`` :math:`\\log p(x \\mid z)` in nats, padding excluded.
+        kl : Tensor
+            ``(n,)`` the divergence of :math:`q(z \\mid x)` from the prior, in
+            nats.
+        """
         mean, log_var = self.encode(tokens)
         z = reparameterize(mean, log_var, eps)
         inputs = tokens[:, :-1].copy()
@@ -113,7 +167,25 @@ class TextVAE(nn.Module):
         return rec, gaussian_kl(mean, log_var)
 
     def greedy(self, z: FloatArray, length: int, start: int = 1, end: int = 2) -> IntArray:
-        """Greedy decoding of ``length`` words from each code, stopping after ``end``."""
+        """Decode each code by always taking the most likely next word.
+
+        Parameters
+        ----------
+        z : numpy.ndarray
+            ``(n, latent_dim)`` codes.
+        length : int
+            The number of tokens to generate.
+        start : int
+            The id of the start symbol.
+        end : int
+            The id of the end symbol.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n, length)`` token ids without the start symbol; the end symbol
+            is kept and followed by padding.
+        """
         with nn.no_grad():
             code = nn.Tensor(z)
             h = nn.tanh(self.to_state(code))
@@ -142,7 +214,7 @@ def train_text_vae(
 
     Parameters
     ----------
-    model : TextVAE
+    model : generativeaikit.autoencoders.systems.text_vae.TextVAE
         Updated in place.
     tokens : numpy.ndarray
         ``(n, T)`` token ids: start symbol, words, end symbol, padding (see
@@ -160,6 +232,7 @@ def train_text_vae(
         The probability of replacing each decoder input word (after the start symbol)
         by padding.
     seed : int
+        The seed of the minibatches, the noise and the word dropout.
 
     Returns
     -------

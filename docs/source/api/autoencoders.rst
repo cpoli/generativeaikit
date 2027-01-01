@@ -10,12 +10,14 @@ Models that learn a code by reconstructing their input, in five families. The
 energy-based models (Boltzmann machines, RBMs, Helmholtz machines and deep belief nets)
 are kept small enough that every partition function and likelihood is an exact sum, so
 sampling-based training can be checked against the truth. The deterministic
-autoencoders cover the linear case, which recovers PCA, Kramer's nonlinear PCA and the
-denoising autoencoder with its link to the score. The variational models are the VAE
-with its ELBO and importance-weighted bounds, a GRU sentence VAE for posterior
-collapse, and the beta-VAE tools. The discrete models are the VQ-VAE, a two-level
-VQ-VAE-2 and a transformer prior over their codes. The last family is the masked
-autoencoder.
+autoencoders cover the linear case, which recovers PCA, Kramer's nonlinear PCA, the
+denoising autoencoder with its link to the score, sparse coding, the deep autoencoder
+pretrained by RBMs, and the adversarial and Wasserstein autoencoders. The variational
+models are probabilistic PCA, the VAE with its ELBO and importance-weighted bounds, a GRU
+sentence VAE for posterior collapse, the beta-VAE tools, the conditional and
+semi-supervised VAE and the ladder VAE. The discrete models are the VQ-VAE, a two-level
+VQ-VAE-2, a transformer prior over their codes and the Gumbel-softmax relaxation. The
+last family is the masked autoencoder.
 
 Every name below is also available directly from ``generativeaikit.autoencoders``. The
 :class:`~generativeaikit.autoencoders.systems.vq.VectorQuantizer`,
@@ -94,6 +96,48 @@ Masked autoencoders
 -------------------
 
 .. automodule:: generativeaikit.autoencoders.systems.mae
+   :members:
+
+Sparse coding
+-------------
+
+.. automodule:: generativeaikit.autoencoders.systems.sparse_coding
+   :members:
+
+Probabilistic PCA
+-----------------
+
+.. automodule:: generativeaikit.autoencoders.systems.ppca
+   :members:
+
+Deep autoencoders
+-----------------
+
+.. automodule:: generativeaikit.autoencoders.systems.deep_autoencoder
+   :members:
+
+Conditional and semi-supervised VAEs
+------------------------------------
+
+.. automodule:: generativeaikit.autoencoders.systems.conditional_vae
+   :members:
+
+Adversarial and Wasserstein autoencoders
+----------------------------------------
+
+.. automodule:: generativeaikit.autoencoders.systems.wae
+   :members:
+
+Ladder VAEs
+-----------
+
+.. automodule:: generativeaikit.autoencoders.systems.ladder
+   :members:
+
+Gumbel-softmax
+--------------
+
+.. automodule:: generativeaikit.autoencoders.systems.gumbel
    :members:
 
 Data

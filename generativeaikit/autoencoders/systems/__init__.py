@@ -24,12 +24,23 @@ from .boltzmann import (
     gibbs_sample,
     train_boltzmann,
 )
+from .conditional_vae import (
+    ConditionalVAE,
+    train_conditional_vae,
+)
 from .dbn import (
     dbn_log_likelihood,
     dbn_sample,
     dbn_variational_bound,
     greedy_pretrain,
     transpose_rbm,
+)
+from .deep_autoencoder import pretrain_stack, unroll
+from .gumbel import (
+    categorical_gradients,
+    exact_categorical_gradient,
+    gumbel_noise,
+    gumbel_softmax,
 )
 from .helmholtz import (
     helmholtz_log_likelihood,
@@ -38,12 +49,24 @@ from .helmholtz import (
     init_helmholtz,
     wake_sleep,
 )
+from .ladder import (
+    LadderVAE,
+    precision_weighted,
+    train_ladder_vae,
+)
 from .mae import (
     MAE,
     patchify,
     random_masking,
     train_mae,
     unpatchify,
+)
+from .ppca import (
+    fit_ppca,
+    fit_ppca_em,
+    ppca_log_likelihood,
+    ppca_posterior,
+    ppca_sample,
 )
 from .prior import (
     code_log_likelihood,
@@ -62,6 +85,12 @@ from .rbm import (
     rbm_log_partition,
     rbm_visible_probabilities,
     train_rbm,
+)
+from .sparse_coding import (
+    dead_leaves_patches,
+    sparse_codes,
+    train_sparse_coding,
+    whiten,
 )
 from .text_vae import (
     TextVAE,
@@ -84,10 +113,17 @@ from .vq import (
     straight_through,
     train_vqvae,
 )
+from .wae import (
+    mmd,
+    sample_wae,
+    train_wae,
+)
 
 __all__ = [
     "Autoencoder",
+    "ConditionalVAE",
     "HierarchicalVQVAE",
+    "LadderVAE",
     "MAE",
     "MAX_ENUMERATED_UNITS",
     "TextVAE",
@@ -100,6 +136,7 @@ __all__ = [
     "boltzmann_log_likelihood",
     "boltzmann_log_partition",
     "boltzmann_machine",
+    "categorical_gradients",
     "code_log_likelihood",
     "code_prior",
     "codebook_perplexity",
@@ -108,13 +145,19 @@ __all__ = [
     "dbn_log_likelihood",
     "dbn_sample",
     "dbn_variational_bound",
+    "dead_leaves_patches",
     "denoising_score",
     "disentanglement_score",
     "elbo",
     "encoder_mask",
+    "exact_categorical_gradient",
     "factor_difference_batches",
+    "fit_ppca",
+    "fit_ppca_em",
     "gibbs_sample",
     "greedy_pretrain",
+    "gumbel_noise",
+    "gumbel_softmax",
     "helmholtz_log_likelihood",
     "helmholtz_recognize",
     "helmholtz_sample",
@@ -123,8 +166,14 @@ __all__ = [
     "iwae_bound",
     "kl_annealing",
     "latent_traversal",
+    "mmd",
     "optimal_linear_denoiser",
     "patchify",
+    "ppca_log_likelihood",
+    "ppca_posterior",
+    "ppca_sample",
+    "precision_weighted",
+    "pretrain_stack",
     "random_masking",
     "rbm_cd_gradient",
     "rbm_exact_gradient",
@@ -136,16 +185,24 @@ __all__ = [
     "rbm_visible_probabilities",
     "reparameterize",
     "sample_codes",
+    "sample_wae",
+    "sparse_codes",
     "straight_through",
     "train_autoencoder",
     "train_boltzmann",
     "train_code_prior",
+    "train_conditional_vae",
+    "train_ladder_vae",
     "train_mae",
     "train_rbm",
+    "train_sparse_coding",
     "train_text_vae",
     "train_vae",
     "train_vqvae",
+    "train_wae",
     "transpose_rbm",
     "unpatchify",
+    "unroll",
     "wake_sleep",
+    "whiten",
 ]
