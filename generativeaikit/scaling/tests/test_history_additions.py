@@ -195,3 +195,18 @@ def test_fit_precision_rejects_bad_arguments():
         sc.fit_precision([1], [1], [1], [1])
     with pytest.raises(ValueError, match="vary"):
         sc.fit_precision(np.ones(6), np.arange(1, 7), np.arange(1, 7), np.ones(6))
+
+
+def test_fit_precision_recovers_its_own_predictions():
+    true = sc.PrecisionFit(C=0.1, gamma_D=0.5, gamma_N=0.3, gamma_post=0.8, rmse=0.0)
+    N, D, bits = (g.ravel() for g in np.meshgrid([1e3, 1e4], [1e5, 1e6], [3, 4, 5]))
+    fit = sc.fit_precision(N, D, bits, true.predict(N, D, bits))
+    got = [fit.C, fit.gamma_D, fit.gamma_N, fit.gamma_post]
+    assert np.allclose(got, [0.1, 0.5, 0.3, 0.8], rtol=RTOL)
+
+
+def test_coarse_rounding_costs_more_than_fine_rounding():
+    corpus = sc.text_corpus()
+    model = sc.train_lm(corpus, 8, 20).model
+    coarse, fine = sc.quantization_degradation(model, corpus, [2, 12])
+    assert abs(fine) < 1e-3 < abs(coarse)
