@@ -37,6 +37,11 @@ __all__ = [
 def text_corpus() -> Corpus:
     """Tiny Shakespeare as characters (:func:`generativeaikit.datasets.shakespeare`).
 
+    Returns
+    -------
+    generativeaikit.scaling.core.base.Corpus
+        Training and validation token streams.
+
     Examples
     --------
     >>> c = text_corpus()
@@ -60,6 +65,20 @@ def image_corpus(n: int = 4000, *, levels: int = 8, seed: int = 0) -> Corpus:
     order, followed by a separator token ``levels``: 65 tokens per image, the image-GPT
     recipe at toy scale. The last tenth of the images is the validation set.
 
+    Parameters
+    ----------
+    n : int
+        Number of images, at least 10.
+    levels : int
+        Grey levels per pixel, at least 2.
+    seed : int
+        Seed of the images.
+
+    Returns
+    -------
+    generativeaikit.scaling.core.base.Corpus
+        Token streams over ``levels + 1`` symbols.
+
     Examples
     --------
     >>> c = image_corpus(20)
@@ -80,6 +99,20 @@ def math_corpus(n: int = 8000, *, digits: int = 2, seed: int = 0) -> Corpus:
 
     Each problem is ``85+30=115.`` padded with ``.`` to the longest problem's width. The
     last tenth is the validation set.
+
+    Parameters
+    ----------
+    n : int
+        Number of problems, at least 10.
+    digits : int
+        Digits of each operand.
+    seed : int
+        Seed of the problems.
+
+    Returns
+    -------
+    generativeaikit.scaling.core.base.Corpus
+        Training and validation character streams.
 
     Examples
     --------
@@ -104,6 +137,16 @@ def reversed_corpus(corpus: Corpus) -> Corpus:
     conditional distribution, so what pretraining on forward text transfers is the
     shared structure, not the task.
 
+    Parameters
+    ----------
+    corpus : generativeaikit.scaling.core.base.Corpus
+        Corpus to reverse; it is not modified.
+
+    Returns
+    -------
+    generativeaikit.scaling.core.base.Corpus
+        Both streams reversed, over the same vocabulary.
+
     Examples
     --------
     >>> c = math_corpus(20, digits=1)
@@ -124,6 +167,26 @@ def make_model(
     seed: int = 0,
 ) -> nn.TinyGPT:
     """Return the sweep's model: a tied-embedding :class:`~generativeaikit.neural.TinyGPT`.
+
+    Parameters
+    ----------
+    vocab_size : int
+        Number of token symbols ``V``.
+    d_model : int
+        Width of the model, a multiple of ``n_heads``.
+    n_layers : int
+        Number of transformer blocks.
+    n_heads : int
+        Attention heads per block.
+    context : int
+        Longest input, in tokens.
+    seed : int
+        Seed of the initial weights.
+
+    Returns
+    -------
+    TinyGPT
+        Untrained model.
 
     Examples
     --------
@@ -258,6 +321,23 @@ def isoflop_plan(
 
     Runs whose step count falls outside ``[min_steps, max_steps]`` are dropped.
 
+    Parameters
+    ----------
+    sizes : sequence of int
+        Widths ``d_model`` to train at every budget.
+    budgets : sequence of float
+        Training compute budgets ``C`` in FLOPs.
+    vocab_size : int
+        Number of token symbols.
+    n_layers : int
+        Number of transformer blocks.
+    context : int
+        Window length in tokens.
+    batch : int
+        Windows per step, so that a step trains on ``batch * context`` tokens.
+    min_steps, max_steps : int
+        Range of step counts to keep.
+
     Returns
     -------
     list
@@ -291,6 +371,22 @@ def run_sweep(
     """Train every ``(d_model, steps, budget)`` of ``plan`` and tabulate the losses.
 
     ``train_kwargs`` go to :func:`train_lm`; ``log`` receives one line per run.
+
+    Parameters
+    ----------
+    corpus : generativeaikit.scaling.core.base.Corpus
+        Corpus every run trains on.
+    plan : sequence of tuple
+        ``(d_model, steps, budget)`` triples, as returned by :func:`isoflop_plan`.
+    log : callable, optional
+        Called with one line of text after each run, for example ``print``.
+    **train_kwargs
+        Keyword arguments of :func:`train_lm`, the same for every run.
+
+    Returns
+    -------
+    Sweep
+        One row per run, in the order of ``plan``.
 
     Examples
     --------

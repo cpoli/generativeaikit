@@ -29,6 +29,17 @@ def manifold_data(
     ``x = tanh(z M)`` for a random ``d x ambient`` matrix ``M``, a curved but smooth
     sheet, and the target is ``y = sum_i sin(2 z_i)``.
 
+    Parameters
+    ----------
+    n : int
+        Number of points.
+    dimension : int
+        Intrinsic dimension ``d`` of the manifold.
+    ambient : int
+        Dimension of the space it is embedded in, at least ``dimension``.
+    seed : int
+        Seed of the coordinates and of ``M``.
+
     Returns
     -------
     tuple

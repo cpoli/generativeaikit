@@ -148,6 +148,16 @@ def score_answers(model: nn.TinyGPT, problems: datasets.ArithmeticProblems) -> A
 def exact_match(scores: AnswerScores) -> float:
     """Fraction of problems whose every answer token is the argmax: greedy exact match.
 
+    Parameters
+    ----------
+    scores : AnswerScores
+        Teacher-forced scores of ``n`` problems.
+
+    Returns
+    -------
+    float
+        Fraction in ``[0, 1]``.
+
     Examples
     --------
     >>> m = np.array([[True, True], [True, False]])
@@ -161,6 +171,16 @@ def exact_match(scores: AnswerScores) -> float:
 def token_accuracy(scores: AnswerScores) -> float:
     """Fraction of answer tokens that are the argmax: a partial-credit metric.
 
+    Parameters
+    ----------
+    scores : AnswerScores
+        Teacher-forced scores of ``n`` problems.
+
+    Returns
+    -------
+    float
+        Fraction in ``[0, 1]``, over the answer tokens of all problems together.
+
     Examples
     --------
     >>> m = np.array([[True, True], [True, False]])
@@ -173,6 +193,16 @@ def token_accuracy(scores: AnswerScores) -> float:
 
 def token_log_likelihood(scores: AnswerScores) -> FloatArray:
     """Mean log-probability of the correct answer token, per problem: a smooth metric.
+
+    Parameters
+    ----------
+    scores : AnswerScores
+        Teacher-forced scores of ``n`` problems.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` mean log-probabilities in nats, at most 0.
 
     Examples
     --------

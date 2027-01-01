@@ -694,10 +694,10 @@ that cannot be simulated faithfully within the runtime budget (D6).
   One swap: Hernandez transfers to reversed Shakespeare, not to code. No engine requests.
   The dataset request: document `datasets.arithmetic`, `ArithmeticProblems`, `verify`,
   `modular_addition` and `shapes` in `docs/source/api/datasets.rst`. Until then scaling
-  names them as literals. There are 6 checkpoints (data, emergence, grokking, isoflop,
-  modalities, transfer), 0.24 MB in all, built by `scripts/checkpoints/scaling.py`. The
-  slowest example is 09 (Chinchilla), at 2.2 s. `TransferFit.k` is now `.coefficient`,
-  because `k` clashed with `EloRatings.k` in the docs. conf.py is unchanged. Scaling adds
+  names them as literals. There are 7 checkpoints (data, emergence, grokking, isoflop,
+  modalities, precision, transfer), 0.25 MB in all, built by `scripts/checkpoints/scaling.py`.
+  The slowest of the original 16 examples is 09 (Chinchilla), at 2.2 s. `TransferFit.k` is
+  now `.coefficient`, because `k` clashed with `EloRatings.k` in the docs. conf.py is unchanged. Scaling adds
   no docs warnings. The 14 left are in flows, pretraining and autoencoders.
   `mypy generativeaikit/scaling` is clean apart from new errors in `generativeaikit/alignment`.
 - 2026-11-29, S11 pretraining: shipped 16 breakthroughs. They are Dai & Le, SGDR, mixed

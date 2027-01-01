@@ -33,6 +33,17 @@ def hebb_theory(alpha: npt.ArrayLike) -> FloatArray:
     The student ``w = sum_mu y_mu x_mu`` has overlap ``P sqrt(2 / pi)`` with the unit
     teacher and squared norm ``P² 2/pi + P N``, so its cosine with the teacher is ``R``.
 
+    Parameters
+    ----------
+    alpha : array_like
+        Training examples per input dimension, ``a = P / N >= 0``, of any shape.
+
+    Returns
+    -------
+    numpy.ndarray
+        Probability of misclassifying a new example, the shape of ``alpha``: 0.5 at
+        ``alpha = 0``, falling to 0.
+
     References
     ----------
     Seung, H. S., Sompolinsky, H. and Tishby, N. (1992). Statistical mechanics of learning

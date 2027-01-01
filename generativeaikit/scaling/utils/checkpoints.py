@@ -18,6 +18,17 @@ def checkpoint_table(slug: str) -> dict[str, npt.NDArray[Any]]:
 
     The slugs and their arrays are listed in ``scripts/checkpoints/scaling.py``.
 
+    Parameters
+    ----------
+    slug : str
+        ``"data"``, ``"modalities"``, ``"grokking"``, ``"transfer"``, ``"emergence"``,
+        ``"isoflop"`` or ``"precision"``.
+
+    Returns
+    -------
+    dict of str to numpy.ndarray
+        Array name to array.
+
     Examples
     --------
     >>> t = checkpoint_table("modalities")
@@ -30,6 +41,16 @@ def checkpoint_table(slug: str) -> dict[str, npt.NDArray[Any]]:
 
 def checkpoint_sweep(slug: str = "isoflop") -> Sweep:
     """The isoFLOP sweep of ``scaling_<slug>.npz`` as a :class:`~generativeaikit.scaling.Sweep`.
+
+    Parameters
+    ----------
+    slug : str
+        Checkpoint holding the sweep, as in :func:`checkpoint_table`.
+
+    Returns
+    -------
+    Sweep
+        One row per stored run.
 
     Examples
     --------
@@ -47,6 +68,21 @@ def checkpoint_sweep(slug: str = "isoflop") -> Sweep:
 
 def checkpoint_grokking(tag: str = "wd1") -> GrokkingRun:
     """One stored grokking run: ``"wd1"`` (weight decay 1) or ``"wd0"`` (none).
+
+    Parameters
+    ----------
+    tag : str
+        ``"wd1"`` or ``"wd0"``.
+
+    Returns
+    -------
+    GrokkingRun
+        Accuracies at each evaluated step.
+
+    Raises
+    ------
+    ValueError
+        If ``tag`` is neither.
 
     Examples
     --------

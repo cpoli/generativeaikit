@@ -101,6 +101,15 @@
   `relative_information_gain`, `rollout_targets`, `ConceptMixture`, `Critic`,
   `ImplicitBayes`, `RefineHistory` and `SelfPlayHistory`. `complete` accepts `max_new=None`
   to fill the context.
+- `scaling`: nine more breakthroughs in the history, each with an example and an exercise:
+  the gradient noise scale, error predicted across scales, deep double descent, the
+  explanation of scaling laws, routed models, data pruning, broken scaling laws, the
+  quantization model and precision. New functions: `gradient_noise_scale`,
+  `sgd_steps_to_target`, `fit_critical_batch`, `fit_constructive`, `epoch_wise_curve`,
+  `spectral_regression_loss`, `routed_regression_loss`, `fit_routed`,
+  `pruned_perceptron_error`, `fit_broken_power_law`, `quanta_loss`, `learn_quanta`,
+  `quantize_model`, `quantization_degradation` and `fit_precision`, with a `precision`
+  checkpoint.
 
 ### Changed
 
@@ -124,6 +133,8 @@
 - `autoencoders`: the API reference describes every parameter, with its shape, and what each
   function returns.
 - `recurrent`: the API reference describes every parameter, with its shape, and what each
+  function returns.
+- `scaling`: the API reference describes every parameter, with its shape, and what each
   function returns.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for
   fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time

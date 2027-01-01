@@ -15,6 +15,18 @@ FloatArray = npt.NDArray[np.float64]
 def huber(r: npt.ArrayLike, delta: float) -> FloatArray:
     """Return the Huber loss of residuals ``r``: quadratic within ``delta``, linear beyond.
 
+    Parameters
+    ----------
+    r : array_like
+        Residuals, of any shape.
+    delta : float
+        Residual size at which the loss turns from quadratic to linear, positive.
+
+    Returns
+    -------
+    numpy.ndarray
+        Elementwise loss, the shape of ``r``.
+
     Examples
     --------
     >>> huber([0.5, 3.0], 1.0).tolist()
@@ -114,6 +126,25 @@ def least_squares(
 
 def golden_section(f: Callable[[float], float], lo: float, hi: float, tol: float = 1e-10) -> float:
     """Return the minimizer of a unimodal ``f`` on ``[lo, hi]``.
+
+    Parameters
+    ----------
+    f : callable
+        Scalar function of a float, with a single minimum on the interval.
+    lo, hi : float
+        Ends of the interval, ``lo < hi``.
+    tol : float
+        Width at which to stop, relative to the size of the ends where that exceeds 1.
+
+    Returns
+    -------
+    float
+        Midpoint of the final interval.
+
+    Raises
+    ------
+    ValueError
+        If ``lo >= hi``.
 
     Examples
     --------

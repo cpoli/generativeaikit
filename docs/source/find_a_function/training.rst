@@ -74,6 +74,30 @@ generativeaikit.scaling
    * - Predict the gain from more samples
      - :func:`~generativeaikit.scaling.pass_at_k`, :func:`~generativeaikit.scaling.majority_vote_accuracy`, :func:`~generativeaikit.scaling.best_of_n_accuracy`
      - :doc:`/api/gallery/scaling/phenomena/plot_16_snell`
+   * - See the test error fall twice during training
+     - :func:`~generativeaikit.scaling.epoch_wise_curve`
+     - :doc:`/api/gallery/scaling/theory/plot_18_deep_double_descent`
+   * - Predict large runs from small ones
+     - :func:`~generativeaikit.scaling.fit_constructive`
+     - :doc:`/api/gallery/scaling/laws/plot_19_constructive_prediction`
+   * - Fit a curve that bends or turns
+     - :func:`~generativeaikit.scaling.fit_broken_power_law`
+     - :doc:`/api/gallery/scaling/laws/plot_25_broken_scaling_laws`
+   * - Fit models with experts
+     - :func:`~generativeaikit.scaling.fit_routed`, :func:`~generativeaikit.scaling.routed_regression_loss`
+     - :doc:`/api/gallery/scaling/laws/plot_23_routed_models`
+   * - Choose a batch size
+     - :func:`~generativeaikit.scaling.gradient_noise_scale`, :func:`~generativeaikit.scaling.sgd_steps_to_target`, :func:`~generativeaikit.scaling.fit_critical_batch`
+     - :doc:`/api/gallery/scaling/compute/plot_22_gradient_noise_scale`
+   * - Measure the loss added by rounding weights
+     - :func:`~generativeaikit.scaling.quantize_model`, :func:`~generativeaikit.scaling.quantization_degradation`, :func:`~generativeaikit.scaling.fit_precision`
+     - :doc:`/api/gallery/scaling/laws/plot_24_scaling_laws_for_precision`
+   * - See where the exponents come from
+     - :func:`~generativeaikit.scaling.spectral_regression_loss`, :func:`~generativeaikit.scaling.quanta_loss`, :func:`~generativeaikit.scaling.learn_quanta`
+     - :doc:`/api/gallery/scaling/theory/plot_17_explaining_scaling_laws`
+   * - Train on the hardest examples only
+     - :func:`~generativeaikit.scaling.pruned_perceptron_error`
+     - :doc:`/api/gallery/scaling/theory/plot_20_data_pruning`
    * - Estimate the dimension of data
      - :func:`~generativeaikit.scaling.two_nn_dimension`
      - :doc:`/api/gallery/scaling/theory/plot_06_manifold`

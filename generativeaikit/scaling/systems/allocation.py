@@ -154,6 +154,20 @@ def effective_data_transferred(
     distribution, and ``D_E`` is the data it would need to match the fine-tuned loss.
     ``D_T`` is ``inf`` where the fine-tuned model beats the scratch curve's floor.
 
+    Parameters
+    ----------
+    finetune_tokens : array_like
+        ``D_F``, the tokens of the target distribution used for fine-tuning.
+    finetuned_loss : array_like
+        Loss reached after fine-tuning, broadcast against ``finetune_tokens``.
+    scratch : PowerLawFit
+        Loss against tokens when training from scratch.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``D_T`` in tokens, of the broadcast shape. Negative where pretraining hurt.
+
     Examples
     --------
     >>> scratch = PowerLawFit(0.0, 10.0, 0.5, 0.0)

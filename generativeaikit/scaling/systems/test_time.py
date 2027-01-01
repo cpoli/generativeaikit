@@ -113,6 +113,25 @@ def pass_at_k(n: int, c: npt.ArrayLike, k: int) -> FloatArray:
 
     Computed as a running product to stay exact for large ``n``.
 
+    Parameters
+    ----------
+    n : int
+        Samples drawn per problem.
+    c : array_like
+        Correct samples of each problem, in ``[0, n]``, of any shape.
+    k : int
+        Attempts allowed, at most ``n``.
+
+    Returns
+    -------
+    numpy.ndarray
+        Probability that at least one of ``k`` samples is correct, the shape of ``c``.
+
+    Raises
+    ------
+    ValueError
+        If ``k > n`` or any ``c`` is outside ``[0, n]``.
+
     References
     ----------
     Chen, M. et al. (2021). Evaluating large language models trained on code.
@@ -153,6 +172,26 @@ def majority_vote_accuracy(answers: npt.ArrayLike, correct: npt.ArrayLike, k: in
 
     Ties go to the answer sampled first.
 
+    Parameters
+    ----------
+    answers : array_like
+        ``(n, K)`` sampled answers: ``K`` samples of each of ``n`` problems.
+    correct : array_like
+        ``(n, K)`` booleans, whether each sample is correct.
+    k : int
+        Votes per block, in ``[1, K]``. Samples left over after the last full block are
+        not used.
+
+    Returns
+    -------
+    float
+        Accuracy in ``[0, 1]``.
+
+    Raises
+    ------
+    ValueError
+        If ``k`` is outside ``[1, K]``.
+
     Examples
     --------
     >>> a = np.array([["1.", "2.", "2.", "3."]])
@@ -175,6 +214,26 @@ def best_of_n_accuracy(correct: npt.ArrayLike, scores: npt.ArrayLike, k: int) ->
 
     ``scores`` is any verifier or reward; the model's own log-probability is the
     simplest.
+
+    Parameters
+    ----------
+    correct : array_like
+        ``(n, K)`` booleans: whether each of ``K`` samples of ``n`` problems is correct.
+    scores : array_like
+        ``(n, K)`` score of each sample; higher is better.
+    k : int
+        Samples per block, in ``[1, K]``. Samples left over after the last full block are
+        not used.
+
+    Returns
+    -------
+    float
+        Accuracy in ``[0, 1]``.
+
+    Raises
+    ------
+    ValueError
+        If ``k`` is outside ``[1, K]``.
 
     Examples
     --------

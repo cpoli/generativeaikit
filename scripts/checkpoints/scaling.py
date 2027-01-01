@@ -22,6 +22,9 @@ Slugs
     answers per test problem (Wei 2022, Schaeffer 2023, Snell 2024).
 ``grokking``
     Modular addition with and without weight decay (Power 2022).
+``precision``
+    Loss added by rounding the trained weights to 3-8 bits, for three sizes and six run
+    lengths on Shakespeare (Kumar 2024).
 """
 
 from __future__ import annotations
@@ -36,6 +39,7 @@ from generativeaikit.scaling import (
     image_corpus,
     isoflop_plan,
     math_corpus,
+    quantization_degradation,
     reversed_corpus,
     run_sweep,
     sample_answers,
@@ -53,6 +57,9 @@ DATA_STEPS = (125, 250, 500, 1000, 2000)
 MODALITY_SIZES = (8, 16, 32, 48)
 EMERGENCE_SIZES = (4, 8, 12, 16, 24, 32)
 SAMPLES = 16
+PRECISION_SIZES = (8, 16, 32)
+PRECISION_STEPS = (250, 500, 1000, 2000, 4000, 8000)
+PRECISION_BITS = (3, 4, 5, 6, 8)
 
 
 def _log(msg: str) -> None:
@@ -177,6 +184,25 @@ def _grokking(seed: int) -> dict[str, np.ndarray]:
     return out
 
 
+def _precision(seed: int) -> dict[str, np.ndarray]:
+    corpus = text_corpus()
+    runs, rows = [], []
+    for d in PRECISION_SIZES:
+        for steps in PRECISION_STEPS:
+            run = train_lm(corpus, d, steps, seed=seed)
+            runs.append((run.params, run.tokens, run.val_loss))
+            rows.append(quantization_degradation(run.model, corpus, PRECISION_BITS))
+            _log(f"precision d={d} steps={steps} loss={run.val_loss:.3f} {np.round(rows[-1], 3)}")
+    t = np.array(runs)
+    return {
+        "params": t[:, 0],
+        "tokens": t[:, 1],
+        "loss": t[:, 2],
+        "bits": np.array(PRECISION_BITS, dtype=np.float64),
+        "degradation": np.array(rows),
+    }
+
+
 def build(seed: int) -> dict[str, dict[str, np.ndarray]]:
     """Run every sweep; return ``{slug: {name: array}}`` loss tables."""
     return {
@@ -186,4 +212,5 @@ def build(seed: int) -> dict[str, dict[str, np.ndarray]]:
         "transfer": _transfer(seed),
         "data": _data(seed),
         "isoflop": _isoflop(seed),
+        "precision": _precision(seed),
     }
