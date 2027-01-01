@@ -33,6 +33,16 @@ _erf = np.frompyfunc(math.erf, 1, 1)
 def normal_cdf(x: npt.ArrayLike) -> Array:
     """The standard normal CDF ``Phi(x)``, through :func:`math.erf`.
 
+    Parameters
+    ----------
+    x : array_like
+        Points, of any shape.
+
+    Returns
+    -------
+    numpy.ndarray
+        Probabilities, of the same shape.
+
     Examples
     --------
     >>> float(normal_cdf(0.0))
@@ -47,6 +57,16 @@ def normal_ppf(u: npt.ArrayLike) -> Array:
 
     Acklam's rational approximation (relative error about ``1e-9``) followed by two
     Newton steps on :func:`normal_cdf`, which bring it to rounding error.
+
+    Parameters
+    ----------
+    u : array_like
+        Probabilities strictly between 0 and 1, of any shape.
+
+    Returns
+    -------
+    numpy.ndarray
+        Quantiles, of the same shape.
 
     Examples
     --------
@@ -81,9 +101,21 @@ def normal_ppf(u: npt.ArrayLike) -> Array:
 def brute_force_jacobian(
     fn: Callable[[Array], Array], x: npt.ArrayLike, eps: float = 1e-5
 ) -> Array:
-    """The ``(n, d, d)`` Jacobian ``J[k, i, j] = d fn(x)_i / d x_j`` by central differences.
+    """The Jacobian ``J[k, i, j] = d fn(x)_i / d x_j`` at each row, by central differences.
 
-    ``fn`` maps an ``(n, d)`` array to an ``(n, d)`` array row by row.
+    Parameters
+    ----------
+    fn : callable
+        Maps an ``(n, d)`` array to an ``(n, d)`` array, row by row.
+    x : array_like
+        ``(n, d)`` points.
+    eps : float
+        Half-width of the central difference.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, d, d)`` Jacobians, with an error of order ``eps**2``.
 
     Examples
     --------
@@ -104,6 +136,20 @@ def brute_force_jacobian(
 def brute_force_log_det(fn: Callable[[Array], Array], x: npt.ArrayLike, eps: float = 1e-5) -> Array:
     """``log |det J|`` of :func:`brute_force_jacobian`, by :func:`numpy.linalg.slogdet`.
 
+    Parameters
+    ----------
+    fn : callable
+        Maps an ``(n, d)`` array to an ``(n, d)`` array, row by row.
+    x : array_like
+        ``(n, d)`` points.
+    eps : float
+        Half-width of the central difference.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` log-determinants, in nats.
+
     Examples
     --------
     >>> brute_force_log_det(lambda x: 3 * x, np.ones((2, 2))).round(6).tolist()
@@ -118,6 +164,16 @@ def linear_assignment(cost: npt.ArrayLike) -> npt.NDArray[np.int64]:
     The Hungarian method in its shortest-augmenting-path form (Kuhn 1955,
     Jonker and Volgenant 1987), ``O(n^3)``. Minibatch optimal transport uses it to pair
     noise with data.
+
+    Parameters
+    ----------
+    cost : array_like
+        ``(n, n)`` matrix; ``cost[i, j]`` is the cost of giving column ``j`` to row ``i``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` column indices, one per row.
 
     Raises
     ------
@@ -175,6 +231,20 @@ def sliced_wasserstein(
     The root mean, over random unit directions, of the squared 1D Wasserstein-2
     distance between the projected samples (sorted and matched).
 
+    Parameters
+    ----------
+    a, b : array_like
+        ``(n, d)`` samples of the same shape.
+    projections : int
+        Number of random directions.
+    seed : int
+        Seed of the directions.
+
+    Returns
+    -------
+    float
+        The distance, in the units of the samples.
+
     Raises
     ------
     ValueError
@@ -202,6 +272,20 @@ def binary_codes(points: npt.ArrayLike, bits: int = 4, lim: float = 4.0) -> npt.
     and written most significant bit first, so the codes of one point enumerate the
     cells of a ``2**bits`` by ``2**bits`` grid.
 
+    Parameters
+    ----------
+    points : array_like
+        ``(n, 2)`` points.
+    bits : int
+        Bits per coordinate.
+    lim : float
+        Half-width of the square that the grid covers.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, 2 * bits)`` zeros and ones, the first coordinate's bits first.
+
     Examples
     --------
     >>> binary_codes([[-4.0, 3.99]], bits=2).tolist()
@@ -217,6 +301,20 @@ def binary_codes(points: npt.ArrayLike, bits: int = 4, lim: float = 4.0) -> npt.
 
 def grid_log_partition(energy: Callable[[Array], Array], lim: float = 4.0, n: int = 400) -> float:
     """``log Z = log int exp(-energy(x)) dx`` over ``[-lim, lim]^2`` by a midpoint rule.
+
+    Parameters
+    ----------
+    energy : callable
+        Maps ``(m, 2)`` points to ``(m,)`` energies, in units of ``kT``.
+    lim : float
+        Half-width of the integration square.
+    n : int
+        Grid cells per side.
+
+    Returns
+    -------
+    float
+        ``log Z``, in nats.
 
     Examples
     --------

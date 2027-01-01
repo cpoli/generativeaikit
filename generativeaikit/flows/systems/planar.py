@@ -57,7 +57,13 @@ class PlanarFlow(Flow):
         self.b = nn.Tensor(np.zeros(1), requires_grad=True)
 
     def u_hat(self) -> nn.Tensor:
-        """The constrained ``u_hat``, with ``w^T u_hat >= -1``."""
+        """The constrained direction ``u_hat``, with ``w^T u_hat >= -1`` so the layer is invertible.
+
+        Returns
+        -------
+        Tensor
+            ``(d,)`` vector ``u_hat``, differentiable in ``u`` and ``w``.
+        """
         wu = (self.w * self.u).sum()
         m = nn.log(1.0 + nn.exp(wu)) - 1.0
         return self.u + self.w * ((m - wu) / ((self.w * self.w).sum() + 1e-12))
@@ -68,9 +74,40 @@ class PlanarFlow(Flow):
         return z + nn.reshape(h, (-1, 1)) * uh, nn.log((1.0 + psi_u) ** 2) * 0.5
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Bend the base points along ``u_hat``: the closed-form direction.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` values of ``log |1 + u_hat^T psi(z)|``, in nats.
+        """
         return self._apply(z, self.u_hat())
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Recover the base points by bisection on ``w^T z``.
+
+        The root is a constant in the backward pass, so gradients are incomplete: do not
+        train through this direction.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` values of ``-log |1 + u_hat^T psi(z)|``, in nats.
+        """
         uh = self.u_hat()
         w, b, wu = self.w.data, float(self.b.data[0]), float((self.w.data * uh.data).sum())
         target = x.data @ w

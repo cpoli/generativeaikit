@@ -165,7 +165,35 @@ class RQSplineCoupling(_Coupling):
         return self._join(xa, yb), ld
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Apply the spline to one half of the coordinates, given the other half.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` sums of the log-slopes of the spline, in nats.
+        """
         return self._spline(x, inverse=False)
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Apply the inverse spline, in closed form, with one evaluation of the conditioner.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` sums of the log-slopes of the inverse spline, in nats.
+        """
         return self._spline(z, inverse=True)

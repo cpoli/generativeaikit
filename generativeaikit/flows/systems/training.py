@@ -83,6 +83,20 @@ def fit_flow(
 def reverse_kl_loss(flow: Flow, energy: Energy, z: npt.ArrayLike) -> nn.Tensor:
     """The Monte Carlo reverse-KL objective ``mean[log q(x) + u(x)]`` with ``x = f^{-1}(z)``.
 
+    Parameters
+    ----------
+    flow : Flow
+        The model ``q``; only its inverse direction is used.
+    energy : callable
+        ``u(x)`` on an ``(n, d)`` :class:`~generativeaikit.neural.Tensor`, returning ``(n,)``.
+    z : array_like
+        ``(n, d)`` standard normal draws.
+
+    Returns
+    -------
+    Tensor
+        Scalar loss in nats: an estimate of ``KL(q || p) - log Z``.
+
     Examples
     --------
     >>> from generativeaikit import flows

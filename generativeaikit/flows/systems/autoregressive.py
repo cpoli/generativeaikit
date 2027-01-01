@@ -34,6 +34,21 @@ def made_masks(dim: int, hidden: Sequence[int], outputs_per_dim: int = 1) -> lis
     and the output mask ``m_in < m_out``. Output ``j`` belongs to coordinate
     ``j % dim``.
 
+    Parameters
+    ----------
+    dim : int
+        Number of variables ``d``.
+    hidden : sequence of int
+        Hidden widths.
+    outputs_per_dim : int
+        Outputs per variable.
+
+    Returns
+    -------
+    list of numpy.ndarray
+        One ``(in, out)`` mask of zeros and ones per weight matrix, from the input layer
+        to the output layer.
+
     Examples
     --------
     >>> [m.astype(int).tolist() for m in made_masks(2, [2])]
@@ -75,6 +90,18 @@ class MaskedLinear(nn.Module):
         self.inner = nn.Linear(rows, cols, rng=rng)
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
+        """Apply the masked weights and the bias to each row.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, in)`` inputs.
+
+        Returns
+        -------
+        Tensor
+            ``(n, out)`` outputs.
+        """
         return x @ (self.inner.weight * self.mask) + self.inner.bias
 
 
@@ -118,6 +145,19 @@ class MADE(nn.Module):
         self.layers[-1].inner.weight.data[...] *= scale
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
+        """Compute the outputs of every conditional in one pass.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, dim)`` inputs.
+
+        Returns
+        -------
+        Tensor
+            ``(n, outputs_per_dim, dim)`` outputs; those of coordinate ``i`` depend only on
+            the inputs before ``i``.
+        """
         h = x
         for layer in self.layers[:-1]:
             h = nn.tanh(layer(h))
@@ -125,7 +165,22 @@ class MADE(nn.Module):
         return nn.reshape(out, (x.shape[0], self.outputs_per_dim, self.dim))
 
     def log_prob_binary(self, bits: npt.ArrayLike) -> nn.Tensor:
-        """``log p(b) = sum_i log Bernoulli(b_i; sigmoid(logit_i(b_<i)))`` for 0/1 rows."""
+        """The exact log-probability of binary rows, one Bernoulli per variable.
+
+        Each output is the logit of its bit given the bits before it:
+        ``log p(b) = sum_i log Bernoulli(b_i; sigmoid(logit_i(b_<i)))``. The model needs
+        ``outputs_per_dim=1``.
+
+        Parameters
+        ----------
+        bits : array_like
+            ``(n, dim)`` zeros and ones.
+
+        Returns
+        -------
+        Tensor
+            ``(n,)`` log-probabilities, in nats.
+        """
         b = nn.Tensor(np.asarray(bits, dtype=np.float64))
         logits = nn.reshape(self(b), (b.shape[0], self.dim))
         # log sigmoid(l) = -log(1 + e^-l), log(1 - sigmoid(l)) = -log(1 + e^l)
@@ -210,9 +265,37 @@ class MAF(_Autoregressive):
         super().__init__(dim, hidden, scale_bound, rng)
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Normalize data in one MADE pass.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` values of ``-sum_i alpha_i``, in nats.
+        """
         return self._normalize(x)
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Generate data one coordinate at a time, in ``d`` sequential MADE passes.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` values of ``sum_i alpha_i``, in nats.
+        """
         return self._denormalize(z)
 
 
@@ -253,10 +336,38 @@ class IAF(_Autoregressive):
         super().__init__(dim, hidden, scale_bound, rng)
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Generate data in one MADE pass.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` values of ``sum_i alpha_i``, in nats.
+        """
         mu, alpha = self._params(z)
         return z * nn.exp(alpha) + mu, alpha.sum(axis=1)
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Normalize data one coordinate at a time, in ``d`` sequential MADE passes.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` values of ``-sum_i alpha_i``, in nats.
+        """
         n = x.shape[0]
         cols: list[nn.Tensor] = []
         for i in range(self.dim):

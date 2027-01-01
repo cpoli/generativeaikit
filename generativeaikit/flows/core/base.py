@@ -38,6 +38,17 @@ _LOG_2PI = float(np.log(2 * np.pi))
 def as_tensor(x: nn.Tensor | npt.ArrayLike) -> nn.Tensor:
     """Wrap an array as a constant :class:`~generativeaikit.neural.Tensor`; pass tensors through.
 
+    Parameters
+    ----------
+    x : array_like or Tensor
+        The values to wrap.
+
+    Returns
+    -------
+    Tensor
+        ``x`` itself if it is a tensor, otherwise a float64 tensor of the same shape that
+        records no gradient.
+
     Examples
     --------
     >>> as_tensor([[1.0, 2.0]]).shape
@@ -63,23 +74,83 @@ class Flow(nn.Module):
     dim: int
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
-        """``z = f(x)`` and ``log |det df/dx|`` of shape ``(n,)``."""
+        """Map data to the base variable and return the log-determinant of the map.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` values of ``log |det dz/dx|``, in nats.
+        """
         raise NotImplementedError
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
-        """``x = f^{-1}(z)`` and ``log |det df^{-1}/dz|`` of shape ``(n,)``."""
+        """Map the base variable to data and return the log-determinant of that map.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` values of ``log |det dx/dz|``, in nats: minus the log-determinant of the
+            forward map at the same point.
+        """
         raise NotImplementedError
 
     def forward(self, x: nn.Tensor | npt.ArrayLike) -> nn.Tensor:
-        """Map data to the base variable."""
+        """Map data to the base variable, the normalizing direction.
+
+        Parameters
+        ----------
+        x : array_like or Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        Tensor
+            ``(n, d)`` base points ``z = f(x)``.
+        """
         return self.forward_and_log_det(as_tensor(x))[0]
 
     def inverse(self, z: nn.Tensor | npt.ArrayLike) -> nn.Tensor:
-        """Map the base variable to data."""
+        """Map the base variable to data, the sampling direction.
+
+        Parameters
+        ----------
+        z : array_like or Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        Tensor
+            ``(n, d)`` data points ``x = f^{-1}(z)``.
+        """
         return self.inverse_and_log_det(as_tensor(z))[0]
 
     def log_det(self, x: nn.Tensor | npt.ArrayLike) -> nn.Tensor:
-        """``log |det df/dx|`` at each row of ``x``."""
+        """The log-determinant ``log |det dz/dx|`` of the forward map at each row of ``x``.
+
+        Parameters
+        ----------
+        x : array_like or Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        Tensor
+            ``(n,)`` log-determinants, in nats.
+        """
         return self.forward_and_log_det(as_tensor(x))[1]
 
 
@@ -116,6 +187,20 @@ class FlowSequence(Flow):
         self.dim = dims.pop()
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Apply the layers in order and add up their log-determinants.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` sums of the layers' ``log |det|``, in nats.
+        """
         total: nn.Tensor | None = None
         for layer in self.layers:
             x, ld = layer.forward_and_log_det(x)
@@ -124,6 +209,20 @@ class FlowSequence(Flow):
         return x, total
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Invert the layers, last one first, and add up their log-determinants.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` sums of the inverse layers' ``log |det|``, in nats.
+        """
         total: nn.Tensor | None = None
         for layer in reversed(self.layers):
             z, ld = layer.inverse_and_log_det(z)
@@ -134,6 +233,16 @@ class FlowSequence(Flow):
 
 def standard_normal_log_prob(z: nn.Tensor) -> nn.Tensor:
     """``log N(z; 0, I)`` summed over the last axis.
+
+    Parameters
+    ----------
+    z : Tensor
+        ``(..., d)`` points.
+
+    Returns
+    -------
+    Tensor
+        Log-densities of shape ``(...)``, in nats.
 
     Examples
     --------
@@ -146,6 +255,19 @@ def standard_normal_log_prob(z: nn.Tensor) -> nn.Tensor:
 
 def log_prob(flow: Flow, x: nn.Tensor | npt.ArrayLike) -> nn.Tensor:
     """The exact log-density ``log N(f(x); 0, I) + log |det df/dx|`` of each row.
+
+    Parameters
+    ----------
+    flow : Flow
+        The model; only its forward direction is used.
+    x : array_like or Tensor
+        ``(n, d)`` data points, one per row.
+
+    Returns
+    -------
+    Tensor
+        ``(n,)`` log-densities in nats, differentiable in the flow's parameters when its
+        forward direction is.
 
     Examples
     --------
@@ -160,6 +282,20 @@ def log_prob(flow: Flow, x: nn.Tensor | npt.ArrayLike) -> nn.Tensor:
 
 def sample(flow: Flow, n: int, seed: int | np.random.Generator = 0) -> Array:
     """Draw ``n`` samples by pushing standard normal noise through ``flow.inverse``.
+
+    Parameters
+    ----------
+    flow : Flow
+        The model; only its inverse direction is used.
+    n : int
+        Number of samples.
+    seed : int or Generator
+        Noise seed, or a generator to draw the noise from.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, d)`` samples, without gradients.
 
     Examples
     --------

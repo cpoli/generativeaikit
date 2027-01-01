@@ -4,8 +4,10 @@ From iterative Gaussianization (2000) through NICE, RealNVP, planar and autoregr
 flows (MADE, MAF, IAF), Glow's invertible linear layers, neural ODEs and FFJORD,
 invertible residual networks and neural spline flows, to Boltzmann generators and the
 regression-trained continuous flows: flow matching, rectified flow, stochastic
-interpolants and minibatch optimal-transport couplings. Every model is a 2D density
-from :mod:`generativeaikit.datasets`, trained on :mod:`generativeaikit.neural` in seconds.
+interpolants and minibatch optimal-transport couplings. Also neural autoregressive flows,
+dequantization, typicality tests, augmented neural ODEs, Residual Flows, and flows on tori,
+spheres and systems of particles. The models are small, most of them 2D densities from
+:mod:`generativeaikit.datasets`, and train on :mod:`generativeaikit.neural` in seconds.
 
 >>> from generativeaikit import flows
 >>> f = flows.AffineCoupling(2, rng=0)

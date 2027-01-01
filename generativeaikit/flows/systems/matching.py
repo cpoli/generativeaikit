@@ -79,6 +79,13 @@ def matching_targets(
     noise : array_like or None
         ``(n, d)`` standard normal draws for ``"otcfm"`` and ``"trig"``; zeros if None.
 
+    Returns
+    -------
+    xt : numpy.ndarray
+        ``(n, d)`` points on the paths at times ``t``.
+    u : numpy.ndarray
+        ``(n, d)`` velocities, the regression targets.
+
     Raises
     ------
     ValueError
@@ -108,6 +115,16 @@ def matching_targets(
 def ot_pairing(x0: npt.ArrayLike, x1: npt.ArrayLike) -> Array:
     """Reorder ``x1`` so ``sum ||x0_i - x1_i||^2`` is minimal: the minibatch OT coupling.
 
+    Parameters
+    ----------
+    x0, x1 : array_like
+        ``(n, d)`` noise and data, with the same number of rows.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, d)`` rows of ``x1``, reordered so that row ``i`` is the partner of ``x0[i]``.
+
     Examples
     --------
     >>> ot_pairing([[0.0], [10.0]], [[9.0], [1.0]]).tolist()
@@ -130,6 +147,23 @@ def sample_times(
     Esser et al. (2024) found logit-normal times, which concentrate training on the
     middle of the path where the velocity is hardest to predict, best among the
     samplers they compared for rectified flows.
+
+    Parameters
+    ----------
+    n : int
+        Number of times.
+    distribution : {"uniform", "logit_normal"}
+        The sampling distribution.
+    loc, scale : float
+        Mean and standard deviation of the normal under the sigmoid; ignored for
+        ``"uniform"``. A positive ``loc`` favours times near the data (``t = 1``).
+    seed : int or Generator
+        Random seed or generator.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` times between 0 (noise) and 1 (data).
 
     Raises
     ------
@@ -242,6 +276,22 @@ def fit_matching(
 def integrate(field: TanhMLP, x0: npt.ArrayLike, steps: int = 16, solver: str = "euler") -> Array:
     """Solve ``dx/dt = v(x, t)`` from ``t = 0`` to ``t = 1``, without recording gradients.
 
+    Parameters
+    ----------
+    field : TanhMLP
+        A field with ``time=True``.
+    x0 : array_like
+        ``(n, d)`` starting points, normally standard normal noise.
+    steps : int
+        Number of equal steps.
+    solver : {"euler", "rk4"}
+        One field evaluation per step, or four.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, d)`` endpoints at ``t = 1``.
+
     Raises
     ------
     ValueError
@@ -272,6 +322,24 @@ def reflow_pairs(field: TanhMLP, n: int, steps: int = 32, seed: int = 0) -> tupl
     Training a new field on these deterministic pairs straightens the flow, because
     the pairs' straight lines no longer cross (Liu et al. 2022, theorem 3.6).
 
+    Parameters
+    ----------
+    field : TanhMLP
+        A trained field with ``time=True``.
+    n : int
+        Number of pairs.
+    steps : int
+        RK4 steps of the solver.
+    seed : int
+        Noise seed.
+
+    Returns
+    -------
+    x0 : numpy.ndarray
+        ``(n, d)`` noise.
+    x1 : numpy.ndarray
+        ``(n, d)`` endpoints; pass ``(x0, x1)`` as ``pairs`` to :func:`fit_matching`.
+
     Examples
     --------
     >>> v = TanhMLP([2, 4, 2], time=True, rng=0)
@@ -296,6 +364,25 @@ def steps_report(
     is measured along ``fine`` Euler steps, for which ``x_1 - x_0`` is exactly the
     mean velocity. The error at ``k`` steps is the mean distance between the
     ``k``-step Euler endpoint and a ``fine``-step RK4 endpoint from the same noise.
+
+    Parameters
+    ----------
+    field : TanhMLP
+        A trained field with ``time=True``.
+    n : int
+        Number of trajectories to average over.
+    steps : sequence of int
+        Euler step counts to test.
+    fine : int
+        Steps of the reference trajectories.
+    seed : int
+        Noise seed.
+
+    Returns
+    -------
+    StepsReport
+        The straightness, in squared data units, and the endpoint error at each step
+        count, in data units.
 
     Examples
     --------

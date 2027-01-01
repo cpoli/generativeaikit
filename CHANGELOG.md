@@ -136,6 +136,16 @@
   `pruned_perceptron_error`, `fit_broken_power_law`, `quanta_loss`, `learn_quanta`,
   `quantize_model`, `quantization_degradation` and `fit_precision`, with a `precision`
   checkpoint.
+- `flows`: seven more breakthroughs in the history, each with an example and an exercise:
+  neural autoregressive flows, likelihood against typicality, dequantization and Flow++,
+  augmented neural ODEs, Residual Flows (`ResidualFlow` gains `roulette`), flows on tori and
+  spheres, and equivariant flows. New functions and classes: `NAF`, `sigmoidal_flow`,
+  `sigmoidal_flow_inverse`, `VariationalDequantizer`, `dequantized_log_prob`,
+  `discrete_log_prob`, `fit_dequantized`, `gaussian_likelihood_gap`, `typicality_scores`,
+  `AugmentedODE`, `fit_ode_map`, `russian_roulette_log_det`, `mobius`, `TorusFlow`,
+  `fit_torus`, `uniform_sphere`, `sphere_geodesic`, `SphereField`, `fit_sphere_matching`,
+  `integrate_sphere`, `sphere_log_prob`, `particle_energy`, `sample_particles`,
+  `mean_free_basis`, `RadialField`, `EquivariantFlow` and `centred_log_prob`.
 
 ### Changed
 
@@ -170,6 +180,8 @@
   what each function returns.
 - `scaling`: the API reference describes every parameter, with its shape, and what each
   function returns.
+- `flows`: the API reference describes every parameter, with its shape, and what each
+  function returns, with log-determinants in nats.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for
   fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time
   and peak memory falls by about 40%; results are bit-identical. Up to 256 MiB of freed

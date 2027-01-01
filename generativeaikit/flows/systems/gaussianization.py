@@ -86,11 +86,43 @@ class MarginalGaussianization(Flow):
         return np.asarray((np.log(pdf) + 0.5 * z * z + _LOG_SQRT_2PI).sum(axis=1))
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Rotate the data, then map each coordinate to a standard normal.
+
+        The result is a constant: no gradient reaches ``x``.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` values of ``sum_j [log f_j(y_j) - log phi(z_j)]``, in nats.
+        """
         y = x.data @ self.rotation
         z = normal_ppf(self._cdf_pdf(y)[0])
         return nn.Tensor(z), nn.Tensor(self._log_det(y, z))
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Undo each marginal map by bisection, then rotate back.
+
+        The result is a constant: no gradient reaches ``z``.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` values of minus the forward log-determinant at ``x``, in nats.
+        """
         target = np.clip(normal_cdf(z.data), _CLIP, 1 - _CLIP)
         span = 10 * self.bandwidth
         lo = np.broadcast_to(self.centers.min(axis=0) - span, target.shape).copy()
@@ -106,6 +138,17 @@ class MarginalGaussianization(Flow):
 
 def gaussianity(z: npt.ArrayLike) -> float:
     """Mean ``|skewness| + |excess kurtosis|`` over the coordinates; 0 for a Gaussian.
+
+    Parameters
+    ----------
+    z : array_like
+        ``(n, d)`` sample.
+
+    Returns
+    -------
+    float
+        The score, dimensionless. Sampling noise keeps it slightly above 0 even for
+        Gaussian data.
 
     Examples
     --------

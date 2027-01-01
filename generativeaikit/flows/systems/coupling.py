@@ -89,10 +89,38 @@ class AdditiveCoupling(_Coupling):
         super().__init__(dim, hidden, parity, rng)
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Shift one half of the coordinates by a function of the other half.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` zeros: a shift preserves volume.
+        """
         xa, xb, m = self._parts(x)
         return self._join(xa, xb + m), nn.Tensor(np.zeros(x.shape[0]))
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Undo the shift, with one evaluation of the conditioner.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` zeros: a shift preserves volume.
+        """
         za, zb, m = self._parts(z)
         return self._join(za, zb - m), nn.Tensor(np.zeros(z.shape[0]))
 
@@ -148,11 +176,39 @@ class AffineCoupling(_Coupling):
         return s, nn.getitem(out, (slice(None), slice(k, 2 * k)))
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Scale and shift one half of the coordinates by functions of the other half.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` sums of the log-scales ``s``, in nats.
+        """
         xa, xb, out = self._parts(x)
         s, t = self._st(out)
         return self._join(xa, xb * nn.exp(s) + t), s.sum(axis=1)
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Undo the shift and the scaling, with one evaluation of the conditioner.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` values of ``-sum s``, in nats.
+        """
         za, zb, out = self._parts(z)
         s, t = self._st(out)
         return self._join(za, (zb - t) * nn.exp(-s)), -s.sum(axis=1)
@@ -178,10 +234,38 @@ class Scaling(Flow):
         self.log_scale = nn.Tensor(np.zeros(dim), requires_grad=True)
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Multiply each coordinate by its own ``exp(s)``.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` copies of ``sum s``, in nats: the same for every row.
+        """
         ld = self.log_scale.sum() + nn.Tensor(np.zeros(x.shape[0]))
         return x * nn.exp(self.log_scale), ld
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Divide each coordinate by its own ``exp(s)``.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` copies of ``-sum s``, in nats: the same for every row.
+        """
         ld = self.log_scale.sum() * -1.0 + nn.Tensor(np.zeros(z.shape[0]))
         return z * nn.exp(-self.log_scale), ld
 
@@ -215,9 +299,37 @@ class Permute(Flow):
         self.inv = np.argsort(perm)
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Reorder the coordinates of each row.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` zeros: a permutation preserves volume.
+        """
         return nn.getitem(x, (slice(None), self.perm)), nn.Tensor(np.zeros(x.shape[0]))
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Put the coordinates of each row back in their original order.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` zeros: a permutation preserves volume.
+        """
         return nn.getitem(z, (slice(None), self.inv)), nn.Tensor(np.zeros(z.shape[0]))
 
 
@@ -242,6 +354,12 @@ def coupling_stack(
         Conditioner hidden widths.
     seed : int
         Initialization seed.
+
+    Returns
+    -------
+    list of Flow
+        The layers in forward order, ready for
+        :class:`~generativeaikit.flows.core.base.FlowSequence`.
 
     Raises
     ------

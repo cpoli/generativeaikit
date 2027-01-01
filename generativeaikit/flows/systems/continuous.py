@@ -41,6 +41,23 @@ def rk4(field: Field, state: State, t0: float, t1: float, steps: int) -> State:
     ``state`` is a tuple of tensors integrated jointly; ``t1 < t0`` integrates
     backwards. Every operation is recorded, so the result is differentiable.
 
+    Parameters
+    ----------
+    field : callable
+        ``field(state, t)`` returns the time derivative of each tensor in ``state``, as a
+        tuple of the same length.
+    state : tuple of Tensor
+        The initial values.
+    t0, t1 : float
+        Start and end times.
+    steps : int
+        Number of equal steps, with four evaluations of ``field`` each.
+
+    Returns
+    -------
+    tuple of Tensor
+        The state at ``t1``, with the shapes of the initial one.
+
     Examples
     --------
     >>> (y,) = rk4(lambda s, t: (s[0],), (nn.Tensor(np.ones(1)),), 0.0, 1.0, 20)
@@ -65,6 +82,18 @@ def rk4(field: Field, state: State, t0: float, t1: float, steps: int) -> State:
 def rademacher(shape: tuple[int, ...], seed: int | np.random.Generator) -> npt.NDArray[np.float64]:
     """Independent ``+1`` / ``-1`` signs with probability one half.
 
+    Parameters
+    ----------
+    shape : tuple of int
+        Shape of the output.
+    seed : int or Generator
+        Random seed or generator.
+
+    Returns
+    -------
+    numpy.ndarray
+        Signs of the given shape, as floats.
+
     Examples
     --------
     >>> sorted(set(rademacher((100,), 0).tolist()))
@@ -81,6 +110,22 @@ def hutchinson_trace(
     """Hutchinson's estimate ``eps^T J eps`` of ``tr J`` with ``J = df/dx`` at each row.
 
     Unbiased whenever ``E[eps eps^T] = I`` (Rademacher or standard normal ``eps``).
+
+    Parameters
+    ----------
+    field : TanhMLP
+        A map from ``d`` to ``d`` dimensions.
+    x : array_like or Tensor
+        ``(n, d)`` points at which to take the Jacobian.
+    t : float or None
+        Time, for a time-dependent field; ``None`` means ``t = 0``.
+    eps : array_like
+        ``(n, d)`` probe vectors, or any shape that broadcasts to it.
+
+    Returns
+    -------
+    Tensor
+        ``(n,)`` estimates, one per row, each from a single probe.
 
     Examples
     --------
@@ -167,7 +212,37 @@ class CNF(Flow):
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
         # integrating 1 -> 0 accumulates -int_0^1 tr dt = log |det dz/dx|
+        """Integrate from data at ``t = 1`` back to the base at ``t = 0``.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` values of ``-int_0^1 tr(df/dx) dt``, in nats; a random, unbiased
+            estimate of the exact-trace value when ``trace="hutchinson"``.
+        """
         return self._solve(x, 1.0, 0.0)
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Integrate from the base at ``t = 0`` to data at ``t = 1``.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` values of ``int_0^1 tr(df/dx) dt``, in nats; a random, unbiased estimate
+            of the exact-trace value when ``trace="hutchinson"``.
+        """
         return self._solve(z, 0.0, 1.0)

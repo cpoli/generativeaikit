@@ -3,9 +3,9 @@ Normalizing flows: exercises
 
 .. include:: /_generated/nav/flows.rst
 
-One exercise per gallery example of :mod:`generativeaikit.flows`, in the order of the
-:doc:`history </history/flows_breakthroughs>`. Each starts from the example's own setup on
-standardized moons, keeps training budgets to a few hundred steps so the solutions run in
+One exercise per gallery example of :mod:`generativeaikit.flows`. Problems 1 to 18 and 19 to
+25 each follow the order of the :doc:`history </history/flows_breakthroughs>`. Each starts from
+the example's own setup, usually standardized moons, keeps training budgets to a few hundred steps so the solutions run in
 seconds, and checks its answer numerically. ``x`` holds 1000 standardized moons points and
 ``xm`` 2000.
 
@@ -502,3 +502,178 @@ From :doc:`/api/gallery/flows/matching/plot_18_logit_normal`. Train with ``time_
    to the data mean minus the noise, easy to learn; near the data it must resolve the moons.
    Starving the data end (``loc=-1``) costs more sample quality here, which is the same
    argument Esser et al. made for not wasting effort on the easy end.
+
+19. Neural autoregressive flows: one unit
+-----------------------------------------
+
+From :doc:`/api/gallery/flows/autoregressive/plot_19_naf`. Show that a one-variable NAF with a single unit is an affine map, whatever its parameters, and that two units already bend it.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> grid = np.linspace(-3, 3, 7)[:, None]
+      >>> for units in (1, 2):
+      ...     f = fl.NAF(1, hidden=[8], units=units, rng=0)
+      ...     _ = fl.fit_flow(f, x[:, :1], steps=100, lr=0.02)
+      ...     bend = np.abs(np.diff(f(grid).data[:, 0], n=2)).max()
+      ...     print(units, bool(bend < 1e-9))
+      ...
+      1 True
+      2 False
+
+   With one unit the weight is 1, and the logit undoes the sigmoid:
+   :math:`\operatorname{logit} \sigma(a x + b) = a x + b`. The second differences on an even
+   grid vanish, and the model is a Gaussian. All the flexibility comes from mixing at least
+   two sigmoids before the logit.
+
+20. Likelihood and typicality: moving the narrow data
+-----------------------------------------------------
+
+From :doc:`/api/gallery/flows/foundations/plot_20_ood_likelihood`. A standard normal in 64 dimensions prefers data of half its standard deviation by 24 nats. How far must the narrow data be moved from the mean before the model stops preferring them?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> cov = 0.25 * np.eye(64)
+      >>> far = np.sqrt(np.trace(np.eye(64) - cov))
+      >>> print(round(float(far), 2))
+      6.93
+      >>> direction = np.full(64, 1 / 8)
+      >>> gaps = [fl.gaussian_likelihood_gap(np.eye(64), cov, s * far * direction) for s in (0, 1, 1.5)]
+      >>> np.allclose(gaps, [24, 0, -30], rtol=1e-6, atol=1e-9)
+      True
+
+   A shift :math:`m` lowers the mean log-likelihood by :math:`|m|^2 / 2`, and the smaller
+   spread raises it by :math:`\operatorname{tr}(I - \Sigma_q)/2`. They cancel at
+   :math:`|m|^2 = \operatorname{tr}(I - \Sigma_q) = 48`, a distance of 6.9 in total but only
+   0.87 standard deviations in each coordinate. At that distance the narrow data have exactly
+   the mean likelihood of real samples, so a typicality test on the mean misses them too.
+
+21. Dequantization: several draws in the logarithm
+--------------------------------------------------
+
+From :doc:`/api/gallery/flows/foundations/plot_21_dequantization`. Averaging the weights of several noise draws inside the logarithm gives a tighter bound. Check that it approaches the exact value.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> k = np.clip(np.round(1.5 + x), 0, 3).astype(int)
+      >>> f = fl.FlowSequence(fl.coupling_stack(2, 4, hidden=[32, 32], seed=0))
+      >>> _ = fl.fit_dequantized(f, k, levels=4, steps=300)
+      >>> exact = fl.discrete_log_prob(f, k, levels=4).mean()
+      >>> for draws in (1, 4, 16):
+      ...     bounds = [fl.dequantized_log_prob(f, k, 4, samples=draws, seed=i).data.mean() for i in range(5)]
+      ...     print(draws, round(float(exact - np.mean(bounds)), 2))
+      ...
+      1 0.07
+      4 0.02
+      16 0.0
+
+   The average weight is an unbiased estimate of :math:`P(x)`, and the logarithm is concave,
+   so the expected bound lies below :math:`\log P(x)` by roughly half the relative variance of
+   that average. The variance falls as one over the number of draws, and so does the gap. This
+   is how Flow++ reports its test likelihoods; training uses a single draw.
+
+22. Augmented neural ODEs: order on the line
+--------------------------------------------
+
+From :doc:`/api/gallery/flows/continuous/plot_22_augmented_ode`. Check that an untrained plain ODE on the line already preserves order, and compute the smallest error it can reach on :math:`x \mapsto -x`.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> grid = np.linspace(-1, 1, 64)[:, None]
+      >>> plain = fl.AugmentedODE(1, extra=0, hidden=[32, 32], rng=0)
+      >>> bool((np.diff(plain(grid).data[:, 0]) > 0).all())
+      True
+      >>> print(round(float(np.mean(grid**2)), 3))
+      0.344
+
+   Two solutions that start at different points never meet, so the map is increasing for any
+   weights. For an increasing :math:`f` and a symmetric grid,
+   :math:`\langle f(x), -x \rangle \le 0`, hence
+   :math:`\langle (f(x) + x)^2 \rangle = \langle f^2 \rangle + 2 \langle x f \rangle +
+   \langle x^2 \rangle \ge \langle x^2 \rangle`. The limit 0.344 is approached by squeezing
+   everything to zero, and that is what the trained plain model does.
+
+23. Residual Flows: the cost of no bias
+---------------------------------------
+
+From :doc:`/api/gallery/flows/continuous/plot_23_residual_flows`. How many terms does the roulette compute on average, and what is left of the bias?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> J = np.diag([0.5, -0.3])
+      >>> exact = np.log(1.5 * 0.7)
+      >>> copies = nn.Tensor(np.tile(J, (100000, 1, 1)))
+      >>> for p in (0.5, 0.25):
+      ...     terms = np.random.default_rng(0).geometric(p, size=100000)
+      ...     draws = fl.russian_roulette_log_det(copies, p=p, kept=1, seed=0).data
+      ...     error = draws.std() / np.sqrt(len(draws))
+      ...     print(p, round(float(terms.mean()), 1), round(float(draws.std()), 2), bool(abs(draws.mean() - exact) < 4 * error))
+      ...
+      0.5 2.0 0.16 True
+      0.25 4.0 0.09 True
+
+   The number of terms is ``kept - 1`` plus a geometric variable, so :math:`1/p` on average
+   with ``kept=1``. Nothing is left of the bias: each term is reached with probability
+   :math:`P(N \ge k)` and divided by it. What remains is noise, and stopping less often buys
+   less of it for more terms.
+
+24. Flows on the sphere: a divergence
+-------------------------------------
+
+From :doc:`/api/gallery/flows/matching/plot_24_tori_spheres`. The constant field :math:`(0, 0, 1)`, projected onto the sphere, flows from the south pole to the north pole. What is its divergence?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> def field(y):
+      ...     u = y / np.linalg.norm(y, axis=1, keepdims=True)
+      ...     return np.array([0, 0, 1]) - u * u[:, 2:]
+      ...
+      >>> points = fl.uniform_sphere(100, seed=0)
+      >>> h = 1e-5
+      >>> div = sum((field(points + h * e) - field(points - h * e)) @ e for e in np.eye(3)) / (2 * h)
+      >>> np.allclose(div, -2 * points[:, 2], rtol=1e-6, atol=1e-8)
+      True
+
+   The divergence on the sphere is :math:`-2z`. Extending the field to be constant along each
+   radius makes it equal to the ordinary divergence in :math:`\mathbb{R}^3`, which finite
+   differences give. It is positive in the south, where the flow spreads out from the pole,
+   negative in the north, where it gathers, and averages to zero, as it must on a closed
+   surface: the total mass is conserved.
+
+25. Equivariant flows: the centre of mass
+-----------------------------------------
+
+From :doc:`/api/gallery/flows/continuous/plot_25_equivariant_flows`. Check that the flow never moves the centre of mass, and say why the density is not defined on all configurations.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> flow = fl.EquivariantFlow(4)
+      >>> gen = np.random.default_rng(0)
+      >>> for w in flow.parameters():
+      ...     w.data = 0.1 * gen.normal(size=w.data.shape)
+      ...
+      >>> q = gen.normal(size=(50, 4, 2)) + [3.0, 1.0]
+      >>> z = flow(q.reshape(50, 8)).data.reshape(50, 4, 2)
+      >>> np.allclose(z.mean(axis=1), q.mean(axis=1), rtol=1e-6)
+      True
+      >>> np.allclose(z, q, rtol=1e-6)
+      False
+
+   The force of :math:`j` on :math:`i` is minus the force of :math:`i` on :math:`j`, so the
+   velocities sum to zero. A density that is unchanged by every translation would be constant
+   along the centre of mass, and no such function has a finite integral over all of
+   :math:`\mathbb{R}^{ND}`. Fixing the centre of mass at the origin leaves
+   :math:`(N - 1) D` coordinates, and there the density is normalized.

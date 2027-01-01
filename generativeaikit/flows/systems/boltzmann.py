@@ -49,6 +49,19 @@ def double_well_free_energy(lim: float = 6.0, n: int = 20001) -> float:
     The ``x_2`` factor cancels, so the ratio is two 1D integrals of
     ``exp(-u(x_1))``, here by a Riemann sum on ``n`` points of ``[-lim, lim]``.
 
+    Parameters
+    ----------
+    lim : float
+        Half-width of the integration interval.
+    n : int
+        Number of grid points.
+
+    Returns
+    -------
+    float
+        The free-energy difference in units of ``kT``; positive when the left well is the
+        more probable one.
+
     Examples
     --------
     >>> round(double_well_free_energy(), 4)
@@ -69,6 +82,20 @@ def well_samples(
     ``x_1 < 0`` (``"left"``), ``x_1 > 0`` (``"right"``) or neither (``"both"``);
     ``x_2`` is ``N(0, 1 / d)``. This stands in for the molecular dynamics run that
     would produce the training data of a real Boltzmann generator.
+
+    Parameters
+    ----------
+    n : int
+        Number of samples.
+    side : {"left", "right", "both"}
+        The well to sample, or the whole density.
+    seed : int or Generator
+        Random seed or generator.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, 2)`` independent configurations.
 
     Raises
     ------

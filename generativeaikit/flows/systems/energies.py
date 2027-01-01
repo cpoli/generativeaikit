@@ -25,6 +25,16 @@ def ring_energy(x: nn.Tensor | npt.ArrayLike) -> nn.Tensor:
     ``u(x) = ((|x| - 2) / 0.4)^2 / 2 - log(exp(-((x_1 - 2) / 0.6)^2 / 2) +
     exp(-((x_1 + 2) / 0.6)^2 / 2))``.
 
+    Parameters
+    ----------
+    x : array_like or Tensor
+        ``(n, 2)`` points.
+
+    Returns
+    -------
+    Tensor
+        ``(n,)`` energies, in units of ``kT``.
+
     Examples
     --------
     >>> round(float(ring_energy([[2.0, 0.0]]).data[0]), 4)
@@ -49,6 +59,23 @@ def double_well_energy(
     Noé, Olsson, Köhler and Wu (2019), section "Double well". The energy is
     separable, so its partition functions are 1D integrals (see
     :func:`double_well_free_energy`).
+
+    Parameters
+    ----------
+    x : array_like or Tensor
+        ``(n, 2)`` configurations.
+    a, b : float
+        Quartic and quadratic coefficients along ``x_1``; without tilt the minima are at
+        ``x_1 = +-sqrt(b / a)``.
+    c : float
+        Tilt; a positive value makes the left well the deeper one.
+    d : float
+        Stiffness along ``x_2``, whose variance is ``1 / d``.
+
+    Returns
+    -------
+    Tensor
+        ``(n,)`` energies, in units of ``kT``.
 
     Examples
     --------

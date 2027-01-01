@@ -138,6 +138,27 @@ generativeaikit.flows
    * - Check a log-determinant by brute force
      - :func:`~generativeaikit.flows.brute_force_log_det`
      - :doc:`/api/gallery/flows/continuous/plot_11_iresnet`
+   * - Model a density with sharp, separate modes in one layer
+     - :class:`~generativeaikit.flows.NAF`
+     - :doc:`/api/gallery/flows/autoregressive/plot_19_naf`
+   * - Fit a density to integer data
+     - :func:`~generativeaikit.flows.fit_dequantized`, :func:`~generativeaikit.flows.discrete_log_prob`
+     - :doc:`/api/gallery/flows/foundations/plot_21_dequantization`
+   * - Test whether inputs look like the training data
+     - :func:`~generativeaikit.flows.typicality_scores`
+     - :doc:`/api/gallery/flows/foundations/plot_20_ood_likelihood`
+   * - Fit an input-output map with an ODE
+     - :class:`~generativeaikit.flows.AugmentedODE`, :func:`~generativeaikit.flows.fit_ode_map`
+     - :doc:`/api/gallery/flows/continuous/plot_22_augmented_ode`
+   * - Train an invertible ResNet without bias
+     - :class:`~generativeaikit.flows.ResidualFlow`, :func:`~generativeaikit.flows.russian_roulette_log_det`
+     - :doc:`/api/gallery/flows/continuous/plot_23_residual_flows`
+   * - Model angles or directions
+     - :class:`~generativeaikit.flows.TorusFlow`, :func:`~generativeaikit.flows.fit_sphere_matching`
+     - :doc:`/api/gallery/flows/matching/plot_24_tori_spheres`
+   * - Model identical particles
+     - :class:`~generativeaikit.flows.EquivariantFlow`, :func:`~generativeaikit.flows.centred_log_prob`
+     - :doc:`/api/gallery/flows/continuous/plot_25_equivariant_flows`
 
 Everything else: :doc:`API reference </api/flows>` · :doc:`examples </api/gallery/flows/index>` · :doc:`exercises </exercises/flows>`.
 

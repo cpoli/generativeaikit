@@ -50,16 +50,50 @@ class ActNorm(Flow):
         self.log_scale = nn.Tensor(np.zeros(dim), requires_grad=True)
 
     def initialize(self, x: nn.Tensor | npt.ArrayLike) -> None:
-        """Set ``bias = -mean(x)`` and ``log_scale = -log std(x)`` per channel."""
+        """Set ``bias = -mean(x)`` and ``log_scale = -log std(x)`` per channel, in place.
+
+        Parameters
+        ----------
+        x : array_like or Tensor
+            ``(n, d)`` batch, usually the first one seen in training.
+        """
         X = as_tensor(x).data
         self.bias.data[...] = -X.mean(axis=0)
         self.log_scale.data[...] = -np.log(X.std(axis=0) + 1e-6)
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Shift and scale each channel.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` copies of ``sum log_scale``, in nats: the same for every row.
+        """
         ld = self.log_scale.sum() + nn.Tensor(np.zeros(x.shape[0]))
         return (x + self.bias) * nn.exp(self.log_scale), ld
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Undo the scaling and the shift of each channel.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` copies of ``-sum log_scale``, in nats: the same for every row.
+        """
         ld = self.log_scale.sum() * -1.0 + nn.Tensor(np.zeros(z.shape[0]))
         return z * nn.exp(self.log_scale * -1.0) - self.bias, ld
 
@@ -67,8 +101,19 @@ class ActNorm(Flow):
 def lu_decompose(A: npt.ArrayLike) -> tuple[Array, Array, Array]:
     """``A = P L U`` by Gaussian elimination with partial pivoting.
 
-    Returns ``(P, L, U)`` with ``P`` a permutation matrix, ``L`` unit lower triangular
-    and ``U`` upper triangular.
+    Parameters
+    ----------
+    A : array_like
+        ``(d, d)`` invertible matrix.
+
+    Returns
+    -------
+    P : numpy.ndarray
+        ``(d, d)`` permutation matrix.
+    L : numpy.ndarray
+        ``(d, d)`` lower triangular matrix with ones on the diagonal.
+    U : numpy.ndarray
+        ``(d, d)`` upper triangular matrix.
 
     Examples
     --------
@@ -132,15 +177,49 @@ class InvertibleLinear(Flow):
         self.log_s = nn.Tensor(np.log(np.abs(s)), requires_grad=True)
 
     def weight(self) -> nn.Tensor:
-        """The current ``W = P L (U + diag(s))``."""
+        """Assemble the current matrix ``W = P L (U + diag(s))`` from its factors.
+
+        Returns
+        -------
+        Tensor
+            ``(d, d)`` matrix, differentiable in ``L``, ``U`` and ``log_s``.
+        """
         L = self.L * self.lower_mask + np.eye(self.dim)
         U = self.U * self.upper_mask + nn.exp(self.log_s) * self.sign * np.eye(self.dim)
         return nn.Tensor(self.P) @ (L @ U)
 
     def forward_and_log_det(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Multiply each row by ``W``.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` data points, one per row.
+
+        Returns
+        -------
+        z : Tensor
+            ``(n, d)`` base points.
+        log_det : Tensor
+            ``(n,)`` copies of ``sum log |s|``, in nats: the same for every row.
+        """
         return x @ self.weight(), self.log_s.sum() + nn.Tensor(np.zeros(x.shape[0]))
 
     def inverse_and_log_det(self, z: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
+        """Multiply each row by the inverse of ``W``.
+
+        Parameters
+        ----------
+        z : Tensor
+            ``(n, d)`` base points, one per row.
+
+        Returns
+        -------
+        x : Tensor
+            ``(n, d)`` data points.
+        log_det : Tensor
+            ``(n,)`` copies of ``-sum log |s|``, in nats: the same for every row.
+        """
         W_inv = nn.Tensor(np.linalg.inv(self.weight().data))
         return z @ W_inv, self.log_s.sum() * -1.0 + nn.Tensor(np.zeros(z.shape[0]))
 
@@ -166,6 +245,13 @@ def glow_stack(
         Coupling conditioner widths.
     seed : int
         Initialization seed.
+
+    Returns
+    -------
+    list of Flow
+        The ``3 * steps`` layers in forward order, ready for
+        :class:`~generativeaikit.flows.core.base.FlowSequence`. The ActNorm layers start as
+        the identity: call :meth:`ActNorm.initialize` for the data-dependent start.
 
     Raises
     ------

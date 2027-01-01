@@ -48,6 +48,12 @@ Autoregressive flows
 .. automodule:: generativeaikit.flows.systems.autoregressive
    :members:
 
+Neural autoregressive flows
+---------------------------
+
+.. automodule:: generativeaikit.flows.systems.naf
+   :members:
+
 Spline flows
 ------------
 
@@ -66,16 +72,34 @@ Continuous normalizing flows
 .. automodule:: generativeaikit.flows.systems.continuous
    :members:
 
+Augmented neural ODEs
+---------------------
+
+.. automodule:: generativeaikit.flows.systems.augmented
+   :members:
+
 Invertible residual networks
 ----------------------------
 
 .. automodule:: generativeaikit.flows.systems.iresnet
    :members:
 
+Equivariant flows
+-----------------
+
+.. automodule:: generativeaikit.flows.systems.equivariant
+   :members:
+
 Flow matching
 -------------
 
 .. automodule:: generativeaikit.flows.systems.matching
+   :members:
+
+Flows on tori and spheres
+-------------------------
+
+.. automodule:: generativeaikit.flows.systems.manifolds
    :members:
 
 Networks
@@ -88,6 +112,18 @@ Training
 --------
 
 .. automodule:: generativeaikit.flows.systems.training
+   :members:
+
+Dequantization
+--------------
+
+.. automodule:: generativeaikit.flows.systems.dequantization
+   :members:
+
+Likelihood and typicality
+-------------------------
+
+.. automodule:: generativeaikit.flows.systems.typicality
    :members:
 
 Energies and Boltzmann generators

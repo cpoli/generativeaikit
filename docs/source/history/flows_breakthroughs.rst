@@ -18,18 +18,23 @@ invert and to differentiate. The first answer was iterative: Chen and Gopinath (
 alternated rotations with one-dimensional Gaussianizations. Deep learning brought
 *structured Jacobians*: coupling layers (NICE, RealNVP, Glow, spline flows) whose
 Jacobians are triangular, autoregressive layers (MADE, MAF, IAF) that trade a fast
-direction for a slow one, and planar layers built for variational inference. Then
+direction for a slow one, and planar layers built for variational inference. Neural
+autoregressive flows showed that such layers can approximate any density. Then
 *continuous time*: a neural ODE has a log-determinant that is the integral of a trace,
 FFJORD estimated that trace with random probes, and invertible ResNets got the same
-freedom from a contraction. Since 2022 the field has been about *regression instead of
+freedom from a contraction, with a likelihood that Residual Flows made unbiased. By 2020 the
+limits were being mapped too: what an ODE cannot represent, what a density means for integer
+data, and why a high likelihood does not mean a familiar input. Flows also moved to tori,
+spheres and systems of particles, with the symmetry built in. Since 2022 the field has been about *regression instead of
 likelihood*: flow matching, rectified flow, stochastic interpolants and minibatch optimal
 transport train the ODE's velocity field directly, and the choice of training times
 became a design decision of text-to-image models.
 
-This chronology traces the ideas behind :mod:`generativeaikit.flows`. Everything runs in 2D, on
-standardized moons, rings and mixtures from :mod:`generativeaikit.datasets`, so every flow's
-log-determinant is compared with a brute-force Jacobian and every learned density is
-integrated on a grid to check that it sums to one. Continuous flows use fixed-step RK4
+This chronology traces the ideas behind :mod:`generativeaikit.flows`. Nearly everything runs
+in 2D, on standardized moons, rings and mixtures from :mod:`generativeaikit.datasets`, so a
+flow's log-determinant can be compared with a brute-force Jacobian and a learned density
+integrated on a grid to check that it sums to one. The exceptions are small images of 64
+pixels, a sphere, and four particles in the plane. Continuous flows use fixed-step RK4
 with direct backpropagation through the solver, not the adjoint method. The Boltzmann
 generator entry uses a 2D double-well energy; the statistical mechanics behind it
 (Boltzmann weights and free energies) belongs to
@@ -216,6 +221,33 @@ density estimation", *NeurIPS* (2017).
 
 .. minigallery:: ../../examples/flows/autoregressive/plot_07_maf.py
 
+2018 -- Neural autoregressive flows
+-----------------------------------
+
+Chin-Wei Huang, David Krueger, Alexandre Lacoste and Aaron Courville replaced the affine map
+of an autoregressive flow, which makes every conditional of one layer a Gaussian, by a small
+network that is increasing by construction,
+
+.. math::
+
+   z_i = \operatorname{logit} \sum_j w_j\, \sigma(a_j x_i + b_j), \qquad
+   a_j > 0, \quad w_j > 0, \quad \sum_j w_j = 1,
+
+with :math:`a, b, w` computed from :math:`x_{<i}`. Sums of sigmoids approximate any increasing
+function, and from this they proved that such flows can approximate any continuous density.
+
+*Implementation:* :class:`generativeaikit.flows.systems.naf.NAF`, built on
+:func:`~generativeaikit.flows.systems.naf.sigmoidal_flow` and inverted by bisection. On a
+one-dimensional target with four modes the KL divergence falls from 0.75 nats with one unit,
+where the map is affine, to 0.05 with four. On a ring of eight Gaussians one neural layer
+reaches 0.14 nats, against 1.13 for three affine layers.
+
+*References:* C.-W. Huang, D. Krueger, A. Lacoste and A. Courville, "Neural autoregressive
+flows", *ICML* (2018), PMLR 80, 2078–2087.
+`arXiv:1804.00779 <https://arxiv.org/abs/1804.00779>`__.
+
+.. minigallery:: ../../examples/flows/autoregressive/plot_19_naf.py
+
 2018 -- Glow
 ------------
 
@@ -295,6 +327,73 @@ models", *ICLR* (2019). `arXiv:1810.01367 <https://arxiv.org/abs/1810.01367>`__.
 
 .. minigallery:: ../../examples/flows/continuous/plot_10_ffjord.py
 
+2019 -- Likelihood is not typicality
+------------------------------------
+
+An exact likelihood looks like a ready-made test for unfamiliar inputs. Eric Nalisnick, Akihiro
+Matsukawa, Yee Whye Teh, Dilan Gorur and Balaji Lakshminarayanan showed that it is not: flows
+trained on CIFAR-10 photographs gave higher likelihood to the house numbers of SVHN. The other
+images are simpler, and for a Gaussian model :math:`p` and data :math:`q` with the same mean,
+
+.. math::
+
+   \mathbb{E}_q[\log p] - \mathbb{E}_p[\log p]
+   = \tfrac12 \operatorname{tr}\!\big[\Sigma_p^{-1}(\Sigma_p - \Sigma_q)\big],
+
+which is positive whenever :math:`q` is narrower. Such points lie near the mode, where the
+density is highest but almost no sample falls. The same group then proposed to test
+*typicality*: whether the mean log-likelihood of a batch is close to that of the training data.
+
+*Implementation:* :func:`generativeaikit.flows.systems.typicality.gaussian_likelihood_gap` and
+:func:`~generativeaikit.flows.systems.typicality.typicality_scores`. The datasets are small
+simulated images: a coupling flow trained on noisy digits gives shapes of lower contrast and
+noise 12 nats more than held-out digits. Flagging low likelihoods then finds the shapes with an
+AUROC of 0.20, worse than guessing; the typicality test reaches 0.76 on single images and 0.99
+on batches of ten. With equal noise in both sets the reversal goes away.
+
+*References:* E. Nalisnick, A. Matsukawa, Y. W. Teh, D. Gorur and B. Lakshminarayanan, "Do deep
+generative models know what they don't know?", *ICLR* (2019).
+`arXiv:1810.09136 <https://arxiv.org/abs/1810.09136>`__. E. Nalisnick, A. Matsukawa, Y. W. Teh
+and B. Lakshminarayanan, "Detecting out-of-distribution inputs to deep generative models using
+typicality" (2019). `arXiv:1906.02994 <https://arxiv.org/abs/1906.02994>`__.
+
+.. minigallery:: ../../examples/flows/foundations/plot_20_ood_likelihood.py
+
+2019 -- Dequantization and Flow++
+---------------------------------
+
+Pixels are integers, and a density fitted to integers can put an ever narrower spike on each
+value, so its likelihood has no upper limit. Uniform noise on the data was the usual remedy
+(Uria, Murray and Larochelle, 2013), and Theis, van den Oord and Bethge (2015) showed that it
+bounds the likelihood of a discrete model :math:`P(x) = \int_{[0,1)^d} p(x + u)\, du`. Jonathan
+Ho, Xi Chen, Aravind Srinivas, Yan Duan and Pieter Abbeel learned the noise in Flow++,
+
+.. math::
+
+   \log P(x) \ge \mathbb{E}_{u \sim q(u \mid x)}
+   \big[\log p(x + u) - \log q(u \mid x)\big],
+
+so the flow no longer has to fill every unit cell evenly.
+
+*Implementation:* :class:`generativeaikit.flows.systems.dequantization.VariationalDequantizer`
+with :func:`~generativeaikit.flows.systems.dequantization.fit_dequantized`; the noise is a
+logistic-normal network rather than the paper's flow. In two dimensions
+:func:`~generativeaikit.flows.systems.dequantization.discrete_log_prob` computes the exact
+:math:`\log P(x)`. For a fixed flow, learned noise shrinks the gap between the bound and the
+exact value from 0.086 to 0.070 nats; trained together, flow and noise improve the exact
+negative log-likelihood from 2.53 to 2.43.
+
+*References:* J. Ho, X. Chen, A. Srinivas, Y. Duan and P. Abbeel, "Flow++: Improving flow-based
+generative models with variational dequantization and architecture design", *ICML* (2019), PMLR
+97, 2722–2730. `arXiv:1902.00275 <https://arxiv.org/abs/1902.00275>`__. B. Uria, I. Murray and
+H. Larochelle, "RNADE: The real-valued neural autoregressive density-estimator", *Advances in
+Neural Information Processing Systems* 26, 2175–2183 (2013).
+`arXiv:1306.0186 <https://arxiv.org/abs/1306.0186>`__. L. Theis, A. van den Oord and M. Bethge,
+"A note on the evaluation of generative models" (2015).
+`arXiv:1511.01844 <https://arxiv.org/abs/1511.01844>`__.
+
+.. minigallery:: ../../examples/flows/foundations/plot_21_dequantization.py
+
 2019 -- Invertible residual networks
 ------------------------------------
 
@@ -322,6 +421,61 @@ J.-H. Jacobsen, "Invertible residual networks", *ICML* (2019), PMLR 97, 573–58
 `arXiv:1811.00995 <https://arxiv.org/abs/1811.00995>`__.
 
 .. minigallery:: ../../examples/flows/continuous/plot_11_iresnet.py
+
+2019 -- Augmented neural ODEs
+-----------------------------
+
+Solutions of an ODE cannot cross, so a neural ODE on the line keeps the order of its inputs and
+cannot represent :math:`x \mapsto -x`; in the plane it cannot separate a disc from the ring
+around it with a line. Emilien Dupont, Arnaud Doucet and Yee Whye Teh proved such limits and
+removed them by appending coordinates that start at zero,
+
+.. math::
+
+   \frac{d}{dt} \begin{pmatrix} h \\ a \end{pmatrix} = f(h, a, t), \qquad
+   h(0) = x, \quad a(0) = 0,
+
+which gives the paths room to pass each other.
+
+*Implementation:* :class:`generativeaikit.flows.systems.augmented.AugmentedODE`, trained by
+:func:`~generativeaikit.flows.systems.augmented.fit_ode_map`; ``extra=0`` is the plain model. On
+:math:`x \mapsto -x` the plain ODE stops at the order-preserving limit, a mean squared error of
+0.34, and one extra coordinate reaches :math:`4 \times 10^{-6}`. On the disc and ring the
+accuracy rises from 0.885 to 1. These are regression and classification maps, as in the paper,
+not densities.
+
+*References:* E. Dupont, A. Doucet and Y. W. Teh, "Augmented neural ODEs", *Advances in Neural
+Information Processing Systems* 32 (2019).
+`arXiv:1904.01681 <https://arxiv.org/abs/1904.01681>`__.
+
+.. minigallery:: ../../examples/flows/continuous/plot_22_augmented_ode.py
+
+2019 -- Residual Flows
+----------------------
+
+An invertible residual network that cuts its log-determinant series short reports a wrong
+likelihood, and training seeks out the networks for which it is most wrong. Ricky Chen, Jens
+Behrmann, David Duvenaud and Jörn-Henrik Jacobsen stopped the series at a random term
+:math:`N` instead and divided each term by its probability of being reached,
+
+.. math::
+
+   \log\det(I + J_g) = \mathbb{E}_N \sum_{k=1}^{N} \frac{(-1)^{k+1}}{k}
+   \frac{\operatorname{tr}(J_g^k)}{P(N \ge k)},
+
+a "Russian roulette" estimator with no bias and a finite expected cost.
+
+*Implementation:* :func:`generativeaikit.flows.systems.iresnet.russian_roulette_log_det`, used in
+training by ``ResidualFlow(roulette=p)``. On the moons, flows trained with one and two terms
+claim a negative log-likelihood of 0.87 and 1.53 nats when the true values are 1.85 and 1.78.
+The roulette claims 1.74, and that is its true value. Traces are exact in 2D; the paper also
+estimates them with random vectors, and saves memory with a second series for the gradient.
+
+*References:* R. T. Q. Chen, J. Behrmann, D. Duvenaud and J.-H. Jacobsen, "Residual flows for
+invertible generative modeling", *Advances in Neural Information Processing Systems* 32 (2019).
+`arXiv:1906.02735 <https://arxiv.org/abs/1906.02735>`__.
+
+.. minigallery:: ../../examples/flows/continuous/plot_23_residual_flows.py
 
 2019 -- Neural spline flows
 ---------------------------
@@ -376,6 +530,69 @@ equilibrium states of many-body systems with deep learning", *Science* 365(6457)
 eaaw1147 (2019). `DOI <https://doi.org/10.1126/science.aaw1147>`__.
 
 .. minigallery:: ../../examples/flows/variational/plot_13_boltzmann_generators.py
+
+2020 -- Flows on tori and spheres
+---------------------------------
+
+Angles and directions have no edge, but a flow on :math:`\mathbb{R}^d` gives them one. Danilo
+Jimenez Rezende, George Papamakarios, Sébastien Racanière, Michael Albergo, Gurtej Kanwar,
+Phiala Shanahan and Kyle Cranmer built flows from maps of the circle onto itself, among them
+the Möbius map
+
+.. math::
+
+   h_w(z) = \frac{1 - |w|^2}{|z - w|^2}\,(z - w) - w, \qquad |z| = 1, \quad |w| < 1,
+
+and coupled circles into tori and spheres. In the same year Emile Mathieu and Maximilian Nickel
+ran continuous flows on manifolds, and in 2023 Ricky Chen and Yaron Lipman trained those
+without solving the ODE, by regressing on the velocities of geodesics.
+
+*Implementation:* :class:`generativeaikit.flows.systems.manifolds.TorusFlow` and, for Riemannian
+flow matching, :class:`~generativeaikit.flows.systems.manifolds.SphereField` with
+:func:`~generativeaikit.flows.systems.manifolds.fit_sphere_matching`. On two angles with a cluster
+across the seam, the torus flow keeps a total mass of 1.000 and a flat RealNVP puts only 0.946 on
+the torus, with a worse negative log-likelihood (1.98 against 1.78 nats). On the sphere the
+learned density also integrates to one. The recursive sphere flows of the first paper are left
+out.
+
+*References:* D. J. Rezende, G. Papamakarios, S. Racanière, M. S. Albergo, G. Kanwar,
+P. E. Shanahan and K. Cranmer, "Normalizing flows on tori and spheres", *ICML* (2020), PMLR 119,
+8083–8092. `arXiv:2002.02428 <https://arxiv.org/abs/2002.02428>`__. E. Mathieu and M. Nickel,
+"Riemannian continuous normalizing flows", *Advances in Neural Information Processing Systems*
+33 (2020). `arXiv:2006.10605 <https://arxiv.org/abs/2006.10605>`__. R. T. Q. Chen and
+Y. Lipman, "Flow matching on general geometries", *ICLR* (2024).
+`arXiv:2302.03660 <https://arxiv.org/abs/2302.03660>`__.
+
+.. minigallery:: ../../examples/flows/matching/plot_24_tori_spheres.py
+
+2020 -- Equivariant flows
+-------------------------
+
+The energy of identical particles does not change when they are rotated, moved or relabelled.
+Jonas Köhler, Leon Klein and Frank Noé showed that an invariant base and a map that commutes
+with the symmetry give an invariant density, and met both conditions with a continuous flow of
+pairwise radial forces,
+
+.. math::
+
+   v_i = \sum_{j \ne i} \varphi(|x_i - x_j|, t)\,(x_i - x_j),
+
+whose divergence is known in closed form. Removing the centre of mass takes care of
+translations.
+
+*Implementation:* :class:`generativeaikit.flows.systems.equivariant.EquivariantFlow`, with the
+paper's four particles in a pairwise double well
+(:func:`~generativeaikit.flows.systems.equivariant.particle_energy`). From 100 configurations the
+equivariant flow reaches a negative log-likelihood of 8.43 nats in training and 8.45 held out.
+A plain continuous flow with fifteen times the parameters reaches 5.02 and 19.63: it has
+memorized the sample. Rotating and relabelling changes the equivariant log-density only by
+rounding error.
+
+*References:* J. Köhler, L. Klein and F. Noé, "Equivariant flows: Exact likelihood generative
+learning for symmetric densities", *ICML* (2020), PMLR 119, 5361–5370.
+`arXiv:2006.02425 <https://arxiv.org/abs/2006.02425>`__.
+
+.. minigallery:: ../../examples/flows/continuous/plot_25_equivariant_flows.py
 
 2022 -- Flow matching
 ---------------------

@@ -78,7 +78,13 @@ class TanhMLP(nn.Module):
         self.in_dim = sizes[0]
 
     def weights(self) -> list[nn.Tensor]:
-        """The weight matrices of the forward pass, rescaled when ``lipschitz`` is set."""
+        """The weight matrices of the forward pass, rescaled when ``lipschitz`` is set.
+
+        Returns
+        -------
+        list of Tensor
+            One ``(in, out)`` matrix per layer, from the input to the output.
+        """
         out = []
         for layer in self.layers:
             W = layer.weight
@@ -103,11 +109,40 @@ class TanhMLP(nn.Module):
         return derivs, out
 
     def forward(self, x: nn.Tensor, t: Time = None) -> nn.Tensor:
-        """Evaluate ``f(x, t)`` on ``(n, d)`` rows."""
+        """Evaluate the network ``f(x, t)`` at each row.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` inputs.
+        t : float or array_like or None
+            One time for all rows or ``(n,)`` times; ``None`` means ``t = 0``. Ignored unless the
+            network has a time input.
+
+        Returns
+        -------
+        Tensor
+            ``(n, out)`` outputs.
+        """
         return self._hidden(x, t)[1]
 
     def jacobian(self, x: nn.Tensor, t: Time = None) -> nn.Tensor:
-        """The ``(n, out, d)`` Jacobian ``J[k, i, j] = d f_i / d x_j`` at each row."""
+        """The Jacobian of the outputs with respect to ``x`` (not ``t``) at each row.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` inputs.
+        t : float or array_like or None
+            One time for all rows or ``(n,)`` times; ``None`` means ``t = 0``. Ignored unless the
+            network has a time input.
+
+        Returns
+        -------
+        Tensor
+            ``(n, out, d)`` Jacobians with entries ``J[k, i, j] = d f_i / d x_j``,
+            differentiable in the weights.
+        """
         derivs, _ = self._hidden(x, t)
         Ws = self.weights()
         R = nn.getitem(Ws[0], slice(0, self.in_dim))  # (d, H1): row form, R[j, i]
@@ -118,7 +153,23 @@ class TanhMLP(nn.Module):
         return nn.transpose(R, (0, 2, 1))
 
     def jvp(self, x: nn.Tensor, v: nn.Tensor, t: Time = None) -> nn.Tensor:
-        """The Jacobian-vector product ``J(x) v`` for each row, in one forward sweep."""
+        """The Jacobian-vector product ``J(x) v`` at each row, without forming ``J``.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` inputs.
+        v : Tensor
+            ``(n, d)`` directions, one per row.
+        t : float or array_like or None
+            One time for all rows or ``(n,)`` times; ``None`` means ``t = 0``. Ignored unless the
+            network has a time input.
+
+        Returns
+        -------
+        Tensor
+            ``(n, out)`` products ``J(x) v``.
+        """
         derivs, _ = self._hidden(x, t)
         Ws = self.weights()
         u = (v @ nn.getitem(Ws[0], slice(0, self.in_dim))) * derivs[0]
@@ -127,7 +178,23 @@ class TanhMLP(nn.Module):
         return u @ Ws[-1]
 
     def trace(self, x: nn.Tensor, t: Time = None) -> nn.Tensor:
-        """The exact ``tr(df/dx)`` at each row (square maps only)."""
+        """The exact divergence ``tr(df/dx)`` at each row.
+
+        Only for networks with as many outputs as inputs.
+
+        Parameters
+        ----------
+        x : Tensor
+            ``(n, d)`` inputs.
+        t : float or array_like or None
+            One time for all rows or ``(n,)`` times; ``None`` means ``t = 0``. Ignored unless the
+            network has a time input.
+
+        Returns
+        -------
+        Tensor
+            ``(n,)`` traces.
+        """
         J = self.jacobian(x, t)
         idx = np.arange(self.in_dim)
         return nn.getitem(J, (slice(None), idx, idx)).sum(axis=1)
