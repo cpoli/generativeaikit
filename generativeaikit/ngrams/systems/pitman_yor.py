@@ -184,14 +184,18 @@ def hpylm(
     ----------
     ids
         Training token ids in ``[0, vocab_size)``.
-    vocab_size, order
-        The vocabulary size and the n of the model.
+    vocab_size
+        The vocabulary size.
+    order
+        The n of the model.
     sweeps
         Gibbs sweeps after the initial seating.
     seed
         Seeds the sampler.
-    discount, strength
-        Initial :math:`d \in [0, 1)` and :math:`\theta > 0` for every level.
+    discount
+        Initial :math:`d \in [0, 1)` for every level.
+    strength
+        Initial :math:`\theta > 0` for every level.
     resample
         Whether to sample the hyperparameters, including after the seating.
 

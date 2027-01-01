@@ -456,3 +456,178 @@ argmax accuracy for each effective n.
    the effect is small here: only 79 of 21,794 positions match seven or more
    tokens. On a trillion-token corpus long matches are common, and they
    produce most of the :math:`\infty`-gram's correct predictions.
+
+18. Additive smoothing: a better place for the invented counts
+--------------------------------------------------------------
+
+From :doc:`/api/gallery/ngrams/smoothing/plot_18_additive_smoothing`.
+Share the invented counts in proportion to the unigram model instead of
+equally: :math:`P(w \mid h) = (c(hw) + m P(w)) / (c(h) + m)`. How much does the
+bigram's perplexity fall, and which :math:`m` is best?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> h, w = val[1:-1], val[2:]
+      >>> unigram = ng.additive(train, V, 1, 0.01)
+      >>> p = unigram.prob(np.zeros((len(w), 0), dtype=int), w)
+      >>> bigrams = ng.count_ngrams(train, 2, V).tables[1]
+      >>> c_hw = ng.lookup(bigrams, h * V + w)
+      >>> c_h = np.bincount(train[:-1], minlength=V)[h]
+      >>> for m in (10, 30, 100, 300, 1000):
+      ...     q = (c_hw + m * p) / (c_h + m)
+      ...     print(m, round(float(np.exp(-np.log(q).mean())), 1))
+      10 249.7
+      30 216.5
+      100 195.3
+      300 187.3
+      1000 189.9
+
+   The best value is near 300, and the perplexity falls by a third, from 284.5
+   for the best add-k bigram to 187.3. The counts are the same; only the
+   destination of the invented mass changed. Katz reaches 176.9, because 300
+   invented counts are too many for a rare context and too few for a common one.
+
+19. Absolute discounting: how good is the estimated D?
+------------------------------------------------------
+
+From :doc:`/api/gallery/ngrams/smoothing/plot_19_absolute_discounting`.
+Pass ``discount`` by hand and sweep it from 0.1 to 1 for the bigram. How close
+is the estimate :math:`N_1 / (N_1 + 2 N_2)`, which never looks at validation
+data, to the best value?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> for D in (0.1, 0.3, 0.5, 0.7, 0.8, 0.9, 1.0):
+      ...     model = ng.absolute_discounting(train, V, 2, D)
+      ...     print(D, round(ng.perplexity(model, val), 1))
+      0.1 263.9
+      0.3 205.5
+      0.5 184.9
+      0.7 174.9
+      0.8 172.6
+      0.9 172.6
+      1.0 180.6
+      >>> round(ng.perplexity(ng.absolute_discounting(train, V, 2), val), 1)
+      174.1
+
+   The estimate, 0.73 for bigrams, lands within 1% of the best perplexity. The
+   best :math:`D` is a little higher, between 0.8 and 0.9: the validation text
+   comes from other plays, and new text differs from the training text more
+   than one left-out token does.
+
+20. PPM: a head start
+---------------------
+
+From :doc:`/api/gallery/ngrams/smoothing/plot_20_ppm_witten_bell`.
+Let the order-5 model read the last 100,000 characters of the training plays
+before it codes the validation text. How many bits per character does this head
+start save?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> play, past = generativeaikit.datasets.shakespeare("val"), corpus[-100_000:]
+      >>> _, ids = np.unique(list(past + play), return_inverse=True)
+      >>> K = int(ids.max()) + 1
+      >>> cold = ng.ppm_code_lengths(ids[len(past):], K, 5).mean()
+      >>> warm = ng.ppm_code_lengths(ids, K, 5)[len(past):].mean()
+      >>> print(f"{cold:.2f} {warm:.2f}")
+      2.63 2.47
+
+   About 0.16 bits per character, 6%. The model already knows common words and
+   spellings when the text begins, so it escapes less. Taken further, this is
+   pretraining: a language model that has read a large corpus is a strong
+   compressor of new text.
+
+21. Noisy channel: the weight of the language model
+---------------------------------------------------
+
+From :doc:`/api/gallery/ngrams/speech/plot_21_noisy_channel`.
+Speech recognizers raise the language model to a power :math:`\alpha`, because
+the channel model is never quite right. Here it is exactly right. Sweep
+``lm_weight``: is 1 the best value?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> sent = val_words[2000:3000]
+      >>> received = ng.garble(sent, 0.3, seed=1)
+      >>> cands = [ng.spelling_candidates(r, vocab.tokens, 0.3) for r in received]
+      >>> bigram = ng.kneser_ney(train, V, 2)
+      >>> for alpha in (0.0, 0.5, 1.0, 1.5, 2.0, 3.0):
+      ...     path = ng.noisy_channel_decode(cands, bigram, lm_weight=alpha)
+      ...     right = [vocab.tokens[i] == w for i, w in zip(path, sent)]
+      ...     print(alpha, round(float(np.mean(right)), 3))
+      0.0 0.688
+      0.5 0.718
+      1.0 0.736
+      1.5 0.698
+      2.0 0.652
+      3.0 0.548
+
+   Yes, of these values 1 is the best, as Bayes' rule says it should be when both
+   models are good. Too large a weight replaces what was received by common
+   phrases, and does worse than no language model at all. In speech,
+   neighbouring frames are treated as independent although they are not, so the
+   acoustic scores are overconfident and the best :math:`\alpha` is well above 1.
+
+22. Maximum entropy: when to stop
+---------------------------------
+
+From :doc:`/api/gallery/ngrams/speech/plot_22_maximum_entropy`.
+Nothing in the example keeps the weights small. Train on the first 2,000 letters
+only and score the validation text after 5, 20, 100 and 500 rounds. When should
+the scaling stop?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> letters = text.encode_letters(text.letters(corpus))[:2000]
+      >>> held_out = text.encode_letters(text.letters(" ".join(val_words)))
+      >>> for rounds in (5, 20, 100, 500):
+      ...     model = ng.train_maxent(letters, 27, (1, 2), rounds)
+      ...     fit = model.losses[-1] / np.log(2)
+      ...     print(rounds, f"{fit:.2f} {ng.cross_entropy(model, held_out, start=2):.2f}")
+      5 3.14 3.86
+      20 2.80 3.90
+      100 2.63 4.15
+      500 2.58 4.55
+
+   Early, after about 5 rounds. The training loss (first number, in bits per
+   letter) keeps falling, but the validation loss (second) rises from 3.86 to
+   4.55: the model fits pairs of letters that occurred once by chance. Stopping
+   early keeps the weights small. Later work did it openly, with a Gaussian
+   prior on the weights, which is weight decay.
+
+23. Cache models: shuffle the text
+----------------------------------
+
+From :doc:`/api/gallery/ngrams/speech/plot_23_cache_model`.
+Cut the validation text into blocks of 20 words and shuffle the blocks. The
+trigram suffers only at the seams. What happens to the gain from the cache, and
+why?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> trigram = ng.kneser_ney(train, V, 3)
+      >>> blocks = val[: len(val) // 20 * 20].reshape(-1, 20)
+      >>> mixed = np.random.default_rng(0).permutation(blocks)
+      >>> for name, ids in (("in order", blocks.ravel()), ("shuffled", mixed.ravel())):
+      ...     p = [ng.cache_probabilities(trigram, ids, 200, lam, start=2) for lam in (0.0, 0.2)]
+      ...     print(name, *(round(float(np.exp(-np.log(q).mean())), 1) for q in p))
+      in order 161.1 140.2
+      shuffled 172.0 163.0
+
+   The gain falls from 13% to 5%. Shuffling keeps every word and its overall
+   frequency but mixes the scenes, so the last 200 words no longer share a topic
+   or its characters with the next one. What remains comes from repeats inside a
+   block and from words common in this text but rare in the training plays.

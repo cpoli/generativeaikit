@@ -20,15 +20,18 @@ learns today. For most of the twentieth century the predictor was an
 *n-gram* model: the history is cut to its last :math:`n - 1` tokens and the
 conditional probabilities are estimated from counts. Markov counted vowels
 in a poem in 1913. Shannon used letter and word n-grams to measure the
-information in English, and speech recognition at IBM turned them into an
-engineering discipline built on perplexity and held-out data.
+information in English, and speech recognition at IBM, which needed a prior over
+sentences, turned them into an engineering discipline built on perplexity and
+held-out data.
 
 The central problem was never counting but *smoothing*: most n-grams that a
 model will meet were never seen in training, and the maximum-likelihood
-estimate gives them probability zero. Forty years of work, from Good and
+estimate gives them probability zero. Laplace's rule of 1774 removes the
+zeros but spreads the probability blindly. Forty years of work, from Good and
 Turing's estimate of the unseen mass to interpolated and modified
 Kneser-Ney, measured by Chen and Goodman's comparison, answered it as well
-as counts can. The neural language model of 2003 replaced counts with
+as counts can. Cache models and maximum-entropy models added evidence from
+outside the last few words. The neural language model of 2003 replaced counts with
 learned embeddings. The Pitman-Yor process explained Kneser-Ney as Bayesian
 inference, and Google's web-scale "stupid backoff" showed that data can beat
 cleverness. In 2024, suffix arrays over trillions of tokens brought back the
@@ -36,9 +39,9 @@ n-gram with :math:`n` unbounded.
 
 This chronology traces those ideas through :mod:`generativeaikit.ngrams`. Each entry
 states the problem, gives the method and its key equation, and links the
-code and a gallery example that reproduce it. Every model is trained on
-:func:`generativeaikit.datasets.shakespeare`, about 200,000 words, and every
-perplexity is measured on its validation split, so the methods can be
+code and a gallery example that reproduce it. The word models are trained on
+:func:`generativeaikit.datasets.shakespeare`, about 200,000 words, and their
+perplexities are measured on its validation split, so the methods can be
 compared directly. That corpus is small by the standards of the later
 entries, and several examples show where a method's advantage needs more
 data than that.
@@ -46,6 +49,43 @@ data than that.
 .. contents:: Timeline
    :local:
    :depth: 1
+
+1774 -- Laplace's rule and additive smoothing
+---------------------------------------------
+
+An event has happened every time so far. Is it certain to happen again? The
+observed frequency says yes, which cannot be right after two or three trials.
+Pierre-Simon Laplace took every success rate as equally likely beforehand, and
+found that after :math:`s` successes in :math:`n` trials the next one has
+probability :math:`(s + 1)/(n + 2)`: as if each outcome had been seen once more
+than it was. George Lidstone, an actuary, generalized the rule in 1920 to an
+extra count :math:`k` of any size. For a vocabulary of :math:`V` words,
+
+.. math::
+
+   P(w \mid h) = \frac{c(h w) + k}{c(h) + k V}.
+
+No word has probability zero any more. But the unseen words all get the same
+share, and with thousands of them that share swallows the counts. In the
+example, no value of :math:`k` makes a bigram model better than a unigram
+model. Gale and Church explained in 1994 why adding one fails for
+language. The smoothing methods below divide the unseen mass by asking a
+shorter context.
+
+*Implementation:* :func:`generativeaikit.ngrams.systems.smoothing.additive`
+builds the model for any order and :math:`k`. The example checks the rule
+against the posterior mean, then sweeps :math:`k`.
+
+*References:* P.-S. Laplace, "Memoir on the probability of the causes of
+events" (1774), translated by S. M. Stigler, *Statistical Science* 1(3),
+364–378 (1986), `DOI <https://doi.org/10.1214/ss/1177013621>`__.
+G. J. Lidstone, "Note on the general case of the Bayes-Laplace formula for
+inductive or a posteriori probabilities", *Transactions of the Faculty of
+Actuaries* 8, 182–192 (1920). W. A. Gale and K. W. Church, "What is wrong with
+adding one?", in *Corpus-Based Research into Language*, 189–198 (1994),
+`DOI <https://doi.org/10.1163/9789004653566_015>`__.
+
+.. minigallery:: ../../examples/ngrams/smoothing/plot_18_additive_smoothing.py
 
 1913 -- Markov's chains of letters
 ----------------------------------
@@ -193,6 +233,44 @@ Quantitative Linguistics* 2(3), 217–237 (1995),
 `DOI <https://doi.org/10.1080/09296179508590051>`__.
 
 .. minigallery:: ../../examples/ngrams/smoothing/plot_05_good_turing.py
+
+1976 -- The noisy channel and speech recognition
+------------------------------------------------
+
+Early speech recognizers were built from hand-written rules of phonetics and
+grammar. Frederick Jelinek's group at IBM treated the problem as one of
+Shannon's: a speaker's words :math:`w` pass through a noisy channel and arrive
+as a signal :math:`x`. By Bayes' rule the best guess is
+
+.. math::
+
+   \hat w = \arg\max_w P(w)\, P(x \mid w),
+
+where the channel :math:`P(x \mid w)` is an acoustic model and the prior
+:math:`P(w)` is a language model. Both are estimated from data, separately, and
+the search for the best sentence combines them. This is why n-gram models were
+built at all, and the same equation later drove spelling correction and
+statistical machine translation.
+
+*Implementation:* :func:`generativeaikit.ngrams.systems.noisy_channel.noisy_channel_decode`
+finds the best sentence with the Viterbi algorithm. The channel here is a bad
+typist instead of a microphone, as in Kernighan, Church and Gale's spelling
+corrector: :func:`~generativeaikit.ngrams.systems.noisy_channel.garble` replaces
+letters at random and :func:`~generativeaikit.ngrams.systems.noisy_channel.spelling_candidates`
+scores the words that may have been meant. The example measures how much the
+language model adds to the channel alone.
+
+*References:* F. Jelinek, "Continuous speech recognition by statistical
+methods", *Proceedings of the IEEE* 64(4), 532–556 (1976),
+`DOI <https://doi.org/10.1109/PROC.1976.10159>`__. L. R. Bahl,
+F. Jelinek and R. L. Mercer, "A maximum likelihood approach to continuous speech
+recognition", *IEEE Transactions on Pattern Analysis and Machine Intelligence*
+5(2), 179–190 (1983), `DOI <https://doi.org/10.1109/TPAMI.1983.4767370>`__.
+M. D. Kernighan, K. W. Church and W. A. Gale, "A spelling correction program
+based on a noisy channel model", *COLING 1990*, vol. 2, 205–210 (1990),
+`ACL Anthology <https://aclanthology.org/C90-2036/>`__.
+
+.. minigallery:: ../../examples/ngrams/speech/plot_21_noisy_channel.py
 
 1977 -- Perplexity
 ------------------
@@ -353,6 +431,78 @@ suffix arrays and its applications", *CPM 2001*, LNCS 2089, 181–192,
 
 .. minigallery:: ../../examples/ngrams/suffix_arrays/plot_10_suffix_arrays.py
 
+1990 -- The cache language model
+--------------------------------
+
+An n-gram model forgets everything older than :math:`n - 1` words, yet texts
+repeat themselves: a name or a rare word, once used, is likely to return soon.
+Roland Kuhn and Renato De Mori added a short-term memory. Their cache keeps the
+recent words, and its frequencies are mixed with the n-gram model:
+
+.. math::
+
+   P(w_t \mid w_1 \dots w_{t-1}) = (1 - \lambda)\, P_{\text{n-gram}}(w_t \mid h_t)
+   + \lambda\, \frac{c_K(w_t)}{K},
+
+where :math:`c_K` counts the last :math:`K` words. The original kept one cache
+per part of speech; the version here uses a single one. It was an early model
+that adapted to the text in front of it, which transformers now do by attending to
+their context.
+
+*Implementation:* :func:`generativeaikit.ngrams.systems.cache.cache_probabilities`
+mixes any model of this subpackage with the frequencies from
+:func:`~generativeaikit.ngrams.systems.cache.cache_frequencies`. The example measures
+how strongly words cluster, and a cache of 200 words lowers the perplexity of a
+modified Kneser-Ney trigram by an eighth.
+
+*References:* R. Kuhn and R. De Mori, "A cache-based natural language model for
+speech recognition", *IEEE Transactions on Pattern Analysis and Machine
+Intelligence* 12(6), 570–583 (1990),
+`DOI <https://doi.org/10.1109/34.56193>`__.
+
+.. minigallery:: ../../examples/ngrams/speech/plot_23_cache_model.py
+
+1991 -- PPM and Witten-Bell smoothing
+-------------------------------------
+
+A data compressor that learns while it reads meets the zero-count problem at
+every new symbol. John Cleary and Ian Witten's *prediction by partial matching*
+(PPM, 1984) predicts each symbol from the longest context seen before. If the
+symbol is new in that context, the coder sends an *escape* and tries a shorter
+one. The open question was how probable an escape should be. Alistair Moffat's
+method C, and then Witten and Timothy Bell's study of this "zero-frequency
+problem", gave the answer that stuck: new symbols are as likely as they have
+been so far. If :math:`T(h)` distinct symbols followed :math:`h`, a new one
+appeared :math:`T(h)` times. Used to interpolate orders, the estimate is known
+as Witten-Bell smoothing:
+
+.. math::
+
+   P_{\text{WB}}(w \mid h) =
+   \frac{c(h w) + T(h)\, P_{\text{WB}}(w \mid h')}{c(h) + T(h)}.
+
+Compression and language modelling are the same problem, as Shannon's entropy
+implied: a better predictor is a shorter code.
+
+*Implementation:* :func:`generativeaikit.ngrams.systems.ppm.ppm_code_lengths`
+gives the bits that PPM spends on each symbol with escape method A or C, and
+:func:`generativeaikit.ngrams.systems.smoothing.witten_bell` is the language model.
+The example compresses 99,000 characters of Shakespeare below ``zlib`` and
+``bz2``, then shows that on sparse word counts Witten-Bell trails Katz and
+Kneser-Ney.
+
+*References:* J. G. Cleary and I. H. Witten, "Data compression using adaptive
+coding and partial string matching", *IEEE Transactions on Communications* 32(4),
+396–402 (1984), `DOI <https://doi.org/10.1109/TCOM.1984.1096090>`__.
+A. Moffat, "Implementing the PPM data compression scheme", *IEEE Transactions on
+Communications* 38(11), 1917–1921 (1990),
+`DOI <https://doi.org/10.1109/26.61469>`__. I. H. Witten and T. C. Bell,
+"The zero-frequency problem: estimating the probabilities of novel events in
+adaptive text compression", *IEEE Transactions on Information Theory* 37(4),
+1085–1094 (1991), `DOI <https://doi.org/10.1109/18.87000>`__.
+
+.. minigallery:: ../../examples/ngrams/smoothing/plot_20_ppm_witten_bell.py
+
 1992 -- Brown clustering
 ------------------------
 
@@ -386,6 +536,38 @@ R. L. Mercer, "Class-based n-gram models of natural language",
 
 .. minigallery:: ../../examples/ngrams/classes/plot_11_brown_clusters.py
 
+1994 -- Absolute discounting
+----------------------------
+
+Good-Turing and Katz correct every count separately, from noisy counts of
+counts. Hermann Ney, Ute Essen and Reinhard Kneser saw that the corrections are
+nearly all the same size: compared with fresh text, a bigram seen 2, 3 or 7
+times was seen about one time too many. So they subtracted one constant
+:math:`D` from every count and gave what it freed to the lower order:
+
+.. math::
+
+   P(w \mid h) = \frac{\max(c(h w) - D, 0)}{c(h)}
+   + \frac{D\, T(h)}{c(h)}\, P(w \mid h'),
+   \qquad D = \frac{N_1}{N_1 + 2 N_2},
+
+where :math:`T(h)` is the number of distinct words seen after :math:`h` and
+:math:`N_r` the number of n-grams seen :math:`r` times. Leaving out each token in
+turn and predicting it from the rest gives the estimate of :math:`D`, with no
+held-out data. Kneser-Ney smoothing keeps this formula and changes only the
+lower order.
+
+*Implementation:* :func:`generativeaikit.ngrams.systems.smoothing.absolute_discounting`
+estimates one :math:`D` per order or takes a given one. The example measures the
+discount directly by comparing two halves of the corpus, then places the method
+between Katz and Kneser-Ney.
+
+*References:* H. Ney, U. Essen and R. Kneser, "On structuring probabilistic
+dependences in stochastic language modelling", *Computer Speech & Language* 8(1),
+1–38 (1994), `DOI <https://doi.org/10.1006/csla.1994.1001>`__.
+
+.. minigallery:: ../../examples/ngrams/smoothing/plot_19_absolute_discounting.py
+
 1995 -- Kneser-Ney smoothing
 ----------------------------
 
@@ -395,8 +577,8 @@ should be built for that case. "Francisco" is frequent, but nearly always
 after "San". After a new context it is unlikely, though its unigram
 frequency says otherwise. Kneser-Ney's lower order counts how many
 different contexts a word follows, the *continuation* count, instead of how
-often it occurs. Combined with absolute discounting and interpolation, it
-became the best n-gram smoothing:
+often it occurs. Combined with the absolute discounting of the previous
+entry and interpolation, it became the best n-gram smoothing:
 
 .. math::
 
@@ -416,6 +598,46 @@ language modeling", *Proceedings of ICASSP 1995*, vol. 1, 181–184 (1995),
 `DOI <https://doi.org/10.1109/ICASSP.1995.479394>`__.
 
 .. minigallery:: ../../examples/ngrams/smoothing/plot_12_kneser_ney.py
+
+1996 -- Maximum-entropy language models
+---------------------------------------
+
+An n-gram model uses one kind of evidence, the last few words as a block. Adding
+a topic, a word further back or a grammatical class means a longer block and
+sparser counts. Adam Berger, Stephen Della Pietra and Vincent Della Pietra, and
+Ronald Rosenfeld for adaptive language models, took Jaynes's principle instead:
+choose the distribution with the highest entropy among those that give every
+*feature* :math:`f_i(h, w)` its observed frequency. The features may overlap
+freely, and the solution is a softmax of a linear score:
+
+.. math::
+
+   P(w \mid h) = \frac{1}{Z(h)} \exp \sum_i \lambda_i f_i(h, w).
+
+The weights also maximize the likelihood, and *generalized iterative scaling*
+(Darroch and Ratcliff, 1972) finds them without ever lowering it. The output layer
+of a neural language model has the same form, with learned features in place of
+chosen ones.
+
+*Implementation:* :func:`generativeaikit.ngrams.systems.maxent.train_maxent`
+fits a model whose features are pairs of tokens at chosen distances, and returns
+a :class:`~generativeaikit.ngrams.core.base.MaxEntModel`. The example works on
+letters: a second feature improves clearly on the bigram at little cost, while
+a trigram, which sees the two letters jointly, does better still with about
+four times as many parameters. Rosenfeld's long-distance word triggers are not
+reproduced.
+
+*References:* A. L. Berger, S. A. Della Pietra and V. J. Della Pietra, "A maximum
+entropy approach to natural language processing", *Computational Linguistics*
+22(1), 39–71 (1996), `ACL Anthology <https://aclanthology.org/J96-1002/>`__.
+R. Rosenfeld, "A maximum entropy approach to adaptive statistical language
+modelling", *Computer Speech & Language* 10(3), 187–228 (1996),
+`DOI <https://doi.org/10.1006/csla.1996.0011>`__. J. N. Darroch and
+D. Ratcliff, "Generalized iterative scaling for log-linear models", *Annals of
+Mathematical Statistics* 43(5), 1470–1480 (1972),
+`DOI <https://doi.org/10.1214/aoms/1177692379>`__.
+
+.. minigallery:: ../../examples/ngrams/speech/plot_22_maximum_entropy.py
 
 1998 -- Chen and Goodman's empirical study
 ------------------------------------------

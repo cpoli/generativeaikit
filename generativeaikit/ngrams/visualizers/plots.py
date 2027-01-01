@@ -51,11 +51,14 @@ def plot_smoothing_comparison(comparison: SmoothingComparison, ax: Axes | None =
     Parameters
     ----------
     comparison : ~generativeaikit.ngrams.core.base.SmoothingComparison
+        The perplexities, from ``compare_smoothing``.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     for name, row in zip(comparison.methods, comparison.perplexity, strict=True):
@@ -79,14 +82,18 @@ def plot_perplexities(
     Parameters
     ----------
     names : sequence of str
+        One label per bar, top to bottom.
     values : sequence of float
+        One perplexity per name.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
     highlight : str, optional
         The name of the bar to draw in red.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     colors = [_HIGHLIGHT if n == highlight else _OBSERVED for n in names]
@@ -110,12 +117,20 @@ def plot_curve(
     Parameters
     ----------
     values : numpy.ndarray
+        The heights, one per step.
     ax : matplotlib.axes.Axes, optional
-    label, xlabel, ylabel : str, optional
+        The axes to draw on; a new figure by default.
+    label : str, optional
+        The curve's name in the legend; no legend entry by default.
+    xlabel : str, optional
+        The horizontal axis label.
+    ylabel : str, optional
+        The vertical axis label.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     ax.plot(np.arange(len(values)), values, label=label)
@@ -132,11 +147,14 @@ def plot_rank_frequency(fit: ZipfFit, ax: Axes | None = None) -> Axes:
     Parameters
     ----------
     fit : ~generativeaikit.ngrams.core.base.ZipfFit
+        The curve and its line, from ``zipf_fit``.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     ax.loglog(fit.ranks, fit.frequencies, ".", color=_OBSERVED, ms=3, label="observed")
@@ -158,11 +176,14 @@ def plot_entropies(
     F : numpy.ndarray
         ``[F_0, F_1, ..., F_N]`` in bits, as from ``ngram_entropies``.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
     bounds : ~generativeaikit.ngrams.core.base.EntropyBounds, optional
+        Shannon's bounds, from ``shannon_bounds``; no band by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     ax.plot(np.arange(len(F)), F, marker="o", color=_OBSERVED, label="$F_N$")
@@ -180,11 +201,14 @@ def plot_good_turing(estimate: GoodTuringEstimate, ax: Axes | None = None) -> Ax
     Parameters
     ----------
     estimate : ~generativeaikit.ngrams.core.base.GoodTuringEstimate
+        The adjusted counts, from ``good_turing``.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     ax.plot(estimate.r, estimate.r, "--", color=_REFERENCE, label="$r^* = r$")
@@ -203,13 +227,16 @@ def plot_transitions(
     Parameters
     ----------
     chain : ~generativeaikit.ngrams.core.base.MarkovChain
+        The chain, from ``markov_chain``.
     labels : sequence of str, optional
         One name per state.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     P = chain.transition
@@ -230,11 +257,14 @@ def plot_effective_n(result: InfiniGramResult, ax: Axes | None = None) -> Axes:
     Parameters
     ----------
     result : ~generativeaikit.ngrams.core.base.InfiniGramResult
+        The matches, from ``infinigram``.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     counts = np.bincount(result.effective_n)
@@ -257,14 +287,18 @@ def plot_collocations(
     Parameters
     ----------
     collocations : ~generativeaikit.ngrams.core.base.Collocations
+        The scored pairs, from ``association_ratios``.
     tokens : sequence of str
         The word of every id.
     top : int
+        How many pairs to draw, highest ratio first.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     pairs = collocations.pairs[:top]
@@ -281,11 +315,14 @@ def plot_hyperparameters(result: PitmanYorResult, ax: Axes | None = None) -> Axe
     Parameters
     ----------
     result : ~generativeaikit.ngrams.core.base.PitmanYorResult
+        The sampler's record, from ``hpylm``.
     ax : matplotlib.axes.Axes, optional
+        The axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     for m in range(result.discounts.shape[1]):

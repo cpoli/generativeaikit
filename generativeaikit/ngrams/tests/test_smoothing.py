@@ -18,6 +18,8 @@ NORMALIZED = {
     "katz": lambda: ng.katz(IDS, V, 3),
     "katz_k1": lambda: ng.katz(IDS, V, 2, k=1),
     "kneser_ney": lambda: ng.kneser_ney(IDS, V, 3, modified=False),
+    "witten_bell": lambda: ng.witten_bell(IDS, V, 3),
+    "absolute_discounting": lambda: ng.absolute_discounting(IDS, V, 3),
     "modified_kneser_ney": lambda: ng.kneser_ney(IDS, V, 3),
 }
 
@@ -193,3 +195,23 @@ def test_compare_smoothing():
     assert np.isfinite(cmp.perplexity).all() and (cmp.perplexity > 1).all()
     with pytest.raises(ValueError, match="unknown"):
         ng.compare_smoothing(train, HELD, V, 2, methods=["nope"])
+
+
+def test_witten_bell_bigram_by_hand():
+    # After 0: counts {1: 2, 2: 1}, so n = 3 and t = 2; unigrams: n = 7, t = 3, V = 4.
+    ids = np.array([0, 1, 0, 1, 0, 2, 1])
+    p2 = (1 + 3 / 4) / (7 + 3)
+    model = ng.witten_bell(ids, 4, 2)
+    assert np.isclose(model.prob(np.array([[0]]), np.array([2]))[0], (1 + 2 * p2) / 5, rtol=1e-6)
+
+
+def test_absolute_discounting_matches_kneser_ney_at_order_one():
+    a, b = ng.absolute_discounting(IDS, V, 1), ng.kneser_ney(IDS, V, 1, modified=False)
+    none, every = np.zeros((V, 0), dtype=int), np.arange(V)
+    assert np.allclose(a.prob(none, every), b.prob(none, every), rtol=1e-6)
+
+
+@pytest.mark.parametrize("discount", [0.0, 1.5])
+def test_absolute_discounting_rejects_bad_discount(discount):
+    with pytest.raises(ValueError, match="discount"):
+        ng.absolute_discounting(IDS, V, 2, discount)

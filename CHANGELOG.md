@@ -42,6 +42,12 @@
   `CellNet`, `BidirectionalNet`, `unitary_matrix`, `Reservoir`, `echo_state_reservoir`,
   `reservoir_states`, `ridge_readout`, `memory_capacity`, `latch_stream`, `neighbour_sum`,
   `adding_problem` and `mackey_glass`.
+- `ngrams`: six more breakthroughs in the history, each with an example and an exercise:
+  Laplace's rule and additive smoothing, the noisy channel, the cache language model, PPM and
+  Witten-Bell smoothing, absolute discounting and maximum-entropy models. New functions and
+  classes: `witten_bell`, `absolute_discounting`, `ppm_code_lengths`, `garble`,
+  `spelling_candidates`, `noisy_channel_decode`, `cache_frequencies`, `cache_probabilities`,
+  `train_maxent` and `MaxEntModel`.
 - `diffusion`: seven more breakthroughs in the history, each with an example and an exercise:
   denoising from the score (Robbins and Tweedie), variational diffusion models, editing and
   inverse problems (SDEdit, RePaint, DPS), DPM-Solver, ControlNet, masked and score-entropy
@@ -160,6 +166,8 @@
   function returns.
 - `recurrent`: the API reference describes every parameter, with its shape, and what each
   function returns.
+- `ngrams`: the API reference describes every parameter, with its shape and default, and
+  what each function returns.
 - `scaling`: the API reference describes every parameter, with its shape, and what each
   function returns.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for

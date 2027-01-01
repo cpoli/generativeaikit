@@ -31,6 +31,16 @@ def build_suffix_array(tokens: IntArray) -> SuffixArray:
     prefixes follow; it stops when every rank is distinct. Each round is one
     ``np.lexsort``, :math:`O(N \log N)`, for :math:`O(N \log^2 N)` in all.
 
+    Parameters
+    ----------
+    tokens
+        The corpus as token ids, shape ``(N,)``.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.SuffixArray
+        The corpus with the start positions of its suffixes in sorted order.
+
     References
     ----------
     U. Manber and G. Myers, "Suffix arrays: a new method for on-line string
@@ -126,6 +136,18 @@ def suffix_range(
 def count_occurrences(index: SuffixArray, patterns: IntArray) -> IntArray:
     """How often each row of ``patterns`` occurs in the corpus, at any length.
 
+    Parameters
+    ----------
+    index
+        The corpus and its sorted suffixes, from :func:`build_suffix_array`.
+    patterns
+        The n-grams to count, one per row, shape ``(m, n)`` for any ``n``.
+
+    Returns
+    -------
+    numpy.ndarray
+        One count per pattern, shape ``(m,)``; 0 for a pattern never seen.
+
     Examples
     --------
     >>> sa = build_suffix_array(np.array([1, 0, 1, 0, 2]))
@@ -141,6 +163,16 @@ def lcp_array(index: SuffixArray) -> IntArray:
 
     ``lcp[0] = 0``. The largest entry is the length of the longest repeated
     substring.
+
+    Parameters
+    ----------
+    index
+        The corpus and its sorted suffixes, from :func:`build_suffix_array`.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(N,)`` prefix lengths in tokens, in suffix-array order.
 
     References
     ----------

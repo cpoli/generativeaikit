@@ -34,6 +34,17 @@ def _terms(p: FloatArray, left: FloatArray, right: FloatArray) -> FloatArray:
 def average_mutual_information(joint: FloatArray) -> float:
     """The mutual information (bits) of a joint distribution of adjacent classes.
 
+    Parameters
+    ----------
+    joint
+        ``(K, K)`` joint probabilities :math:`P(c, c')` that class :math:`c` is
+        followed by class :math:`c'`; they sum to 1.
+
+    Returns
+    -------
+    float
+        The mutual information in bits, 0 when adjacent classes are independent.
+
     Examples
     --------
     >>> average_mutual_information(np.array([[0.5, 0.0], [0.0, 0.5]]))
@@ -49,6 +60,12 @@ def merge_losses(joint: FloatArray) -> FloatArray:
     Only terms that involve the two merged classes change, so the loss of
     merging :math:`a` and :math:`b` is their old terms minus the terms of the
     merged class, evaluated for every pair through ``(K, K, K)`` arrays.
+
+    Parameters
+    ----------
+    joint
+        ``(K, K)`` joint probabilities :math:`P(c, c')` that class :math:`c` is
+        followed by class :math:`c'`; they sum to 1.
 
     Returns
     -------
@@ -101,6 +118,11 @@ def brown_clusters(
         How many words to cluster, most frequent first (default all seen
         words); the rest get class -1. The cost is about
         ``n_words * C**3``.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.BrownClustering
+        The class of every word and the record of the merges.
 
     References
     ----------
@@ -169,6 +191,20 @@ def class_bigram_model(
     r"""Estimate :math:`P(w \mid c_w)` and add-``alpha`` :math:`P(c' \mid c)` from ``ids``.
 
     Words with class -1 share one extra class.
+
+    Parameters
+    ----------
+    ids
+        The training token ids, as given to :func:`brown_clusters`.
+    clustering
+        The word classes, from :func:`brown_clusters`.
+    alpha
+        The count added to every class pair before normalizing.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.ClassBigramModel
+        The fitted model.
 
     Examples
     --------

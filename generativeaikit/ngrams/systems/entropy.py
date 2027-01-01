@@ -26,6 +26,20 @@ def ngram_entropies(ids: IntArray, vocab_size: int, max_order: int) -> FloatArra
     is the entropy of the empirical ``N``-gram distribution, the
     conditional entropy of a symbol given the ``N - 1`` before it.
 
+    Parameters
+    ----------
+    ids
+        The symbol stream, ids in ``[0, vocab_size)``.
+    vocab_size
+        The number of symbols :math:`V` (27 for Shannon's letters and space).
+    max_order
+        The largest block length :math:`N`.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(max_order + 1,)``, the values :math:`F_0` to :math:`F_N` in bits.
+
     References
     ----------
     C. E. Shannon, "Prediction and entropy of printed English", *Bell System
@@ -52,6 +66,21 @@ def prediction_ranks(model: LanguageModel, ids: IntArray, start: int | None = No
 
     Rank 1 means the model's most probable word was right. Ties count in the
     model's favour (rank is 1 plus the number of strictly better words).
+
+    Parameters
+    ----------
+    model
+        Any :class:`~generativeaikit.ngrams.core.base.LanguageModel`.
+    ids
+        The test token ids.
+    start
+        The first scored position; defaults to ``model.order - 1``, the first
+        position with a full history.
+
+    Returns
+    -------
+    numpy.ndarray
+        One rank in ``[1, model.vocab_size]`` per scored token.
 
     Examples
     --------
@@ -84,6 +113,19 @@ def shannon_bounds(ranks: IntArray, vocab_size: int) -> EntropyBounds:
     with :math:`q_i` the fraction of symbols that needed ``i`` guesses. The
     bounds assume :math:`q_1 \ge q_2 \ge \dots`, which holds for a good
     predictor on enough text.
+
+    Parameters
+    ----------
+    ranks
+        The 1-based guess at which each symbol was found, as from
+        :func:`prediction_ranks`.
+    vocab_size
+        The number of symbols, the largest rank possible.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.EntropyBounds
+        The bounds in bits per symbol, and the :math:`q_i`.
 
     References
     ----------

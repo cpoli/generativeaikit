@@ -63,12 +63,45 @@ def log_probs(model: LanguageModel, ids: IntArray, start: int | None = None) -> 
 
 
 def cross_entropy(model: LanguageModel, ids: IntArray, start: int | None = None) -> float:
-    """Mean cross-entropy in bits per token; see :func:`log_probs` for the arguments."""
+    r"""Mean cross-entropy in bits per token; see :func:`log_probs` for the arguments.
+
+    Parameters
+    ----------
+    model
+        Any :class:`~generativeaikit.ngrams.core.base.LanguageModel`.
+    ids
+        The test token ids.
+    start
+        The first scored position; defaults to ``model.order - 1``, the first
+        position with a full history.
+
+    Returns
+    -------
+    float
+        The mean of :math:`-\log_2 P(w_t \mid h_t)`; ``inf`` if any scored token has
+        probability 0.
+    """
     return float(-log_probs(model, ids, start).mean() / np.log(2))
 
 
 def perplexity(model: LanguageModel, ids: IntArray, start: int | None = None) -> float:
     """Perplexity of ``model`` on ``ids``: ``2 ** cross_entropy``; see :func:`log_probs`.
+
+    Parameters
+    ----------
+    model
+        Any :class:`~generativeaikit.ngrams.core.base.LanguageModel`.
+    ids
+        The test token ids.
+    start
+        The first scored position; defaults to ``model.order - 1``, the first
+        position with a full history.
+
+    Returns
+    -------
+    float
+        The perplexity: :math:`V` for a uniform guess, 1 for a perfect model, and
+        ``inf`` if any scored token has probability 0.
 
     Examples
     --------
@@ -85,6 +118,19 @@ def vocabulary_scores(model: LanguageModel, contexts: IntArray) -> Iterator[tupl
 
     Scores every vocabulary word for a few hundred contexts at a time, so
     memory stays bounded for large vocabularies.
+
+    Parameters
+    ----------
+    model
+        Any :class:`~generativeaikit.ngrams.core.base.LanguageModel`.
+    contexts
+        The histories, one per row, shape ``(m, order - 1)``.
+
+    Yields
+    ------
+    tuple
+        The index of the block's first context, and its scores with one row per
+        context and one column per word.
 
     Examples
     --------
@@ -112,6 +158,25 @@ def normalized_perplexity(
     For models whose scores do not sum to 1, such as stupid backoff, the
     score of the true token is divided by the sum of the scores of every
     token, at up to ``max_positions`` randomly chosen positions.
+
+    Parameters
+    ----------
+    model
+        Any :class:`~generativeaikit.ngrams.core.base.LanguageModel`.
+    ids
+        The test token ids.
+    start
+        The first scored position; defaults to ``model.order - 1``, the first
+        position with a full history.
+    max_positions
+        The most positions to score; longer texts are sampled.
+    seed
+        Seed of the choice of positions.
+
+    Returns
+    -------
+    float
+        The perplexity of the renormalized scores.
 
     Examples
     --------

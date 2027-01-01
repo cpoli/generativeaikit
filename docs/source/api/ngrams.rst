@@ -8,7 +8,8 @@ generativeaikit.ngrams
 
 Count-based language models and their descendants: n-gram counting,
 smoothing from add-one to modified Kneser-Ney, perplexity, Shannon's entropy
-bounds, class models, collocations, the hierarchical Pitman-Yor model,
+bounds, PPM compression, noisy-channel decoding, cache and maximum-entropy
+models, class models, collocations, the hierarchical Pitman-Yor model,
 Bengio's neural model with hand-written gradients, and suffix arrays with
 unbounded-n counts. Every name below is also available directly from
 ``generativeaikit.ngrams``. Plotting helpers live in :mod:`generativeaikit.ngrams.visualizers`,
@@ -54,6 +55,30 @@ Smoothing
 ---------
 
 .. automodule:: generativeaikit.ngrams.systems.smoothing
+   :members:
+
+Compression with PPM
+--------------------
+
+.. automodule:: generativeaikit.ngrams.systems.ppm
+   :members:
+
+Noisy-channel decoding
+----------------------
+
+.. automodule:: generativeaikit.ngrams.systems.noisy_channel
+   :members:
+
+Cache model
+-----------
+
+.. automodule:: generativeaikit.ngrams.systems.cache
+   :members:
+
+Maximum-entropy model
+---------------------
+
+.. automodule:: generativeaikit.ngrams.systems.maxent
    :members:
 
 Collocations

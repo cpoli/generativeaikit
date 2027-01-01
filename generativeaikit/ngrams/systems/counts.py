@@ -46,6 +46,18 @@ def _check_order(order: int, vocab_size: int) -> None:
 def windows(ids: IntArray, n: int) -> IntArray:
     """All length-``n`` windows of ``ids`` as rows of an ``(len(ids) - n + 1, n)`` array.
 
+    Parameters
+    ----------
+    ids
+        The token stream, shape ``(N,)``.
+    n
+        The window length; 0 gives ``N + 1`` empty rows.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(N - n + 1, n)``; row ``i`` is ``ids[i : i + n]``.
+
     Examples
     --------
     >>> windows(np.array([1, 2, 3, 4]), 2).tolist()
@@ -60,6 +72,19 @@ def windows(ids: IntArray, n: int) -> IntArray:
 
 def encode_ngrams(rows: IntArray, vocab_size: int) -> IntArray:
     """Encode each row :math:`w_1 \\dots w_n` as :math:`\\sum_i w_i V^{n-i}`.
+
+    Parameters
+    ----------
+    rows
+        The n-grams, one per row, shape ``(m, n)``, ids in ``[0, vocab_size)``.
+    vocab_size
+        Vocabulary size :math:`V`, the base of the code.
+
+    Returns
+    -------
+    numpy.ndarray
+        One integer code per row, shape ``(m,)``; codes sort in the same order
+        as the n-grams.
 
     Examples
     --------
@@ -106,6 +131,18 @@ def count_ngrams(ids: IntArray, order: int, vocab_size: int) -> NGramCounts:
 def lookup(table: NGramTable, keys: IntArray) -> IntArray:
     """Return the count of each key in ``table``, 0 for keys it does not hold.
 
+    Parameters
+    ----------
+    table
+        The counts, from :func:`count_ngrams`.
+    keys
+        Codes from :func:`encode_ngrams` for n-grams of the table's order.
+
+    Returns
+    -------
+    numpy.ndarray
+        One count per key, the same shape as ``keys``.
+
     Examples
     --------
     >>> table = count_ngrams(np.array([0, 1, 1]), 1, 2).tables[0]
@@ -131,6 +168,18 @@ def context_stats(table: NGramTable, vocab_size: int) -> ContextStats:
     :math:`N_{1+}(h\\,\\bullet)`, and how many continuations were seen exactly
     once, twice, and three or more times (the statistics of Kneser-Ney and
     Katz smoothing). For order 1 there is one context, the empty one, with code 0.
+
+    Parameters
+    ----------
+    table
+        The order-n counts, from :func:`count_ngrams`.
+    vocab_size
+        Vocabulary size ``V``.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.ContextStats
+        One row of statistics per context, sorted by context code.
 
     Examples
     --------
@@ -165,6 +214,18 @@ def continuation_table(table: NGramTable, vocab_size: int) -> NGramTable:
     The count of :math:`w_2 \\dots w_n` becomes :math:`N_{1+}(\\bullet\\, w_2 \\dots w_n)`,
     the number of distinct words seen before it.
 
+    Parameters
+    ----------
+    table
+        The order-n counts, from :func:`count_ngrams`.
+    vocab_size
+        Vocabulary size ``V``.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.NGramTable
+        The continuation counts, a table of order ``n - 1``.
+
     Examples
     --------
     >>> table = count_ngrams(np.array([0, 1, 0, 1, 1]), 2, 2).tables[1]
@@ -180,7 +241,22 @@ def continuation_table(table: NGramTable, vocab_size: int) -> NGramTable:
 
 
 def context_lookup(stats: ContextStats, keys: IntArray) -> tuple[IntArray, ...]:
-    """Look up (totals, types, n1, n2, n3plus) for each context code, zeros when unseen."""
+    """Look up (totals, types, n1, n2, n3plus) for each context code, zeros when unseen.
+
+    Parameters
+    ----------
+    stats
+        The statistics of every seen context, from :func:`context_stats`.
+    keys
+        Context codes, from :func:`encode_ngrams`.
+
+    Returns
+    -------
+    tuple of numpy.ndarray
+        Five arrays shaped like ``keys``: the total count, the number of distinct
+        continuations, and how many of those were seen once, twice, and three or
+        more times.
+    """
     return tuple(
         _lookup(stats.keys, values, keys)
         for values in (stats.totals, stats.types, stats.n1, stats.n2, stats.n3plus)

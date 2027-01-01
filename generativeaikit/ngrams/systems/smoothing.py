@@ -37,6 +37,7 @@ from generativeaikit.ngrams.systems.perplexity import perplexity
 
 __all__ = [
     "SMOOTHING_METHODS",
+    "absolute_discounting",
     "additive",
     "compare_smoothing",
     "decode_ngrams",
@@ -49,12 +50,27 @@ __all__ = [
     "maximum_likelihood",
     "stupid_backoff",
     "uniform",
+    "witten_bell",
 ]
 
 
 def decode_ngrams(keys: IntArray, n: int, vocab_size: int) -> IntArray:
     """Invert :func:`~generativeaikit.ngrams.systems.counts.encode_ngrams`: codes to ``(m, n)``
     rows.
+
+    Parameters
+    ----------
+    keys
+        The codes, shape ``(m,)``.
+    n
+        The n-gram length.
+    vocab_size
+        Vocabulary size used to encode them.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(m, n)`` token ids, one n-gram per row.
 
     Examples
     --------
@@ -81,6 +97,16 @@ def _per_context(table: NGramTable, vocab_size: int, values: FloatArray) -> Floa
 def uniform(vocab_size: int) -> NGramModel:
     """The uniform model, :math:`P(w) = 1/V`: perplexity exactly :math:`V`.
 
+    Parameters
+    ----------
+    vocab_size
+        Vocabulary size ``V``.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.NGramModel
+        The model, of order 1.
+
     Examples
     --------
     >>> uniform(4).prob(np.zeros((1, 0), dtype=np.int64), np.array([2])).tolist()
@@ -97,6 +123,20 @@ def maximum_likelihood(ids: IntArray, vocab_size: int, order: int) -> NGramModel
     followed by, so the perplexity on new text is usually infinite; sampling
     from it is Shannon's (1948) "book" method of producing approximations to
     English.
+
+    Parameters
+    ----------
+    ids
+        The training token ids, each in ``[0, vocab_size)``.
+    vocab_size
+        Vocabulary size ``V``.
+    order
+        The model's n: it conditions on ``order - 1`` previous tokens.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.NGramModel
+        The fitted model.
 
     Examples
     --------
@@ -118,6 +158,22 @@ def additive(ids: IntArray, vocab_size: int, order: int, k: float = 1.0) -> NGra
 
     ``k = 1`` is Laplace's rule of succession; Chen and Goodman (1996) found
     every fixed ``k`` far worse than the methods that use lower orders.
+
+    Parameters
+    ----------
+    ids
+        The training token ids, each in ``[0, vocab_size)``.
+    vocab_size
+        Vocabulary size ``V``.
+    order
+        The model's n: it conditions on ``order - 1`` previous tokens.
+    k
+        The count added to every possible n-gram.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.NGramModel
+        The fitted model.
 
     Examples
     --------
@@ -157,6 +213,7 @@ def good_turing(counts: IntArray, confidence: float = 1.96) -> GoodTuringEstimat
     Returns
     -------
     ~generativeaikit.ngrams.core.base.GoodTuringEstimate
+        The adjusted count of every observed count, and the unseen mass ``p0``.
 
     Raises
     ------
@@ -216,6 +273,20 @@ def good_turing_model(ids: IntArray, vocab_size: int, order: int) -> NGramModel:
     order-n n-grams) and spreads what is left uniformly over the words it never
     saw. No lower order is used, which is why Katz's back-off was needed.
 
+    Parameters
+    ----------
+    ids
+        The training token ids, each in ``[0, vocab_size)``.
+    vocab_size
+        Vocabulary size ``V``.
+    order
+        The model's n: it conditions on ``order - 1`` previous tokens.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.NGramModel
+        The fitted model.
+
     Examples
     --------
     >>> ids = np.array([0, 1, 0, 1, 0, 2, 1, 1, 2, 0])
@@ -266,6 +337,24 @@ def jelinek_mercer(
     come from ``ids`` and the :math:`\lambda_n` maximize the likelihood of
     ``heldout``. Jelinek and Mercer let :math:`\lambda` depend on buckets of
     :math:`c(h)`; here there is one :math:`\lambda` per order.
+
+    Parameters
+    ----------
+    ids
+        The training token ids, each in ``[0, vocab_size)``.
+    heldout
+        Held-out token ids that fit the weights; keep them out of ``ids``.
+    vocab_size
+        Vocabulary size ``V``.
+    order
+        The model's n: it conditions on ``order - 1`` previous tokens.
+    iterations
+        Number of EM updates of the weights.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.NGramModel
+        The fitted model.
 
     References
     ----------
@@ -350,6 +439,22 @@ def katz(ids: IntArray, vocab_size: int, order: int, k: int = 5) -> NGramModel:
     does every n-gram of a context whose n-grams were all seen more than
     ``k`` times (it would otherwise leave nothing for unseen words).
 
+    Parameters
+    ----------
+    ids
+        The training token ids, each in ``[0, vocab_size)``.
+    vocab_size
+        Vocabulary size ``V``.
+    order
+        The model's n: it conditions on ``order - 1`` previous tokens.
+    k
+        The largest count that is discounted; larger ones are trusted.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.NGramModel
+        The fitted model.
+
     References
     ----------
     S. M. Katz, "Estimation of probabilities from sparse data for the language
@@ -389,6 +494,134 @@ def katz(ids: IntArray, vocab_size: int, order: int, k: int = 5) -> NGramModel:
     return NGramModel("Katz", vocab_size, tuple(levels), True)
 
 
+def witten_bell(ids: IntArray, vocab_size: int, order: int) -> NGramModel:
+    r"""Witten-Bell smoothing: a context's novelty rate decides how far to trust it.
+
+    With :math:`T(h)` the number of distinct words seen after :math:`h`, every
+    order is interpolated with the one below:
+
+    .. math::
+
+       P(w \mid h) = \frac{c(hw) + T(h)\,P(w \mid h')}{c(h) + T(h)}.
+
+    Each of the :math:`T(h)` first occurrences was once a new event, so
+    :math:`T(h) / (c(h) + T(h))` estimates the chance that the next one is new.
+    It is the escape probability of method C in the compressor PPM; see
+    :func:`~generativeaikit.ngrams.systems.ppm.ppm_code_lengths`.
+
+    Parameters
+    ----------
+    ids
+        The training token ids, each in ``[0, vocab_size)``.
+    vocab_size
+        Vocabulary size ``V``.
+    order
+        The model's n: it conditions on ``order - 1`` previous tokens.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.NGramModel
+        The fitted model.
+
+    References
+    ----------
+    I. H. Witten and T. C. Bell, "The zero-frequency problem: estimating the
+    probabilities of novel events in adaptive text compression", *IEEE
+    Transactions on Information Theory* 37(4), 1085-1094 (1991).
+
+    Examples
+    --------
+    >>> model = witten_bell(np.array([0, 1, 0, 1]), 3, 1)
+    >>> model.prob(np.zeros((3, 0), dtype=int), np.arange(3)).round(4).tolist()
+    [0.4444, 0.4444, 0.1111]
+    """
+    levels = []
+    for table in count_ngrams(ids, order, vocab_size).tables:
+        stats = context_stats(table, vocab_size)
+        seen = stats.totals + stats.types
+        levels.append(
+            ModelLevel(
+                table.order,
+                table.keys,
+                table.counts / np.repeat(seen, stats.types),
+                stats.keys,
+                stats.types / seen,
+            )
+        )
+    return NGramModel("Witten-Bell", vocab_size, tuple(levels))
+
+
+def absolute_discounting(
+    ids: IntArray, vocab_size: int, order: int, discount: float | None = None
+) -> NGramModel:
+    r"""Absolute discounting: take the same amount :math:`D` from every seen n-gram.
+
+    With :math:`T(h)` the number of distinct words seen after :math:`h`, the
+    freed mass goes to the order below:
+
+    .. math::
+
+       P(w \mid h) = \frac{\max(c(hw) - D, 0)}{c(h)}
+       + \frac{D\,T(h)}{c(h)}\,P(w \mid h').
+
+    The lower orders use ordinary counts;
+    :func:`kneser_ney` with ``modified=False`` is the same model with
+    continuation counts there.
+
+    Parameters
+    ----------
+    ids
+        The training token ids, each in ``[0, vocab_size)``.
+    vocab_size
+        Vocabulary size ``V``.
+    order
+        The model's n: it conditions on ``order - 1`` previous tokens.
+    discount
+        :math:`D` for every order, in ``(0, 1]``. By default each order uses
+        :math:`N_1 / (N_1 + 2 N_2)`, the leaving-one-out estimate from its own
+        counts of counts (0.5 when nothing was seen once).
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.NGramModel
+        The fitted model.
+
+    Raises
+    ------
+    ValueError
+        ``discount`` is not in ``(0, 1]``.
+
+    References
+    ----------
+    H. Ney, U. Essen and R. Kneser, "On structuring probabilistic dependences in
+    stochastic language modelling", *Computer Speech & Language* 8(1), 1-38
+    (1994).
+
+    Examples
+    --------
+    >>> model = absolute_discounting(np.array([0, 1, 0, 1]), 3, 1, discount=0.5)
+    >>> model.prob(np.zeros((3, 0), dtype=int), np.arange(3)).round(4).tolist()
+    [0.4583, 0.4583, 0.0833]
+    """
+    if discount is not None:
+        _validation.positive(discount, "discount")
+        _validation.probability(discount, "discount")
+    levels = []
+    for table in count_ngrams(ids, order, vocab_size).tables:
+        d = _single_discount(table) if discount is None else discount
+        stats = context_stats(table, vocab_size)
+        levels.append(
+            ModelLevel(
+                table.order,
+                table.keys,
+                (table.counts - d) / np.repeat(stats.totals, stats.types),
+                stats.keys,
+                d * stats.types / stats.totals,
+            )
+        )
+    return NGramModel("absolute discounting", vocab_size, tuple(levels))
+
+
 def kneser_ney_discounts(table: NGramTable) -> FloatArray:
     r"""Chen and Goodman's modified Kneser-Ney discounts :math:`(D_1, D_2, D_{3+})`.
 
@@ -397,6 +630,16 @@ def kneser_ney_discounts(table: NGramTable) -> FloatArray:
        Y = \frac{N_1}{N_1 + 2 N_2}, \quad D_r = r - (r + 1)\, Y \frac{N_{r+1}}{N_r},
 
     each clipped to :math:`[0, r]`; a missing :math:`N_r` gives :math:`D_r = Y r`.
+
+    Parameters
+    ----------
+    table
+        The counts, or continuation counts, of one order.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(3,)``, the discounts for counts of 1, 2, and 3 or more.
 
     Examples
     --------
@@ -428,6 +671,22 @@ def kneser_ney(ids: IntArray, vocab_size: int, order: int, modified: bool = True
     ("Francisco" after "San") gets a small unigram probability however
     frequent it is. ``modified=False`` uses one discount
     :math:`D = N_1 / (N_1 + 2 N_2)` per order, as Kneser and Ney did.
+
+    Parameters
+    ----------
+    ids
+        The training token ids, each in ``[0, vocab_size)``.
+    vocab_size
+        Vocabulary size ``V``.
+    order
+        The model's n: it conditions on ``order - 1`` previous tokens.
+    modified
+        Whether to use three discounts per order instead of one.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.NGramModel
+        The fitted model.
 
     References
     ----------
@@ -478,6 +737,22 @@ def stupid_backoff(ids: IntArray, vocab_size: int, order: int, alpha: float = 0.
     down to :math:`\alpha / V` for a word never seen at all. The scores do not
     sum to 1, so their "perplexity" is not a true one; normalize them over the
     vocabulary to compare (see the gallery example).
+
+    Parameters
+    ----------
+    ids
+        The training token ids, each in ``[0, vocab_size)``.
+    vocab_size
+        Vocabulary size ``V``.
+    order
+        The model's n: it conditions on ``order - 1`` previous tokens.
+    alpha
+        The factor applied at each step to a shorter history.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.NGramModel
+        The model; its scores are not normalized.
 
     References
     ----------
@@ -531,6 +806,29 @@ def compare_smoothing(
     ``heldout_fraction`` is held out for Jelinek-Mercer's weights, and the
     other methods count it too. All methods score the same tokens of ``val``
     (from position ``order - 1``).
+
+    Parameters
+    ----------
+    train
+        The training token ids, each in ``[0, vocab_size)``.
+    val
+        The validation token ids, scored by every method.
+    vocab_size
+        Vocabulary size ``V``.
+    order
+        The model's n: it conditions on ``order - 1`` previous tokens.
+    fractions
+        The training sizes, as fractions of ``train``.
+    methods
+        The methods to compare, named as in ``SMOOTHING_METHODS``; all of them by
+        default.
+    heldout_fraction
+        The fraction of the training tokens that fits Jelinek-Mercer's weights.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.SmoothingComparison
+        The perplexity of each method at each training size.
 
     References
     ----------

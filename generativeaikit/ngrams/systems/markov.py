@@ -27,6 +27,16 @@ def vowel_consonant(text: str) -> IntArray:
     Everything that is not a letter is dropped, as Markov dropped spaces and
     punctuation.
 
+    Parameters
+    ----------
+    text
+        The text to reduce.
+
+    Returns
+    -------
+    numpy.ndarray
+        One 0 or 1 per letter of ``text``.
+
     Examples
     --------
     >>> vowel_consonant("To be!").tolist()
@@ -38,6 +48,17 @@ def vowel_consonant(text: str) -> IntArray:
 
 def stationary_distribution(transition: FloatArray) -> FloatArray:
     r"""The distribution :math:`\pi` with :math:`\pi P = \pi`, from the leading left eigenvector.
+
+    Parameters
+    ----------
+    transition
+        ``(n, n)`` transition probabilities :math:`P_{ij} = P(j \mid i)`; each row
+        sums to 1.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)``, the long-run fraction of time in each state; sums to 1.
 
     Examples
     --------
@@ -61,6 +82,11 @@ def markov_chain(states: IntArray, n_states: int) -> MarkovChain:
         Symbols in ``[0, n_states)``.
     n_states
         The number of symbols.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.MarkovChain
+        The estimated transition matrix and its stationary distribution.
 
     References
     ----------

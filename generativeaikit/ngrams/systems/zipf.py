@@ -13,6 +13,16 @@ __all__ = ["rank_frequency", "zipf_fit"]
 def rank_frequency(ids: IntArray) -> IntArray:
     """Token counts sorted in decreasing order (rank 1 first), unseen ids left out.
 
+    Parameters
+    ----------
+    ids
+        The token stream.
+
+    Returns
+    -------
+    numpy.ndarray
+        One count per distinct token; entry ``r - 1`` has rank ``r``.
+
     Examples
     --------
     >>> rank_frequency(np.array([2, 0, 2, 2, 0, 5])).tolist()
@@ -30,9 +40,16 @@ def zipf_fit(frequencies: IntArray, min_rank: int = 1, max_rank: int | None = No
     ----------
     frequencies
         Counts in decreasing order (see :func:`rank_frequency`).
-    min_rank, max_rank
-        The ranks used for the fit (the extreme head and tail of real counts
-        bend away from a straight line); ``max_rank=None`` uses all.
+    min_rank
+        The first rank used for the fit (the extreme head and tail of real counts
+        bend away from a straight line).
+    max_rank
+        The last rank used for the fit; the last one of all by default.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.ZipfFit
+        The fitted exponent :math:`s` and constant :math:`C`, with the curve.
 
     References
     ----------

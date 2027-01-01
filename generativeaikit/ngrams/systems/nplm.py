@@ -35,6 +35,27 @@ def init_nplm(
 ) -> NPLM:
     """Small random weights (uniform, scaled by fan-in) and zero biases.
 
+    Parameters
+    ----------
+    vocab_size
+        Vocabulary size ``V``.
+    order
+        The model's n, at least 2: the network reads ``order - 1`` words.
+    embedding_dim
+        Length of each word's feature vector.
+    hidden
+        Number of tanh units.
+    direct
+        Whether to include ``W``, the direct connections from the embeddings to
+        the scores.
+    seed
+        Seed of the random weights.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.NPLM
+        The untrained network.
+
     Examples
     --------
     >>> init_nplm(100, 3, 8, 16).n_params  # C + H + d + U + b + W
@@ -62,7 +83,23 @@ def init_nplm(
 
 
 def nplm_loss(model: NPLM, contexts: IntArray, targets: IntArray) -> float:
-    """Mean cross-entropy (nats) of ``targets`` after ``contexts`` of shape ``(B, n - 1)``."""
+    """Mean cross-entropy (nats) of ``targets`` after ``contexts`` of shape ``(B, n - 1)``.
+
+    Parameters
+    ----------
+    model
+        The network.
+    contexts
+        The ids of the previous ``n - 1`` words, one history per row, oldest
+        first.
+    targets
+        The next-word ids, shape ``(B,)``.
+
+    Returns
+    -------
+    float
+        The mean loss in nats; its exponential is the perplexity.
+    """
     p = _softmax(model.logits(contexts))
     return float(-np.log(p[np.arange(len(targets)), targets]).mean())
 
@@ -74,6 +111,16 @@ def nplm_gradients(model: NPLM, contexts: IntArray, targets: IntArray) -> tuple[
     :math:`\partial L / \partial y = (p - t) / B`; back through
     :math:`z = \tanh(a)` uses :math:`1 - z^2`, and the embedding gradient adds
     up over every position where a word appears.
+
+    Parameters
+    ----------
+    model
+        The network.
+    contexts
+        The ids of the previous ``n - 1`` words, one history per row, oldest
+        first.
+    targets
+        The next-word ids, shape ``(B,)``.
 
     Returns
     -------
@@ -133,6 +180,30 @@ def train_nplm(
     r"""Minibatch SGD with Bengio et al.'s rate :math:`\epsilon_t = \epsilon_0 / (1 + r t)`.
 
     Weight decay applies to the weight matrices, not to biases or embeddings.
+
+    Parameters
+    ----------
+    ids
+        The training token ids, each in ``[0, vocab_size)``.
+    model
+        The starting weights, from :func:`init_nplm`; they are copied, not changed.
+    steps
+        Number of minibatch updates.
+    batch_size
+        Histories per update, drawn at random from ``ids``.
+    lr
+        The initial rate :math:`\epsilon_0`.
+    decay
+        The rate's decay :math:`r` per step.
+    weight_decay
+        L2 penalty on ``H``, ``U`` and ``W``.
+    seed
+        Seed of the minibatch draws.
+
+    Returns
+    -------
+    ~generativeaikit.ngrams.core.base.NPLMTraining
+        The trained network and its training record.
 
     Examples
     --------

@@ -62,6 +62,9 @@ generativeaikit.ngrams
    * - Give unseen words a probability
      - :func:`~generativeaikit.ngrams.additive`, :func:`~generativeaikit.ngrams.good_turing`, :func:`~generativeaikit.ngrams.katz`, :func:`~generativeaikit.ngrams.kneser_ney`
      - :doc:`/api/gallery/ngrams/smoothing/plot_08_katz_backoff`
+   * - Discount counts for a lower order
+     - :func:`~generativeaikit.ngrams.absolute_discounting`, :func:`~generativeaikit.ngrams.witten_bell`
+     - :doc:`/api/gallery/ngrams/smoothing/plot_19_absolute_discounting`
    * - Compare smoothing methods
      - :func:`~generativeaikit.ngrams.compare_smoothing`
      - :doc:`/api/gallery/ngrams/smoothing/plot_13_chen_goodman`
@@ -83,6 +86,18 @@ generativeaikit.ngrams
    * - Train a neural n-gram model
      - :func:`~generativeaikit.ngrams.train_nplm`
      - :doc:`/api/gallery/ngrams/classes/plot_14_bengio_nplm`
+   * - Compress text with an adaptive model
+     - :func:`~generativeaikit.ngrams.ppm_code_lengths`
+     - :doc:`/api/gallery/ngrams/smoothing/plot_20_ppm_witten_bell`
+   * - Correct noisy text with a language model
+     - :func:`~generativeaikit.ngrams.spelling_candidates`, :func:`~generativeaikit.ngrams.noisy_channel_decode`
+     - :doc:`/api/gallery/ngrams/speech/plot_21_noisy_channel`
+   * - Combine overlapping features
+     - :func:`~generativeaikit.ngrams.train_maxent`
+     - :doc:`/api/gallery/ngrams/speech/plot_22_maximum_entropy`
+   * - Adapt a model to recent words
+     - :func:`~generativeaikit.ngrams.cache_probabilities`
+     - :doc:`/api/gallery/ngrams/speech/plot_23_cache_model`
    * - Use matches of any length
      - :func:`~generativeaikit.ngrams.infinigram`
      - :doc:`/api/gallery/ngrams/suffix_arrays/plot_17_infinigram`

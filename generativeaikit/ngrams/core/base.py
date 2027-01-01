@@ -19,6 +19,7 @@ __all__ = [
     "InfiniGramResult",
     "LanguageModel",
     "MarkovChain",
+    "MaxEntModel",
     "ModelLevel",
     "NGramCounts",
     "NGramModel",
@@ -63,11 +64,33 @@ class Vocabulary:
         return len(self.tokens)
 
     def encode(self, tokens: Iterable[str]) -> IntArray:
-        """Map tokens to ids, unknown ones to 0."""
+        """Map tokens to ids, unknown ones to 0.
+
+        Parameters
+        ----------
+        tokens
+            The tokens to look up, in order.
+
+        Returns
+        -------
+        numpy.ndarray
+            One id per token, as 64-bit integers.
+        """
         return np.fromiter((self._index.get(t, 0) for t in tokens), dtype=np.int64)
 
     def decode(self, ids: Sequence[int] | IntArray) -> list[str]:
-        """Map ids back to tokens."""
+        """Map ids back to tokens.
+
+        Parameters
+        ----------
+        ids
+            Token ids in ``[0, len(tokens))``.
+
+        Returns
+        -------
+        list of str
+            One token per id; id 0 gives the unknown-word token.
+        """
         return [self.tokens[int(i)] for i in ids]
 
 
@@ -93,13 +116,23 @@ class NGramTable:
 
     @property
     def total(self) -> int:
-        """The sum of all counts."""
+        """The sum of all counts, i.e. how many n-gram occurrences the table was built from."""
         return int(self.counts.sum())
 
     def counts_of_counts(self, r_max: int) -> IntArray:
         """:math:`N_r`, the number of distinct n-grams seen exactly ``r`` times, for r = 0..r_max.
 
         ``N_0`` is always 0 here: unseen n-grams are not stored.
+
+        Parameters
+        ----------
+        r_max
+            The largest count to tabulate.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(r_max + 1,)``; entry ``r`` is :math:`N_r`.
         """
         return np.bincount(np.minimum(self.counts, r_max + 1), minlength=r_max + 2)[: r_max + 1]
 
@@ -138,8 +171,12 @@ class ContextStats:
         :math:`c(h)`, the summed count of each context's n-grams.
     types
         :math:`N_{1+}(h\\,\\bullet)`, its number of distinct continuations.
-    n1, n2, n3plus
-        Its continuations seen once, twice, and three or more times.
+    n1
+        Its number of continuations seen exactly once.
+    n2
+        Its number of continuations seen exactly twice.
+    n3plus
+        Its number of continuations seen three or more times.
     """
 
     keys: IntArray
@@ -168,7 +205,20 @@ class LanguageModel(Protocol):
         """The number of token ids."""
 
     def prob(self, contexts: IntArray, words: IntArray) -> FloatArray:
-        """Return :math:`P(w_i \\mid h_i)` for ``contexts`` of shape ``(m, order - 1)``."""
+        """Return :math:`P(w_i \\mid h_i)` for ``contexts`` of shape ``(m, order - 1)``.
+
+        Parameters
+        ----------
+        contexts
+            The histories :math:`h_i`, one per row, oldest token first.
+        words
+            The word ids :math:`w_i` to score, shape ``(m,)``.
+
+        Returns
+        -------
+        numpy.ndarray
+            One probability per row, shape ``(m,)``.
+        """
 
 
 def _find(keys: IntArray, query: IntArray) -> tuple[IntArray, npt.NDArray[np.bool_]]:
@@ -198,10 +248,14 @@ class ModelLevel:
     ----------
     order
         The n of this level.
-    keys, values
-        Sorted n-gram codes and their :math:`v(hw)`.
-    context_keys, weights
-        Sorted context codes and their :math:`\alpha(h)` or :math:`\gamma(h)`.
+    keys
+        Sorted n-gram codes.
+    values
+        :math:`v(hw)` of each n-gram in ``keys``.
+    context_keys
+        Sorted context codes.
+    weights
+        :math:`\alpha(h)` or :math:`\gamma(h)` of each context in ``context_keys``.
     unseen_weight
         The weight of a context not in ``context_keys`` (1 for every
         normalized model: an unseen context passes everything down).
@@ -246,7 +300,21 @@ class NGramModel:
         return self.levels[-1].order if self.levels else 1
 
     def prob(self, contexts: IntArray, words: IntArray) -> FloatArray:
-        """Return :math:`P(w_i \\mid h_i)` for contexts of shape ``(m, order - 1)``."""
+        """Return :math:`P(w_i \\mid h_i)` for contexts of shape ``(m, order - 1)``.
+
+        Parameters
+        ----------
+        contexts
+            The histories :math:`h_i`, one per row, oldest token first. Rows may be
+            longer than ``order - 1``; only the last ``order - 1`` tokens are used.
+        words
+            The word ids :math:`w_i` to score, shape ``(m,)``.
+
+        Returns
+        -------
+        numpy.ndarray
+            One probability per row, shape ``(m,)``.
+        """
         contexts = np.asarray(contexts, dtype=np.int64).reshape(len(words), -1)
         words = np.asarray(words, dtype=np.int64)
         p = np.full(words.shape, 1.0 / self.vocab_size)
@@ -276,9 +344,11 @@ class GoodTuringEstimate:
         :math:`1 - p_0` of the mass.
     p0
         :math:`N_1 / N`, the probability of all unseen types together.
-    slope, intercept
-        The least-squares line :math:`\log Z_r = a + b \log r` used where
-        :math:`N_{r+1}` is too noisy.
+    slope
+        :math:`b` of the least-squares line :math:`\log Z_r = a + b \log r`, used
+        where :math:`N_{r+1}` is too noisy.
+    intercept
+        :math:`a` of the same line.
     """
 
     r: IntArray
@@ -333,8 +403,10 @@ class ZipfFit:
 
     Attributes
     ----------
-    ranks, frequencies
-        Ranks 1, 2, ... and the sorted counts.
+    ranks
+        The ranks 1, 2, ...
+    frequencies
+        The count at each rank, in decreasing order.
     exponent
         :math:`s` (close to 1 for word counts).
     constant
@@ -478,7 +550,21 @@ class ClassBigramModel:
         return len(self.clusters)
 
     def prob(self, contexts: IntArray, words: IntArray) -> FloatArray:
-        """Return :math:`P(w_i \\mid v_i)` for contexts of shape ``(m, 1)``."""
+        """Return :math:`P(w_i \\mid v_i)` for contexts of shape ``(m, 1)``.
+
+        Parameters
+        ----------
+        contexts
+            The previous words :math:`v_i`, one per row. Rows may be longer; only the
+            last column is used.
+        words
+            The word ids :math:`w_i` to score, shape ``(m,)``.
+
+        Returns
+        -------
+        numpy.ndarray
+            One probability per row, shape ``(m,)``.
+        """
         prev = np.asarray(contexts, dtype=np.int64).reshape(len(words), -1)[:, -1]
         words = np.asarray(words, dtype=np.int64)
         c = self.clusters
@@ -508,10 +594,14 @@ class NPLM:
     ----------
     C
         ``(V, m)`` word embeddings.
-    H, d
-        ``(h, (n - 1) m)`` hidden weights and ``(h,)`` hidden bias.
-    U, b
-        ``(V, h)`` output weights and ``(V,)`` output bias.
+    H
+        ``(h, (n - 1) m)`` hidden weights.
+    d
+        ``(h,)`` hidden bias.
+    U
+        ``(V, h)`` output weights.
+    b
+        ``(V,)`` output bias.
     W : numpy.ndarray or None
         ``(V, (n - 1) m)`` direct connections, or ``None``.
     """
@@ -535,12 +625,25 @@ class NPLM:
 
     @property
     def n_params(self) -> int:
-        """The number of free parameters."""
+        """The number of free parameters, summed over every weight, bias and embedding."""
         arrays = (self.C, self.H, self.d, self.U, self.b, self.W)
         return sum(int(a.size) for a in arrays if a is not None)
 
     def logits(self, contexts: IntArray) -> FloatArray:
-        """The scores :math:`y` for contexts of shape ``(m, order - 1)``."""
+        """The scores :math:`y` for contexts of shape ``(m, order - 1)``.
+
+        Parameters
+        ----------
+        contexts
+            The ids of the previous ``order - 1`` words, one history per row, oldest
+            first.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(m, V)``, one unnormalized score per vocabulary word; their softmax is
+            the next-word distribution.
+        """
         x = self.C[np.asarray(contexts, dtype=np.int64)].reshape(len(contexts), -1)
         y = self.b + np.tanh(self.d + x @ self.H.T) @ self.U.T
         if self.W is not None:
@@ -548,7 +651,21 @@ class NPLM:
         return np.asarray(y)
 
     def prob(self, contexts: IntArray, words: IntArray) -> FloatArray:
-        """Return :math:`P(w_i \\mid h_i)` for contexts of shape ``(m, order - 1)``."""
+        """Return :math:`P(w_i \\mid h_i)` for contexts of shape ``(m, order - 1)``.
+
+        Parameters
+        ----------
+        contexts
+            The ids of the previous ``order - 1`` words, one history per row, oldest
+            first.
+        words
+            The word ids :math:`w_i` to score, shape ``(m,)``.
+
+        Returns
+        -------
+        numpy.ndarray
+            One probability per row, shape ``(m,)``.
+        """
         words = np.asarray(words, dtype=np.int64)
         contexts = np.asarray(contexts, dtype=np.int64).reshape(len(words), -1)
         unique, row = np.unique(contexts, axis=0, return_inverse=True)  # one softmax per context
@@ -580,9 +697,11 @@ class PitmanYorResult:
     model
         The predictive distribution of the final seating, as an interpolated
         :class:`NGramModel`.
-    discounts, strengths
-        ``(sweeps + 1, order)``: :math:`d_m` and :math:`\\theta_m` for each
-        context length ``m`` after seating and after every sweep.
+    discounts
+        ``(sweeps + 1, order)``: :math:`d_m` for each context length ``m`` after
+        seating and after every sweep.
+    strengths
+        ``(sweeps + 1, order)``: :math:`\\theta_m`, laid out like ``discounts``.
     tables
         ``(sweeps + 1,)``: the total number of tables in all restaurants.
     """
@@ -591,3 +710,82 @@ class PitmanYorResult:
     discounts: FloatArray
     strengths: FloatArray
     tables: IntArray
+
+
+@dataclass(frozen=True)
+class MaxEntModel:
+    r"""A maximum-entropy (log-linear) language model over tokens at fixed offsets.
+
+    .. math::
+
+       P(w \mid h) \propto \exp\Bigl(b_w + \sum_k \Lambda^{(k)}_{h_k w}\Bigr),
+
+    where :math:`h_k` is the token :math:`k` places before :math:`w`.
+
+    Attributes
+    ----------
+    vocab_size
+        The vocabulary size :math:`V`.
+    offsets
+        The offsets :math:`k`, such as ``(1, 2)``.
+    bias
+        :math:`b_w`, the weight of each token's own feature, shape ``(V,)``.
+    weights
+        :math:`\Lambda^{(k)}`, shape ``(len(offsets), V, V)``, indexed by offset,
+        earlier token and next token.
+    losses
+        Training cross-entropy in nats per token before each round.
+    """
+
+    vocab_size: int
+    offsets: tuple[int, ...]
+    bias: FloatArray
+    weights: FloatArray
+    losses: FloatArray
+
+    @property
+    def order(self) -> int:
+        """One more than the largest offset."""
+        return max(self.offsets) + 1
+
+    @property
+    def n_features(self) -> int:
+        """How many features have a non-zero weight."""
+        return int(np.count_nonzero(self.bias) + np.count_nonzero(self.weights))
+
+    def log_probs(self, histories: IntArray) -> FloatArray:
+        """Log-probability of every token after each history.
+
+        Parameters
+        ----------
+        histories
+            The earlier tokens, one column per entry of ``offsets`` in the same
+            order, shape ``(m, len(offsets))``.
+
+        Returns
+        -------
+        numpy.ndarray
+            Natural logs, shape ``(m, vocab_size)``.
+        """
+        score = self.bias + sum(w[histories[:, j]] for j, w in enumerate(self.weights))
+        score = score - score.max(1, keepdims=True)
+        return np.asarray(score - np.log(np.exp(score).sum(1, keepdims=True)), dtype=np.float64)
+
+    def prob(self, contexts: IntArray, words: IntArray) -> FloatArray:
+        r"""Return :math:`P(w_i \mid h_i)` for contexts of shape ``(m, order - 1)``.
+
+        Parameters
+        ----------
+        contexts
+            The histories :math:`h_i`, one per row, oldest token first.
+        words
+            The word ids :math:`w_i` to score, shape ``(m,)``.
+
+        Returns
+        -------
+        numpy.ndarray
+            One probability per row, shape ``(m,)``.
+        """
+        histories = np.asarray(contexts, dtype=np.int64)[:, [-k for k in self.offsets]]
+        rows, which = np.unique(histories, axis=0, return_inverse=True)
+        return np.asarray(np.exp(self.log_probs(rows))[which.reshape(-1), words], dtype=np.float64)

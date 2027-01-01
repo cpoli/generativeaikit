@@ -29,6 +29,16 @@ def letters(text: str) -> str:
     Every run of characters that are not letters becomes one space, as in
     Shannon's 1948 and 1951 experiments.
 
+    Parameters
+    ----------
+    text
+        Any text.
+
+    Returns
+    -------
+    str
+        The reduced text, 27 symbols at most.
+
     Examples
     --------
     >>> letters("To be, or not to be: that is the question.")
@@ -39,6 +49,16 @@ def letters(text: str) -> str:
 
 def encode_letters(text: str) -> IntArray:
     """Map a string over :data:`LETTERS` to ids 0-26 (the space is 0).
+
+    Parameters
+    ----------
+    text
+        A string over :data:`LETTERS`, as from :func:`letters`.
+
+    Returns
+    -------
+    numpy.ndarray
+        One id per character.
 
     Raises
     ------
@@ -63,6 +83,16 @@ def words(text: str) -> list[str]:
     """Split text into lower-case words and punctuation marks.
 
     Curly apostrophes are straightened, so ``"Caesar’s"`` is one word.
+
+    Parameters
+    ----------
+    text
+        Any text.
+
+    Returns
+    -------
+    list of str
+        The tokens in reading order.
 
     Examples
     --------
