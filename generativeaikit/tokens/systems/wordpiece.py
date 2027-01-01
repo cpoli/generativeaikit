@@ -54,7 +54,7 @@ class WordPieceTokenizer:
 
     @property
     def vocab_size(self) -> int:
-        """Number of pieces, ``[UNK]`` included."""
+        """Number of pieces, and so of ids, ``[UNK]`` included."""
         return len(self.vocab)
 
     def _word(self, word: str) -> list[int]:
@@ -74,6 +74,17 @@ class WordPieceTokenizer:
     def encode(self, text: str) -> list[int]:
         """Encode each chunk by greedy longest match.
 
+        Parameters
+        ----------
+        text
+            The text to encode.
+
+        Returns
+        -------
+        list of int
+            Token ids in text order; a chunk that cannot be segmented becomes a single id 0
+            (``[UNK]``).
+
         Examples
         --------
         >>> tok = train_wordpiece("hug hugs hugging pug pugs " * 10, 20)
@@ -83,11 +94,33 @@ class WordPieceTokenizer:
         return [i for chunk in pretokenize(text, "whitespace") for i in self._word(chunk)]
 
     def decode(self, ids: Sequence[int]) -> str:
-        """Concatenate the pieces with their ``##`` prefixes removed."""
+        """Concatenate the pieces with their ``##`` prefixes removed.
+
+        Parameters
+        ----------
+        ids
+            Token ids, each in ``range(vocab_size)``.
+
+        Returns
+        -------
+        str
+            The text; id 0 is written as ``[UNK]``.
+        """
         return "".join(self.vocab[i].removeprefix(CONTINUATION) for i in ids)
 
     def tokens(self, text: str) -> list[str]:
-        """The piece strings of :meth:`encode`."""
+        """Encode ``text`` and return the piece strings.
+
+        Parameters
+        ----------
+        text
+            The text to encode.
+
+        Returns
+        -------
+        list of str
+            One string per token, ``##`` prefixes included.
+        """
         return [self.vocab[i] for i in self.encode(text)]
 
 

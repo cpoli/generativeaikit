@@ -48,10 +48,12 @@ def plot_segmentation(pieces: Sequence[str], ax: Axes | None = None) -> Axes:
     pieces : sequence of str
         The token strings in order.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is created if omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     x = 0.0
@@ -82,14 +84,18 @@ def plot_curves(
     Parameters
     ----------
     x : array_like
+        Shared x values, shape ``(n,)``.
     curves : dict of str to array_like
         Label to y values, each the length of ``x``.
     xlabel, ylabel : str
+        Axis labels.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is created if omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     for label, y in curves.items():
@@ -109,15 +115,19 @@ def plot_patches(
     Parameters
     ----------
     patches : generativeaikit.tokens.core.base.Patches
+        The patch boundaries and entropies, from
+        :func:`~generativeaikit.tokens.systems.byte_ngram.entropy_patches`.
     data : bytes
         The patched input (its characters label the x axis when short).
     threshold : float, optional
         Drawn as a horizontal line.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is created if omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     t = np.arange(patches.length)
@@ -142,13 +152,16 @@ def plot_embedding_map(
     Parameters
     ----------
     emb : generativeaikit.tokens.core.base.Embeddings
+        The word vectors.
     words : sequence of str, optional
         The words to show (default: all).
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is created if omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     chosen = list(emb.words if words is None else words)
@@ -170,12 +183,16 @@ def plot_similarity(emb: Embeddings, words: Sequence[str], ax: Axes | None = Non
     Parameters
     ----------
     emb : generativeaikit.tokens.core.base.Embeddings
+        The word vectors.
     words : sequence of str
+        The words to compare, in row and column order.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is created if omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     U = emb.unit()[[emb.index(w) for w in words]]
@@ -192,11 +209,14 @@ def plot_glitch_report(report: GlitchReport, ax: Axes | None = None) -> Axes:
     Parameters
     ----------
     report : generativeaikit.tokens.core.base.GlitchReport
+        The indicators, from :func:`~generativeaikit.tokens.systems.glitch.glitch_report`.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is created if omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     counts = report.train_counts + 1

@@ -106,6 +106,17 @@ class ByteNGram:
     def entropies(self, data: bytes) -> FloatArray:
         """Next-byte entropy in bits at every position of ``data``.
 
+        Parameters
+        ----------
+        data
+            The bytes to score.
+
+        Returns
+        -------
+        numpy.ndarray
+            Shape ``(len(data),)``, between 0 and 8 bits. Entry ``t`` is the uncertainty about byte
+            ``t`` given the bytes before it.
+
         Examples
         --------
         >>> m = fit_byte_ngram(b"ab" * 200, order=2, smoothing=0.01)
@@ -123,7 +134,17 @@ class ByteNGram:
         return out
 
     def next_byte_probs(self, context: bytes) -> FloatArray:
-        """The smoothed next-byte distribution after ``context`` (256 entries, sums to 1).
+        """The smoothed next-byte distribution after ``context``.
+
+        Parameters
+        ----------
+        context
+            The preceding bytes; only the last ``order - 1`` matter, and it may be empty.
+
+        Returns
+        -------
+        numpy.ndarray
+            Shape ``(256,)``, the probability of each byte value.
 
         Examples
         --------

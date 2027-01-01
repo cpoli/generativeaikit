@@ -79,6 +79,16 @@ def bpe_compress(data: bytes, max_rounds: int = 256, min_count: int = 2) -> Comp
 def bpe_decompress(compressed: Compressed) -> bytes:
     """Invert :func:`bpe_compress` by expanding the table from the last entry back.
 
+    Parameters
+    ----------
+    compressed
+        The output of :func:`bpe_compress`.
+
+    Returns
+    -------
+    bytes
+        The original data.
+
     Examples
     --------
     >>> bpe_decompress(bpe_compress(b"to be or not to be"))

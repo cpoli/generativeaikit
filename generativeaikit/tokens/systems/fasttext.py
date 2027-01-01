@@ -39,6 +39,16 @@ else:  # Sphinx renders the annotations as numpy.ndarray, which intersphinx reso
 def fnv1a(text: str) -> int:
     """The 32-bit FNV-1a hash of the UTF-8 bytes of ``text`` (the hash fastText uses).
 
+    Parameters
+    ----------
+    text
+        The string to hash.
+
+    Returns
+    -------
+    int
+        The hash, in ``range(2**32)``.
+
     Examples
     --------
     >>> fnv1a("")
@@ -54,6 +64,19 @@ def fnv1a(text: str) -> int:
 
 def char_ngrams(word: str, n_min: int = 3, n_max: int = 6) -> list[str]:
     """Character n-grams of ``<word>``, shortest first; the padded word itself is excluded.
+
+    Parameters
+    ----------
+    word
+        The word, without the ``<`` and ``>`` padding.
+    n_min, n_max
+        Shortest and longest n-gram, in characters, padding included.
+
+    Returns
+    -------
+    list of str
+        The n-grams, with repeats if the word has them; empty if the padded word is no longer
+        than ``n_min``.
 
     Examples
     --------
@@ -80,8 +103,10 @@ class FastText:
         Input matrix of shape ``(len(words) + buckets, dim)``.
     buckets
         Number of hash buckets.
-    n_min, n_max
-        N-gram lengths.
+    n_min
+        Shortest n-gram, in characters, padding included.
+    n_max
+        Longest n-gram, in characters, padding included.
     losses
         Mean loss per pair of each epoch.
     """
@@ -94,7 +119,19 @@ class FastText:
     losses: FloatArray
 
     def subword_rows(self, word: str) -> list[int]:
-        """Bucket rows of the n-grams of ``word``."""
+        """Return the rows of ``rows`` that the n-grams of ``word`` hash to.
+
+        Parameters
+        ----------
+        word
+            Any word, in the vocabulary or not.
+
+        Returns
+        -------
+        list of int
+            One row index of ``rows`` per n-gram, at least ``len(words)``; n-grams whose hashes
+            collide share a row.
+        """
         V = len(self.words)
         return [V + fnv1a(g) % self.buckets for g in char_ngrams(word, self.n_min, self.n_max)]
 
@@ -102,6 +139,16 @@ class FastText:
         """Vector of any word: its own row (if in the vocabulary) averaged with its n-gram rows.
 
         A word with neither gets the zero vector.
+
+        Parameters
+        ----------
+        word
+            Any word, in the vocabulary or not.
+
+        Returns
+        -------
+        numpy.ndarray
+            The vector, shape ``(dim,)``.
         """
         ids = self.subword_rows(word)
         if word in self.words:
@@ -112,6 +159,11 @@ class FastText:
 
     def embeddings(self, words: Sequence[str] | None = None) -> Embeddings:
         """Vectors of ``words`` (default: the vocabulary), out-of-vocabulary allowed.
+
+        Parameters
+        ----------
+        words
+            The words to embed; ``None`` means the whole vocabulary.
 
         Returns
         -------

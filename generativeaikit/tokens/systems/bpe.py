@@ -162,7 +162,7 @@ class BPETokenizer:
 
     @property
     def vocab_size(self) -> int:
-        """Base symbols plus merges."""
+        """Number of ids, the base symbols plus one per merge."""
         return len(self.vocab)
 
     def _symbols(self, chunk: str) -> list[int]:
@@ -187,6 +187,16 @@ class BPETokenizer:
         rng
             Required when ``dropout > 0``.
 
+        Returns
+        -------
+        list of int
+            Token ids in text order; characters never seen in training become id 0 (``<unk>``).
+
+        Raises
+        ------
+        ValueError
+            ``dropout`` is positive and ``rng`` is missing.
+
         Examples
         --------
         >>> tok = train_bpe("low lower lowest " * 20, 10)
@@ -206,14 +216,36 @@ class BPETokenizer:
         return out
 
     def decode(self, ids: Sequence[int]) -> str:
-        """Concatenate the symbols, drop the marker and undo the meta space."""
+        """Concatenate the symbols, drop the end-of-word marker and undo the meta space.
+
+        Parameters
+        ----------
+        ids
+            Token ids, each in ``range(vocab_size)``.
+
+        Returns
+        -------
+        str
+            The text; id 0 is written as ``<unk>``.
+        """
         text = "".join(self.vocab[i] for i in ids)
         if self.end_of_word:
             text = text.replace(self.end_of_word, "")
         return text.replace(META, " ") if self.pretokenizer == "meta" else text
 
     def tokens(self, text: str) -> list[str]:
-        """The symbol strings of :meth:`encode`."""
+        """Encode ``text`` without dropout and return the symbol strings.
+
+        Parameters
+        ----------
+        text
+            The text to encode.
+
+        Returns
+        -------
+        list of str
+            One string per token, end-of-word marker included.
+        """
         return [self.vocab[i] for i in self.encode(text)]
 
 
@@ -303,17 +335,47 @@ class ByteBPETokenizer:
 
     @property
     def vocab_size(self) -> int:
-        """256 bytes plus merges."""
+        """Number of ids, the 256 byte values plus one per merge."""
         return 256 + len(self.merges)
 
     def token_bytes(self, i: int) -> bytes:
-        """The bytes token ``i`` stands for."""
+        """Return the bytes that token ``i`` stands for.
+
+        Parameters
+        ----------
+        i
+            A token id in ``range(vocab_size)``.
+
+        Returns
+        -------
+        bytes
+            One byte for a base token, the concatenation of both parts for a merge.
+        """
         return self._bytes[i]
 
     def encode(
         self, text: str, dropout: float = 0.0, rng: np.random.Generator | None = None
     ) -> list[int]:
-        """Encode ``text``; ``dropout`` and ``rng`` as in :meth:`BPETokenizer.encode`.
+        """Encode ``text``; ``dropout > 0`` samples a segmentation (BPE-dropout).
+
+        Parameters
+        ----------
+        text
+            The text to encode.
+        dropout
+            Probability of skipping each candidate merge at every step; ``0`` is ordinary BPE.
+        rng
+            Generator that draws the skipped merges; required when ``dropout > 0``.
+
+        Returns
+        -------
+        list of int
+            Token ids in text order. No text is out of vocabulary.
+
+        Raises
+        ------
+        ValueError
+            ``dropout`` is positive and ``rng`` is missing.
 
         Examples
         --------
@@ -334,7 +396,18 @@ class ByteBPETokenizer:
         return out
 
     def decode(self, ids: Sequence[int]) -> str:
-        """Join the bytes and decode UTF-8 (invalid sequences become U+FFFD)."""
+        """Join the bytes of the tokens and decode them as UTF-8.
+
+        Parameters
+        ----------
+        ids
+            Token ids, each in ``range(vocab_size)``.
+
+        Returns
+        -------
+        str
+            The text. Ids that cut a multi-byte character in two give U+FFFD there.
+        """
         return b"".join(self._bytes[i] for i in ids).decode("utf-8", errors="replace")
 
 

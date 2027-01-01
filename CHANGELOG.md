@@ -179,6 +179,8 @@
   what each function returns.
 - `autoencoders`: the API reference describes every parameter, with its shape, and what each
   function returns.
+- `tokens`: the API reference describes every parameter, with its shape, and what each
+  function returns.
 - `alignment`: the API reference describes every parameter, with its shape, and what each
   function returns.
 - `recurrent`: the API reference describes every parameter, with its shape, and what each

@@ -23,6 +23,16 @@ else:  # Sphinx renders the annotations as numpy.ndarray, which intersphinx reso
 def log_sigmoid(x: FloatArray) -> FloatArray:
     """``log(1 / (1 + exp(-x)))`` without overflow.
 
+    Parameters
+    ----------
+    x
+        Logits, any shape.
+
+    Returns
+    -------
+    numpy.ndarray
+        Same shape as ``x``, always negative.
+
     Examples
     --------
     >>> import numpy as np
@@ -79,6 +89,19 @@ def keep_probability(counts: ArrayLike, t: float) -> FloatArray:
     word with probability :math:`\\min(1, \\sqrt{t/f} + t/f)`; ``t = 0``
     disables subsampling.
 
+    Parameters
+    ----------
+    counts
+        Count of each word in the training text.
+    t
+        Threshold on the relative frequency; words much more frequent than ``t`` are mostly
+        dropped.
+
+    Returns
+    -------
+    numpy.ndarray
+        One probability per word, same shape as ``counts``.
+
     Examples
     --------
     >>> keep_probability([1, 99], 0.0).tolist()
@@ -97,6 +120,19 @@ def keep_probability(counts: ArrayLike, t: float) -> FloatArray:
 
 def skipgram_pairs(ids: ArrayLike, window: int) -> tuple[IntArray, IntArray]:
     """Every (center, context) pair at distance at most ``window``.
+
+    Parameters
+    ----------
+    ids
+        Word ids in text order.
+    window
+        Largest distance between the two words.
+
+    Returns
+    -------
+    tuple of numpy.ndarray
+        The center ids and the context ids, two arrays of equal length. Each pair of positions
+        appears twice, once in each direction.
 
     Examples
     --------

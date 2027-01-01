@@ -33,7 +33,21 @@ else:  # Sphinx renders the annotations as numpy.ndarray, which intersphinx reso
 
 
 def term_document(documents: Sequence[Sequence[str]], vocab: Vocab) -> FloatArray:
-    """Count matrix of shape ``(len(vocab), len(documents))``; unknown words are dropped.
+    """Count each vocabulary word in each document; unknown words are dropped.
+
+    The matrix has shape ``(len(vocab), len(documents))``.
+
+    Parameters
+    ----------
+    documents
+        The documents, each a sequence of words.
+    vocab
+        The words to count, one row each.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``X[i, j]`` is how often word ``i`` occurs in document ``j``.
 
     Examples
     --------
@@ -53,6 +67,16 @@ def log_entropy(X: FloatArray) -> FloatArray:
     A word spread evenly over all documents gets weight 0; a word confined to
     one document keeps weight 1 (Dumais, 1991).
 
+    Parameters
+    ----------
+    X
+        Term-document counts, one row per word, as from :func:`term_document`.
+
+    Returns
+    -------
+    numpy.ndarray
+        The weighted matrix, same shape as ``X``.
+
     Examples
     --------
     >>> W = log_entropy(np.array([[1.0, 1.0], [2.0, 0.0]]))
@@ -71,6 +95,18 @@ def log_entropy(X: FloatArray) -> FloatArray:
 
 def rank_k(X: FloatArray, k: int) -> FloatArray:
     """The best rank-``k`` approximation of ``X`` from its SVD.
+
+    Parameters
+    ----------
+    X
+        Any matrix, shape ``(m, n)``.
+    k
+        Number of singular values kept; from ``min(m, n)`` on, the result equals ``X``.
+
+    Returns
+    -------
+    numpy.ndarray
+        The approximation, shape ``(m, n)``.
 
     Examples
     --------

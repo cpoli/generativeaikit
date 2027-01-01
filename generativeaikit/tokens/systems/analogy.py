@@ -33,6 +33,25 @@ def _scores(emb: Embeddings, a: str, b: str, c: str) -> np.ndarray:
 def analogy(emb: Embeddings, a: str, b: str, c: str, k: int = 5) -> list[str]:
     """The ``k`` best answers to ``a : b :: c : ?`` by 3CosAdd, the query words excluded.
 
+    Parameters
+    ----------
+    emb
+        The word vectors; they are scaled to unit length first.
+    a, b, c
+        The query words: ``a`` is to ``b`` as ``c`` is to the answer.
+    k
+        Number of answers, at most ``len(emb.words) - 3``.
+
+    Returns
+    -------
+    list of str
+        The answers, best first.
+
+    Raises
+    ------
+    KeyError
+        A word is not in the vocabulary.
+
     References
     ----------
     T. Mikolov, W. Yih and G. Zweig, "Linguistic regularities in continuous
@@ -53,6 +72,25 @@ def analogy(emb: Embeddings, a: str, b: str, c: str, k: int = 5) -> list[str]:
 
 def analogy_rank(emb: Embeddings, a: str, b: str, c: str, d: str) -> int:
     """Rank of ``d`` (1 = best) among the candidate answers to ``a : b :: c : ?``.
+
+    Parameters
+    ----------
+    emb
+        The word vectors; they are scaled to unit length first.
+    a, b, c
+        The query words: ``a`` is to ``b`` as ``c`` is to the answer.
+    d
+        The expected answer, different from the query words.
+
+    Returns
+    -------
+    int
+        One more than the number of candidates that score above ``d``.
+
+    Raises
+    ------
+    KeyError
+        A word is not in the vocabulary.
 
     Examples
     --------

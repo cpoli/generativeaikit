@@ -47,13 +47,35 @@ class Tokenizer(Protocol):
 
     @property
     def vocab_size(self) -> int:
-        """Number of distinct ids, specials included."""
+        """Number of distinct token ids, special tokens included."""
 
     def encode(self, text: str) -> list[int]:
-        """Map ``text`` to a list of token ids."""
+        """Map ``text`` to a list of token ids.
+
+        Parameters
+        ----------
+        text
+            The text to encode.
+
+        Returns
+        -------
+        list of int
+            One id per token, in text order.
+        """
 
     def decode(self, ids: Sequence[int]) -> str:
-        """Map token ids back to text."""
+        """Map token ids back to text.
+
+        Parameters
+        ----------
+        ids
+            Token ids, each in ``range(vocab_size)``.
+
+        Returns
+        -------
+        str
+            The text the ids stand for.
+        """
 
 
 def round_trips(tokenizer: Tokenizer, text: str) -> bool:
@@ -108,7 +130,10 @@ class Compressed:
 
     @property
     def ratio(self) -> float:
-        """Compressed size over original size, table included (3 bytes per entry)."""
+        """Compressed size over original size, counting 3 bytes per table entry.
+
+        Below 1 the data shrank; an empty input gives 0.
+        """
         return (len(self.data) + 3 * len(self.table)) / max(self.original_length, 1)
 
 
@@ -131,11 +156,28 @@ class Vocab:
         return len(self.words)
 
     def index(self) -> dict[str, int]:
-        """Return the word-to-id mapping."""
+        """Return the word-to-id mapping.
+
+        Returns
+        -------
+        dict of str to int
+            The id of each word, which is its position in ``words``.
+        """
         return {w: i for i, w in enumerate(self.words)}
 
     def encode(self, tokens: Sequence[str]) -> IntArray:
-        """Map words to ids, dropping out-of-vocabulary words."""
+        """Map words to ids, dropping out-of-vocabulary words.
+
+        Parameters
+        ----------
+        tokens
+            Words in text order.
+
+        Returns
+        -------
+        numpy.ndarray
+            Integer ids of the known words, in order; shorter than ``tokens`` when some are unknown.
+        """
         lookup = self.index()
         return np.array([lookup[t] for t in tokens if t in lookup], dtype=np.int64)
 
@@ -164,33 +206,106 @@ class Embeddings:
 
     @property
     def dim(self) -> int:
-        """Vector dimension."""
+        """Length of each word vector, the number of columns of ``vectors``."""
         return int(self.vectors.shape[1])
 
     def index(self, word: str) -> int:
-        """Row of ``word``; raises ``KeyError`` for an unknown word."""
+        """Return the row that holds the vector of ``word``.
+
+        Parameters
+        ----------
+        word
+            A word of ``words``.
+
+        Returns
+        -------
+        int
+            Its row in ``vectors``.
+
+        Raises
+        ------
+        KeyError
+            ``word`` is not in ``words``.
+        """
         try:
             return self.words.index(word)
         except ValueError:
             raise KeyError(word) from None
 
     def vector(self, word: str) -> FloatArray:
-        """The vector of ``word``."""
+        """Return the vector of ``word``.
+
+        Parameters
+        ----------
+        word
+            A word of ``words``.
+
+        Returns
+        -------
+        numpy.ndarray
+            Shape ``(dim,)``, as trained (not normalised).
+
+        Raises
+        ------
+        KeyError
+            ``word`` is not in ``words``.
+        """
         return np.asarray(self.vectors[self.index(word)])
 
     def unit(self) -> FloatArray:
-        """Rows scaled to unit length (zero rows stay zero)."""
+        """Scale every row to unit length (zero rows stay zero).
+
+        Returns
+        -------
+        numpy.ndarray
+            Shape ``(len(words), dim)``; the product of two rows is their cosine similarity.
+        """
         norms = np.linalg.norm(self.vectors, axis=1, keepdims=True)
         out: FloatArray = self.vectors / np.where(norms == 0, 1.0, norms)
         return out
 
     def similarity(self, a: str, b: str) -> float:
-        """Cosine similarity of two words."""
+        """Cosine similarity of the vectors of two words.
+
+        Parameters
+        ----------
+        a, b
+            Words of ``words``.
+
+        Returns
+        -------
+        float
+            The cosine of the angle between their vectors, in ``[-1, 1]``; 0 if either
+            vector is zero.
+
+        Raises
+        ------
+        KeyError
+            ``a`` or ``b`` is not in ``words``.
+        """
         U = self.unit()
         return float(U[self.index(a)] @ U[self.index(b)])
 
     def nearest(self, word: str, k: int = 5) -> list[tuple[str, float]]:
-        """The ``k`` words most cosine-similar to ``word``, excluding itself."""
+        """The ``k`` words most cosine-similar to ``word``, excluding itself.
+
+        Parameters
+        ----------
+        word
+            The query word.
+        k
+            Number of neighbours, at most ``len(words) - 1``.
+
+        Returns
+        -------
+        list of tuple
+            ``(word, cosine similarity)`` pairs, most similar first.
+
+        Raises
+        ------
+        KeyError
+            ``word`` is not in ``words``.
+        """
         U = self.unit()
         i = self.index(word)
         scores = U @ U[i]
@@ -219,11 +334,22 @@ class Patches:
 
     @property
     def sizes(self) -> IntArray:
-        """Length of every patch."""
+        """Length of every patch in bytes, shape ``(len(starts),)``; they sum to ``length``."""
         return np.diff(np.append(self.starts, self.length)).astype(np.int64)
 
     def split(self, data: bytes) -> list[bytes]:
-        """Cut ``data`` (the patched input) into its patches."""
+        """Cut ``data`` into its patches.
+
+        Parameters
+        ----------
+        data
+            The bytes that were patched, ``length`` of them.
+
+        Returns
+        -------
+        list of bytes
+            The patches in order; joined, they give ``data`` back.
+        """
         ends = np.append(self.starts, self.length)[1:].tolist()
         return [data[s:e] for s, e in zip(self.starts.tolist(), ends, strict=True)]
 
@@ -272,7 +398,18 @@ class GlitchReport:
     flagged: IntArray
 
     def precision(self, truth: Any) -> float:
-        """Fraction of ``flagged`` that lies in the id collection ``truth``."""
+        """Fraction of ``flagged`` that lies in the id collection ``truth``.
+
+        Parameters
+        ----------
+        truth
+            Ids of the tokens that really are under-trained (any iterable of integers).
+
+        Returns
+        -------
+        float
+            True positives over flagged tokens, in ``[0, 1]``; 0 when nothing is flagged.
+        """
         if len(self.flagged) == 0:
             return 0.0
         truth_set = {int(t) for t in truth}

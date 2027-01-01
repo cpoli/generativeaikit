@@ -40,6 +40,20 @@ else:  # Sphinx renders the annotations as numpy.ndarray, which intersphinx reso
 def glove_weight(x: ArrayLike, x_max: float = 100.0, alpha: float = 0.75) -> FloatArray:
     """The GloVe weighting function ``min(1, (x / x_max) ** alpha)``.
 
+    Parameters
+    ----------
+    x
+        Co-occurrence counts, any shape.
+    x_max
+        Count from which the weight is 1.
+    alpha
+        Exponent below ``x_max``; smaller values give rare pairs more weight.
+
+    Returns
+    -------
+    numpy.ndarray
+        Weights in ``[0, 1]``, same shape as ``x``; a zero count has weight 0.
+
     Examples
     --------
     >>> glove_weight([0.0, 50.0, 200.0], x_max=100.0, alpha=1.0).tolist()
@@ -65,6 +79,21 @@ def glove_loss(
     each pair adds :math:`f r^2`, and :math:`2 f r` flows to
     :math:`\\tilde w_j` (times :math:`w_i`), :math:`w_i` (times
     :math:`\\tilde w_j`) and both biases.
+
+    Parameters
+    ----------
+    W
+        Word vectors, shape ``(V, d)``.
+    C
+        Context vectors, shape ``(V, d)``.
+    b, c
+        Word and context biases, shape ``(V,)`` each.
+    i, j
+        Word and context ids of the pairs, shape ``(P,)`` each.
+    x
+        Co-occurrence count of each pair, positive, shape ``(P,)``.
+    weight
+        Weight :math:`f` of each pair, shape ``(P,)``, from :func:`glove_weight`.
 
     Returns
     -------

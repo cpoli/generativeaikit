@@ -37,7 +37,19 @@ else:  # Sphinx renders the annotations as numpy.ndarray, which intersphinx reso
 
 
 def train_counts(ids: ArrayLike, vocab_size: int) -> IntArray:
-    """Occurrences of every token id in ``ids``.
+    """Count how often every token id occurs in ``ids``.
+
+    Parameters
+    ----------
+    ids
+        Token ids of the training data.
+    vocab_size
+        Size of the tokenizer vocabulary, including ids that never occur.
+
+    Returns
+    -------
+    numpy.ndarray
+        Integer counts, shape ``(vocab_size,)``; 0 marks a token the model never saw.
 
     Examples
     --------
@@ -65,6 +77,20 @@ def bigram_loss(
     :math:`\\nabla_E = G U` and :math:`\\nabla_U = G^\\top E`. A token that
     never occurs as a context has :math:`r_i = 0` and a zero row of
     :math:`\\nabla_E`.
+
+    Parameters
+    ----------
+    E
+        Input embeddings, shape ``(V, d)``.
+    U
+        Output embeddings, shape ``(V, d)``.
+    C
+        Bigram counts, shape ``(V, V)``: ``C[i, j]`` is how often token ``j`` follows token ``i``.
+
+    Returns
+    -------
+    tuple
+        The loss in nats per bigram, the gradient for ``E`` and the gradient for ``U``.
 
     Examples
     --------

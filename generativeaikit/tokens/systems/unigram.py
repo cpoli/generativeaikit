@@ -73,7 +73,7 @@ class UnigramTokenizer:
 
     @property
     def vocab_size(self) -> int:
-        """Number of pieces, ``<unk>`` included."""
+        """Number of pieces, and so of ids, ``<unk>`` included."""
         return len(self.pieces)
 
     def _edges(self, word: str) -> list[list[tuple[int, int]]]:
@@ -93,6 +93,16 @@ class UnigramTokenizer:
 
     def segment(self, word: str) -> list[int]:
         """Viterbi: the most probable segmentation of one chunk, as ids.
+
+        Parameters
+        ----------
+        word
+            One pre-tokenized chunk.
+
+        Returns
+        -------
+        list of int
+            Ids of the pieces in order; a character no piece covers becomes id 0 (``<unk>``).
 
         Examples
         --------
@@ -120,7 +130,20 @@ class UnigramTokenizer:
         return out[::-1]
 
     def log_marginal(self, word: str, alpha: float = 1.0) -> float:
-        """``log sum_x P(x)^alpha`` over all segmentations ``x`` (forward algorithm)."""
+        """``log sum_x P(x)^alpha`` over all segmentations ``x`` (forward algorithm).
+
+        Parameters
+        ----------
+        word
+            One pre-tokenized chunk.
+        alpha
+            Exponent on the segmentation probabilities; 1 gives the likelihood of ``word``.
+
+        Returns
+        -------
+        float
+            The natural log of the sum.
+        """
         return float(self._forward(self._edges(word), alpha)[-1])
 
     def _forward(self, edges: list[list[tuple[int, int]]], alpha: float) -> FloatArray:
@@ -156,6 +179,20 @@ class UnigramTokenizer:
         Forward-filtering, backward-sampling over the lattice; ``alpha -> inf``
         tends to Viterbi and ``alpha = 0`` is uniform over segmentations.
 
+        Parameters
+        ----------
+        word
+            One pre-tokenized chunk.
+        alpha
+            Exponent on the segmentation probabilities; larger values stay closer to Viterbi.
+        rng
+            Generator that draws the segmentation.
+
+        Returns
+        -------
+        list of int
+            Ids of the sampled pieces in order.
+
         Examples
         --------
         >>> tok = UnigramTokenizer(("<unk>", "a", "b", "ab"), np.log([1e-9, 0.3, 0.3, 0.4]))
@@ -180,6 +217,20 @@ class UnigramTokenizer:
     ) -> list[int]:
         """Viterbi-encode ``text``, or sample each chunk when ``alpha`` is given.
 
+        Parameters
+        ----------
+        text
+            The text to encode.
+        alpha
+            Sampling exponent, as in :meth:`sample`; ``None`` takes the most probable segmentation.
+        rng
+            Generator for sampling; required when ``alpha`` is given.
+
+        Returns
+        -------
+        list of int
+            Token ids in text order; a character no piece covers becomes id 0 (``<unk>``).
+
         Raises
         ------
         ValueError
@@ -197,13 +248,34 @@ class UnigramTokenizer:
         return out
 
     def decode(self, ids: Sequence[int]) -> str:
-        """Concatenate the pieces, turning :data:`~generativeaikit.tokens.utils.text.META` into
-        spaces."""
+        """Concatenate the pieces and turn the meta space back into spaces.
+
+        Parameters
+        ----------
+        ids
+            Token ids, each in ``range(vocab_size)``.
+
+        Returns
+        -------
+        str
+            The text; id 0 is written as ``<unk>``.
+        """
         text = "".join(self.pieces[i] for i in ids)
         return text.replace(META, " ") if self.pretokenizer == "meta" else text
 
     def tokens(self, text: str) -> list[str]:
-        """The piece strings of the Viterbi encoding."""
+        """Encode ``text`` by Viterbi and return the piece strings.
+
+        Parameters
+        ----------
+        text
+            The text to encode.
+
+        Returns
+        -------
+        list of str
+            One string per token.
+        """
         return [self.pieces[i] for i in self.encode(text)]
 
 

@@ -37,6 +37,16 @@ def split_whitespace(text: str) -> list[str]:
 
     Each whitespace character is its own chunk, so the split is lossless.
 
+    Parameters
+    ----------
+    text
+        The text to split.
+
+    Returns
+    -------
+    list of str
+        The chunks in order.
+
     Examples
     --------
     >>> split_whitespace("To be,  or")
@@ -53,6 +63,17 @@ def split_meta(text: str) -> list[str]:
     whitespace (newlines, tabs) is kept as one-character chunks, where
     SentencePiece would treat each line as a separate sentence.
 
+    Parameters
+    ----------
+    text
+        The text to split.
+
+    Returns
+    -------
+    list of str
+        The chunks in order; joined, they give ``text`` with its spaces replaced by
+        :data:`META`.
+
     Examples
     --------
     >>> split_meta("To be or\\nnot")
@@ -63,6 +84,16 @@ def split_meta(text: str) -> list[str]:
 
 def split_bytelevel(text: str) -> list[str]:
     """GPT-2's regex pre-tokenization: words keep their leading space.
+
+    Parameters
+    ----------
+    text
+        The text to split.
+
+    Returns
+    -------
+    list of str
+        The chunks in order; joined, they give ``text`` back.
 
     Examples
     --------
@@ -79,6 +110,19 @@ PRETOKENIZERS = {"whitespace": split_whitespace, "meta": split_meta, "bytelevel"
 def pretokenize(text: str, mode: str) -> list[str]:
     """Apply the pre-tokenizer named ``mode`` (a key of :data:`PRETOKENIZERS`).
 
+    Parameters
+    ----------
+    text
+        The text to split.
+    mode
+        ``"whitespace"`` (:func:`split_whitespace`), ``"meta"`` (:func:`split_meta`) or
+        ``"bytelevel"`` (:func:`split_bytelevel`).
+
+    Returns
+    -------
+    list of str
+        The chunks in order.
+
     Raises
     ------
     ValueError
@@ -91,6 +135,16 @@ def pretokenize(text: str, mode: str) -> list[str]:
 
 def word_tokens(text: str) -> list[str]:
     """Lower-case words (letters with an optional inner apostrophe) for embeddings.
+
+    Parameters
+    ----------
+    text
+        The text to split.
+
+    Returns
+    -------
+    list of str
+        The words in order; digits, punctuation and letters outside ``a-z`` are dropped.
 
     Examples
     --------

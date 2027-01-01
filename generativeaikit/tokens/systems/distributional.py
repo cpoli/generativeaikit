@@ -38,6 +38,20 @@ else:  # Sphinx renders the annotations as numpy.ndarray, which intersphinx reso
 def build_vocab(tokens: Sequence[str], min_count: int = 1, max_size: int | None = None) -> Vocab:
     """Count words and keep the frequent ones, most frequent first (ties alphabetical).
 
+    Parameters
+    ----------
+    tokens
+        Words in text order.
+    min_count
+        Drop words that occur fewer times than this.
+    max_size
+        Keep at most this many words (default: no limit).
+
+    Returns
+    -------
+    generativeaikit.tokens.core.base.Vocab
+        The kept words and their counts.
+
     Examples
     --------
     >>> v = build_vocab("to be or not to be".split(), min_count=2)
@@ -95,6 +109,20 @@ def ppmi(X: FloatArray, alpha: float = 0.75) -> FloatArray:
 
     Rows or columns without counts get zeros.
 
+    Parameters
+    ----------
+    X
+        Co-occurrence counts, shape ``(n_words, n_contexts)``, for example from
+        :func:`cooccurrence`.
+    alpha
+        Exponent applied to the context counts; 1 is plain PPMI, and smaller values lower the
+        scores of rare contexts.
+
+    Returns
+    -------
+    numpy.ndarray
+        Same shape as ``X``, in nats, never negative.
+
     References
     ----------
     O. Levy, Y. Goldberg and I. Dagan, "Improving distributional similarity
@@ -120,6 +148,20 @@ def ppmi(X: FloatArray, alpha: float = 0.75) -> FloatArray:
 
 def ppmi_embeddings(tokens: Sequence[str], vocab: Vocab, window: int = 2) -> Embeddings:
     """Sparse PPMI word vectors: the rows of :func:`ppmi` of the co-occurrence matrix.
+
+    Parameters
+    ----------
+    tokens
+        Words in text order; out-of-vocabulary words are dropped before counting.
+    vocab
+        The words to embed, which are also the contexts.
+    window
+        Context radius, in words.
+
+    Returns
+    -------
+    generativeaikit.tokens.core.base.Embeddings
+        Vectors of dimension ``len(vocab)``, one coordinate per context word.
 
     References
     ----------

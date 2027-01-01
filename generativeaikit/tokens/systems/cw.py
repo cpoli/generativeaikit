@@ -58,7 +58,18 @@ class WindowScorer:
     w2: FloatArray
 
     def score(self, windows: IntArray) -> FloatArray:
-        """Scores of windows given as id arrays of shape ``(B, n)``."""
+        """Score windows of words.
+
+        Parameters
+        ----------
+        windows
+            Word ids, shape ``(B, n)``: one window of ``n`` words per row.
+
+        Returns
+        -------
+        numpy.ndarray
+            Shape ``(B,)``, one unnormalised score per window; higher means more plausible.
+        """
         x = self.E[windows].reshape(len(windows), -1)
         return np.asarray(np.tanh(x @ self.W1.T + self.b1) @ self.w2)
 
@@ -75,6 +86,15 @@ def cw_loss(
     :math:`\\nabla_{z} = \\delta w_2 (1 - a^2)`,
     :math:`\\nabla_{W_1} = \\nabla_z x^\\top` and
     :math:`\\nabla_x = W_1^\\top \\nabla_z`, scattered back to the table.
+
+    Parameters
+    ----------
+    model
+        The scorer's parameters.
+    windows
+        Word ids of the real windows, shape ``(B, n)``.
+    corrupt
+        The same windows with the centre word replaced, shape ``(B, n)``.
 
     Returns
     -------

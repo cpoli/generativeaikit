@@ -47,15 +47,37 @@ class ByteTokenizer:
 
     @property
     def vocab_size(self) -> int:
-        """256 bytes plus 3 specials."""
+        """Number of ids (259), the 256 byte values plus 3 specials."""
         return 256 + BYTE_OFFSET
 
     def encode(self, text: str) -> list[int]:
-        """UTF-8 bytes of ``text``, each shifted by :data:`BYTE_OFFSET`."""
+        """UTF-8 bytes of ``text``, each shifted by :data:`BYTE_OFFSET`.
+
+        Parameters
+        ----------
+        text
+            The text to encode.
+
+        Returns
+        -------
+        list of int
+            One id per UTF-8 byte, in ``range(3, 259)``; no end-of-sequence id is added.
+        """
         return [b + BYTE_OFFSET for b in text.encode("utf-8")]
 
     def decode(self, ids: Sequence[int]) -> str:
-        """Drop the specials and decode the bytes (invalid UTF-8 becomes U+FFFD)."""
+        """Drop the special ids and decode the remaining bytes as UTF-8.
+
+        Parameters
+        ----------
+        ids
+            Token ids, each in ``range(vocab_size)``.
+
+        Returns
+        -------
+        str
+            The text; invalid UTF-8 becomes U+FFFD.
+        """
         return bytes(i - BYTE_OFFSET for i in ids if i >= BYTE_OFFSET).decode(
             "utf-8", errors="replace"
         )
@@ -63,6 +85,18 @@ class ByteTokenizer:
 
 def bytes_per_token(tokenizer: Tokenizer, text: str) -> float:
     """Compression: UTF-8 bytes of ``text`` per token (1.0 for :class:`ByteTokenizer`).
+
+    Parameters
+    ----------
+    tokenizer
+        Any tokenizer.
+    text
+        The text to measure on.
+
+    Returns
+    -------
+    float
+        Average bytes per token; higher means shorter sequences. An empty text gives 0.
 
     Examples
     --------
@@ -73,11 +107,25 @@ def bytes_per_token(tokenizer: Tokenizer, text: str) -> float:
 
 
 def changed_tokens(tokenizer: Tokenizer, text: str, edited: str) -> int:
-    """Tokens of ``edited`` outside the prefix and suffix it shares with ``text``.
+    """Count the tokens that an edit from ``text`` to ``edited`` changes.
 
     A measure of how far a small edit spreads in token space: after the
     longest common prefix and suffix of the two encodings are removed, the
     longer remainder is counted.
+
+    Parameters
+    ----------
+    tokenizer
+        Any tokenizer.
+    text
+        The original text.
+    edited
+        The text after the edit.
+
+    Returns
+    -------
+    int
+        Number of tokens in the longer remainder; 0 when the encodings are equal.
 
     Examples
     --------

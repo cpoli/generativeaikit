@@ -42,6 +42,25 @@ def bias_direction(emb: Embeddings, pairs: Sequence[tuple[str, str]]) -> FloatAr
 
     The sign is chosen so that the first word of the first pair projects positively.
 
+    Parameters
+    ----------
+    emb
+        The word vectors; they are scaled to unit length first.
+    pairs
+        Word pairs that differ in the attribute, such as ``("he", "she")``.
+
+    Returns
+    -------
+    numpy.ndarray
+        The direction :math:`g`, a unit vector of shape ``(dim,)``.
+
+    Raises
+    ------
+    ValueError
+        ``pairs`` is empty.
+    KeyError
+        A word is not in the vocabulary.
+
     Examples
     --------
     >>> import numpy as np
@@ -67,6 +86,26 @@ def bias_direction(emb: Embeddings, pairs: Sequence[tuple[str, str]]) -> FloatAr
 def direct_bias(emb: Embeddings, words: Sequence[str], g: FloatArray) -> float:
     """Mean ``|cos(w, g)|`` over ``words``: Bolukbasi et al.'s DirectBias with c = 1.
 
+    Parameters
+    ----------
+    emb
+        The word vectors; they are scaled to unit length first.
+    words
+        Words that should be neutral, such as occupations.
+    g
+        Bias direction, shape ``(dim,)``, for example from :func:`bias_direction`; its length does
+        not matter.
+
+    Returns
+    -------
+    float
+        Between 0 (no component along ``g``) and 1 (every word parallel to ``g``).
+
+    Raises
+    ------
+    KeyError
+        A word is not in the vocabulary.
+
     Examples
     --------
     >>> import numpy as np
@@ -81,6 +120,26 @@ def direct_bias(emb: Embeddings, words: Sequence[str], g: FloatArray) -> float:
 
 def neutralize(emb: Embeddings, words: Sequence[str], g: FloatArray) -> Embeddings:
     """Unit vectors with the ``g`` component removed from ``words`` (others are only normalised).
+
+    Parameters
+    ----------
+    emb
+        The word vectors; they are scaled to unit length first.
+    words
+        Words to make neutral.
+    g
+        Bias direction, shape ``(dim,)``, for example from :func:`bias_direction`; its length does
+        not matter.
+
+    Returns
+    -------
+    generativeaikit.tokens.core.base.Embeddings
+        New unit vectors for every word; ``emb`` is unchanged.
+
+    Raises
+    ------
+    KeyError
+        A word is not in the vocabulary.
 
     References
     ----------
@@ -111,6 +170,26 @@ def equalize(emb: Embeddings, pairs: Sequence[tuple[str, str]], g: FloatArray) -
 
     After equalizing, both words of a pair are equidistant from every
     neutralized word.
+
+    Parameters
+    ----------
+    emb
+        The word vectors; they are scaled to unit length first.
+    pairs
+        Word pairs that differ in the attribute, such as ``("he", "she")``.
+    g
+        Bias direction, shape ``(dim,)``, for example from :func:`bias_direction`; its length does
+        not matter.
+
+    Returns
+    -------
+    generativeaikit.tokens.core.base.Embeddings
+        New unit vectors for every word; those outside ``pairs`` are only normalised.
+
+    Raises
+    ------
+    KeyError
+        A word is not in the vocabulary.
 
     Examples
     --------
