@@ -40,6 +40,25 @@ def newton_schulz(
     :math:`UV^\\top`; the default quintic converges faster but only to singular values
     in roughly ``[0.7, 1.2]``.
 
+    Parameters
+    ----------
+    G
+        ``(rows, cols)`` matrix.
+    steps
+        Number of iterations.
+    coefficients
+        The three polynomial coefficients ``(a, b, c)``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(rows, cols)`` approximation of the orthogonal factor.
+
+    Raises
+    ------
+    ValueError
+        ``G`` is not a finite matrix, or there are not three coefficients.
+
     References
     ----------
     K. Jordan et al., "Muon: an optimizer for hidden layers in neural networks", 2024,
@@ -74,6 +93,19 @@ class Muon(nn.Optimizer):
     ``p <- p - lr * sqrt(max(1, rows / cols)) * newton_schulz(direction)``. Only for
     2-D hidden weights: train embeddings, heads, gains and biases with AdamW (see
     :func:`muon_param_groups` and :class:`OptimizerGroup`).
+
+    Parameters
+    ----------
+    params
+        The weight matrices to train.
+    lr
+        Learning rate.
+    momentum
+        Momentum ``mu``.
+    nesterov
+        Use the Nesterov direction ``g + mu m`` rather than ``m``.
+    ns_steps, coefficients
+        Passed to :func:`newton_schulz`.
 
     References
     ----------
@@ -131,6 +163,26 @@ class ScaledAdam(nn.AdamW):
     The hook μP needs: hidden matrices get ``lr / width_multiplier`` (Yang et al. 2022,
     table 3).
 
+    Parameters
+    ----------
+    params
+        The parameters to train.
+    scales
+        One positive learning-rate multiplier per parameter.
+    lr
+        Base learning rate.
+    betas
+        Decay rates of the first and second moment averages.
+    eps
+        Term added to the denominator for stability.
+    weight_decay
+        Decoupled weight decay; it uses the scaled learning rate too.
+
+    Raises
+    ------
+    ValueError
+        There is not one scale per parameter, or a scale is not positive.
+
     Examples
     --------
     >>> from generativeaikit import neural as nn
@@ -174,6 +226,19 @@ class OptimizerGroup(nn.Optimizer):
     optimizer ``i`` to ``lr * ratios[i]``; ULMFiT's discriminative fine-tuning is
     ``ratios = 2.6 ** -(depth)``.
 
+    Parameters
+    ----------
+    optimizers
+        The optimizers to step together. Their learning rates are overwritten: the base rate
+        starts at ``optimizers[0].lr / ratios[0]``.
+    ratios
+        One learning-rate multiplier per optimizer.
+
+    Raises
+    ------
+    ValueError
+        There are no optimizers, or not one ratio for each.
+
     Examples
     --------
     >>> from generativeaikit import neural as nn
@@ -196,7 +261,7 @@ class OptimizerGroup(nn.Optimizer):
 
     @property
     def lr(self) -> float:
-        """The base learning rate; optimizer ``i`` runs at ``lr * ratios[i]``."""
+        """The base learning rate. Setting it gives optimizer ``i`` the rate ``lr * ratios[i]``."""
         return self._lr
 
     @lr.setter
@@ -206,7 +271,7 @@ class OptimizerGroup(nn.Optimizer):
             o.lr = self._lr * r
 
     def step(self) -> None:
-        """Step every optimizer."""
+        """Take one step with every optimizer, each at its own learning rate."""
         self.t += 1
         for o in self.optimizers:
             o.step()
@@ -217,6 +282,18 @@ def muon_param_groups(model: nn.Module) -> tuple[list[nn.Tensor], list[nn.Tensor
 
     Embeddings (``tok.``, ``pos.``) and output heads (``head``) stay with AdamW, as do
     all vectors, following Jordan et al. (2024).
+
+    Parameters
+    ----------
+    model
+        A model whose parameter names start with ``tok.``, ``pos.`` and ``head`` for the
+        embeddings and heads, such as :class:`TinyTransformer`. Under any other name, such
+        as the ``trunk.tok.`` of a :class:`Classifier`, a matrix counts as hidden.
+
+    Returns
+    -------
+    tuple of list
+        The hidden matrices, for :class:`Muon`, and all other parameters, for AdamW.
 
     Examples
     --------

@@ -18,6 +18,18 @@ def special_tokens(base: int, n_sentinels: int = 8) -> SpecialTokens:
     """Append ``[MASK]``, the three fill-in-the-middle tokens and ``n_sentinels`` T5
     sentinels after a vocabulary of ``base`` symbols.
 
+    Parameters
+    ----------
+    base
+        Size of the base vocabulary, whose ids are ``0 .. base - 1``.
+    n_sentinels
+        Number of span sentinels.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.SpecialTokens
+        Their ids, from ``base`` up: mask, prefix, suffix, middle, then the sentinels.
+
     Examples
     --------
     >>> s = generativeaikit.pretraining.special_tokens(84, n_sentinels=2)
@@ -51,6 +63,7 @@ class TinyTransformer(nn.Module):
     n_future : int
         Number of output heads.
     seed : int
+        Seed of the initial weights.
 
     References
     ----------
@@ -98,6 +111,16 @@ class TinyTransformer(nn.Module):
     def features(self, ids: IntArray) -> nn.Tensor:
         """The final hidden states ``(B, T, d_model)``.
 
+        Parameters
+        ----------
+        ids
+            ``(B, T)`` token ids, with ``T`` at most ``context``.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, T, d_model)`` hidden states after the final layer norm.
+
         Raises
         ------
         ValueError
@@ -114,12 +137,35 @@ class TinyTransformer(nn.Module):
         return out
 
     def forward(self, ids: IntArray) -> nn.Tensor:
-        """Logits ``(B, T, out)`` of the first head."""
+        """Logits ``(B, T, out)`` of the first head.
+
+        Parameters
+        ----------
+        ids
+            ``(B, T)`` token ids, with ``T`` at most ``context``.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, T, out)`` logits.
+        """
         out: nn.Tensor = self.heads[0](self.features(ids))
         return out
 
     def all_heads(self, ids: IntArray) -> list[nn.Tensor]:
-        """Logits ``(B, T, out)`` of every head, nearest future first."""
+        """Logits ``(B, T, out)`` of every head, nearest future first.
+
+        Parameters
+        ----------
+        ids
+            ``(B, T)`` token ids, with ``T`` at most ``context``.
+
+        Returns
+        -------
+        list of generativeaikit.neural.Tensor
+            ``n_future`` logits of shape ``(B, T, out)``; entry ``j`` predicts ``j + 1``
+            tokens ahead.
+        """
         h = self.features(ids)
         return [head(h) for head in self.heads]
 

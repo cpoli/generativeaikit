@@ -44,6 +44,23 @@ class CharMLP(nn.Module):
     At ``width == base_width`` the two coincide except for the readout's
     initialization.
 
+    Parameters
+    ----------
+    vocab
+        Vocabulary size.
+    context
+        Number of characters read.
+    embed
+        Embedding dimension of each character.
+    width
+        Width of both hidden layers.
+    parametrization
+        ``"sp"`` (standard) or ``"mup"``.
+    base_width
+        Width at which the multiplier ``m`` is 1; used by ``"mup"`` only.
+    seed
+        Seed of the initial weights.
+
     References
     ----------
     G. Yang et al., "Tensor programs V: tuning large neural networks via zero-shot
@@ -89,7 +106,18 @@ class CharMLP(nn.Module):
         self.out = nn.Linear(width, vocab, rng=rng, init=readout)
 
     def forward(self, ids: IntArray) -> nn.Tensor:
-        """Logits ``(B, vocab)`` for the character after ``ids`` ``(B, context)``."""
+        """Logits ``(B, vocab)`` for the character after ``ids`` ``(B, context)``.
+
+        Parameters
+        ----------
+        ids
+            ``(B, context)`` token ids.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, vocab)`` logits.
+        """
         _validation.array(ids, "ids", shape=(None, self.context), kind="iu")
         x = self.emb(ids).reshape(ids.shape[0], -1)
         h = nn.relu(self.hidden(nn.relu(self.inp(x))))
@@ -97,7 +125,18 @@ class CharMLP(nn.Module):
         return logits * (1.0 / self.multiplier)
 
     def optimizer(self, lr: float) -> ScaledAdam:
-        """Adam with the per-parameter learning rates of the parametrization."""
+        """Adam with the per-parameter learning rates of the parametrization.
+
+        Parameters
+        ----------
+        lr
+            Base learning rate, before the per-parameter scales.
+
+        Returns
+        -------
+        generativeaikit.pretraining.systems.optim.ScaledAdam
+            The optimizer, without weight decay.
+        """
         params = self.parameters()
         hidden = self.hidden.weight
         scales = [1.0 / self.multiplier if p is hidden else 1.0 for p in params]
@@ -122,6 +161,32 @@ def mup_sweep(
     The loss is the mean training loss over the last quarter of ``steps``; a run that
     diverges scores ``inf``. Every run sees the same batches. Under μP the best
     learning rate should stay put as width grows; under SP it drifts down.
+
+    Parameters
+    ----------
+    ids
+        1-D token ids of the training text, longer than ``context``.
+    vocab
+        Vocabulary size.
+    widths
+        Hidden widths to train.
+    lrs
+        Base learning rates to try at each width.
+    parametrization
+        ``"sp"`` or ``"mup"``, as for :class:`CharMLP`.
+    steps
+        Training steps per run.
+    batch
+        Windows per step.
+    context, embed, base_width
+        As for :class:`CharMLP`.
+    seed
+        Seed of the initial weights and of the batches.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.MupSweep
+        The loss of every run, widths along rows and learning rates along columns.
 
     Examples
     --------

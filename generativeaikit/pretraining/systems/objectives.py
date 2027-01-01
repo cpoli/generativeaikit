@@ -46,6 +46,16 @@ def _windows(ids: IntArray, minimum: int = 2) -> IntArray:
 def causal_lm(ids: IntArray) -> ObjectiveBatch:
     """Next-token prediction: inputs ``ids[:, :-1]``, targets ``ids[:, 1:]``.
 
+    Parameters
+    ----------
+    ids
+        ``(B, L)`` token ids, one window per row, with ``L`` at least 2.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.ObjectiveBatch
+        Inputs and targets, both ``(B, L - 1)``.
+
     References
     ----------
     A. Radford, K. Narasimhan, T. Salimans and I. Sutskever, "Improving language
@@ -72,6 +82,22 @@ def mask_tokens(
     Of the chosen positions 80% become ``[MASK]``, 10% a random base token and 10% stay
     unchanged; only chosen positions carry a target. At least one position per row is
     chosen.
+
+    Parameters
+    ----------
+    ids
+        ``(B, L)`` token ids, one window per row.
+    specials
+        Ids of the special tokens, from :func:`special_tokens`.
+    rate
+        Fraction of each row to predict, rounded to a whole number of positions.
+    seed
+        Seed, or a generator to draw from.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.ObjectiveBatch
+        Inputs and targets, both ``(B, L)``.
 
     References
     ----------
@@ -105,9 +131,30 @@ def mask_tokens(
 def random_spans(length: int, noise: int, n_spans: int, rng: np.random.Generator) -> IntArray:
     """T5's span layout: ``n_spans`` alternating clean and noise runs over ``length``.
 
-    Returns a boolean-valued 0/1 array with exactly ``noise`` ones in ``n_spans``
-    contiguous runs, each preceded by a clean run of at least one token; run lengths
-    are uniform random compositions (Raffel et al. 2020, ``random_spans_noise_mask``).
+    Exactly ``noise`` positions are marked, in ``n_spans`` contiguous runs, each after a
+    clean run of at least one token; run lengths are uniform random compositions
+    (Raffel et al. 2020, ``random_spans_noise_mask``).
+
+    Parameters
+    ----------
+    length
+        Number of positions.
+    noise
+        Number of positions to mark as noise.
+    n_spans
+        Number of noise runs.
+    rng
+        Generator to draw from.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(length,)`` integers, 1 on noise and 0 on clean positions.
+
+    Raises
+    ------
+    ValueError
+        There are fewer than ``n_spans`` noise or clean positions.
 
     Examples
     --------
@@ -146,6 +193,31 @@ def span_corruption(
     span is replaced in the input by one sentinel; the target lists each sentinel with
     the span it hides. The model reads ``corrupted + target`` causally and is scored
     only on the target part, so every row has length ``L + 2 n_spans - 1``.
+
+    Parameters
+    ----------
+    ids
+        ``(B, L)`` token ids, one window per row.
+    specials
+        Ids of the special tokens, from :func:`special_tokens`. It needs one sentinel per
+        span.
+    rate
+        Fraction of each window to hide.
+    mean_span
+        Mean length of a hidden span, in tokens.
+    seed
+        Seed, or a generator to draw from.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.ObjectiveBatch
+        Inputs and targets, both ``(B, L + 2 n_spans - 1)``; the model's context must be at
+        least that long.
+
+    Raises
+    ------
+    ValueError
+        There are more spans than sentinels, or too few tokens left between the spans.
 
     References
     ----------
@@ -201,6 +273,23 @@ def fill_in_the_middle(
     the other rows stay ordinary left-to-right text. Both are then trained as a causal
     LM on every token.
 
+    Parameters
+    ----------
+    ids
+        ``(B, L)`` token ids, one window per row, with ``L`` at least 5.
+    specials
+        Ids of the special tokens, from :func:`special_tokens`.
+    rate
+        Probability of transforming each row. A transformed row loses its last 3 tokens to
+        make room for the special ones.
+    seed
+        Seed, or a generator to draw from.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.ObjectiveBatch
+        Inputs and targets, both ``(B, L - 1)``.
+
     References
     ----------
     M. Bavarian et al., "Efficient training of language models to fill in the middle",
@@ -233,6 +322,18 @@ def multi_token_targets(ids: IntArray, k: int) -> ObjectiveBatch:
 
     Inputs are ``ids[:, :-k]`` so every target exists.
 
+    Parameters
+    ----------
+    ids
+        ``(B, L)`` token ids, one window per row, with ``L`` at least ``k + 1``.
+    k
+        Number of future tokens to predict at each position.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.ObjectiveBatch
+        Inputs ``(B, L - k)`` and targets ``(B, L - k, k)``.
+
     References
     ----------
     F. Gloeckle, B. Youbi Idrissi, B. Rozière, D. Lopez-Paz and G. Synnaeve, "Better &
@@ -254,6 +355,19 @@ def multi_token_targets(ids: IntArray, k: int) -> ObjectiveBatch:
 def objective_loss(model: nn.Module, batch: ObjectiveBatch) -> nn.Tensor:
     """Mean cross-entropy of ``model(batch.inputs)`` over the targets not ``IGNORE``.
 
+    Parameters
+    ----------
+    model
+        Maps ids ``(B, T)`` to logits ``(B, T, vocab)``.
+    batch
+        Inputs and ``(B, T)`` targets, from any of the collators except
+        :func:`multi_token_targets`.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        Scalar loss, in nats.
+
     Examples
     --------
     >>> pt = generativeaikit.pretraining
@@ -273,6 +387,18 @@ def multi_token_loss(model: TinyTransformer, batch: ObjectiveBatch) -> list[nn.T
 
     Train on their sum; the first is the ordinary next-token loss.
 
+    Parameters
+    ----------
+    model
+        Model with at least ``k`` heads.
+    batch
+        Inputs and ``(B, T, k)`` targets, from :func:`multi_token_targets`.
+
+    Returns
+    -------
+    list of generativeaikit.neural.Tensor
+        ``k`` scalar losses, in nats.
+
     Raises
     ------
     ValueError
@@ -291,10 +417,20 @@ def multi_token_loss(model: TinyTransformer, batch: ObjectiveBatch) -> list[nn.T
 
 @dataclass(frozen=True)
 class ElectraLoss:
-    """ELECTRA's ``total = mlm + weight * detection`` and its parts.
+    """ELECTRA's combined loss, ``total = mlm + weight * detection``, and its parts.
 
-    ``replaced`` is the fraction of positions the generator's samples changed, and
-    ``detection_accuracy`` the discriminator's accuracy over all positions.
+    Attributes
+    ----------
+    total : generativeaikit.neural.Tensor
+        Scalar loss to call ``backward()`` on.
+    mlm : float
+        The generator's masked-LM loss, in nats.
+    detection : float
+        The discriminator's binary cross-entropy, in nats, averaged over all positions.
+    replaced : float
+        Fraction of positions where the generator's sample differs from the original.
+    detection_accuracy : float
+        Discriminator's accuracy over all positions.
     """
 
     total: nn.Tensor
@@ -316,13 +452,40 @@ def electra_loss(
     """Replaced-token detection: a small MLM generator fills the masks, and a
     discriminator says, at every position, whether the token is the original.
 
-    The sampled tokens are constants, so no gradient flows from the discriminator into
-    the generator (as in the paper). A sample equal to the original counts as original.
+    The detection loss is averaged over the positions, so ``weight`` does not depend on
+    their number. The sampled tokens are constants, so no gradient flows from the
+    discriminator into the generator (as in the paper). A sample equal to the original
+    counts as original.
 
     .. math::
 
        \\mathcal{L} = \\mathcal{L}_{\\text{MLM}}(\\theta_G)
-       + \\lambda \\sum_t \\mathrm{BCE}\\bigl(D(\\tilde x)_t,\\ [\\tilde x_t \\neq x_t]\\bigr)
+       + \\frac{\\lambda}{T} \\sum_{t=1}^{T}
+       \\mathrm{BCE}\\bigl(D(\\tilde x)_t,\\ [\\tilde x_t \\neq x_t]\\bigr)
+
+    Parameters
+    ----------
+    generator
+        Masked language model whose vocabulary includes the special tokens; normally built
+        with ``causal=False``.
+    discriminator
+        Model with ``out=1``, giving one logit per position; normally built with
+        ``causal=False``.
+    ids
+        ``(B, L)`` token ids, one window per row.
+    specials
+        Ids of the special tokens, from :func:`special_tokens`.
+    rate
+        Fraction of each row to mask.
+    weight
+        Weight ``lambda`` of the detection loss.
+    seed
+        Seed, or a generator, for the masks and the generator's samples.
+
+    Returns
+    -------
+    generativeaikit.pretraining.systems.objectives.ElectraLoss
+        The total to call ``backward()`` on, and its parts.
 
     References
     ----------

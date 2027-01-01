@@ -26,6 +26,17 @@ def _tokenizer() -> datasets.CharTokenizer:
 def shakespeare_ids(split: str = "train") -> tuple[datasets.CharTokenizer, IntArray]:
     """The 84-symbol Shakespeare tokenizer and the encoded ``split``.
 
+    Parameters
+    ----------
+    split
+        ``"train"`` or ``"val"``.
+
+    Returns
+    -------
+    tuple
+        The :class:`~generativeaikit.datasets.CharTokenizer`, the same for both splits, and
+        the 1-D array of ids.
+
     Examples
     --------
     >>> from generativeaikit.pretraining.utils import shakespeare_ids
@@ -39,6 +50,27 @@ def shakespeare_ids(split: str = "train") -> tuple[datasets.CharTokenizer, IntAr
 
 def windows(ids: IntArray, length: int, n: int, rng: np.random.Generator) -> IntArray:
     """``n`` random contiguous windows of ``length`` tokens, shape ``(n, length)``.
+
+    Parameters
+    ----------
+    ids
+        1-D token ids.
+    length
+        Tokens per window.
+    n
+        Number of windows; they may overlap.
+    rng
+        Generator to draw from.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, length)`` token ids.
+
+    Raises
+    ------
+    ValueError
+        ``ids`` is shorter than ``length``.
 
     Examples
     --------
@@ -61,6 +93,19 @@ def domain_texts(n: int = 400, seed: int = DEFAULT_SEED) -> dict[str, str]:
     Shakespeare lines; balanced brackets (``generativeaikit.datasets.dyck``); addition
     problems with answers (``generativeaikit.datasets.arithmetic``); and ``x|x`` copy
     strings (``generativeaikit.datasets.sequence_task``). Documents end in a newline.
+
+    Parameters
+    ----------
+    n
+        Number of documents per domain. The Shakespeare text is instead one passage of ``40
+        * n`` characters.
+    seed
+        Seed of the random draws.
+
+    Returns
+    -------
+    dict of str to str
+        The text of each domain, in the order of ``DOMAINS``.
 
     Examples
     --------

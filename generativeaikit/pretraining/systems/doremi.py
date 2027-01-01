@@ -26,6 +26,22 @@ def doremi_update(
 
     with :math:`\\lambda` the per-domain excess loss and :math:`u` uniform.
 
+    Parameters
+    ----------
+    weights
+        ``(k,)`` current domain weights, all positive.
+    excess
+        ``(k,)`` excess loss of each domain, in nats.
+    step_size
+        Step size ``eta``; larger values move the weights faster.
+    smoothing
+        Share ``c`` of the uniform distribution mixed in, which keeps every weight positive.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(k,)`` new weights, summing to 1.
+
     References
     ----------
     S. M. Xie et al., "DoReMi: optimizing data mixtures speeds up language model
@@ -51,6 +67,18 @@ def doremi_update(
 def token_losses(model: nn.Module, ids: IntArray) -> nn.Tensor:
     """Next-token losses ``(B, T - 1)`` of ``model`` on windows ``ids`` ``(B, T)``.
 
+    Parameters
+    ----------
+    model
+        Maps ids ``(B, T - 1)`` to logits ``(B, T - 1, vocab)``.
+    ids
+        ``(B, T)`` token ids.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        ``(B, T - 1)`` cross-entropy of each token after the first, in nats.
+
     Examples
     --------
     >>> pt = generativeaikit.pretraining
@@ -70,6 +98,23 @@ def mixture_sampler(
     domains: Sequence[IntArray], weights: FloatArray, batch: int, length: int
 ) -> Callable[[np.random.Generator], IntArray]:
     """``rng -> (batch, length)`` windows, each from a domain drawn with ``weights``.
+
+    Parameters
+    ----------
+    domains
+        One 1-D array of token ids per domain, each at least ``length`` long.
+    weights
+        ``(k,)`` domain weights; they are normalized to sum to 1.
+    batch
+        Windows per draw.
+    length
+        Tokens per window.
+
+    Returns
+    -------
+    callable
+        Draws an array of ids ``(batch, length)`` from a :class:`numpy.random.Generator`. It
+        raises ``ValueError`` when it picks a domain shorter than ``length``.
 
     Examples
     --------
@@ -114,6 +159,40 @@ def doremi(
     tokens, updates the weights with :func:`doremi_update`, and takes an AdamW step on
     :math:`\\sum_i \\alpha_i \\bar\\ell_{\\theta,i}`. The mixture for the final model
     is the average of the weights over all steps.
+
+    Parameters
+    ----------
+    proxy
+        Small language model to train, in place.
+    reference
+        Language model already trained on a baseline mixture; it is not changed.
+    domains
+        One 1-D array of token ids per domain.
+    names
+        Name of each domain, in the order of ``domains``.
+    steps
+        Number of training steps.
+    batch
+        Windows drawn from each domain at each step.
+    length
+        Tokens per window, the last one being only a target: both models need a context of
+        at least ``length - 1``.
+    lr
+        AdamW learning rate of the proxy.
+    step_size, smoothing
+        As for :func:`doremi_update`.
+    seed
+        Seed of the window draws.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.DoReMiResult
+        The weights after every step, their average and the excess losses.
+
+    Raises
+    ------
+    ValueError
+        There are no domains, or not one name for each.
 
     References
     ----------

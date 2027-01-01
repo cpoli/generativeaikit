@@ -36,6 +36,27 @@ def corruption_task(
     Telling them apart needs a sense of what text looks like, which is what a
     language model learns, so it is a cheap downstream task for transfer.
 
+    Parameters
+    ----------
+    ids
+        1-D token ids of the source text, at least ``length`` long.
+    vocab
+        Vocabulary size; replacements are drawn from ``0 .. vocab - 1``.
+    n
+        Number of windows; ``n // 2`` of them are corrupted.
+    length
+        Tokens per window.
+    rate
+        Probability of replacing each token of a corrupted window. A replacement can equal
+        the original.
+    seed
+        Seed of the random draws.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.ClassificationTask
+        The ``(n, length)`` windows and their labels.
+
     Examples
     --------
     >>> t = generativeaikit.pretraining.corruption_task(np.arange(100) % 5, 5, 6, 10, seed=0)
@@ -63,6 +84,20 @@ def corruption_task(
 def pooled_features(model: TinyTransformer, ids: IntArray, batch: int = 256) -> FloatArray:
     """Mean-pooled final hidden states ``(n, d_model)``, computed without gradients.
 
+    Parameters
+    ----------
+    model
+        The pretrained trunk.
+    ids
+        ``(n, T)`` token ids, with ``T`` at most the model's context.
+    batch
+        Rows per forward pass; it affects memory, not the result.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, d_model)`` mean over the positions of the final hidden states.
+
     Examples
     --------
     >>> m = generativeaikit.pretraining.TinyTransformer(5, 8, 1, 2, 6, seed=0)
@@ -89,6 +124,24 @@ def linear_probe(
     Targets are :math:`\\pm 1`; with standardized features :math:`X` (plus a bias
     column), :math:`w = (X^\\top X + \\lambda I)^{-1} X^\\top y` and the prediction
     is :math:`\\operatorname{sign}(Xw)`.
+
+    Parameters
+    ----------
+    train
+        ``(n, d)`` training features.
+    train_labels
+        ``(n,)`` training labels, 0 or 1.
+    test
+        ``(m, d)`` test features, standardized with the training mean and deviation.
+    test_labels
+        ``(m,)`` test labels, 0 or 1.
+    ridge
+        Ridge penalty ``lambda``, applied to the bias too.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.ProbeResult
+        Train and test accuracy and the fitted weights.
 
     References
     ----------
@@ -123,6 +176,15 @@ def linear_probe(
 class Classifier(nn.Module):
     """A pretrained trunk with a new linear head on its mean-pooled features.
 
+    Parameters
+    ----------
+    trunk
+        Pretrained model. It is shared, not copied, so fine-tuning changes it.
+    classes
+        Number of classes.
+    seed
+        Seed of the new head's initial weights.
+
     Examples
     --------
     >>> pt = generativeaikit.pretraining
@@ -139,7 +201,18 @@ class Classifier(nn.Module):
         self.head = nn.Linear(d_model, classes, rng=seed)
 
     def forward(self, ids: IntArray) -> nn.Tensor:
-        """Class logits ``(B, classes)``."""
+        """Class logits ``(B, classes)``.
+
+        Parameters
+        ----------
+        ids
+            ``(B, T)`` token ids.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, classes)`` class logits.
+        """
         out: nn.Tensor = self.head(self.trunk.features(ids).mean(axis=1))
         return out
 
@@ -152,6 +225,23 @@ def classification_loss(
     GPT's fine-tuning objective, :math:`L_3 = L_2 + \\lambda L_1`, keeps the
     pretraining loss as an auxiliary term (Radford et al. 2018 use
     :math:`\\lambda = 0.5`).
+
+    Parameters
+    ----------
+    model
+        The classifier.
+    ids
+        ``(B, T)`` token ids.
+    labels
+        ``(B,)`` class indices.
+    lm_weight
+        Weight ``lambda`` of the next-token loss. Above 0 it needs a causal trunk whose
+        outputs are the vocabulary.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        Scalar loss, in nats.
 
     References
     ----------
@@ -183,6 +273,22 @@ def discriminative_optimizer(
     ``lr``; the last Transformer block at ``lr / decay``, the one below at
     ``lr / decay**2``, and so on down to the embeddings. ``decay=1`` is ordinary
     fine-tuning.
+
+    Parameters
+    ----------
+    model
+        The classifier to fine-tune.
+    lr
+        Learning rate of the new head.
+    decay
+        Factor by which the learning rate falls at each layer further down.
+    weight_decay
+        AdamW's decoupled weight decay.
+
+    Returns
+    -------
+    generativeaikit.pretraining.systems.optim.OptimizerGroup
+        One AdamW per depth, ``n_layers + 2`` in all, from the head down to the embeddings.
 
     References
     ----------

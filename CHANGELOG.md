@@ -183,6 +183,8 @@
   function returns.
 - `alignment`: the API reference describes every parameter, with its shape, and what each
   function returns.
+- `pretraining`: the API reference describes every parameter, with its shape, and what each
+  function returns.
 - `recurrent`: the API reference describes every parameter, with its shape, and what each
   function returns.
 - `ngrams`: the API reference describes every parameter, with its shape and default, and

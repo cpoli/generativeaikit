@@ -30,11 +30,22 @@ IGNORE = -1
 
 @dataclass(frozen=True)
 class SpecialTokens:
-    """Ids of the special tokens appended after a base vocabulary of ``base`` symbols.
+    """Ids of the special tokens appended after a base vocabulary.
 
-    ``mask`` is BERT's ``[MASK]``; ``prefix``, ``suffix`` and ``middle`` are the
-    fill-in-the-middle sentinels; ``sentinels`` are T5's ``<extra_id_i>`` span markers.
-    ``size`` is the full vocabulary, to pass to a model.
+    Attributes
+    ----------
+    base : int
+        Size of the base vocabulary, whose ids are ``0 .. base - 1``.
+    mask : int
+        BERT's ``[MASK]``.
+    prefix : int
+        Fill-in-the-middle marker before the prefix.
+    suffix : int
+        Fill-in-the-middle marker before the suffix.
+    middle : int
+        Fill-in-the-middle marker before the middle.
+    sentinels : tuple of int
+        T5's ``<extra_id_i>`` span markers.
     """
 
     base: int
@@ -46,17 +57,26 @@ class SpecialTokens:
 
     @property
     def size(self) -> int:
-        """The vocabulary size with every special token."""
+        """The vocabulary size to pass to a model, counting every special token."""
         return self.base + 4 + len(self.sentinels)
 
 
 @dataclass(frozen=True)
 class ObjectiveBatch:
-    """Model ``inputs`` ``(B, T)`` and the ``targets`` to predict at each position.
+    """What a model reads and what it must predict at each position.
 
-    ``targets`` holds :data:`IGNORE` where a position carries no loss; for multi-token
-    prediction it is ``(B, T, k)``, column ``j`` being the token ``j + 1`` steps ahead.
-    ``replaced`` marks the positions an ELECTRA generator changed (else ``None``).
+    Attributes
+    ----------
+    inputs : numpy.ndarray
+        ``(B, T)`` token ids.
+    targets : numpy.ndarray
+        ``(B, T)`` ids to predict, :data:`~generativeaikit.pretraining.core.base.IGNORE`
+        where a position carries no loss. For multi-token prediction ``(B, T, k)``, column
+        ``j`` being the token ``j + 1`` steps ahead.
+    replaced : numpy.ndarray or None
+        ``(B, T)`` booleans marking replaced tokens, for
+        :func:`~generativeaikit.pretraining.visualizers.plots.plot_objective` to highlight.
+        The collators of this package leave it ``None``.
     """
 
     inputs: IntArray
@@ -65,13 +85,21 @@ class ObjectiveBatch:
 
     @property
     def predicted_fraction(self) -> float:
-        """The fraction of target entries that carry a loss."""
+        """The fraction of target entries that carry a loss, between 0 and 1."""
         return float(np.mean(self.targets != IGNORE))
 
 
 @dataclass(frozen=True)
 class ClassificationTask:
-    """Token windows ``ids`` ``(n, T)`` with binary ``labels`` (1 = corrupted)."""
+    """Labelled token windows for a binary classification task.
+
+    Attributes
+    ----------
+    ids : numpy.ndarray
+        ``(n, T)`` token ids.
+    labels : numpy.ndarray
+        ``(n,)`` labels: 1 for a corrupted window, 0 for real text.
+    """
 
     ids: IntArray
     labels: IntArray
@@ -79,7 +107,17 @@ class ClassificationTask:
 
 @dataclass(frozen=True)
 class ProbeResult:
-    """A ridge-regression linear probe: train and test accuracy and its ``weights``."""
+    """A fitted ridge-regression linear probe.
+
+    Attributes
+    ----------
+    train_accuracy : float
+        Fraction of training rows classified correctly.
+    test_accuracy : float
+        Fraction of test rows classified correctly.
+    weights : numpy.ndarray
+        ``(d + 1,)`` weights of the standardized features, the bias last.
+    """
 
     train_accuracy: float
     test_accuracy: float
@@ -88,9 +126,19 @@ class ProbeResult:
 
 @dataclass(frozen=True)
 class MixedPrecisionResult:
-    """A float16 training run: ``losses`` (``nan`` once diverged), the loss ``scales``
-    used, which steps were ``skipped`` for overflow, and the fraction of gradient entries
-    that flushed to zero in float16 at each step (``underflow``)."""
+    """The record of a float16 training run, one entry per step.
+
+    Attributes
+    ----------
+    losses : numpy.ndarray
+        ``(steps,)`` unscaled training losses, ``nan`` after the run diverged.
+    scales : numpy.ndarray
+        ``(steps,)`` loss scale used at each step.
+    skipped : numpy.ndarray
+        ``(steps,)`` booleans, ``True`` where an overflow cancelled the update.
+    underflow : numpy.ndarray
+        ``(steps,)`` fraction of the non-zero gradient entries that became 0 in float16.
+    """
 
     losses: FloatArray
     scales: FloatArray
@@ -99,13 +147,25 @@ class MixedPrecisionResult:
 
     @property
     def diverged(self) -> bool:
-        """Whether the weights became non-finite."""
+        """Whether any recorded loss is ``nan``, which marks a run that stopped early."""
         return bool(np.isnan(self.losses).any())
 
 
 @dataclass(frozen=True)
 class MupSweep:
-    """Final training ``losses`` ``(len(widths), len(lrs))`` of a width-by-LR sweep."""
+    """Final training losses of a sweep over widths and learning rates.
+
+    Attributes
+    ----------
+    parametrization : str
+        ``"sp"`` or ``"mup"``.
+    widths : numpy.ndarray
+        ``(w,)`` hidden widths.
+    lrs : numpy.ndarray
+        ``(r,)`` base learning rates.
+    losses : numpy.ndarray
+        ``(w, r)`` final losses in nats, ``inf`` for a run that diverged.
+    """
 
     parametrization: str
     widths: IntArray
@@ -114,14 +174,26 @@ class MupSweep:
 
     @property
     def best_lrs(self) -> FloatArray:
-        """The learning rate with the lowest loss at each width."""
+        """The learning rate with the lowest loss at each width, shape ``(w,)``."""
         return self.lrs[np.argmin(self.losses, axis=1)]
 
 
 @dataclass(frozen=True)
 class DedupResult:
-    """``text`` after removing ``removed`` characters that repeat earlier substrings of
-    at least ``min_length`` characters, starting at the positions ``spans``."""
+    """A text after removing repeated passages.
+
+    Attributes
+    ----------
+    text : str
+        The text that is left.
+    removed : int
+        Number of characters removed.
+    min_length : int
+        Length of the shortest repeat that was removed, in characters.
+    spans : numpy.ndarray
+        ``(k, 2)`` start and stop of each removed stretch, as character positions in the
+        original text.
+    """
 
     text: str
     removed: int
@@ -131,23 +203,42 @@ class DedupResult:
 
 @dataclass(frozen=True)
 class ExtractionResult:
-    """Greedy verbatim extraction: for each prompt, the fraction of the true
-    continuation reproduced before the first error (``matched``) and whether all of it
-    was (``exact``)."""
+    """How much of each true continuation greedy decoding reproduced.
+
+    Attributes
+    ----------
+    matched : numpy.ndarray
+        ``(n,)`` fraction of positions where the generated token is the true one. Positions
+        after a first error still count.
+    exact : numpy.ndarray
+        ``(n,)`` booleans, ``True`` where every position matches.
+    """
 
     matched: FloatArray
     exact: BoolArray
 
     @property
     def rate(self) -> float:
-        """The fraction of prompts whose continuation was extracted exactly."""
+        """The fraction of prompts whose whole continuation was reproduced, from 0 to 1."""
         return float(np.mean(self.exact))
 
 
 @dataclass(frozen=True)
 class DoReMiResult:
-    """Domain ``weights`` at every step ``(steps, k)``, their ``average`` (the DoReMi
-    mixture) and the per-domain ``excess`` losses ``(steps, k)``."""
+    """The domain weights found by a DoReMi proxy run.
+
+    Attributes
+    ----------
+    domains : tuple of str
+        Name of each of the ``k`` domains.
+    weights : numpy.ndarray
+        ``(steps, k)`` weights after each step; every row sums to 1.
+    average : numpy.ndarray
+        ``(k,)`` mean of the weights over the steps, the mixture to train the final model
+        on.
+    excess : numpy.ndarray
+        ``(steps, k)`` excess loss of each domain, in nats.
+    """
 
     domains: tuple[str, ...]
     weights: FloatArray

@@ -23,6 +23,24 @@ def sgdr(step: int, lr: float, period: int, mult: int = 1, min_lr: float = 0.0) 
 
        \\eta = \\eta_{min} + \\tfrac12(\\eta - \\eta_{min})(1 + \\cos(\\pi t_{cur} / T_i)).
 
+    Parameters
+    ----------
+    step
+        Training step, from 0.
+    lr
+        Learning rate at the start of each cycle.
+    period
+        Length of the first cycle, in steps.
+    mult
+        Factor by which each cycle is longer than the one before.
+    min_lr
+        Learning rate that each cycle decays towards.
+
+    Returns
+    -------
+    float
+        Learning rate at ``step``.
+
     References
     ----------
     I. Loshchilov and F. Hutter, "SGDR: stochastic gradient descent with warm
@@ -48,6 +66,20 @@ def sgdr(step: int, lr: float, period: int, mult: int = 1, min_lr: float = 0.0) 
 def linear_scaling(lr: float, batch: int, base_batch: int = 256) -> float:
     """Goyal et al.'s linear scaling rule: multiply the LR by ``batch / base_batch``.
 
+    Parameters
+    ----------
+    lr
+        Learning rate tuned at ``base_batch``.
+    batch
+        Batch size to train with.
+    base_batch
+        Batch size that ``lr`` was tuned for.
+
+    Returns
+    -------
+    float
+        The scaled learning rate.
+
     References
     ----------
     P. Goyal et al., "Accurate, large minibatch SGD: training ImageNet in 1 hour",
@@ -68,6 +100,22 @@ def goyal_warmup(step: int, lr: float, warmup: int, start: float = 0.0) -> float
     """Gradual warmup: rise linearly from ``start`` to ``lr`` over ``warmup`` steps.
 
     Goyal et al. start from the small-batch LR; ``start=0`` gives the common form.
+
+    Parameters
+    ----------
+    step
+        Training step, from 0.
+    lr
+        Learning rate after the warmup.
+    warmup
+        Number of warmup steps; 0 means no warmup.
+    start
+        Learning rate at step 0. With 0 the first step does not move the weights.
+
+    Returns
+    -------
+    float
+        Learning rate at ``step``.
 
     References
     ----------
@@ -97,6 +145,25 @@ def slanted_triangular(
        p = \\begin{cases} t / c & t < c \\\\ 1 - \\frac{t - c}{c(1/f - 1)} & \\text{else}
        \\end{cases},\\qquad \\eta_t = \\eta \\frac{1 + p(r - 1)}{r},
        \\qquad c = \\lfloor T f \\rfloor .
+
+    Parameters
+    ----------
+    step
+        Training step ``t``, from 0.
+    lr
+        Peak learning rate.
+    total
+        Total number of steps ``T``.
+    cut_frac
+        Fraction ``f`` of the steps spent rising, strictly between 0 and 1. The rise lasts
+        at least one step.
+    ratio
+        Ratio ``r`` of the peak to the lowest learning rate.
+
+    Returns
+    -------
+    float
+        Learning rate at ``step``.
 
     References
     ----------
@@ -133,6 +200,26 @@ def wsd(
 
     The plateau needs no end date, so a run can be continued, and any checkpoint on it
     can be cooled down to give a finished model.
+
+    Parameters
+    ----------
+    step
+        Training step, from 0.
+    lr
+        Learning rate on the plateau.
+    total
+        Total number of steps.
+    warmup
+        Number of warmup steps; step 0 already trains at ``lr / warmup``.
+    decay
+        Fraction of ``total`` spent cooling down.
+    min_lr
+        Learning rate reached at ``step = total``, one step after the last.
+
+    Returns
+    -------
+    float
+        Learning rate at ``step``.
 
     References
     ----------

@@ -82,6 +82,7 @@ def plot_objective(batch: ObjectiveBatch, ax: Axes | None = None, row: int = 0) 
     batch : ObjectiveBatch
     ax : matplotlib.axes.Axes, optional
     row : int
+        Row of the batch to draw.
 
     Returns
     -------

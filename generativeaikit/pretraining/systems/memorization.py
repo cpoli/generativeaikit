@@ -15,6 +15,27 @@ __all__ = ["dedup_exact", "extraction", "greedy_continue", "insert_copies"]
 def insert_copies(text: str, passage: str, copies: int, seed: int = DEFAULT_SEED) -> str:
     """Insert ``copies`` copies of ``passage`` at random line breaks of ``text``.
 
+    Parameters
+    ----------
+    text
+        The text to contaminate; it needs at least one line.
+    passage
+        The passage to insert. It goes before a line, so end it with a newline.
+    copies
+        Number of copies.
+    seed
+        Seed of the insertion points.
+
+    Returns
+    -------
+    str
+        The text with the copies inserted.
+
+    Raises
+    ------
+    ValueError
+        ``text`` has no lines.
+
     Examples
     --------
     >>> t = generativeaikit.pretraining.insert_copies("a\\nb\\nc\\n", "XY\\n", 2, seed=0)
@@ -37,6 +58,22 @@ def insert_copies(text: str, passage: str, copies: int, seed: int = DEFAULT_SEED
 def greedy_continue(model: nn.Module, prompts: IntArray, steps: int, context: int) -> IntArray:
     """Greedy (argmax) continuations ``(n, steps)`` of each prompt row, keeping at most
     the last ``context`` tokens as input.
+
+    Parameters
+    ----------
+    model
+        Maps ids ``(n, T)`` to logits ``(n, T, vocab)``.
+    prompts
+        ``(n, P)`` prompt ids.
+    steps
+        Number of tokens to generate.
+    context
+        Most tokens to feed the model; at most the model's own context.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, steps)`` generated ids, without the prompts.
 
     Examples
     --------
@@ -63,6 +100,27 @@ def extraction(
 
     ``matched[i]`` is the fraction of positions of row ``i`` that agree; ``exact[i]``
     is whether all of them do (Carlini et al.'s *extractable* with a known prefix).
+
+    Parameters
+    ----------
+    model
+        The trained language model.
+    prompts
+        ``(n, P)`` ids of the known prefixes.
+    continuations
+        ``(n, S)`` ids that followed them in the training text.
+    context
+        Most tokens to feed the model, as for :func:`greedy_continue`.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.ExtractionResult
+        The match of each row.
+
+    Raises
+    ------
+    ValueError
+        ``prompts`` and ``continuations`` have different numbers of rows.
 
     References
     ----------
@@ -92,6 +150,18 @@ def dedup_exact(text: str, min_length: int = 50) -> DedupResult:
     covered by a window that already occurred earlier is dropped, so the first copy of
     a repeated passage stays and later copies vanish. Lee et al.'s ExactSubstr applies
     the same rule to 50-token windows with a suffix array.
+
+    Parameters
+    ----------
+    text
+        The text to clean.
+    min_length
+        Length of the shortest repeat to remove, in characters.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.DedupResult
+        The cleaned text, the number of characters removed and where they were.
 
     References
     ----------

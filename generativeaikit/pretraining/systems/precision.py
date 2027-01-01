@@ -29,6 +29,17 @@ FLOAT16_TINY = float(np.finfo(np.float16).smallest_subnormal)
 def to_float16(x: np.ndarray[Any, Any]) -> FloatArray:
     """Round ``x`` to the nearest float16 and return it as float64.
 
+    Parameters
+    ----------
+    x
+        Array of any shape.
+
+    Returns
+    -------
+    numpy.ndarray
+        The rounded values, in float64 and the shape of ``x``. Values beyond the float16
+        range (about 65504) become infinite.
+
     Examples
     --------
     >>> generativeaikit.pretraining.to_float16(np.array([1e-9, 1.0001, 1e5])).tolist()
@@ -45,6 +56,19 @@ class LossScaler:
     step and multiplies the scale by ``backoff``; after ``growth_interval`` clean steps
     in a row it is multiplied by ``growth``. With ``dynamic=False`` the scale is fixed
     and overflowing gradients are applied, which turns the weights into ``inf``/``nan``.
+
+    Parameters
+    ----------
+    scale
+        Initial loss scale.
+    dynamic
+        Adapt the scale to overflows; ``False`` keeps it fixed.
+    growth
+        Factor applied after ``growth_interval`` clean steps in a row.
+    backoff
+        Factor applied after an overflow.
+    growth_interval
+        Number of clean steps before the scale grows.
 
     Examples
     --------
@@ -70,7 +94,18 @@ class LossScaler:
         self._clean = 0
 
     def update(self, finite: bool) -> bool:
-        """Record whether the gradients were finite; return whether to take the step."""
+        """Record whether the gradients were finite; return whether to take the step.
+
+        Parameters
+        ----------
+        finite
+            Whether every gradient of this step was finite.
+
+        Returns
+        -------
+        bool
+            ``False`` after an overflow under dynamic scaling, otherwise ``True``.
+        """
         if not self.dynamic:
             return True
         if not finite:
@@ -97,6 +132,28 @@ def mixed_precision_train(
 
     ``scaler=None`` means no loss scaling (a scale of 1). The run stops early, filling
     the remaining ``losses`` with ``nan``, once the weights stop being finite.
+
+    Parameters
+    ----------
+    model
+        The model to train, in place.
+    batches
+        A function ``rng -> batch``, or an iterable of at least ``steps`` batches.
+    loss_fn
+        Maps ``(model, batch)`` to a scalar loss tensor.
+    optimizer
+        Optimizer over the model's parameters.
+    steps
+        Number of training steps.
+    scaler
+        Loss scaler; its scale is updated in place.
+    seed
+        Seed of the generator passed to ``batches``.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.MixedPrecisionResult
+        The unscaled losses, and the scale, skips and underflow of every step.
 
     References
     ----------
