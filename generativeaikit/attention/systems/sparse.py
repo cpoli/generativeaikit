@@ -46,6 +46,25 @@ def strided_mask(n: int, stride: int, part: str = "both") -> BoolArray:
 
     ``part="local"`` or ``"stride"`` keeps one of the two heads of the factorization.
 
+    Parameters
+    ----------
+    n : int
+        The sequence length.
+    stride : int
+        The local width and the spacing of the distant keys.
+    part : {"both", "local", "stride"}
+        The union of the two heads (default), or one of them.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, n)`` booleans, queries in rows; ``True`` blocks a pair.
+
+    Raises
+    ------
+    ValueError
+        ``part`` is unknown.
+
     References
     ----------
     R. Child, S. Gray, A. Radford and I. Sutskever, "Generating long sequences with
@@ -69,6 +88,29 @@ def strided_mask(n: int, stride: int, part: str = "both") -> BoolArray:
 
 def fixed_mask(n: int, stride: int, c: int = 1, part: str = "both") -> BoolArray:
     """The causal fixed pattern: the query's own block plus the last ``c`` keys of every block.
+
+    ``part="local"`` keeps the head that reads the block, ``"stride"`` the other one.
+
+    Parameters
+    ----------
+    n : int
+        The sequence length.
+    stride : int
+        The block length.
+    c : int
+        Keys kept at the end of each block (default 1), at most ``stride``.
+    part : {"both", "local", "stride"}
+        The union of the two heads (default), or one of them.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, n)`` booleans, queries in rows; ``True`` blocks a pair.
+
+    Raises
+    ------
+    ValueError
+        ``c`` exceeds ``stride``, or ``part`` is unknown.
 
     References
     ----------
@@ -103,6 +145,22 @@ def sliding_window_mask(
     A global position attends to every key and every query attends to it (Longformer's
     symmetric global attention), within causality when ``causal``.
 
+    Parameters
+    ----------
+    n : int
+        The sequence length.
+    window : int
+        The reach of a query: 1 is itself only, 2 adds its neighbours.
+    global_positions : sequence of int
+        The global positions (default none).
+    causal : bool
+        Hide later keys from each query (default ``True``).
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, n)`` booleans, queries in rows; ``True`` blocks a pair.
+
     References
     ----------
     I. Beltagy, M. E. Peters and A. Cohan, "Longformer: the long-document transformer",
@@ -134,6 +192,21 @@ def reachable(masks: Sequence[npt.ArrayLike]) -> BoolArray:
     output ``i``, one hop per layer (first mask first); a factorized pattern with
     ``p`` heads reaches every earlier position in ``p`` layers.
 
+    Parameters
+    ----------
+    masks : sequence of array_like of bool
+        One ``(n, n)`` mask per layer; ``True`` blocks a pair.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, n)`` booleans, outputs in rows; ``True`` where a path exists.
+
+    Raises
+    ------
+    ValueError
+        ``masks`` is empty.
+
     Examples
     --------
     >>> m = strided_mask(9, 3, part="local"), strided_mask(9, 3, part="stride")
@@ -152,6 +225,16 @@ def reachable(masks: Sequence[npt.ArrayLike]) -> BoolArray:
 
 def density(mask: npt.ArrayLike) -> float:
     """The fraction of causal pairs ``j <= i`` that the mask keeps.
+
+    Parameters
+    ----------
+    mask : array_like of bool
+        ``(n, n)``; ``True`` blocks a pair.
+
+    Returns
+    -------
+    float
+        Between 0 and 1; 1 is full causal attention.
 
     Examples
     --------
@@ -204,7 +287,25 @@ class MaskedAttention(SelfAttention):
         self.pattern = pattern
 
     def extra_mask(self, T: int, offset: int) -> BoolArray:
-        """Rows ``offset .. offset + T`` of ``pattern(offset + T)``."""
+        """Rows ``offset .. offset + T`` of ``pattern(offset + T)``.
+
+        Parameters
+        ----------
+        T : int
+            The number of queries.
+        offset : int
+            The number of cached tokens before them.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(T, offset + T)`` booleans; ``True`` blocks a pair.
+
+        Raises
+        ------
+        ValueError
+            ``pattern`` returns a mask of the wrong shape.
+        """
         S = offset + T
         full = np.asarray(self.pattern(S), dtype=bool)
         if full.shape != (S, S):

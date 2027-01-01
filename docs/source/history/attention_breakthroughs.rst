@@ -13,18 +13,21 @@ Attention began as a fix for one bottleneck: an RNN translator had to squeeze a 
 sentence into one state, and in 2014 its decoder was allowed to look back at every
 encoder state instead. Three years later the transformer kept only the look-back:
 scaled dot products, many heads, and position vectors added to the input, because
-attention by itself cannot tell where a token sits.
+attention by itself cannot tell where a token sits. Pointer networks and the first
+self-attentive models prepared that step, and the first transformer still paired an
+encoder with a decoder.
 
 Most of what followed answers one of two questions. *Where is a token?* Relative
 offsets, rotations and linear biases replaced absolute positions, each promising to
 carry a model trained on short inputs to longer ones. *What does it cost?* Full
 attention compares every pair of tokens and caches every key and value, so sparse
 patterns, sliding windows, shared key-value heads, low-rank latents and attention
-sinks trade a little quality for memory. Pre-LN and gated feed-forward layers changed
-the block around attention.
+sinks trade a little quality for memory. The block around attention changed too, mostly so
+that deeper and wider models would train: pre-LN, RMSNorm, gated feed-forward layers and
+normalized queries and keys, with rank collapse as the reason the residual path matters.
 
-This chronology traces those ideas through :mod:`generativeaikit.attention`. Every variant is a
-drop-in replacement for :class:`~generativeaikit.neural.CausalSelfAttention` inside one
+This chronology traces those ideas through :mod:`generativeaikit.attention`. Most variants are
+drop-in replacements for :class:`~generativeaikit.neural.CausalSelfAttention` inside one
 configurable :class:`~generativeaikit.attention.systems.transformer.TransformerLM`, trained on
 :mod:`generativeaikit.neural` with the copy, recall and Shakespeare data of
 :mod:`generativeaikit.datasets`. Each entry gives the key equation and links the code and a
@@ -59,6 +62,29 @@ learning to align and translate", *ICLR* (2015),
 
 .. minigallery:: ../../examples/attention/foundations/plot_01_additive_attention.py
 
+2015 -- Pointer networks
+------------------------
+
+Sorting a list or listing the corners of a convex hull has an answer made of *input
+positions*, so its output vocabulary grows with the input. Vinyals, Fortunato and Jaitly
+removed the output layer: the additive attention weights are themselves the prediction, and
+one set of parameters serves every length:
+
+.. math::
+
+   u^i_j = v^\top \tanh(W_1 e_j + W_2 d_i), \qquad
+   p(C_i = j \mid C_1, \dots, C_{i-1}) = \mathrm{softmax}(u^i)_j .
+
+*Implementation:* :class:`generativeaikit.attention.systems.pointer.PointerNetwork`, with GRUs
+instead of LSTMs and positions already used masked out. It learns to sort 4 to 8 numbers and
+then sorts 20 with 95% of the pointers right; the paper solves convex hulls, Delaunay
+triangulations and small travelling-salesman tours.
+
+*References:* O. Vinyals, M. Fortunato and N. Jaitly, "Pointer networks", *NeurIPS* (2015),
+`arXiv:1506.03134 <https://arxiv.org/abs/1506.03134>`__.
+
+.. minigallery:: ../../examples/attention/foundations/plot_18_pointer_networks.py
+
 2015 -- Multiplicative attention
 --------------------------------
 
@@ -82,6 +108,36 @@ attention-based neural machine translation", *EMNLP* (2015),
 `arXiv:1508.04025 <https://arxiv.org/abs/1508.04025>`__.
 
 .. minigallery:: ../../examples/attention/foundations/plot_02_multiplicative_attention.py
+
+2016 -- Self-attention before the transformer
+---------------------------------------------
+
+Within two years attention moved from between two sentences to inside one. Cheng, Dong and
+Lapata let an LSTM attend to its own earlier states; Parikh and colleagues dropped the
+recurrence and compared two sentences through attention alone, with almost an order of
+magnitude fewer parameters than earlier models; Lin and colleagues read a sentence with
+:math:`r` attention "hops" and penalized hops that look at the same words:
+
+.. math::
+
+   A = \mathrm{softmax}\bigl(W_{2} \tanh(W_{1} H^\top)\bigr), \qquad
+   M = A H, \qquad P = \bigl\lVert A A^\top - I \bigr\rVert_F^2 .
+
+*Implementation:* :class:`generativeaikit.attention.systems.intra.DecomposableAttention`,
+:class:`~generativeaikit.attention.systems.intra.StructuredSelfAttention` and
+:func:`~generativeaikit.attention.systems.intra.redundancy_penalty`, on synthetic word-overlap and
+topic tasks rather than SNLI, and with the hops over embeddings instead of a bidirectional
+LSTM. The LSTM with intra-attention is not implemented.
+
+*References:* J. Cheng, L. Dong and M. Lapata, "Long short-term memory-networks for machine
+reading", *EMNLP* (2016), `arXiv:1601.06733 <https://arxiv.org/abs/1601.06733>`__;
+A. P. Parikh, O. Täckström, D. Das and J. Uszkoreit, "A decomposable attention model for
+natural language inference", *EMNLP* (2016),
+`arXiv:1606.01933 <https://arxiv.org/abs/1606.01933>`__; Z. Lin et al., "A structured
+self-attentive sentence embedding", *ICLR* (2017),
+`arXiv:1703.03130 <https://arxiv.org/abs/1703.03130>`__.
+
+.. minigallery:: ../../examples/attention/foundations/plot_19_self_attention_before_transformers.py
 
 2017 -- Scaled dot-product attention
 ------------------------------------
@@ -151,6 +207,29 @@ standard deviation 0.02.
 
 .. minigallery:: ../../examples/attention/positions/plot_05_sinusoidal_positions.py
 
+2017 -- The encoder-decoder transformer
+---------------------------------------
+
+The transformer was introduced as a translator with two stacks. The encoder attends to the
+whole source in both directions; each decoder layer attends causally to the target so far
+and then, by *cross-attention*, to the encoder output :math:`M`. Decoder-only models such as
+GPT keep the right-hand stack without this middle step:
+
+.. math::
+
+   \mathrm{CrossAttention}(Y, M) =
+   \mathrm{softmax}\!\left(\frac{(Y W_Q)(M W_K)^\top}{\sqrt{d_k}}\right) M W_V .
+
+*Implementation:* :class:`generativeaikit.attention.systems.encoder_decoder.EncoderDecoder` and
+:class:`~generativeaikit.attention.systems.encoder_decoder.CrossAttention`, with pre-layer
+normalization rather than the original post-layer placement. On reversed digits it finds the
+anti-diagonal alignment that the recurrent model of 2014 learned, without recurrence.
+
+*References:* A. Vaswani et al., "Attention is all you need", *NeurIPS* (2017),
+`arXiv:1706.03762 <https://arxiv.org/abs/1706.03762>`__, sec. 3.1 and 3.2.3.
+
+.. minigallery:: ../../examples/attention/foundations/plot_20_encoder_decoder_transformer.py
+
 2018 -- Relative position representations
 -----------------------------------------
 
@@ -171,6 +250,29 @@ representations", *NAACL* (2018),
 `arXiv:1803.02155 <https://arxiv.org/abs/1803.02155>`__.
 
 .. minigallery:: ../../examples/attention/positions/plot_06_relative_positions.py
+
+2019 -- Transformer-XL
+----------------------
+
+A language model trained on fixed segments forgets everything at each boundary. Dai and
+colleagues cache the hidden states of the previous segment and let the next one attend to
+them without sending gradients back, which needs scores that depend on the distance
+:math:`i - j` only, with two learned vectors :math:`u, v` in place of a query position:
+
+.. math::
+
+   A_{ij} = q_i^\top k_j + q_i^\top W_R r_{i-j} + u^\top k_j + v^\top W_R r_{i-j} .
+
+*Implementation:* :class:`generativeaikit.attention.systems.transformer_xl.TransformerXL` and
+:class:`~generativeaikit.attention.systems.transformer_xl.XLAttention`, on text that repeats with a
+period longer than the segment rather than on WikiText-103: without the memory the loss stays
+at chance, with it the loss falls to nearly zero after one period.
+
+*References:* Z. Dai et al., "Transformer-XL: attentive language models beyond a
+fixed-length context", *ACL* (2019),
+`arXiv:1901.02860 <https://arxiv.org/abs/1901.02860>`__.
+
+.. minigallery:: ../../examples/attention/positions/plot_21_transformer_xl.py
 
 2019 -- Sparse transformers
 ---------------------------
@@ -195,6 +297,28 @@ sparse transformers", `arXiv:1904.10509 <https://arxiv.org/abs/1904.10509>`__
 (2019).
 
 .. minigallery:: ../../examples/attention/efficiency/plot_10_sparse_transformers.py
+
+2019 -- RMSNorm
+---------------
+
+Layer normalization subtracts the mean and divides by the standard deviation. Zhang and
+Sennrich argued that only the rescaling matters and dropped the mean and the bias, for the
+same quality in 7% to 64% less running time. Llama and most open models since use it:
+
+.. math::
+
+   \operatorname{RMSNorm}(x)_i = \frac{g_i\, x_i}{\sqrt{\tfrac1d \sum_j x_j^2}} .
+
+*Implementation:* ``norm="rms"`` in
+:class:`generativeaikit.attention.systems.transformer.TransformerLM`, and
+:func:`generativeaikit.neural.rms_norm`. The example checks that the norm ignores the scale of
+its input but not a shift, then trains one model with each norm on the copy task; it does not
+measure the speed-up.
+
+*References:* B. Zhang and R. Sennrich, "Root mean square layer normalization", *NeurIPS*
+(2019), `arXiv:1910.07467 <https://arxiv.org/abs/1910.07467>`__.
+
+.. minigallery:: ../../examples/attention/blocks/plot_24_rms_norm.py
 
 2019 -- Multi-query attention
 -----------------------------
@@ -280,6 +404,87 @@ later, instead of long-document question answering.
 transformer", `arXiv:2004.05150 <https://arxiv.org/abs/2004.05150>`__ (2020).
 
 .. minigallery:: ../../examples/attention/efficiency/plot_14_longformer.py
+
+2020 -- Reformer, Linformer and Performer
+-----------------------------------------
+
+Three papers of one year avoid the :math:`n \times n` matrix, each through a different
+property of it. Reformer compares only the tokens that fall in the same hash bucket, because
+the nearest keys dominate the softmax; Linformer projects the keys and values to
+:math:`k \ll n` rows, because the matrix is close to low rank; Performer replaces the
+exponential by positive random features, so the product can be taken from right to left:
+
+.. math::
+
+   h(x) = \arg\max\,[xR; -xR], \qquad
+   \mathrm{softmax}\!\left(\frac{Q (EK)^\top}{\sqrt d}\right) FV, \qquad
+   e^{q^\top k} = \mathbb{E}_{\omega \sim \mathcal{N}(0, I)}
+   \left[e^{\omega^\top q - \|q\|^2/2}\, e^{\omega^\top k - \|k\|^2/2}\right] .
+
+*Implementation:* :func:`generativeaikit.attention.systems.efficient.lsh_mask`,
+:func:`~generativeaikit.attention.systems.efficient.linformer_attention` and
+:func:`~generativeaikit.attention.systems.efficient.performer_attention`, tested on constructed
+queries and keys rather than in trained models, and without Reformer's shared query-key
+projection, sorting and reversible layers.
+
+*References:* N. Kitaev, Ł. Kaiser and A. Levskaya, "Reformer: the efficient transformer",
+*ICLR* (2020), `arXiv:2001.04451 <https://arxiv.org/abs/2001.04451>`__; S. Wang et al.,
+"Linformer: self-attention with linear complexity",
+`arXiv:2006.04768 <https://arxiv.org/abs/2006.04768>`__ (2020); K. Choromanski et al.,
+"Rethinking attention with performers", *ICLR* (2021),
+`arXiv:2009.14794 <https://arxiv.org/abs/2009.14794>`__.
+
+.. minigallery:: ../../examples/attention/efficiency/plot_23_subquadratic_attention.py
+
+2020 -- Query-key normalization
+-------------------------------
+
+Nothing bounds a dot product, so a growing query or key saturates the softmax. Henry and
+colleagues normalized both and learned one scale :math:`g`, for translation with little data.
+Dehghani and colleagues needed the same step to train a 22-billion-parameter vision
+transformer, whose loss had diverged without it at around 8 billion:
+
+.. math::
+
+   \mathrm{softmax}\!\left(g\, \hat q\, \hat k^\top\right), \qquad
+   \hat q = \frac{q}{\|q\|}, \quad \hat k = \frac{k}{\|k\|} .
+
+*Implementation:* :class:`generativeaikit.attention.systems.stabilized.QKNormAttention`, in a
+2-layer model on the copy task. At ten times the normal learning rate the largest logit of
+standard attention runs into the thousands and the accuracy drops to one half; with
+normalized queries and keys both stay in place.
+
+*References:* A. Henry, P. R. Dachapally, S. Pawar and Y. Chen, "Query-key normalization for
+transformers", *Findings of EMNLP* (2020),
+`arXiv:2010.04245 <https://arxiv.org/abs/2010.04245>`__; M. Dehghani et al., "Scaling vision
+transformers to 22 billion parameters",
+`arXiv:2302.05442 <https://arxiv.org/abs/2302.05442>`__ (2023).
+
+.. minigallery:: ../../examples/attention/blocks/plot_26_qk_norm.py
+
+2021 -- Rank collapse
+---------------------
+
+Each attention layer replaces a token by an average of tokens, so attention alone makes them
+all alike. Dong, Cordonnier and Loukas proved that without skip connections and feed-forward
+layers the output tends to rank one at a rate doubly exponential in the depth :math:`L`, and
+that either of the two counteracts it:
+
+.. math::
+
+   \bigl\| X^{(L)} - \mathbf{1} v^\top \bigr\| = O\!\left(\epsilon^{\,3^L}\right),
+   \qquad \epsilon < 1 .
+
+*Implementation:* :func:`generativeaikit.attention.systems.collapse.rank_collapse` and
+:func:`~generativeaikit.attention.systems.collapse.rank_one_distance`, through random layers. The
+logarithm of the distance grows about threefold per layer, and a skip connection keeps the
+tokens apart.
+
+*References:* Y. Dong, J.-B. Cordonnier and A. Loukas, "Attention is not all you need: pure
+attention loses rank doubly exponentially with depth",
+`arXiv:2103.03404 <https://arxiv.org/abs/2103.03404>`__ (2021).
+
+.. minigallery:: ../../examples/attention/blocks/plot_25_rank_collapse.py
 
 2021 -- Rotary position embeddings
 ----------------------------------
@@ -370,6 +575,32 @@ language models via positional interpolation",
 
 .. minigallery:: ../../examples/attention/positions/plot_09_position_interpolation.py
 
+2023 -- YaRN
+------------
+
+Position interpolation slows down every rotary pair, including the fast ones that tell
+neighbours apart. Peng, Quesnelle, Fan and Shippole slow down only the pairs that do not
+complete a turn within the trained context, keep the fast ones, blend in between, and sharpen
+the softmax a little. Fine-tuning then took Llama 2 to 128k tokens:
+
+.. math::
+
+   \theta_i' = \left(\gamma_i + \frac{1 - \gamma_i}{s}\right) \theta_i, \qquad
+   \sqrt{1/t} = 0.1 \ln s + 1 ,
+
+with :math:`\gamma_i` falling from 1 for the fast pairs to 0 for the slow ones.
+
+*Implementation:* :func:`generativeaikit.attention.systems.yarn.yarn_frequencies`,
+:func:`~generativeaikit.attention.systems.yarn.yarn_temperature` and
+:class:`~generativeaikit.attention.systems.yarn.YaRNAttention`. One layer trained at 16 tokens is run
+at 64 without fine-tuning; only YaRN still finds both the previous and the first token.
+
+*References:* B. Peng, J. Quesnelle, H. Fan and E. Shippole, "YaRN: efficient context window
+extension of large language models",
+`arXiv:2309.00071 <https://arxiv.org/abs/2309.00071>`__ (2023).
+
+.. minigallery:: ../../examples/attention/positions/plot_22_yarn.py
+
 2023 -- Attention sinks
 -----------------------
 
@@ -418,3 +649,25 @@ mixture-of-experts language model",
 `arXiv:2405.04434 <https://arxiv.org/abs/2405.04434>`__ (2024), sec. 2.1.
 
 .. minigallery:: ../../examples/attention/efficiency/plot_13_latent_attention.py
+
+2024 -- Differential transformer
+--------------------------------
+
+A softmax never gives a token exactly zero weight, so many irrelevant tokens together can
+drown the relevant one. Ye and colleagues compute two attention maps and subtract one from
+the other, which cancels what they have in common, as a differential amplifier does:
+
+.. math::
+
+   \left(\mathrm{softmax}\!\left(\frac{Q_1 K_1^\top}{\sqrt d}\right)
+   - \lambda\, \mathrm{softmax}\!\left(\frac{Q_2 K_2^\top}{\sqrt d}\right)\right) V .
+
+*Implementation:* :class:`generativeaikit.attention.systems.stabilized.DifferentialAttention`, with
+the learned :math:`\lambda` of the paper. The example shows the cancellation on constructed
+scores, not in a trained model: the share of the relevant token rises from 0.20 to 0.36 when
+most of the noise is common to both maps, and not at all when it is not.
+
+*References:* T. Ye et al., "Differential transformer", *ICLR* (2025),
+`arXiv:2410.05258 <https://arxiv.org/abs/2410.05258>`__.
+
+.. minigallery:: ../../examples/attention/blocks/plot_27_differential_transformer.py

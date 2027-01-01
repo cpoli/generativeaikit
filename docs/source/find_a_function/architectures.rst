@@ -40,6 +40,33 @@ generativeaikit.attention
    * - Train a full Transformer
      - :class:`~generativeaikit.attention.TransformerLM`
      - :doc:`/api/gallery/attention/blocks/plot_15_pre_layer_norm`
+   * - Translate with a full encoder-decoder transformer
+     - :class:`~generativeaikit.attention.EncoderDecoder`, :class:`~generativeaikit.attention.CrossAttention`
+     - :doc:`/api/gallery/attention/foundations/plot_20_encoder_decoder_transformer`
+   * - Point at input positions
+     - :class:`~generativeaikit.attention.PointerNetwork`
+     - :doc:`/api/gallery/attention/foundations/plot_18_pointer_networks`
+   * - Pool a sentence or compare two without recurrence
+     - :class:`~generativeaikit.attention.StructuredSelfAttention`, :class:`~generativeaikit.attention.DecomposableAttention`
+     - :doc:`/api/gallery/attention/foundations/plot_19_self_attention_before_transformers`
+   * - Carry a memory across segments
+     - :class:`~generativeaikit.attention.TransformerXL`
+     - :doc:`/api/gallery/attention/positions/plot_21_transformer_xl`
+   * - Extend the context of a rotary model
+     - :class:`~generativeaikit.attention.YaRNAttention`, :func:`~generativeaikit.attention.yarn_frequencies`
+     - :doc:`/api/gallery/attention/positions/plot_22_yarn`
+   * - Approximate attention below quadratic cost
+     - :func:`~generativeaikit.attention.lsh_mask`, :func:`~generativeaikit.attention.linformer_attention`, :func:`~generativeaikit.attention.performer_attention`
+     - :doc:`/api/gallery/attention/efficiency/plot_23_subquadratic_attention`
+   * - Bound the attention logits
+     - :class:`~generativeaikit.attention.QKNormAttention`
+     - :doc:`/api/gallery/attention/blocks/plot_26_qk_norm`
+   * - Cancel noise common to two attention maps
+     - :class:`~generativeaikit.attention.DifferentialAttention`
+     - :doc:`/api/gallery/attention/blocks/plot_27_differential_transformer`
+   * - Measure rank collapse with depth
+     - :func:`~generativeaikit.attention.rank_collapse`, :func:`~generativeaikit.attention.rank_one_distance`
+     - :doc:`/api/gallery/attention/blocks/plot_25_rank_collapse`
 
 Everything else: :doc:`API reference </api/attention>` · :doc:`examples </api/gallery/attention/index>` · :doc:`exercises </exercises/attention>`.
 

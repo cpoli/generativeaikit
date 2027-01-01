@@ -5,12 +5,33 @@ from generativeaikit.attention.systems.classic import (
     MultiplicativeAttention,
     Seq2SeqAttention,
 )
+from generativeaikit.attention.systems.collapse import (
+    rank_collapse,
+    rank_one_distance,
+)
+from generativeaikit.attention.systems.efficient import (
+    linformer_attention,
+    lsh_buckets,
+    lsh_mask,
+    orthogonal_gaussians,
+    performer_attention,
+    positive_features,
+)
+from generativeaikit.attention.systems.encoder_decoder import (
+    CrossAttention,
+    EncoderDecoder,
+)
 from generativeaikit.attention.systems.extrapolation import (
     POSITION_SCHEMES,
     TASK_VOCAB,
     fit_task,
     position_model,
     task_batch,
+)
+from generativeaikit.attention.systems.intra import (
+    DecomposableAttention,
+    StructuredSelfAttention,
+    redundancy_penalty,
 )
 from generativeaikit.attention.systems.kv import (
     GroupedQueryAttention,
@@ -19,6 +40,9 @@ from generativeaikit.attention.systems.kv import (
     MultiQueryAttention,
     cache_bytes,
     mha_to_gqa,
+)
+from generativeaikit.attention.systems.pointer import (
+    PointerNetwork,
 )
 from generativeaikit.attention.systems.positions import (
     ALiBiAttention,
@@ -46,6 +70,10 @@ from generativeaikit.attention.systems.sparse import (
     sliding_window_mask,
     strided_mask,
 )
+from generativeaikit.attention.systems.stabilized import (
+    DifferentialAttention,
+    QKNormAttention,
+)
 from generativeaikit.attention.systems.transformer import (
     Block,
     GatedMLP,
@@ -57,8 +85,38 @@ from generativeaikit.attention.systems.transformer import (
     task_loss,
     task_targets,
 )
+from generativeaikit.attention.systems.transformer_xl import (
+    TransformerXL,
+    XLAttention,
+)
+from generativeaikit.attention.systems.yarn import (
+    YaRNAttention,
+    yarn_frequencies,
+    yarn_temperature,
+)
 
 __all__ = [
+    "PointerNetwork",
+    "DecomposableAttention",
+    "StructuredSelfAttention",
+    "redundancy_penalty",
+    "CrossAttention",
+    "EncoderDecoder",
+    "TransformerXL",
+    "XLAttention",
+    "linformer_attention",
+    "lsh_buckets",
+    "lsh_mask",
+    "orthogonal_gaussians",
+    "performer_attention",
+    "positive_features",
+    "rank_collapse",
+    "rank_one_distance",
+    "YaRNAttention",
+    "yarn_frequencies",
+    "yarn_temperature",
+    "DifferentialAttention",
+    "QKNormAttention",
     "ALiBiAttention",
     "AdditiveAttention",
     "Block",

@@ -29,6 +29,20 @@ def streaming_mask(n: int, window: int, sinks: int = 0) -> BoolArray:
 
     ``True`` blocks a pair, as for :func:`~generativeaikit.attention.sliding_window_mask`.
 
+    Parameters
+    ----------
+    n : int
+        The sequence length.
+    window : int
+        The number of most recent keys each query sees, itself included.
+    sinks : int
+        The number of first tokens that stay visible (default 0).
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, n)`` booleans, queries in rows; ``True`` blocks a pair.
+
     References
     ----------
     G. Xiao, Y. Tian, B. Chen, S. Han and M. Lewis, "Efficient streaming language models
@@ -56,6 +70,26 @@ def sink_mass(model: TransformerLM, ids: npt.ArrayLike, start: int = 4) -> SinkP
     ``uniform`` is the same average for attention spread evenly over the visible keys,
     ``mean(1 / (i + 1))``: a head well above it is a sink.
 
+    Parameters
+    ----------
+    model : generativeaikit.attention.TransformerLM
+        The model to measure.
+    ids : array_like of int
+        ``(B, T)`` tokens.
+    start : int
+        The first query averaged (default 4); the earliest queries see so few keys that
+        their weight on token 0 is large anyway.
+
+    Returns
+    -------
+    generativeaikit.attention.SinkProfile
+        The mass per layer and head, and the uniform reference.
+
+    Raises
+    ------
+    ValueError
+        ``start`` is not below ``T``.
+
     Examples
     --------
     >>> lm = TransformerLM(5, 8, 1, 2, context=8)
@@ -81,6 +115,20 @@ def with_start(x: npt.ArrayLike, start: int) -> tuple[npt.NDArray[np.int64], npt
     position, the first included, predicts a character. A token that opens every
     sequence is what a sink head learns to park on (Xiao et al. 2023, sec. 3.3).
 
+    Parameters
+    ----------
+    x : array_like of int
+        ``(B, T)`` windows of tokens.
+    start : int
+        The id of the start token.
+
+    Returns
+    -------
+    inputs : numpy.ndarray
+        ``(B, T)``, each row opening with ``start``.
+    targets : numpy.ndarray
+        ``(B, T)``, equal to ``x``.
+
     Examples
     --------
     >>> with_start([[4, 5, 6]], start=9)
@@ -97,6 +145,11 @@ def sink_model() -> TransformerLM:
 
     Its vocabulary is the Shakespeare characters plus the start token, id
     ``vocab - 1``; see :func:`with_start`. Stored as float32, loaded as float64.
+
+    Returns
+    -------
+    generativeaikit.attention.TransformerLM
+        The trained model; no training or download happens.
 
     Examples
     --------

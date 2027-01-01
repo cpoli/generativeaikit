@@ -42,11 +42,18 @@ class SelfAttention(nn.Module):
     d_model : int
         The model width; must be divisible by ``n_heads``.
     n_heads : int
+        The number of heads ``H``, each of size ``d = d_model / H``.
     rng : numpy.random.Generator or int
+        The generator, or the seed, of the initial weights.
     bias : bool
-        Biases on the projections.
+        Give the projections bias terms (default ``True``).
     causal : bool
-        Hide later keys from each query.
+        Hide later keys from each query (default ``True``).
+
+    Raises
+    ------
+    ValueError
+        ``n_heads`` does not divide ``d_model``.
 
     References
     ----------
@@ -85,7 +92,24 @@ class SelfAttention(nn.Module):
     def project(
         self, x: nn.Tensor, kv_cache: nn.KVCache | None
     ) -> tuple[nn.Tensor, nn.Tensor, nn.Tensor]:
-        """Queries ``(B, H, T, d)`` and all keys and values ``(B, H, S, d)``, cache included."""
+        """Queries of the new tokens, and the keys and values of all tokens, cache included.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(B, T, d_model)`` inputs, the new tokens only when there is a cache.
+        kv_cache : generativeaikit.neural.KVCache or None
+            The cache of the earlier tokens, extended in place.
+
+        Returns
+        -------
+        q : generativeaikit.neural.Tensor
+            ``(B, H, T, d)``, the queries of the new tokens.
+        k : generativeaikit.neural.Tensor
+            ``(B, H, S, d)``, all keys so far.
+        v : generativeaikit.neural.Tensor
+            ``(B, H, S, d)``, the values that go with them.
+        """
         q, k, v = (split_heads(t, self.n_heads) for t in self._split_qkv(x))
         if kv_cache is not None:
             k, v = kv_cache.update(k, v)
@@ -97,15 +121,49 @@ class SelfAttention(nn.Module):
         return qkv[..., :D], qkv[..., D : 2 * D], qkv[..., 2 * D :]
 
     def logit_bias(self, q: nn.Tensor, offset: int, S: int) -> nn.Tensor | Array | None:
-        """An additive bias on the scaled logits, broadcasting to ``(B, H, T, S)``."""
+        """An additive bias on the scaled logits; ``None``, no bias, unless overridden.
+
+        Parameters
+        ----------
+        q : generativeaikit.neural.Tensor
+            ``(B, H, T, d)`` queries.
+        offset : int
+            The position of the first query, the number of cached tokens.
+        S : int
+            The number of keys.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor or numpy.ndarray or None
+            The bias, broadcasting to ``(B, H, T, S)``.
+        """
         return None
 
     def extra_mask(self, T: int, offset: int) -> BoolArray | None:
-        """A pattern OR-ed into the mask, shape ``(T, offset + T)``; ``True`` blocks."""
+        """A pattern OR-ed into the mask; ``None``, no pattern, unless overridden.
+
+        Parameters
+        ----------
+        T : int
+            The number of queries.
+        offset : int
+            The number of cached tokens before them.
+
+        Returns
+        -------
+        numpy.ndarray or None
+            ``(T, offset + T)`` booleans; ``True`` blocks a pair.
+        """
         return None
 
     def new_cache(self) -> nn.KVCache:
-        """An empty cache of the kind this layer stores."""
+        """An empty cache of the kind this layer stores.
+
+        Returns
+        -------
+        generativeaikit.neural.KVCache
+            The cache to pass as ``kv_cache``.
+        """
         return nn.KVCache()
 
     def _mask(self, T: int, offset: int, mask: npt.ArrayLike | None) -> BoolArray | None:
@@ -125,7 +183,27 @@ class SelfAttention(nn.Module):
         mask: npt.ArrayLike | None = None,
         kv_cache: nn.KVCache | None = None,
     ) -> nn.Tensor:
-        """Attend over ``x`` of shape ``(B, T, d_model)``."""
+        """Apply the layer.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(B, T, d_model)`` inputs, the new tokens only when there is a cache.
+        mask : array_like of bool, optional
+            Broadcasts to ``(B, H, T, S)``; ``True`` blocks a pair, on top of the causal mask.
+        kv_cache : generativeaikit.neural.KVCache, optional
+            The cache of the earlier tokens, from :meth:`new_cache`, extended in place.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, T, d_model)``.
+
+        Raises
+        ------
+        ValueError
+            ``x`` is not ``(B, T, d_model)``.
+        """
         self._check(x)
         T = x.shape[1]
         offset = 0 if kv_cache is None else kv_cache.length
@@ -136,7 +214,25 @@ class SelfAttention(nn.Module):
         return out
 
     def probs(self, x: nn.Tensor, mask: npt.ArrayLike | None = None) -> Array:
-        """The attention weights ``(B, H, T, T)`` over ``x`` (no cache)."""
+        """The attention weights over a whole input, without a cache.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(B, T, d_model)`` inputs.
+        mask : array_like of bool, optional
+            Broadcasts to ``(B, H, T, T)``; ``True`` blocks a pair, on top of the causal mask.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(B, H, T, T)``; the weights of each query sum to 1.
+
+        Raises
+        ------
+        ValueError
+            ``x`` is not ``(B, T, d_model)``.
+        """
         self._check(x)
         with nn.no_grad():
             q, k, _ = self.project(x, None)
@@ -146,10 +242,24 @@ class SelfAttention(nn.Module):
 
 
 def attention_probs(attn: nn.Module, x: nn.Tensor, mask: npt.ArrayLike | None = None) -> Array:
-    """The attention weights ``(B, H, T, T)`` of a self-attention layer on ``x``.
+    """The attention weights of a self-attention layer.
 
     Works for :class:`~generativeaikit.neural.CausalSelfAttention` and every
     :class:`SelfAttention`.
+
+    Parameters
+    ----------
+    attn : generativeaikit.neural.CausalSelfAttention or generativeaikit.attention.SelfAttention
+        The layer.
+    x : generativeaikit.neural.Tensor
+        ``(B, T, d_model)`` inputs.
+    mask : array_like of bool, optional
+        Broadcasts to ``(B, H, T, T)``; ``True`` blocks a pair, on top of the causal mask.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(B, H, T, T)``; the weights of each query sum to 1.
 
     Raises
     ------

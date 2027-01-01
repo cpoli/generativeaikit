@@ -52,6 +52,30 @@ def task_batch(
     fixed distance back: a relative lookup that a position scheme can carry to longer
     lists.
 
+    Parameters
+    ----------
+    kind : {"copy", "recall"}
+        The task.
+    n : int
+        The number of sequences.
+    length : int
+        The number of symbols to copy, or of key-value pairs.
+    seed : int
+        The seed of the random tokens.
+
+    Returns
+    -------
+    tokens : numpy.ndarray
+        ``(n, 2 * length + 1)`` token ids for ``"copy"``, ``(n, 2 * length + 2)`` for
+        ``"recall"``.
+    mask : numpy.ndarray
+        The same shape, ``True`` at the answer tokens, the ones that are scored.
+
+    Raises
+    ------
+    ValueError
+        ``kind`` is unknown.
+
     Examples
     --------
     >>> tokens, mask = task_batch("recall", 2, 4, seed=0)
@@ -78,6 +102,34 @@ def position_model(
 ) -> TransformerLM:
     """A :class:`~generativeaikit.attention.TransformerLM` for ``kind`` with one of
     :data:`POSITION_SCHEMES`.
+
+    Parameters
+    ----------
+    scheme : str
+        A key of :data:`POSITION_SCHEMES`: ``"learned"``, ``"sinusoidal"``, ``"relative"``,
+        ``"rope"``, ``"alibi"`` or ``"nope"`` (no position information).
+    kind : {"copy", "recall"}
+        The task, which sets the vocabulary.
+    d_model : int
+        The model width (default 32).
+    n_layers : int
+        The number of blocks (default 2).
+    n_heads : int
+        The number of attention heads (default 4).
+    context : int
+        The longest input with learned positions (default 64); the other schemes ignore it.
+    seed : int
+        The seed of the initial weights.
+
+    Returns
+    -------
+    generativeaikit.attention.TransformerLM
+        The untrained model.
+
+    Raises
+    ------
+    ValueError
+        ``scheme`` or ``kind`` is unknown.
 
     Examples
     --------
@@ -110,6 +162,33 @@ def fit_task(
     lr: float = 3e-3,
 ) -> nn.TrainResult:
     """Train ``model`` with Adam on fresh batches of :func:`task_batch`.
+
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        A model from tokens ``(B, T)`` to logits ``(B, T, vocab)``, updated in place.
+    kind : {"copy", "recall"}
+        The task.
+    length : int
+        The number of symbols to copy, or of key-value pairs.
+    steps : int
+        The number of Adam steps.
+    seed : int
+        The seed of the batches.
+    batch : int
+        Sequences per step (default 32).
+    lr : float
+        The learning rate (default 0.003).
+
+    Returns
+    -------
+    generativeaikit.neural.TrainResult
+        The loss at each step.
+
+    Raises
+    ------
+    ValueError
+        ``kind`` is unknown.
 
     Examples
     --------

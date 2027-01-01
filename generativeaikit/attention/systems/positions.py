@@ -34,6 +34,22 @@ def relative_buckets(T: int, S: int, offset: int, max_distance: int) -> IntArray
 
     Query ``i`` sits at position ``offset + i``.
 
+    Parameters
+    ----------
+    T : int
+        The number of queries.
+    S : int
+        The number of keys, at positions ``0 .. S - 1``.
+    offset : int
+        The position of the first query, the number of cached tokens.
+    max_distance : int
+        The clipping distance ``k``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(T, S)`` integers in ``0 .. 2k``; ``k`` is the query's own position.
+
     Examples
     --------
     >>> relative_buckets(2, 3, 1, max_distance=1)
@@ -58,7 +74,7 @@ class RelativeAttention(SelfAttention):
     d_model, n_heads, rng, bias, causal
         As for :class:`~generativeaikit.attention.SelfAttention`.
     max_distance : int
-        The clipping distance ``k``.
+        The clipping distance ``k`` (default 8).
 
     References
     ----------
@@ -88,7 +104,22 @@ class RelativeAttention(SelfAttention):
         self.rel = nn.Embedding(2 * max_distance + 1, self.head_dim, rng=self.gen)
 
     def logit_bias(self, q: nn.Tensor, offset: int, S: int) -> nn.Tensor:
-        """``q_i . a_{j - i} / sqrt(d)`` of shape ``(B, H, T, S)``."""
+        """The relative-position logits ``q_i . a_{j - i} / sqrt(d)``.
+
+        Parameters
+        ----------
+        q : generativeaikit.neural.Tensor
+            ``(B, H, T, d)`` queries.
+        offset : int
+            The position of the first query, the number of cached tokens.
+        S : int
+            The number of keys.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, H, T, S)``, added to the scaled logits.
+        """
         B, H, T, d = q.shape
         a = self.rel(relative_buckets(T, S, offset, self.max_distance))  # (T, S, d)
         qt = q.transpose(2, 0, 1, 3).reshape(T, B * H, d)
@@ -98,7 +129,23 @@ class RelativeAttention(SelfAttention):
 
 
 def rotary_angles(positions: npt.ArrayLike, dim: int, base: float = 10000.0) -> tuple[Array, Array]:
-    """``cos`` and ``sin`` of the angles ``p * base^(-2i/dim)``, each ``(len(positions), dim/2)``.
+    """The cosines and sines of the rotary angles ``p * base^(-2i/dim)``.
+
+    Parameters
+    ----------
+    positions : array_like of float
+        ``(T,)`` positions ``p``, which may be fractional.
+    dim : int
+        The head dimension, even.
+    base : float
+        The wavelength base (default 10000).
+
+    Returns
+    -------
+    cos : numpy.ndarray
+        ``(T, dim / 2)`` cosines.
+    sin : numpy.ndarray
+        ``(T, dim / 2)`` sines.
 
     Raises
     ------
@@ -125,6 +172,25 @@ def apply_rotary(x: nn.Tensor, positions: npt.ArrayLike, base: float = 10000.0) 
 
     Rotations compose, so ``apply_rotary(q, m) . apply_rotary(k, n)`` depends on
     ``m - n`` only: the relative property behind RoPE.
+
+    Parameters
+    ----------
+    x : generativeaikit.neural.Tensor
+        ``(..., T, d)`` queries or keys, with ``d`` even.
+    positions : array_like of float
+        ``(T,)``, the position of each token.
+    base : float
+        The wavelength base (default 10000).
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        ``(..., T, d)``, of unchanged norm.
+
+    Raises
+    ------
+    ValueError
+        ``d`` is odd.
 
     References
     ----------
@@ -154,9 +220,14 @@ class RotaryAttention(SelfAttention):
     d_model, n_heads, rng, bias, causal
         As for :class:`~generativeaikit.attention.SelfAttention`; the head dimension must be even.
     base : float
-        The wavelength base of the rotation frequencies.
+        The wavelength base of the rotation frequencies (default 10000).
     scale : float
-        The position-interpolation factor ``L' / L`` (1 for plain RoPE).
+        The position-interpolation factor ``L' / L`` (default 1, plain RoPE).
+
+    Raises
+    ------
+    ValueError
+        The head dimension is odd.
 
     References
     ----------
@@ -189,7 +260,24 @@ class RotaryAttention(SelfAttention):
     def project(
         self, x: nn.Tensor, kv_cache: nn.KVCache | None
     ) -> tuple[nn.Tensor, nn.Tensor, nn.Tensor]:
-        """Rotated queries and keys; the cache stores keys already rotated."""
+        """Rotated queries and keys; the cache stores keys already rotated.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(B, T, d_model)`` inputs, the new tokens only when there is a cache.
+        kv_cache : generativeaikit.neural.KVCache or None
+            The cache of the earlier tokens, extended in place.
+
+        Returns
+        -------
+        q : generativeaikit.neural.Tensor
+            ``(B, H, T, d)``, the queries of the new tokens.
+        k : generativeaikit.neural.Tensor
+            ``(B, H, S, d)``, all keys so far, already rotated.
+        v : generativeaikit.neural.Tensor
+            ``(B, H, S, d)``, the values that go with them.
+        """
         offset = 0 if kv_cache is None else kv_cache.length
         q, k, v = (split_heads(t, self.n_heads) for t in self._split_qkv(x))
         where = (offset + np.arange(x.shape[1])) / self.scale
@@ -204,6 +292,16 @@ def alibi_slopes(n_heads: int) -> Array:
 
     For a head count that is not a power of two, the slopes of the nearest lower power
     are followed by every other slope of the next power, as in the paper's code.
+
+    Parameters
+    ----------
+    n_heads : int
+        The number of heads ``H``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n_heads,)`` positive slopes, one per head.
 
     References
     ----------
@@ -234,6 +332,11 @@ class ALiBiAttention(SelfAttention):
     The logit of query ``i`` and key ``j`` gains ``-m_h (i - j)`` (``-m_h |i - j|`` when not
     causal), with the slopes of :func:`alibi_slopes`.
 
+    Parameters
+    ----------
+    d_model, n_heads, rng, bias, causal
+        As for :class:`~generativeaikit.attention.SelfAttention`.
+
     References
     ----------
     O. Press, N. A. Smith and M. Lewis, "Train short, test long: attention with linear
@@ -257,7 +360,22 @@ class ALiBiAttention(SelfAttention):
         self.slopes = alibi_slopes(n_heads)
 
     def logit_bias(self, q: nn.Tensor, offset: int, S: int) -> Array:
-        """``-m_h (i - j)``, shape ``(H, T, S)``."""
+        """The distance penalty ``-m_h (i - j)``.
+
+        Parameters
+        ----------
+        q : generativeaikit.neural.Tensor
+            ``(B, H, T, d)`` queries.
+        offset : int
+            The position of the first query, the number of cached tokens.
+        S : int
+            The number of keys.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(H, T, S)``, the same for every sequence in the batch.
+        """
         T = q.shape[-2]
         dist = (offset + np.arange(T))[:, None] - np.arange(S)[None, :]
         if not self.causal:

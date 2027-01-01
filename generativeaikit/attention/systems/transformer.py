@@ -57,12 +57,20 @@ def softmax_saturation(
     Parameters
     ----------
     dims : sequence of int
-        Key dimensions to try.
-    n_keys, n_samples : int
-        Keys per query and queries per dimension.
+        The key dimensions ``d`` to try.
+    n_keys : int
+        Keys per query (default 64).
+    n_samples : int
+        Queries per dimension (default 256).
     seed : int
+        The seed of the random vectors.
     scaled : bool
-        Divide the logits by ``sqrt(d)``.
+        Divide the logits by ``sqrt(d)`` (default ``True``).
+
+    Returns
+    -------
+    generativeaikit.attention.SaturationResult
+        The logit spread, entropy and Jacobian norm at each dimension.
 
     References
     ----------
@@ -99,6 +107,22 @@ class GatedMLP(nn.Module):
     ``activation`` picks the variant: ``"sigmoid"`` (GLU), ``"gelu"`` (GEGLU),
     ``"silu"`` (SwiGLU), ``"relu"`` (ReGLU) or ``"linear"`` (bilinear).
 
+    Parameters
+    ----------
+    d_model : int
+        The input and output size.
+    hidden : int
+        The size of the gate and of the gated layer.
+    rng : numpy.random.Generator or int
+        The generator, or the seed, of the initial weights.
+    activation : {"sigmoid", "gelu", "silu", "relu", "linear"}
+        The function applied to the gate (default ``"silu"``).
+
+    Raises
+    ------
+    ValueError
+        ``activation`` is unknown.
+
     References
     ----------
     N. Shazeer, "GLU variants improve transformer", arXiv:2002.05202, 2020.
@@ -122,7 +146,18 @@ class GatedMLP(nn.Module):
         self.down = nn.Linear(hidden, d_model, bias=False, rng=gen)
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """Apply the layer to ``x`` ``(..., d_model)``."""
+        """Apply the layer.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(..., d_model)`` inputs.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(..., d_model)``.
+        """
         out: nn.Tensor = self.down(GATES[self.activation](self.gate(x)) * self.up(x))
         return out
 
@@ -132,19 +167,33 @@ class Block(nn.Module):
 
     Parameters
     ----------
-    d_model, n_heads : int
+    d_model : int
+        The model width; must be divisible by ``n_heads``.
+    n_heads : int
+        The number of attention heads.
     rng : numpy.random.Generator or int
+        The generator, or the seed, of the initial weights.
     attention : callable, optional
         ``attention(d_model, n_heads, rng=...)`` builds the attention layer, for instance
         ``functools.partial(ALiBiAttention)``; by default
         :class:`~generativeaikit.neural.CausalSelfAttention`.
     norm : {"layer", "rms"}
+        :class:`~generativeaikit.neural.LayerNorm` (default) or
+        :class:`~generativeaikit.neural.RMSNorm`.
     mlp : {"gelu", "relu", "glu", "geglu", "swiglu", "reglu", "bilinear"}
+        A plain MLP with that activation (default ``"gelu"``) or, from ``"glu"`` on, a
+        :class:`GatedMLP`.
     mlp_hidden : int, optional
         The MLP width; by default ``4 d`` or, for gated kinds, ``round(8 d / 3)`` (equal
         parameters).
     placement : {"pre", "post"}
-        Normalize the input of each sub-layer (pre-LN) or the residual sum (post-LN).
+        Normalize the input of each sub-layer (pre-LN, the default) or the
+        residual sum (post-LN).
+
+    Raises
+    ------
+    ValueError
+        ``norm``, ``mlp`` or ``placement`` is unknown.
 
     References
     ----------
@@ -199,7 +248,22 @@ class Block(nn.Module):
         mask: npt.ArrayLike | None = None,
         kv_cache: nn.KVCache | None = None,
     ) -> nn.Tensor:
-        """Apply the block to ``x`` ``(B, T, d_model)``."""
+        """Apply the block.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(B, T, d_model)`` inputs, the new tokens only when there is a cache.
+        mask : array_like of bool, optional
+            Broadcasts to ``(B, H, T, S)``; ``True`` blocks a pair, on top of the causal mask.
+        kv_cache : generativeaikit.neural.KVCache, optional
+            The attention layer's cache of the earlier tokens, extended in place.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, T, d_model)``.
+        """
         if self.placement == "pre":
             x = x + self.attn(self.ln1(x), mask, kv_cache)
             out: nn.Tensor = x + self.mlp(self.ln2(x))
@@ -209,7 +273,18 @@ class Block(nn.Module):
         return post
 
     def attention_input(self, x: nn.Tensor) -> nn.Tensor:
-        """What the attention layer sees: ``ln1(x)`` (pre-LN) or ``x`` (post-LN)."""
+        """What the attention layer sees: ``ln1(x)`` (pre-LN) or ``x`` (post-LN).
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(B, T, d_model)``, the input of the block.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, T, d_model)``, the input of the attention layer.
+        """
         out: nn.Tensor = self.ln1(x) if self.placement == "pre" else x
         return out
 
@@ -222,18 +297,32 @@ class TransformerLM(nn.Module):
 
     Parameters
     ----------
-    vocab, d_model, n_layers, n_heads, context : int
-        ``context`` bounds the length only for learned positions.
+    vocab : int
+        The number of tokens.
+    d_model : int
+        The model width; must be divisible by ``n_heads``.
+    n_layers : int
+        The number of blocks.
+    n_heads : int
+        The number of attention heads.
+    context : int
+        The longest input with learned positions; the other schemes ignore it.
     seed : int
+        The seed of the initial weights.
     attention : callable, optional
         Attention factory, as for :class:`Block`.
     positions : {"learned", "sinusoidal", "none"}
-        Absolute positions added to the embeddings; ``"none"`` for RoPE, ALiBi or
-        relative attention. Sinusoids are scaled by ``1 / sqrt(d_model)``, the inverse
-        of Vaswani et al.'s ``sqrt(d_model)`` embedding scale, so that they do not swamp
-        token embeddings of standard deviation 0.02.
+        Absolute positions added to the embeddings (default ``"learned"``); ``"none"``
+        for RoPE, ALiBi or relative attention. Sinusoids are scaled by
+        ``1 / sqrt(d_model)``, the inverse of Vaswani et al.'s ``sqrt(d_model)`` embedding
+        scale, so that they do not swamp token embeddings of standard deviation 0.02.
     norm, mlp, mlp_hidden, placement
         As for :class:`Block`; post-LN models have no final norm.
+
+    Raises
+    ------
+    ValueError
+        ``positions`` is unknown.
 
     Examples
     --------
@@ -281,15 +370,39 @@ class TransformerLM(nn.Module):
                 t.data[...] = nn.init_normal(t.shape, rng, std)
 
     def non_embedding_parameters(self) -> int:
-        """Parameters outside the token and position embeddings."""
+        """Count the parameters outside the token and position embeddings.
+
+        Returns
+        -------
+        int
+            The number of scalars, for comparing models at equal size.
+        """
         return sum(t.size for n, t in self.named_parameters() if not n.startswith(("tok.", "pos.")))
 
     def new_cache(self) -> list[nn.KVCache]:
-        """One empty cache per block, of the kind its attention layer stores."""
+        """One empty cache per block, of the kind its attention layer stores.
+
+        Returns
+        -------
+        list of generativeaikit.neural.KVCache
+            The caches to pass as ``kv_cache``.
+        """
         return [getattr(b.attn, "new_cache", nn.KVCache)() for b in self.blocks]
 
     def embed(self, ids: npt.ArrayLike, offset: int = 0) -> nn.Tensor:
-        """Token plus absolute-position embeddings of ``ids`` ``(B, T)`` starting at ``offset``.
+        """The token embeddings plus any absolute-position embeddings.
+
+        Parameters
+        ----------
+        ids : array_like of int
+            ``(B, T)`` tokens.
+        offset : int
+            The position of the first token (default 0).
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, T, d_model)``.
 
         Raises
         ------
@@ -323,9 +436,29 @@ class TransformerLM(nn.Module):
         mask: npt.ArrayLike | None = None,
         kv_cache: Sequence[nn.KVCache] | None = None,
     ) -> nn.Tensor:
-        """Logits ``(B, T, vocab)``; with ``kv_cache`` the ids follow the cached positions.
+        """Next-token logits at every position.
 
-        ``mask`` (``True`` blocks) is passed to every attention layer.
+        Parameters
+        ----------
+        ids : array_like of int
+            ``(B, T)`` tokens, the new ones only when there is a cache.
+        mask : array_like of bool, optional
+            Passed to every attention layer, broadcasting to ``(B, H, T, S)``; ``True`` blocks a
+            pair, on top of the causal mask.
+        kv_cache : sequence of generativeaikit.neural.KVCache, optional
+            One cache per block, from :meth:`new_cache`, extended in place; the tokens follow
+            the cached ones.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, T, vocab)`` logits.
+
+        Raises
+        ------
+        ValueError
+            ``kv_cache`` has the wrong number of layers, or learned positions run past
+            ``context``.
         """
         if kv_cache is not None and len(kv_cache) != len(self.blocks):
             raise ValueError(f"kv_cache needs {len(self.blocks)} layers, not {len(kv_cache)}")
@@ -338,13 +471,41 @@ class TransformerLM(nn.Module):
     def loss(
         self, ids: npt.ArrayLike, targets: npt.ArrayLike, ignore_index: int | None = None
     ) -> nn.Tensor:
-        """Mean next-token cross-entropy of ``targets`` ``(B, T)``."""
+        """The mean next-token cross-entropy.
+
+        Parameters
+        ----------
+        ids : array_like of int
+            ``(B, T)`` tokens.
+        targets : array_like of int
+            ``(B, T)``, the token that follows each input.
+        ignore_index : int, optional
+            Targets equal to this value are not scored.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            The scalar loss in nats.
+        """
         logits = self(ids)
         t = np.asarray(targets)
         return nn.cross_entropy(logits.reshape(-1, self.vocab), t.reshape(-1), ignore_index)
 
     def attention_maps(self, ids: npt.ArrayLike, mask: npt.ArrayLike | None = None) -> Array:
-        """The attention weights of every layer, ``(layers, B, H, T, T)``."""
+        """The attention weights of every layer.
+
+        Parameters
+        ----------
+        ids : array_like of int
+            ``(B, T)`` tokens.
+        mask : array_like of bool, optional
+            Passed to every attention layer, as in :meth:`forward`.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(layers, B, H, T, T)``; the weights of each query sum to 1.
+        """
         maps = []
         with nn.no_grad():
             x = self.embed(ids)
@@ -356,6 +517,20 @@ class TransformerLM(nn.Module):
 
 def task_targets(tokens: npt.ArrayLike, mask: npt.ArrayLike) -> tuple[Array, Array]:
     """Inputs ``tokens[:, :-1]`` and targets ``tokens[:, 1:]``, ``-1`` where not scored.
+
+    Parameters
+    ----------
+    tokens : array_like of int
+        ``(B, T)`` sequences.
+    mask : array_like of bool
+        ``(B, T)``, ``True`` at the tokens that are scored.
+
+    Returns
+    -------
+    inputs : numpy.ndarray
+        ``(B, T - 1)`` tokens.
+    targets : numpy.ndarray
+        ``(B, T - 1)`` next tokens, ``-1`` where not scored.
 
     Examples
     --------
@@ -370,6 +545,20 @@ def task_targets(tokens: npt.ArrayLike, mask: npt.ArrayLike) -> tuple[Array, Arr
 
 def task_loss(model: nn.Module, tokens: npt.ArrayLike, mask: npt.ArrayLike) -> nn.Tensor:
     """Cross-entropy on the masked (answer) positions of a :mod:`generativeaikit.datasets` task.
+
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        A model from tokens ``(B, T)`` to logits ``(B, T, vocab)``.
+    tokens : array_like of int
+        ``(B, T)`` sequences.
+    mask : array_like of bool
+        ``(B, T)``, ``True`` at the tokens that are scored.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        The scalar mean over the scored tokens, in nats.
 
     Examples
     --------
@@ -391,7 +580,24 @@ def loss_by_position(
     """Mean next-token loss and accuracy at each target position over a batch.
 
     Position ``p`` is the index (in ``tokens``) of the predicted token; positions the
-    ``mask`` does not score are ``nan``. ``attn_mask`` is passed to the model.
+    ``mask`` does not score are ``nan``.
+
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        A model from tokens ``(B, T)`` to logits ``(B, T, vocab)``.
+    tokens : array_like of int
+        ``(B, T)`` sequences.
+    mask : array_like of bool, optional
+        ``(B, T)``, ``True`` at the tokens that are scored; by default all of them.
+    attn_mask : array_like of bool, optional
+        An attention mask for the model, ``True`` where a pair is blocked; it must broadcast
+        to ``(B, H, T - 1, T - 1)``, since the last token is not an input.
+
+    Returns
+    -------
+    generativeaikit.attention.PositionLoss
+        The loss and accuracy at positions ``1 .. T - 1``.
 
     Examples
     --------
@@ -422,6 +628,20 @@ def loss_by_position(
 def task_accuracy(model: nn.Module, tokens: npt.ArrayLike, mask: npt.ArrayLike) -> float:
     """The fraction of scored tokens predicted exactly (greedy, teacher-forced).
 
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        A model from tokens ``(B, T)`` to logits ``(B, T, vocab)``.
+    tokens : array_like of int
+        ``(B, T)`` sequences.
+    mask : array_like of bool
+        ``(B, T)``, ``True`` at the tokens that are scored.
+
+    Returns
+    -------
+    float
+        Between 0 and 1.
+
     Examples
     --------
     >>> lm = TransformerLM(5, 8, 1, 2, context=4)
@@ -441,6 +661,20 @@ def layer_grad_norms(model: TransformerLM, ids: npt.ArrayLike, targets: npt.Arra
     At initialization pre-LN keeps them level. Post-LN makes them uneven: the norm after
     the first block rescales the small embedding, so that block's gradient dominates,
     and the later blocks' gradients grow toward the output (Xiong et al. 2020, sec. 3).
+
+    Parameters
+    ----------
+    model : generativeaikit.attention.TransformerLM
+        The model; its gradients are cleared before and after.
+    ids : array_like of int
+        ``(B, T)`` tokens.
+    targets : array_like of int
+        ``(B, T)``, the token that follows each input.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n_layers,)``, the Euclidean norm over all parameters of each block.
 
     Examples
     --------

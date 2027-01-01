@@ -63,7 +63,20 @@ class PositionLoss:
     accuracy: Array
 
     def mean(self, start: int = 0, stop: int | None = None) -> float:
-        """The mean loss over scored positions in ``[start, stop)``."""
+        """The mean loss over scored positions in ``[start, stop)``.
+
+        Parameters
+        ----------
+        start : int
+            The first position included (default 0).
+        stop : int, optional
+            The first position excluded; by default every position from ``start`` is included.
+
+        Returns
+        -------
+        float
+            The mean loss in nats, ignoring positions that are not scored.
+        """
         sel = (self.positions >= start) & (self.positions < (stop or self.positions[-1] + 1))
         return float(np.nanmean(self.loss[sel]))
 

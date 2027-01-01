@@ -9,6 +9,16 @@
   (citation, how results are checked).
 - A test runs the Python blocks of the README and the hand-written documentation pages
   and checks the values they print.
+- `attention`: ten more breakthroughs in the history, each with an example and an exercise:
+  pointer networks, self-attention before the transformer, the encoder-decoder transformer,
+  Transformer-XL, RMSNorm, Reformer, Linformer and Performer, query-key normalization, rank
+  collapse, YaRN and the differential transformer. New functions and classes:
+  `PointerNetwork`, `DecomposableAttention`, `StructuredSelfAttention`,
+  `redundancy_penalty`, `CrossAttention`, `EncoderDecoder`, `XLAttention`, `TransformerXL`,
+  `lsh_buckets`, `lsh_mask`, `linformer_attention`, `orthogonal_gaussians`,
+  `positive_features`, `performer_attention`, `QKNormAttention`, `DifferentialAttention`,
+  `rank_collapse`, `rank_one_distance`, `yarn_frequencies`, `yarn_temperature` and
+  `YaRNAttention`.
 - `neural`: seven more breakthroughs in the history, each with an example and an exercise:
   stochastic gradient descent, momentum, AdaGrad and RMSProp, gradient clipping, He
   initialization (until now part of the ResNet entry), random labels and the neural tangent
@@ -128,7 +138,11 @@
   and what each function returns.
 - `decoding`: the API reference describes every parameter, with its shape and default, and
   what each function returns.
+- `reasoning`: the API reference describes every parameter, with its shape and default, and
+  what each function returns.
 - `evaluation`: the API reference describes every parameter, with its shape and default, and
+  what each function returns.
+- `attention`: the API reference describes every parameter, with its shape and default, and
   what each function returns.
 - `autoencoders`: the API reference describes every parameter, with its shape, and what each
   function returns.
@@ -146,8 +160,6 @@
   on Linux. Every test, with coverage and on macOS too, runs nightly and before a
   release, which is not published if one fails.
 - The type check in CI rechecks only what changed, except nightly and before a release.
-- `reasoning`: the API reference describes every parameter, with its shape and default, and
-  what each function returns.
 
 ### Fixed
 

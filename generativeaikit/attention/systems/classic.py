@@ -41,6 +41,17 @@ class AdditiveAttention(nn.Module):
     ``sum_j a_j k_j`` ``(B, d_key)`` and the weights ``a`` ``(B, S)``; ``mask`` ``(B, S)``
     blocks keys where ``True``.
 
+    Parameters
+    ----------
+    d_query : int
+        The size of a query.
+    d_key : int
+        The size of a key.
+    d_hidden : int
+        The width of the hidden ``tanh`` layer.
+    rng : numpy.random.Generator or int
+        The generator, or the seed, of the initial weights.
+
     References
     ----------
     D. Bahdanau, K. Cho and Y. Bengio, "Neural machine translation by jointly learning
@@ -64,7 +75,24 @@ class AdditiveAttention(nn.Module):
     def forward(
         self, query: nn.Tensor, keys: nn.Tensor, mask: npt.ArrayLike | None = None
     ) -> tuple[nn.Tensor, nn.Tensor]:
-        """Context and weights for one query per batch row."""
+        """Context and weights for one query per batch row.
+
+        Parameters
+        ----------
+        query : generativeaikit.neural.Tensor
+            ``(B, d_query)``, one query per batch row.
+        keys : generativeaikit.neural.Tensor
+            ``(B, S, d_key)``, which also serve as the values.
+        mask : array_like of bool, optional
+            ``(B, S)``, ``True`` where a key is hidden, for instance padding.
+
+        Returns
+        -------
+        context : generativeaikit.neural.Tensor
+            ``(B, d_key)``, the weighted sum of the keys.
+        weights : generativeaikit.neural.Tensor
+            ``(B, S)``, each row summing to 1.
+        """
         B, S, _ = keys.shape
         h = nn.tanh(self.w_k(keys) + self.w_q(query).reshape(B, 1, -1))
         return _weighted(self.v(h).reshape(B, S), keys, mask)
@@ -76,11 +104,19 @@ class MultiplicativeAttention(nn.Module):
     Parameters
     ----------
     d_query, d_key : int
-        Equal for ``"dot"``.
+        The sizes of a query and of a key, equal for ``"dot"``.
     rng : numpy.random.Generator or int
+        The generator, or the seed, of the initial weights.
     score : {"dot", "general", "location"}
+        The score function (default ``"general"``).
     max_len : int, optional
-        The number of key positions, required by ``"location"``.
+        The largest number of keys, required by ``"location"``.
+
+    Raises
+    ------
+    ValueError
+        ``score`` is unknown, ``"dot"`` is given two different sizes, or ``"location"``
+        is given no ``max_len``.
 
     References
     ----------
@@ -123,7 +159,24 @@ class MultiplicativeAttention(nn.Module):
     def forward(
         self, query: nn.Tensor, keys: nn.Tensor, mask: npt.ArrayLike | None = None
     ) -> tuple[nn.Tensor, nn.Tensor]:
-        """Context and weights for one query per batch row."""
+        """Context and weights for one query per batch row.
+
+        Parameters
+        ----------
+        query : generativeaikit.neural.Tensor
+            ``(B, d_query)``, one query per batch row.
+        keys : generativeaikit.neural.Tensor
+            ``(B, S, d_key)``, which also serve as the values.
+        mask : array_like of bool, optional
+            ``(B, S)``, ``True`` where a key is hidden, for instance padding.
+
+        Returns
+        -------
+        context : generativeaikit.neural.Tensor
+            ``(B, d_key)``, the weighted sum of the keys.
+        weights : generativeaikit.neural.Tensor
+            ``(B, S)``, each row summing to 1.
+        """
         B, S, _ = keys.shape
         if self.score == "location":
             assert self.w is not None
@@ -148,10 +201,18 @@ class Seq2SeqAttention(nn.Module):
     vocab : int
         Token ids ``0 .. vocab - 1``; id ``vocab`` is the start-of-output token.
     hidden : int
+        The size of the embeddings and of both GRU states.
     rng : numpy.random.Generator or int
+        The generator, or the seed, of the initial weights.
     score : {"additive", "dot", "general", "location", "none"}
+        The score function (default ``"additive"``).
     max_len : int, optional
-        Source length bound, required by ``"location"``.
+        The longest source sequence, required by ``"location"``.
+
+    Raises
+    ------
+    ValueError
+        ``score`` is unknown, or ``"location"`` is given no ``max_len``.
 
     Examples
     --------
@@ -190,7 +251,18 @@ class Seq2SeqAttention(nn.Module):
         self.out = nn.Linear(d_out, vocab, rng=gen)
 
     def encode(self, src: npt.ArrayLike) -> nn.Tensor:
-        """Encoder states ``(B, S, hidden)``."""
+        """Run the encoder over the source.
+
+        Parameters
+        ----------
+        src : array_like of int
+            ``(B, S)`` source tokens.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, S, hidden)``, the encoder state after each source token.
+        """
         x = self.embed(np.asarray(src))
         h, states = None, []
         for t in range(x.shape[1]):
@@ -226,22 +298,71 @@ class Seq2SeqAttention(nn.Module):
         return nn.stack(logits, axis=1), weights
 
     def shift(self, tgt: npt.ArrayLike) -> Array:
-        """Decoder inputs: the start token followed by ``tgt[:, :-1]``."""
+        """Decoder inputs: the start token followed by ``tgt[:, :-1]``.
+
+        Parameters
+        ----------
+        tgt : array_like of int
+            ``(B, T)`` target tokens.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(B, T)`` decoder inputs.
+        """
         t = np.asarray(tgt)
         out: Array = np.concatenate([np.full((t.shape[0], 1), self.vocab), t[:, :-1]], axis=1)
         return out
 
     def forward(self, src: npt.ArrayLike, tgt_in: npt.ArrayLike) -> nn.Tensor:
-        """Logits ``(B, T, vocab)`` given the source and the decoder inputs."""
+        """Next-token logits given the source and the decoder inputs.
+
+        Parameters
+        ----------
+        src : array_like of int
+            ``(B, S)`` source tokens.
+        tgt_in : array_like of int
+            ``(B, T)`` decoder inputs, the targets moved right by one (see :meth:`shift`).
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, T, vocab)`` logits.
+        """
         return self._run(src, np.asarray(tgt_in))[0]
 
     def loss(self, src: npt.ArrayLike, tgt: npt.ArrayLike) -> nn.Tensor:
-        """Teacher-forced cross-entropy of ``tgt`` ``(B, T)``."""
+        """Teacher-forced cross-entropy of the target.
+
+        Parameters
+        ----------
+        src : array_like of int
+            ``(B, S)`` source tokens.
+        tgt : array_like of int
+            ``(B, T)`` target tokens.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            The scalar mean over every target token, in nats.
+        """
         logits = self(src, self.shift(tgt))
         return nn.cross_entropy(logits.reshape(-1, self.vocab), np.asarray(tgt).reshape(-1))
 
     def alignments(self, src: npt.ArrayLike, tgt: npt.ArrayLike) -> Array:
-        """Attention weights ``(B, T, S)`` while teacher-forcing ``tgt``.
+        """The attention weights while teacher-forcing the target.
+
+        Parameters
+        ----------
+        src : array_like of int
+            ``(B, S)`` source tokens.
+        tgt : array_like of int
+            ``(B, T)`` target tokens.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(B, T, S)``, the weight of each source token for each target token.
 
         Raises
         ------
@@ -255,7 +376,20 @@ class Seq2SeqAttention(nn.Module):
         return np.stack([w.data for w in weights if w is not None], axis=1)
 
     def translate(self, src: npt.ArrayLike, steps: int) -> npt.NDArray[np.int64]:
-        """Greedy decoding of ``steps`` tokens, ``(B, steps)``."""
+        """Decode greedily, feeding each prediction back in.
+
+        Parameters
+        ----------
+        src : array_like of int
+            ``(B, S)`` source tokens.
+        steps : int
+            The number of tokens to produce; there is no end-of-output token.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(B, steps)`` predicted tokens.
+        """
         _validation.integer(steps, "steps", minimum=1)
         s = np.asarray(src)
         y = np.full(s.shape[0], self.vocab)

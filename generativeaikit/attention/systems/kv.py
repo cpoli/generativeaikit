@@ -41,6 +41,11 @@ class GroupedQueryAttention(SelfAttention):
     n_kv_heads : int, optional
         Key-value heads, dividing ``n_heads``; by default ``n_heads``.
 
+    Raises
+    ------
+    ValueError
+        ``n_kv_heads`` does not divide ``n_heads``.
+
     References
     ----------
     J. Ainslie et al., "GQA: training generalized multi-query transformer models from
@@ -83,7 +88,24 @@ class GroupedQueryAttention(SelfAttention):
     def project(
         self, x: nn.Tensor, kv_cache: nn.KVCache | None
     ) -> tuple[nn.Tensor, nn.Tensor, nn.Tensor]:
-        """Queries of every head; keys and values of the shared heads, expanded."""
+        """Queries of every head; keys and values of the shared heads, expanded.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(B, T, d_model)`` inputs, the new tokens only when there is a cache.
+        kv_cache : generativeaikit.neural.KVCache or None
+            The cache of the earlier tokens, extended in place.
+
+        Returns
+        -------
+        q : generativeaikit.neural.Tensor
+            ``(B, H, T, d)``, the queries of the new tokens.
+        k : generativeaikit.neural.Tensor
+            ``(B, H, S, d)``, all keys so far, each shared head repeated for its group.
+        v : generativeaikit.neural.Tensor
+            ``(B, H, S, d)``, the values that go with them.
+        """
         q = split_heads(self.q(x), self.n_heads)
         kv = self.kv(x)
         n = self.n_kv_heads * self.head_dim
@@ -95,6 +117,11 @@ class GroupedQueryAttention(SelfAttention):
 
 class MultiQueryAttention(GroupedQueryAttention):
     """Self-attention with one key-value head shared by every query head.
+
+    Parameters
+    ----------
+    d_model, n_heads, rng, bias, causal
+        As for :class:`~generativeaikit.attention.SelfAttention`.
 
     References
     ----------
@@ -128,8 +155,14 @@ def mha_to_gqa(attn: nn.Module, n_kv_heads: int) -> GroupedQueryAttention:
     Parameters
     ----------
     attn : generativeaikit.neural.CausalSelfAttention or generativeaikit.attention.SelfAttention
-        A layer with a packed ``qkv`` projection.
+        A layer with a packed ``qkv`` projection, left unchanged.
     n_kv_heads : int
+        Key-value heads of the new layer, dividing ``attn.n_heads``.
+
+    Returns
+    -------
+    generativeaikit.attention.GroupedQueryAttention
+        A new layer with copied weights.
 
     Raises
     ------
@@ -182,11 +215,33 @@ class LatentCache(nn.KVCache):
     """
 
     def update(self, k: nn.Tensor, v: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor]:
-        """Not supported: a latent cache stores latents, see :meth:`update_latent`."""
+        """Not supported: a latent cache stores latents, see :meth:`update_latent`.
+
+        Parameters
+        ----------
+        k, v : generativeaikit.neural.Tensor
+            Ignored.
+
+        Raises
+        ------
+        TypeError
+            Always.
+        """
         raise TypeError("a LatentCache stores latents; call update_latent")
 
     def update_latent(self, c: nn.Tensor) -> nn.Tensor:
-        """Append latents ``(B, T, d_latent)`` and return all of them, ``(B, S, d_latent)``."""
+        """Append the latents of new tokens and return all of them.
+
+        Parameters
+        ----------
+        c : generativeaikit.neural.Tensor
+            ``(B, T, d_latent)``, the latents of the new tokens.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, S, d_latent)``, the latents of every token so far.
+        """
         B, T, d = c.shape
         new = c.reshape(B, 1, T, d)
         self.k = new if self.k is None else nn.concat([self.k, new], axis=-2)
@@ -205,7 +260,7 @@ class MultiHeadLatentAttention(SelfAttention):
     d_model, n_heads, rng, bias, causal
         As for :class:`~generativeaikit.attention.SelfAttention`.
     d_latent : int
-        The latent width.
+        The latent width, the numbers cached per token (default 8).
 
     References
     ----------
@@ -242,13 +297,41 @@ class MultiHeadLatentAttention(SelfAttention):
         self.kv_up = nn.Linear(self.d_latent, 2 * D, bias=bias, rng=self.gen)
 
     def new_cache(self) -> LatentCache:
-        """An empty :class:`LatentCache`."""
+        """Create an empty cache, which stores latents rather than keys and values.
+
+        Returns
+        -------
+        generativeaikit.attention.LatentCache
+            The cache to pass as ``kv_cache``.
+        """
         return LatentCache()
 
     def project(
         self, x: nn.Tensor, kv_cache: nn.KVCache | None
     ) -> tuple[nn.Tensor, nn.Tensor, nn.Tensor]:
-        """Queries, and keys and values up-projected from all latents so far."""
+        """Queries, and keys and values up-projected from all latents so far.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(B, T, d_model)`` inputs, the new tokens only when there is a cache.
+        kv_cache : generativeaikit.attention.LatentCache or None
+            The cache of the earlier tokens, extended in place.
+
+        Returns
+        -------
+        q : generativeaikit.neural.Tensor
+            ``(B, H, T, d)``, the queries of the new tokens.
+        k : generativeaikit.neural.Tensor
+            ``(B, H, S, d)``, the keys up-projected from every latent.
+        v : generativeaikit.neural.Tensor
+            ``(B, H, S, d)``, the values that go with them.
+
+        Raises
+        ------
+        TypeError
+            ``kv_cache`` is not a :class:`LatentCache`.
+        """
         c = self.kv_down(x)
         if kv_cache is not None:
             if not isinstance(kv_cache, LatentCache):
@@ -262,6 +345,17 @@ class MultiHeadLatentAttention(SelfAttention):
 
 def cache_bytes(caches: Iterable[nn.KVCache]) -> int:
     """The bytes held by the keys, values or latents of some caches.
+
+    Parameters
+    ----------
+    caches : iterable of generativeaikit.neural.KVCache
+        For instance one cache per layer, as from :meth:`TransformerLM.new_cache
+        <generativeaikit.attention.TransformerLM.new_cache>`.
+
+    Returns
+    -------
+    int
+        The total size; empty caches count 0.
 
     Examples
     --------

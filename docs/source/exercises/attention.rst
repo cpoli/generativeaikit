@@ -211,3 +211,230 @@ pairs are scored? Compare with dense attention.
    sinks are inside the window). Each later query sees :math:`w` window keys and
    :math:`s` sinks, assuming :math:`s \le n - w`: :math:`(n - w)(w + s)` pairs. That is
    linear in :math:`n`, against :math:`n(n+1)/2` for dense attention.
+
+10. Pointer networks: longer lists
+----------------------------------
+
+From :doc:`/api/gallery/attention/foundations/plot_18_pointer_networks`. How many
+parameters does the network gain when the lists grow from 8 to 80 numbers?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> net = at.PointerNetwork(1, 32, rng=0)
+      >>> size = sum(p.data.size for p in net.parameters())
+      >>> [net.decode(np.random.default_rng(0).random((1, n, 1))).shape for n in (8, 80)]
+      [(1, 8), (1, 80)]
+      >>> size == sum(p.data.size for p in net.parameters())
+      True
+
+   None. The output at each step is a softmax over the scores :math:`v^\top \tanh(W_1 e_j +
+   W_2 d_i)`, one per input element, and :math:`v, W_1, W_2` do not depend on their number. A
+   decoder with an output layer would need one more row per position.
+
+11. Structured self-attention: identical hops
+---------------------------------------------
+
+From :doc:`/api/gallery/attention/foundations/plot_19_self_attention_before_transformers`. What is :math:`P = \lVert AA^\top - I\rVert_F^2` when all :math:`r` hops put all their
+weight on the same word?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> for r in (2, 3, 5):
+      ...     a = np.zeros((1, r, 7))
+      ...     a[:, :, 4] = 1.0
+      ...     print(r, round(float(at.redundancy_penalty(nn.Tensor(a)).data), 6))
+      2 2.0
+      3 6.0
+      5 20.0
+
+   Every entry of :math:`AA^\top` is 1. Subtracting :math:`I` clears the diagonal and leaves
+   :math:`r^2 - r` ones, so :math:`P = r(r - 1)`. The smallest value, 0, needs every hop on a
+   single word of its own.
+
+12. Encoder-decoder transformer: which masks
+--------------------------------------------
+
+From :doc:`/api/gallery/attention/foundations/plot_20_encoder_decoder_transformer`. Which of the three attention layers need a causal mask?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> net = at.EncoderDecoder(10, 16, 1, 2, rng=0)
+      >>> src, tgt = np.array([[1, 2, 3, 4]]), np.array([[5, 6, 7, 8]])
+      >>> late_tgt, late_src = tgt.copy(), src.copy()
+      >>> late_tgt[0, 3], late_src[0, 3] = 0, 0
+      >>> base = net(src, tgt).data[0, 0]
+      >>> np.allclose(net(src, late_tgt).data[0, 0], base)
+      True
+      >>> np.allclose(net(late_src, tgt).data[0, 0], base)
+      False
+
+   Only the decoder's self-attention, because the target is generated from left to right: the
+   first output does not change with the last target token. The source is known in full before
+   decoding starts, so encoder self-attention and cross-attention see all of it, and the first
+   output does change with the last source token.
+
+13. Transformer-XL: how far back
+--------------------------------
+
+From :doc:`/api/gallery/attention/positions/plot_21_transformer_xl`. With :math:`L`
+layers and a memory of :math:`M` states, how far back can a token be influenced from?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> M, x = 4, np.random.default_rng(0).integers(0, 8, (1, 24))
+      >>> def reach(layers):
+      ...     net = at.TransformerXL(8, 16, layers, 2, memory=M, seed=0)
+      ...     def last(tokens):
+      ...         memory = None
+      ...         for t in range(24):
+      ...             logits, memory = net(tokens[:, t : t + 1], memory)
+      ...         return logits.data[0, -1]
+      ...     base, far = last(x), 0
+      ...     for back in range(1, 24):
+      ...         y = x.copy()
+      ...         y[0, 23 - back] = (y[0, 23 - back] + 1) % 8
+      ...         if not np.allclose(last(y), base, rtol=1e-9, atol=1e-12):
+      ...             far = back
+      ...     return far
+      >>> [reach(layers) for layers in (1, 2, 3)]
+      [4, 8, 12]
+
+   :math:`L M` tokens when the tokens arrive one at a time. A state of layer :math:`l` is
+   computed from cached states of layer :math:`l - 1` up to :math:`M` places back, and each of
+   those saw :math:`M` places further, so every layer adds :math:`M`. With segments of
+   :math:`T` tokens the last token of a segment gains up to :math:`T - 1` places per layer.
+   Training does not send gradients that far, because the cache is cut off from them.
+
+14. YaRN: the temperature
+-------------------------
+
+From :doc:`/api/gallery/attention/positions/plot_22_yarn`. By what factor does YaRN multiply
+the logits when the context grows 32-fold?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> round(at.yarn_temperature(32) ** 2, 3)
+      1.813
+
+   Queries and keys are each multiplied by :math:`\sqrt{1/t} = 0.1 \ln s + 1`, so the logits
+   are multiplied by its square, :math:`(0.1 \ln 32 + 1)^2 \approx 1.81`. A longer context has
+   more keys among which the softmax must divide its weight, and the sharper distribution
+   compensates for that.
+
+15. Performer: the break-even length
+------------------------------------
+
+From :doc:`/api/gallery/attention/efficiency/plot_23_subquadratic_attention`. At
+which sequence length does a Performer with :math:`m = 256` features need fewer
+multiplications than full attention?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> d, m = 64, 256
+      >>> full = lambda n: 2 * n * n * d
+      >>> performer = lambda n: 4 * n * m * d
+      >>> next(n for n in range(1, 10_000) if performer(n) < full(n))
+      513
+
+   Full attention forms :math:`QK^\top` and multiplies it by :math:`V`, :math:`2 n^2 d`
+   multiplications. The Performer maps :math:`Q` and :math:`K` to features (:math:`2nmd`), then
+   computes :math:`\phi(K)^\top V` and :math:`\phi(Q)(\cdot)` (another :math:`2nmd`). It is
+   cheaper when :math:`n > 2m`, here beyond 512 tokens. This leaves out the exponentials and
+   the normalization, which are of lower order in :math:`d`.
+
+16. RMSNorm and layer norm
+--------------------------
+
+From :doc:`/api/gallery/attention/blocks/plot_24_rms_norm`. Show that layer norm is RMSNorm
+applied to the centred vector.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> x = np.random.default_rng(0).normal(3.0, 2.0, (4, 32))
+      >>> centred = x - x.mean(-1, keepdims=True)
+      >>> layer = centred / x.std(-1, keepdims=True)
+      >>> np.allclose(nn.rms_norm(nn.Tensor(centred), eps=1e-12).data, layer, rtol=1e-6)
+      True
+
+   The standard deviation of :math:`x` is the root mean square of :math:`x - \bar x`, so
+   :math:`(x - \bar x)/\sigma = (x - \bar x)/\operatorname{RMS}(x - \bar x)`. The two norms
+   agree for inputs whose mean is already zero.
+
+17. Rank collapse: no way back
+------------------------------
+
+From :doc:`/api/gallery/attention/blocks/plot_25_rank_collapse`. Why does a token average
+:math:`\mathbf 1 v^\top` stay of rank one in every later attention layer?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> x = np.tile(np.random.default_rng(0).normal(size=16), (1, 6, 1))
+      >>> y = at.SelfAttention(16, 2, rng=0, causal=False)(nn.Tensor(x)).data[0]
+      >>> bool(np.isclose(at.rank_one_distance(y), 0.0, atol=1e-12))
+      True
+
+   The rows of the attention matrix :math:`P` sum to one, so :math:`P \mathbf 1 = \mathbf 1`
+   and :math:`P\, \mathbf 1 v^\top W = \mathbf 1 (W^\top v)^\top`, again one row repeated. The
+   tokens are equal, so no choice of weights can tell them apart. A skip connection does not
+   undo the collapse either; it prevents it, by adding the tokens' own differences back while
+   they still exist.
+
+18. QK-norm: the largest weight
+-------------------------------
+
+From :doc:`/api/gallery/attention/blocks/plot_26_qk_norm`. With :math:`n` keys and
+scale :math:`g`, what is the largest weight a normalized query can give one key?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> n, g = 64, 5.0
+      >>> z = np.full(n, -g)
+      >>> z[0] = g
+      >>> p = np.exp(z) / np.exp(z).sum()
+      >>> bool(np.isclose(p[0], 1 / (1 + (n - 1) * np.exp(-2 * g)), rtol=1e-6))
+      True
+      >>> round(float(p[0]), 4)
+      0.9971
+
+   Every logit lies in :math:`[-g, g]`. The weight is largest when the chosen key is parallel to
+   the query and all the others point the other way:
+   :math:`1 / \bigl(1 + (n - 1) e^{-2g}\bigr)`. A longer input therefore needs a larger
+   :math:`g`, which is why Henry et al. start it at a value that grows with the length.
+
+19. Differential transformer: full cancellation
+-----------------------------------------------
+
+From :doc:`/api/gallery/attention/blocks/plot_27_differential_transformer`. For which :math:`\lambda` do the weights of two identical maps vanish, and what does the
+layer then output?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> p = np.exp(np.random.default_rng(0).normal(size=(5, 5)))
+      >>> p /= p.sum(-1, keepdims=True)
+      >>> [round(float((p - lam * p).sum(-1).mean()), 6) for lam in (0.0, 0.8, 1.0)]
+      [1.0, 0.2, 0.0]
+
+   For :math:`\lambda = 1`, and the layer outputs zero. In general the rows of
+   :math:`P_1 - \lambda P_2` sum to :math:`1 - \lambda`, so most of the signal is subtracted
+   along with the noise; the layer normalizes each head afterwards to restore the scale, which
+   it can only do while the difference is not zero.

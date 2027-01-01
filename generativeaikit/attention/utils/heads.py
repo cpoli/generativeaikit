@@ -30,6 +30,16 @@ BoolArray = npt.NDArray[np.bool_]
 def as_generator(rng: Rng = DEFAULT_SEED) -> np.random.Generator:
     """Return ``rng`` itself, or ``default_rng(rng)`` for an integer seed.
 
+    Parameters
+    ----------
+    rng : numpy.random.Generator or int
+        A generator or a seed.
+
+    Returns
+    -------
+    numpy.random.Generator
+        The generator to draw from.
+
     Raises
     ------
     TypeError
@@ -47,7 +57,19 @@ def as_generator(rng: Rng = DEFAULT_SEED) -> np.random.Generator:
 
 
 def split_heads(x: nn.Tensor, n_heads: int) -> nn.Tensor:
-    """``(B, T, H * d)`` to ``(B, H, T, d)``.
+    """Split the last axis into heads, ``(B, T, H * d)`` to ``(B, H, T, d)``.
+
+    Parameters
+    ----------
+    x : generativeaikit.neural.Tensor
+        ``(B, T, H * d)``.
+    n_heads : int
+        The number of heads ``H``, which must divide the last axis.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        ``(B, H, T, d)``.
 
     Examples
     --------
@@ -59,7 +81,17 @@ def split_heads(x: nn.Tensor, n_heads: int) -> nn.Tensor:
 
 
 def merge_heads(x: nn.Tensor) -> nn.Tensor:
-    """``(B, H, T, d)`` to ``(B, T, H * d)``, the inverse of :func:`split_heads`.
+    """Join the heads, ``(B, H, T, d)`` to ``(B, T, H * d)``; undoes :func:`split_heads`.
+
+    Parameters
+    ----------
+    x : generativeaikit.neural.Tensor
+        ``(B, H, T, d)``.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        ``(B, T, H * d)``.
 
     Examples
     --------
@@ -77,6 +109,22 @@ def attention_mask(
 
     ``True`` blocks a query-key pair. The causal part hides keys after each query; a
     user ``mask`` (broadcasting to ``(B, H, T, S)``) is OR-ed in.
+
+    Parameters
+    ----------
+    T : int
+        The number of new queries.
+    offset : int
+        The number of cached keys before them.
+    causal : bool
+        Hide the keys after each query.
+    mask : array_like of bool or None
+        A further mask, broadcasting to ``(B, H, T, offset + T)``.
+
+    Returns
+    -------
+    numpy.ndarray or None
+        The combined mask, ``None`` when nothing is blocked.
 
     Examples
     --------
@@ -149,6 +197,22 @@ def probabilities(
 ) -> Array:
     """The attention weights ``softmax(q k^T / sqrt(d) + bias)`` as an array, for plots.
 
+    Parameters
+    ----------
+    q : numpy.ndarray
+        ``(..., T, d)`` queries.
+    k : numpy.ndarray
+        ``(..., S, d)`` keys.
+    mask : array_like of bool, optional
+        Broadcasts to ``(..., T, S)``; ``True`` blocks a pair. Every query must keep one key.
+    bias : array_like of float, optional
+        Added to the scaled logits, broadcasting to ``(..., T, S)``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(..., T, S)``; the weights of each query sum to 1.
+
     Examples
     --------
     >>> p = probabilities(np.zeros((1, 3, 2)), np.zeros((1, 3, 2)), np.triu(np.ones((3, 3)), 1))
@@ -171,6 +235,18 @@ def mlp_width_for(build: Callable[[int], nn.Module], target: int) -> int:
 
     Parameter counts are affine in the width, so two builds give the slope; this keeps
     comparisons such as MHA against MQA at equal parameter counts.
+
+    Parameters
+    ----------
+    build : callable
+        ``build(width)`` returns a :class:`~generativeaikit.neural.Module`.
+    target : int
+        The number of parameters to match.
+
+    Returns
+    -------
+    int
+        The width, at least 1.
 
     Examples
     --------
