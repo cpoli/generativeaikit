@@ -12,6 +12,8 @@ from generativeaikit.recurrent.systems.mamba import *  # noqa: F403
 from generativeaikit.recurrent.systems.mamba import __all__ as _mamba
 from generativeaikit.recurrent.systems.recall import *  # noqa: F403
 from generativeaikit.recurrent.systems.recall import __all__ as _recall
+from generativeaikit.recurrent.systems.reservoir import *  # noqa: F403
+from generativeaikit.recurrent.systems.reservoir import __all__ as _reservoir
 from generativeaikit.recurrent.systems.retention import *  # noqa: F403
 from generativeaikit.recurrent.systems.retention import __all__ as _retention
 from generativeaikit.recurrent.systems.rnn import *  # noqa: F403
@@ -32,6 +34,7 @@ __all__: list[str] = [
     *_rnn,
     *_through_time,
     *_gradient_flow,
+    *_reservoir,
     *_linear_attention,
     *_delta,
     *_retention,

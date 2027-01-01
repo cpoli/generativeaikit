@@ -18,6 +18,16 @@ __all__ = ["associative_scan", "selective_scan", "selective_scan_parallel", "sof
 def softplus(x: FloatArray) -> FloatArray:
     """:math:`\\log(1 + e^x)`, computed stably; Mamba's map from a projection to :math:`\\Delta`.
 
+    Parameters
+    ----------
+    x
+        Any real array.
+
+    Returns
+    -------
+    numpy.ndarray
+        Positive values, with the shape of ``x``.
+
     Examples
     --------
     >>> softplus(np.array([0.0])).round(4).tolist()
@@ -94,6 +104,18 @@ def associative_scan(a: FloatArray, b: FloatArray) -> FloatArray:
     an associative operator, so the Hillis-Steele doubling scan applies (Blelloch, 1990;
     Martin and Cundy, 2018). Scans along axis 0.
 
+    Parameters
+    ----------
+    a
+        ``(T, ...)`` multipliers, one entry per step along axis 0.
+    b
+        Increments, with the shape of ``a``.
+
+    Returns
+    -------
+    numpy.ndarray
+        Every state :math:`h_0, \\dots, h_{T-1}`, with the shape of ``a``.
+
     Examples
     --------
     >>> associative_scan(np.array([1.0, 0.5, 0.5]), np.array([1.0, 1.0, 1.0])).tolist()
@@ -117,8 +139,19 @@ def selective_scan_parallel(
 ) -> ScanResult:
     """:func:`selective_scan` computed by :func:`associative_scan` over all ``(T, D, N)`` states.
 
-    Equal to the loop; this is the work-efficient form that the hardware kernel of
-    Gu and Dao (2023) fuses in on-chip memory.
+    Equal to the loop. The doubling scan used here does :math:`O(T \\log T)` work; the
+    hardware kernel of Gu and Dao (2023) uses a work-efficient scan, :math:`O(T)`.
+
+    Parameters
+    ----------
+    x
+        ``(T, D)`` input channels.
+    delta
+        ``(T, D)`` nonnegative step sizes, one per channel and step.
+    A
+        ``(D, N)`` state matrix diagonals (negative for decay).
+    B, C
+        ``(T, N)`` input-dependent projections, shared by the channels.
 
     Returns
     -------

@@ -18,13 +18,14 @@ from __future__ import annotations
 import numpy as np
 import numpy.typing as npt
 
+from generativeaikit import _validation
 from generativeaikit import neural as nn
 from generativeaikit.recurrent.core.base import GradientFlow, RNNParams
 from generativeaikit.recurrent.systems.rnn import RecurrentNet
 from generativeaikit.recurrent.systems.through_time import rnn_forward
 from generativeaikit.recurrent.utils.checks import FloatArray, float_array
 
-__all__ = ["jacobian_norms", "rnn_jacobian_flow", "state_gradient_flow"]
+__all__ = ["jacobian_norms", "rnn_jacobian_flow", "state_gradient_flow", "unitary_matrix"]
 
 
 def jacobian_norms(W_h: FloatArray, hidden: FloatArray) -> GradientFlow:
@@ -36,6 +37,11 @@ def jacobian_norms(W_h: FloatArray, hidden: FloatArray) -> GradientFlow:
         ``(H, H)`` recurrent weights.
     hidden
         ``(T, H)`` tanh hidden states.
+
+    Returns
+    -------
+    GradientFlow
+        Lags ``1 .. T - 1`` and the largest singular value of the Jacobian product at each.
 
     Raises
     ------
@@ -67,6 +73,18 @@ def rnn_jacobian_flow(params: RNNParams, inputs: npt.NDArray[np.int64]) -> Gradi
     """:func:`jacobian_norms` along the trajectory of
     :func:`~generativeaikit.recurrent.rnn_forward`.
 
+    Parameters
+    ----------
+    params
+        Weights of the tanh RNN, for example from :func:`~generativeaikit.recurrent.init_rnn`.
+    inputs
+        ``(T,)`` token ids, at least two.
+
+    Returns
+    -------
+    GradientFlow
+        Lags ``1 .. T - 1`` and the Jacobian norm at each.
+
     Examples
     --------
     >>> import numpy as np
@@ -88,6 +106,21 @@ def state_gradient_flow(
     each state's gradient is kept with :meth:`~generativeaikit.neural.Tensor.retain_grad`, and its
     Frobenius norm is reported against the lag ``T - 1 - t``.
 
+    Parameters
+    ----------
+    model
+        The network to differentiate; its parameter gradients are overwritten.
+    tokens
+        ``(B, T)`` input token ids.
+    targets
+        ``(B,)`` class of each sequence, scored at the last step.
+
+    Returns
+    -------
+    GradientFlow
+        Lags ``0 .. T - 1`` (0 is the last state) and the gradient norm at each, over the
+        whole batch.
+
     Examples
     --------
     >>> import numpy as np
@@ -105,3 +138,55 @@ def state_gradient_flow(
         [0.0 if h.grad is None else float(np.linalg.norm(h.grad)) for h in reversed(model.states)]
     )
     return GradientFlow(lags=np.arange(T, dtype=np.int64), norms=norms)
+
+
+def unitary_matrix(n: int, seed: int = 0) -> npt.NDArray[np.complex128]:
+    """The structured unitary recurrent weights of the uRNN (Arjovsky, Shah and Bengio, 2016).
+
+    .. math::
+
+        W = D_3 R_2 F^{-1} D_2 \\Pi R_1 D_1 F
+
+    with diagonal phases :math:`D`, complex Householder reflections :math:`R`, a fixed
+    permutation :math:`\\Pi` and the discrete Fourier transform :math:`F`. Every factor
+    preserves length, so a product of any number of these matrices does too. It takes
+    :math:`7n` real parameters in place of :math:`n^2`, and a product with a vector costs
+    :math:`O(n \\log n)`.
+
+    Parameters
+    ----------
+    n
+        Size of the matrix.
+    seed
+        Seed of the phases, the reflections and the permutation.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, n)`` complex matrix with :math:`W^* W = I`.
+
+    References
+    ----------
+    M. Arjovsky, A. Shah and Y. Bengio, "Unitary evolution recurrent neural networks",
+    *ICML*, PMLR 48, 1120-1128 (2016).
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> W = unitary_matrix(8)
+    >>> bool(np.allclose(W.conj().T @ W, np.eye(8), rtol=1e-6, atol=1e-12))
+    True
+    """
+    _validation.integer(n, "n", 1)
+    _validation.seed(seed)
+    rng = np.random.default_rng(seed)
+    phases = np.exp(1j * rng.uniform(-np.pi, np.pi, size=(3, n)))
+    v = rng.normal(size=(2, n)) + 1j * rng.normal(size=(2, n))
+    v /= np.linalg.norm(v, axis=1, keepdims=True)
+    W: npt.NDArray[np.complex128] = np.fft.fft(np.eye(n), axis=0, norm="ortho")
+    W = phases[0][:, None] * W
+    W = W - 2.0 * np.outer(v[0], v[0].conj() @ W)
+    W = phases[1][:, None] * W[rng.permutation(n)]
+    W = np.fft.ifft(W, axis=0, norm="ortho")
+    W = W - 2.0 * np.outer(v[1], v[1].conj() @ W)
+    return np.asarray(phases[2][:, None] * W, dtype=np.complex128)

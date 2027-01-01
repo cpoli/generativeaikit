@@ -56,15 +56,30 @@ generativeaikit.recurrent
    * - Train a recurrent network through time
      - :class:`~generativeaikit.recurrent.RecurrentNet`, :func:`~generativeaikit.recurrent.train_bptt`
      - :doc:`/api/gallery/recurrent/simple_rnns/plot_03_bptt`
+   * - Learn online, one token at a time
+     - :func:`~generativeaikit.recurrent.rtrl`, :func:`~generativeaikit.recurrent.train_rtrl`
+     - :doc:`/api/gallery/recurrent/simple_rnns/plot_23_rtrl`
+   * - Fit only the readout of a random network
+     - :func:`~generativeaikit.recurrent.echo_state_reservoir`, :func:`~generativeaikit.recurrent.reservoir_states`, :func:`~generativeaikit.recurrent.ridge_readout`
+     - :doc:`/api/gallery/recurrent/simple_rnns/plot_24_echo_state`
    * - See gradients vanish or explode
      - :func:`~generativeaikit.recurrent.jacobian_norms`
      - :doc:`/api/gallery/recurrent/simple_rnns/plot_05_vanishing_gradients`
+   * - Label a sequence from both directions
+     - :class:`~generativeaikit.recurrent.BidirectionalNet`
+     - :doc:`/api/gallery/recurrent/gated_rnns/plot_26_bidirectional`
    * - Map one sequence to another
      - :class:`~generativeaikit.recurrent.Seq2Seq`
      - :doc:`/api/gallery/recurrent/gated_rnns/plot_09_seq2seq`
    * - Recall stored patterns
      - :func:`~generativeaikit.recurrent.hopfield_recall`, :func:`~generativeaikit.recurrent.modern_retrieve`
      - :doc:`/api/gallery/recurrent/memories/plot_01_hopfield`
+   * - Predict how many patterns a Hopfield network holds
+     - :func:`~generativeaikit.recurrent.critical_load`, :func:`~generativeaikit.recurrent.ags_overlap`
+     - :doc:`/api/gallery/recurrent/memories/plot_21_hopfield_theory`
+   * - Store more patterns than neurons
+     - :func:`~generativeaikit.recurrent.dense_recall`
+     - :doc:`/api/gallery/recurrent/memories/plot_22_dense_memory`
    * - Write attention as a recurrence
      - :func:`~generativeaikit.recurrent.linear_attention_recurrent`, :func:`~generativeaikit.recurrent.linear_attention_parallel`
      - :doc:`/api/gallery/recurrent/linear_memories/plot_10_linear_attention`

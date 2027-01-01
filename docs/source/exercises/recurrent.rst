@@ -346,3 +346,198 @@ From :doc:`/api/gallery/recurrent/state_spaces/plot_17_mamba2`.
    :math:`h_{T-1} = \sum_s (a_{s+1}\cdots a_{T-1}) B_s^\top x_s`, and the product of
    decays is the last row of the mask :math:`L`. The quadratic form reads this
    state at every step at once; the chunked form passes it between chunks.
+
+16. Hopfield theory: wrong bits at low load
+-------------------------------------------
+
+From :doc:`/api/gallery/recurrent/memories/plot_21_hopfield_theory`. At low load the
+noise on each neuron has variance close to :math:`\alpha`. What fraction of the bits is
+wrong, and how close is that to ``ags_overlap`` at loads 0.05 and 0.1?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> from math import erfc, sqrt
+      >>> for alpha in (0.05, 0.1):
+      ...     simple = erfc(1 / sqrt(2 * alpha)) / 2
+      ...     theory = (1 - rc.ags_overlap(alpha)) / 2
+      ...     print(alpha, f"{simple:.1e} {theory:.1e}")
+      0.05 3.9e-06 3.9e-06
+      0.1 7.8e-04 1.0e-03
+
+   The stored pattern pushes each neuron towards its right value with strength 1, and the
+   other patterns add Gaussian noise of variance :math:`\alpha`. The bit is wrong when the
+   noise is below :math:`-1`, which has probability
+   :math:`\tfrac12\operatorname{erfc}(1/\sqrt{2\alpha})`. An overlap of :math:`m` means a
+   fraction :math:`(1-m)/2` of wrong bits. At load 0.1 the full theory gives a quarter more
+   errors, because the state's correlations with the other patterns amplify the noise. That feedback is what
+   ends recall at 0.138, where this simple estimate would still see no limit.
+
+17. Dense memory: signal against noise
+--------------------------------------
+
+From :doc:`/api/gallery/recurrent/memories/plot_22_dense_memory`. Starting from a
+stored pattern, when is a bit stable, and how many patterns does this allow? Check the
+spread of the noise at power 3.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> r = np.random.default_rng(0)
+      >>> N, P = 64, 1000
+      >>> others = r.choice([-1.0, 1.0], size=(20000, N))  # patterns, relative to the state
+      >>> bit, rest = others[:, 0], others[:, 1:].sum(axis=1)
+      >>> term = (rest + bit) ** 3 - (rest - bit) ** 3
+      >>> predicted = 6 * N * np.sqrt(3)
+      >>> bool(np.isclose(term.std(), predicted, rtol=0.1))
+      True
+      >>> signal = N**3 - (N - 2) ** 3
+      >>> bool(np.isclose(signal, 6 * N**2, rtol=0.05))
+      True
+      >>> round(float(signal / (predicted * np.sqrt(P))), 1)  # signal over noise, P patterns
+      1.1
+
+   Flipping a bit of the stored pattern changes its own term of the energy by
+   :math:`N^n - (N-2)^n \approx 2nN^{n-1}`. Every other pattern contributes about
+   :math:`\pm 2n\,o^{n-1}`, where the overlap :math:`o` is nearly Gaussian with variance
+   :math:`N`. At power 3 that is :math:`6o^2`, with root mean square :math:`6\sqrt3\,N`, and
+   :math:`P` independent terms add up to :math:`6N\sqrt{3P}`. In general the noise grows as
+   :math:`\sqrt{P N^{n-1}}`, so the signal wins as long as :math:`P` is a small enough
+   multiple of :math:`N^{n-1}`. At :math:`n = 2` that is Hopfield's :math:`P \sim N`. With
+   1000 patterns signal and noise are equal, and the example indeed fails there at power 3.
+
+18. RTRL: a linear unit
+-----------------------
+
+From :doc:`/api/gallery/recurrent/simple_rnns/plot_23_rtrl`. For :math:`h_t = w h_{t-1} + x_t`,
+write the recursion for :math:`s_t = \partial h_t/\partial w` and solve it.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> x, w = np.random.default_rng(0).normal(size=20), 0.8
+      >>> h = s = 0.0
+      >>> for value in x:
+      ...     h, s = w * h + value, h + w * s
+      >>> closed = sum(k * w ** (k - 1) * x[-1 - k] for k in range(1, 20))
+      >>> bool(np.isclose(s, closed, rtol=1e-6))
+      True
+
+   Differentiating the update gives :math:`s_t = h_{t-1} + w\,s_{t-1}`: the direct effect of
+   the weight now, plus its effect on the past carried forward. The state itself is
+   :math:`h_t = \sum_k w^k x_{t-k}`, whose derivative is
+   :math:`\sum_k k\,w^{k-1} x_{t-k}`. The recursion has the sum ready at every step
+   without storing any :math:`x`.
+
+19. Echo states: a guaranteed rate
+----------------------------------
+
+From :doc:`/api/gallery/recurrent/simple_rnns/plot_24_echo_state`. Show that with
+largest singular value :math:`\sigma < 1`, two runs on the same input approach each other
+at least as fast as :math:`\sigma^t`.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> from dataclasses import replace
+      >>> r = np.random.default_rng(0)
+      >>> res = rc.echo_state_reservoir(1, 50, seed=0)
+      >>> res = replace(res, weights=0.9 * res.weights / np.linalg.norm(res.weights, 2))
+      >>> drive, start = r.uniform(-1, 1, size=(60, 1)), r.uniform(-1, 1, size=50)
+      >>> runs = rc.reservoir_states(res, drive), rc.reservoir_states(res, drive, h0=start)
+      >>> gap = np.linalg.norm(runs[0] - runs[1], axis=1)
+      >>> bound = 0.9 ** np.arange(1, 61) * np.linalg.norm(start)
+      >>> bool(np.all(gap <= bound))
+      True
+
+   The slope of tanh is at most 1, so
+   :math:`\lVert h_t - h'_t \rVert \le \lVert (h_{t-1} - h'_{t-1}) W \rVert
+   \le \sigma \lVert h_{t-1} - h'_{t-1} \rVert`, and the input cancels. This is a sufficient
+   condition. Scaling the spectral radius below 1 is weaker, since the radius is never larger
+   than :math:`\sigma`, and is what people use in practice.
+
+20. Orthogonal weights: the tanh still shrinks
+----------------------------------------------
+
+From :doc:`/api/gallery/recurrent/simple_rnns/plot_25_identity_rnn`. With
+an orthogonal :math:`W_h` and every hidden unit at 0.3, how fast does the Jacobian product
+vanish?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> W = np.linalg.qr(np.random.default_rng(0).normal(size=(8, 8)))[0]
+      >>> flow = rc.jacobian_norms(W, np.full((101, 8), 0.3))
+      >>> bool(np.allclose(flow.norms, 0.91**flow.lags, rtol=1e-6))
+      True
+      >>> print(f"{flow.norms[-1]:.0e}")
+      8e-05
+
+   Each step multiplies by :math:`\operatorname{diag}(1 - h^2) = 0.91\,I` and by a matrix that
+   keeps lengths, so the norm is :math:`0.91^k`: about :math:`8 \times 10^{-5}` after 100
+   steps. The orthogonal matrix only removes one of the two causes. That is why Le, Jaitly
+   and Hinton used a ReLU, whose slope is exactly 1 for every active unit.
+
+21. Bidirectional networks: reading the answer
+----------------------------------------------
+
+From :doc:`/api/gallery/recurrent/gated_rnns/plot_26_bidirectional`. Train
+one to predict the next token of random bits. What loss does it reach, and why?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> from generativeaikit import neural as nn
+      >>> def train(model):
+      ...     opt = nn.Adam(model.parameters(), lr=0.02)
+      ...     for step in range(200):
+      ...         x = np.random.default_rng(step).integers(0, 2, size=(32, 12))
+      ...         y = np.full_like(x, -1)  # the last position has no next token
+      ...         y[:, :-1] = x[:, 1:]
+      ...         loss = nn.cross_entropy(model(x), y, ignore_index=-1)
+      ...         opt.zero_grad()
+      ...         loss.backward()
+      ...         opt.step()
+      ...     return loss.item()
+      >>> both = train(rc.BidirectionalNet(2, 8, kind="lstm", n_out=2, seed=0))
+      >>> forward = train(rc.RecurrentNet(2, 8, kind="lstm", n_out=2, seed=0))
+      >>> both < 0.01, forward > 0.68
+      (True, True)
+
+   Random bits cannot be predicted, so an honest model stays at :math:`\ln 2 \approx 0.693`.
+   The bidirectional network reaches almost zero because its backward state at step
+   :math:`t` has already read :math:`x_{t+1}`: it copies the answer and predicts nothing. When
+   generating text the future does not exist, and the network has nothing to copy. ELMo
+   trained its two directions as two separate language models for this reason, and BERT hides
+   the words it has to predict.
+
+22. Forget gate: where the cell settles
+---------------------------------------
+
+From :doc:`/api/gallery/recurrent/gated_rnns/plot_27_forget_gate`. With a
+constant forget gate :math:`f` and a constant write :math:`w`, find the value the cell
+settles at and how long the 1997 cell takes to pass it.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> f, w = 0.875, 0.5
+      >>> gated, added, passed = 0.0, 0.0, None
+      >>> for t in range(1, 401):
+      ...     gated, added = f * gated + w, added + w
+      ...     if passed is None and added > w / (1 - f):
+      ...         passed = t
+      >>> bool(np.isclose(gated, w / (1 - f), rtol=1e-6)), passed
+      (True, 9)
+
+   The fixed point of :math:`c = fc + w` is :math:`c = w/(1-f)`, here 4. Without the gate
+   :math:`c_t = tw`, which passes that value as soon as :math:`t > 1/(1-f) = 8` steps and then
+   keeps growing. So :math:`1/(1-f)` is the length of the gated cell's memory in steps, and
+   the 1997 cell has no such length: everything it ever wrote is still there.

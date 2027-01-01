@@ -99,8 +99,18 @@ def titans_mlp(
 
     Parameters
     ----------
+    q, k
+        ``(T, d_k)`` queries and keys.
+    v
+        ``(T, d_v)`` values.
     hidden
         Width of the memory MLP, or ``None`` for a linear memory.
+    eta
+        Momentum on the surprise, in ``[0, 1]``.
+    theta
+        Learning rate of the inner gradient step, positive.
+    alpha
+        Forgetting gate, in ``[0, 1]``.
     seed
         Seed for the initial ``W_1`` (``W_2`` starts at zero, so the first read is zero).
 

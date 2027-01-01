@@ -34,6 +34,16 @@ def segsum_mask(a: FloatArray) -> FloatArray:
 
     Dao and Gu (2024), eq. 4, computed from cumulative log decays.
 
+    Parameters
+    ----------
+    a
+        ``(T,)`` decay of each step, in ``(0, 1]``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(T, T)`` lower-triangular mask with a unit diagonal, output steps in rows.
+
     Examples
     --------
     >>> segsum_mask(np.array([1.0, 0.5, 0.5])).tolist()
@@ -80,6 +90,15 @@ def ssd_quadratic(x: FloatArray, a: float | FloatArray, B: FloatArray, C: FloatA
 
     Dao and Gu (2024), eq. 16. Equal to :func:`ssd_recurrent`.
 
+    Parameters
+    ----------
+    x
+        ``(T, P)`` inputs (one head of ``P`` channels).
+    a
+        Decay per step in ``(0, 1]``, a scalar or ``(T,)``.
+    B, C
+        ``(T, N)`` input and output projections, chosen by the input.
+
     Returns
     -------
     numpy.ndarray
@@ -98,6 +117,18 @@ def ssd_chunked(
     For a chunk with in-chunk cumulative decays :math:`g_j = a_1 \\cdots a_j`, the output is
     :math:`(L \\odot CB^\\top) X + g \\odot (C h)` and the carried state becomes
     :math:`g_B h + B^\\top ((g_B / g) \\odot X)` (Dao and Gu, 2024, sec. 6).
+
+    Parameters
+    ----------
+    x
+        ``(T, P)`` inputs (one head of ``P`` channels).
+    a
+        Decay per step in ``(0, 1]``, a scalar or ``(T,)``.
+    B, C
+        ``(T, N)`` input and output projections, chosen by the input.
+    chunk
+        Steps per chunk, at least 1; the last chunk may be shorter. It changes the cost, not
+        the result.
 
     Returns
     -------

@@ -71,7 +71,22 @@ def plot_curves(
 def plot_recall_curve(
     curve: RecallCurve, ax: Axes | None = None, xlabel: str = "stored pairs"
 ) -> Axes:
-    """Accuracy of each memory against the swept quantity; softmax attention is dashed."""
+    """Accuracy of each memory against the swept quantity; softmax attention is dashed.
+
+    Parameters
+    ----------
+    curve : generativeaikit.recurrent.core.base.RecallCurve
+        The accuracies to draw, one line per memory.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
+    xlabel : str
+        Label of the x axis, the quantity that was swept.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     for name, acc in zip(curve.methods, curve.accuracy, strict=True):
         if name == "softmax":
@@ -110,7 +125,22 @@ def plot_gradient_flow(flows: Mapping[str, GradientFlow], ax: Axes | None = None
 
 
 def plot_capacity(curve: CapacityCurve, ax: Axes | None = None, critical: float = 0.138) -> Axes:
-    """Hopfield recall quality against load, with the critical load marked."""
+    """Hopfield recall quality against load, with the critical load marked.
+
+    Parameters
+    ----------
+    curve : generativeaikit.recurrent.core.base.CapacityCurve
+        The recall quality at each load.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
+    critical : float
+        Load :math:`P / N` of the dashed line; 0.138 is the Hebb rule's limit for large ``N``.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     ax.plot(curve.loads, curve.success, marker="o", color=_OBSERVED)
     ax.axvline(critical, color=_HIGHLIGHT, ls="--", label=f"$P/N = {critical}$")
@@ -127,7 +157,24 @@ def plot_heatmap(
     xlabel: str = "key",
     ylabel: str = "query",
 ) -> Axes:
-    """A matrix as an image, for example a decay mask or attention weights."""
+    """A matrix as an image with a color bar, for example a decay mask or attention weights.
+
+    Parameters
+    ----------
+    matrix : numpy.ndarray
+        ``(rows, columns)`` values; row 0 is drawn at the top.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
+    title : str
+        Title of the axes.
+    xlabel, ylabel : str
+        Axis labels, for the columns and the rows.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     im = ax.imshow(matrix, cmap="viridis", aspect="auto")
     ax.figure.colorbar(im, ax=ax)
@@ -144,7 +191,26 @@ def plot_sequence(
     reference: FloatArray | None = None,
     ylabel: str = "value",
 ) -> Axes:
-    """Per-position values ``(T,)`` or ``(T, k)``, with an optional grey reference signal."""
+    """One line per column of values against position, with an optional reference signal.
+
+    Parameters
+    ----------
+    values : numpy.ndarray
+        ``(T,)`` values, or ``(T, k)`` for ``k`` lines.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
+    labels : tuple of str, optional
+        Legend label of each line.
+    reference : numpy.ndarray, optional
+        ``(T,)`` signal drawn in grey behind the lines.
+    ylabel : str
+        Label of the y axis.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     arr = np.asarray(values, dtype=np.float64)
     arr = arr[:, None] if arr.ndim == 1 else arr

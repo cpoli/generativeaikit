@@ -34,6 +34,11 @@ def hippo_legs(N: int) -> tuple[FloatArray, FloatArray]:
     :math:`\\dot c = \\tfrac1t (A c + B f)` the state :math:`c(t)` holds the Legendre
     coefficients of the whole history :math:`f|_{[0, t]}`.
 
+    Parameters
+    ----------
+    N
+        State size, the number of Legendre coefficients.
+
     Returns
     -------
     tuple of numpy.ndarray
@@ -58,6 +63,13 @@ def hippo_project(f: FloatArray, N: int) -> FloatArray:
     :math:`\\dot c = \\tfrac1t (A c + B f)` with step :math:`1/(k+1)`. A constant signal is
     a fixed point, since :math:`A e_0 = -B`.
 
+    Parameters
+    ----------
+    f
+        ``(T,)`` samples of the signal, evenly spaced.
+    N
+        Number of coefficients to keep.
+
     Returns
     -------
     numpy.ndarray
@@ -80,7 +92,17 @@ def hippo_project(f: FloatArray, N: int) -> FloatArray:
 def legendre_reconstruct(c: FloatArray, x: FloatArray) -> FloatArray:
     """Evaluate :math:`\\sum_n c_n \\sqrt{2n+1}\\, P_n(2x - 1)` at ``x`` in ``[0, 1]``.
 
-    ``x`` is the position in the history as a fraction of its length.
+    Parameters
+    ----------
+    c
+        ``(N,)`` coefficients, for example one row of :func:`hippo_project`.
+    x
+        ``(M,)`` positions in the history, 0 for its start and 1 for the latest sample.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(M,)`` values of the reconstructed signal.
 
     Examples
     --------
@@ -98,6 +120,15 @@ def discretize_bilinear(A: FloatArray, B: FloatArray, dt: float) -> tuple[FloatA
 
     :math:`\\bar A = (I - \\tfrac{\\Delta}{2}A)^{-1}(I + \\tfrac{\\Delta}{2}A)`,
     :math:`\\bar B = (I - \\tfrac{\\Delta}{2}A)^{-1}\\Delta B` (Gu, Goel and Ré, 2022, eq. 3).
+
+    Parameters
+    ----------
+    A
+        ``(N, N)`` continuous-time state matrix.
+    B
+        ``(N,)`` continuous-time input vector.
+    dt
+        Step size :math:`\\Delta`, positive, in the time unit of ``A``.
 
     Returns
     -------
@@ -119,7 +150,16 @@ def discretize_zoh_diagonal(
 
     :math:`\\bar a = e^{\\Delta a}` and :math:`\\bar b = (e^{\\Delta a} - 1)/a \\cdot b`.
 
-    Gu, Gupta, Goel and Ré (2022), S4D. ``a`` must be negative.
+    Gu, Gupta, Goel and Ré (2022), S4D.
+
+    Parameters
+    ----------
+    a
+        ``(N,)`` diagonal of the continuous-time state matrix, each entry negative.
+    b
+        ``(N,)`` continuous-time input vector.
+    dt
+        Step size :math:`\\Delta`, positive, in the time unit of ``a``.
 
     Returns
     -------
@@ -136,6 +176,17 @@ def discretize_zoh_diagonal(
 
 def ssm_recurrent(Ab: FloatArray, Bb: FloatArray, C: FloatArray, u: FloatArray) -> ScanResult:
     """Run :math:`h_k = \\bar A h_{k-1} + \\bar B u_k`, :math:`y_k = C h_k` from :math:`h_{-1} = 0`.
+
+    Parameters
+    ----------
+    Ab
+        ``(N, N)`` discrete state matrix :math:`\\bar A`.
+    Bb
+        ``(N,)`` discrete input vector :math:`\\bar B`.
+    C
+        ``(N,)`` output vector.
+    u
+        ``(T,)`` input signal.
 
     Returns
     -------
@@ -159,6 +210,22 @@ def ssm_kernel(Ab: FloatArray, Bb: FloatArray, C: FloatArray, L: int) -> FloatAr
 
     Gu, Goel and Ré (2022), eq. 5, computed by repeated multiplication.
 
+    Parameters
+    ----------
+    Ab
+        ``(N, N)`` discrete state matrix :math:`\\bar A`.
+    Bb
+        ``(N,)`` discrete input vector :math:`\\bar B`.
+    C
+        ``(N,)`` output vector.
+    L
+        Number of kernel entries.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(L,)`` kernel, the response to a unit impulse.
+
     Examples
     --------
     >>> ssm_kernel(np.array([[0.5]]), np.array([1.0]), np.array([2.0]), 3).tolist()
@@ -177,6 +244,13 @@ def ssm_kernel(Ab: FloatArray, Bb: FloatArray, C: FloatArray, L: int) -> FloatAr
 
 def ssm_convolution(kernel: FloatArray, u: FloatArray) -> FloatArray:
     """Causal convolution :math:`y_k = \\sum_{j \\le k} \\bar K_j u_{k-j}` by FFT.
+
+    Parameters
+    ----------
+    kernel
+        ``(L,)`` kernel from :func:`ssm_kernel`; a short one cuts off older inputs.
+    u
+        ``(T,)`` input signal.
 
     Returns
     -------

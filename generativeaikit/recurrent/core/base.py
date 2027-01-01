@@ -16,6 +16,7 @@ __all__ = [
     "HopfieldRecall",
     "RNNParams",
     "RecallCurve",
+    "Reservoir",
     "ScanResult",
     "TitansResult",
 ]
@@ -77,7 +78,7 @@ class HopfieldRecall:
 
     @property
     def final(self) -> FloatArray:
-        """The last state."""
+        """The ``(N,)`` state after the last sweep or step, the retrieved pattern."""
         return np.asarray(self.states[-1], dtype=np.float64)
 
 
@@ -90,7 +91,8 @@ class CapacityCurve:
     loads : numpy.ndarray
         ``(L,)`` number of stored patterns divided by the dimension.
     success : numpy.ndarray
-        ``(L,)`` fraction of patterns retrieved exactly.
+        ``(L,)`` recall quality at each load; :func:`~generativeaikit.recurrent.capacity_curve`
+        reports the mean overlap with the stored pattern, 1 for perfect recall.
     """
 
     loads: FloatArray
@@ -180,7 +182,17 @@ class RecallCurve:
     accuracy: FloatArray
 
     def of(self, method: str) -> FloatArray:
-        """The accuracy row of ``method``.
+        """The accuracy of one memory along the sweep.
+
+        Parameters
+        ----------
+        method
+            Name of the memory, one of :attr:`methods`.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(L,)`` accuracy at each entry of :attr:`x`.
 
         Raises
         ------
@@ -209,3 +221,19 @@ class TitansResult:
     outputs: FloatArray
     surprise: FloatArray
     losses: FloatArray
+
+
+@dataclass(frozen=True)
+class Reservoir:
+    """The fixed random weights of an echo state network.
+
+    Attributes
+    ----------
+    input_weights : numpy.ndarray
+        ``(input_size, H)`` weights from the input to the units.
+    weights : numpy.ndarray
+        ``(H, H)`` recurrent weights.
+    """
+
+    input_weights: FloatArray
+    weights: FloatArray

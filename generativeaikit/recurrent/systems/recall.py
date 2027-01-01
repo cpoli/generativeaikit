@@ -39,6 +39,20 @@ METHODS: tuple[str, ...] = ("softmax", "linear", "additive", "delta", "efla", "r
 def key_embeddings(n: int, d: int, seed: int) -> FloatArray:
     """``(n, d)`` random unit vectors, one per token id.
 
+    Parameters
+    ----------
+    n
+        Number of token ids.
+    d
+        Dimension of each embedding.
+    seed
+        Seed of the random directions.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, d)`` embeddings, each row of norm 1.
+
     Examples
     --------
     >>> import numpy as np
@@ -75,6 +89,10 @@ def memory_read(
         ``(P, d_v)`` values.
     query
         ``(d,)`` query.
+    beta
+        Inverse temperature of ``"softmax"``; the others ignore it.
+    gamma
+        Decay per written pair of ``"retention"``, in ``[0, 1]``; the others ignore it.
 
     Returns
     -------
@@ -163,6 +181,16 @@ def recall_vs_pairs(
         Key dimension, the size of each linear memory's rows.
     n
         Sequences per point.
+    methods
+        Memories to compare, a non-empty subset of :data:`METHODS`.
+    n_keys
+        Number of distinct key tokens.
+    n_values
+        Number of distinct value tokens, so chance accuracy is ``1 / n_values``.
+    gamma
+        Decay of the ``"retention"`` memory, in ``[0, 1]``; the others ignore it.
+    seed
+        Seed of the key embeddings; the sequences of point ``j`` use ``seed + 1 + j``.
 
     Returns
     -------
@@ -216,6 +244,32 @@ def recall_vs_distance(
 
     Distance ``0`` queries the last pair and ``pairs - 1`` the first.
 
+    Parameters
+    ----------
+    pairs
+        Number of key-value pairs in every sequence, at most ``n_keys``.
+    distances
+        Distances to sweep, each in ``[0, pairs)``.
+    d
+        Key dimension, the size of each linear memory's rows.
+    n
+        Sequences per point.
+    methods
+        Memories to compare, a non-empty subset of :data:`METHODS`.
+    n_keys
+        Number of distinct key tokens.
+    n_values
+        Number of distinct value tokens, so chance accuracy is ``1 / n_values``.
+    gamma
+        Decay of the ``"retention"`` memory, in ``[0, 1]``; the others ignore it.
+    seed
+        Seed of the key embeddings; the sequences of point ``j`` use ``seed + 1 + j``.
+
+    Returns
+    -------
+    RecallCurve
+        One row per method, one column per entry of ``distances``.
+
     Raises
     ------
     ValueError
@@ -258,6 +312,28 @@ def induction_vs_length(
     Each memory stores (previous token, current token) pairs, as a previous-token head
     feeding a copying head does, and is read with the last context token ``A`` to
     predict the token ``B`` that followed it (Olsson et al., 2022).
+
+    Parameters
+    ----------
+    lengths
+        Context lengths in tokens to sweep.
+    vocab_size
+        Number of token ids, so chance accuracy is ``1 / vocab_size``.
+    d
+        Dimension of the token embeddings used as keys.
+    n
+        Sequences per point.
+    methods
+        Memories to compare, a non-empty subset of :data:`METHODS`.
+    gamma
+        Decay of the ``"retention"`` memory, in ``[0, 1]``; the others ignore it.
+    seed
+        Seed of the token embeddings; the sequences of point ``j`` use ``seed + 1 + j``.
+
+    Returns
+    -------
+    RecallCurve
+        One row per method, one column per entry of ``lengths``.
 
     Raises
     ------

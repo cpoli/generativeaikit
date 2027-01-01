@@ -72,6 +72,15 @@ def wkv_parallel(k: FloatArray, v: FloatArray, w: FloatArray, u: FloatArray) -> 
 
     The current position gets :math:`u + k_t` instead. Equal to :func:`wkv_recurrent`.
 
+    Parameters
+    ----------
+    k, v
+        ``(T, D)`` keys and values, one channel per column.
+    w
+        ``(D,)`` nonnegative decay per channel.
+    u
+        ``(D,)`` bonus for the current token.
+
     Returns
     -------
     numpy.ndarray

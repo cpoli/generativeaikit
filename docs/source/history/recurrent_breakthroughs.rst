@@ -11,17 +11,24 @@ Recurrent networks: breakthroughs
 
 A recurrent network reads a sequence one token at a time and carries everything it
 has seen in a fixed-size state. That state is a *memory*: Hopfield's 1982 network
-stored patterns in a weight matrix, and the fast weights of 1992 wrote key-value
-pairs into a matrix by outer products. Elman and Werbos turned the state into a
-learned representation trained by backpropagation through time, and Bengio,
-Simard and Frasconi proved why it was so hard to train over long gaps. The LSTM's
-additive cell, the GRU and the encoder-decoder made recurrent networks the standard
-sequence model until the transformer replaced them in 2017.
+stored patterns in a weight matrix, statistical physics worked out how many fit, and
+the fast weights of 1992 wrote key-value pairs into a matrix by outer products. Elman
+and Werbos turned the state into a learned representation trained by backpropagation
+through time, Williams and Zipser computed the same gradient forwards, and Bengio,
+Simard and Frasconi proved why it was so hard to train over long gaps.
+
+The field found three ways around that result. The LSTM protects its cell with gates, to
+which the forget gate was added in 2000. Echo state networks leave the recurrent weights
+random and train only the readout. Identity and orthogonal weights preserve the length of
+the gradient. The gates won: the LSTM, run in both directions where the whole input is
+known, the GRU and the encoder-decoder made recurrent networks the standard sequence
+model until the transformer replaced them in 2017.
 
 The transformer's cost grows with the square of the sequence length and its cache
 grows without bound. From 2020 the field came back to recurrence with a new
 understanding: causal linear attention *is* an RNN whose state is the fast-weight
-matrix, and a softmax read of a key-value memory *is* a modern Hopfield update.
+matrix, and a softmax read of a key-value memory *is* a modern Hopfield update, which
+grew out of the dense associative memories of 2016.
 The delta rule, retention, RWKV, structured and selective state spaces, DeltaNet,
 Titans and exact flow linear attention are all ways of writing to and decaying that
 matrix, and each one has a parallel form for training and a recurrent form for
@@ -43,7 +50,8 @@ attention on the associative-recall and induction tasks of :mod:`generativeaikit
 John Hopfield showed that a network of binary neurons with symmetric weights has an
 energy that asynchronous updates never raise. Patterns stored by the Hebb rule are
 local minima of that energy, so a corrupted cue rolls downhill to the nearest stored
-pattern. About :math:`0.138N` random patterns fit in :math:`N` neurons:
+pattern. About :math:`0.138N` random patterns fit in :math:`N` neurons, a number that the
+theory of 1985 explains:
 
 .. math::
 
@@ -60,6 +68,66 @@ collective computational abilities", *PNAS* 79(8), 2554–2558 (1982),
 `DOI <https://doi.org/10.1073/pnas.79.8.2554>`__.
 
 .. minigallery:: ../../examples/recurrent/memories/plot_01_hopfield.py
+
+1985 -- The theory of Hopfield capacity
+---------------------------------------
+
+Daniel Amit, Hanoch Gutfreund and Haim Sompolinsky explained the capacity that Hopfield
+had read off his simulations. They treated the network as a spin glass: the patterns that
+are not being recalled act on each neuron as Gaussian noise, and recall at load
+:math:`\alpha = P/N` needs a solution with :math:`y > 0` of
+
+.. math::
+
+   \sqrt{2\alpha} = \frac{\operatorname{erf}(y)}{y} - \frac{2}{\sqrt\pi}\, e^{-y^2},
+   \qquad m = \operatorname{erf}(y),
+
+where :math:`m` is the overlap with the stored pattern. There is none above
+:math:`\alpha_c \approx 0.138`. The overlap just below it is still 0.97, so memory ends
+with a jump and not by slow decay. The work brought statistical physics into the study of
+neural networks.
+
+*Implementation:* :func:`generativeaikit.recurrent.systems.hopfield.critical_load` and
+:func:`~generativeaikit.recurrent.systems.hopfield.ags_overlap`, compared with simulated
+networks of 100 and 400 neurons.
+
+*References:* D. J. Amit, H. Gutfreund and H. Sompolinsky, "Storing infinite numbers of
+patterns in a spin-glass model of neural networks", *Physical Review Letters* 55(14),
+1530–1533 (1985), `DOI <https://doi.org/10.1103/PhysRevLett.55.1530>`__; D. J. Amit,
+H. Gutfreund and H. Sompolinsky, "Statistical mechanics of neural networks near
+saturation", *Annals of Physics* 173(1), 30–67 (1987),
+`DOI <https://doi.org/10.1016/0003-4916(87)90092-3>`__.
+
+.. minigallery:: ../../examples/recurrent/memories/plot_21_hopfield_theory.py
+
+1989 -- Real-time recurrent learning
+------------------------------------
+
+Ronald Williams and David Zipser computed the gradient of a recurrent network forwards in
+time. The network carries the sensitivity of its state to every weight and updates it
+with each token, so it can learn while it runs and never stores the past:
+
+.. math::
+
+   S_t = \frac{\partial h_t}{\partial \theta}
+       = \Big(S_{t-1} W_h + \frac{\partial^+ z_t}{\partial \theta}\Big)
+         \operatorname{diag}(1 - h_t^2), \qquad
+   \frac{\partial L_t}{\partial \theta} = S_t \frac{\partial L_t}{\partial h_t} .
+
+The gradient is the same as that of backpropagation through time. The price is a
+sensitivity of about :math:`H^3` numbers for :math:`H` units and :math:`H^4` operations
+per step, which is why backpropagation won.
+
+*Implementation:* :func:`generativeaikit.recurrent.systems.through_time.rtrl`, equal to
+:func:`~generativeaikit.recurrent.systems.through_time.bptt` to rounding, and
+:func:`~generativeaikit.recurrent.systems.through_time.train_rtrl`, which updates the weights
+after every token.
+
+*References:* R. J. Williams and D. Zipser, "A learning algorithm for continually running
+fully recurrent neural networks", *Neural Computation* 1(2), 270–280 (1989),
+`DOI <https://doi.org/10.1162/neco.1989.1.2.270>`__.
+
+.. minigallery:: ../../examples/recurrent/simple_rnns/plot_23_rtrl.py
 
 1990 -- Elman's simple recurrent network
 ----------------------------------------
@@ -155,27 +223,116 @@ with gradient descent is difficult", *IEEE Transactions on Neural Networks* 5(2)
 ------------------------------
 
 Hochreiter and Schmidhuber gave the unit a cell that changes only additively, behind
-multiplicative gates. When the forget gate is near one the error flows back through
-the cell unchanged, the "constant error carousel", and the network bridges gaps of
-hundreds of steps:
+multiplicative input and output gates. The error flows back through the cell unchanged,
+the "constant error carousel", and the network bridges gaps of hundreds of steps:
 
 .. math::
 
-   c_t = f_t \odot c_{t-1} + i_t \odot g_t, \qquad h_t = o_t \odot \tanh(c_t).
+   c_t = c_{t-1} + i_t \odot g_t, \qquad h_t = o_t \odot \tanh(c_t).
 
 *Implementation:* :class:`generativeaikit.recurrent.systems.rnn.RecurrentNet` with
-``kind="lstm"``, built on the LSTM cell of :mod:`generativeaikit.neural`. The example opens
-the carousel with a forget-gate bias of 5 and solves a 50-step latch that the Elman
-network and the default LSTM cannot.
+``kind="lstm"``, built on the LSTM cell of :mod:`generativeaikit.neural`. That cell has the
+forget gate of 2000, so the example holds the gate near one with a bias of 5 to get the
+carousel back. It solves a 50-step latch that the Elman network and the default LSTM
+cannot.
 
 *References:* S. Hochreiter and J. Schmidhuber, "Long short-term memory", *Neural
 Computation* 9(8), 1735–1780 (1997),
-`DOI <https://doi.org/10.1162/neco.1997.9.8.1735>`__; F. A. Gers, J. Schmidhuber and
-F. Cummins, "Learning to forget: continual prediction with LSTM", *Neural
-Computation* 12(10), 2451–2471 (2000),
-`DOI <https://doi.org/10.1162/089976600300015015>`__.
+`DOI <https://doi.org/10.1162/neco.1997.9.8.1735>`__.
 
 .. minigallery:: ../../examples/recurrent/gated_rnns/plot_06_lstm.py
+
+1997 -- Bidirectional recurrent networks
+----------------------------------------
+
+When the whole sequence is already there, as in transcribing a recording or tagging a
+sentence, nothing forces a network to ignore what comes next. Mike Schuster and Kuldip
+Paliwal ran one network from each end and read both states at every step:
+
+.. math::
+
+   \overrightarrow{h}_t = f(x_t, \overrightarrow{h}_{t-1}), \qquad
+   \overleftarrow{h}_t = f(x_t, \overleftarrow{h}_{t+1}), \\
+   \hat y_t = \operatorname{softmax}\big(
+   [\overrightarrow{h}_t, \overleftarrow{h}_t]\, W_y + b\big).
+
+Speech recognizers, taggers, the encoders of the first attention models and ELMo were
+built this way, and BERT kept the principle without the recurrence.
+
+*Implementation:* :class:`generativeaikit.recurrent.systems.rnn.BidirectionalNet`. On the task of
+:func:`~generativeaikit.recurrent.utils.tasks.neighbour_sum` a network that only looks back
+cannot get below a loss of :math:`\ln 2`, and the bidirectional one reaches zero.
+
+*References:* M. Schuster and K. K. Paliwal, "Bidirectional recurrent neural networks",
+*IEEE Transactions on Signal Processing* 45(11), 2673–2681 (1997),
+`DOI <https://doi.org/10.1109/78.650093>`__.
+
+.. minigallery:: ../../examples/recurrent/gated_rnns/plot_26_bidirectional.py
+
+2000 -- The forget gate
+-----------------------
+
+A cell that can only add never forgets. On a continual stream, with no marked ends at
+which to reset it, the 1997 cell grows until its output saturates. Felix Gers, Jürgen
+Schmidhuber and Fred Cummins multiplied the old cell by a learned gate, so that the
+network can empty its own memory:
+
+.. math::
+
+   c_t = f_t \odot c_{t-1} + i_t \odot g_t, \qquad
+   f_t = \sigma(x_t W_{xf} + h_{t-1} W_{hf} + b_f) .
+
+This is the cell that is now simply called the LSTM, and the GRU, Mamba and gated DeltaNet
+all decide in the same way how much of the old state to keep.
+
+*Implementation:* :class:`generativeaikit.recurrent.systems.rnn.NoForgetCell` is the cell of
+1997, trained inside :class:`~generativeaikit.recurrent.systems.rnn.CellNet` against the LSTM cell
+of :mod:`generativeaikit.neural`. On streams twenty times longer than in training its accuracy
+falls to chance, while the cell with a forget gate stays above 95%.
+
+*References:* F. A. Gers, J. Schmidhuber and F. Cummins, "Learning to forget: continual
+prediction with LSTM", *Neural Computation* 12(10), 2451–2471 (2000),
+`DOI <https://doi.org/10.1162/089976600300015015>`__.
+
+.. minigallery:: ../../examples/recurrent/gated_rnns/plot_27_forget_gate.py
+
+2001 -- Echo state networks
+---------------------------
+
+Herbert Jaeger left the recurrent weights at random values and trained only the output
+weights, which is a linear regression with no gradient through time:
+
+.. math::
+
+   h_t = \tanh(x_t W_{in} + h_{t-1} W), \qquad
+   W_{out} = (H^\top H + \lambda I)^{-1} H^\top Y .
+
+The network must have the echo state property: its state depends on the input history and
+not on where it started, which in practice means scaling :math:`W` to a spectral radius near or
+below one. Wolfgang Maass, Thomas Natschläger and Henry Markram reached the same idea
+with spiking neurons, as liquid state machines, and the two are now known as reservoir
+computing. In 2004 Jaeger and Harald Haas used it to forecast chaotic series.
+
+*Implementation:* :func:`generativeaikit.recurrent.systems.reservoir.echo_state_reservoir`,
+:func:`~generativeaikit.recurrent.systems.reservoir.reservoir_states`,
+:func:`~generativeaikit.recurrent.systems.reservoir.ridge_readout` and
+:func:`~generativeaikit.recurrent.systems.reservoir.memory_capacity`. The example forecasts the
+Mackey-Glass series with 400 units.
+
+*References:* H. Jaeger, "The 'echo state' approach to analysing and training recurrent
+neural networks", GMD Report 148, German National Research Center for Information
+Technology (2001), `corrected version of 2010
+<https://www.ai.rug.nl/minds/uploads/EchoStatesTechRep.pdf>`__; H. Jaeger, "Short term
+memory in echo state networks", GMD Report 152 (2002),
+`PDF <https://www.ai.rug.nl/minds/uploads/STMEchoStatesTechRep.pdf>`__; W. Maass,
+T. Natschläger and H. Markram, "Real-time computing without stable states: a new framework
+for neural computation based on perturbations", *Neural Computation* 14(11), 2531–2560
+(2002), `DOI <https://doi.org/10.1162/089976602760407955>`__; H. Jaeger and H. Haas,
+"Harnessing nonlinearity: predicting chaotic systems and saving energy in wireless
+communication", *Science* 304(5667), 78–80 (2004),
+`DOI <https://doi.org/10.1126/science.1091277>`__.
+
+.. minigallery:: ../../examples/recurrent/simple_rnns/plot_24_echo_state.py
 
 2010 -- Recurrent neural network language models
 ------------------------------------------------
@@ -187,7 +344,7 @@ n-gram's last :math:`n - 1` words:
 
 .. math::
 
-   P(w_{t+1} \mid w_{\le t}) = \operatorname{softmax}(W_y h_t), \qquad
+   P(w_{t+1} \mid w_{\le t}) = \operatorname{softmax}(W_y h_t), \\
    \mathrm{PPL} = \exp\Big(-\frac1T \sum_t \log P(w_{t+1} \mid w_{\le t})\Big).
 
 *Implementation:* :class:`generativeaikit.recurrent.systems.rnn.RecurrentNet` with
@@ -245,6 +402,63 @@ with neural networks", *NeurIPS 2014*,
 
 .. minigallery:: ../../examples/recurrent/gated_rnns/plot_09_seq2seq.py
 
+2015 -- Identity and orthogonal recurrent weights
+-------------------------------------------------
+
+Gates are one cure for the vanishing gradient, and the recurrent matrix itself is another.
+An orthogonal or unitary :math:`W_h` keeps the length of every vector through any number of
+steps:
+
+.. math::
+
+   \lVert v\, W_h^{\,k} \rVert = \lVert v \rVert
+   \quad\text{for all } k \qquad\text{if}\qquad W_h W_h^{*} = I .
+
+Quoc Le, Navdeep Jaitly and Geoffrey Hinton started a ReLU network at the identity matrix
+and trained it on tasks with long gaps. Martin Arjovsky, Amar Shah and Yoshua
+Bengio kept the matrix unitary throughout training, as a product of rotations, reflections
+and Fourier transforms with :math:`7n` parameters in place of :math:`n^2`.
+
+*Implementation:* :class:`generativeaikit.recurrent.systems.rnn.IdentityCell` on the
+:func:`~generativeaikit.recurrent.utils.tasks.adding_problem`, and
+:func:`~generativeaikit.recurrent.systems.gradient_flow.unitary_matrix` for the unitary
+construction, which the example checks but does not train.
+
+*References:* Q. V. Le, N. Jaitly and G. E. Hinton, "A simple way to initialize recurrent
+networks of rectified linear units" (2015),
+`arXiv:1504.00941 <https://arxiv.org/abs/1504.00941>`__; M. Arjovsky, A. Shah and
+Y. Bengio, "Unitary evolution recurrent neural networks", *ICML 2016*, PMLR 48, 1120–1128
+(2016), `arXiv:1511.06464 <https://arxiv.org/abs/1511.06464>`__.
+
+.. minigallery:: ../../examples/recurrent/simple_rnns/plot_25_identity_rnn.py
+
+2016 -- Dense associative memory
+--------------------------------
+
+Dmitry Krotov and John Hopfield broke the :math:`0.138N` limit by changing one exponent. The
+energy of 1982 is quadratic in the overlap between the state and each pattern. A higher
+power :math:`n` lets the nearest pattern outweigh the sum of all the others:
+
+.. math::
+
+   E(s) = -\sum_{\mu=1}^{P} \big(\xi^\mu \cdot s\big)^n,
+   \qquad P_{\max} \sim N^{\,n-1} .
+
+They also showed that such a memory is equivalent to a feed-forward network with one hidden
+layer, whose activation is set by :math:`n`. With an exponential in place of the power the
+capacity becomes exponential, which led to the modern Hopfield network of 2020.
+
+*Implementation:* :func:`generativeaikit.recurrent.systems.hopfield.dense_recall`, which at
+``degree=2`` gives the same states as
+:func:`~generativeaikit.recurrent.systems.hopfield.hopfield_recall`. With 64 neurons, power 3
+recalls from 64 patterns and power 4 from 1024.
+
+*References:* D. Krotov and J. J. Hopfield, "Dense associative memory for pattern
+recognition", *NeurIPS* 29, 1172–1180 (2016),
+`arXiv:1606.01164 <https://arxiv.org/abs/1606.01164>`__.
+
+.. minigallery:: ../../examples/recurrent/memories/plot_22_dense_memory.py
+
 2020 -- Transformers are RNNs: linear attention
 -----------------------------------------------
 
@@ -254,7 +468,7 @@ becomes a recurrence on a :math:`d_k \times d_v` state with constant cost per to
 
 .. math::
 
-   S_t = S_{t-1} + \phi(k_t)^\top v_t, \quad z_t = z_{t-1} + \phi(k_t), \quad
+   S_t = S_{t-1} + \phi(k_t)^\top v_t, \quad z_t = z_{t-1} + \phi(k_t), \\
    y_t = \frac{\phi(q_t) S_t}{\phi(q_t) z_t^\top}, \qquad \phi(x) = \operatorname{elu}(x) + 1 .
 
 *Implementation:* :func:`generativeaikit.recurrent.systems.linear_attention.linear_attention_recurrent`
@@ -372,7 +586,7 @@ Each head has its own decay, :math:`\gamma_h = 1 - 2^{-5-h}`:
 
 .. math::
 
-   S_n = \gamma S_{n-1} + k_n^\top v_n, \quad o_n = q_n S_n, \qquad
+   S_n = \gamma S_{n-1} + k_n^\top v_n, \quad o_n = q_n S_n, \\
    O = (Q K^\top \odot D) V, \quad D_{nm} = \gamma^{n-m} [n \ge m].
 
 *Implementation:* :func:`generativeaikit.recurrent.systems.retention.retention_recurrent`,

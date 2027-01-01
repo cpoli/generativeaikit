@@ -14,6 +14,14 @@
   initialization (until now part of the ResNet entry), random labels and the neural tangent
   kernel. `neural.systems.history` gains `Nesterov`, `AdaGrad`, `RMSProp`, `NTKNet`,
   `empirical_ntk` and `relu_ntk`.
+- `recurrent`: seven more breakthroughs in the history, each with an example and an exercise:
+  the theory of Hopfield capacity, real-time recurrent learning, bidirectional networks, the
+  forget gate (until now part of the LSTM entry), echo state networks, identity and orthogonal
+  recurrent weights, and dense associative memory. New functions and classes: `critical_load`,
+  `ags_overlap`, `dense_recall`, `rtrl`, `train_rtrl`, `NoForgetCell`, `IdentityCell`,
+  `CellNet`, `BidirectionalNet`, `unitary_matrix`, `Reservoir`, `echo_state_reservoir`,
+  `reservoir_states`, `ridge_readout`, `memory_capacity`, `latch_stream`, `neighbour_sum`,
+  `adding_problem` and `mackey_glass`.
 - `diffusion`: seven more breakthroughs in the history, each with an example and an exercise:
   denoising from the score (Robbins and Tweedie), variational diffusion models, editing and
   inverse problems (SDEdit, RePaint, DPS), DPM-Solver, ControlNet, masked and score-entropy
@@ -102,6 +110,8 @@
 - `evaluation`: the API reference describes every parameter, with its shape and default, and
   what each function returns.
 - `autoencoders`: the API reference describes every parameter, with its shape, and what each
+  function returns.
+- `recurrent`: the API reference describes every parameter, with its shape, and what each
   function returns.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for
   fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time

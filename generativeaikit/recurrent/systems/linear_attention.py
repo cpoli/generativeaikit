@@ -29,6 +29,18 @@ def feature_map(x: FloatArray, kind: str = "elu") -> FloatArray:
 
     Katharopoulos et al. (2020), eq. 7.
 
+    Parameters
+    ----------
+    x
+        Queries or keys, of any shape.
+    kind
+        ``"elu"`` for :math:`\\mathrm{elu}(x) + 1`, or ``"identity"``.
+
+    Returns
+    -------
+    numpy.ndarray
+        The features, with the shape of ``x``.
+
     Raises
     ------
     ValueError
@@ -51,7 +63,17 @@ def softmax_attention(
 ) -> FloatArray:
     """Causal softmax attention, the reference every linear memory is compared with.
 
-    Vaswani et al. (2017). ``scale`` defaults to :math:`1/\\sqrt{d_k}`.
+    Vaswani et al. (2017). Each output mixes the values up to and
+    including its own step.
+
+    Parameters
+    ----------
+    q, k
+        ``(T, d_k)`` queries and keys.
+    v
+        ``(T, d_v)`` values.
+    scale
+        Factor on the scores :math:`q^\\top k`; :math:`1/\\sqrt{d_k}` when omitted.
 
     Returns
     -------
@@ -129,6 +151,19 @@ def linear_attention_parallel(
     Katharopoulos et al. (2020), eq. 9 with a causal mask. Equal to
     :func:`linear_attention_recurrent` up to rounding.
 
+    Parameters
+    ----------
+    q, k
+        ``(T, d_k)`` queries and keys.
+    v
+        ``(T, d_v)`` values.
+    feature
+        ``"elu"`` (``elu + 1``) or ``"identity"``.
+    normalize
+        Divide each output by the sum of its weights.
+    eps
+        Added to the normalizer.
+
     Returns
     -------
     numpy.ndarray
@@ -149,6 +184,13 @@ def fast_weights(q: FloatArray, k: FloatArray, v: FloatArray) -> ScanResult:
     programmed by outer products, :math:`W_t = W_{t-1} + k_t^\\top v_t`, and read by
     :math:`o_t = q_t W_t`. This is unnormalized linear attention with the identity map
     (Schlag, Irie and Schmidhuber, 2021).
+
+    Parameters
+    ----------
+    q, k
+        ``(T, d_k)`` queries and keys.
+    v
+        ``(T, d_v)`` values.
 
     Returns
     -------

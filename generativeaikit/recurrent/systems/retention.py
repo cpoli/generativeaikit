@@ -31,6 +31,18 @@ def decay_mask(T: int, gamma: float) -> FloatArray:
 
     Sun et al. (2023), eq. 5.
 
+    Parameters
+    ----------
+    T
+        Sequence length.
+    gamma
+        Decay per step, in ``[0, 1]``; 1 never forgets.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(T, T)`` lower-triangular mask, output steps in rows.
+
     Examples
     --------
     >>> decay_mask(3, 0.5).tolist()
@@ -47,6 +59,15 @@ def retention_recurrent(q: FloatArray, k: FloatArray, v: FloatArray, gamma: floa
     """Retention as an RNN: :math:`S_n = \\gamma S_{n-1} + k_n^\\top v_n`, :math:`o_n = q_n S_n`.
 
     Sun et al. (2023), eq. 6.
+
+    Parameters
+    ----------
+    q, k
+        ``(T, d_k)`` queries and keys.
+    v
+        ``(T, d_v)`` values.
+    gamma
+        Decay per step, in ``[0, 1]``; 1 never forgets.
 
     Returns
     -------
@@ -66,6 +87,15 @@ def retention_recurrent(q: FloatArray, k: FloatArray, v: FloatArray, gamma: floa
 def retention_parallel(q: FloatArray, k: FloatArray, v: FloatArray, gamma: float) -> FloatArray:
     """Retention for training: :math:`(QK^\\top \\odot D) V`, Sun et al. (2023), eq. 5.
 
+    Parameters
+    ----------
+    q, k
+        ``(T, d_k)`` queries and keys.
+    v
+        ``(T, d_v)`` values.
+    gamma
+        Decay per step, in ``[0, 1]``; 1 never forgets.
+
     Returns
     -------
     numpy.ndarray
@@ -83,6 +113,18 @@ def retention_chunkwise(
     For a chunk of length :math:`B` with in-chunk index :math:`j`, the output is
     :math:`(Q K^\\top \\odot D) V + (Q S)\\,\\gamma^{j+1}` and the state becomes
     :math:`\\gamma^B S + K^\\top (V \\odot \\gamma^{B-1-j})` (Sun et al., 2023, eq. 7).
+
+    Parameters
+    ----------
+    q, k
+        ``(T, d_k)`` queries and keys.
+    v
+        ``(T, d_v)`` values.
+    gamma
+        Decay per step, in ``[0, 1]``; 1 never forgets.
+    chunk
+        Steps per chunk, at least 1; the last chunk may be shorter. It changes the cost, not
+        the result.
 
     Returns
     -------
@@ -106,6 +148,16 @@ def retention_chunkwise(
 
 def retnet_decays(n_heads: int) -> FloatArray:
     """The multi-scale head decays :math:`\\gamma_h = 1 - 2^{-5-h}`, Sun et al. (2023), sec. 2.2.
+
+    Parameters
+    ----------
+    n_heads
+        Number of retention heads.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n_heads,)`` decays, rising towards 1, so later heads remember longer.
 
     Examples
     --------

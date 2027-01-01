@@ -114,6 +114,20 @@ def delta_rule_chunked(
     then :math:`O = Q S_0 + \\mathrm{tril}(QK^\\top) U` and :math:`S = S_0 + K^\\top U`
     (Yang, Wang, Zhang, Shen and Kim, 2024). Equal to :func:`delta_rule_recurrent`.
 
+    Parameters
+    ----------
+    q, k
+        ``(T, d_k)`` queries and keys.
+    v
+        ``(T, d_v)`` values.
+    beta
+        Writing strength, a scalar or ``(T,)``, each in ``[0, 2]``.
+    chunk
+        Steps per chunk, at least 1; the last chunk may be shorter. It changes the cost, not
+        the result.
+    S0
+        ``(d_k, d_v)`` initial state; zeros when omitted.
+
     Returns
     -------
     ScanResult
@@ -143,6 +157,17 @@ def gated_delta_recurrent(
     :math:`S_t = \\alpha_t (I - \\beta_t k_t^\\top k_t) S_{t-1} + \\beta_t k_t^\\top v_t`
     (Yang, Kautz and Hatamizadeh, 2025, eq. 10). ``alpha`` in ``(0, 1]`` erases everything
     a little; ``beta`` erases one key exactly.
+
+    Parameters
+    ----------
+    q, k
+        ``(T, d_k)`` queries and keys.
+    v
+        ``(T, d_v)`` values.
+    alpha
+        Fraction of the memory kept at each step, a scalar or ``(T,)``, each in ``(0, 1]``.
+    beta
+        Writing strength, a scalar or ``(T,)``, each in ``[0, 2]``.
 
     Returns
     -------
@@ -176,6 +201,20 @@ def gated_delta_chunked(
     :math:`\\tilde S_t = S_t / \\gamma_t` follows the ungated delta rule with values
     :math:`v_t / \\gamma_t`, so each chunk is one :func:`delta_rule_chunked` step and
     :math:`o_t = \\gamma_t\\, q_t \\tilde S_t`. Equal to :func:`gated_delta_recurrent`.
+
+    Parameters
+    ----------
+    q, k
+        ``(T, d_k)`` queries and keys.
+    v
+        ``(T, d_v)`` values.
+    alpha
+        Fraction of the memory kept at each step, a scalar or ``(T,)``, each in ``(0, 1]``.
+    beta
+        Writing strength, a scalar or ``(T,)``, each in ``[0, 2]``.
+    chunk
+        Steps per chunk, at least 1; the last chunk may be shorter. It changes the cost, not
+        the result.
 
     Returns
     -------
@@ -243,6 +282,15 @@ def efla_recurrent(
     any key norm, where the delta rule diverges once :math:`\\beta\\lVert k\\rVert^2 > 2`.
     Lei, Zhang and Poria (2025).
 
+    Parameters
+    ----------
+    q, k
+        ``(T, d_k)`` queries and keys; the keys need not be normalized.
+    v
+        ``(T, d_v)`` values.
+    beta
+        Integration time, a scalar or ``(T,)``, nonnegative.
+
     Returns
     -------
     ScanResult
@@ -268,6 +316,18 @@ def efla_chunked(
     """Exact flow linear attention in chunks, by the DeltaNet UT transform with rates.
 
     Equal to :func:`efla_recurrent`; Lei, Zhang and Poria (2025), sec. 4.
+
+    Parameters
+    ----------
+    q, k
+        ``(T, d_k)`` queries and keys; the keys need not be normalized.
+    v
+        ``(T, d_v)`` values.
+    beta
+        Integration time, a scalar or ``(T,)``, nonnegative.
+    chunk
+        Steps per chunk, at least 1; the last chunk may be shorter. It changes the cost, not
+        the result.
 
     Returns
     -------
