@@ -40,7 +40,7 @@ python scripts/make_checkpoints.py <domain>  # regenerate generativeaikit/_check
 python -m build && twine check dist/*
 ```
 
-CI: `ci.yml` runs lint, tests on Python 3.10-3.15, mypy, the build and a wheel smoke test outside the source tree; `docs.yml` builds the HTML from the last passing build's cache; `release.yml` runs on a `vX.Y.Z` tag matching `__version__`, CITATION.cff and a CHANGELOG section. A push or PR runs only the affected tests (`docs/affected_tests.py`), on Linux; the full suite, with coverage and on macOS too, runs nightly and before a release.
+CI: `ci.yml` runs lint, tests on Python 3.10 and 3.15, mypy, the build and a wheel smoke test outside the source tree; `docs.yml` builds the HTML from the last passing build's cache; `release.yml` runs on a `vX.Y.Z` tag matching `__version__`, CITATION.cff and a CHANGELOG section. A push or PR runs only the affected tests (`docs/affected_tests.py`), on Linux; the full suite, with coverage and on macOS too, runs nightly and before a release.
 
 ## Architecture
 
