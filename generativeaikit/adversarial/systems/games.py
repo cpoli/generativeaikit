@@ -21,6 +21,13 @@ minimizes, discriminator ``y`` maximizes, with step ``ratio * lr``) shows the tw
 scale update rule (Heusel et al. 2017): when ``b^2 > a c`` the origin is a local minimax
 point that is not a Nash equilibrium, and gradient descent-ascent is stable there exactly
 when ``ratio > a / c`` (Jin, Netrapalli and Jordan 2020, Prop. 26).
+
+Two update rules look ahead, and converge where plain steps circle. With the field ``v``
+and step ``h``, **extragradient** (Korpelevich 1976) evaluates the field at a trial point,
+``u' = u + h v(u + h v(u))``; the **optimistic** rule (Daskalakis et al. 2018) needs one
+evaluation per step, ``u_{t+1} = u_t + 2 h v(u_t) - h v(u_{t-1})``. On the bilinear game
+``b x y`` (``a = c = 0``) a simultaneous step multiplies the distance to the equilibrium
+by ``sqrt(1 + (h b)^2)`` and an extragradient step by ``sqrt(1 - (h b)^2 + (h b)^4)``.
 """
 
 from __future__ import annotations
@@ -46,8 +53,8 @@ __all__ = [
 Array = npt.NDArray[np.float64]
 Field = Callable[[float, float], Array]
 
-METHODS = ("simultaneous", "alternating")
-"""tuple of str: Update orders for the two players."""
+METHODS = ("simultaneous", "alternating", "extragradient", "optimistic")
+"""tuple of str: Update rules for the two players."""
 
 
 def _sigmoid(t: float) -> float:
@@ -56,6 +63,20 @@ def _sigmoid(t: float) -> float:
 
 def dirac_field(theta: float, psi: float, gamma: float = 0.0) -> Array:
     """The Dirac-GAN update field ``(d theta / dt, d psi / dt)``.
+
+    Parameters
+    ----------
+    theta : float
+        Generator parameter, the position of its point mass.
+    psi : float
+        Discriminator parameter, the slope of ``D(x) = psi x``.
+    gamma : float
+        R1 weight; 0, the default, is the unregularized GAN.
+
+    Returns
+    -------
+    ndarray
+        ``(2,)``: the generator's descent and the discriminator's ascent direction.
 
     Examples
     --------
@@ -76,6 +97,17 @@ def dirac_jacobian(gamma: float = 0.0) -> Array:
     gamma : float
         R1 weight, at least 0.
 
+    Returns
+    -------
+    ndarray
+        ``(2, 2)``, rows and columns ordered ``(theta, psi)``. The game is locally stable when both
+        eigenvalues have a negative real part, which needs ``gamma > 0``.
+
+    Raises
+    ------
+    ValueError
+        ``gamma`` is negative.
+
     Examples
     --------
     >>> dirac_jacobian(1.0).tolist()
@@ -91,6 +123,20 @@ def quadratic_game_field(
 ) -> Array:
     """Gradient descent-ascent field ``(-df/dx, ratio df/dy)`` of the quadratic game.
 
+    Parameters
+    ----------
+    x, y : float
+        Generator and discriminator parameters.
+    a, b, c : float
+        Coefficients of ``f(x, y) = -(a/2) x^2 + b x y - (c/2) y^2``.
+    ratio : float
+        Discriminator-to-generator learning-rate ratio.
+
+    Returns
+    -------
+    ndarray
+        ``(2,)``: the update directions of ``x`` and ``y``.
+
     Examples
     --------
     >>> quadratic_game_field(1.0, 0.0).tolist()
@@ -103,6 +149,18 @@ def quadratic_game_jacobian(
     a: float = 1.0, b: float = 2.0, c: float = 0.5, ratio: float = 1.0
 ) -> Array:
     """The (constant) Jacobian of :func:`quadratic_game_field`.
+
+    Parameters
+    ----------
+    a, b, c : float
+        Coefficients of ``f(x, y) = -(a/2) x^2 + b x y - (c/2) y^2``.
+    ratio : float
+        Discriminator-to-generator learning-rate ratio.
+
+    Returns
+    -------
+    ndarray
+        ``(2, 2)``, rows and columns ordered ``(x, y)``.
 
     Examples
     --------
@@ -120,6 +178,16 @@ def _run(field: Field, start: tuple[float, float], steps: int, lr: float, method
     path = np.empty((steps + 1, 2))
     path[0] = start
     g, d = start
+    if method in ("extragradient", "optimistic"):
+        previous = field(g, d)
+        for t in range(steps):
+            v = field(*path[t])
+            if method == "extragradient":
+                path[t + 1] = path[t] + lr * field(*(path[t] + lr * v))
+            else:
+                path[t + 1] = path[t] + lr * (2 * v - previous)
+                previous = v
+        return path
     for t in range(steps):
         dg = field(g, d)[0]
         if method == "alternating":
@@ -152,8 +220,9 @@ def dirac_gan(
         Step size ``h``.
     gamma : float
         R1 weight; 0 is the unregularized GAN.
-    method : {"simultaneous", "alternating"}
-        Whether the discriminator sees the generator's new position.
+    method : {"simultaneous", "alternating", "extragradient", "optimistic"}
+        ``alternating`` lets the discriminator see the generator's new position;
+        ``extragradient`` and ``optimistic`` are described in the module introduction.
 
     Returns
     -------
@@ -195,8 +264,8 @@ def quadratic_game(
         Game coefficients.
     ratio : float
         Discriminator-to-generator learning-rate ratio, the TTUR knob.
-    method : {"simultaneous", "alternating"}
-        Update order.
+    method : {"simultaneous", "alternating", "extragradient", "optimistic"}
+        Update rule, as in :func:`dirac_gan`.
 
     Returns
     -------

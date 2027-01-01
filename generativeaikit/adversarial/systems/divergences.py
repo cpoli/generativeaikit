@@ -69,6 +69,18 @@ def _check(name: str) -> None:
 def f_generator(u: Array, name: str) -> Array:
     """The convex generator ``f(u)`` of each divergence, for ``u > 0``.
 
+    Parameters
+    ----------
+    u : ndarray
+        Density ratios ``p / q``, all positive, of any shape.
+    name : str
+        One of :data:`F_DIVERGENCES`.
+
+    Returns
+    -------
+    ndarray
+        ``f(u)`` elementwise, in the shape of ``u``.
+
     Examples
     --------
     >>> import numpy as np
@@ -90,6 +102,20 @@ def f_generator(u: Array, name: str) -> Array:
 
 def conjugate(t: Array, name: str) -> Array:
     """The Fenchel conjugate ``f*(t) = sup_u (t u - f(u))``, on its domain.
+
+    Parameters
+    ----------
+    t : ndarray
+        Points in the domain of ``f*``, of any shape: any real for ``"kl"`` and ``"pearson"``, below
+        0 for ``"reverse_kl"`` and ``"gan"``, below 1 for ``"hellinger"`` and below ``log(2) / 2``
+        for ``"jensen_shannon"``.
+    name : str
+        One of :data:`F_DIVERGENCES`.
+
+    Returns
+    -------
+    ndarray
+        ``f*(t)`` elementwise, in the shape of ``t``.
 
     Examples
     --------
@@ -113,6 +139,18 @@ def conjugate(t: Array, name: str) -> Array:
 def output_activation(v: Array, name: str) -> Array:
     """``g_f(v)``, mapping a network output into the domain of ``f*``.
 
+    Parameters
+    ----------
+    v : ndarray
+        Unconstrained network outputs, of any shape.
+    name : str
+        One of :data:`F_DIVERGENCES`.
+
+    Returns
+    -------
+    ndarray
+        ``g_f(v)`` elementwise, in the shape of ``v``: valid arguments of :func:`conjugate`.
+
     Examples
     --------
     >>> import numpy as np
@@ -134,6 +172,18 @@ def output_activation(v: Array, name: str) -> Array:
 
 def inverse_activation(t: Array, name: str) -> Array:
     """The inverse of :func:`output_activation`: the ``v`` with ``g_f(v) = t``.
+
+    Parameters
+    ----------
+    t : ndarray
+        Points in the domain of ``f*``, as for :func:`conjugate`.
+    name : str
+        One of :data:`F_DIVERGENCES`.
+
+    Returns
+    -------
+    ndarray
+        The network outputs ``v``, in the shape of ``t``.
 
     Examples
     --------
@@ -157,6 +207,19 @@ def inverse_activation(t: Array, name: str) -> Array:
 def f_divergence(p: npt.ArrayLike, q: npt.ArrayLike, name: str) -> float:
     """``D_f(P || Q) = sum_x q(x) f(p(x) / q(x))`` for strictly positive distributions.
 
+    Parameters
+    ----------
+    p, q : array_like
+        ``(n,)`` probability vectors with positive entries that sum to 1.
+    name : str
+        One of :data:`F_DIVERGENCES`.
+
+    Returns
+    -------
+    float
+        The divergence in nats where ``f`` has a logarithm. It is 0 for ``p = q``, except for
+        ``"gan"``, whose minimum is ``-log 4``.
+
     Examples
     --------
     >>> round(f_divergence([0.5, 0.5], [0.25, 0.75], "kl"), 6)
@@ -179,6 +242,11 @@ def variational_bound(v_p: nn.Tensor, v_q: nn.Tensor, name: str) -> nn.Tensor:
         Raw network outputs on samples of ``P`` and ``Q``.
     name : str
         One of :data:`F_DIVERGENCES`.
+
+    Returns
+    -------
+    ~generativeaikit.neural.Tensor
+        A scalar, at most ``D_f(P || Q)`` in expectation; maximize it over the network.
 
     Examples
     --------
@@ -275,6 +343,21 @@ def estimate_divergence(
 def wasserstein_1d(a: npt.ArrayLike, b: npt.ArrayLike) -> float:
     """Exact ``W_1`` between two equal-size 1D samples: the mean gap of their order statistics.
 
+    Parameters
+    ----------
+    a, b : array_like
+        Samples of equal size; each is flattened.
+
+    Returns
+    -------
+    float
+        The distance, in the units of the samples.
+
+    Raises
+    ------
+    ValueError
+        The samples differ in size.
+
     Examples
     --------
     >>> wasserstein_1d([0.0, 1.0, 2.0], [3.0, 1.0, 2.0])
@@ -289,6 +372,17 @@ def wasserstein_1d(a: npt.ArrayLike, b: npt.ArrayLike) -> float:
 
 def parallel_lines(theta: npt.ArrayLike) -> ParallelLines:
     """Distances between ``(0, U[0, 1])`` and ``(theta, U[0, 1])`` (Arjovsky et al. 2017, Ex. 1).
+
+    Parameters
+    ----------
+    theta : array_like
+        Horizontal offsets of the second segment; flattened to ``(m,)``.
+
+    Returns
+    -------
+    ParallelLines
+        The Wasserstein, Jensen-Shannon, KL and total variation distances, each ``(m,)``. The
+        Jensen-Shannon and KL values are in nats.
 
     Examples
     --------

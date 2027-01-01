@@ -19,6 +19,7 @@ import numpy.typing as npt
 from generativeaikit import _validation
 from generativeaikit import neural as nn
 from generativeaikit.adversarial.core.base import GANResult
+from generativeaikit.adversarial.systems.augmentation import AdaptiveAugment
 from generativeaikit.adversarial.systems.feature_matching import feature_matching_loss
 from generativeaikit.adversarial.systems.losses import LOSSES, discriminator_loss, generator_loss
 from generativeaikit.adversarial.systems.networks import Critic, r1_penalty
@@ -53,6 +54,16 @@ def optimal_discriminator(p: npt.ArrayLike, q: npt.ArrayLike) -> Array:
     Goodfellow et al. (2014), Proposition 1, for data distribution ``p`` and model
     distribution ``q`` on a finite set (``1/2`` where both vanish).
 
+    Parameters
+    ----------
+    p, q : array_like
+        ``(n,)`` data and model distributions; each is non-negative and sums to 1.
+
+    Returns
+    -------
+    ndarray
+        ``(n,)`` probabilities that each point is real.
+
     Examples
     --------
     >>> optimal_discriminator([0.5, 0.5, 0.0], [0.0, 0.5, 0.5]).tolist()
@@ -65,6 +76,18 @@ def optimal_discriminator(p: npt.ArrayLike, q: npt.ArrayLike) -> Array:
 
 def gan_value(d: npt.ArrayLike, p: npt.ArrayLike, q: npt.ArrayLike) -> float:
     """``V(D, G) = E_p log D(x) + E_q log(1 - D(x))`` on a finite set (``0 log 0 = 0``).
+
+    Parameters
+    ----------
+    d : array_like
+        ``(n,)`` discriminator outputs, probabilities in ``[0, 1]``.
+    p, q : array_like
+        ``(n,)`` data and model distributions; each is non-negative and sums to 1.
+
+    Returns
+    -------
+    float
+        The value in nats, at most 0.
 
     Examples
     --------
@@ -82,6 +105,16 @@ def gan_value(d: npt.ArrayLike, p: npt.ArrayLike, q: npt.ArrayLike) -> float:
 
 def jensen_shannon(p: npt.ArrayLike, q: npt.ArrayLike) -> float:
     """The Jensen-Shannon divergence in nats; ``max_D V(D, G) = -log 4 + 2 JSD(p || q)``.
+
+    Parameters
+    ----------
+    p, q : array_like
+        ``(n,)`` data and model distributions; each is non-negative and sums to 1.
+
+    Returns
+    -------
+    float
+        The divergence, from 0 (equal) to ``log 2`` (disjoint supports).
 
     Examples
     --------
@@ -104,6 +137,18 @@ def condition(x: nn.Tensor, y: Array) -> nn.Tensor:
 
     Mirza and Osindero (2014) feed the label to both players; for images it becomes
     ``k`` extra channels, one of which is all ones.
+
+    Parameters
+    ----------
+    x : ~generativeaikit.neural.Tensor
+        ``(B, d)`` vectors or ``(B, C, H, W)`` images.
+    y : ndarray
+        ``(B, k)`` one-hot labels, as :func:`~generativeaikit.adversarial.utils.one_hot` returns.
+
+    Returns
+    -------
+    ~generativeaikit.neural.Tensor
+        ``(B, d + k)`` vectors or ``(B, C + k, H, W)`` images.
 
     Examples
     --------
@@ -147,6 +192,7 @@ def train_gan(
     unroll_lr: float | None = None,
     num_classes: int | None = None,
     feature_matching: bool = False,
+    augment: Callable[[nn.Tensor, np.random.Generator], nn.Tensor] | None = None,
     snapshot_every: int | None = None,
     snapshot_size: int = 512,
     seed: int = DEFAULT_SEED,
@@ -169,7 +215,7 @@ def train_gan(
         Generator steps.
     batch : int
         Batch size of both players.
-    loss : {"minimax", "nonsaturating", "wasserstein", "hinge"}
+    loss : {"minimax", "nonsaturating", "wasserstein", "hinge", "least_squares"}
         See :func:`discriminator_loss` and :func:`generator_loss`.
     lr_g, lr_d : float
         Learning rates; unequal rates are the two time-scale update rule (TTUR).
@@ -195,6 +241,10 @@ def train_gan(
     feature_matching : bool
         Replace the generator loss by :func:`feature_matching_loss` on
         ``discriminator.features`` of a real and a fake batch (Salimans et al. 2016).
+    augment : callable, optional
+        ``augment(images, rng)`` is applied to everything the discriminator sees, real and
+        generated, in both players' steps: :func:`diff_augment` or an
+        :class:`AdaptiveAugment`, whose ``update`` is called after each discriminator step.
     snapshot_every : int, optional
         Record generator outputs on a fixed latent batch at step 0, every
         ``snapshot_every`` steps and at the end (only at the end by default).
@@ -212,7 +262,8 @@ def train_gan(
     ValueError
         Unknown ``loss`` or ``optimizer``, a penalty on a conditional or non-critic
         discriminator, unrolling a conditional GAN, or feature matching that is
-        conditional, unrolled or without a ``features`` method.
+        conditional, unrolled or without a ``features`` method; an augmentation
+        combined with labels, unrolling, feature matching or gradient penalties.
 
     Examples
     --------
@@ -241,6 +292,11 @@ def train_gan(
         raise ValueError(
             "feature matching needs an unconditional, non-unrolled discriminator with .features"
         )
+    if augment is not None and (num_classes is not None or unroll or feature_matching or penalized):
+        raise ValueError(
+            "augment needs an unconditional GAN without unrolling, feature matching or "
+            "gradient penalties"
+        )
     rng = np.random.default_rng(seed)
     opt_g = _optimizer(generator.parameters(), optimizer, lr_g, betas)
     d_params = discriminator.parameters()
@@ -265,6 +321,8 @@ def train_gan(
         return out
 
     def judge(x: nn.Tensor, y: Array | None) -> nn.Tensor:
+        if augment is not None:
+            x = augment(x, rng)
         out: nn.Tensor = discriminator(x if y is None else condition(x, y))
         return out
 
@@ -288,7 +346,8 @@ def train_gan(
             z = rng.normal(size=(batch, latent_dim))
             fake = generate(z, y).data
             real_t = nn.Tensor(x)
-            d_loss = discriminator_loss(judge(real_t, y), judge(nn.Tensor(fake), y), loss)
+            real_logits = judge(real_t, y)
+            d_loss = discriminator_loss(real_logits, judge(nn.Tensor(fake), y), loss)
             if gradient_penalty > 0:
                 d_loss = d_loss + gradient_penalty * _gp(cast(Critic, discriminator), x, fake, rng)
             if r1 > 0:
@@ -299,6 +358,8 @@ def train_gan(
             if weight_clip is not None:
                 for p in d_params:
                     np.clip(p.data, -weight_clip, weight_clip, out=p.data)
+            if isinstance(augment, AdaptiveAugment):
+                augment.update(real_logits.data)
         d_losses[step] = d_loss.item()
         z = rng.normal(size=(batch, latent_dim))
         generator.zero_grad()

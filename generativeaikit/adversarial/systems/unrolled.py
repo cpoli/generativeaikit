@@ -81,6 +81,26 @@ def unrolled_surrogate(
 
     The discriminator's parameters are restored before returning.
 
+    Parameters
+    ----------
+    generator, discriminator : ~generativeaikit.neural.Module
+        The two players. The discriminator runs in evaluation mode.
+    z : ndarray
+        ``(B, latent_dim)`` latents, the same for every step.
+    x_real : ndarray
+        A real batch, the same for every step.
+    steps : int
+        ``K``, the number of discriminator steps; 0 gives the ordinary generator loss.
+    lr : float
+        Step size of the discriminator steps.
+    loss : str
+        One of ``LOSSES``.
+
+    Returns
+    -------
+    float
+        The generator loss against the updated discriminator.
+
     Examples
     --------
     >>> import numpy as np

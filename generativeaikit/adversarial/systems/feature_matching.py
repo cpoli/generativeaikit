@@ -37,6 +37,17 @@ __all__ = ["MinibatchCritic", "MinibatchDiscrimination", "feature_matching_loss"
 def feature_matching_loss(real: nn.Tensor, fake: nn.Tensor) -> nn.Tensor:
     """``|mean_i real_i - mean_i fake_i|^2`` over the batch axis of two ``(B, k)`` features.
 
+    Parameters
+    ----------
+    real, fake : ~generativeaikit.neural.Tensor
+        ``(B, k)`` discriminator features of a real and a generated batch. The batch sizes may
+        differ.
+
+    Returns
+    -------
+    ~generativeaikit.neural.Tensor
+        The scalar squared distance between the two batch means.
+
     Examples
     --------
     >>> from generativeaikit import neural as nn
@@ -80,7 +91,18 @@ class MinibatchDiscrimination(nn.Module):
         self.T = nn.Tensor(0.1 * gen.normal(size=(in_features, kernels * dims)), True)
 
     def similarity(self, x: nn.Tensor) -> nn.Tensor:
-        """The ``(n, B)`` features ``o(x_i)_b``, including the ``j = i`` term ``1``."""
+        """The ``(n, B)`` features ``o(x_i)_b``, including the ``j = i`` term ``1``.
+
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(n, A)`` features of one batch.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(n, B)`` similarities, between 1 (no row alike) and ``n`` (all rows equal).
+        """
         n = x.shape[0]
         M = (x @ self.T).reshape(n, self.kernels, self.dims)
         diff = M.reshape(n, 1, self.kernels, self.dims) - M.reshape(1, n, self.kernels, self.dims)
@@ -88,7 +110,18 @@ class MinibatchDiscrimination(nn.Module):
         return out
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """``[x, o(x)]``, shape ``(n, A + B)``."""
+        """Append the similarity features, ``[x, o(x)]``.
+
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(n, A)`` features of one batch.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(n, A + B)``: the features followed by their similarities.
+        """
         return nn.concat([x, self.similarity(x)], axis=1)
 
 
@@ -129,13 +162,35 @@ class MinibatchCritic(nn.Module):
         self.out = nn.Linear(sizes[-1] + kernels, 1, rng=gen)
 
     def features(self, x: nn.Tensor) -> nn.Tensor:
-        """The last hidden layer ``f(x)``, before minibatch discrimination."""
+        """The last hidden layer ``f(x)``, before minibatch discrimination.
+
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(n, d)`` inputs.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(n, k)`` activations, with ``k`` the last hidden width.
+        """
         h = x
         for layer in self.layers:
             h = leaky_relu(layer(h))
         return h
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """Logits ``(n,)``; each depends on the whole batch."""
+        """Score a batch; each logit depends on all of its rows.
+
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(n, d)`` inputs, judged as one batch.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(n,)`` logits, positive for real.
+        """
         logits: nn.Tensor = self.out(self.mbd(self.features(x)))
         return logits.reshape(-1)

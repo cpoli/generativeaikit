@@ -16,12 +16,15 @@ code units learn to be unpredictable from each other, and took its modern
 form in Goodfellow's GAN of 2014. What followed was mostly a struggle with
 the training game. The theory (f-GAN, WGAN) asked which distance the
 discriminator measures; the practice (DCGAN, feature matching, unrolling,
-gradient penalties, two time-scales, spectral normalization, R1) asked why
-simultaneous gradient descent on a min-max problem circles, diverges or
-collapses onto a few modes, and how to stop it. Once training was stable,
-the architectures grew: conditional and image-to-image models, progressive
-growing, style-based generators, truncation to trade diversity for quality,
-and finally VQGAN, where the adversarial loss became the sharpening term of
+least-squares and hinge losses, gradient penalties, two time-scales, spectral
+normalization, R1, optimistic steps) asked why simultaneous gradient descent
+on a min-max problem circles, diverges or collapses onto a few modes, and how
+to stop it. The same game also proved useful beyond sampling: to carry a
+classifier to a new domain, to learn a readable code (InfoGAN) and to learn an
+encoder (BiGAN). Once training was stable, the architectures grew: conditional
+and image-to-image models, progressive growing, self-attention, two
+generations of style-based generators, truncation to trade diversity for
+quality, augmentation for small datasets, and finally VQGAN, where the adversarial loss became the sharpening term of
 a tokenizer for transformers rather than a generator in its own right.
 
 This chronology traces the ideas behind :mod:`generativeaikit.adversarial`. Most
@@ -146,7 +149,8 @@ moves.
 *Implementation:* :class:`generativeaikit.adversarial.systems.networks.ConvGenerator`
 and :class:`~generativeaikit.adversarial.systems.networks.ConvDiscriminator` follow
 the recipe at 8x8, with nearest-neighbour upsampling plus a convolution in
-place of transposed convolutions (the engine has none) and the domain's own
+place of transposed convolutions, which avoids their checkerboard artefacts,
+and the domain's own
 :class:`~generativeaikit.adversarial.systems.networks.BatchNorm`.
 
 *References:* A. Radford, L. Metz and S. Chintala, "Unsupervised
@@ -154,6 +158,41 @@ representation learning with deep convolutional generative adversarial
 networks", *ICLR* (2016), `arXiv:1511.06434 <https://arxiv.org/abs/1511.06434>`__.
 
 .. minigallery:: ../../examples/adversarial/images/plot_04_dcgan.py
+
+2015 -- Domain-adversarial training
+-----------------------------------
+
+Yaroslav Ganin and Victor Lempitsky used the adversary for something other
+than generation. A classifier trained on labelled *source* data fails on a
+*target* domain that looks different, and the target has no labels. Their
+network has shared features, a label classifier and a domain classifier,
+and the features are trained to help the first and defeat the second:
+
+.. math::
+
+   \min_{\theta_f, \theta_y} \max_{\theta_d} \;
+   L_y(\theta_f, \theta_y) - \lambda L_d(\theta_f, \theta_d).
+
+The whole game fits in one backward pass thanks to a *gradient reversal
+layer*: the identity going forward, multiplication by :math:`-\lambda` going
+backward. If the domain classifier is left guessing, the label classifier
+sees the same features in both domains. This presumes that the classes are
+equally frequent in both; the exercise shows what happens when they are not.
+
+*Implementation:* :func:`generativeaikit.adversarial.systems.domain.grad_reverse` is the layer,
+:func:`~generativeaikit.adversarial.systems.domain.reversal_schedule` the paper's rise of :math:`\lambda`, and
+:func:`~generativeaikit.adversarial.systems.domain.train_domain_adversarial` adapts a
+:class:`~generativeaikit.adversarial.systems.domain.DomainAdversarialNet` from two moons to two rotated moons.
+The networks are small perceptrons, trained with Adam at a fixed learning
+rate rather than the paper's annealed momentum.
+
+*References:* Y. Ganin, V. Lempitsky, "Unsupervised Domain Adaptation by
+Backpropagation", *ICML*, PMLR 37, 1180-1189 (2015), `arXiv:1409.7495 <https://arxiv.org/abs/1409.7495>`__;
+Y. Ganin, E. Ustinova, H. Ajakan, P. Germain, H. Larochelle, F. Laviolette,
+M. Marchand, V. Lempitsky, "Domain-Adversarial Training of Neural Networks",
+*Journal of Machine Learning Research* 17, 1-35 (2016), `arXiv:1505.07818 <https://arxiv.org/abs/1505.07818>`__.
+
+.. minigallery:: ../../examples/adversarial/foundations/plot_20_domain_adversarial.py
 
 2016 -- f-GAN
 -------------
@@ -240,6 +279,97 @@ generative adversarial networks", *ICLR* (2017),
 `arXiv:1611.02163 <https://arxiv.org/abs/1611.02163>`__.
 
 .. minigallery:: ../../examples/adversarial/dynamics/plot_07_unrolled_gan.py
+
+2016 -- Least-squares GAN
+-------------------------
+
+Once the discriminator calls a generated sample real, the cross-entropy
+stops pushing it, even if it lies far from the data. Xudong Mao and
+co-authors replaced the cross-entropy by a regression onto targets:
+
+.. math::
+
+   \min_D \tfrac12 \mathbb{E}_{p_d}[(D(x) - b)^2] + \tfrac12 \mathbb{E}_{p_g}[(D(x) - a)^2],
+   \qquad \min_G \tfrac12 \mathbb{E}_{p_g}[(D(x) - c)^2].
+
+A sample is now pulled until :math:`D(x) = c`, whichever side it starts on.
+With :math:`b - c = 1` and :math:`b - a = 2` the game minimizes the Pearson
+divergence :math:`\chi^2(p_d + p_g \,\|\, 2 p_g)`. The common choice 0, 1, 1
+has the same minimum. CycleGAN trains with this loss.
+
+*Implementation:* ``loss="least_squares"`` in
+:func:`generativeaikit.adversarial.systems.losses.discriminator_loss`,
+:func:`~generativeaikit.adversarial.systems.losses.generator_loss` and :func:`~generativeaikit.adversarial.systems.gan.train_gan` uses the
+targets 0, 1, 1. The example checks the gradients and integrates the
+divergence. On the ring of Gaussians both losses cover all eight modes: the
+advantage the paper reports for images does not show on a problem this easy.
+
+*References:* X. Mao, Q. Li, H. Xie, R. Y. K. Lau, Z. Wang, S. P. Smolley, "Least
+Squares Generative Adversarial Networks", *ICCV*, 2813-2821 (2017),
+`arXiv:1611.04076 <https://arxiv.org/abs/1611.04076>`__.
+
+.. minigallery:: ../../examples/adversarial/foundations/plot_19_least_squares_gan.py
+
+2016 -- InfoGAN
+---------------
+
+Nothing makes a GAN use its noise in a readable way. Xi Chen and co-authors
+split the input into noise :math:`z` and a code :math:`c`, and rewarded the
+mutual information between the code and the sample. That quantity needs the
+unknown posterior :math:`p(c \mid x)`, so they bound it from below with a
+recognition network :math:`Q`, as Barber and Agakov had done in 2003:
+
+.. math::
+
+   L_I = \mathbb{E}[\log Q(c \mid G(z, c))] + H(c) \le I(c; G(z, c)).
+
+On MNIST a ten-valued code came to select the digit, without labels. The
+method rewards a code that *can* be read back, not one that means something
+to a person; that it often does is a property of the data and the network.
+
+*Implementation:* :func:`generativeaikit.adversarial.systems.infogan.train_infogan` handles one
+categorical code, and :func:`~generativeaikit.adversarial.systems.infogan.information_bound` is :math:`L_I`.
+:func:`~generativeaikit.adversarial.systems.infogan.code_information` measures what the code says about the
+mode of a Gaussian mixture. The paper's continuous codes are left out, and
+:math:`Q` is a separate network instead of a second head on the discriminator.
+
+*References:* X. Chen, Y. Duan, R. Houthooft, J. Schulman, I. Sutskever, P. Abbeel,
+"InfoGAN: Interpretable Representation Learning by Information Maximizing
+Generative Adversarial Nets", *NeurIPS* (2016), `arXiv:1606.03657 <https://arxiv.org/abs/1606.03657>`__;
+D. Barber, F. Agakov, "The IM Algorithm: A Variational Approach to
+Information Maximization", *NIPS* 16, 201-208 (2003).
+
+.. minigallery:: ../../examples/adversarial/foundations/plot_21_infogan.py
+
+2016 -- BiGAN and adversarially learned inference
+-------------------------------------------------
+
+A GAN turns latents into samples but cannot say which latent a given sample
+came from. Two groups found the same answer at nearly the same time: Jeff
+Donahue, Philipp Krähenbühl and Trevor Darrell (BiGAN), and Vincent Dumoulin
+and co-authors (ALI). Train an encoder :math:`E` in the same game, and show
+the discriminator *pairs*:
+
+.. math::
+
+   \min_{G, E} \max_D \; \mathbb{E}_{x}[\log D(x, E(x))]
+   + \mathbb{E}_{z}[\log(1 - D(G(z), z))].
+
+At the optimum the two kinds of pair have the same distribution, and for
+deterministic maps this forces :math:`E` to invert :math:`G`, although the
+loss contains no reconstruction error. In practice the inversion is only
+approximate.
+
+*Implementation:* :func:`generativeaikit.adversarial.systems.bigan.train_bigan` trains three small
+perceptrons on a curve in the plane with a one-dimensional latent. The
+encoder is deterministic, as in BiGAN; ALI's may also be stochastic.
+
+*References:* J. Donahue, P. Krähenbühl, T. Darrell, "Adversarial Feature
+Learning", *ICLR* (2017), `arXiv:1605.09782 <https://arxiv.org/abs/1605.09782>`__; V. Dumoulin, I. Belghazi,
+B. Poole, O. Mastropietro, A. Lamb, M. Arjovsky, A. Courville, "Adversarially
+Learned Inference", *ICLR* (2017), `arXiv:1606.00704 <https://arxiv.org/abs/1606.00704>`__.
+
+.. minigallery:: ../../examples/adversarial/foundations/plot_22_bigan.py
 
 2017 -- Wasserstein GAN
 -----------------------
@@ -477,6 +607,87 @@ methods for GANs do actually converge?", *ICML* (2018),
 
 .. minigallery:: ../../examples/adversarial/dynamics/plot_15_r1_dirac_gan.py
 
+2018 -- Optimistic and extragradient training
+---------------------------------------------
+
+R1 makes the game converge by changing the loss. The alternative is to
+change the update. Near the solution of a min-max problem the update field
+:math:`v` rotates, and a plain step follows the tangent outwards. Looking one
+step ahead turns it inwards. Korpelevich's *extragradient* method of 1976
+evaluates the field at a trial point; the *optimistic* rule, which
+Constantinos Daskalakis and co-authors brought to GANs, extrapolates from the
+previous evaluation and so needs only one per step:
+
+.. math::
+
+   u_{t+1} = u_t + h \, v(u_t + h \, v(u_t)), \qquad
+   u_{t+1} = u_t + 2h \, v(u_t) - h \, v(u_{t-1}).
+
+On :math:`\min_x \max_y xy` plain simultaneous steps spiral outwards for
+every :math:`h`, while both rules converge for small :math:`h`. Gauthier Gidel
+and co-authors placed them in the theory of variational inequalities and
+showed how extragradient can reuse a past gradient.
+
+*Implementation:* ``method="extragradient"`` and ``method="optimistic"`` in
+:func:`generativeaikit.adversarial.systems.games.quadratic_game` and
+:func:`~generativeaikit.adversarial.systems.games.dirac_gan`. The example checks both rates against their closed
+forms. Only these two-parameter games are covered: the optimistic and
+extragradient versions of Adam that the papers use on images are not
+implemented.
+
+*References:* G. M. Korpelevich, "The extragradient method for finding saddle
+points and other problems", *Ekonomika i Matematicheskie Metody* 12, 747-756
+(1976); C. Daskalakis, A. Ilyas, V. Syrgkanis, H. Zeng, "Training GANs with
+Optimism", *ICLR* (2018), `arXiv:1711.00141 <https://arxiv.org/abs/1711.00141>`__; G. Gidel, H. Berard,
+G. Vignoud, P. Vincent, S. Lacoste-Julien, "A Variational Inequality
+Perspective on Generative Adversarial Networks", *ICLR* (2019),
+`arXiv:1802.10551 <https://arxiv.org/abs/1802.10551>`__.
+
+.. minigallery:: ../../examples/adversarial/dynamics/plot_24_optimistic_extragradient.py
+
+2018 -- Hinge loss, projection discriminator and self-attention
+---------------------------------------------------------------
+
+Three parts that large conditional GANs, BigGAN among them, were then built
+from. The *hinge loss*, from Jae Hyun Lim and Jong Chul Ye's Geometric GAN,
+stops training the discriminator on samples it already classifies with a
+margin:
+
+.. math::
+
+   L_D = \mathbb{E}_{p_d}[\max(0, 1 - D(x))] + \mathbb{E}_{p_g}[\max(0, 1 + D(x))],
+   \qquad L_G = -\mathbb{E}_{p_g}[D(x)].
+
+The *projection discriminator* of Takeru Miyato and Masanori Koyama lets the
+label in through an inner product,
+:math:`f(x, y) = v_y^\top \phi(x) + \psi(\phi(x))`, the form that the optimal
+logit takes for many class-conditional densities. And the *self-attention GAN*
+of Han Zhang, Ian Goodfellow, Dimitris Metaxas and Augustus Odena lets every
+position of an image look at every other one,
+
+.. math::
+
+   o_i = \sum_j \mathrm{softmax}_j(q_i^\top k_j) \, v_j, \qquad y_i = \gamma o_i + x_i,
+
+so that distant parts can agree. The weight :math:`\gamma` starts at 0: the
+network first learns local structure.
+
+*Implementation:* :class:`generativeaikit.adversarial.systems.projection.ProjectionDiscriminator`
+takes the label as :func:`~generativeaikit.adversarial.systems.gan.train_gan` passes it, and
+:class:`~generativeaikit.adversarial.systems.projection.SelfAttention2d` is the attention block; the hinge loss
+is in :func:`~generativeaikit.adversarial.systems.losses.discriminator_loss`. The example derives the projection
+form for Gaussian classes and trains a discriminator on a task that needs two
+opposite corners compared. It does not train a full self-attention GAN, and it
+omits the final 1x1 convolution of the paper's attention block.
+
+*References:* J. H. Lim, J. C. Ye, "Geometric GAN" (2017), `arXiv:1705.02894 <https://arxiv.org/abs/1705.02894>`__;
+T. Miyato, M. Koyama, "cGANs with Projection Discriminator", *ICLR* (2018),
+`arXiv:1802.05637 <https://arxiv.org/abs/1802.05637>`__; H. Zhang, I. Goodfellow, D. Metaxas, A. Odena,
+"Self-Attention Generative Adversarial Networks", *ICML*, PMLR 97, 7354-7363
+(2019), `arXiv:1805.08318 <https://arxiv.org/abs/1805.08318>`__.
+
+.. minigallery:: ../../examples/adversarial/images/plot_23_projection_self_attention.py
+
 2018 -- Style-based generators
 ------------------------------
 
@@ -539,6 +750,86 @@ training for high fidelity natural image synthesis", *ICLR* (2019),
 `arXiv:1809.11096 <https://arxiv.org/abs/1809.11096>`__.
 
 .. minigallery:: ../../examples/adversarial/images/plot_17_truncation.py
+
+2019 -- StyleGAN2
+-----------------
+
+StyleGAN's images had blob-shaped artefacts. Tero Karras and co-authors
+traced them to the instance normalization in AdaIN. It divides each map by
+its actual standard deviation, and the generator had learned to get around it
+by painting one strong spike that dominates the statistics. StyleGAN2 moves
+the style into the convolution weights and normalizes by the *expected*
+standard deviation, which no spike can influence:
+
+.. math::
+
+   w'_{ijk} = s_i w_{ijk}, \qquad
+   w''_{ijk} = \frac{w'_{ijk}}{\sqrt{\sum_{i,k} w'^2_{ijk} + \epsilon}}.
+
+*Path-length regularization* was the second change. It asks that a step in
+the latent :math:`w` change the image by the same amount everywhere and in
+every direction,
+
+.. math::
+
+   \mathbb{E}_{w, y} \left( \| J_w^\top y \| - a \right)^2, \qquad
+   J_w = \frac{\partial g}{\partial w}, \quad y \sim N(0, I),
+
+with :math:`a` the running mean of the lengths. This made the generator
+smoother and easier to invert.
+
+*Implementation:* :func:`generativeaikit.adversarial.systems.stylegan2.modulated_conv2d`,
+:class:`~generativeaikit.adversarial.systems.stylegan2.StyleGenerator2` for images up to 16x16, and
+:func:`~generativeaikit.adversarial.systems.stylegan2.path_length_penalty`. The engine has no second
+derivatives, so the penalty takes one directional derivative by a central
+difference. The example minimizes the penalty alone on an untrained
+generator, where the relative spread of the lengths falls by about a fifth;
+no full StyleGAN2 is trained. Skip connections, noise inputs and lazy
+regularization are left out.
+
+*References:* T. Karras, S. Laine, M. Aittala, J. Hellsten, J. Lehtinen, T. Aila,
+"Analyzing and Improving the Image Quality of StyleGAN", *CVPR*, 8107-8116
+(2020), `arXiv:1912.04958 <https://arxiv.org/abs/1912.04958>`__.
+
+.. minigallery:: ../../examples/adversarial/images/plot_25_stylegan2.py
+
+2020 -- Augmentation for small datasets: DiffAugment and ADA
+------------------------------------------------------------
+
+With few images the discriminator memorizes them, and its feedback stops
+meaning anything. Augmenting the real images alone teaches the generator to
+produce augmented images. In June 2020 two groups published the same remedy:
+augment everything the discriminator sees, real and generated, in both
+players' steps, and let the generator's gradient pass through the
+augmentation :math:`T`,
+
+.. math::
+
+   L_D = \mathbb{E}_{p_d}[f_D(-D(T(x)))] + \mathbb{E}_z[f_D(D(T(G(z))))], \qquad
+   L_G = \mathbb{E}_z[f_G(-D(T(G(z))))].
+
+Shengyu Zhao and co-authors (DiffAugment) fix the augmentation. Tero Karras
+and co-authors (ADA) apply it with a probability :math:`p` that rises when the
+discriminator grows too sure of the real images. They also explained when it
+cannot leak into the samples: when its effect on the *distribution* of images
+can be undone, which holds for random quarter turns whenever :math:`p < 1`.
+
+*Implementation:* :func:`generativeaikit.adversarial.systems.augmentation.diff_augment` has
+brightness, translation and cutout (not saturation and contrast),
+:class:`~generativeaikit.adversarial.systems.augmentation.AdaptiveAugment` is ADA's controller with these three
+operations instead of the paper's pipeline of eighteen, and either can be the
+``augment`` argument of :func:`~generativeaikit.adversarial.systems.gan.train_gan`.
+:func:`~generativeaikit.adversarial.systems.augmentation.rotation_mixing` is the matrix behind the leak
+argument. The example measures the discriminator's memorization of 24 images;
+at this size we saw no improvement of the generated samples themselves.
+
+*References:* S. Zhao, Z. Liu, J. Lin, J.-Y. Zhu, S. Han, "Differentiable
+Augmentation for Data-Efficient GAN Training", *NeurIPS* (2020),
+`arXiv:2006.10738 <https://arxiv.org/abs/2006.10738>`__; T. Karras, M. Aittala, J. Hellsten, S. Laine, J. Lehtinen,
+T. Aila, "Training Generative Adversarial Networks with Limited Data",
+*NeurIPS* (2020), `arXiv:2006.06676 <https://arxiv.org/abs/2006.06676>`__.
+
+.. minigallery:: ../../examples/adversarial/images/plot_26_differentiable_augmentation.py
 
 2020 -- VQGAN
 -------------

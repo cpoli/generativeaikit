@@ -158,13 +158,23 @@ class Critic(nn.Module):
         self._u = [_unit(gen.normal(size=a)) for a in sizes[:-1]]
 
     def power_step(self) -> None:
-        """Advance every layer's power iteration by one step (spectral norm only)."""
+        """Advance every layer's power iteration by one step.
+
+        Updates the stored left vectors ``u`` in place. :meth:`forward` calls it in training mode
+        when ``spectral_norm`` is on.
+        """
         for i, layer in enumerate(self.layers):
             est = power_iteration(layer.weight.data, 1, u=self._u[i])
             self._u[i] = est.u
 
     def sigmas(self) -> Array:
-        """The current spectral-norm estimate ``u^T W v`` of each raw weight matrix."""
+        """The current spectral-norm estimate ``u^T W v`` of each raw weight matrix.
+
+        Returns
+        -------
+        ndarray
+            One estimate per layer, from input to output.
+        """
         out = []
         for i, layer in enumerate(self.layers):
             W = layer.weight.data
@@ -177,6 +187,11 @@ class Critic(nn.Module):
 
         ``sigma = u^T W v`` is a tensor of ``W`` with ``u`` and ``v`` held constant, the
         gradient Miyato et al. (2018, eq. 12) use.
+
+        Returns
+        -------
+        list of ~generativeaikit.neural.Tensor
+            One ``(in, out)`` matrix per layer, from input to output.
         """
         if not self.spectral_norm:
             return [layer.weight for layer in self.layers]
@@ -213,6 +228,16 @@ class Critic(nn.Module):
 
         The layer whose batch mean feature matching aligns (Salimans et al. 2016).
 
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(B, d)`` inputs.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B, k)`` activations, with ``k`` the last hidden width.
+
         Examples
         --------
         >>> import numpy as np
@@ -226,7 +251,20 @@ class Critic(nn.Module):
         return h
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """Critic values ``(B,)`` of inputs ``(B, d)``; one power step first in training."""
+        """Score each input.
+
+        With spectral norm in training mode, one power-iteration step runs first.
+
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(B, d)`` inputs.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B,)`` unbounded scores, higher for real.
+        """
         if self.spectral_norm and self.training:
             self.power_step()
         return self._forward(x)[0]
@@ -238,6 +276,16 @@ class Critic(nn.Module):
         ``g <- (g W_l^T) * act'(h_{l-1})``, so a penalty on the result has a gradient
         with respect to the weights: the double backpropagation of Drucker and LeCun
         (1992) that WGAN-GP and R1 need.
+
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(B, d)`` inputs.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B, d)``, one gradient per row.
 
         Examples
         --------
@@ -262,6 +310,20 @@ def gradient_penalty(
 
     ``x_hat = w x + (1 - w) x_fake`` with ``w ~ U[0, 1]`` per sample.
 
+    Parameters
+    ----------
+    critic : Critic
+        The critic ``f`` to penalize.
+    real, fake : ndarray
+        ``(B, d)`` real and generated batches of equal size.
+    rng : numpy.random.Generator
+        Draws the interpolation weights ``w``.
+
+    Returns
+    -------
+    ~generativeaikit.neural.Tensor
+        The scalar penalty, before its weight (10 in the paper).
+
     Examples
     --------
     >>> import numpy as np
@@ -282,6 +344,18 @@ def r1_penalty(critic: Critic, real: Array) -> nn.Tensor:
 
     Multiply by ``gamma / 2``.
 
+    Parameters
+    ----------
+    critic : Critic
+        The discriminator ``D`` to penalize.
+    real : ndarray
+        ``(B, d)`` real batch.
+
+    Returns
+    -------
+    ~generativeaikit.neural.Tensor
+        The scalar mean squared gradient norm, without the factor ``gamma / 2``.
+
     Examples
     --------
     >>> import numpy as np
@@ -299,6 +373,24 @@ def mlp_generator(
 ) -> nn.MLP:
     """A ReLU MLP ``R^latent_dim -> R^data_dim`` with ``depth`` hidden layers of ``hidden``.
 
+    Parameters
+    ----------
+    latent_dim : int
+        Dimension of the latent ``z``.
+    data_dim : int
+        Output dimension.
+    hidden : int
+        Width of each hidden layer.
+    depth : int
+        Number of hidden layers.
+    rng : int
+        Initialization seed.
+
+    Returns
+    -------
+    ~generativeaikit.neural.MLP
+        The generator, with a linear output layer.
+
     Examples
     --------
     >>> mlp_generator(2, hidden=16, depth=1).num_parameters()
@@ -314,7 +406,7 @@ class ConvGenerator(nn.Module):
     ``z -> Linear -> (width, 2, 2) -> [Upsample(2), Conv3x3, BatchNorm, ReLU] ... ->
     Conv3x3 -> sigmoid``. Radford et al. (2016) use strided transposed convolutions;
     nearest upsampling followed by a convolution avoids their checkerboard artefacts
-    (Odena et al. 2016) and needs no new engine layer.
+    (Odena et al. 2016).
 
     Parameters
     ----------
@@ -361,7 +453,18 @@ class ConvGenerator(nn.Module):
         self.to_image = nn.Conv2d(width, channels, 3, padding=1, rng=gen)
 
     def forward(self, z: nn.Tensor) -> nn.Tensor:
-        """Images ``(B, channels, size, size)`` in ``(0, 1)`` from latents ``(B, latent_dim)``."""
+        """Generate one image per latent.
+
+        Parameters
+        ----------
+        z : ~generativeaikit.neural.Tensor
+            ``(B, latent_dim)`` latents.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B, channels, size, size)`` images with values in ``(0, 1)``.
+        """
         h = nn.relu(self.project(z)).reshape(z.shape[0], self.width, 2, 2)
         for i, conv in enumerate(self.convs):
             h = conv(nn.upsample(h, 2))
@@ -417,7 +520,18 @@ class ConvDiscriminator(nn.Module):
         self.out = nn.Linear(width * 4, 1, rng=gen)
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """Logits ``(B,)`` of images ``(B, channels, size, size)``."""
+        """Score each image.
+
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(B, channels, size, size)`` images.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B,)`` logits, positive for real.
+        """
         h = x
         for i, conv in enumerate(self.convs):
             if self.minibatch_std and i == len(self.convs) - 1:

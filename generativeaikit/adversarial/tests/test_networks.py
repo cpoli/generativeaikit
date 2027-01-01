@@ -40,6 +40,10 @@ def test_losses_match_their_closed_forms(loss):
             np.maximum(0, 1 - real).mean() + np.maximum(0, 1 + fake).mean(),
             -fake.mean(),
         ),
+        "least_squares": (
+            ((real - 1) ** 2).mean() / 2 + (fake**2).mean() / 2,
+            ((fake - 1) ** 2).mean() / 2,
+        ),
     }[loss]
     assert abs(d - expected[0]) < 1e-10 and abs(g - expected[1]) < 1e-10
 

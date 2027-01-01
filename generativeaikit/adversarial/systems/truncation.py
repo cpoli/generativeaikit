@@ -34,6 +34,16 @@ Array = npt.NDArray[np.float64]
 def truncated_normal_variance(threshold: float) -> float:
     """``1 - 2 a phi(a) / (2 Phi(a) - 1)``, the variance of ``N(0, 1)`` given ``|z| <= a``.
 
+    Parameters
+    ----------
+    threshold : float
+        The bound ``a``, positive, in standard deviations.
+
+    Returns
+    -------
+    float
+        The variance, between 0 and 1.
+
     Examples
     --------
     >>> round(truncated_normal_variance(1.0), 4)
@@ -52,6 +62,20 @@ def truncated_normal(
     shape: tuple[int, ...], threshold: float, rng: np.random.Generator | int = 0
 ) -> Array:
     """Standard normal samples with every entry resampled until ``|z| <= threshold``.
+
+    Parameters
+    ----------
+    shape : tuple of int
+        Shape of the sample.
+    threshold : float
+        The bound on ``|z|``, positive. Small values resample many times.
+    rng : Generator or int
+        Random generator or seed.
+
+    Returns
+    -------
+    ndarray
+        Samples of shape ``shape``.
 
     Examples
     --------
@@ -72,6 +96,20 @@ def truncated_normal(
 def truncate_w(w: npt.ArrayLike, w_mean: npt.ArrayLike, psi: float) -> Array:
     """``w_mean + psi (w - w_mean)``: StyleGAN's truncation in ``w``-space.
 
+    Parameters
+    ----------
+    w : array_like
+        ``(..., w_dim)`` intermediate latents.
+    w_mean : array_like
+        ``(w_dim,)`` mean of ``w`` over many latents.
+    psi : float
+        Truncation strength in ``[0, 1]``: 1 leaves ``w`` unchanged, 0 returns the mean.
+
+    Returns
+    -------
+    ndarray
+        Truncated latents, in the shape of ``w``.
+
     Examples
     --------
     >>> truncate_w([[2.0, 4.0]], [0.0, 2.0], 0.5).tolist()
@@ -84,6 +122,21 @@ def truncate_w(w: npt.ArrayLike, w_mean: npt.ArrayLike, psi: float) -> Array:
 
 def pairwise_diversity(samples: npt.ArrayLike) -> float:
     """Mean Euclidean distance between distinct pairs of flattened samples.
+
+    Parameters
+    ----------
+    samples : array_like
+        ``(n, ...)`` samples, with ``n`` at least 2.
+
+    Returns
+    -------
+    float
+        The mean distance, in the units of the samples; 0 when all are equal.
+
+    Raises
+    ------
+    ValueError
+        There are fewer than 2 samples.
 
     Examples
     --------

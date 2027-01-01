@@ -31,6 +31,18 @@ def mixture_means(k: int = 8, radius: float = 2.0) -> Array:
     These are the means of ``generativeaikit.datasets.gaussian_mixture``, the benchmark of
     Metz et al. (2017, sec. 3.1).
 
+    Parameters
+    ----------
+    k : int
+        Number of modes.
+    radius : float
+        Radius of the ring, positive.
+
+    Returns
+    -------
+    ndarray
+        ``(k, 2)`` means, counterclockwise from ``(radius, 0)``.
+
     Examples
     --------
     >>> mixture_means(4, 1.0).round(6).tolist()
@@ -44,6 +56,20 @@ def mixture_means(k: int = 8, radius: float = 2.0) -> Array:
 
 def mixture_sampler(k: int = 8, radius: float = 2.0, scale: float = 0.05) -> Sampler:
     """A ``sample(rng, batch) -> (batch, 2)`` draw from an equal-weight ring of Gaussians.
+
+    Parameters
+    ----------
+    k : int
+        Number of modes.
+    radius : float
+        Radius of the ring, positive.
+    scale : float
+        Standard deviation of each mode, positive.
+
+    Returns
+    -------
+    callable
+        ``sample(rng, batch)``, which returns ``(batch, 2)`` points.
 
     Examples
     --------
@@ -119,6 +145,23 @@ def mode_coverage(
 def one_hot(labels: npt.ArrayLike, num_classes: int) -> Array:
     """``(n, num_classes)`` one-hot rows of integer ``labels``.
 
+    Parameters
+    ----------
+    labels : array_like
+        Integer labels in ``range(num_classes)``; flattened to ``(n,)``.
+    num_classes : int
+        Number of classes.
+
+    Returns
+    -------
+    ndarray
+        ``(n, num_classes)`` rows, each with a single 1.
+
+    Raises
+    ------
+    ValueError
+        A label is out of range.
+
     Examples
     --------
     >>> one_hot([2, 0], 3).tolist()
@@ -136,6 +179,20 @@ def factor_patterns(factors: int = 2, dim: int = 6, seed: int = 0) -> Array:
 
     Row ``r`` renders the bits of ``r`` (most significant first) through a fixed random
     ``tanh`` layer, so no input unit is itself a factor: an encoder has to discover them.
+
+    Parameters
+    ----------
+    factors : int
+        Number of binary factors.
+    dim : int
+        Number of input units.
+    seed : int
+        Seed of the random layer.
+
+    Returns
+    -------
+    ndarray
+        ``(2**factors, dim)`` patterns with values in ``(-1, 1)``.
 
     Examples
     --------
@@ -163,6 +220,18 @@ def multi_information(codes: npt.ArrayLike, threshold: float = 0.5) -> float:
     Zero exactly when the empirical code units are independent: the factorial code that
     predictability minimization seeks (Schmidhuber 1992).
 
+    Parameters
+    ----------
+    codes : array_like
+        ``(n, units)`` code activations, one row per input.
+    threshold : float
+        A unit counts as on above this value.
+
+    Returns
+    -------
+    float
+        The redundancy in bits, at least 0.
+
     Examples
     --------
     >>> multi_information([[0, 0], [0, 1], [1, 0], [1, 1]])
@@ -183,6 +252,16 @@ def outlines(masks: npt.ArrayLike) -> Array:
 
     Pixels outside the image count as off, so a mask touching the border is outlined
     there too. The pix2pix example translates these outlines back into silhouettes.
+
+    Parameters
+    ----------
+    masks : array_like
+        ``(..., H, W)`` masks; values above 0 are on.
+
+    Returns
+    -------
+    ndarray
+        The shape of ``masks``, 1 on the outline and 0 elsewhere.
 
     Examples
     --------

@@ -93,7 +93,18 @@ class UNet(nn.Module):
         self.dec = nn.Conv2d(2 * width, out_channels, 3, padding=1, rng=gen)
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """Translate images ``(B, in_channels, H, W)``, with ``H`` and ``W`` even."""
+        """Translate a batch of images.
+
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(B, in_channels, H, W)`` images, with ``H`` and ``W`` even.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B, out_channels, H, W)`` images; the output is linear (unbounded).
+        """
         h1 = nn.relu(self.enc(x))
         h2 = nn.relu(self.down(h1))
         h3 = nn.relu(self.up(nn.upsample(h2, 2)))
@@ -105,6 +116,18 @@ def receptive_field(strides: Sequence[int], kernel: int = 3) -> int:
     """Side of the input patch that one output of a stack of ``kernel x kernel`` convolutions sees.
 
     ``r = 1 + sum_l (k - 1) prod_{j < l} s_j``.
+
+    Parameters
+    ----------
+    strides : sequence of int
+        Stride of each convolution, from input to output.
+    kernel : int
+        Kernel side ``k``, the same in every layer.
+
+    Returns
+    -------
+    int
+        The side in input pixels.
 
     Examples
     --------
@@ -160,7 +183,18 @@ class PatchDiscriminator(nn.Module):
         self.patch_size = receptive_field([*strides, 1])
 
     def logit_map(self, x: nn.Tensor) -> nn.Tensor:
-        """Per-patch logits ``(B, H', W')``."""
+        """Score every patch, keeping the spatial layout.
+
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(B, channels, H, W)`` images.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B, H', W')`` logits, positive for real. Each stride divides the sides, rounding up.
+        """
         h = x
         for conv in self.convs:
             h = leaky_relu(conv(h))
@@ -168,7 +202,18 @@ class PatchDiscriminator(nn.Module):
         return logits.reshape(x.shape[0], *logits.shape[2:])
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """Every patch logit as one flat vector, for the GAN losses."""
+        """Every patch logit as one flat vector, for the GAN losses.
+
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(B, channels, H, W)`` images.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B H' W',)``, the entries of :meth:`logit_map`.
+        """
         return self.logit_map(x).reshape(-1)
 
 

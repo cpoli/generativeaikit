@@ -35,6 +35,18 @@ __all__ = [
 def pixel_norm(z: nn.Tensor, eps: float = 1e-8) -> nn.Tensor:
     """``z / sqrt(mean(z^2) + eps)`` over the last axis (Karras et al. 2018, sec. 4.2).
 
+    Parameters
+    ----------
+    z : ~generativeaikit.neural.Tensor
+        Vectors along the last axis, of any shape.
+    eps : float
+        Added to the mean square, against division by zero.
+
+    Returns
+    -------
+    ~generativeaikit.neural.Tensor
+        The shape of ``z``, each vector with mean square 1.
+
     Examples
     --------
     >>> from generativeaikit import neural as nn
@@ -49,6 +61,20 @@ def adain(x: nn.Tensor, scale: nn.Tensor, bias: nn.Tensor, eps: float = 1e-5) ->
 
     Each map is normalized to zero mean and unit variance over ``H, W``, then scaled by
     ``scale`` and shifted by ``bias`` (Huang and Belongie 2017; Karras et al. 2019).
+
+    Parameters
+    ----------
+    x : ~generativeaikit.neural.Tensor
+        ``(B, C, H, W)`` feature maps.
+    scale, bias : ~generativeaikit.neural.Tensor
+        ``(B, C)`` standard deviation and mean to give each map.
+    eps : float
+        Added to the variance of each map, against division by zero.
+
+    Returns
+    -------
+    ~generativeaikit.neural.Tensor
+        ``(B, C, H, W)`` restyled maps.
 
     Examples
     --------
@@ -102,7 +128,18 @@ class MappingNetwork(nn.Module):
         self.layers = [nn.Linear(a, b, rng=gen) for a, b in zip(sizes[:-1], sizes[1:], strict=True)]
 
     def forward(self, z: nn.Tensor) -> nn.Tensor:
-        """``w`` of shape ``(B, w_dim)``."""
+        """Map latents ``z`` to styles ``w``.
+
+        Parameters
+        ----------
+        z : ~generativeaikit.neural.Tensor
+            ``(B, latent_dim)`` latents.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B, w_dim)`` intermediate latents ``w``.
+        """
         h = pixel_norm(z)
         for layer in self.layers:
             h = leaky_relu(layer(h))
@@ -168,7 +205,19 @@ class StyleGenerator(nn.Module):
         self.to_image = nn.Conv2d(width, channels, 1, rng=gen)
 
     def synthesize(self, w: nn.Tensor) -> nn.Tensor:
-        """Images from ``w`` of shape ``(B, w_dim)`` or one per layer ``(B, num_styles, w_dim)``."""
+        """Generate images from intermediate latents, skipping the mapping network.
+
+        Parameters
+        ----------
+        w : ~generativeaikit.neural.Tensor
+            ``(B, w_dim)``, one style for all layers, or ``(B, num_styles, w_dim)``, one per layer
+            from coarse to fine.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B, channels, size, size)`` images with values in ``(0, 1)``.
+        """
         b = w.shape[0]
         h = self.const * nn.Tensor(np.ones((b, 1, 1, 1)))
         for i in range(self.num_styles):
@@ -181,7 +230,18 @@ class StyleGenerator(nn.Module):
         return nn.sigmoid(self.to_image(h))
 
     def forward(self, z: nn.Tensor) -> nn.Tensor:
-        """Images ``(B, channels, size, size)`` from latents ``(B, latent_dim)``."""
+        """Generate one image per latent.
+
+        Parameters
+        ----------
+        z : ~generativeaikit.neural.Tensor
+            ``(B, latent_dim)`` latents.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B, channels, size, size)`` images with values in ``(0, 1)``.
+        """
         return self.synthesize(self.mapping(z))
 
 
@@ -190,6 +250,20 @@ def style_mix(generator: StyleGenerator, z1: nn.Tensor, z2: nn.Tensor, crossover
 
     ``crossover = 0`` gives ``G(z2)`` and ``crossover = num_styles`` gives ``G(z1)``;
     coarse layers (low resolution) set layout, fine layers set texture.
+
+    Parameters
+    ----------
+    generator : StyleGenerator
+        The generator that maps and synthesizes.
+    z1, z2 : ~generativeaikit.neural.Tensor
+        ``(B, latent_dim)`` latents for the coarse and the fine layers.
+    crossover : int
+        Number of layers styled by ``z1``, from 0 to ``generator.num_styles``.
+
+    Returns
+    -------
+    ~generativeaikit.neural.Tensor
+        ``(B, channels, size, size)`` images with values in ``(0, 1)``.
 
     Examples
     --------
@@ -217,6 +291,11 @@ def stylegan_digits() -> StyleGenerator:
     ``scripts/checkpoints/adversarial.py`` regenerates it. A checkpoint keeps the
     example's numbers the same on every machine: GAN training amplifies the last-bit
     differences between BLAS kernels into different generators.
+
+    Returns
+    -------
+    StyleGenerator
+        The generator: ``(B, 8)`` latents to ``(B, 1, 8, 8)`` images.
 
     Examples
     --------

@@ -45,6 +45,20 @@ Array = npt.NDArray[np.float64]
 def fade_in(low: nn.Tensor, high: nn.Tensor, alpha: float) -> nn.Tensor:
     """``(1 - alpha) up(low) + alpha high`` for ``low`` at half the resolution of ``high``.
 
+    Parameters
+    ----------
+    low : ~generativeaikit.neural.Tensor
+        ``(B, C, H, W)`` images of the previous resolution.
+    high : ~generativeaikit.neural.Tensor
+        ``(B, C, 2H, 2W)`` images of the new resolution.
+    alpha : float
+        Weight of ``high``, in ``[0, 1]``.
+
+    Returns
+    -------
+    ~generativeaikit.neural.Tensor
+        ``(B, C, 2H, 2W)`` blended images.
+
     Examples
     --------
     >>> import numpy as np
@@ -63,6 +77,16 @@ def minibatch_stddev(x: nn.Tensor) -> nn.Tensor:
     For ``x`` of shape ``(B, C, H, W)``: the standard deviation over the batch of each
     of the ``C H W`` features, averaged into one number and broadcast to a
     ``(B, 1, H, W)`` plane (Karras et al. 2018, sec. 3). A collapsed batch gets 0.
+
+    Parameters
+    ----------
+    x : ~generativeaikit.neural.Tensor
+        ``(B, C, H, W)`` feature maps of one batch.
+
+    Returns
+    -------
+    ~generativeaikit.neural.Tensor
+        ``(B, C + 1, H, W)``, the new channel last.
 
     Examples
     --------
@@ -120,7 +144,24 @@ class ProgressiveGenerator(nn.Module):
         self.to_rgb = [nn.Conv2d(width, channels, 1, rng=gen) for _ in range(levels)]
 
     def forward(self, z: nn.Tensor, level: int = 0, alpha: float = 1.0) -> nn.Tensor:
-        """Images at ``4 * 2**level``; ``alpha < 1`` fades in the newest block."""
+        """Generate images at one resolution.
+
+        Parameters
+        ----------
+        z : ~generativeaikit.neural.Tensor
+            ``(B, latent_dim)`` latents.
+        level : int
+            Resolution index, from 0 (4x4) to ``levels - 1``.
+        alpha : float
+            Fade-in weight of the newest block, in ``[0, 1]``; 1, the default, uses it fully.
+            Ignored at level 0.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B, channels, R, R)`` images with ``R = 4 * 2**level``; the output is linear
+            (unbounded).
+        """
         h = leaky_relu(self.project(z)).reshape(z.shape[0], self.width, 4, 4)
         h = leaky_relu(self.base(h))
         low = h
@@ -172,7 +213,23 @@ class ProgressiveDiscriminator(nn.Module):
         self.out = nn.Linear(width * 16, 1, rng=gen)
 
     def forward(self, x: nn.Tensor, level: int = 0, alpha: float = 1.0) -> nn.Tensor:
-        """Logits ``(B,)`` of images at ``4 * 2**level``."""
+        """Score images at one resolution.
+
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(B, channels, R, R)`` images with ``R = 4 * 2**level``.
+        level : int
+            Resolution index, from 0 (4x4) to ``levels - 1``.
+        alpha : float
+            Fade-in weight of the newest block, in ``[0, 1]``; 1, the default, uses it fully.
+            Ignored at level 0.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B,)`` logits, positive for real.
+        """
         h = leaky_relu(self.from_rgb[level](x))
         for i in range(level, 0, -1):
             h = avg_pool(leaky_relu(self.blocks[i - 1](h)))

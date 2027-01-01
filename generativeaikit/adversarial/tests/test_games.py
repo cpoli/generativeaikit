@@ -78,7 +78,7 @@ def test_two_time_scales_converge_where_one_diverges():
 
 def test_games_validate():
     with pytest.raises(ValueError, match="method"):
-        adv.dirac_gan(1.0, 1.0, steps=1, lr=0.1, method="extragradient")
+        adv.dirac_gan(1.0, 1.0, steps=1, lr=0.1, method="newton")
     with pytest.raises(ValueError):
         adv.dirac_gan(1.0, 1.0, steps=0, lr=0.1)
     with pytest.raises(ValueError):

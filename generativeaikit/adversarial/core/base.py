@@ -7,11 +7,16 @@ from dataclasses import dataclass
 import numpy as np
 import numpy.typing as npt
 
+from generativeaikit import neural as nn
+
 __all__ = [
+    "BiGANResult",
     "CycleResult",
     "DivergenceEstimate",
+    "DomainAdaptation",
     "GANResult",
     "GameTrajectory",
+    "InfoGANResult",
     "ModeCoverage",
     "PMResult",
     "ParallelLines",
@@ -70,7 +75,13 @@ class GANResult:
 
     @property
     def final_samples(self) -> Array:
-        """The last snapshot."""
+        """The generator samples of the last snapshot.
+
+        Returns
+        -------
+        ndarray
+            ``snapshots[-1]``, one row per latent vector.
+        """
         return np.asarray(self.snapshots[-1], dtype=np.float64)
 
 
@@ -149,7 +160,14 @@ class GameTrajectory:
 
     @property
     def distance(self) -> Array:
-        """Distance of every iterate to the equilibrium ``(0, 0)``."""
+        """Euclidean distance of every iterate to the equilibrium ``(0, 0)``.
+
+        Returns
+        -------
+        ndarray
+            ``sqrt(x**2 + y**2)`` along ``path``, shape ``(steps + 1,)``, the starting
+            point first.
+        """
         return np.asarray(np.hypot(self.path[:, 0], self.path[:, 1]))
 
 
@@ -274,3 +292,79 @@ class ProgressiveResult:
     resolution: IntArray
     alpha: Array
     samples: tuple[Array, ...]
+
+
+@dataclass(frozen=True)
+class DomainAdaptation:
+    """A classifier trained on one domain and adapted to another.
+
+    Attributes
+    ----------
+    network : ~generativeaikit.neural.Module
+        The trained :class:`DomainAdversarialNet`.
+    label_losses : ndarray
+        ``(steps,)`` cross-entropy of the source labels.
+    domain_losses : ndarray
+        ``(steps,)`` cross-entropy of the domain classifier; ``log 2`` when it cannot tell
+        the two domains apart.
+    """
+
+    network: nn.Module
+    label_losses: Array
+    domain_losses: Array
+
+    def predict(self, x: npt.ArrayLike) -> IntArray:
+        """Most likely label of each input.
+
+        Parameters
+        ----------
+        x : array_like
+            ``(N, d)`` inputs from either domain.
+
+        Returns
+        -------
+        ndarray
+            ``(N,)`` labels.
+        """
+        with nn.no_grad():
+            logits = self.network(nn.Tensor(np.asarray(x, dtype=float)))
+        return np.asarray(logits.data.argmax(axis=1), dtype=np.int64)
+
+
+@dataclass(frozen=True)
+class InfoGANResult:
+    """The record of one InfoGAN run.
+
+    Attributes
+    ----------
+    d_losses, g_losses : ndarray
+        ``(steps,)`` adversarial losses of the discriminator and the generator.
+    information : ndarray
+        ``(steps,)`` lower bound on the mutual information of code and sample, in nats.
+    samples : ndarray
+        ``(n, d)`` samples drawn after training.
+    codes : ndarray
+        ``(n,)`` code of each sample.
+    """
+
+    d_losses: Array
+    g_losses: Array
+    information: Array
+    samples: Array
+    codes: IntArray
+
+
+@dataclass(frozen=True)
+class BiGANResult:
+    """The losses of one BiGAN run.
+
+    Attributes
+    ----------
+    d_losses : ndarray
+        ``(steps,)`` cross-entropy of the pair discriminator; ``2 log 2`` when it guesses.
+    ge_losses : ndarray
+        ``(steps,)`` loss of the generator and the encoder together.
+    """
+
+    d_losses: Array
+    ge_losses: Array

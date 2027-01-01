@@ -33,6 +33,18 @@ Array = npt.NDArray[np.float64]
 def nearest_codes(z: npt.ArrayLike, codebook: npt.ArrayLike) -> npt.NDArray[np.int64]:
     """Index of the nearest codebook row (Euclidean) for each row of ``z``.
 
+    Parameters
+    ----------
+    z : array_like
+        ``(N, D)`` vectors.
+    codebook : array_like
+        ``(K, D)`` codes.
+
+    Returns
+    -------
+    ndarray
+        ``(N,)`` integer indices in ``range(K)``; ties go to the lowest.
+
     Examples
     --------
     >>> nearest_codes([[0.1, 0.0], [0.9, 1.2]], [[0.0, 0.0], [1.0, 1.0]]).tolist()
@@ -50,11 +62,25 @@ def nearest_codes(z: npt.ArrayLike, codebook: npt.ArrayLike) -> npt.NDArray[np.i
 def vector_quantize(
     z: nn.Tensor, codebook: nn.Tensor, beta: float = 0.25
 ) -> tuple[nn.Tensor, nn.Tensor, npt.NDArray[np.int64]]:
-    """Quantize rows ``(N, D)`` with a straight-through gradient.
+    """Quantize rows to their nearest codes, with a straight-through gradient.
 
-    Returns ``(z_q, vq_loss, indices)``: ``z_q`` equals the chosen codes in the forward
-    pass and passes its gradient unchanged to ``z``; ``vq_loss`` is the codebook term
-    plus ``beta`` times the commitment term, each a mean over entries.
+    Parameters
+    ----------
+    z : ~generativeaikit.neural.Tensor
+        ``(N, D)`` encoder outputs.
+    codebook : ~generativeaikit.neural.Tensor
+        ``(K, D)`` codes.
+    beta : float
+        Weight of the commitment term, positive.
+
+    Returns
+    -------
+    z_q : ~generativeaikit.neural.Tensor
+        ``(N, D)`` chosen codes; the backward pass sends their gradient unchanged to ``z``.
+    vq_loss : ~generativeaikit.neural.Tensor
+        Scalar: the codebook term plus ``beta`` times the commitment term, each a mean over entries.
+    indices : ndarray
+        ``(N,)`` integer index of each chosen code.
 
     Examples
     --------
@@ -117,17 +143,54 @@ class VQAutoencoder(nn.Module):
         self.dec2 = nn.Conv2d(width, channels, 3, padding=1, rng=gen)
 
     def encode(self, x: nn.Tensor) -> nn.Tensor:
-        """Continuous latents ``(B, dim, H/2, W/2)``."""
+        """Encode images to continuous latents.
+
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(B, channels, H, W)`` images, with ``H`` and ``W`` even.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B, dim, H/2, W/2)`` latents, not yet quantized.
+        """
         out: nn.Tensor = self.enc2(nn.relu(self.enc1(x)))
         return out
 
     def decode(self, z_q: nn.Tensor) -> nn.Tensor:
-        """Images from quantized latents; the output is linear (unbounded)."""
+        """Decode quantized latents to images.
+
+        Parameters
+        ----------
+        z_q : ~generativeaikit.neural.Tensor
+            ``(B, dim, H/2, W/2)`` quantized latents.
+
+        Returns
+        -------
+        ~generativeaikit.neural.Tensor
+            ``(B, channels, H, W)`` images; the output is linear (unbounded).
+        """
         out: nn.Tensor = self.dec2(nn.relu(self.dec1(nn.upsample(z_q, 2))))
         return out
 
     def forward(self, x: nn.Tensor) -> tuple[nn.Tensor, nn.Tensor, npt.NDArray[np.int64]]:
-        """``(reconstruction, vq_loss, code indices (B, H/2, W/2))``."""
+        """Encode, quantize and decode a batch of images.
+
+        Parameters
+        ----------
+        x : ~generativeaikit.neural.Tensor
+            ``(B, channels, H, W)`` images, with ``H`` and ``W`` even.
+
+        Returns
+        -------
+        reconstruction : ~generativeaikit.neural.Tensor
+            ``(B, channels, H, W)`` decoded images.
+        vq_loss : ~generativeaikit.neural.Tensor
+            Scalar loss of :func:`vector_quantize`, with its default ``beta``.
+        indices : ndarray
+            ``(B, H/2, W/2)`` integer code indices.
+        """
         z = self.encode(x)
         b, d, h, w = z.shape
         rows = z.transpose(0, 2, 3, 1).reshape(b * h * w, d)

@@ -19,7 +19,7 @@ __all__ = [
     "softplus",
 ]
 
-LOSSES = ("minimax", "nonsaturating", "wasserstein", "hinge")
+LOSSES = ("minimax", "nonsaturating", "wasserstein", "hinge", "least_squares")
 """tuple of str: The adversarial losses that :func:`discriminator_loss` knows."""
 
 
@@ -39,12 +39,13 @@ def discriminator_loss(real: nn.Tensor, fake: nn.Tensor, loss: str = "nonsaturat
     ----------
     real, fake : ~generativeaikit.neural.Tensor
         Discriminator outputs on a real and a generated batch.
-    loss : {"minimax", "nonsaturating", "wasserstein", "hinge"}
+    loss : {"minimax", "nonsaturating", "wasserstein", "hinge", "least_squares"}
         ``minimax`` and ``nonsaturating`` share the cross-entropy loss
         ``-E log D(x) - E log(1 - D(G(z)))`` of Goodfellow et al. (2014);
         ``wasserstein`` is the critic loss ``E f(G(z)) - E f(x)`` of Arjovsky et al.
         (2017); ``hinge`` is ``E relu(1 - f(x)) + E relu(1 + f(G(z)))`` (Lim and Ye
-        2017; Miyato et al. 2018).
+        2017; Miyato et al. 2018); ``least_squares`` is
+        ``E (f(x) - 1)^2 / 2 + E f(G(z))^2 / 2`` (Mao et al. 2017, eq. 9).
 
     Returns
     -------
@@ -69,6 +70,8 @@ def discriminator_loss(real: nn.Tensor, fake: nn.Tensor, loss: str = "nonsaturat
         return nn.mean(fake) - nn.mean(real)
     if loss == "hinge":
         return nn.mean(nn.relu(1.0 - real)) + nn.mean(nn.relu(1.0 + fake))
+    if loss == "least_squares":
+        return 0.5 * nn.mean((real - 1.0) ** 2) + 0.5 * nn.mean(fake**2)
     return nn.mean(softplus(-real)) + nn.mean(softplus(fake))
 
 
@@ -79,10 +82,11 @@ def generator_loss(fake: nn.Tensor, loss: str = "nonsaturating") -> nn.Tensor:
     ----------
     fake : ~generativeaikit.neural.Tensor
         Discriminator outputs on a generated batch.
-    loss : {"minimax", "nonsaturating", "wasserstein", "hinge"}
+    loss : {"minimax", "nonsaturating", "wasserstein", "hinge", "least_squares"}
         ``minimax`` is ``E log(1 - D(G(z)))``, which saturates when the discriminator
         wins; ``nonsaturating`` is the ``-E log D(G(z))`` that Goodfellow et al. (2014,
-        sec. 3) recommend instead; ``wasserstein`` and ``hinge`` are ``-E f(G(z))``.
+        sec. 3) recommend instead; ``wasserstein`` and ``hinge`` are ``-E f(G(z))``;
+        ``least_squares`` is ``E (f(G(z)) - 1)^2 / 2``.
 
     Returns
     -------
@@ -106,4 +110,6 @@ def generator_loss(fake: nn.Tensor, loss: str = "nonsaturating") -> nn.Tensor:
         return -nn.mean(softplus(fake))
     if loss == "nonsaturating":
         return nn.mean(softplus(-fake))
+    if loss == "least_squares":
+        return 0.5 * nn.mean((fake - 1.0) ** 2)
     return -nn.mean(fake)

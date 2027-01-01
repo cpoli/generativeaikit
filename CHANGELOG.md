@@ -9,6 +9,17 @@
   (citation, how results are checked).
 - A test runs the Python blocks of the README and the hand-written documentation pages
   and checks the values they print.
+- `adversarial`: eight more breakthroughs in the history, each with an example and an exercise:
+  domain-adversarial training, the least-squares GAN, InfoGAN, BiGAN, optimistic and
+  extragradient training, the hinge loss with the projection discriminator and self-attention,
+  StyleGAN2, and augmentation for small datasets. `train_gan` gains the `"least_squares"` loss
+  and an `augment` option, and `quadratic_game` and `dirac_gan` the methods `"extragradient"`
+  and `"optimistic"`. New functions and classes: `train_domain_adversarial`,
+  `DomainAdversarialNet`, `DomainAdaptation`, `grad_reverse`, `reversal_schedule`,
+  `train_infogan`, `InfoGANResult`, `information_bound`, `code_information`, `train_bigan`,
+  `BiGANResult`, `ProjectionDiscriminator`, `SelfAttention2d`, `modulated_conv2d`,
+  `StyleGenerator2`, `path_lengths`, `path_length_penalty`, `diff_augment`, `AdaptiveAugment`
+  and `rotation_mixing`.
 - `attention`: ten more breakthroughs in the history, each with an example and an exercise:
   pointer networks, self-attention before the transformer, the encoder-decoder transformer,
   Transformer-XL, RMSNorm, Reformer, Linformer and Performer, query-key normalization, rank
@@ -195,6 +206,8 @@
   function returns, with log-determinants in nats.
 - `efficiency`: the API reference describes every parameter, with its shape, and what each
   function returns.
+- `adversarial`: the API reference describes every parameter, with its shape and default, and
+  what each function returns.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for
   fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time
   and peak memory falls by about 40%; results are bit-identical. Up to 256 MiB of freed

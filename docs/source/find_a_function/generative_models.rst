@@ -101,6 +101,27 @@ generativeaikit.adversarial
    * - Generate from a learned codebook
      - :func:`~generativeaikit.adversarial.train_vqgan`
      - :doc:`/api/gallery/adversarial/images/plot_18_vqgan`
+   * - Adapt a classifier to an unlabelled domain
+     - :func:`~generativeaikit.adversarial.train_domain_adversarial`, :func:`~generativeaikit.adversarial.grad_reverse`
+     - :doc:`/api/gallery/adversarial/foundations/plot_20_domain_adversarial`
+   * - Learn a readable latent code
+     - :func:`~generativeaikit.adversarial.train_infogan`, :func:`~generativeaikit.adversarial.information_bound`
+     - :doc:`/api/gallery/adversarial/foundations/plot_21_infogan`
+   * - Learn an encoder with the generator
+     - :func:`~generativeaikit.adversarial.train_bigan`
+     - :doc:`/api/gallery/adversarial/foundations/plot_22_bigan`
+   * - Compare update rules for a two-player game
+     - :func:`~generativeaikit.adversarial.quadratic_game`, :func:`~generativeaikit.adversarial.dirac_gan`
+     - :doc:`/api/gallery/adversarial/dynamics/plot_24_optimistic_extragradient`
+   * - Condition a discriminator or relate distant pixels
+     - :class:`~generativeaikit.adversarial.ProjectionDiscriminator`, :class:`~generativeaikit.adversarial.SelfAttention2d`
+     - :doc:`/api/gallery/adversarial/images/plot_23_projection_self_attention`
+   * - Modulate a convolution, measure path lengths
+     - :func:`~generativeaikit.adversarial.modulated_conv2d`, :class:`~generativeaikit.adversarial.StyleGenerator2`, :func:`~generativeaikit.adversarial.path_lengths`
+     - :doc:`/api/gallery/adversarial/images/plot_25_stylegan2`
+   * - Train on few images
+     - :func:`~generativeaikit.adversarial.diff_augment`, :class:`~generativeaikit.adversarial.AdaptiveAugment`
+     - :doc:`/api/gallery/adversarial/images/plot_26_differentiable_augmentation`
 
 Everything else: :doc:`API reference </api/adversarial>` · :doc:`examples </api/gallery/adversarial/index>` · :doc:`exercises </exercises/adversarial>`.
 

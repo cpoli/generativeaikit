@@ -58,16 +58,40 @@ Feature matching and minibatch discrimination
 .. automodule:: generativeaikit.adversarial.systems.feature_matching
    :members:
 
+Domain-adversarial training
+---------------------------
+
+.. automodule:: generativeaikit.adversarial.systems.domain
+   :members:
+
+InfoGAN
+-------
+
+.. automodule:: generativeaikit.adversarial.systems.infogan
+   :members:
+
+BiGAN and adversarially learned inference
+-----------------------------------------
+
+.. automodule:: generativeaikit.adversarial.systems.bigan
+   :members:
+
 Unrolled GANs
 -------------
 
 .. automodule:: generativeaikit.adversarial.systems.unrolled
    :members:
 
-Two-player games: Dirac-GAN and TTUR
-------------------------------------
+Two-player games: Dirac-GAN, TTUR, extragradient and optimism
+-------------------------------------------------------------
 
 .. automodule:: generativeaikit.adversarial.systems.games
+   :members:
+
+Projection discriminator and self-attention
+-------------------------------------------
+
+.. automodule:: generativeaikit.adversarial.systems.projection
    :members:
 
 pix2pix and CycleGAN
@@ -88,10 +112,22 @@ Style-based generators
 .. automodule:: generativeaikit.adversarial.systems.stylegan
    :members:
 
+StyleGAN2
+---------
+
+.. automodule:: generativeaikit.adversarial.systems.stylegan2
+   :members:
+
 Truncation
 ----------
 
 .. automodule:: generativeaikit.adversarial.systems.truncation
+   :members:
+
+Augmentation: DiffAugment and ADA
+---------------------------------
+
+.. automodule:: generativeaikit.adversarial.systems.augmentation
    :members:
 
 VQGAN
