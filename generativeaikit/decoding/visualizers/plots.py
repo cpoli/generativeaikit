@@ -48,10 +48,12 @@ def plot_categorical(probs: FloatArray, samples: IntArray, ax: Axes | None = Non
     samples : numpy.ndarray
         Integer draws in ``0..V-1``.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     V = len(probs)
@@ -76,10 +78,12 @@ def plot_truncation(
     kept : mapping of str to ndarray
         Method name to the boolean mask of tokens it keeps.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     order = np.argsort(-probs, kind="stable")
@@ -107,13 +111,18 @@ def plot_curves(
     Parameters
     ----------
     x : numpy.ndarray
+        ``(n,)`` horizontal coordinates.
     curves : mapping of str to ndarray
+        Legend label to the ``(n,)`` values of its line.
     xlabel, ylabel : str
+        Axis labels.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     for name, y in curves.items():
@@ -134,10 +143,12 @@ def plot_hmm_decoding(
     states, decoded, observations : numpy.ndarray
         ``(T,)`` integer sequences.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     t = np.arange(len(states))
@@ -156,11 +167,14 @@ def plot_hypotheses(result: BeamSearchResult, ax: Axes | None = None) -> Axes:
     Parameters
     ----------
     result : ~generativeaikit.decoding.core.base.BeamSearchResult
+        The hypotheses to show; the best one is circled.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     sc = ax.scatter(result.lengths, result.log_probs, c=result.groups, cmap="tab10", vmin=0, vmax=9)
@@ -177,13 +191,16 @@ def plot_accepted(accepted: IntArray, max_accepted: int, ax: Axes | None = None)
     Parameters
     ----------
     accepted : numpy.ndarray
+        1-D array of counts, one per round.
     max_accepted : int
         The largest possible value.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     counts = np.bincount(accepted, minlength=max_accepted + 1)[: max_accepted + 1]
@@ -201,12 +218,16 @@ def plot_z_scores(
     Parameters
     ----------
     plain, marked : sequence of float
+        One z-score per text, without and with the watermark.
     threshold : float
+        The detection threshold, drawn as a dashed line.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     ax.hist(plain, bins=20, color=_REFERENCE, label="plain")
@@ -224,13 +245,16 @@ def plot_token_mask(index: TokenIndex, tokens: Sequence[str], ax: Axes | None = 
     Parameters
     ----------
     index : ~generativeaikit.decoding.core.base.TokenIndex
+        The index to show, one row per state.
     tokens : sequence of str
         The token strings, one per column.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure by default.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     ax.imshow(index.next_state >= 0, cmap="Blues", aspect="auto", interpolation="nearest")

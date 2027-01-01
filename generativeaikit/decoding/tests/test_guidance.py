@@ -11,6 +11,7 @@ from generativeaikit.decoding import (
     contrastive_processor,
     generate,
     random_markov_lm,
+    sample_categorical,
 )
 
 
@@ -72,3 +73,27 @@ def test_cfg_processor_conditions_only_on_the_negative_prompt():
     with pytest.raises(ValueError, match="scale"):
         cfg_processor(lm, -0.5)
     assert isinstance(lm, MarkovLM)
+
+
+def test_contrastive_is_finite_where_the_amateur_rules_a_token_out():
+    expert = np.log([0.5, 0.3, 0.2])
+    with np.errstate(divide="ignore"):
+        amateur = np.log([0.5, 0.5, 0.0])
+    out = contrastive_logits(expert, amateur, alpha=0.1)
+    assert np.all(np.isfinite(out))
+    assert np.argmax(out) == 2
+    np.testing.assert_allclose(out[:2], np.log([1.0, 0.6]), rtol=1e-6, atol=1e-12)
+    assert sample_categorical(out, np.random.default_rng(0)) == 2
+
+
+def test_cfg_where_the_unconditional_model_rules_a_token_out():
+    cond = np.log([0.5, 0.3, 0.2])
+    with np.errstate(divide="ignore"):
+        uncond = np.log([0.5, 0.5, 0.0])
+    np.testing.assert_allclose(cfg_logits(cond, uncond, 1.0), cond, rtol=1e-6)
+    for scale in (0.0, 0.5):
+        out = cfg_logits(cond, uncond, scale)
+        assert out[2] == -np.inf and np.all(np.isfinite(out[:2]))
+    out = cfg_logits(cond, uncond, 1.5)
+    assert np.all(np.isfinite(out)) and np.argmax(out) == 2
+    assert sample_categorical(out, np.random.default_rng(0)) == 2

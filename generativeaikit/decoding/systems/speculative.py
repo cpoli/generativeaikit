@@ -43,6 +43,22 @@ def acceptance_probability(target: LanguageModel, draft: LanguageModel, prefix: 
 
     The probability that one draft token is accepted (Leviathan et al., 2023, section 3).
 
+    Parameters
+    ----------
+    target : ~generativeaikit.decoding.systems.models.LanguageModel
+        The model to sample from, with next-token distribution :math:`p`.
+    draft : ~generativeaikit.decoding.systems.models.LanguageModel
+        The cheap proposal model, with next-token distribution :math:`q` over the same vocabulary.
+    prefix : numpy.ndarray
+        1-D array of the token ids so far.
+
+    Returns
+    -------
+    float
+        The probability, in ``[0, 1]``; 1 when the two models agree.
+
+    Examples
+    --------
     >>> from generativeaikit.decoding import random_markov_lm
     >>> lm = random_markov_lm(4, seed=0)
     >>> acceptance_probability(lm, lm, np.array([1]))
@@ -59,6 +75,20 @@ def expected_tokens_per_round(alpha: float, gamma: int) -> float:
     Leviathan et al. (2023, equation 1), for a constant acceptance probability
     ``alpha``; ``alpha=1`` gives ``gamma + 1``.
 
+    Parameters
+    ----------
+    alpha : float
+        Probability that a draft token is accepted, in ``[0, 1]``.
+    gamma : int
+        Draft tokens per round, at least 1.
+
+    Returns
+    -------
+    float
+        Expected tokens per round, from ``1`` to ``gamma + 1``.
+
+    Examples
+    --------
     >>> expected_tokens_per_round(0.0, 4)
     1.0
     """
@@ -84,6 +114,26 @@ def speculative_decode(
     a replacement is drawn from :math:`\\operatorname{norm}(\\max(0, p - q))` and the
     round ends. If all are accepted, a bonus token is drawn from :math:`p`. The
     output is then distributed exactly as sampling from the target alone.
+
+    Parameters
+    ----------
+    target : ~generativeaikit.decoding.systems.models.LanguageModel
+        The model to sample from.
+    draft : ~generativeaikit.decoding.systems.models.LanguageModel
+        The cheap proposal model, over the same vocabulary.
+    prompt : numpy.ndarray
+        1-D array of token ids to continue.
+    steps : int
+        Number of tokens to generate, at least 1.
+    gamma : int
+        Draft tokens per round, at least 1.
+    rng : int or numpy.random.Generator
+        A seed, or a generator to draw from and advance.
+
+    Returns
+    -------
+    SpeculativeResult
+        The ``steps`` new tokens and the number of draft tokens accepted in each round.
 
     Examples
     --------
@@ -136,6 +186,24 @@ def speculative_distribution(
     Every draft, every accept or reject and every replacement is enumerated with its
     probability, and outputs are truncated to ``length`` as in the sampler. Sequences
     are in the lexicographic order of :func:`~generativeaikit.decoding.enumerate_sequences`.
+
+    Parameters
+    ----------
+    target : ~generativeaikit.decoding.systems.models.LanguageModel
+        The model to sample from, with ``V`` tokens.
+    draft : ~generativeaikit.decoding.systems.models.LanguageModel
+        The proposal model, over the same vocabulary.
+    prompt : numpy.ndarray
+        1-D array of token ids to condition on.
+    length : int
+        Tokens per output sequence, at least 1. Keep it small: the work is exponential.
+    gamma : int
+        Draft tokens per round, at least 1.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(V**length,)`` probabilities that sum to one.
 
     Examples
     --------

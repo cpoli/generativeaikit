@@ -14,12 +14,15 @@ __all__ = [
     "FSM",
     "Generation",
     "HMM",
+    "HMMPosterior",
     "HMMSample",
+    "MBRResult",
     "ParallelDecodeResult",
     "SpeculativeResult",
     "TokenIndex",
     "ViterbiPath",
     "WatermarkDetection",
+    "WatermarkPValue",
 ]
 
 if TYPE_CHECKING:
@@ -37,9 +40,10 @@ class Generation:
     Attributes
     ----------
     tokens
-        The generated ids, without the prompt.
+        The generated ids ``(n,)``, without the prompt.
     log_probs
-        The model's (unprocessed) log probability of each generated token.
+        The model's (unprocessed) log probability of each generated token,
+        shape ``(n,)``.
     """
 
     tokens: IntArray
@@ -47,7 +51,10 @@ class Generation:
 
     @property
     def log_prob(self) -> float:
-        """Total log probability of the continuation under the model."""
+        """Total log probability of the continuation under the model, in nats.
+
+        The sum of ``log_probs``, so it is measured before any temperature, truncation or penalty.
+        """
         return float(self.log_probs.sum())
 
 
@@ -63,8 +70,10 @@ class ChiSquareTest:
         Degrees of freedom: the number of such categories minus one.
     p_value
         Upper tail of the chi-square distribution at ``statistic``.
-    observed, expected
-        The counts and their expectations.
+    observed
+        Count of each category, shape ``(K,)``.
+    expected
+        Expected count :math:`E_i` of each category, shape ``(K,)``.
     """
 
     statistic: float
@@ -94,13 +103,24 @@ class HMM:
 
     @property
     def n_states(self) -> int:
-        """Number of hidden states."""
+        """Number of hidden states ``S``.
+
+        It is the length of ``start`` and of each side of ``transition``.
+        """
         return int(self.start.shape[0])
 
 
 @dataclass(frozen=True)
 class HMMSample:
-    """Hidden states and observations drawn from an :class:`HMM`."""
+    """Hidden states and observations drawn from an :class:`HMM`.
+
+    Attributes
+    ----------
+    states
+        The hidden state at each step ``(T,)``.
+    observations
+        The symbol emitted at each step ``(T,)``.
+    """
 
     states: IntArray
     observations: IntArray
@@ -108,10 +128,63 @@ class HMMSample:
 
 @dataclass(frozen=True)
 class ViterbiPath:
-    """The most probable state sequence and its joint log probability with the data."""
+    """The most probable state sequence given the observations.
+
+    Attributes
+    ----------
+    states
+        One state per observation ``(T,)``.
+    log_prob
+        Joint log probability of these states and the observations, in nats.
+    """
 
     states: IntArray
     log_prob: float
+
+
+@dataclass(frozen=True)
+class HMMPosterior:
+    """State probabilities of an :class:`HMM` given the whole observation sequence.
+
+    Attributes
+    ----------
+    probs
+        ``probs[t, i]`` is :math:`P(s_t = i \\mid o_{1:T})`, shape ``(T, S)``.
+    log_likelihood
+        :math:`\\log P(o_{1:T})`, summed over all state paths, in nats.
+    """
+
+    probs: FloatArray
+    log_likelihood: float
+
+    @property
+    def states(self) -> IntArray:
+        """The most probable state at each step ``(T,)``, known as posterior decoding.
+
+        Ties go to the lower state. The sequence maximises the expected number of correct states,
+        and may use a transition of probability zero.
+        """
+        out: IntArray = np.argmax(self.probs, axis=1)
+        return out
+
+
+@dataclass(frozen=True)
+class MBRResult:
+    """The choice of a minimum Bayes risk decoder.
+
+    Attributes
+    ----------
+    best
+        The candidate with the highest expected utility, a 1-D id array.
+    index
+        Its position among the candidates.
+    expected_utility
+        Expected utility of every candidate ``(N,)``, in the units of the utility.
+    """
+
+    best: IntArray
+    index: int
+    expected_utility: FloatArray
 
 
 @dataclass(frozen=True)
@@ -123,7 +196,7 @@ class BeamSearchResult:
     sequences : tuple of ndarray
         One id array per hypothesis (without the prompt, with the end token if reached).
     log_probs
-        Total log probability of each hypothesis.
+        Total log probability of each hypothesis, in nats.
     scores
         The ranking score: ``log_probs`` divided by the length penalty.
     groups
@@ -137,12 +210,18 @@ class BeamSearchResult:
 
     @property
     def best(self) -> IntArray:
-        """The highest-scoring sequence."""
+        """The highest-scoring sequence.
+
+        This is the first entry of ``sequences``, a 1-D id array without the prompt.
+        """
         return self.sequences[0]
 
     @property
     def lengths(self) -> IntArray:
-        """Length of each hypothesis."""
+        """Number of tokens in each hypothesis.
+
+        The order is that of ``sequences``, and the end token counts if it was reached.
+        """
         return np.array([len(s) for s in self.sequences], dtype=np.int64)
 
 
@@ -166,18 +245,25 @@ class SpeculativeResult:
 
     @property
     def acceptance_rate(self) -> float:
-        """Fraction of draft tokens the target accepted."""
+        """Fraction of the proposed draft tokens that the target accepted, from ``0`` to ``1``.
+
+        The denominator is ``gamma`` times the number of rounds.
+        """
         return float(self.accepted.sum() / (self.gamma * len(self.accepted)))
 
     @property
     def tokens_per_round(self) -> float:
-        """Mean tokens emitted per target-model call (accepted drafts plus one)."""
+        """Mean number of tokens emitted per target-model call.
+
+        Each round emits its accepted draft tokens plus one drawn from the target, so this lies
+        between ``1`` and ``gamma + 1``, apart from a last round cut short by the requested length.
+        """
         return float(len(self.tokens) / len(self.accepted))
 
 
 @dataclass(frozen=True)
 class ParallelDecodeResult:
-    """Output of a draft-and-verify greedy decoder (blockwise parallel or Medusa).
+    """Output of a draft-and-verify greedy decoder (blockwise, Medusa, lookahead or EAGLE).
 
     Attributes
     ----------
@@ -192,12 +278,18 @@ class ParallelDecodeResult:
 
     @property
     def n_calls(self) -> int:
-        """Number of verification calls to the base model."""
+        """Number of verification calls to the base model.
+
+        Plain greedy decoding would need one per token.
+        """
         return len(self.accepted)
 
     @property
     def mean_accepted(self) -> float:
-        """Mean tokens per call; greedy decoding has 1."""
+        """Mean number of tokens emitted per verification call.
+
+        This is the speed-up in model calls over plain greedy decoding, which emits exactly one.
+        """
         return float(self.accepted.mean())
 
 
@@ -224,8 +316,30 @@ class WatermarkDetection:
 
     @property
     def detected(self) -> bool:
-        """Whether ``z_score`` exceeds ``threshold``."""
+        """Whether the text is called watermarked.
+
+        True when ``z_score`` is strictly above ``threshold``; a score equal to it does not count.
+        """
         return self.z_score > self.threshold
+
+
+@dataclass(frozen=True)
+class WatermarkPValue:
+    """The test of a distortion-free watermark.
+
+    Attributes
+    ----------
+    score
+        The test statistic; larger means stronger evidence of the watermark.
+    p_value
+        Probability that text written without the key scores at least as high.
+    scored
+        Number of scored tokens :math:`T`.
+    """
+
+    score: float
+    p_value: float
+    scored: int
 
 
 @dataclass(frozen=True)
@@ -238,7 +352,7 @@ class FSM:
         ``transitions[state, i]`` is the next state on ``alphabet[i]``, or ``-1``.
         State ``0`` is the start; every live state can reach an accepting one.
     accepting
-        Which states accept.
+        Booleans ``(S,)``, true for the states that accept.
     alphabet
         The characters, one per column.
     """
@@ -249,11 +363,27 @@ class FSM:
 
     @property
     def n_states(self) -> int:
-        """Number of states."""
+        """Number of states.
+
+        The start state ``0`` is included; the rejecting ``-1`` in ``transitions`` is not a state.
+        """
         return int(self.transitions.shape[0])
 
     def walk(self, text: str, state: int = 0) -> int:
-        """The state after reading ``text`` from ``state``, or ``-1`` if it is rejected."""
+        """Read ``text`` one character at a time and return the state it ends in.
+
+        Parameters
+        ----------
+        text : str
+            Characters to read. One outside ``alphabet`` is rejected.
+        state : int
+            State to start from; the default ``0`` is the start state.
+
+        Returns
+        -------
+        int
+            The state reached, or ``-1`` if the text is rejected on the way.
+        """
         for ch in text:
             i = self.alphabet.find(ch)
             if state < 0 or i < 0:
@@ -262,7 +392,20 @@ class FSM:
         return state
 
     def accepts(self, text: str) -> bool:
-        """Whether ``text`` is in the language."""
+        """Whether ``text`` is in the language.
+
+        It is if reading it from the start state ends in an accepting state.
+
+        Parameters
+        ----------
+        text : str
+            The complete string to test.
+
+        Returns
+        -------
+        bool
+            ``True`` if the machine accepts the whole string, not only a prefix of it.
+        """
         state = self.walk(text)
         return state >= 0 and bool(self.accepting[state])
 
@@ -274,21 +417,46 @@ class TokenIndex:
     Attributes
     ----------
     next_state
-        ``next_state[state, token]`` or ``-1`` where the token is not allowed; tokens that
-        would strand the decoder in a state with no way to finish are removed.
+        Shape ``(S, V)``: ``next_state[state, token]``, or ``-1`` where the token is not
+        allowed; tokens that would strand the decoder in a state with no way to finish are
+        removed.
     accepting
-        Which FSM states accept.
+        Booleans ``(S,)``, true for the FSM states that accept.
     """
 
     next_state: IntArray
     accepting: BoolArray
 
     def allowed(self, state: int) -> BoolArray:
-        """Mask of the tokens allowed in ``state``."""
+        """Mask of the tokens that may be emitted in ``state``.
+
+        Parameters
+        ----------
+        state : int
+            An FSM state, ``0`` to ``S - 1``.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(V,)`` booleans, true for each token with a next state.
+        """
         return np.asarray(self.next_state[state] >= 0)
 
     def walk(self, tokens: IntArray, state: int = 0) -> int:
-        """The state after ``tokens``, or ``-1`` if one is not allowed."""
+        """Follow a token sequence through the index and return the state it ends in.
+
+        Parameters
+        ----------
+        tokens : numpy.ndarray
+            1-D array of token ids.
+        state : int
+            State to start from; the default ``0`` is the start state.
+
+        Returns
+        -------
+        int
+            The state reached, or ``-1`` if one of the tokens is not allowed.
+        """
         for t in tokens:
             if state < 0:
                 return -1

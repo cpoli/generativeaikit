@@ -6,7 +6,8 @@ Exercises: generativeaikit.decoding
 Each problem comes from the exercise at the end of a gallery example. Try it
 in the example's notebook first, then open the solution. Every solution is
 run by the documentation build, so its code is known to work. The problems
-follow the order of :doc:`the history page </history/decoding_breakthroughs>`.
+follow the numbers of the examples; the breakthroughs behind them are on
+:doc:`the history page </history/decoding_breakthroughs>`.
 
 .. testsetup:: *
 
@@ -287,3 +288,221 @@ list the tokens allowed in its start state.
 
    Every token is allowed at the start, nothing may follow a lone ``0``, and a
    minus sign must be followed by a nonzero digit.
+
+12. Temperature: the best trade of score for entropy
+----------------------------------------------------
+
+From :doc:`/api/gallery/decoding/sampling/plot_17_temperature`.
+Show that among all distributions :math:`q`, :math:`p_T` is the one that
+maximises :math:`\mathbb{E}_q[\ell] + T\, H(q)`, and that the maximum is
+:math:`T \log \sum_x e^{\ell_x / T}`.
+
+.. dropdown:: Solution
+
+   Write :math:`\ell_x = T \log p_T(x) + T \log Z` with
+   :math:`Z = \sum_x e^{\ell_x / T}`. Then
+
+   .. math::
+
+      \mathbb{E}_q[\ell] + T H(q) = T \log Z - T \sum_x q(x) \log \frac{q(x)}{p_T(x)}
+      = T \log Z - T\, \mathrm{KL}(q \,\|\, p_T),
+
+   and the divergence is zero only at :math:`q = p_T`.
+
+   .. doctest::
+
+      >>> logits, T = np.array([2.0, 1.0, -0.5]), 0.7
+      >>> value = lambda q: float(q @ logits - T * q @ np.log(q))
+      >>> top = T * np.logaddexp.reduce(logits / T)
+      >>> bool(np.isclose(value(softmax(logits / T)), top, rtol=1e-6))
+      True
+      >>> rng = np.random.default_rng(0)
+      >>> bool(max(value(rng.dirichlet(np.ones(3))) for _ in range(1000)) < top)
+      True
+
+13. Minimum Bayes risk: a split vote
+------------------------------------
+
+From :doc:`/api/gallery/decoding/search/plot_18_minimum_bayes_risk`.
+A model says "a b" with probability 0.4, "c d" with 0.3 and "c e" with 0.3.
+Which sequence is the mode, and which has the least Bayes risk under word F1?
+
+.. dropdown:: Solution
+
+   The mode is "a b", which shares no word with the others, so its expected F1
+   is 0.4. "c d" scores 1 against itself and 0.5 against "c e", hence
+   :math:`0.3 + 0.5 \cdot 0.3 = 0.45`, and "c e" scores the same. The two
+   sequences that agree on "c" beat the mode.
+
+   .. doctest::
+
+      >>> texts = [np.array([0, 1]), np.array([2, 3]), np.array([2, 4])]
+      >>> res = dec.mbr_decode(texts, weights=np.array([0.4, 0.3, 0.3]))
+      >>> res.expected_utility.round(2).tolist()
+      [0.4, 0.45, 0.45]
+
+14. Posterior decoding: an impossible path
+------------------------------------------
+
+From :doc:`/api/gallery/decoding/search/plot_19_forward_backward`.
+Posterior decoding may return a path that the model forbids. Build a
+three-state example in which it uses a transition of probability zero.
+
+.. dropdown:: Solution
+
+   Let the emissions say nothing and take two steps. State 0 is the likeliest
+   start, but never leads to state 2, where both other states go. The posterior
+   picks 0 and then 2; Viterbi cannot.
+
+   .. doctest::
+
+      >>> hmm = dec.HMM(
+      ...     np.array([0.4, 0.3, 0.3]),
+      ...     np.array([[0.5, 0.5, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, 1.0]]),
+      ...     np.ones((3, 1)),
+      ... )
+      >>> obs = np.array([0, 0])
+      >>> dec.forward_backward(hmm, obs).probs.round(2).tolist()
+      [[0.4, 0.3, 0.3], [0.2, 0.2, 0.6]]
+      >>> states = dec.forward_backward(hmm, obs).states
+      >>> states.tolist(), float(dec.path_log_prob(hmm, states, obs))
+      ([0, 2], -inf)
+      >>> bool(dec.path_log_prob(hmm, dec.viterbi(hmm, obs).states, obs) > -np.inf)
+      True
+
+15. Repetition penalty: when the leader loses
+---------------------------------------------
+
+From :doc:`/api/gallery/decoding/sampling/plot_20_repetition_penalty`.
+Token 0 leads token 1 by a gap :math:`g` and both logits are positive. For
+which penalties does a used token 0 lose to an unused token 1?
+
+.. dropdown:: Solution
+
+   It loses when :math:`\ell_0 / \theta < \ell_1 = \ell_0 - g`, that is for
+   :math:`\theta > \ell_0 / (\ell_0 - g)`. The threshold depends on
+   :math:`\ell_0` as well as on the gap: for :math:`g = 1` it is 2 at
+   :math:`\ell_0 = 2` but only 1.11 at :math:`\ell_0 = 10`.
+
+   .. doctest::
+
+      >>> used = np.array([0])
+      >>> for top in (2.0, 10.0):
+      ...     edge, logits = top / (top - 1), np.array([top, top - 1])
+      ...     below, above = (dec.repetition_penalty(logits, used, edge + e) for e in (-0.01, 0.01))
+      ...     print(round(edge, 2), int(np.argmax(below)), int(np.argmax(above)))
+      2.0 0 1
+      1.11 0 1
+
+16. Classifier control: counting evaluations
+--------------------------------------------
+
+From :doc:`/api/gallery/decoding/control/plot_21_classifier_control`.
+With a vocabulary of 50,000 tokens and two classes, how many classifier or
+model evaluations does one token cost with FUDGE on all tokens, FUDGE on the
+top 200, and GeDi? Check GeDi's count by wrapping the model.
+
+.. dropdown:: Solution
+
+   FUDGE classifies the text once per candidate next token: 50,000, or 200 when
+   only the top 200 are kept. A language model scores all next tokens in one
+   pass, so GeDi needs one pass per class, 2, whatever the vocabulary. It also
+   scores the text so far, which a cache makes free; the code below counts the
+   distinct prefixes for the first token.
+
+   .. doctest::
+
+      >>> lm = dec.random_topic_lm(2, 6, seed=0)
+      >>> class Counting:
+      ...     vocab_size, calls = lm.vocab_size, 0
+      ...     def logits(self, prefix):
+      ...         self.calls += 1
+      ...         return lm.logits(prefix)
+      >>> model = Counting()
+      >>> gedi = dec.gedi_discriminator(model, [np.array([6]), np.array([7])], 0)
+      >>> _ = gedi(np.array([], dtype=int))
+      >>> model.calls
+      2
+
+17. Distortion-free watermark: certainty hides the mark
+-------------------------------------------------------
+
+From :doc:`/api/gallery/decoding/control/plot_22_distortion_free_watermarks`.
+Show that the expected Gumbel score per token is
+:math:`\psi(1 + 1/p) + 0.5772` for a token chosen with probability :math:`p`,
+which is 1 at :math:`p = 1`, its value without a watermark.
+
+.. dropdown:: Solution
+
+   Token :math:`x` wins with :math:`r_x \le r` when :math:`r_x^{1/p}` is the
+   largest. Given that it wins, :math:`r_x^{1/p}` is distributed as the maximum
+   :math:`U` over all tokens, which is uniform, because
+   :math:`\prod_y P(r_y^{1/p_y} \le u) = \prod_y u^{p_y} = u`, and the winner
+   is independent of it. So :math:`r_x = U^p`, a Beta(:math:`1/p`, 1) variable, and
+
+   .. math::
+
+      \mathbb{E}[-\log(1 - U^p)] = \psi(1 + 1/p) - \psi(1) .
+
+   For :math:`1/p = n` this is the harmonic number
+   :math:`1 + \tfrac12 + \dots + \tfrac1n`.
+
+   .. doctest::
+
+      >>> u = (np.arange(1_000_000) + 0.5) / 1_000_000
+      >>> for n in (1, 2, 4):
+      ...     score = -np.log1p(-(u ** (1 / n))).mean()
+      ...     print(n, round(float(score), 3), round(sum(1 / k for k in range(1, n + 1)), 3))
+      1 1.0 1.0
+      2 1.5 1.5
+      4 2.083 2.083
+
+18. Lookahead: the size of one call
+-----------------------------------
+
+From :doc:`/api/gallery/decoding/fast/plot_23_lookahead`.
+How many positions does one call evaluate for a window of 8, runs of 4 and 8
+candidates? Show that plain Jacobi iteration never needs more calls than
+there are tokens.
+
+.. dropdown:: Solution
+
+   The lookahead branch has the next token and 8 guesses, and each candidate run
+   has 3 tokens after its first, so at most :math:`1 + 8 + 8 \cdot 3 = 33`
+   positions. The next token is computed from accepted text only, so it is always
+   right, and every call emits at least one token.
+
+   .. doctest::
+
+      >>> lm = dec.random_markov_lm(8, seed=3, concentration=0.3)
+      >>> res = dec.lookahead_decode(lm, np.array([0]), 30, candidates=0)
+      >>> bool(res.accepted.min() >= 1), res.n_calls <= 30
+      (True, True)
+
+19. EAGLE: tokens per call
+--------------------------
+
+From :doc:`/api/gallery/decoding/fast/plot_24_eagle`.
+If each drafted token is right with probability :math:`a`, independently, how
+many tokens does a call yield on average with :math:`\gamma` drafts? Evaluate
+it for :math:`a = 0.7`, :math:`\gamma = 3`.
+
+.. dropdown:: Solution
+
+   The call yields one token of its own plus the drafts before the first error.
+   At least :math:`i` drafts survive with probability :math:`a^i`, so
+
+   .. math::
+
+      \mathbb{E}[N] = 1 + \sum_{i=1}^{\gamma} a^i = \frac{1 - a^{\gamma + 1}}{1 - a} .
+
+   .. doctest::
+
+      >>> a, gamma = 0.7, 3
+      >>> round((1 - a ** (gamma + 1)) / (1 - a), 3)
+      2.533
+      >>> rng = np.random.default_rng(0)
+      >>> right = rng.random((100_000, gamma)) < a
+      >>> n = 1 + np.cumprod(right, axis=1).sum(axis=1)
+      >>> bool(abs(n.mean() - 2.533) < 0.02)
+      True

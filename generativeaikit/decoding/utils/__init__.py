@@ -25,6 +25,18 @@ __all__ = [
 def log_softmax(logits: FloatArray) -> FloatArray:
     """Normalised log probabilities along the last axis; ``-inf`` logits stay ``-inf``.
 
+    Parameters
+    ----------
+    logits : numpy.ndarray
+        ``(..., V)`` logits, with at least one finite entry in each row.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(..., V)`` log probabilities, in nats.
+
+    Examples
+    --------
     >>> np.exp(log_softmax(np.array([0.0, np.log(3.0)]))).round(2)
     array([0.25, 0.75])
     """
@@ -39,6 +51,20 @@ def log_softmax(logits: FloatArray) -> FloatArray:
 def softmax(logits: FloatArray) -> FloatArray:
     """Probabilities along the last axis.
 
+    Computed from :func:`log_softmax`, so large logits do not overflow.
+
+    Parameters
+    ----------
+    logits : numpy.ndarray
+        ``(..., V)`` logits, with at least one finite entry in each row.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(..., V)`` probabilities that sum to one in each row.
+
+    Examples
+    --------
     >>> softmax(np.array([0.0, -np.inf])).tolist()
     [1.0, 0.0]
     """
@@ -53,6 +79,20 @@ def chi2_sf(x: float, dof: int) -> float:
     for small arguments and its continued fraction otherwise (Press et al., *Numerical
     Recipes*, 3rd ed., 2007, section 6.2).
 
+    Parameters
+    ----------
+    x : float
+        The statistic; the tail is 1 for ``x <= 0``.
+    dof : int
+        Degrees of freedom :math:`k`, at least 1.
+
+    Returns
+    -------
+    float
+        The probability, in ``[0, 1]``.
+
+    Examples
+    --------
     >>> bool(abs(chi2_sf(3.0, 2) - np.exp(-1.5)) < 1e-12)
     True
     """
@@ -94,6 +134,18 @@ def hidden_states(model: neural.TinyGPT, ids: IntArray) -> FloatArray:
 
     The same computation as :meth:`generativeaikit.neural.TinyGPT.forward` without the output
     projection, under :class:`~generativeaikit.neural.no_grad`; :func:`unembed` finishes it.
+
+    Parameters
+    ----------
+    model : TinyGPT
+        The network to run.
+    ids : numpy.ndarray
+        ``(B, T)`` token ids, with ``T`` at most the model's context.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(B, T, d_model)`` hidden states.
     """
     _validation.array(ids, "ids", ndim=2, kind="iu")
     with neural.no_grad():
@@ -107,7 +159,19 @@ def hidden_states(model: neural.TinyGPT, ids: IntArray) -> FloatArray:
 
 
 def unembed(model: neural.TinyGPT) -> FloatArray:
-    """The output projection ``(d_model, vocab)`` of ``model`` (tied or separate)."""
+    """The output projection of ``model``, whether it is tied to the token embedding or separate.
+
+    Parameters
+    ----------
+    model : TinyGPT
+        The network to read.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(d_model, V)`` weights, so that ``hidden_states(model, ids) @ unembed(model)`` are the
+        logits. This is the live array, not a copy.
+    """
     if model.head is None:
         w: FloatArray = model.tok.weight.data.T
         return w
@@ -116,7 +180,14 @@ def unembed(model: neural.TinyGPT) -> FloatArray:
 
 
 def shakespeare_ids() -> tuple[datasets.CharTokenizer, IntArray, IntArray]:
-    """The Shakespeare character tokenizer and the encoded train and validation splits."""
+    """The Shakespeare character tokenizer and the encoded train and validation splits.
+
+    Returns
+    -------
+    tuple
+        ``(tokenizer, train, val)``: the :class:`~generativeaikit.datasets.CharTokenizer` built from
+        both splits, and the two 1-D arrays of token ids.
+    """
     train, val = datasets.shakespeare("train"), datasets.shakespeare("val")
     tok = datasets.CharTokenizer.from_text(train + val)
     return tok, np.asarray(tok.encode(train)), np.asarray(tok.encode(val))
@@ -138,6 +209,34 @@ def train_char_gpt(
     """Train a :class:`~generativeaikit.neural.TinyGPT` on ``ids`` with AdamW and a cosine schedule.
 
     The defaults give about 30k parameters and 5 ms per step on an M4.
+
+    Parameters
+    ----------
+    ids : numpy.ndarray
+        1-D array of training token ids, each below ``vocab``.
+    vocab : int
+        Number of token ids ``V``.
+    steps : int
+        Number of AdamW steps.
+    d_model : int
+        Width of the hidden states.
+    n_layers : int
+        Number of transformer blocks.
+    n_heads : int
+        Attention heads per block.
+    context : int
+        Window length, in tokens.
+    batch : int
+        Windows per step.
+    lr : float
+        Peak learning rate of the cosine schedule.
+    seed : int
+        Seed for both the initial weights and the batches.
+
+    Returns
+    -------
+    TinyGPT
+        The trained network, in evaluation mode.
     """
     model = neural.TinyGPT(vocab, d_model, n_layers, n_heads, context, seed=seed)
     opt = neural.AdamW(model.parameters(), lr=lr)

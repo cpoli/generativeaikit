@@ -40,6 +40,15 @@ class LookaheadTable:
     ``table[j - 1, c]`` is the most common token ``j`` positions after the ``order``
     tokens with base-``V`` code ``c`` in the training ids, the count-based analogue of
     Stern et al.'s independent proposal heads.
+
+    Attributes
+    ----------
+    vocab
+        Number of token ids ``V``.
+    order
+        Context length, in tokens.
+    table
+        Proposed ids ``(k, V**order)``, one row per offset.
     """
 
     vocab: int
@@ -48,11 +57,25 @@ class LookaheadTable:
 
     @property
     def n_heads(self) -> int:
-        """Number of proposed tokens."""
+        """Number of tokens ``k`` proposed per call.
+
+        There is one head, and one row of ``table``, for each offset.
+        """
         return int(self.table.shape[0])
 
     def __call__(self, prefix: IntArray) -> IntArray:
-        """Guesses for the next ``k`` tokens (zeros if the prefix is shorter than ``order``)."""
+        """Guesses for the next ``k`` tokens.
+
+        Parameters
+        ----------
+        prefix : numpy.ndarray
+            1-D array of the token ids so far; only the last ``order`` are used.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(k,)`` token ids, all zero if the prefix is shorter than ``order``.
+        """
         if len(prefix) < self.order:
             return np.zeros(self.n_heads, dtype=np.int64)
         code = 0
@@ -65,6 +88,25 @@ class LookaheadTable:
 def fit_lookahead(ids: IntArray, vocab: int, k: int, order: int = 2) -> LookaheadTable:
     """Fit :class:`LookaheadTable` heads for offsets ``1..k`` after ``order``-token contexts.
 
+    Parameters
+    ----------
+    ids : numpy.ndarray
+        1-D array of training token ids, each below ``vocab``.
+    vocab : int
+        Number of token ids ``V``.
+    k : int
+        Number of future tokens to propose, at least 1.
+    order : int
+        Context length in tokens, at least 1. The table has ``V**order`` columns.
+
+    Returns
+    -------
+    LookaheadTable
+        The fitted table, to pass to :func:`blockwise_parallel_decode`. A context never seen in
+        training proposes token ``0``.
+
+    Examples
+    --------
     >>> heads = fit_lookahead(np.array([0, 1, 2, 0, 1, 2, 0, 1]), 3, k=2, order=1)
     >>> heads(np.array([0])).tolist()
     [1, 2]
@@ -100,6 +142,22 @@ def blockwise_parallel_decode(
     choices, plus the base model's token at the first disagreement (or after all
     ``k``). Each call therefore emits between 1 and ``k + 1`` tokens.
 
+    Parameters
+    ----------
+    lm : ~generativeaikit.decoding.systems.models.LanguageModel
+        The base model, whose greedy output is reproduced.
+    propose : callable
+        ``prefix -> (k,)`` guesses for the next ``k`` tokens, such as a :class:`LookaheadTable`.
+    prompt : numpy.ndarray
+        1-D array of token ids to continue.
+    steps : int
+        Number of tokens to generate, at least 1.
+
+    Returns
+    -------
+    ParallelDecodeResult
+        The ``steps`` greedy tokens and the number emitted by each verification call.
+
     Examples
     --------
     >>> from generativeaikit.decoding import generate, random_markov_lm
@@ -129,18 +187,26 @@ def blockwise_parallel_decode(
 
 
 class MedusaHeads(neural.Module):
-    """``k`` extra decoding heads on a frozen :class:`~generativeaikit.neural.TinyGPT` (Cai et al.,
-    2024).
+    """``k`` extra decoding heads on a frozen :class:`~generativeaikit.neural.TinyGPT`.
 
-    Head ``j`` predicts the token ``j + 1`` positions ahead from the last hidden state
-    :math:`h`,
+    Medusa (Cai et al., 2024). The base head predicts the next token; head :math:`j = 1, \\ldots, k`
+    predicts the token :math:`j + 1` positions ahead from the same last hidden state :math:`h`,
 
     .. math::
 
        p_j = \\operatorname{softmax}\\big((h + \\operatorname{SiLU}(W_j h + b_j))\\, U\\big),
 
-    where :math:`U` is the base model's unembedding. :math:`W_j` starts at zero, so
-    every head starts as a copy of the base head, as in Medusa-1.
+    where :math:`U` is the base model's unembedding. :math:`W_j` starts at zero, so every head
+    starts as a copy of the base head, as in Medusa-1.
+
+    Parameters
+    ----------
+    model : TinyGPT
+        The base network. Its unembedding is copied, so the heads never change it.
+    k : int
+        Number of heads, at least 1.
+    seed : int
+        Seed for the layers; the zero initialisation makes every seed start alike.
     """
 
     def __init__(self, model: neural.TinyGPT, k: int, seed: int = 0) -> None:
@@ -154,11 +220,27 @@ class MedusaHeads(neural.Module):
 
     @property
     def n_heads(self) -> int:
-        """Number of heads."""
+        """Number of extra heads ``k``.
+
+        The base model's own next-token head is not counted, so a step proposes up to ``k + 1``
+        tokens.
+        """
         return len(self.layers)
 
     def forward(self, h: neural.Tensor) -> list[neural.Tensor]:
-        """Logits of every head, each shaped like ``h @ unembedding``."""
+        """Logits of every head.
+
+        Parameters
+        ----------
+        h : Tensor
+            ``(..., d_model)`` hidden states from
+            :func:`~generativeaikit.decoding.utils.hidden_states`.
+
+        Returns
+        -------
+        list of Tensor
+            One ``(..., V)`` tensor per head, nearest token first.
+        """
         U = neural.Tensor(self.unembedding)
         return [(h + neural.silu(layer(h))) @ U for layer in self.layers]
 
@@ -175,8 +257,30 @@ def train_medusa(
 ) -> neural.TrainResult:
     """Train ``heads`` on hidden states of the frozen ``model`` (Medusa-1).
 
-    Head ``j`` is trained by cross-entropy on the token ``j + 2`` positions after each
-    input position; the loss is the mean over heads.
+    Head :math:`j = 1, \\ldots, k` is trained by cross-entropy on the token :math:`j + 1` positions
+    after each input position; the loss is the mean over heads.
+
+    Parameters
+    ----------
+    model : TinyGPT
+        The base network, which is not updated.
+    heads : MedusaHeads
+        The heads to train, in place.
+    ids : numpy.ndarray
+        1-D array of training token ids, at least ``context + k + 2`` long.
+    steps : int
+        Number of AdamW steps, at least 1.
+    batch : int
+        Windows per step.
+    lr : float
+        Peak learning rate of the cosine schedule.
+    seed : int
+        Seed of the batch sampling.
+
+    Returns
+    -------
+    TrainResult
+        The training record.
     """
     _validation.array(ids, "ids", ndim=1, kind="iu")
     _validation.integer(steps, "steps", minimum=1)
@@ -229,6 +333,24 @@ def medusa_decode(
     output equals greedy decoding; ``accepted`` counts tokens per forward pass.
 
     ``len(prompt) + steps + k`` must fit in the model's context.
+
+    Parameters
+    ----------
+    model : TinyGPT
+        The base network, whose greedy output is reproduced.
+    heads : MedusaHeads
+        The ``k`` heads trained on ``model``.
+    prompt : numpy.ndarray
+        1-D array of token ids to continue, at least one.
+    steps : int
+        Number of tokens to generate, at least 1.
+    top : int
+        Candidates per head, at least 1. Each forward pass checks ``top ** k`` sequences.
+
+    Returns
+    -------
+    ParallelDecodeResult
+        The ``steps`` greedy tokens and the number emitted by each verification pass.
     """
     _validation.array(prompt, "prompt", ndim=1, kind="iu")
     _validation.integer(steps, "steps", minimum=1)

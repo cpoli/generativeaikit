@@ -19,21 +19,42 @@ generativeaikit.decoding
    * - Sample with a cut-off
      - :func:`~generativeaikit.decoding.sample_top_p`, :func:`~generativeaikit.decoding.top_k_filter`, :func:`~generativeaikit.decoding.min_p_filter`, :func:`~generativeaikit.decoding.typical_filter`
      - :doc:`/api/gallery/decoding/sampling/plot_03_nucleus`
+   * - Set the temperature, or the entropy
+     - :func:`~generativeaikit.decoding.temperature_for_entropy`, :func:`~generativeaikit.decoding.entropy`
+     - :doc:`/api/gallery/decoding/sampling/plot_17_temperature`
    * - Search for the most likely sequence
      - :func:`~generativeaikit.decoding.beam_search`, :func:`~generativeaikit.decoding.diverse_beam_search`
      - :doc:`/api/gallery/decoding/search/plot_07_beam_search`
    * - Find the best hidden path
      - :func:`~generativeaikit.decoding.viterbi`
      - :doc:`/api/gallery/decoding/search/plot_06_viterbi`
+   * - Get the probability of each hidden state
+     - :func:`~generativeaikit.decoding.forward_backward`
+     - :doc:`/api/gallery/decoding/search/plot_19_forward_backward`
+   * - Pick the consensus of several samples
+     - :func:`~generativeaikit.decoding.mbr_decode`, :func:`~generativeaikit.decoding.ngram_f1`
+     - :doc:`/api/gallery/decoding/search/plot_18_minimum_bayes_risk`
    * - Decode faster with a draft model
      - :func:`~generativeaikit.decoding.speculative_decode`, :func:`~generativeaikit.decoding.train_medusa`
      - :doc:`/api/gallery/decoding/fast/plot_10_speculative`
+   * - Decode faster without a draft model
+     - :func:`~generativeaikit.decoding.lookahead_decode`, :func:`~generativeaikit.decoding.eagle_decode`
+     - :doc:`/api/gallery/decoding/fast/plot_23_lookahead`
+   * - Steer text towards an attribute
+     - :func:`~generativeaikit.decoding.control_processor`, :func:`~generativeaikit.decoding.gedi_discriminator`, :func:`~generativeaikit.decoding.fudge_discriminator`
+     - :doc:`/api/gallery/decoding/control/plot_21_classifier_control`
    * - Force the output to follow a grammar
      - :func:`~generativeaikit.decoding.compile_regex`, :func:`~generativeaikit.decoding.grammar_processor`
      - :doc:`/api/gallery/decoding/control/plot_16_grammar`
    * - Watermark text and detect it
      - :func:`~generativeaikit.decoding.watermark_processor`, :func:`~generativeaikit.decoding.detect_watermark`
      - :doc:`/api/gallery/decoding/control/plot_15_watermark`
+   * - Watermark without changing the distribution
+     - :func:`~generativeaikit.decoding.gumbel_watermark_processor`, :func:`~generativeaikit.decoding.tournament_processor`
+     - :doc:`/api/gallery/decoding/control/plot_22_distortion_free_watermarks`
+   * - Stop text from looping
+     - :func:`~generativeaikit.decoding.repetition_penalty_processor`
+     - :doc:`/api/gallery/decoding/sampling/plot_20_repetition_penalty`
    * - Measure repetition
      - :func:`~generativeaikit.decoding.repetition_rate`
      - :doc:`/api/gallery/decoding/sampling/plot_02_top_k`

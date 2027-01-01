@@ -34,15 +34,30 @@ __all__ = [
 
 @runtime_checkable
 class LanguageModel(Protocol):
-    """Anything with a vocabulary size and next-token logits."""
+    """Anything with a vocabulary size and next-token logits.
+
+    This is a structural protocol: a class needs only ``vocab_size`` and ``logits`` to work with
+    every decoder here, without inheriting from it.
+    """
 
     @property
     def vocab_size(self) -> int:
-        """Number of token ids."""
+        """Number of token ids ``V``; the model reads and predicts the ids ``0`` to ``V - 1``."""
         ...  # pragma: no cover - protocol
 
     def logits(self, prefix: IntArray) -> FloatArray:
-        """Next-token logits ``(vocab_size,)`` after the 1-D id array ``prefix``."""
+        """Next-token logits after a prefix.
+
+        Parameters
+        ----------
+        prefix : numpy.ndarray
+            1-D array of the token ids so far.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(V,)`` unnormalised log probabilities of the next token; ``-inf`` rules a token out.
+        """
         ...  # pragma: no cover - protocol
 
 
@@ -68,11 +83,25 @@ class MarkovLM:
 
     @property
     def vocab_size(self) -> int:
-        """Number of tokens."""
+        """Number of token ids ``V``.
+
+        It is the length of ``initial`` and of each side of ``transition``.
+        """
         return int(self.initial.shape[0])
 
     def logits(self, prefix: IntArray) -> FloatArray:
-        """Log probabilities of the next token (already normalised)."""
+        """Log probabilities of the next token, which depend only on the last token of ``prefix``.
+
+        Parameters
+        ----------
+        prefix : numpy.ndarray
+            1-D array of the token ids so far; an empty one selects ``initial``.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(V,)`` normalised log probabilities, ``-inf`` where the probability is zero.
+        """
         p = self.initial if len(_prefix(prefix)) == 0 else self.transition[int(prefix[-1])]
         with np.errstate(divide="ignore"):
             out: FloatArray = np.log(p)
@@ -84,6 +113,22 @@ def random_markov_lm(vocab_size: int, seed: int = 0, concentration: float = 1.0)
 
     Small concentrations give peaked, low-entropy rows; large ones near-uniform rows.
 
+    Parameters
+    ----------
+    vocab_size : int
+        Number of tokens ``V``, at least 2.
+    seed : int
+        Seed of the random generator.
+    concentration : float
+        Dirichlet parameter shared by all tokens, positive.
+
+    Returns
+    -------
+    MarkovLM
+        The chain, with an ``(V,)`` initial distribution and a ``(V, V)`` transition matrix.
+
+    Examples
+    --------
     >>> lm = random_markov_lm(4, seed=0)
     >>> bool(np.allclose(lm.transition.sum(1), 1))
     True
@@ -98,6 +143,23 @@ def random_markov_lm(vocab_size: int, seed: int = 0, concentration: float = 1.0)
 def sequence_log_prob(lm: LanguageModel, prompt: IntArray, continuation: IntArray) -> float:
     """:math:`\\log P(\\text{continuation} \\mid \\text{prompt})` by the chain rule.
 
+    Parameters
+    ----------
+    lm : ~generativeaikit.decoding.systems.models.LanguageModel
+        The model to score with.
+    prompt : numpy.ndarray
+        1-D array of ids that are conditioned on but not scored; it may be empty if the model allows
+        an empty prefix.
+    continuation : numpy.ndarray
+        1-D array of ids to score.
+
+    Returns
+    -------
+    float
+        The log probability in nats, ``0.0`` for an empty continuation.
+
+    Examples
+    --------
     >>> lm = random_markov_lm(3, seed=1)
     >>> p = sum(np.exp(sequence_log_prob(lm, np.array([0]), np.array(s))) for s in
     ...         [(a, b) for a in range(3) for b in range(3)])
@@ -116,8 +178,23 @@ def enumerate_sequences(
 ) -> tuple[IntArray, FloatArray]:
     """Every continuation of ``length`` tokens and its exact probability.
 
-    Returns ``(sequences, probs)`` with shapes ``(V**length, length)`` and
-    ``(V**length,)``, in lexicographic order. Only for tiny vocabularies.
+    The work grows as ``V**length``, so this is only for tiny vocabularies. It is the reference that
+    the samplers and searches are checked against.
+
+    Parameters
+    ----------
+    lm : ~generativeaikit.decoding.systems.models.LanguageModel
+        The model to enumerate, with ``V`` tokens.
+    prompt : numpy.ndarray
+        1-D array of ids to condition on.
+    length : int
+        Tokens per continuation, at least 1.
+
+    Returns
+    -------
+    tuple of numpy.ndarray
+        ``(sequences, probs)`` with shapes ``(V**length, length)`` and ``(V**length,)``, in
+        lexicographic order. The probabilities sum to one.
     """
     _validation.integer(length, "length", minimum=1)
     seqs = np.array(list(itertools.product(range(lm.vocab_size), repeat=length)), np.int64)
@@ -141,13 +218,16 @@ class NGramLM:
 
     Attributes
     ----------
+    vocab
+        Number of token ids ``V``.
     order
         The longest n-gram, ``n``.
     beta
         Weight of the lower order.
-    codes, counts
-        For each order ``k = 1..n``, the sorted base-``V`` codes of the observed
-        k-grams and how often each occurs.
+    codes
+        For each order ``k = 1..n``, the sorted base-``V`` codes of the observed k-grams.
+    counts
+        For each order, how often each k-gram in ``codes`` occurs.
     """
 
     vocab: int
@@ -158,13 +238,31 @@ class NGramLM:
 
     @property
     def vocab_size(self) -> int:
-        """Number of tokens."""
+        """Number of token ids ``V``, as given to :meth:`fit`; ids that never occur still count."""
         return self.vocab
 
     @classmethod
     def fit(cls, ids: IntArray, vocab_size: int, order: int, beta: float = 1.0) -> NGramLM:
         """Count every k-gram of ``ids`` for ``k = 1..order``.
 
+        Parameters
+        ----------
+        ids : numpy.ndarray
+            1-D array of training token ids, each below ``vocab_size``.
+        vocab_size : int
+            Number of token ids ``V``.
+        order : int
+            Longest n-gram to count, at least 1. The model then looks back ``order - 1`` tokens.
+        beta : float
+            Weight of the lower order in the interpolation, positive.
+
+        Returns
+        -------
+        NGramLM
+            The fitted model.
+
+        Examples
+        --------
         >>> lm = NGramLM.fit(np.array([0, 1, 0, 1, 0]), 2, order=2)
         >>> np.exp(lm.logits(np.array([0]))).round(3).tolist()
         [0.19, 0.81]
@@ -199,7 +297,19 @@ class NGramLM:
         return out
 
     def logits(self, prefix: IntArray) -> FloatArray:
-        """Log probabilities of the next token after ``prefix`` (already normalised)."""
+        """Log probabilities of the next token after ``prefix``.
+
+        Parameters
+        ----------
+        prefix : numpy.ndarray
+            1-D array of the token ids so far. Only the last ``order - 1`` matter, and an empty one
+            gives the unigram distribution.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(V,)`` normalised log probabilities, all finite because of the smoothing.
+        """
         _prefix(prefix)
         counts = self._counts(prefix[:0])
         p = (counts + 1) / (counts.sum() + self.vocab)
@@ -215,6 +325,11 @@ class GPTLM:
 
     The model sees the last ``context`` tokens of the prefix, as in
     :meth:`~generativeaikit.neural.TinyGPT.generate`. The prefix must not be empty.
+
+    Parameters
+    ----------
+    model : TinyGPT
+        The trained network, kept by reference as the attribute ``model``.
     """
 
     def __init__(self, model: neural.TinyGPT) -> None:
@@ -222,11 +337,25 @@ class GPTLM:
 
     @property
     def vocab_size(self) -> int:
-        """Number of tokens."""
+        """Number of token ids ``V``.
+
+        It is read from the ``vocab`` field of the network's configuration.
+        """
         return self.model.config.vocab
 
     def logits(self, prefix: IntArray) -> FloatArray:
-        """Logits of the next token."""
+        """Logits of the next token, computed without recording gradients.
+
+        Parameters
+        ----------
+        prefix : numpy.ndarray
+            1-D array of the token ids so far, at least one. Only the last ``context`` are used.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(V,)`` logits, not normalised.
+        """
         if len(_prefix(prefix)) == 0:
             raise ValueError("GPTLM needs a non-empty prefix")
         window = prefix[-self.model.config.context :]
@@ -261,21 +390,35 @@ class TopicLM:
 
     @property
     def n_topics(self) -> int:
-        """Number of topics ``K``."""
+        """Number of topics ``K``, which is also the number of topic markers in the vocabulary."""
         return int(self.prior.shape[0])
 
     @property
     def n_words(self) -> int:
-        """Number of words ``W``."""
+        """Number of words ``W``.
+
+        Ids below it are words; the ids from it on are topic markers.
+        """
         return int(self.initial.shape[1])
 
     @property
     def vocab_size(self) -> int:
-        """Words plus topic markers."""
+        """Number of token ids ``V = W + K``: the words first, then one marker per topic."""
         return self.n_words + self.n_topics
 
     def posterior(self, words: IntArray) -> FloatArray:
-        """:math:`P(\\text{topic} \\mid \\text{words})` ``(K,)`` for a marker-free sequence."""
+        """Topic probabilities :math:`P(\\text{topic} \\mid \\text{words})` for marker-free words.
+
+        Parameters
+        ----------
+        words : numpy.ndarray
+            1-D array of word ids, each below ``n_words``; an empty one returns the prior.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(K,)`` probabilities that sum to one.
+        """
         _prefix(words)
         if np.any(words >= self.n_words):
             raise ValueError("posterior takes words only, without topic markers")
@@ -288,7 +431,19 @@ class TopicLM:
         return out
 
     def logits(self, prefix: IntArray) -> FloatArray:
-        """Log probabilities of the next token (markers get ``-inf``)."""
+        """Log probabilities of the next token; the topic markers always get ``-inf``.
+
+        Parameters
+        ----------
+        prefix : numpy.ndarray
+            1-D array of the token ids so far. A topic marker may only come first; without one the
+            topics are mixed by their posterior.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(V,)`` normalised log probabilities.
+        """
         _prefix(prefix)
         if len(prefix) and prefix[0] >= self.n_words:
             topic, words = int(prefix[0]) - self.n_words, prefix[1:]
@@ -307,7 +462,25 @@ class TopicLM:
 def random_topic_lm(
     n_topics: int, n_words: int, seed: int = 0, concentration: float = 0.3
 ) -> TopicLM:
-    """A :class:`TopicLM` with a uniform prior and Dirichlet(``concentration``) rows."""
+    """A :class:`TopicLM` with a uniform prior and Dirichlet(``concentration``) rows.
+
+    Parameters
+    ----------
+    n_topics : int
+        Number of topics ``K``, at least 1.
+    n_words : int
+        Number of words ``W``, at least 2.
+    seed : int
+        Seed of the random generator.
+    concentration : float
+        Dirichlet parameter shared by all words, positive. Small values make the topics easy to tell
+        apart.
+
+    Returns
+    -------
+    TopicLM
+        The mixture, with ``n_words + n_topics`` token ids.
+    """
     _validation.integer(n_topics, "n_topics", minimum=1)
     _validation.integer(n_words, "n_words", minimum=2)
     _validation.positive(concentration, "concentration")

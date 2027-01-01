@@ -204,6 +204,18 @@ def compile_regex(pattern: str, alphabet: str) -> FSM:
     alphabet), classes ``[a-z0-9]`` and ``[^...]``, groups, ``|``, ``*``, ``+``, ``?``
     and ``{m}``, ``{m,n}``, ``{m,}``. The match is always the whole string.
 
+    Parameters
+    ----------
+    pattern : str
+        The regular expression.
+    alphabet : str
+        Every character that may occur, each once. Their order sets the columns of the result.
+
+    Returns
+    -------
+    FSM
+        The machine, with start state ``0`` and only states that can still reach acceptance.
+
     Raises
     ------
     ValueError
@@ -263,6 +275,20 @@ def token_index(fsm: FSM, tokens: Sequence[str]) -> TokenIndex:
     ends in a state from which some *token* sequence reaches acceptance; this is
     Willard and Louf's index, built once in :math:`O(|S| \\cdot |V|)` walks.
 
+    Parameters
+    ----------
+    fsm : FSM
+        The machine, with ``S`` states.
+    tokens : sequence of str
+        The ``V`` token strings in id order, none of them empty.
+
+    Returns
+    -------
+    TokenIndex
+        The table ``(S, V)`` of next states.
+
+    Examples
+    --------
     >>> fsm = compile_regex("ab+", "ab")
     >>> idx = token_index(fsm, ["a", "b", "bb", "ba"])
     >>> idx.allowed(0).tolist(), bool(idx.accepting[idx.walk(np.array([0, 2, 1]))])
@@ -284,6 +310,20 @@ def grammar_processor(index: TokenIndex, eos: int | None = None) -> Processor:
 
     It walks the prompt and the generated tokens through ``index`` (so the prompt must
     itself be a prefix of the language) and allows ``eos`` exactly in accepting states.
+
+    Parameters
+    ----------
+    index : TokenIndex
+        The table from :func:`token_index`, with one column per token id of the model.
+    eos : int, optional
+        The end token. Without it, generation has no way to stop early and fails in a state that
+        allows no token.
+
+    Returns
+    -------
+    callable
+        ``(prompt, generated, logits) -> logits``, for the ``processors`` of
+        :func:`~generativeaikit.decoding.generate`.
     """
 
     def process(prompt: IntArray, generated: IntArray, logits: FloatArray) -> FloatArray:
@@ -300,12 +340,24 @@ def grammar_processor(index: TokenIndex, eos: int | None = None) -> Processor:
 
 
 def arithmetic_regex(digits: int) -> str:
-    """The language of ``generativeaikit.datasets.arithmetic`` problems with answers, minus the
-    ``.``.
+    """Regular expression for :func:`generativeaikit.datasets.arithmetic` problems with answers.
 
-    ``a+b=c`` or ``a*b=c`` with up to ``digits`` digits per operand and ``2 * digits``
-    in the result.
+    The language is ``a+b=c`` or ``a*b=c`` with up to ``digits`` digits per operand and ``2 *
+    digits`` in the result, without the final ``.``. Only the form is constrained: the answer may be
+    wrong.
 
+    Parameters
+    ----------
+    digits : int
+        Most digits per operand, at least 1.
+
+    Returns
+    -------
+    str
+        The pattern, for :func:`compile_regex`.
+
+    Examples
+    --------
     >>> arithmetic_regex(2)
     '[0-9]{1,2}[+*][0-9]{1,2}=[0-9]{1,4}'
     """

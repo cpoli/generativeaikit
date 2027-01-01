@@ -35,8 +35,27 @@ def _check(vocab: int, gamma: float) -> int:
 
 
 def green_list(prev: int, vocab: int, key: int, gamma: float = 0.5) -> BoolArray:
-    """The green mask ``(vocab,)`` after ``prev``: the first :math:`\\gamma |V|` of a keyed shuffle.
+    """The green mask after token ``prev``: the first :math:`\\gamma |V|` ids of a keyed shuffle.
 
+    Parameters
+    ----------
+    prev : int
+        The previous token id, which seeds the shuffle together with ``key``.
+    vocab : int
+        Vocabulary size ``V``, at least 2.
+    key : int
+        The secret key, a non-negative integer.
+    gamma : float
+        Fraction of the vocabulary that is green; ``gamma * vocab`` must round to ``1`` to ``V -
+        1``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(V,)`` booleans, true for the green tokens.
+
+    Examples
+    --------
     >>> int(green_list(3, 10, key=7, gamma=0.3).sum())
     3
     """
@@ -53,6 +72,24 @@ def watermark_processor(vocab: int, key: int, gamma: float = 0.5, delta: float =
 
     The previous token is the last generated one, or the last prompt token at the
     first step; the prompt must not be empty.
+
+    Parameters
+    ----------
+    vocab : int
+        Vocabulary size ``V``, at least 2.
+    key : int
+        The secret key, a non-negative integer.
+    gamma : float
+        Fraction of the vocabulary that is green.
+    delta : float
+        Bias added to the green logits, in nats, positive. Larger values mark the text more strongly
+        and distort it more.
+
+    Returns
+    -------
+    callable
+        ``(prompt, generated, logits) -> logits``, for the ``processors`` of
+        :func:`~generativeaikit.decoding.generate`.
     """
     _check(vocab, gamma)
     _validation.positive(delta, "delta")
@@ -82,6 +119,28 @@ def detect_watermark(
     n-grams in low-entropy text do not inflate :math:`z` (Kirchenbauer et al., 2023,
     "On the reliability of watermarks for large language models").
 
+    Parameters
+    ----------
+    tokens : numpy.ndarray
+        1-D array of the token ids to test.
+    vocab : int
+        Vocabulary size ``V`` used when generating.
+    key : int
+        The secret key used when generating.
+    gamma : float
+        Green fraction used when generating.
+    threshold : float
+        The z-score above which the text is called watermarked.
+    prev : int, optional
+        The token before ``tokens``, to score the first one as well.
+    unique : bool
+        Whether to score each distinct pair only once.
+
+    Returns
+    -------
+    WatermarkDetection
+        The z-score with the counts it comes from; its ``detected`` property is the verdict.
+
     Examples
     --------
     >>> rng = np.random.default_rng(0)
@@ -106,6 +165,18 @@ def detect_watermark(
 def false_positive_rate(threshold: float) -> float:
     """The one-sided normal tail :math:`1 - \\Phi(z)`: the large-:math:`T` false positive rate.
 
+    Parameters
+    ----------
+    threshold : float
+        The z-score above which a text is called watermarked.
+
+    Returns
+    -------
+    float
+        Probability that unwatermarked text exceeds the threshold.
+
+    Examples
+    --------
     >>> f"{false_positive_rate(4.0):.1e}"
     '3.2e-05'
     """

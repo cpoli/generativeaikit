@@ -82,6 +82,16 @@
   `categorical_gradients`, `precision_weighted`, `train_ladder_vae`, `ConditionalVAE`,
   `ConditionalVAETraining`, `LadderTraining`, `LadderVAE`, `PPCA`, `SparseCoding` and
   `WAETraining`.
+- `decoding`: seven more breakthroughs in the history, each with an example and an exercise:
+  forward-backward and posterior decoding, temperature, minimum Bayes risk decoding, the
+  repetition penalty, controlled decoding with a classifier (GeDi, FUDGE), distortion-free
+  watermarks (Gumbel, SynthID-Text), and EAGLE and lookahead decoding. New functions and
+  classes: `forward_backward`, `entropy`, `temperature_for_entropy`, `mbr_decode`,
+  `ngram_f1`, `repetition_penalty`, `repetition_penalty_processor`, `attribute_logits`,
+  `control_processor`, `gedi_discriminator`, `fudge_discriminator`,
+  `gumbel_watermark_processor`, `detect_gumbel_watermark`, `tournament_probs`,
+  `tournament_processor`, `detect_tournament_watermark`, `lookahead_decode`, `EagleHead`,
+  `train_eagle`, `eagle_decode`, `HMMPosterior`, `MBRResult` and `WatermarkPValue`.
 - `reasoning`: five more breakthroughs in the history, each with an example and an exercise:
   AlphaGo Zero and AlphaZero, in-context learning as implicit Bayesian inference, Self-Refine
   and the limits of self-correction, Faith and Fate, and Math-Shepherd. New functions and
@@ -107,6 +117,8 @@
   what each function returns.
 - `interpretability`: the API reference describes every parameter, with its shape and default,
   and what each function returns.
+- `decoding`: the API reference describes every parameter, with its shape and default, and
+  what each function returns.
 - `evaluation`: the API reference describes every parameter, with its shape and default, and
   what each function returns.
 - `autoencoders`: the API reference describes every parameter, with its shape, and what each
@@ -131,6 +143,8 @@
 - The documentation homepage declares the site root, not `/index.html`, as
   its canonical URL, `og:url` and sitemap entry, so search engines can
   index the address that other sites link to.
+- `decoding`: `cfg_logits` no longer returns `nan`, nor `contrastive_logits` `+inf`, for a
+  token that the unconditional or the amateur model gives zero probability.
 - `reasoning`: `flat_monte_carlo` returns the move with the highest win rate. It used to
   return the first move whatever the playouts said.
 

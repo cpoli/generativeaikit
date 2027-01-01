@@ -23,22 +23,28 @@ Core types
 .. automodule:: generativeaikit.decoding.core.base
    :members:
 
-Generation and text statistics
-------------------------------
+Generation, repetition penalty and text statistics
+--------------------------------------------------
 
 .. automodule:: generativeaikit.decoding.systems.generation
    :members:
 
-Sampling: Gumbel-max, top-k, nucleus, typical and min-p
--------------------------------------------------------
+Sampling: Gumbel-max, temperature, top-k, nucleus, typical and min-p
+--------------------------------------------------------------------
 
 .. automodule:: generativeaikit.decoding.systems.sampling
    :members:
 
-Search: Viterbi, beam search, GNMT penalties and diverse beams
---------------------------------------------------------------
+Search: Viterbi, forward-backward, beam search, GNMT penalties and diverse beams
+--------------------------------------------------------------------------------
 
 .. automodule:: generativeaikit.decoding.systems.search
+   :members:
+
+Minimum Bayes risk decoding
+---------------------------
+
+.. automodule:: generativeaikit.decoding.systems.risk
    :members:
 
 Language models to decode
@@ -59,16 +65,34 @@ Blockwise parallel decoding and Medusa
 .. automodule:: generativeaikit.decoding.systems.parallel
    :members:
 
+Lookahead decoding and EAGLE
+----------------------------
+
+.. automodule:: generativeaikit.decoding.systems.lookahead
+   :members:
+
 Contrastive decoding and classifier-free guidance
 -------------------------------------------------
 
 .. automodule:: generativeaikit.decoding.systems.guidance
    :members:
 
+Controlled decoding with a classifier
+-------------------------------------
+
+.. automodule:: generativeaikit.decoding.systems.control
+   :members:
+
 Green-list watermark
 --------------------
 
 .. automodule:: generativeaikit.decoding.systems.watermark
+   :members:
+
+Distortion-free watermarks
+--------------------------
+
+.. automodule:: generativeaikit.decoding.systems.distortion_free
    :members:
 
 Grammar-constrained generation

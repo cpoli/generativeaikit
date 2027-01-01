@@ -15,14 +15,17 @@ as much as the model's. Two traditions meet here. *Search* treats decoding
 as finding the most probable sequence: exact dynamic programming for hidden
 Markov models in 1967, the pruned beam of speech recognition in 1976, and
 from 2016 the length penalties and diversity terms that neural translation
-needed. *Sampling* treats it as drawing a sequence that reads like human
-text: the Gumbel noise that turns an arg max into a sample, and between 2018
+needed. Posterior decoding (1974) and minimum Bayes risk (2004) kept the
+machinery but changed the goal, from the most probable sequence to the least
+expected error. *Sampling* treats it as drawing a sequence that reads like human
+text: the Gumbel noise that turns an arg max into a sample, the temperature
+inherited from statistical physics, a penalty on repetition, and between 2018
 and 2024 a series of truncation rules (top-:math:`k`, nucleus, typical,
 min-:math:`p`) that cut the unreliable tail. Since 2018 a third line has
 made decoding faster without changing its output, with proposal heads,
-draft models and extra heads verified in one call. A fourth controls what
-comes out: contrast with a weaker model, guidance towards the prompt, a
-hidden watermark and grammars that every output must satisfy.
+draft models, extra heads and the model's own guesses verified in one call. A fourth controls what
+comes out: a classifier that steers each token, contrast with a weaker model,
+guidance towards the prompt, hidden watermarks and grammars that every output must satisfy.
 
 This chronology traces the ideas behind :mod:`generativeaikit.decoding`, from
 Gumbel's extreme values of 1954 to min-:math:`p` sampling of 2024.
@@ -100,6 +103,34 @@ optimum decoding algorithm", *IEEE Transactions on Information Theory* 13(2),
 
 .. minigallery:: ../../examples/decoding/search/plot_06_viterbi.py
 
+1974 -- Forward-backward and posterior decoding
+-----------------------------------------------
+
+Viterbi's path is the most probable as a whole, but it need not have the
+fewest wrong symbols. Bahl, Cocke, Jelinek and Raviv minimised the symbol
+error rate instead, by computing the probability of every state given the
+whole received sequence with one pass forwards and one backwards. Speech
+recognition used the same recursions to train hidden Markov models (Baum and
+Welch had found them for that purpose), and the CTC loss uses them still.
+
+.. math::
+
+   \gamma_t(i) = P(s_t = i \mid o_{1:T})
+   = \frac{\alpha_t(i)\, \beta_t(i)}{\sum_j \alpha_t(j)\, \beta_t(j)}, \qquad
+   \hat s_t = \arg\max_i \gamma_t(i).
+
+*Implementation:* :func:`generativeaikit.decoding.systems.search.forward_backward` works in log
+space and returns an :class:`~generativeaikit.decoding.core.base.HMMPosterior`, checked against the sum
+over all :math:`2^{10}` paths. On the dishonest casino it gets more states right than
+:func:`~generativeaikit.decoding.systems.search.viterbi`. It decodes hidden Markov models, not the
+convolutional codes of the paper, and does not train them.
+
+*References:* L. Bahl, J. Cocke, F. Jelinek and J. Raviv, "Optimal decoding of linear codes
+for minimizing symbol error rate", *IEEE Transactions on Information Theory*
+20(2), 284-287 (1974), `DOI <https://doi.org/10.1109/TIT.1974.1055186>`__.
+
+.. minigallery:: ../../examples/decoding/search/plot_19_forward_backward.py
+
 1976 -- Beam search in Harpy
 ----------------------------
 
@@ -127,6 +158,64 @@ hypotheses (Harpy pruned by a score threshold instead) over any scorer, such as
 Carnegie Mellon University (1976).
 
 .. minigallery:: ../../examples/decoding/search/plot_07_beam_search.py
+
+1985 -- Temperature and the Boltzmann machine
+---------------------------------------------
+
+Ackley, Hinton and Sejnowski's Boltzmann machine is a network whose units
+switch on at random, with the probabilities that statistical physics gives to
+a system at temperature :math:`T`. The softmax of a language model is the same
+distribution with the logits as negative energies, and the temperature became
+the first knob of every text generator: near zero it is greedy, at one it is the
+model itself, and far above one it is noise.
+
+.. math::
+
+   p_T(x) = \frac{e^{\ell_x / T}}{\sum_y e^{\ell_y / T}}
+   = \arg\max_q \big\{ \mathbb{E}_q[\ell] + T\, H(q) \big\}, \qquad
+   \frac{dH}{dT} = \frac{\operatorname{Var}_{p_T}(\ell)}{T^3} .
+
+*Implementation:* ``generate(..., temperature=T)`` divides the logits by :math:`T`,
+:func:`generativeaikit.decoding.systems.sampling.entropy` measures the result, and
+:func:`~generativeaikit.decoding.systems.sampling.temperature_for_entropy` finds the temperature with
+a given entropy by bisection. Only the sampling rule is shown, not the
+learning rule of the Boltzmann machine.
+
+*References:* D. H. Ackley, G. E. Hinton and T. J. Sejnowski, "A learning algorithm for
+Boltzmann machines", *Cognitive Science* 9(1), 147-169 (1985),
+`DOI <https://doi.org/10.1207/s15516709cog0901_7>`__.
+
+.. minigallery:: ../../examples/decoding/sampling/plot_17_temperature.py
+
+2004 -- Minimum Bayes risk decoding
+-----------------------------------
+
+Translation is judged by its overlap with a reference, not by its
+probability. Kumar and Byrne therefore chose the translation with the best
+expected score over what the model might say, a consensus rather than a mode.
+Eikema and Aziz (2020) brought the rule to neural translation, using unbiased
+samples in place of a beam: the mode of such a model can hold so little
+probability that it is a poor summary of it.
+
+.. math::
+
+   \hat y = \arg\max_{h} \sum_y p(y)\, u(h, y)
+   \approx \arg\max_{h} \frac1N \sum_{i=1}^N u(h, y_i), \qquad y_i \sim p .
+
+*Implementation:* :func:`generativeaikit.decoding.systems.risk.mbr_decode` takes samples, optional
+weights and any utility; :func:`~generativeaikit.decoding.systems.risk.ngram_f1` is the default, a simple
+stand-in for BLEU. The example enumerates a small Markov model, so the exact
+risk of every sequence is known. With exact match as the utility the rule
+returns the most probable sequence.
+
+*References:* S. Kumar and W. Byrne, "Minimum Bayes-risk decoding for statistical machine
+translation", HLT-NAACL, 169-176 (2004),
+`ACL Anthology <https://aclanthology.org/N04-1022/>`__; B. Eikema and W. Aziz, "Is MAP
+decoding all you need? The inadequacy of the mode in neural machine
+translation", COLING, 4506-4520 (2020),
+`DOI <https://doi.org/10.18653/v1/2020.coling-main.398>`__.
+
+.. minigallery:: ../../examples/decoding/search/plot_18_minimum_bayes_risk.py
 
 2016 -- GNMT length and coverage penalties
 ------------------------------------------
@@ -256,6 +345,63 @@ neural text degeneration", ICLR (2020),
 
 .. minigallery:: ../../examples/decoding/sampling/plot_03_nucleus.py
 
+2019 -- The repetition penalty
+------------------------------
+
+CTRL, a 1.6-billion-parameter model steered by control codes, came with a
+small decoding rule that outlived it. Keskar et al. wanted to sample close to
+greedily without the loops, so they discounted the score of every token
+already generated. A penalty near 1.2 was their compromise between repetition
+and sense, and the setting is still offered by most inference libraries.
+
+.. math::
+
+   p(x) = \frac{\exp\big(\ell_x / (T\, \theta_x)\big)}{\sum_y \exp\big(\ell_y / (T\, \theta_y)\big)},
+   \qquad \theta_x = \theta \text{ if } x \text{ was generated, else } 1.
+
+*Implementation:* :func:`generativeaikit.decoding.systems.generation.repetition_penalty` and
+:func:`~generativeaikit.decoding.systems.generation.repetition_penalty_processor`, which can look back
+over a window only. Negative logits are multiplied by :math:`\theta`, as
+libraries do, because dividing would raise them. The example also shows a
+weakness: the effect depends on the arbitrary zero of the logits.
+
+*References:* N. S. Keskar et al., "CTRL: a conditional transformer language model for
+controllable generation" (2019), `arXiv:1909.05858 <https://arxiv.org/abs/1909.05858>`__.
+
+.. minigallery:: ../../examples/decoding/sampling/plot_20_repetition_penalty.py
+
+2019 -- Controlled decoding with a classifier: PPLM, GeDi and FUDGE
+-------------------------------------------------------------------
+
+Can a model be steered towards a topic or a tone without retraining it?
+Bayes' rule says that only a classifier is missing. PPLM (Dathathri et al.,
+December 2019) used its gradient to nudge the hidden states at every step. GeDi
+(2020) obtained the classifier from a small class-conditional language model,
+which scores all next tokens in one pass per class. FUDGE (2021) trained a
+classifier to predict, from unfinished text, whether the finished text will have
+the attribute.
+
+.. math::
+
+   P(x_t \mid x_{<t}, a) \propto P(x_t \mid x_{<t})\, P(a \mid x_{\le t})^{\omega} .
+
+*Implementation:* :func:`generativeaikit.decoding.systems.control.attribute_logits` applies the rule
+and :func:`~generativeaikit.decoding.systems.control.control_processor` plugs it into generation, with
+:func:`~generativeaikit.decoding.systems.control.gedi_discriminator` or
+:func:`~generativeaikit.decoding.systems.control.fudge_discriminator` as the classifier. On a mixture of
+topics both recover the exact conditional model at :math:`\omega = 1`. PPLM's
+gradient steps are described here but not implemented.
+
+*References:* S. Dathathri et al., "Plug and play language models: a simple approach to
+controlled text generation", ICLR (2020),
+`arXiv:1912.02164 <https://arxiv.org/abs/1912.02164>`__; B. Krause et al., "GeDi: generative
+discriminator guided sequence generation", Findings of EMNLP, 4929-4952 (2021),
+`arXiv:2009.06367 <https://arxiv.org/abs/2009.06367>`__; K. Yang and D. Klein, "FUDGE:
+controlled text generation with future discriminators", NAACL, 3511-3535
+(2021), `arXiv:2104.05218 <https://arxiv.org/abs/2104.05218>`__.
+
+.. minigallery:: ../../examples/decoding/control/plot_21_classifier_control.py
+
 2022 -- Locally typical sampling
 --------------------------------
 
@@ -335,6 +481,40 @@ speculative decoding", ICML (2023),
 `arXiv:2302.01318 <https://arxiv.org/abs/2302.01318>`__.
 
 .. minigallery:: ../../examples/decoding/fast/plot_10_speculative.py
+
+2022 -- Distortion-free watermarks: from Gumbel to SynthID-Text
+---------------------------------------------------------------
+
+In a talk in November 2022, Scott Aaronson described a watermark that leaves the
+model's distribution alone. The sampler's random numbers are replaced by ones
+computed from a secret key and the preceding tokens, so the text looks random
+to everyone except the key holder. Kuditipudi et al. (2023) designed schemes of
+this kind that survive edits. Google DeepMind's SynthID-Text (2024) chose the
+token by a tournament on keyed bits and was tested on nearly 20 million Gemini
+responses.
+
+.. math::
+
+   x^* = \arg\max_x r_x^{1/p(x)}, \qquad P(x^* = x) = p(x), \qquad
+   S = -\sum_t \log\big(1 - r_{t, x_t}\big) .
+
+*Implementation:* :func:`generativeaikit.decoding.systems.distortion_free.gumbel_watermark_processor` and
+:func:`~generativeaikit.decoding.systems.distortion_free.detect_gumbel_watermark`, then
+:func:`~generativeaikit.decoding.systems.distortion_free.tournament_processor` and
+:func:`~generativeaikit.decoding.systems.distortion_free.detect_tournament_watermark`. Both detectors
+return a :class:`~generativeaikit.decoding.core.base.WatermarkPValue`. The alignment that makes
+Kuditipudi et al.'s schemes robust to edits is not implemented, and the keyed
+numbers come from a seeded generator, not a cryptographic function.
+
+*References:* S. Aaronson, "My AI safety lecture for UT Effective Altruism", blog post
+(28 November 2022), `link <https://scottaaronson.blog/?p=6823>`__; R. Kuditipudi, J.
+Thickstun, T. Hashimoto and P. Liang, "Robust distortion-free watermarks for
+language models" (2023), `arXiv:2307.15593 <https://arxiv.org/abs/2307.15593>`__;
+S. Dathathri et al., "Scalable watermarking for identifying large language model
+outputs", *Nature* 634, 818-823 (2024),
+`DOI <https://doi.org/10.1038/s41586-024-08025-4>`__.
+
+.. minigallery:: ../../examples/decoding/control/plot_22_distortion_free_watermarks.py
 
 2023 -- A green-list watermark
 ------------------------------
@@ -440,6 +620,40 @@ multiple decoding heads", ICML (2024),
 `arXiv:2401.10774 <https://arxiv.org/abs/2401.10774>`__.
 
 .. minigallery:: ../../examples/decoding/fast/plot_12_medusa.py
+
+2024 -- EAGLE and lookahead decoding
+------------------------------------
+
+Two papers of early 2024 removed the separate draft model in different ways.
+EAGLE (Li, Wei, Zhang and Zhang) trains a small head to predict the model's next
+hidden state rather than its next token, and feeds it the token just drawn,
+without which the next state is ambiguous. Lookahead decoding (Fu, Bailis,
+Stoica and Zhang) trains nothing: it guesses several future positions in
+parallel by Jacobi iteration and keeps the runs of tokens that appear on the
+way, to be verified later. Both leave the output unchanged.
+
+.. math::
+
+   \hat f_{t+1} = h_\theta\big(f_t,\, e(x_{t+1})\big), \qquad
+   y_i^{(k+1)} = \arg\max_y\, p\big(y \mid x, y^{(k)}_{<i}\big) .
+
+*Implementation:* :class:`generativeaikit.decoding.systems.lookahead.EagleHead`,
+:func:`~generativeaikit.decoding.systems.lookahead.train_eagle` and
+:func:`~generativeaikit.decoding.systems.lookahead.eagle_decode` on a Shakespeare TinyGPT, and
+:func:`~generativeaikit.decoding.systems.lookahead.lookahead_decode` on any language model. The EAGLE
+head is a two-layer network that drafts one greedy chain, where the paper uses a
+decoder layer and a tree. Parallel positions are computed one after another, so
+the gain is counted in calls, not seconds.
+
+*References:* Y. Li, F. Wei, C. Zhang and H. Zhang, "EAGLE: speculative sampling requires
+rethinking feature uncertainty", ICML, PMLR 235, 28935-28948 (2024),
+`arXiv:2401.15077 <https://arxiv.org/abs/2401.15077>`__; Y. Fu, P. Bailis, I. Stoica and
+H. Zhang, "Break the sequential dependency of LLM inference using lookahead
+decoding", ICML, PMLR 235, 14060-14079 (2024),
+`arXiv:2402.02057 <https://arxiv.org/abs/2402.02057>`__.
+
+.. minigallery:: ../../examples/decoding/fast/plot_24_eagle.py
+   ../../examples/decoding/fast/plot_23_lookahead.py
 
 2024 -- Min-p sampling
 ----------------------

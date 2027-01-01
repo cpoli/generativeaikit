@@ -18,6 +18,7 @@ from generativeaikit.decoding.core.base import (
     HMM,
     BeamSearchResult,
     FloatArray,
+    HMMPosterior,
     HMMSample,
     IntArray,
     ViterbiPath,
@@ -31,6 +32,7 @@ __all__ = [
     "casino_hmm",
     "coverage_penalty",
     "diverse_beam_search",
+    "forward_backward",
     "gnmt_score",
     "hmm_scorer",
     "length_penalty",
@@ -49,6 +51,11 @@ def casino_hmm() -> HMM:
 
     State 0 is a fair die, state 1 a loaded one that rolls a six half the time; the
     casino switches dice with probability 0.05 and 0.1. Observations are faces 0..5.
+
+    Returns
+    -------
+    HMM
+        The model, with 2 states and 6 symbols.
     """
     return HMM(
         start=np.array([0.5, 0.5]),
@@ -64,7 +71,22 @@ def _check_hmm(hmm: HMM, obs: IntArray) -> None:
 
 
 def sample_hmm(hmm: HMM, n: int, seed: int = 0) -> HMMSample:
-    """Draw ``n`` hidden states and observations."""
+    """Draw ``n`` steps of hidden states and the observations they emit.
+
+    Parameters
+    ----------
+    hmm : HMM
+        The model to sample from.
+    n : int
+        Number of steps, at least 1.
+    seed : int
+        Seed of the random generator.
+
+    Returns
+    -------
+    HMMSample
+        The states and the observations, each ``(n,)``.
+    """
     _validation.integer(n, "n", minimum=1)
     rng = np.random.default_rng(seed)
     states = np.zeros(n, dtype=np.int64)
@@ -77,7 +99,22 @@ def sample_hmm(hmm: HMM, n: int, seed: int = 0) -> HMMSample:
 
 
 def path_log_prob(hmm: HMM, states: IntArray, obs: IntArray) -> float:
-    """Joint :math:`\\log P(s, o)` of a state path and the observations."""
+    """Joint :math:`\\log P(s, o)` of a state path and the observations.
+
+    Parameters
+    ----------
+    hmm : HMM
+        The model.
+    states : numpy.ndarray
+        ``(T,)`` hidden states.
+    obs : numpy.ndarray
+        ``(T,)`` observed symbol ids.
+
+    Returns
+    -------
+    float
+        The joint log probability in nats, ``-inf`` for an impossible path.
+    """
     _check_hmm(hmm, obs)
     _validation.array(states, "states", shape=(len(obs),), kind="iu")
     with np.errstate(divide="ignore"):
@@ -95,6 +132,21 @@ def viterbi(hmm: HMM, obs: IntArray) -> ViterbiPath:
 
     computed in log space with back-pointers, in :math:`O(T S^2)`.
 
+    Parameters
+    ----------
+    hmm : HMM
+        The model, with ``S`` states.
+    obs : numpy.ndarray
+        ``(T,)`` observed symbol ids, at least one.
+
+    Returns
+    -------
+    ViterbiPath
+        The path ``(T,)`` and its joint log probability with the observations. Ties go to the lower
+        state.
+
+    Examples
+    --------
     >>> hmm = casino_hmm()
     >>> viterbi(hmm, np.array([5, 5, 5, 5, 5, 5])).states.tolist()
     [1, 1, 1, 1, 1, 1]
@@ -115,8 +167,77 @@ def viterbi(hmm: HMM, obs: IntArray) -> ViterbiPath:
     return ViterbiPath(states, float(delta.max()))
 
 
+def forward_backward(hmm: HMM, obs: IntArray) -> HMMPosterior:
+    """State posteriors by the forward-backward recursions (Bahl et al., 1974).
+
+    .. math::
+
+       \\alpha_t(j) = b_j(o_t) \\sum_i \\alpha_{t-1}(i)\\, a_{ij}, \\qquad
+       \\beta_t(i) = \\sum_j a_{ij}\\, b_j(o_{t+1})\\, \\beta_{t+1}(j), \\qquad
+       P(s_t = i \\mid o_{1:T}) \\propto \\alpha_t(i)\\, \\beta_t(i).
+
+    Both are rescaled at every step, so long sequences do not underflow, in :math:`O(T S^2)`.
+    :func:`viterbi` maximises the probability of the whole path instead.
+
+    Parameters
+    ----------
+    hmm : HMM
+        The model, with ``S`` states.
+    obs : numpy.ndarray
+        ``(T,)`` observed symbol ids, at least one.
+
+    Returns
+    -------
+    HMMPosterior
+        The ``(T, S)`` posteriors, the log likelihood and the decoded ``states``.
+
+    Raises
+    ------
+    ValueError
+        The observations have probability zero under the model.
+
+    Examples
+    --------
+    >>> post = forward_backward(casino_hmm(), np.array([5, 5, 5, 5, 5, 5]))
+    >>> post.states.tolist()
+    [1, 1, 1, 1, 1, 1]
+    """
+    _check_hmm(hmm, obs)
+    like = hmm.emission[:, obs].T
+    alpha, beta = np.empty_like(like), np.ones_like(like)
+    log_likelihood = 0.0
+    prior = hmm.start
+    for t in range(len(obs)):
+        alpha[t] = prior * like[t]
+        total = float(alpha[t].sum())
+        if total == 0:
+            raise ValueError("the observations are impossible under the model")
+        alpha[t] /= total
+        log_likelihood += float(np.log(total))
+        prior = alpha[t] @ hmm.transition
+    for t in range(len(obs) - 2, -1, -1):
+        beta[t] = hmm.transition @ (like[t + 1] * beta[t + 1])
+        beta[t] /= beta[t].max()
+    probs = alpha * beta
+    return HMMPosterior(probs / probs.sum(axis=1, keepdims=True), log_likelihood)
+
+
 def hmm_scorer(hmm: HMM, obs: IntArray) -> Scorer:
-    """A scorer over hidden-state prefixes: :math:`\\log a_{s_{t-1} j} + \\log b_j(o_t)`."""
+    """A scorer over hidden-state prefixes: :math:`\\log a_{s_{t-1} j} + \\log b_j(o_t)`.
+
+    Parameters
+    ----------
+    hmm : HMM
+        The model, with ``S`` states.
+    obs : numpy.ndarray
+        ``(T,)`` observed symbol ids. A search over the scorer must not run for more than ``T``
+        steps.
+
+    Returns
+    -------
+    callable
+        ``score(prefix) -> (S,)``, the log probability each next state adds to the path.
+    """
     _check_hmm(hmm, obs)
     with np.errstate(divide="ignore"):
         log_start, log_a, log_b = np.log(hmm.start), np.log(hmm.transition), np.log(hmm.emission)
@@ -131,7 +252,20 @@ def hmm_scorer(hmm: HMM, obs: IntArray) -> Scorer:
 
 
 def lm_scorer(lm: LanguageModel, prompt: IntArray) -> Scorer:
-    """A scorer from a language model: log-softmax of its logits after ``prompt + prefix``."""
+    """A scorer from a language model: log-softmax of its logits after ``prompt + prefix``.
+
+    Parameters
+    ----------
+    lm : ~generativeaikit.decoding.systems.models.LanguageModel
+        The model to search, with ``V`` tokens.
+    prompt : numpy.ndarray
+        1-D array of token ids to condition on.
+
+    Returns
+    -------
+    callable
+        ``score(prefix) -> (V,)``, the log probabilities of the next token.
+    """
     _validation.array(prompt, "prompt", ndim=1, kind="iu")
     base = prompt.astype(np.int64)
 
@@ -147,6 +281,20 @@ def length_penalty(length: int | IntArray, alpha: float) -> FloatArray:
     Beam scores are :math:`\\log P(Y) / \\mathrm{lp}(Y)`; ``alpha=0`` ranks by raw
     log probability, which favours short hypotheses.
 
+    Parameters
+    ----------
+    length : int or numpy.ndarray
+        Hypothesis lengths :math:`|Y|` in tokens.
+    alpha : float
+        Exponent, at least 0. Larger values favour longer hypotheses.
+
+    Returns
+    -------
+    numpy.ndarray
+        The penalties, with the shape of ``length``: a 0-d array for a single integer.
+
+    Examples
+    --------
     >>> float(length_penalty(1, 0.6))
     1.0
     """
@@ -163,6 +311,21 @@ def coverage_penalty(attention: FloatArray, beta: float) -> float:
     hypothesis that never attends to some source word is penalised; one that covers
     every word at least once scores 0.
 
+    Parameters
+    ----------
+    attention : numpy.ndarray
+        ``(T_out, T_src)`` attention weights.
+    beta : float
+        Weight of the penalty.
+
+    Returns
+    -------
+    float
+        The penalty: 0 for full coverage, negative otherwise, and ``-inf`` if a source word gets no
+        attention at all.
+
+    Examples
+    --------
     >>> coverage_penalty(np.array([[1.0, 0.0], [0.0, 1.0]]), 0.2)
     0.0
     """
@@ -175,7 +338,33 @@ def coverage_penalty(attention: FloatArray, beta: float) -> float:
 def gnmt_score(
     log_prob: float, length: int, attention: FloatArray, alpha: float, beta: float
 ) -> float:
-    """:math:`s(Y, X) = \\log P(Y \\mid X) / \\mathrm{lp}(Y) + \\mathrm{cp}(X; Y)`."""
+    """GNMT's ranking score, a length-normalised log probability plus a coverage penalty.
+
+    .. math::
+
+       s(Y, X) = \\log P(Y \\mid X) / \\mathrm{lp}(Y) + \\mathrm{cp}(X; Y),
+
+    with :func:`length_penalty` for :math:`\\mathrm{lp}` and :func:`coverage_penalty` for
+    :math:`\\mathrm{cp}`.
+
+    Parameters
+    ----------
+    log_prob : float
+        Log probability of the hypothesis, in nats.
+    length : int
+        Its length :math:`|Y|` in tokens.
+    attention : numpy.ndarray
+        ``(T_out, T_src)`` attention weights.
+    alpha : float
+        Exponent of the length penalty, at least 0.
+    beta : float
+        Weight of the coverage penalty.
+
+    Returns
+    -------
+    float
+        The score; higher is better.
+    """
     return float(log_prob / length_penalty(length, alpha)) + coverage_penalty(attention, beta)
 
 
@@ -253,6 +442,27 @@ def beam_search(
     ``beam_width=1`` is greedy decoding; a beam as wide as the number of sequences is
     exhaustive search.
 
+    Parameters
+    ----------
+    score : callable
+        ``prefix -> (V,)`` log probabilities of the next id, such as :func:`lm_scorer` returns.
+    beam_width : int
+        Prefixes kept at each step, at least 1.
+    max_steps : int
+        Longest hypothesis, in ids.
+    eos : int, optional
+        The id that finishes a hypothesis. Without it every hypothesis has ``max_steps`` ids.
+    length_penalty : float
+        Exponent ``alpha`` of the length penalty; the default ``0.0`` ranks by log probability.
+    n_best : int, optional
+        Most hypotheses to return; ``beam_width`` by default.
+
+    Returns
+    -------
+    BeamSearchResult
+        The hypotheses, best first. Those still unfinished at the end are ranked with the finished
+        ones.
+
     Examples
     --------
     >>> from generativeaikit.decoding import casino_hmm, hmm_scorer, viterbi
@@ -296,6 +506,28 @@ def diverse_beam_search(
     so later groups avoid the tokens earlier groups just chose. ``diversity=0`` makes
     every group an identical beam search. All hypotheses are returned, best first,
     with their group.
+
+    Parameters
+    ----------
+    score : callable
+        ``prefix -> (V,)`` log probabilities of the next id, such as :func:`lm_scorer` returns.
+    n_groups : int
+        Number of groups, at least 1.
+    group_width : int
+        Prefixes kept per group at each step, at least 1.
+    max_steps : int
+        Longest hypothesis, in ids.
+    diversity : float
+        Penalty :math:`\\lambda` in nats per earlier beam that chose the same id, at least 0.
+    eos : int, optional
+        The id that finishes a hypothesis.
+    length_penalty : float
+        Exponent ``alpha`` of the length penalty; the default ``0.0`` ranks by log probability.
+
+    Returns
+    -------
+    BeamSearchResult
+        Every hypothesis of every group, best first. The scores leave out the diversity penalty.
     """
     _check_search(group_width, max_steps, length_penalty)
     _validation.integer(n_groups, "n_groups", minimum=1)
