@@ -751,7 +751,7 @@ class MaxEntModel:
     @property
     def n_features(self) -> int:
         """How many features have a non-zero weight."""
-        return int(np.count_nonzero(self.bias) + np.count_nonzero(self.weights))
+        return int(np.count_nonzero(self.bias)) + int(np.count_nonzero(self.weights))
 
     def log_probs(self, histories: IntArray) -> FloatArray:
         """Log-probability of every token after each history.

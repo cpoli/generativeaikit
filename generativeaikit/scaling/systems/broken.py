@@ -70,7 +70,7 @@ def fit_broken_power_law(
     if not 0 <= limit < np.min(Y):
         raise ValueError("limit must be non-negative and below every y")
     lx, ly = np.log(X), np.log(Y)
-    low, high = lx.min(), lx.max()
+    low, high = np.min(lx), np.max(lx)
 
     def law(p: FloatArray) -> BrokenPowerLaw:
         c, d, f = np.clip(p[2:], -50, 50).reshape(breaks, 3).T

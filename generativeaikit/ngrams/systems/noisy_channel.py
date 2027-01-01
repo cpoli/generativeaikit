@@ -106,7 +106,7 @@ def spelling_candidates(
     ids = np.array([i for i, t in enumerate(tokens) if len(t) == len(received)], dtype=np.int64)
     if ids.size == 0:
         return np.zeros(1, dtype=np.int64), np.zeros(1)
-    d = np.array([sum(a != b for a, b in zip(tokens[i], received, strict=True)) for i in ids])
+    d = np.array([sum(a != b for a, b in zip(tokens[int(i)], received, strict=True)) for i in ids])
     keep = np.argsort(d, kind="stable")[:max_candidates]
     ll = d * np.log(error_rate / (_ALPHABET - 1)) + (len(received) - d) * np.log1p(-error_rate)
     return ids[keep], np.asarray(ll[keep], dtype=np.float64)

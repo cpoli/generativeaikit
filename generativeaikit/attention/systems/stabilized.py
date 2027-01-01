@@ -228,4 +228,5 @@ class DifferentialAttention(SelfAttention):
         with nn.no_grad():
             q1, q2, k1, k2, _ = self._maps(x)
             lam = float(self.mix().data)
-        return probabilities(q1.data, k1.data, full) - lam * probabilities(q2.data, k2.data, full)
+        first = probabilities(q1.data, k1.data, full)
+        return np.asarray(first - lam * probabilities(q2.data, k2.data, full), dtype=np.float64)
