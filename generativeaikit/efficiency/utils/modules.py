@@ -24,6 +24,16 @@ def _walk(module: nn.Module, prefix: str) -> Iterator[tuple[str, nn.Module]]:
 def linear_layers(model: nn.Module) -> list[tuple[str, nn.Linear]]:
     """Every :class:`~generativeaikit.neural.Linear` inside ``model``, as ``(dotted.name, layer)``.
 
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        The model to search, at any depth; ``model`` itself is not included.
+
+    Returns
+    -------
+    list of tuple
+        ``(name, layer)`` pairs in definition order; the layers are not copies.
+
     Examples
     --------
     >>> from generativeaikit import neural as nn
@@ -36,6 +46,19 @@ def linear_layers(model: nn.Module) -> list[tuple[str, nn.Linear]]:
 
 def get_submodule(model: nn.Module, name: str) -> nn.Module:
     """The sub-module at a dotted ``name`` such as ``"blocks.0.attn.qkv"``.
+
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        The model to search.
+    name : str
+        Attribute names and list indices joined by dots, as :func:`linear_layers` gives
+        them.
+
+    Returns
+    -------
+    generativeaikit.neural.Module
+        The sub-module itself, not a copy.
 
     Raises
     ------
@@ -57,6 +80,20 @@ def get_submodule(model: nn.Module, name: str) -> nn.Module:
 
 def set_submodule(model: nn.Module, name: str, module: nn.Module) -> None:
     """Replace the sub-module at a dotted ``name`` (an attribute or a list item).
+
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        The model to change, in place.
+    name : str
+        Dotted name of an existing sub-module.
+    module : generativeaikit.neural.Module
+        Its replacement.
+
+    Raises
+    ------
+    KeyError
+        No sub-module has that name.
 
     Examples
     --------
@@ -85,6 +122,21 @@ def record_inputs(
 
     Each layer's input ``(..., in)`` is flattened to rows ``(n, in)``; this is the
     calibration matrix ``X`` of OBS, GPTQ, SparseGPT and AWQ.
+
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        The model that holds the layers; it is left as it was.
+    names : sequence of str
+        Dotted names of the layers to record.
+    run : callable
+        Called once without arguments and without gradients; it must call ``model`` so
+        that every named layer runs.
+
+    Returns
+    -------
+    dict of str to numpy.ndarray
+        Layer name to its ``(n, in)`` inputs, in call order.
 
     Examples
     --------

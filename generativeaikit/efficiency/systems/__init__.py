@@ -1,5 +1,9 @@
 """Compression, attention, serving and adaptation methods of :mod:`generativeaikit.efficiency`."""
 
+from generativeaikit.efficiency.systems.adapters import *  # noqa: F403
+from generativeaikit.efficiency.systems.adapters import __all__ as _adapters
+from generativeaikit.efficiency.systems.binary import *  # noqa: F403
+from generativeaikit.efficiency.systems.binary import __all__ as _binary
 from generativeaikit.efficiency.systems.bitnet import *  # noqa: F403
 from generativeaikit.efficiency.systems.bitnet import __all__ as _bitnet
 from generativeaikit.efficiency.systems.distillation import *  # noqa: F403
@@ -20,10 +24,14 @@ from generativeaikit.efficiency.systems.pruning import *  # noqa: F403
 from generativeaikit.efficiency.systems.pruning import __all__ as _pruning
 from generativeaikit.efficiency.systems.quantization import *  # noqa: F403
 from generativeaikit.efficiency.systems.quantization import __all__ as _quantization
+from generativeaikit.efficiency.systems.rotation import *  # noqa: F403
+from generativeaikit.efficiency.systems.rotation import __all__ as _rotation
 from generativeaikit.efficiency.systems.serving import *  # noqa: F403
 from generativeaikit.efficiency.systems.serving import __all__ as _serving
 
 __all__ = [
+    *_adapters,
+    *_binary,
     *_bitnet,
     *_distillation,
     *_flash,
@@ -34,5 +42,6 @@ __all__ = [
     *_moe,
     *_pruning,
     *_quantization,
+    *_rotation,
     *_serving,
 ]

@@ -16,7 +16,22 @@ Array = npt.NDArray[Any]
 
 
 def soft_targets(logits: Array, temperature: float = 1.0) -> Array:
-    """``softmax(z / T)`` along the last axis.
+    """The softened class probabilities ``softmax(z / T)``.
+
+    ``T = 1`` is the ordinary softmax; a larger ``T`` spreads the mass and shows how the
+    teacher ranks the wrong classes.
+
+    Parameters
+    ----------
+    logits : numpy.ndarray
+        ``(..., K)`` logits ``z``; the softmax runs along the last axis.
+    temperature : float
+        ``T``, positive.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(..., K)`` probabilities, each row summing to 1.
 
     Examples
     --------
@@ -53,15 +68,16 @@ def distillation_loss(
     teacher : numpy.ndarray
         ``(N, K)`` teacher logits ``v``.
     temperature : float
-        ``T``.
+        ``T``, positive.
     alpha : float
-        Weight of the soft targets; the hard targets get ``1 - alpha``.
+        Weight of the soft targets, in ``[0, 1]``; the hard targets get ``1 - alpha``.
     targets : numpy.ndarray, optional
         ``(N,)`` labels; required when ``alpha < 1``.
 
     Returns
     -------
     generativeaikit.neural.Tensor
+        The scalar loss.
 
     References
     ----------

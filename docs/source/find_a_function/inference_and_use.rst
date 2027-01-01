@@ -74,9 +74,18 @@ generativeaikit.efficiency
    * - Quantize weights
      - :func:`~generativeaikit.efficiency.absmax_quantize`, :func:`~generativeaikit.efficiency.gptq_quantize`, :func:`~generativeaikit.efficiency.awq_quantize`, :func:`~generativeaikit.efficiency.nf4_quantize`
      - :doc:`/api/gallery/efficiency/quantization/plot_13_llm_int8`
+   * - Quantize activations with outliers
+     - :func:`~generativeaikit.efficiency.smooth_scales`, :func:`~generativeaikit.efficiency.random_rotation`, :func:`~generativeaikit.efficiency.quantized_matmul`
+     - :doc:`/api/gallery/efficiency/quantization/plot_26_smoothquant`
+   * - Train one-bit weights
+     - :class:`~generativeaikit.efficiency.BinaryLinear`, :class:`~generativeaikit.efficiency.BinaryMLP`, :func:`~generativeaikit.efficiency.binarize`
+     - :doc:`/api/gallery/efficiency/quantization/plot_22_binary_networks`
    * - Fine-tune a few parameters (LoRA)
      - :func:`~generativeaikit.efficiency.apply_lora`, :func:`~generativeaikit.efficiency.merge_lora`
      - :doc:`/api/gallery/efficiency/adaptation/plot_11_lora`
+   * - Steer a frozen model with adapters or a prefix
+     - :func:`~generativeaikit.efficiency.apply_adapters`, :func:`~generativeaikit.efficiency.apply_prefix`
+     - :doc:`/api/gallery/efficiency/adaptation/plot_23_adapters`
    * - Prune weights
      - :func:`~generativeaikit.efficiency.magnitude_prune`, :func:`~generativeaikit.efficiency.sparsegpt_prune`, :func:`~generativeaikit.efficiency.obs_prune`
      - :doc:`/api/gallery/efficiency/pruning/plot_16_sparsegpt`
@@ -92,7 +101,7 @@ generativeaikit.efficiency
    * - Compute attention in blocks
      - :func:`~generativeaikit.efficiency.flash_attention`
      - :doc:`/api/gallery/efficiency/attention/plot_14_flash_attention`
-   * - Simulate a server under load
+   * - Simulate a server under load, with static or continuous batching
      - :func:`~generativeaikit.efficiency.simulate_serving`, :func:`~generativeaikit.efficiency.request_trace`
      - :doc:`/api/gallery/efficiency/serving/plot_18_paged_attention`
    * - Shrink the KV cache

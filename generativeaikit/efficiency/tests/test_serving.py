@@ -153,3 +153,17 @@ def test_evict_attention_validation() -> None:
         ef.evict_attention(q, k, v, 4, "lru")  # type: ignore[arg-type]
     with pytest.raises(ValueError):
         ef.evict_attention(q, k, v, 4, recent=5)
+
+
+def test_static_batching_waits_for_the_longest_request() -> None:
+    trace = Requests(np.zeros(4, dtype=int), np.full(4, 2), np.array([3, 8, 5, 1]))
+    r = ef.simulate_serving(trace, 20, "contiguous", batching="static")
+    # Two requests of at most 10 slots fit: the batches take 8 and 5 steps.
+    assert len(r.running) == 13
+    assert r.running.sum() == trace.output.sum()
+    c = ef.simulate_serving(trace, 20, "contiguous", batching="continuous")
+    assert len(c.running) < 13 and np.all(c.finished <= r.finished)
+    with pytest.raises(ValueError):
+        ef.simulate_serving(trace, 20, "paged", batching="static")
+    with pytest.raises(ValueError):
+        ef.simulate_serving(trace, 20, "contiguous", batching="other")

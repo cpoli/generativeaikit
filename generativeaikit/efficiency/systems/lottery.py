@@ -52,6 +52,7 @@ def magnitude_masks(
     Returns
     -------
     dict of str to numpy.ndarray
+        Layer name to its new boolean keep-mask, the shape of the layer's weight.
 
     References
     ----------
@@ -86,6 +87,14 @@ def magnitude_masks(
 
 def apply_masks(model: nn.Module, masks: Masks) -> None:
     """Zero, in place, the weights that ``masks`` removes.
+
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        The model to prune; its layer weights are modified.
+    masks : mapping of str to numpy.ndarray
+        Dotted layer name to a boolean keep-mask, the shape of the layer's weight. Layers
+        without a mask are left alone.
 
     Examples
     --------
@@ -144,7 +153,11 @@ class MaskedOptimizer(nn.Optimizer):
             W.data = np.where(keep, W.data, 0.0)
 
     def step(self) -> None:
-        """Mask the gradients, step the inner optimizer, and re-zero the pruned weights."""
+        """Update the surviving weights and leave the pruned ones at zero.
+
+        Masks the gradients, steps the inner optimizer at the current ``lr``, then zeroes the
+        pruned weights again.
+        """
         self.t += 1
         self.inner.lr = self.lr
         for W, keep in self.masked:

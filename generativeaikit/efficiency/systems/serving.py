@@ -116,11 +116,24 @@ class BlockAllocator:
 
     @property
     def num_free(self) -> int:
-        """Blocks not referenced by any sequence."""
+        """The number of physical blocks that no sequence references."""
         return len(self._free)
 
     def can_append(self, seq: int) -> bool:
-        """Whether :meth:`append` on ``seq`` would find a block."""
+        """Whether :meth:`append` would succeed.
+
+        It fails only when the next token needs a new block, for a full last block or a
+        copy-on-write, and the pool has none free.
+
+        Parameters
+        ----------
+        seq : int
+            Sequence id; an unknown id counts as an empty sequence.
+
+        Returns
+        -------
+        bool
+        """
         length = self.lengths.get(seq, 0)
         table = self.tables.get(seq, [])
         if length % self.block_size == 0:
@@ -136,6 +149,11 @@ class BlockAllocator:
 
     def append(self, seq: int) -> tuple[int, int, int | None]:
         """Reserve the slot for the next token of ``seq``.
+
+        Parameters
+        ----------
+        seq : int
+            Sequence id; a new id starts an empty sequence.
 
         Returns
         -------
@@ -163,7 +181,20 @@ class BlockAllocator:
         return table[-1], offset, copied
 
     def fork(self, parent: int, child: int) -> None:
-        """Make ``child`` a copy of ``parent`` that shares all of its blocks."""
+        """Make ``child`` a copy of ``parent`` that shares all of its blocks.
+
+        Parameters
+        ----------
+        parent : int
+            Id of an existing sequence.
+        child : int
+            Id of the new sequence.
+
+        Raises
+        ------
+        ValueError
+            ``child`` already exists.
+        """
         if child in self.tables:
             raise ValueError(f"sequence {child} already exists")
         table = self.tables[parent]
@@ -172,7 +203,13 @@ class BlockAllocator:
         self.lengths[child] = self.lengths[parent]
 
     def free(self, seq: int) -> None:
-        """Release every block of ``seq``; blocks still shared stay allocated."""
+        """Forget ``seq`` and release its blocks; blocks still shared stay allocated.
+
+        Parameters
+        ----------
+        seq : int
+            Id of an existing sequence.
+        """
         for block in self.tables.pop(seq):
             self.ref[block] -= 1
             if self.ref[block] == 0:
@@ -224,8 +261,9 @@ def simulate_serving(
     policy: Literal["contiguous", "paged"] = "paged",
     block_size: int = 16,
     max_len: int | None = None,
+    batching: Literal["continuous", "static"] = "continuous",
 ) -> ServingResult:
-    """Continuous batching of a trace under a KV pool of ``capacity`` token slots.
+    """Serve a trace by batched decoding under a KV pool of ``capacity`` token slots.
 
     At every step the waiting requests are admitted first come, first served while
     memory allows, and then each running request decodes one token. ``"contiguous"``
@@ -233,6 +271,11 @@ def simulate_serving(
     output length is unknown; ``"paged"`` allocates ``block_size``-token blocks on demand
     through :class:`BlockAllocator`, and when the pool runs dry it preempts the latest
     admitted request, which later restarts from its prompt (recomputation).
+
+    ``"continuous"`` batching reschedules after every step, so a finished request returns at
+    once and a waiting one takes its place. ``"static"`` batching, the earlier practice,
+    admits requests only when the batch is empty and returns them all when the longest is
+    done; until then the finished ones hold their slots.
 
     Parameters
     ----------
@@ -247,6 +290,9 @@ def simulate_serving(
     max_len : int, optional
         Slots reserved per request for ``"contiguous"``; by default the longest
         ``prompt + output`` in the trace.
+    batching : {"continuous", "static"}
+        When requests join and leave the batch. ``"static"`` needs the ``"contiguous"``
+        policy.
 
     Returns
     -------
@@ -255,7 +301,13 @@ def simulate_serving(
     Raises
     ------
     ValueError
-        A single request cannot fit in the pool.
+        A single request cannot fit in the pool, or ``"static"`` is asked of the paged
+        policy.
+
+    References
+    ----------
+    Yu, Jeong, Kim, Kim and Chun, *Orca: A Distributed Serving System for Transformer-Based
+    Generative Models*, OSDI 2022 (iteration-level scheduling).
 
     Examples
     --------
@@ -270,6 +322,10 @@ def simulate_serving(
     _validation.integer(block_size, "block_size", minimum=1)
     if policy not in ("contiguous", "paged"):
         raise ValueError(f"policy must be 'contiguous' or 'paged', not {policy!r}")
+    if batching not in ("continuous", "static"):
+        raise ValueError(f"batching must be 'continuous' or 'static', not {batching!r}")
+    if batching == "static" and policy != "contiguous":
+        raise ValueError("static batching needs policy='contiguous'")
     need = trace.prompt + trace.output
     longest = int(need.max())
     reserve = longest if max_len is None else max_len
@@ -293,7 +349,8 @@ def simulate_serving(
         while arrived < trace.n and trace.arrival[order[arrived]] <= step:
             waiting.append(int(order[arrived]))
             arrived += 1
-        while waiting:
+        joining = batching == "continuous" or not running
+        while waiting and joining:
             r = waiting[0]
             if policy == "contiguous":
                 if (len(running) + 1) * reserve > capacity:
@@ -307,6 +364,8 @@ def simulate_serving(
         decoded = 0
         for r in list(running):
             if r not in running:  # preempted earlier in this step
+                continue
+            if generated[r] == trace.output[r]:  # done, but held by a static batch
                 continue
             if policy == "paged":
                 while not pool.can_append(r):
@@ -329,8 +388,9 @@ def simulate_serving(
             used = int(sum(trace.prompt[r] + generated[r] for r in running))
             reserved = len(running) * reserve
         rows.append((decoded, used, reserved))
-        for r in list(running):
-            if generated[r] == trace.output[r]:
+        done = [r for r in running if generated[r] == trace.output[r]]
+        if batching == "continuous" or len(done) == len(running):
+            for r in done:
                 running.remove(r)
                 finished[r] = step
                 if policy == "paged":

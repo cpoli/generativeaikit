@@ -84,7 +84,36 @@ they do not?
 
    The error falls as :math:`1/T`, the next term of the expansion.
 
-3. Online softmax with values
+3. Binarized networks: where the estimator is exact
+---------------------------------------------------
+
+From :doc:`/api/gallery/efficiency/quantization/plot_22_binary_networks`.
+BinaryConnect also rounds at random: :math:`w^b = 1` with probability
+:math:`\operatorname{clip}((w + 1)/2, 0, 1)`, else :math:`-1`. Compute the mean of
+:math:`w^b`. What is its derivative with respect to :math:`w`?
+
+.. dropdown:: Solution
+
+   With :math:`p` the probability of 1, the mean is :math:`2p - 1 = \operatorname{clip}(w, -1, 1)`.
+   Its derivative is 1 for :math:`|w| < 1` and 0 outside, which is the straight-through gradient.
+
+   .. doctest::
+
+      >>> from generativeaikit import neural as nn
+      >>> w = np.array([-1.5, -0.5, 0.0, 0.3, 2.0])
+      >>> p = np.clip((w + 1) / 2, 0, 1)
+      >>> draws = np.random.default_rng(0).random((100_000, 5)) < p
+      >>> bool(np.allclose((2 * draws - 1).mean(axis=0), np.clip(w, -1, 1), atol=0.02))
+      True
+      >>> x = nn.Tensor(w, requires_grad=True)
+      >>> ef.binarize(x).sum().backward()
+      >>> x.grad.tolist()
+      [0.0, 1.0, 1.0, 1.0, 0.0]
+
+   So the estimator is the exact gradient of the expected weight. It is biased as a gradient of
+   the loss, which is not linear in the weights.
+
+4. Online softmax with values
 -----------------------------
 
 From :doc:`/api/gallery/efficiency/attention/plot_09_online_softmax`. Extend
@@ -110,7 +139,66 @@ vector :math:`v`, and show that one pass gives
       >>> bool(np.allclose(acc / d, ef.online_softmax(x).probs @ V))
       True
 
-4. Switch Transformers: the auxiliary loss at :math:`P = f`
+5. Adapters: why they cannot be merged
+--------------------------------------
+
+From :doc:`/api/gallery/efficiency/adaptation/plot_23_adapters`.
+A LoRA update merges into the frozen weight after training. Can an adapter be merged in the
+same way? Look at :math:`f(x) + f(-x) - 2 f(0)` for the adapted layer :math:`f`.
+
+.. dropdown:: Solution
+
+   The expression is zero for every affine map :math:`f(x) = xW + b`. LoRA keeps the layer affine,
+   so one matrix can replace it. The adapter has a nonlinearity inside:
+
+   .. doctest::
+
+      >>> from generativeaikit import neural as nn
+      >>> x = np.random.default_rng(1).normal(size=(4, 6))
+      >>> def bend(f):
+      ...     f0, up, down = (f(nn.Tensor(a)).data for a in (0 * x, x, -x))
+      ...     return float(np.abs(up + down - 2 * f0).max())
+      >>> lora = ef.LoRALinear(nn.Linear(6, 4, rng=0), rank=2, rng=1)
+      >>> adapter = ef.AdapterLinear(nn.Linear(6, 4, rng=0), bottleneck=2, rng=1)
+      >>> for layer in (lora, adapter):  # stand-ins for trained weights
+      ...     for p in ef.trainable_parameters(layer):
+      ...         p.data = np.random.default_rng(2).normal(size=p.shape)
+      >>> bend(lora) < 1e-12, bend(adapter) > 0.1
+      (True, True)
+
+   It cannot be merged: an adapter stays in the network as two more layers, run one after the
+   other, at every step of inference.
+
+6. Prefix tuning: a fading share of the attention
+-------------------------------------------------
+
+From :doc:`/api/gallery/efficiency/adaptation/plot_24_prefix_tuning`.
+Suppose every score is equal. What share of a token's attention goes to a prefix of length
+:math:`L` at position :math:`t`? By how much must the prefix scores exceed the others to
+hold half of the attention at :math:`t = 1000` with :math:`L = 10`?
+
+.. dropdown:: Solution
+
+   Token :math:`t` sees :math:`L + t` keys, so the share is :math:`L / (L + t)`. With prefix scores
+   higher by :math:`\delta` it is :math:`L e^\delta / (L e^\delta + t)`, which is one half at
+   :math:`\delta = \log(t / L)`.
+
+   .. doctest::
+
+      >>> def share(t, L=10, delta=0.0):
+      ...     z = np.exp(np.concatenate([np.full(L, delta), np.zeros(t)]))
+      ...     return float(z[:L].sum() / z.sum())
+      >>> [round(share(t), 3) for t in (1, 10, 100, 1000)]
+      [0.909, 0.5, 0.091, 0.01]
+      >>> round(float(np.log(1000 / 10)), 2)
+      4.61
+      >>> bool(np.isclose(share(1000, delta=np.log(100)), 0.5))
+      True
+
+   The advantage needed grows only as the logarithm of the context, so trained keys can keep a
+   short prefix in control of a long text.
+
+7. Switch Transformers: the auxiliary loss at :math:`P = f`
 -----------------------------------------------------------
 
 From :doc:`/api/gallery/efficiency/experts/plot_12_switch`. Show that when
@@ -135,7 +223,7 @@ maximizes it?
       >>> aux([8] * 8), aux([9, 8, 8, 8, 8, 8, 8, 7]), aux([64, 0, 0, 0, 0, 0, 0, 0])
       (1.0, 1.00390625, 8.0)
 
-5. LLM.int8(): the float share of the product
+8. LLM.int8(): the float share of the product
 ---------------------------------------------
 
 From :doc:`/api/gallery/efficiency/quantization/plot_13_llm_int8`. Count the
@@ -169,7 +257,7 @@ threshold. What fraction of features is kept in float?
    the threshold past the moderate feature puts it back in int8, where its
    large range costs precision for the whole row.
 
-6. FlashAttention: the SRAM size
+9. FlashAttention: the SRAM size
 --------------------------------
 
 From :doc:`/api/gallery/efficiency/attention/plot_14_flash_attention`. Hold
@@ -199,8 +287,67 @@ roughly as :math:`1/M` until a single tile holds all keys.
    all :math:`N` keys: the traffic is then close to the :math:`\Theta(N d)`
    floor of reading the inputs once.
 
-7. QLoRA: the NF4 block size
-----------------------------
+10. Orca: what static batching wastes
+-------------------------------------
+
+From :doc:`/api/gallery/efficiency/serving/plot_25_orca`.
+Output lengths are uniform on 8 to 128. What fraction of the slots does static batching
+waste on average in batches of 1, 2, 4, 8, 16 and 32, and what is the limit?
+
+.. dropdown:: Solution
+
+   A batch of :math:`n` holds its :math:`n` slots for :math:`\max_i o_i` steps, so over many batches
+   the waste is :math:`1 - E[o] / E[\max_i o_i]`. The maximum has distribution function
+   :math:`F(o)^n`:
+
+   .. doctest::
+
+      >>> o = np.arange(8, 129)
+      >>> cdf = np.arange(1, 122) / 121
+      >>> for n in (1, 2, 4, 8, 16, 32):
+      ...     longest = float((o * np.diff(np.concatenate([[0], cdf**n]))).sum())
+      ...     print(n, round(1 - float(o.mean()) / longest, 3))
+      1 0.0
+      2 0.229
+      4 0.348
+      8 0.409
+      16 0.44
+      32 0.455
+
+   The limit is :math:`1 - 68/128 = 0.469`. Most of the loss is there with batches of 8. Output
+   lengths with a longer tail waste more, since the mean moves away from the maximum.
+
+11. SmoothQuant: why one half
+-----------------------------
+
+From :doc:`/api/gallery/efficiency/quantization/plot_26_smoothquant`.
+Show that :math:`\alpha = 1/2` minimizes :math:`\max(\max|X_{:,j}|/s_j,\; s_j \max|W_{j,:}|)`
+for each feature :math:`j`. What is the minimum?
+
+.. dropdown:: Solution
+
+   Write :math:`a` and :math:`w` for the two maxima. The product of :math:`a/s` and :math:`s w` is
+   :math:`a w` whatever :math:`s` is, so the larger of them is at least :math:`\sqrt{a w}`, with
+   equality when they are equal: :math:`s = \sqrt{a / w}`, which is :math:`\alpha = 1/2`.
+
+   .. doctest::
+
+      >>> rng = np.random.default_rng(0)
+      >>> X, W = rng.normal(size=(50, 4)) * [1, 1, 40, 1], rng.normal(size=(4, 3))
+      >>> a, w = np.abs(X).max(axis=0), np.abs(W).max(axis=1)
+      >>> def worst(s):
+      ...     return np.maximum(a / s, s * w)
+      >>> best = worst(ef.smooth_scales(a, W, 0.5))
+      >>> bool(np.allclose(best, np.sqrt(a * w)))
+      True
+      >>> all(bool(np.all(worst(ef.smooth_scales(a, W, t)) > best)) for t in (0.0, 0.3, 0.7, 1.0))
+      True
+
+   This bounds each feature on its own. The perplexity depends on all of them together and on
+   both grids, which is why the sweep in the example has its minimum near 0.6.
+
+12. QLoRA: the NF4 block size
+-----------------------------
 
 From :doc:`/api/gallery/efficiency/adaptation/plot_19_qlora`. Quantize with
 ``quantize_to_levels`` at block sizes 16, 64 and 256. How does the relative
@@ -228,3 +375,32 @@ the float scales are counted?
    Block size 64, the paper's choice, costs half a bit per weight; QLoRA's
    double quantization stores the scales in 8 bits to bring that down to
    about 0.127 bits.
+
+13. Rotations: bits saved on an outlier
+---------------------------------------
+
+From :doc:`/api/gallery/efficiency/quantization/plot_27_rotations`.
+Take a Gaussian vector of :math:`n` entries and add 100 to one of them. By what factor does
+a random Hadamard rotation lower its incoherence for :math:`n = 16, 256` and 4096, and how
+many bits is that worth on an absmax grid?
+
+.. dropdown:: Solution
+
+   The outlier gives :math:`\mu \approx \sqrt n` as long as it dominates the norm. The rotation
+   spreads it into :math:`n` entries of size :math:`100/\sqrt n`. The grid step is proportional to
+   :math:`\mu`, and one bit halves it, so the gain is :math:`\log_2` of the ratio.
+
+   .. doctest::
+
+      >>> rng = np.random.default_rng(0)
+      >>> for n in (16, 256, 4096):
+      ...     x = rng.normal(size=n)
+      ...     x[0] += 100
+      ...     before, after = ef.incoherence(x), ef.incoherence(x @ ef.random_rotation(n))
+      ...     print(n, round(before, 1), round(after, 1), f"{np.log2(before / after):.1f} bits")
+      16 4.0 1.1 1.9 bits
+      256 15.8 1.4 3.5 bits
+      4096 53.8 3.0 4.2 bits
+
+   For :math:`n = 4096` the Gaussian part is no longer small beside the spread outlier, and its
+   own largest entry sets the scale.

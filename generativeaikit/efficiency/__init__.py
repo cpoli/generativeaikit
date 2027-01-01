@@ -2,8 +2,9 @@
 
 From Optimal Brain Damage (1989) and the first mixtures of experts (1991) to model
 compression, knowledge distillation, magnitude pruning, the lottery ticket, integer-only
-inference, online softmax, Switch routing, LoRA, LLM.int8(), GPTQ, FlashAttention,
-SparseGPT, heavy-hitter KV eviction, AWQ, QLoRA's NF4, PagedAttention and ternary
+inference, binarized networks, online softmax, adapters, prefix tuning, Switch routing,
+LoRA, LLM.int8(), GPTQ, SmoothQuant, FlashAttention, Orca's continuous batching, SparseGPT,
+heavy-hitter KV eviction, AWQ, QuIP's rotations, QLoRA's NF4, PagedAttention and ternary
 BitNet b1.58. The compression methods are applied to one trained TinyGPT checkpoint and
 judged by perplexity; the systems methods count memory traffic and KV slots on
 simulated traces. Everything trains on :mod:`generativeaikit.neural`.

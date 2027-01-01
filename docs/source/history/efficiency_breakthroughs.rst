@@ -16,16 +16,18 @@ method is a way of exploiting that slack. Five lines of work run through this pa
 Surgeon (1993) chose which, Han's deep compression (2015) chained pruning with weight
 sharing and Huffman coding, Frankle and Carbin's lottery tickets (2019) showed the sparse
 network could have been trained from the start, and SparseGPT (2023) brought one-shot OBS to
-large models. *Quantization* stores fewer bits: integer-only inference (2018), LLM.int8()'s
-outlier split (2022), GPTQ's Hessian-aware rounding (2022), AWQ's activation-aware scaling
+large models. *Quantization* stores fewer bits: networks trained with one-bit weights (2016),
+integer-only inference (2018), LLM.int8()'s outlier split (2022), GPTQ's Hessian-aware rounding
+(2022), SmoothQuant's rescaling (2022), AWQ's activation-aware scaling (2023), QuIP's rotations
 (2023), and finally BitNet b1.58 (2024), which trains ternary weights from scratch.
 *Distillation* moves a function into a smaller model, from Bucila's MUNGE pseudo-data (2006)
 to Hinton's temperature-softened targets (2015). *Conditional computation* routes each input
 to a few experts, from Jacobs' adaptive mixtures (1991) to the noisy top-k gate (2017) and the
-Switch Transformer (2021). *Adaptation and serving* cut the cost of using a model: LoRA (2021)
-and QLoRA (2023) train only a low-rank update, the online softmax (2018) and FlashAttention
-(2022) compute attention without materializing it, H2O (2023) evicts cache entries, and
-PagedAttention (2023) allocates the KV cache in pages.
+Switch Transformer (2021). *Adaptation and serving* cut the cost of using a model: adapters
+(2019) and prefix tuning (2021) add a few trained parameters to a frozen model, LoRA (2021) and
+QLoRA (2023) train only a low-rank update, the online softmax (2018) and FlashAttention (2022)
+compute attention without materializing it, Orca (2022) batches requests token by token, H2O
+(2023) evicts cache entries, and PagedAttention (2023) allocates the KV cache in pages.
 
 This chronology traces the ideas behind :mod:`generativeaikit.efficiency`. Everything runs on tiny
 models: a character-level :class:`~generativeaikit.neural.TinyGPT` on the bundled Shakespeare corpus
@@ -196,6 +198,41 @@ networks with pruning, trained quantization and Huffman coding", ICLR 2016, `arX
 
 .. minigallery:: ../../examples/efficiency/pruning/plot_06_deep_compression.py
 
+2016 -- Binarized neural networks
+---------------------------------
+
+The sign function has no useful derivative, so a one-bit weight cannot follow its gradient.
+Bengio, Léonard and Courville (2013) studied the *straight-through estimator* that Hinton had
+suggested in a lecture: use the hard threshold forward and pretend it was the identity
+backward. Courbariaux, Bengio and David's BinaryConnect (2015) trained binary weights that way,
+keeping a real latent copy for the optimizer, and binarized networks (2016) did the same to the
+activations:
+
+.. math::
+
+   x^b = \operatorname{sign}(x), \qquad
+   \frac{\partial L}{\partial x} := \frac{\partial L}{\partial x^b}\,
+   \mathbf 1_{|x| \le 1} .
+
+A product of sign vectors is then an XNOR and a bit count. The estimator is still how
+quantization-aware training works, BitNet included.
+
+*Implementation:* :func:`generativeaikit.efficiency.systems.binary.binarize`,
+:class:`~generativeaikit.efficiency.systems.binary.BinaryMLP` and
+:func:`~generativeaikit.efficiency.systems.binary.xnor_matmul`. The example compares networks
+trained binary with networks binarized after training, over the width, and checks that the
+loss has a zero numerical derivative where the estimator does not.
+
+*References:* Y. Bengio, N. Léonard and A. Courville, "Estimating or propagating gradients
+through stochastic neurons for conditional computation", 2013, `arXiv:1308.3432
+<https://arxiv.org/abs/1308.3432>`__; M. Courbariaux, Y. Bengio and J.-P. David,
+"BinaryConnect: training deep neural networks with binary weights during propagations",
+NeurIPS 2015, `arXiv:1511.00363 <https://arxiv.org/abs/1511.00363>`__; I. Hubara, M.
+Courbariaux, D. Soudry, R. El-Yaniv and Y. Bengio, "Binarized neural networks", NeurIPS 2016,
+`arXiv:1602.02830 <https://arxiv.org/abs/1602.02830>`__.
+
+.. minigallery:: ../../examples/efficiency/quantization/plot_22_binary_networks.py
+
 2017 -- Sparsely-gated mixture of experts
 -----------------------------------------
 
@@ -269,6 +306,32 @@ one-pass result.
 
 .. minigallery:: ../../examples/efficiency/attention/plot_09_online_softmax.py
 
+2019 -- Adapters
+----------------
+
+Fine-tuning made one pretrained model serve many tasks, at the price of a full copy of the
+weights for each. Houlsby and colleagues froze the model and trained a small bottleneck with a
+skip connection after every sublayer:
+
+.. math::
+
+   \operatorname{adapter}(h) = h + \phi(h D + b_D)\, U + b_U, \qquad
+   D \in \mathbb R^{d \times m},\; U \in \mathbb R^{m \times d},\; m \ll d .
+
+On GLUE the adapters came within 0.4% of full fine-tuning with 3.6% more parameters per task.
+This started parameter-efficient fine-tuning; LoRA later removed the extra layer at inference.
+
+*Implementation:* :class:`generativeaikit.efficiency.systems.adapters.AdapterLinear` and
+:func:`~generativeaikit.efficiency.systems.adapters.apply_adapters`. The example adapts the
+TinyGPT to upper-case text over the bottleneck width, against full fine-tuning, and checks the
+parameter count, that the base stays untouched and that a fresh adapter is the identity.
+
+*References:* N. Houlsby, A. Giurgiu, S. Jastrzebski, B. Morrone, Q. de Laroussilhe, A.
+Gesmundo, M. Attariyan and S. Gelly, "Parameter-efficient transfer learning for NLP", ICML 2019,
+PMLR 97, 2790-2799, `PMLR <https://proceedings.mlr.press/v97/houlsby19a.html>`__.
+
+.. minigallery:: ../../examples/efficiency/adaptation/plot_23_adapters.py
+
 2019 -- The lottery ticket hypothesis
 -------------------------------------
 
@@ -294,6 +357,32 @@ mask at each density.
 trainable neural networks", ICLR 2019, `arXiv:1803.03635 <https://arxiv.org/abs/1803.03635>`__.
 
 .. minigallery:: ../../examples/efficiency/pruning/plot_10_lottery_ticket.py
+
+2021 -- Prefix and prompt tuning
+--------------------------------
+
+GPT-3 was steered by words in its context. Li and Liang replaced the words by vectors trained
+for the task: :math:`L` extra keys and values in every attention layer of a frozen model,
+
+.. math::
+
+   \operatorname{softmax}\!\left(\frac{Q\,[P_K; K]^\top}{\sqrt{d_h}}\right)[P_V; V] .
+
+Lester, Al-Rfou and Constant trained only :math:`L` input embeddings and found that this prompt
+tuning catches up with full fine-tuning as the pretrained model grows.
+
+*Implementation:* :class:`generativeaikit.efficiency.systems.adapters.PrefixAttention` and
+:func:`~generativeaikit.efficiency.systems.adapters.apply_prefix`. The example sweeps the prefix
+length on the upper-case task, where a model this small still does better with adapters, and
+recomputes one tuned attention layer in plain NumPy.
+
+*References:* X. L. Li and P. Liang, "Prefix-tuning: optimizing continuous prompts for
+generation", ACL-IJCNLP 2021, 4582-4597, `doi:10.18653/v1/2021.acl-long.353
+<https://doi.org/10.18653/v1/2021.acl-long.353>`__; B. Lester, R. Al-Rfou and N. Constant, "The
+power of scale for parameter-efficient prompt tuning", EMNLP 2021, 3045-3059,
+`doi:10.18653/v1/2021.emnlp-main.243 <https://doi.org/10.18653/v1/2021.emnlp-main.243>`__.
+
+.. minigallery:: ../../examples/efficiency/adaptation/plot_24_prefix_tuning.py
 
 2021 -- LoRA
 ------------
@@ -393,6 +482,30 @@ memory-efficient exact attention with IO-awareness", NeurIPS 2022, `arXiv:2205.1
 
 .. minigallery:: ../../examples/efficiency/attention/plot_14_flash_attention.py
 
+2022 -- Orca: continuous batching
+---------------------------------
+
+Servers batched whole requests, so every answer waited for the longest one in its batch. Yu and
+colleagues scheduled single iterations instead: after each token the finished requests leave
+and waiting ones join. A static batch does useful work in only a fraction
+
+.. math::
+
+   \frac{\operatorname{mean}_i\, o_i}{\max_i o_i}
+
+of its slots, for output lengths :math:`o_i`; continuous batching fills the rest. Every major
+inference server now works this way.
+
+*Implementation:* :func:`generativeaikit.efficiency.systems.serving.simulate_serving` with
+``batching="static"`` or ``"continuous"``. The example compares latency and tokens per step over
+the arrival rate, and checks the static schedule against one computed by hand.
+
+*References:* G.-I. Yu, J. S. Jeong, G.-W. Kim, S. Kim and B.-G. Chun, "Orca: a distributed
+serving system for transformer-based generative models", OSDI 2022, 521-538, `USENIX
+<https://www.usenix.org/conference/osdi22/presentation/yu>`__.
+
+.. minigallery:: ../../examples/efficiency/serving/plot_25_orca.py
+
 2022 -- GPTQ
 ------------
 
@@ -416,6 +529,32 @@ post-training quantization for generative pre-trained transformers", ICLR 2023,
 `arXiv:2210.17323 <https://arxiv.org/abs/2210.17323>`__.
 
 .. minigallery:: ../../examples/efficiency/quantization/plot_15_gptq.py
+
+2022 -- SmoothQuant
+-------------------
+
+LLM.int8() needed a floating-point branch for the outlier features. Xiao and colleagues noticed
+that the weights reading those features are easy to quantize, and moved part of the range from
+one factor to the other:
+
+.. math::
+
+   X W = (X S^{-1})(S W), \qquad
+   s_j = \frac{\max|X_{:,j}|^{\alpha}}{\max|W_{j,:}|^{1 - \alpha}} .
+
+The preceding normalization absorbs :math:`S^{-1}`, so weights and activations both run in
+int8 at no extra cost.
+
+*Implementation:* :func:`generativeaikit.efficiency.systems.rotation.smooth_scales` and
+:func:`~generativeaikit.efficiency.systems.rotation.quantized_matmul`. The example plants outliers
+of growing size in the TinyGPT, compares plain and smoothed int8 with one activation scale per
+tensor, sweeps :math:`\alpha` at 4 bits, and checks that the product is unchanged.
+
+*References:* G. Xiao, J. Lin, M. Seznec, H. Wu, J. Demouth and S. Han, "SmoothQuant: accurate
+and efficient post-training quantization for large language models", ICML 2023, PMLR 202,
+38087-38099, `arXiv:2211.10438 <https://arxiv.org/abs/2211.10438>`__.
+
+.. minigallery:: ../../examples/efficiency/quantization/plot_26_smoothquant.py
 
 2023 -- SparseGPT
 -----------------
@@ -533,6 +672,35 @@ compression and acceleration", MLSys 2024, `arXiv:2306.00978
 <https://arxiv.org/abs/2306.00978>`__.
 
 .. minigallery:: ../../examples/efficiency/quantization/plot_20_awq.py
+
+2023 -- QuIP and QuaRot: rotations
+----------------------------------
+
+The step of an absmax grid is set by the largest entry. Chee and colleagues measured this by the
+incoherence
+
+.. math::
+
+   \mu(A) = \frac{\max_{ij}|A_{ij}|}{\lVert A \rVert_F / \sqrt{mn}} ,
+
+lowered it by multiplying the weights with random orthogonal matrices, and reached usable 2-bit
+weights with proved error bounds. QuaRot (2024) applied randomized Hadamard rotations
+:math:`x W = (x U)(U^\top W)` to weights, activations and KV cache, for 4-bit inference with no
+outliers left to treat separately.
+
+*Implementation:* :func:`generativeaikit.efficiency.systems.rotation.random_rotation`,
+:func:`~generativeaikit.efficiency.systems.rotation.hadamard` and
+:func:`~generativeaikit.efficiency.systems.rotation.incoherence`. The example compares plain,
+rotated and smoothed products over the bits. SmoothQuant wins when the outliers sit in fixed
+features, and only the rotation helps when they move from token to token.
+
+*References:* J. Chee, Y. Cai, V. Kuleshov and C. De Sa, "QuIP: 2-bit quantization of large
+language models with guarantees", NeurIPS 2023, `arXiv:2307.13304
+<https://arxiv.org/abs/2307.13304>`__; S. Ashkboos, A. Mohtashami, M. L. Croci, B. Li, P.
+Cameron, M. Jaggi, D. Alistarh, T. Hoefler and J. Hensman, "QuaRot: outlier-free 4-bit inference
+in rotated LLMs", 2024, `arXiv:2404.00456 <https://arxiv.org/abs/2404.00456>`__.
+
+.. minigallery:: ../../examples/efficiency/quantization/plot_27_rotations.py
 
 2024 -- BitNet b1.58
 --------------------

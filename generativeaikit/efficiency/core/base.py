@@ -56,7 +56,14 @@ class Quantized:
     levels: Array | None = None
 
     def dequantize(self) -> Array:
-        """The real values the codes stand for, in float64."""
+        """The real values the codes stand for.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(q - zero) * scale``, or ``levels[q] * scale`` with a codebook; float64, the
+            shape of ``q``.
+        """
         if self.levels is not None:
             return np.asarray(self.levels[self.q] * self.scale, dtype=np.float64)
         return np.asarray((self.q - self.zero) * self.scale, dtype=np.float64)
@@ -90,7 +97,13 @@ class IntegerMatmul:
     shift: int
 
     def dequantize(self) -> Array:
-        """The real output ``S3 (q3 - Z3)``."""
+        """The real output ``S3 (q3 - Z3)``.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(N, out)`` float64 approximation of ``x @ W``.
+        """
         return self.scale * (self.q.astype(np.float64) - self.zero)
 
 
@@ -171,7 +184,7 @@ class AWQResult:
 
     @property
     def error(self) -> float:
-        """The reconstruction error at the chosen exponent."""
+        """The error ``||X W - X W_hat||_F^2`` at :attr:`alpha`, the smallest of :attr:`errors`."""
         return float(np.min(self.errors))
 
 
@@ -191,7 +204,13 @@ class SharedWeights:
     codes: Array
 
     def weight(self) -> Array:
-        """The shared weight matrix, zero where pruned."""
+        """Look every code up in the codebook.
+
+        Returns
+        -------
+        numpy.ndarray
+            The shared weights, the shape of ``codes``, zero where pruned.
+        """
         out: Array = np.where(self.codes < 0, 0.0, self.codebook[np.maximum(self.codes, 0)])
         return out
 
@@ -242,7 +261,7 @@ class AttentionResult:
 
     @property
     def traffic(self) -> int:
-        """Reads plus writes."""
+        """Elements moved to or from slow memory, :attr:`reads` plus :attr:`writes`."""
         return self.reads + self.writes
 
 
@@ -266,7 +285,7 @@ class Requests:
 
     @property
     def n(self) -> int:
-        """Number of requests."""
+        """The number of requests in the trace."""
         return int(self.arrival.size)
 
 
@@ -299,7 +318,10 @@ class ServingResult:
 
     @property
     def waste(self) -> float:
-        """Fraction of allocated slots that hold no token, averaged over steps."""
+        """Fraction of allocated slots that hold no token, in ``[0, 1]``.
+
+        Averaged over the steps with at least one slot allocated; 0 if there are none.
+        """
         busy = self.reserved > 0
         if not busy.any():
             return 0.0
@@ -307,7 +329,10 @@ class ServingResult:
 
     @property
     def throughput(self) -> float:
-        """The mean batch size, which is the number of tokens generated per step."""
+        """Tokens decoded per step, the mean of :attr:`running` over all steps.
+
+        Tokens that a preemption later discards are counted too.
+        """
         return float(np.mean(self.running))
 
 
@@ -331,7 +356,7 @@ class EvictionResult:
 
     @property
     def error(self) -> float:
-        """Relative error ``||out - full|| / ||full||``."""
+        """Relative Frobenius error ``||out - full|| / ||full||`` of the bounded cache."""
         return float(np.linalg.norm(self.out - self.full) / np.linalg.norm(self.full))
 
 
@@ -358,7 +383,11 @@ class RoutingStats:
 
     @property
     def utilization(self) -> Array:
-        """Fraction of the routed tokens that each expert processed."""
+        """``(E,)`` share of the processed assignments that went to each expert.
+
+        The shares sum to 1, and a balanced layer has ``1 / E`` everywhere. Dropped
+        assignments are not counted.
+        """
         total = max(int(self.load.sum()), 1)
         return np.asarray(self.load / total, dtype=np.float64)
 

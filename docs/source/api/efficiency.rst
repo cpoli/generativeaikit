@@ -54,10 +54,28 @@ GPTQ and AWQ
 .. automodule:: generativeaikit.efficiency.systems.gptq
    :members:
 
+SmoothQuant and rotations
+-------------------------
+
+.. automodule:: generativeaikit.efficiency.systems.rotation
+   :members:
+
+Binarized networks
+------------------
+
+.. automodule:: generativeaikit.efficiency.systems.binary
+   :members:
+
 BitNet
 ------
 
 .. automodule:: generativeaikit.efficiency.systems.bitnet
+   :members:
+
+Adapters and prefix tuning
+--------------------------
+
+.. automodule:: generativeaikit.efficiency.systems.adapters
    :members:
 
 LoRA and QLoRA
@@ -84,8 +102,8 @@ Online softmax and FlashAttention
 .. automodule:: generativeaikit.efficiency.systems.flash
    :members:
 
-KV-cache eviction and paged serving
------------------------------------
+Batching, paged serving and KV-cache eviction
+---------------------------------------------
 
 .. automodule:: generativeaikit.efficiency.systems.serving
    :members:

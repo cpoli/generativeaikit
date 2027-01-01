@@ -42,6 +42,13 @@
   `CellNet`, `BidirectionalNet`, `unitary_matrix`, `Reservoir`, `echo_state_reservoir`,
   `reservoir_states`, `ridge_readout`, `memory_capacity`, `latch_stream`, `neighbour_sum`,
   `adding_problem` and `mackey_glass`.
+- `efficiency`: six more breakthroughs in the history, each with an example and an exercise:
+  binarized networks, adapters, prefix tuning, continuous batching, SmoothQuant, and the
+  rotations of QuIP and QuaRot. New functions and classes: `binarize`, `BinaryLinear`,
+  `BinaryMLP`, `xnor_matmul`, `AdapterLinear`, `apply_adapters`, `PrefixAttention`,
+  `apply_prefix`, `smooth_scales`, `hadamard`, `random_rotation`, `incoherence` and
+  `quantized_matmul`. `simulate_serving` takes `batching="static"` (default `"continuous"`,
+  as before).
 - `ngrams`: six more breakthroughs in the history, each with an example and an exercise:
   Laplace's rule and additive smoothing, the noisy channel, the cache language model, PPM and
   Witten-Bell smoothing, absolute discounting and maximum-entropy models. New functions and
@@ -182,6 +189,8 @@
   function returns.
 - `flows`: the API reference describes every parameter, with its shape, and what each
   function returns, with log-determinants in nats.
+- `efficiency`: the API reference describes every parameter, with its shape, and what each
+  function returns.
 - `neural`: large arrays reuse freed memory instead of asking the operating system for
   fresh pages. On an Apple M4 a `SMALL_100K` training step takes roughly a fifth less time
   and peak memory falls by about 40%; results are bit-identical. Up to 256 MiB of freed

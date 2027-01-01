@@ -33,6 +33,12 @@ GPT_STEPS = 4000
 def tokenizer() -> datasets.CharTokenizer:
     """The 84-character tokenizer of the bundled Shakespeare corpus.
 
+    Returns
+    -------
+    generativeaikit.datasets.CharTokenizer
+        One token per character of the training and validation texts; cached, so every
+        call returns the same object.
+
     Examples
     --------
     >>> from generativeaikit import efficiency as ef
@@ -52,7 +58,17 @@ def _corpus(split: str) -> Array:
 
 
 def corpus(split: str = "train") -> Array:
-    """The ``"train"`` or ``"val"`` Shakespeare text as read-only token ids.
+    """The bundled Shakespeare text as token ids.
+
+    Parameters
+    ----------
+    split : {"train", "val"}
+        Which part of the corpus.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` int64 ids of :func:`tokenizer`, cached and read-only.
 
     Examples
     --------
@@ -71,6 +87,27 @@ def perplexity(model: nn.TinyGPT, ids: Array, windows: int = 256, start: int = 0
 
     The windows ``ids[start + i(T + 1) : start + (i + 1)(T + 1)]`` for ``i < windows``
     and context ``T`` are fixed, so every compressed model is scored on the same tokens.
+
+    Parameters
+    ----------
+    model : generativeaikit.neural.TinyGPT
+        The language model.
+    ids : numpy.ndarray
+        ``(n,)`` token ids, with ``n >= start + windows (T + 1)``.
+    windows : int
+        Number of windows scored.
+    start : int
+        Index in ``ids`` of the first window.
+
+    Returns
+    -------
+    float
+        The perplexity: 1 for perfect prediction, the vocabulary size for a uniform guess.
+
+    Raises
+    ------
+    ValueError
+        ``ids`` is too short for the windows.
 
     Examples
     --------
@@ -102,11 +139,35 @@ def train_lm(
     seed: int = 0,
     params: list[nn.Tensor] | None = None,
 ) -> nn.TrainResult:
-    """AdamW with warmup and cosine decay on random windows of ``ids``.
+    """Train a language model in place with AdamW on random windows of ``ids``.
 
-    ``model`` is a :class:`~generativeaikit.neural.TinyGPT`, possibly with layers swapped by
-    :func:`~generativeaikit.efficiency.apply_lora` or :func:`~generativeaikit.efficiency.bitnet`;
-    ``params`` restricts the update to some parameters (the adapters).
+    The learning rate warms up over the first ``min(100, steps // 10)`` steps, then follows
+    a cosine decay. Gradients are clipped to norm 1 and there is no weight decay.
+
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        A :class:`~generativeaikit.neural.TinyGPT`, possibly with layers swapped by
+        :func:`~generativeaikit.efficiency.apply_lora` or
+        :func:`~generativeaikit.efficiency.bitnet`.
+    ids : numpy.ndarray
+        ``(n,)`` training token ids.
+    steps : int
+        Optimizer steps.
+    batch : int
+        Windows per step, each of the model's context length.
+    lr : float
+        Peak learning rate.
+    seed : int
+        Seed of the window sampling.
+    params : list of generativeaikit.neural.Tensor, optional
+        Parameters to update, such as the adapters from
+        :func:`~generativeaikit.efficiency.trainable_parameters`; by default all of them.
+
+    Returns
+    -------
+    generativeaikit.neural.TrainResult
+        The training record, with the loss at every step.
     """
     gpt = model
     assert isinstance(gpt, nn.TinyGPT)
@@ -131,6 +192,11 @@ def load_gpt() -> nn.TinyGPT:
     Produced by ``scripts/checkpoints/efficiency.py`` (:data:`GPT_STEPS` steps of
     :func:`train_lm`); every quantization and pruning experiment compresses it.
 
+    Returns
+    -------
+    generativeaikit.neural.TinyGPT
+        A new float64 model at every call, over the vocabulary of :func:`tokenizer`.
+
     Examples
     --------
     >>> from generativeaikit import efficiency as ef
@@ -146,5 +212,16 @@ def load_gpt() -> nn.TinyGPT:
 
 
 def copy_model(model: M) -> M:
-    """An independent deep copy of ``model``, so compression never touches the original."""
+    """An independent deep copy of ``model``, so compression never touches the original.
+
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        The model to copy.
+
+    Returns
+    -------
+    generativeaikit.neural.Module
+        A copy of the same class that shares no arrays with ``model``.
+    """
     return copy.deepcopy(model)

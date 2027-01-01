@@ -80,11 +80,29 @@ class LoRALinear(nn.Module):
         self.scale = (rank if alpha is None else float(alpha)) / rank
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
+        """The base layer's output plus the scaled low-rank update.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(..., in)`` inputs.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(..., out)`` outputs ``x W + b + (alpha / r) x A B``.
+        """
         out: nn.Tensor = self.base(x) + (x @ self.A) @ self.B * self.scale
         return out
 
     def delta(self) -> Array:
-        """The weight update ``(alpha / r) A B``."""
+        """The weight update ``Delta W = (alpha / r) A B``.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(in, out)`` matrix of rank at most ``r``, zero before training.
+        """
         return np.asarray(self.scale * self.A.data @ self.B.data)
 
 
@@ -159,6 +177,16 @@ def merge_lora(model: nn.Module) -> nn.Module:
 
     The merged model computes the same function with no extra inference cost.
 
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        A model returned by :func:`apply_lora`; it is not modified.
+
+    Returns
+    -------
+    generativeaikit.neural.Module
+        The merged copy. The parameters of the merged layers are trainable again.
+
     Examples
     --------
     >>> import numpy as np
@@ -188,6 +216,16 @@ def _walk_lora(model: nn.Module) -> list[tuple[str, LoRALinear]]:
 
 def trainable_parameters(model: nn.Module) -> list[nn.Tensor]:
     """The parameters with ``requires_grad`` set: the adapters of a LoRA model.
+
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        Any model; for one from :func:`apply_lora` these are the ``A`` and ``B`` matrices.
+
+    Returns
+    -------
+    list of generativeaikit.neural.Tensor
+        The parameters themselves, not copies, ready to pass to an optimizer.
 
     Examples
     --------

@@ -58,16 +58,51 @@ class MixtureOfExperts(nn.Module):
         self.gate = nn.Linear(n_in, n_experts, rng=g, init=nn.xavier_normal)
 
     def gates(self, x: nn.Tensor) -> nn.Tensor:
-        """``(N, E)`` gate probabilities ``softmax(x W_g)``."""
+        """The gate probabilities, the softmax of a linear map of ``x``.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(N, n_in)`` inputs.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(N, E)`` probabilities, each row summing to 1.
+        """
         return nn.softmax(self.gate(x))
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
-        """The blended prediction ``sum_i g_i o_i``."""
+        """The blended prediction ``sum_i g_i(x) o_i(x)``.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(N, n_in)`` inputs.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(N, n_out)`` predictions.
+        """
         out = nn.stack([e(x) for e in self.experts], axis=1)  # (N, E, out)
         return (out * self.gates(x).reshape((*x.shape[:-1], len(self.experts), 1))).sum(axis=1)
 
     def loss(self, x: nn.Tensor, d: Array) -> nn.Tensor:
-        """The mean competitive loss ``-log sum_i g_i exp(-||d - o_i||^2 / 2)``."""
+        """The competitive loss ``-log sum_i g_i exp(-||d - o_i||^2 / 2)``, averaged over rows.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(N, n_in)`` inputs.
+        d : numpy.ndarray
+            ``(N, n_out)`` targets.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            The scalar loss.
+        """
         out = nn.stack([e(x) for e in self.experts], axis=1)
         sq = ((out - nn.Tensor(np.asarray(d)[:, None, :])) ** 2).sum(axis=-1)
         return -nn.logsumexp(nn.log_softmax(self.gate(x)) - sq * 0.5, axis=-1).mean()
@@ -93,6 +128,7 @@ def load_balancing_loss(probs: nn.Tensor, expert: Array, n_experts: int | None =
     Returns
     -------
     generativeaikit.neural.Tensor
+        The scalar loss, before any weighting.
 
     References
     ----------
@@ -116,6 +152,16 @@ def importance_loss(gates: nn.Tensor) -> nn.Tensor:
     """Squared coefficient of variation of the per-expert importance ``sum_x g_i(x)``.
 
     Uses the population variance; zero exactly when every expert has equal importance.
+
+    Parameters
+    ----------
+    gates : generativeaikit.neural.Tensor
+        ``(N, E)`` gate values, such as ``gate_values`` of a :class:`MoELayer`.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        The scalar loss, before any weighting.
 
     References
     ----------
@@ -215,12 +261,37 @@ class MoELayer(nn.Module):
         self.stats: RoutingStats | None = None
 
     def capacity(self, tokens: int) -> int | None:
-        """Assignments each expert accepts for a batch of ``tokens``."""
+        """The most assignments one expert accepts in a batch.
+
+        Parameters
+        ----------
+        tokens : int
+            Number of tokens ``N`` in the batch, over all sequences.
+
+        Returns
+        -------
+        int or None
+            ``ceil(c N k / E)``, or None when there is no ``capacity_factor``.
+        """
         if self.capacity_factor is None:
             return None
         return math.ceil(self.capacity_factor * tokens * self.k / len(self.experts))
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
+        """Route each token to its experts and sum their gated outputs.
+
+        Also sets ``aux_loss``, ``gate_values`` and ``stats`` for this batch.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(..., d_model)`` tokens; the leading axes are flattened for routing.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            The shape of ``x``; zero for a token dropped by all of its experts.
+        """
         shape = x.shape
         E = len(self.experts)
         xf = x.reshape((-1, shape[-1]))

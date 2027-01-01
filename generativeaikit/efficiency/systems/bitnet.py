@@ -27,6 +27,17 @@ def ternary_quantize(W: Array) -> Quantized:
 
     Every weight becomes ``-1``, ``0`` or ``+1`` times one scale: ``log2 3 = 1.58`` bits.
 
+    Parameters
+    ----------
+    W : numpy.ndarray
+        Weights of any shape; one scale serves the whole array.
+
+    Returns
+    -------
+    Quantized
+        Codes in ``{-1, 0, 1}`` with ``scale = gamma`` and ``zero = 0``. ``bits`` is 2, the
+        whole bits that hold one code.
+
     References
     ----------
     Ma, Wang, Ma, Wang, Wang, Huang, Dong, Wang, Xue and Wei, *The Era of 1-bit LLMs: All
@@ -53,6 +64,18 @@ def straight_through(x: nn.Tensor, value: Array) -> nn.Tensor:
     and Courville (2013) for a rounding step whose true derivative is zero almost
     everywhere.
 
+    Parameters
+    ----------
+    x : generativeaikit.neural.Tensor
+        The latent tensor that receives the gradient.
+    value : numpy.ndarray
+        The value to use in the forward pass, the shape of ``x``.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        A tensor holding ``value`` whose gradient flows to ``x`` as if it were ``x``.
+
     Examples
     --------
     >>> import numpy as np
@@ -76,13 +99,13 @@ class BitLinear(nn.Module):
     Parameters
     ----------
     n_in, n_out : int
-        Sizes.
+        Input and output sizes.
     bias : bool
         Add a (full-precision) bias.
     bits : int
-        Activation bits ``b``.
+        Activation bits ``b``, 2 to 16.
     rng : int or numpy.random.Generator
-        Seed.
+        Seed of the initial latent weights.
 
     Examples
     --------
@@ -106,7 +129,20 @@ class BitLinear(nn.Module):
 
     @classmethod
     def from_linear(cls, layer: nn.Linear, bits: int = 8) -> BitLinear:
-        """A BitLinear whose latent weights start from ``layer``'s (copied)."""
+        """A BitLinear whose latent weights start from a copy of ``layer``'s.
+
+        Parameters
+        ----------
+        layer : generativeaikit.neural.Linear
+            The full-precision layer; it is not modified.
+        bits : int
+            Activation bits.
+
+        Returns
+        -------
+        BitLinear
+            A layer of the same sizes, with a bias if ``layer`` has one.
+        """
         n_in, n_out = layer.weight.shape
         new = cls(n_in, n_out, bias=layer.bias is not None, bits=bits)
         new.weight.data = layer.weight.data.copy()
@@ -115,10 +151,28 @@ class BitLinear(nn.Module):
         return new
 
     def ternary(self) -> Quantized:
-        """The current ternary weights."""
+        """The ternary weights that the forward pass uses now.
+
+        Returns
+        -------
+        Quantized
+            :func:`ternary_quantize` of the ``(n_in, n_out)`` latent weights.
+        """
         return ternary_quantize(self.weight.data)
 
     def forward(self, x: nn.Tensor) -> nn.Tensor:
+        """Multiply the quantized input by the ternary weights.
+
+        Parameters
+        ----------
+        x : generativeaikit.neural.Tensor
+            ``(..., n_in)`` activations, quantized with one absmax scale per row.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(..., n_out)`` outputs.
+        """
         xq = straight_through(x, absmax_quantize(x.data, self.bits, axis=-1).dequantize())
         wq = straight_through(self.weight, self.ternary().dequantize())
         y = xq @ wq
@@ -127,6 +181,22 @@ class BitLinear(nn.Module):
 
 def bitnet(model: nn.Module, layers: Sequence[str] | None = None, bits: int = 8) -> nn.Module:
     """A copy of ``model`` with its Linear layers replaced by :class:`BitLinear`.
+
+    Parameters
+    ----------
+    model : generativeaikit.neural.Module
+        The model to convert; it is not modified.
+    layers : sequence of str, optional
+        Dotted names of the layers to replace; by default every
+        :class:`~generativeaikit.neural.Linear`.
+    bits : int
+        Activation bits of every new layer.
+
+    Returns
+    -------
+    generativeaikit.neural.Module
+        The converted copy. Its latent weights start from the model's, and it needs
+        training to recover the accuracy that the ternary rounding costs.
 
     Examples
     --------
