@@ -22,6 +22,7 @@ move is known in closed form.
 
 # %%
 import matplotlib.pyplot as plt
+import numpy as np
 
 import generativeaikit
 from generativeaikit.reasoning.visualizers import plots
@@ -45,16 +46,28 @@ assert result.visits[0] > result.visits[1:].sum()
 # UCT against flat Monte Carlo
 # ----------------------------
 # Every winning position from 5 to 15 stones, searched with growing budgets. Under
-# random play the losing moves look nearly as good as the winning one, so flat Monte
-# Carlo stays near chance however many playouts it gets; UCT searches deeper as the
-# budget grows and finds every winning move.
+# random play the losing moves look nearly as good as the winning one. Flat Monte Carlo
+# finds the easy wins early and then stops improving; UCT searches deeper as the budget
+# grows and finds every winning move.
 positions = [p for p in range(5, 16) if game.winning_move(p)]
 curve = R.search_curve(game, positions, [16, 64, 256, 1024, 4096], seed=0)
 for name, acc in curve.accuracy.items():
     print(f"{name:5s}", acc.round(2).tolist())
 assert curve.accuracy["uct"][-1] == 1.0
 assert curve.accuracy["uct"][0] < curve.accuracy["uct"][-1]
-assert curve.accuracy["flat"].max() < 0.5
+assert curve.accuracy["flat"][-1] < 0.9
+
+# %%
+# More playouts cannot rescue flat Monte Carlo. Its estimates converge to the chance of
+# winning when both players move at random, which can be computed exactly. From 15 stones
+# that chance is highest after taking 2, a losing move; the winning move takes 3.
+random_play = [0.0]  # the player to move with no stones left has lost
+for stones in range(1, 16):
+    random_play.append(float(np.mean([1 - random_play[stones - m] for m in game.moves(stones)])))
+chances = [1 - random_play[15 - m] for m in game.moves(15)]
+print("chance of winning from 15 under random play:", np.round(chances, 4).tolist())
+assert np.argmax(chances) + 1 == 2
+assert game.winning_move(15) == 3
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
 plots.plot_uct(result, ax=ax1)

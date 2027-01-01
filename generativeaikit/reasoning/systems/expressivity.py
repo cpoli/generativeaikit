@@ -28,6 +28,22 @@ def parity_data(
 ) -> tuple[list[str], list[str]]:
     """Bit strings of the given lengths with their parity, optionally with running parities.
 
+    Parameters
+    ----------
+    n
+        Number of bit strings.
+    lengths
+        Lengths to draw from, uniformly with replacement.
+    cot
+        Whether each completion writes the running parities before the answer.
+    seed
+        Seed of the lengths and bits.
+
+    Returns
+    -------
+    tuple of list of str
+        The ``n`` prompts, such as ``"101="``, and their completions.
+
     Examples
     --------
     >>> parity_data(1, [5], cot=True, seed=3)
@@ -50,6 +66,23 @@ def parity_accuracy(
     model: neural.TinyGPT, length: int, n: int = 200, seed: int = DEFAULT_SEED
 ) -> float:
     """Greedy accuracy of ``model`` on held-out bit strings of ``length`` bits.
+
+    Parameters
+    ----------
+    model
+        A model trained by :func:`train_parity`; its context must hold ``3 * length + 4``
+        characters.
+    length
+        Bits per string.
+    n
+        Number of test strings.
+    seed
+        Seed of the test strings; ``length`` is added to it.
+
+    Returns
+    -------
+    float
+        Fraction of strings whose final answer is the true parity.
 
     Examples
     --------
@@ -75,6 +108,24 @@ def train_parity(
     Mixing lengths matters: trained on one long length only, the model with a chain of
     thought stalls at copying the first parities, while the mixture acts as a curriculum.
 
+    Parameters
+    ----------
+    max_length
+        Longest training string, in bits; sets the context to ``3 * max_length + 4``.
+    cot
+        Whether the training completions write the running parities.
+    steps
+        Number of AdamW updates.
+    n_train
+        Number of training strings.
+    seed
+        Seed of the data, the initial weights and the minibatches.
+
+    Returns
+    -------
+    generativeaikit.neural.TinyGPT
+        The trained model.
+
     Examples
     --------
     >>> train_parity(3, cot=True, steps=2).config.context
@@ -94,6 +145,22 @@ def parity_table(
     seed: int = DEFAULT_SEED,
 ) -> AccuracyTable:
     """:func:`parity_accuracy` of each named model at each length.
+
+    Parameters
+    ----------
+    models
+        Name to trained model.
+    lengths
+        String lengths to test, in bits.
+    n
+        Test strings per length.
+    seed
+        Seed of the test strings, the same for every model.
+
+    Returns
+    -------
+    AccuracyTable
+        One column per length and one row per model.
 
     Examples
     --------

@@ -48,11 +48,14 @@ def plot_icl_comparison(result: ICLComparison, ax: Axes | None = None) -> Axes:
     Parameters
     ----------
     result : ~generativeaikit.reasoning.core.base.ICLComparison
+        Output of :func:`~generativeaikit.reasoning.systems.icl.compare_icl`.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     ax.plot(result.shots, result.transformer, "o-", color=_OBSERVED, label="transformer")
@@ -72,12 +75,16 @@ def plot_accuracy_table(
     Parameters
     ----------
     table : ~generativeaikit.reasoning.core.base.AccuracyTable
+        Accuracy of each method, one column per setting.
     xlabel : str
+        Label of the x axis: what the settings are.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     for name, acc in table.accuracy.items():
@@ -95,12 +102,16 @@ def plot_accuracy_bars(table: AccuracyTable, column: int = 0, ax: Axes | None = 
     Parameters
     ----------
     table : ~generativeaikit.reasoning.core.base.AccuracyTable
+        Accuracy of each method, one column per setting.
     column : int
+        Index into ``table.settings``.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     names = list(table.accuracy)
@@ -119,11 +130,14 @@ def plot_self_consistency(result: SelfConsistency, ax: Axes | None = None) -> Ax
     Parameters
     ----------
     result : ~generativeaikit.reasoning.core.base.SelfConsistency
+        Output of :func:`~generativeaikit.reasoning.systems.verifiers.self_consistency`.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     ax.plot(result.ks, result.vote_accuracy, "o-", color=_OBSERVED, label="majority vote")
@@ -141,11 +155,14 @@ def plot_best_of_n(result: BestOfN, ax: Axes | None = None) -> Axes:
     Parameters
     ----------
     result : ~generativeaikit.reasoning.core.base.BestOfN
+        Output of :func:`~generativeaikit.reasoning.systems.verifiers.best_of_n`.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     for name, acc in result.accuracy.items():
@@ -164,11 +181,14 @@ def plot_uct(result: UCTResult, ax: Axes | None = None) -> Axes:
     Parameters
     ----------
     result : ~generativeaikit.reasoning.core.base.UCTResult
+        Root statistics of one search.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     colours = [_HIGHLIGHT if m == result.best else _OBSERVED for m in result.moves]
@@ -184,11 +204,14 @@ def plot_search_curve(curve: SearchCurve, ax: Axes | None = None) -> Axes:
     Parameters
     ----------
     curve : ~generativeaikit.reasoning.core.base.SearchCurve
+        Output of :func:`~generativeaikit.reasoning.systems.search.search_curve`.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     for name, acc in curve.accuracy.items():
@@ -206,11 +229,14 @@ def plot_star(history: STaRHistory, ax: Axes | None = None) -> Axes:
     Parameters
     ----------
     history : ~generativeaikit.reasoning.core.base.STaRHistory
+        Output of :func:`~generativeaikit.reasoning.systems.star.star`.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     ax.plot(np.arange(len(history.accuracy)), history.accuracy, "o-", color=_OBSERVED)
@@ -225,11 +251,14 @@ def plot_budget_curve(curve: BudgetCurve, ax: Axes | None = None) -> Axes:
     Parameters
     ----------
     curve : ~generativeaikit.reasoning.core.base.BudgetCurve
+        Output of :func:`~generativeaikit.reasoning.systems.prompting.budget_curve`.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     ax.plot(curve.thinking, curve.accuracy, "o-", color=_OBSERVED)
@@ -246,11 +275,14 @@ def plot_bias_report(report: BiasReport, ax: Axes | None = None) -> Axes:
     Parameters
     ----------
     report : ~generativeaikit.reasoning.core.base.BiasReport
+        Output of :func:`~generativeaikit.reasoning.systems.faithfulness.bias_report`.
     ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
 
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     names = [

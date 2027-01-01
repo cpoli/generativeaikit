@@ -13,18 +13,20 @@ an answer is bounded by the model's depth unless the model writes intermediate
 tokens and reads them back. Research on reasoning asks how to buy more computation
 at inference time and how to spend it well: by asking for steps (chain of thought,
 scratchpads, least-to-most), by sampling many chains and choosing among them
-(self-consistency, verifiers, process rewards), by searching over partial solutions
-(Monte Carlo tree search, tree of thoughts), by training on the model's own correct
+(self-consistency, verifiers, process rewards), by rewriting a first attempt
+(Self-Refine), by searching over partial solutions
+(Monte Carlo tree search, AlphaZero, tree of thoughts), by training on the model's own correct
 chains (STaR), by thinking in hidden states instead of tokens (Coconut), and by
 controlling how long the model thinks (budget forcing). Alongside these methods came
 questions about what the steps do: what a transformer computes in context, what
-intermediate tokens add to its expressive power, and whether a written chain is the
+intermediate tokens add to its expressive power, which answers it reaches by shortcuts
+instead of steps, and whether a written chain is the
 reason for the answer at all.
 
 This chronology traces those ideas through :mod:`generativeaikit.reasoning`. The large models
 of the original papers are replaced by tiny transformers trained in seconds on
 problems whose every step is checkable: multi-digit addition with or without a
-``[7+5+0=12,...]`` scratchpad, bit-string parity, a subtraction game and the game of
+``[7+5+0=12,...]`` scratchpad, multiplication, bit-string parity, a subtraction game and the game of
 24. Bundled checkpoints stand in for anything that takes longer than an example's
 budget. The curves are small, but the mechanisms are the papers' own.
 
@@ -53,14 +55,49 @@ and, through AlphaGo, of search over reasoning steps.
 takes the last wins), with statistics keyed by the path from the root so the search
 is a tree. :func:`~generativeaikit.reasoning.systems.search.search_curve` compares it with
 :func:`~generativeaikit.reasoning.systems.search.flat_monte_carlo`, which spreads the same
-playouts evenly over the root moves: with enough simulations UCT finds the winning
-move from every winning position, while flat sampling stays near chance.
+playouts evenly over the root moves. With 4096 simulations UCT finds the winning move
+from all nine winning positions between 5 and 15 stones and flat sampling from six. More
+playouts would not close the gap: from 15 stones, random play favours a losing move.
 
 *References:* L. Kocsis and C. Szepesvári, "Bandit based Monte-Carlo planning",
 *ECML 2006*, LNCS 4212, 282–293 (2006),
 `DOI <https://doi.org/10.1007/11871842_29>`__.
 
 .. minigallery:: ../../examples/reasoning/search/plot_01_uct.py
+
+2017 -- AlphaGo Zero and AlphaZero
+----------------------------------
+
+UCT judges a position by finishing the game at random. David Silver and colleagues at
+DeepMind replaced the random playouts with one network that outputs a prior
+:math:`p(a \mid s)` over the moves and a value :math:`v(s)`. The search descends by
+
+.. math::
+
+   a^* = \arg\max_a \left( Q(s, a) + c\, p(a \mid s)
+   \frac{\sqrt{\sum_b N(s, b)}}{1 + N(s, a)} \right),
+
+and the network is trained on games the search plays against itself: the prior toward
+the visit counts, the value toward the winner. Search improves the network and the
+network improves the search. AlphaGo Zero, given only the rules, beat the version that
+had defeated Lee Sedol by 100 games to 0; AlphaZero repeated the recipe in chess and
+shogi. Learned values over partial solutions are the same idea applied to reasoning.
+
+*Implementation:* :func:`generativeaikit.reasoning.systems.self_play.train_self_play` learns the
+subtraction game by self-play, with one table row per position in place of the deep
+network, and :func:`~generativeaikit.reasoning.systems.self_play.puct_search` is
+the guided search. After two rounds of 40 games the policy alone plays every winning
+move from 5 to 21 stones, and the value is negative exactly at the multiples of 4. UCT
+with random playouts finds 54% of those moves with 256 simulations.
+
+*References:* D. Silver et al., "Mastering the game of Go without human knowledge",
+*Nature* 550, 354–359 (2017), `DOI <https://doi.org/10.1038/nature24270>`__;
+D. Silver et al., "A general reinforcement learning algorithm that masters chess,
+shogi, and Go through self-play", *Science* 362, 1140–1144 (2018),
+`DOI <https://doi.org/10.1126/science.aar6404>`__,
+`arXiv:1712.01815 <https://arxiv.org/abs/1712.01815>`__.
+
+.. minigallery:: ../../examples/reasoning/search/plot_17_alphazero.py
 
 2020 -- Few-shot prompting
 --------------------------
@@ -143,6 +180,37 @@ while the vote keeps improving.
 arXiv preprint (2021), `arXiv:2110.14168 <https://arxiv.org/abs/2110.14168>`__.
 
 .. minigallery:: ../../examples/reasoning/verification/plot_04_verifiers.py
+
+2021 -- In-context learning as implicit Bayesian inference
+----------------------------------------------------------
+
+Few-shot prompting had no explanation: nothing in next-token training asks a model to
+learn from examples. Sang Michael Xie, Aditi Raghunathan, Percy Liang and Tengyu Ma
+proposed one. If every training document is written about a hidden concept
+:math:`\theta`, then predicting well requires inferring it,
+
+.. math::
+
+   p(x_{t+1} \mid x_{1:t}) = \sum_\theta p(x_{t+1} \mid x_{1:t}, \theta)\,
+   p(\theta \mid x_{1:t}).
+
+Examples in a prompt share a concept, so the posterior concentrates on it even though a
+list of examples looks like no training document. They proved this for mixtures of
+hidden Markov models, and saw it in transformers and LSTMs trained on a synthetic
+dataset, GINC.
+
+*Implementation:* :func:`generativeaikit.reasoning.systems.concepts.concept_mixture` draws the
+hidden Markov models and :func:`~generativeaikit.reasoning.systems.concepts.concept_posterior`
+computes the exact posterior, so the predictor is the ideal language model and not a
+trained one. In :func:`~generativeaikit.reasoning.systems.concepts.implicit_bayes`,
+with eight concepts and examples of five tokens, accuracy rises from 0.63 with no
+example to 0.98 with sixteen, and longer examples help more, as in the paper.
+
+*References:* S. M. Xie, A. Raghunathan, P. Liang and T. Ma, "An explanation of
+in-context learning as implicit Bayesian inference", *ICLR* (2022),
+`arXiv:2111.02080 <https://arxiv.org/abs/2111.02080>`__.
+
+.. minigallery:: ../../examples/reasoning/analysis/plot_18_implicit_bayes.py
 
 2022 -- Chain-of-thought prompting
 ----------------------------------
@@ -304,6 +372,37 @@ learn in-context? A case study of simple function classes", *NeurIPS* 35 (2022),
 
 .. minigallery:: ../../examples/reasoning/analysis/plot_10_icl_regression.py
 
+2023 -- Self-Refine and the limits of self-correction
+-----------------------------------------------------
+
+Aman Madaan and colleagues let one model draft an answer, criticise it and rewrite it,
+and reported gains of about 20 points on average over seven tasks, most of them about
+writing. Jie Huang and colleagues then tested reasoning problems and found that the gain
+depended on being told which answers were wrong. Without that, two rounds of
+self-correction took GPT-3.5 from 75.9% to 74.7% on GSM8K. If a round fixes a share
+:math:`f` of the wrong answers and breaks a share :math:`b` of the right ones,
+
+.. math::
+
+   a' = a + (1 - a) f - a b,
+
+so the better the first answers, the more a doubtful critic costs.
+
+*Implementation:* :func:`generativeaikit.reasoning.systems.self_correction.self_refine` rewrites a
+scratchpad from the first step its critic rejects. With
+:func:`~generativeaikit.reasoning.systems.self_correction.checker_feedback`, which
+checks the arithmetic, greedy answers improve from 0.908 to 0.945 in four rounds. With
+:func:`~generativeaikit.reasoning.systems.self_correction.self_feedback`, which
+knows only the model's own probabilities, they fall to 0.860. Self-feedback does help
+poor first drafts, from 0.54 to 0.855, which is still below one careful answer.
+
+*References:* A. Madaan et al., "Self-Refine: iterative refinement with self-feedback",
+*NeurIPS* 36 (2023), `arXiv:2303.17651 <https://arxiv.org/abs/2303.17651>`__;
+J. Huang et al., "Large language models cannot self-correct reasoning yet", *ICLR*
+(2024), `arXiv:2310.01798 <https://arxiv.org/abs/2310.01798>`__.
+
+.. minigallery:: ../../examples/reasoning/verification/plot_19_self_refine.py
+
 2023 -- Tree of thoughts
 ------------------------
 
@@ -356,6 +455,37 @@ at this scale majority voting beats both by eight samples.
 `arXiv:2305.20050 <https://arxiv.org/abs/2305.20050>`__.
 
 .. minigallery:: ../../examples/reasoning/verification/plot_12_process_reward.py
+
+2023 -- Faith and Fate: the limits of composing steps
+-----------------------------------------------------
+
+Nouha Dziri and colleagues asked whether transformers compose steps or match patterns,
+using tasks such as multiplication, where many small steps feed one another. GPT-4 got
+59% of three-digit by three-digit products right, and accuracy fell toward zero as the
+numbers grew. Parts of a wrong answer were often correct, and information theory
+predicted which: those with a high relative information gain,
+
+.. math::
+
+   \mathrm{RIG}(Y \mid X) = \frac{H(Y) - H(Y \mid X)}{H(Y)},
+
+from a small part :math:`X` of the input. A model can learn these as shortcuts without
+doing the multiplication.
+
+*Implementation:* :func:`generativeaikit.reasoning.systems.compositionality.train_multiplication`
+trains a small transformer to answer products at once, and
+:func:`~generativeaikit.reasoning.systems.compositionality.digit_accuracy` scores the
+held-out ones. Whole answers go from 85% right for one-digit factors to 5% for two-digit
+ones. There the last digit, fixed by the two last digits, is right 91% of the time and
+the first 88%, but the tens digit, for which
+:func:`~generativeaikit.reasoning.systems.compositionality.relative_information_gain`
+finds no shortcut, only 16%.
+
+*References:* N. Dziri et al., "Faith and Fate: limits of transformers on
+compositionality", *NeurIPS* 36 (2023),
+`arXiv:2305.18654 <https://arxiv.org/abs/2305.18654>`__.
+
+.. minigallery:: ../../examples/reasoning/analysis/plot_20_faith_and_fate.py
 
 2023 -- Unfaithful chain of thought
 -----------------------------------
@@ -411,6 +541,34 @@ with chain of thought", *ICLR* (2024),
 `arXiv:2310.07923 <https://arxiv.org/abs/2310.07923>`__.
 
 .. minigallery:: ../../examples/reasoning/analysis/plot_14_parity_expressivity.py
+
+2023 -- Math-Shepherd: step labels without annotators
+-----------------------------------------------------
+
+Process reward models needed people to label every step. Peiyi Wang and colleagues let
+the generator label its own: from the solution up to step :math:`i` it samples
+:math:`N` completions, and the step is good if any reaches the known answer
+:math:`a^*`,
+
+.. math::
+
+   y_i = \mathbb{1}\left[\, \exists\, j \le N : a_j = a^* \,\right].
+
+Verifiers trained on these labels beat outcome verifiers and raised DeepSeek 67B to
+93.3% on GSM8K, and the same labels could reward single steps in reinforcement learning.
+
+*Implementation:* :func:`generativeaikit.reasoning.systems.verifiers.rollout_targets` labels
+scratchpad steps this way. Against the true labels, one completion per step gets 91%
+right and four get 95%. The verifier trained on four completions ranks a right solution
+above a wrong one with probability 0.864, against 0.860 for true step labels and 0.847
+for final answers. In best-of-n the three are too close to separate at this scale.
+
+*References:* P. Wang et al., "Math-Shepherd: verify and reinforce LLMs step-by-step
+without human annotations", *ACL* 2024, 9426–9439 (2024),
+`DOI <https://doi.org/10.18653/v1/2024.acl-long.510>`__,
+`arXiv:2312.08935 <https://arxiv.org/abs/2312.08935>`__.
+
+.. minigallery:: ../../examples/reasoning/verification/plot_21_math_shepherd.py
 
 2024 -- Coconut: chains of continuous thought
 ---------------------------------------------

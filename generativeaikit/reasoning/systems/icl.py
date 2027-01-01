@@ -64,6 +64,29 @@ def regression_prompts(
 ) -> RegressionPrompts:
     """Sample ``n`` prompts of ``points`` points from random linear functions.
 
+    Parameters
+    ----------
+    n
+        Number of prompts, each with its own weight vector.
+    points
+        Points per prompt, ``K``.
+    dim
+        Input dimension.
+    noise
+        Standard deviation of the Gaussian noise added to ``y``.
+    seed
+        Seed of the weights, inputs and noise.
+
+    Returns
+    -------
+    RegressionPrompts
+        The inputs, targets and hidden weights.
+
+    Raises
+    ------
+    ValueError
+        ``noise`` is negative.
+
     Examples
     --------
     >>> p = regression_prompts(2, 5, 3, seed=0)
@@ -88,6 +111,18 @@ def least_squares_predictions(x: FloatArray, y: FloatArray) -> FloatArray:
     With no points the prediction is 0; below ``dim`` points it is the
     minimum-norm interpolant, the posterior mean under ``w ~ N(0, I)`` without noise.
 
+    Parameters
+    ----------
+    x
+        ``(n, K, dim)`` inputs.
+    y
+        ``(n, K)`` targets.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, K)`` predictions; column ``i`` uses points ``0`` to ``i - 1``.
+
     Examples
     --------
     >>> p = regression_prompts(1, 6, 2, seed=0)
@@ -110,6 +145,18 @@ def optimal_gd_rate(points: int, dim: int) -> float:
     normal ``X`` with ``k`` rows; the expected squared error is then
     ``dim (dim + 1) / (k + dim + 1)``.
 
+    Parameters
+    ----------
+    points
+        Number of points ``k`` in the gradient, 0 or more.
+    dim
+        Input dimension.
+
+    Returns
+    -------
+    float
+        The step size for the summed (not averaged) squared loss.
+
     Examples
     --------
     >>> optimal_gd_rate(4, 3)
@@ -126,6 +173,20 @@ def gd_predictions(x: FloatArray, y: FloatArray, eta: float | None = None) -> Fl
     The squared loss ``1/2 sum_j (w . x_j - y_j)^2`` has gradient ``-sum_j y_j x_j`` at
     zero, so ``w_1 = eta sum_{j<i} y_j x_j``. ``eta=None`` uses :func:`optimal_gd_rate`
     for each prefix length.
+
+    Parameters
+    ----------
+    x
+        ``(n, K, dim)`` inputs.
+    y
+        ``(n, K)`` targets.
+    eta
+        Step size shared by all prefixes, or ``None`` for the optimal one of each.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, K)`` predictions; column ``i`` uses points ``0`` to ``i - 1``.
 
     Examples
     --------
@@ -149,6 +210,13 @@ def gd_attention_weights(dim: int, eta: float) -> tuple[FloatArray, FloatArray, 
     ``W_K = W_Q = [I 0]`` and ``W_V`` reading ``eta * y``, the layer's output
     ``sum_j (W_V e_j) (W_K e_j) . (W_Q e_q)`` equals ``eta sum_j y_j x_j . x_q``, the
     one-step GD prediction (von Oswald et al. 2023, Proposition 1).
+
+    Parameters
+    ----------
+    dim
+        Input dimension of the regression problem.
+    eta
+        Step size of the gradient step.
 
     Returns
     -------
@@ -239,7 +307,20 @@ class ICLTransformer(neural.Module):
         self.read_out = neural.Linear(d_model, 1, rng=rng)
 
     def forward(self, x: FloatArray, y: FloatArray) -> neural.Tensor:
-        """Predictions ``(n, K)`` of each ``y_i`` from the points before it."""
+        """Predictions ``(n, K)`` of each ``y_i`` from the points before it.
+
+        Parameters
+        ----------
+        x
+            ``(n, K, dim)`` inputs, with ``K`` at most ``points``.
+        y
+            ``(n, K)`` targets. The last column is never used by a prediction.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(n, K)`` predictions; the first column has seen no target.
+        """
         n, K, dim = x.shape
         seq = np.zeros((n, 2 * K, dim + 1))
         seq[:, 0::2, :dim] = x
@@ -258,6 +339,26 @@ def train_icl(
     seed: int = DEFAULT_SEED,
 ) -> neural.TrainResult:
     """Train on fresh random-function prompts each step (mean squared error, all positions).
+
+    Parameters
+    ----------
+    model
+        The model, updated in place; it sets the dimension and the points per prompt.
+    steps
+        Number of AdamW updates.
+    batch
+        Prompts per step.
+    lr
+        Peak learning rate of the warmup and cosine schedule.
+    noise
+        Standard deviation of the noise on the targets.
+    seed
+        Seed of the prompts; step ``t`` uses ``seed + t``.
+
+    Returns
+    -------
+    generativeaikit.neural.TrainResult
+        The loss curve.
 
     Examples
     --------
@@ -295,6 +396,17 @@ def compare_icl(
     """Mean squared error per number of in-context points, for the model and baselines.
 
     Errors are divided by ``dim``, so predicting 0 scores about 1 (Garg et al. 2022).
+
+    Parameters
+    ----------
+    model
+        A trained model.
+    n
+        Number of test prompts.
+    noise
+        Standard deviation of the noise on the targets.
+    seed
+        Seed of the test prompts.
 
     Returns
     -------

@@ -40,6 +40,25 @@ def star(
     rationales plus the model's own correct rationales for ``problems``, as in the
     paper. Rationalisation (hinting the answer for failed problems) is omitted.
 
+    Parameters
+    ----------
+    model
+        The starting model; afterwards it holds the last iteration's weights.
+    seed_prompts, seed_completions
+        The few worked rationales, part of every fine-tuning set.
+    problems
+        Training problems without rationales.
+    test
+        Held-out problems for the accuracy.
+    iterations
+        Number of generate, filter and fine-tune rounds.
+    steps
+        AdamW updates per iteration.
+    seed
+        Seed of the minibatches; iteration ``i`` (from 1) uses ``seed + i``.
+    max_new
+        Most characters written per completion.
+
     Returns
     -------
     STaRHistory

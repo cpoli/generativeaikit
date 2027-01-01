@@ -74,6 +74,15 @@
   `categorical_gradients`, `precision_weighted`, `train_ladder_vae`, `ConditionalVAE`,
   `ConditionalVAETraining`, `LadderTraining`, `LadderVAE`, `PPCA`, `SparseCoding` and
   `WAETraining`.
+- `reasoning`: five more breakthroughs in the history, each with an example and an exercise:
+  AlphaGo Zero and AlphaZero, in-context learning as implicit Bayesian inference, Self-Refine
+  and the limits of self-correction, Faith and Fate, and Math-Shepherd. New functions and
+  classes: `puct_search`, `train_self_play`, `concept_mixture`, `concept_posterior`,
+  `implicit_bayes`, `self_refine`, `checker_feedback`, `self_feedback`, `multiplications`,
+  `multiplication_split`, `train_multiplication`, `digit_accuracy`,
+  `relative_information_gain`, `rollout_targets`, `ConceptMixture`, `Critic`,
+  `ImplicitBayes`, `RefineHistory` and `SelfPlayHistory`. `complete` accepts `max_new=None`
+  to fill the context.
 
 ### Changed
 
@@ -104,12 +113,16 @@
   on Linux. Every test, with coverage and on macOS too, runs nightly and before a
   release, which is not published if one fails.
 - The type check in CI rechecks only what changed, except nightly and before a release.
+- `reasoning`: the API reference describes every parameter, with its shape and default, and
+  what each function returns.
 
 ### Fixed
 
 - The documentation homepage declares the site root, not `/index.html`, as
   its canonical URL, `og:url` and sitemap entry, so search engines can
   index the address that other sites link to.
+- `reasoning`: `flat_monte_carlo` returns the move with the highest win rate. It used to
+  return the first move whatever the playouts said.
 
 ## [0.1.0] - 2026-12-27
 

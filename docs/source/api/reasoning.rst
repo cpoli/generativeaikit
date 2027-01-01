@@ -7,7 +7,7 @@ generativeaikit.reasoning
    :no-members:
 
 Reasoning at inference time, on problems whose every step can be checked: multi-digit
-addition written with or without a scratchpad, bit-string parity, a subtraction game and
+addition written with or without a scratchpad, multiplication, bit-string parity, a subtraction game and
 the game of 24. Every public name in ``core.base`` and ``systems`` is re-exported as
 ``generativeaikit.reasoning.<name>``; for example ``generativeaikit.reasoning.self_consistency`` is
 :func:`generativeaikit.reasoning.systems.verifiers.self_consistency`. Text models are
@@ -53,6 +53,12 @@ Sampling, voting and verifiers
 .. automodule:: generativeaikit.reasoning.systems.verifiers
    :members:
 
+Self-correction
+---------------
+
+.. automodule:: generativeaikit.reasoning.systems.self_correction
+   :members:
+
 Self-taught reasoning
 ---------------------
 
@@ -65,6 +71,18 @@ Search
 .. automodule:: generativeaikit.reasoning.systems.search
    :members:
 
+Learning to search by self-play
+-------------------------------
+
+.. automodule:: generativeaikit.reasoning.systems.self_play
+   :members:
+
+In-context learning as Bayesian inference
+-----------------------------------------
+
+.. automodule:: generativeaikit.reasoning.systems.concepts
+   :members:
+
 In-context regression
 ---------------------
 
@@ -75,6 +93,12 @@ Expressivity
 ------------
 
 .. automodule:: generativeaikit.reasoning.systems.expressivity
+   :members:
+
+Limits of composing steps
+-------------------------
+
+.. automodule:: generativeaikit.reasoning.systems.compositionality
    :members:
 
 Faithfulness

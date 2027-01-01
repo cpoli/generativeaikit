@@ -56,6 +56,17 @@ class Backbone(neural.Module):
     def forward(self, x: neural.Tensor) -> neural.Tensor:
         """Hidden states ``(B, T, d_model)`` of the inputs ``x``.
 
+        Parameters
+        ----------
+        x
+            ``(B, T, d_model)`` input vectors, with ``T`` at most ``context``.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, T, d_model)`` hidden states after the final layer norm; position ``t``
+            depends only on inputs up to ``t``.
+
         Raises
         ------
         ValueError

@@ -41,6 +41,20 @@ def make_lm(
 
     The defaults have 25,472 non-embedding parameters, the shape of ``TINY_25K``.
 
+    Parameters
+    ----------
+    d_model, n_layers, n_heads
+        Width, depth and number of attention heads.
+    context
+        Longest sequence, prompt and completion together, in characters.
+    seed
+        Seed of the initial weights.
+
+    Returns
+    -------
+    generativeaikit.neural.TinyGPT
+        An untrained model.
+
     Examples
     --------
     >>> make_lm(seed=0).non_embedding_parameters()
@@ -52,7 +66,22 @@ def make_lm(
 def lm_loss(
     model: neural.Module, batch: tuple[npt.NDArray[np.int64], npt.NDArray[np.int64]]
 ) -> neural.Tensor:
-    """Mean cross-entropy over the completion targets of ``batch = (tokens, targets)``."""
+    """Mean cross-entropy over the completion targets of ``batch = (tokens, targets)``.
+
+    Parameters
+    ----------
+    model
+        Maps ``(B, T)`` ids to ``(B, T, V)`` logits.
+    batch
+        ``(B, T)`` token ids and ``(B, T)`` targets, as in
+        :class:`~generativeaikit.reasoning.systems.formats.Examples`. Targets equal to
+        ``IGNORE`` do not count.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        Scalar loss in nats per target character.
+    """
     x, y = batch
     logits = model(x)
     vocab = logits.shape[-1]
@@ -125,7 +154,7 @@ def _sample(
 def complete(
     model: neural.TinyGPT,
     prompts: Sequence[str],
-    max_new: int = 40,
+    max_new: int | None = 40,
     temperature: float = 0.0,
     seed: int = DEFAULT_SEED,
     processor: Processor | None = None,
@@ -142,7 +171,7 @@ def complete(
     prompts
         The prompts; each must fit the model's context with ``max_new`` more characters.
     max_new
-        Most characters written per prompt.
+        Most characters written per prompt; ``None`` lets each prompt fill the context.
     temperature
         ``0`` decodes greedily; otherwise softmax sampling at this temperature.
     seed
@@ -161,7 +190,8 @@ def complete(
         An empty prompt, a prompt plus ``max_new`` beyond the context, or a negative
         ``temperature``.
     """
-    _validation.integer(max_new, "max_new", 1)
+    if max_new is not None:
+        _validation.integer(max_new, "max_new", 1)
     if temperature < 0:
         raise ValueError("temperature must be non-negative")
     rng = np.random.default_rng(seed)
@@ -170,8 +200,8 @@ def complete(
     for i, p in enumerate(prompts):
         if not p:
             raise ValueError("prompts must be non-empty")
-        if len(p) + max_new > model.config.context:
-            raise ValueError(f"prompt {p!r} plus {max_new} characters exceeds the context")
+        if len(p) + (max_new or 0) > model.config.context:
+            raise ValueError(f"prompt {p!r} plus {max_new or 0} characters exceeds the context")
         groups.setdefault(len(p), []).append(i)
     was_training = model.training
     model.eval()
@@ -183,7 +213,8 @@ def complete(
             texts = [""] * len(rows)
             done = np.zeros(len(rows), dtype=bool)
             logits = model(ids, cache).data[:, -1]
-            for _ in range(max_new):
+            room = model.config.context - length if max_new is None else max_new
+            for step in range(room):
                 if processor is not None:
                     logits = processor(texts, logits.copy())
                 nxt = _sample(logits, temperature, rng)
@@ -191,7 +222,7 @@ def complete(
                     if not done[j]:
                         texts[j] += VOCAB[int(t)]
                         done[j] = t == _STOP
-                if done.all():
+                if done.all() or step == room - 1:
                     break
                 logits = model(nxt[:, None], cache).data[:, -1]
             for j, i in enumerate(rows):
@@ -204,6 +235,20 @@ def sequence_logprob(
     model: neural.TinyGPT, prompts: Sequence[str], completions: Sequence[str]
 ) -> FloatArray:
     """Total log-probability of each completion given its prompt.
+
+    Parameters
+    ----------
+    model
+        The language model.
+    prompts
+        Non-empty strings; they are not scored.
+    completions
+        One completion per prompt, scored up to and including its last character.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` log-probabilities in nats, summed over characters.
 
     Examples
     --------

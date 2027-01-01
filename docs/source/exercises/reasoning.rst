@@ -237,3 +237,130 @@ the mix of two- and three-digit sums?
    (here an extra step ``0+0+0=1`` turns 88 into 188). In s1 the extra
    "Wait" helped because the model had learned to check its work; this one has
    nothing to check with.
+
+10. AlphaZero: policy or value
+------------------------------
+
+From :doc:`/api/gallery/reasoning/search/plot_17_alphazero`. Which table does
+the search need? Run ``puct_search`` with 4 simulations using the trained policy
+with the untrained value, and the reverse.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> h = R.train_self_play(game, 21, iterations=10, seed=0)
+      >>> wins = [s for s in range(5, 22) if game.winning_move(s)]
+      >>> def found(policy, value):
+      ...     best = [R.puct_search(game, s, 4, policy, value).best for s in wins]
+      ...     return float(np.mean([b == game.winning_move(s) for b, s in zip(best, wins)]))
+      >>> round(found(h.policy[0], h.value[0]), 2)
+      0.38
+      >>> found(h.policy[-1], h.value[0]), found(h.policy[0], h.value[-1])
+      (1.0, 1.0)
+
+   Either one is enough in this game. A trained policy sends the simulations to the
+   winning move, and a trained value recognises the lost position that the move
+   leaves behind. In Go neither is ever exact, and the two correct each other.
+
+11. Implicit Bayes: more concepts
+---------------------------------
+
+From :doc:`/api/gallery/reasoning/analysis/plot_18_implicit_bayes`. The model must
+tell the concepts apart. Compare mixtures of 2, 8 and 32 concepts at 0, 2 and 8
+examples of 3 tokens. What happens to the accuracy?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> for n in (2, 8, 32):
+      ...     mix = R.concept_mixture(n, seed=0)
+      ...     r = R.implicit_bayes(mix, [0, 2, 8], length=3, trials=300, seed=0)
+      ...     print(n, r.accuracy.round(2).tolist(), r.posterior.round(2).tolist())
+      2 [0.76, 0.85, 0.91] [0.73, 0.89, 0.98]
+      8 [0.36, 0.7, 0.87] [0.32, 0.68, 0.94]
+      32 [0.29, 0.5, 0.78] [0.1, 0.37, 0.78]
+
+   It falls at every number of examples, because there are more concepts to rule out.
+   The gap closes as examples arrive: each one multiplies the odds against every
+   wrong concept, so the number needed grows slowly with the number of concepts.
+
+12. Self-correction: the threshold
+----------------------------------
+
+From :doc:`/api/gallery/reasoning/verification/plot_19_self_refine`. ``self_feedback``
+rewrites any step less likely than its threshold. Refine the greedy drafts for
+three rounds at thresholds 0.5, 0.9 and 0.99. Does any of them help?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> sums = R.addition(400, 2, "scratchpad", seed=40)[0]
+      >>> drafts = R.complete(scratch, sums, max_new=24)
+      >>> for t in (0.5, 0.9, 0.99):
+      ...     critic = R.self_feedback(scratch, t)
+      ...     r = R.self_refine(scratch, sums, drafts, critic, rounds=3, seed=0)
+      ...     print(t, r.accuracy.round(2).tolist(), int(r.fixed.sum()), int(r.broken.sum()))
+      0.5 [0.91, 0.9, 0.91, 0.91] 2 2
+      0.9 [0.91, 0.87, 0.86, 0.86] 43 62
+      0.99 [0.91, 0.85, 0.82, 0.84] 65 91
+
+   No. At 0.5 the critic hardly speaks, since a greedy step is almost always more
+   likely than that. Raising the threshold makes it doubt more steps, and most of
+   those were right. A threshold cannot add information the model does not have.
+
+13. Faith and Fate: sums and products
+-------------------------------------
+
+From :doc:`/api/gallery/reasoning/analysis/plot_20_faith_and_fate`. Compute the
+relative information gain of the tens digit for sums and for products of numbers
+below 100. Which operation has the shortcut?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> pairs = [(a, b) for a in range(100) for b in range(100)]
+      >>> leading = [(a // 10, b // 10) for a, b in pairs]
+      >>> sums = [(a + b) // 10 % 10 for a, b in pairs]
+      >>> products = [a * b // 10 % 10 for a, b in pairs]
+      >>> round(R.relative_information_gain(leading, sums), 2)
+      0.7
+      >>> round(R.relative_information_gain(leading, products), 2)
+      0.02
+
+   The sum. Its tens digit is the sum of the two leading digits plus a carry of 0 or
+   1, so the leading digits leave one bit open. The tens digit of a product mixes
+   all four digits, and no pair of them says much about it.
+
+14. Math-Shepherd: a worse generator
+------------------------------------
+
+From :doc:`/api/gallery/reasoning/verification/plot_21_math_shepherd`. The labels are
+only as good as the generator. Label the steps with completions sampled at
+temperatures 0.5, 1, 1.5 and 2. When do the labels get worse, and which error
+grows?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> s = R.sample_solutions(scratch, R.addition(100, 2, seed=33)[0], 4, temperature=1.5, seed=1)
+      >>> true = R.process_targets(s).labels
+      >>> steps = true >= 0
+      >>> for row in steps:  # leave out the final answer
+      ...     row[np.flatnonzero(row)[-1]] = False
+      >>> for t in (0.5, 1.0, 1.5, 2.0):
+      ...     auto = R.rollout_targets(scratch, s, 4, temperature=t, seed=0).labels
+      ...     missed = np.mean(auto[steps & (true == 1)] == 0)
+      ...     wrong = np.mean(auto[steps & (true == 0)] == 1)
+      ...     print(t, f"good called bad {missed:.2f}, bad called good {wrong:.2f}")
+      0.5 good called bad 0.06, bad called good 0.05
+      1.0 good called bad 0.06, bad called good 0.06
+      1.5 good called bad 0.07, bad called good 0.07
+      2.0 good called bad 0.15, bad called good 0.09
+
+   At temperature 2. All four completions of a good step then often go wrong, and
+   the step takes the blame. More completions, or a cooler generator, repair this.

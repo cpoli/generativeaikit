@@ -40,6 +40,12 @@ def test_flat_monte_carlo_spreads_visits_evenly():
     assert np.all((r.values >= 0) & (r.values <= 1))
 
 
+def test_flat_monte_carlo_picks_the_highest_win_rate():
+    # From 6 stones only taking 2 wins; visits are level, so they cannot choose the move.
+    r = S.flat_monte_carlo(S.SubtractionGame(3), 6, 3000, seed=0)
+    assert r.best == r.moves[np.argmax(r.values)] == 2
+
+
 def test_search_curve():
     g = S.SubtractionGame(3)
     curve = S.search_curve(g, [5, 6, 7], [3, 200], seed=0)

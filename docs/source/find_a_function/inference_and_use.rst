@@ -120,6 +120,21 @@ generativeaikit.reasoning
    * - Test whether the reasoning is faithful
      - :func:`~generativeaikit.reasoning.bias_report`
      - :doc:`/api/gallery/reasoning/analysis/plot_13_unfaithful_cot`
+   * - Search with a learned policy and value
+     - :func:`~generativeaikit.reasoning.train_self_play`, :func:`~generativeaikit.reasoning.puct_search`
+     - :doc:`/api/gallery/reasoning/search/plot_17_alphazero`
+   * - Infer a hidden concept from a prompt
+     - :func:`~generativeaikit.reasoning.concept_posterior`, :func:`~generativeaikit.reasoning.implicit_bayes`
+     - :doc:`/api/gallery/reasoning/analysis/plot_18_implicit_bayes`
+   * - Let a model revise its answers
+     - :func:`~generativeaikit.reasoning.self_refine`, :func:`~generativeaikit.reasoning.checker_feedback`, :func:`~generativeaikit.reasoning.self_feedback`
+     - :doc:`/api/gallery/reasoning/verification/plot_19_self_refine`
+   * - Find shortcuts to parts of an answer
+     - :func:`~generativeaikit.reasoning.relative_information_gain`, :func:`~generativeaikit.reasoning.digit_accuracy`
+     - :doc:`/api/gallery/reasoning/analysis/plot_20_faith_and_fate`
+   * - Label reasoning steps without annotators
+     - :func:`~generativeaikit.reasoning.rollout_targets`
+     - :doc:`/api/gallery/reasoning/verification/plot_21_math_shepherd`
 
 Everything else: :doc:`API reference </api/reasoning>` · :doc:`examples </api/gallery/reasoning/index>` · :doc:`exercises </exercises/reasoning>`.
 

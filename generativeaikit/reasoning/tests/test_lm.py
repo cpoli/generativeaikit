@@ -80,3 +80,16 @@ def test_fit_lowers_the_loss(tiny_lm):
     data = F.examples(*F.addition(64, 1, seed=0))
     out = lm.fit(model, data, steps=30, batch=16, seed=0)
     assert out.losses[-5:].mean() < out.losses[:5].mean()
+
+
+def test_complete_without_a_limit_fills_the_context(tiny_lm):
+    model = tiny_lm(context=12)
+    out = lm.complete(
+        model, ["3+4=", "12+34=", "123456+12345"], max_new=None, temperature=1.0, seed=0
+    )
+    assert [len(c) for c in out if "." not in c] == [
+        12 - n for n, c in zip((4, 6, 12), out, strict=True) if "." not in c
+    ]
+    assert out[2] == ""
+    with pytest.raises(ValueError, match="exceeds the context"):
+        lm.complete(model, ["1234567+12345="], max_new=None)

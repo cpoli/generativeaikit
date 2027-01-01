@@ -28,12 +28,25 @@ MODELS: dict[str, dict[str, Any]] = {
     "coconut": {"kind": "latent", "context": 40},
     "verifier_outcome": {"kind": "score", "context": 48},
     "verifier_process": {"kind": "score", "context": 48},
+    "verifier_rollout": {"kind": "score", "context": 48},
 }
 """Architecture of each bundled model, by checkpoint slug."""
 
 
 def build_model(slug: str, seed: int = 0) -> neural.Module:
     """A freshly initialised model with the architecture of ``slug``.
+
+    Parameters
+    ----------
+    slug
+        A key of :data:`MODELS`.
+    seed
+        Seed of the initial weights.
+
+    Returns
+    -------
+    generativeaikit.neural.Module
+        An untrained model.
 
     Raises
     ------
@@ -60,6 +73,16 @@ def build_model(slug: str, seed: int = 0) -> neural.Module:
 
 def load_model(slug: str) -> Any:
     """The bundled model ``slug``, weights converted to float64.
+
+    Parameters
+    ----------
+    slug
+        A key of :data:`MODELS`.
+
+    Returns
+    -------
+    generativeaikit.neural.Module
+        The trained model, of the class that ``kind`` in :data:`MODELS` stands for.
 
     Examples
     --------

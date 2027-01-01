@@ -47,6 +47,11 @@ __all__ = [
 class SubtractionGame:
     """Take 1 to ``max_take`` stones; whoever takes the last stone wins.
 
+    Attributes
+    ----------
+    max_take
+        Most stones per move.
+
     Examples
     --------
     >>> g = SubtractionGame(3)
@@ -57,11 +62,33 @@ class SubtractionGame:
     max_take: int = 3
 
     def moves(self, stones: int) -> list[int]:
-        """Legal moves from ``stones``."""
+        """Legal moves from ``stones``.
+
+        Parameters
+        ----------
+        stones
+            Stones left.
+
+        Returns
+        -------
+        list of int
+            1 up to ``max_take`` or ``stones``, whichever is smaller; empty at 0.
+        """
         return list(range(1, min(self.max_take, stones) + 1))
 
     def winning_move(self, stones: int) -> int | None:
-        """The move to a losing position, or ``None`` when every move loses."""
+        """The move to a losing position, or ``None`` when every move loses.
+
+        Parameters
+        ----------
+        stones
+            Stones left.
+
+        Returns
+        -------
+        int or None
+            ``stones % (max_take + 1)``, the only winning move, or ``None`` when that is 0.
+        """
         r = stones % (self.max_take + 1)
         return r or None
 
@@ -75,13 +102,16 @@ def _rollout(game: SubtractionGame, stones: int, rng: np.random.Generator) -> fl
     return float(turn == 1)
 
 
-def _result(moves: list[int], visits: list[int], wins: list[float]) -> UCTResult:
+def _result(
+    moves: list[int], visits: list[int], wins: list[float], by_value: bool = False
+) -> UCTResult:
     v = np.array(visits)
+    values = np.array(wins) / np.maximum(v, 1)
     return UCTResult(
         moves=np.array(moves),
         visits=v,
-        values=np.array(wins) / np.maximum(v, 1),
-        best=int(moves[int(np.argmax(v))]),
+        values=values,
+        best=int(moves[int(np.argmax(values if by_value else v))]),
     )
 
 
@@ -89,6 +119,23 @@ def flat_monte_carlo(
     game: SubtractionGame, stones: int, simulations: int, seed: int = DEFAULT_SEED
 ) -> UCTResult:
     """Spread random playouts evenly over the root moves, with no tree.
+
+    Parameters
+    ----------
+    game
+        The game rules.
+    stones
+        Stones left for the player to move.
+    simulations
+        Total playouts, dealt to the moves in turn.
+    seed
+        Seed of the playouts.
+
+    Returns
+    -------
+    UCTResult
+        Visits and win rate per move. Visits are level, so ``best`` is the move with the
+        highest win rate (the first of them on a tie).
 
     Examples
     --------
@@ -104,7 +151,7 @@ def flat_monte_carlo(
         i = s % len(moves)
         visits[i] += 1
         wins[i] += 1.0 - _rollout(game, stones - moves[i], rng)
-    return _result(moves, visits, wins)
+    return _result(moves, visits, wins, by_value=True)
 
 
 def uct_search(
@@ -118,6 +165,24 @@ def uct_search(
 
     Each simulation descends the tree by UCB1, adds one node, plays randomly to the end
     and backs up the win for each player in turn.
+
+    Parameters
+    ----------
+    game
+        The game rules.
+    stones
+        Stones left for the player to move.
+    simulations
+        Number of simulations, each adding at most one node.
+    c
+        Exploration constant of UCB1; larger values spread the visits.
+    seed
+        Seed of the playouts.
+
+    Returns
+    -------
+    UCTResult
+        Visits and win rate per root move, and the most visited move.
 
     Examples
     --------
@@ -169,6 +234,22 @@ def search_curve(
 ) -> SearchCurve:
     """Fraction of winning ``positions`` where each search picks the winning move.
 
+    Parameters
+    ----------
+    game
+        The game rules.
+    positions
+        Stone counts to play from, each with a winning move.
+    budgets
+        Simulations per decision.
+    seed
+        Seed of the playouts; position ``i`` uses ``seed + i``.
+
+    Returns
+    -------
+    SearchCurve
+        Accuracy per budget, under the names ``"uct"`` and ``"flat"``.
+
     Raises
     ------
     ValueError
@@ -216,6 +297,18 @@ def _solvable(values: tuple[Fraction, ...], target: Fraction) -> bool:
 def solvable(numbers: Sequence[int], target: int = 24) -> bool:
     """Whether ``+ - * /`` combine every number exactly once into ``target``.
 
+    Parameters
+    ----------
+    numbers
+        The integers to combine, in any order.
+    target
+        The value to reach.
+
+    Returns
+    -------
+    bool
+        The exact answer, from an exhaustive search in rational arithmetic.
+
     Examples
     --------
     >>> solvable([4, 7, 8, 8]), solvable([1, 1, 1, 1])
@@ -241,6 +334,24 @@ def tree_of_thoughts(
     kept states is rated by a simulated evaluator, the exact :func:`solvable` verdict
     flipped with probability ``noise`` (a language model's "sure/impossible" judgement is
     imperfect), and the ``breadth`` best are kept.
+
+    Parameters
+    ----------
+    numbers
+        The integers to combine.
+    breadth
+        States kept at each depth.
+    noise
+        Probability that the evaluator's verdict on a state is flipped.
+    target
+        The value to reach.
+    seed
+        Seed of the evaluator's errors and of the order of equally rated states.
+
+    Returns
+    -------
+    TreeSearchResult
+        The expression found, if any, and the number of states rated.
 
     Examples
     --------
@@ -276,6 +387,23 @@ def random_chains(
 
     Each chain picks a uniformly random thought at every step, the left-to-right decoding
     that tree of thoughts replaces.
+
+    Parameters
+    ----------
+    puzzles
+        The integers of each puzzle.
+    samples
+        Numbers of chains ``k`` to report; the largest sets how many are drawn.
+    target
+        The value to reach.
+    seed
+        Seed of the random choices.
+
+    Returns
+    -------
+    AccuracyTable
+        Fraction of puzzles solved by any of the first ``k`` chains, under the name
+        ``"chain"``.
     """
     rng = np.random.default_rng(seed)
     goal = Fraction(target)

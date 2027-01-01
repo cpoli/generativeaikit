@@ -42,6 +42,7 @@ from generativeaikit.reasoning import (
     fit,
     outcome_targets,
     process_targets,
+    rollout_targets,
     sample_solutions,
     train_coconut,
     train_icl,
@@ -79,8 +80,13 @@ def build(seed: int) -> dict[str, dict[str, np.ndarray]]:
     samples = sample_solutions(
         out["scratch"], addition(2000, 2, seed=21)[0], 4, temperature=1.5, seed=1
     )
-    for kind, targets in (("outcome", outcome_targets), ("process", process_targets)):
+    targets_by_kind = {
+        "outcome": outcome_targets(samples),
+        "process": process_targets(samples),
+        "rollout": rollout_targets(out["scratch"], samples, n=4, temperature=1.0, seed=0),
+    }
+    for kind, targets in targets_by_kind.items():
         verifier = ScoreModel.from_generator(out["scratch"])
-        train_scorer(verifier, targets(samples), 1500, lr=1e-3, seed=0)
+        train_scorer(verifier, targets, 1500, lr=1e-3, seed=0)
         out[f"verifier_{kind}"] = verifier
     return {k: _f32(m) for k, m in out.items()}

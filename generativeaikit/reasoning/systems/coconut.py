@@ -60,6 +60,25 @@ class LatentBatch:
 def latent_batch(operands: IntArray, digits: int, latent: int) -> LatentBatch:
     """Training texts for curriculum stage ``latent``.
 
+    Parameters
+    ----------
+    operands
+        ``(B, 2)`` non-negative integers to add, each below ``10**digits``.
+    digits
+        Width to which the operands are zero-padded; also the number of scratchpad steps.
+    latent
+        Number of leading steps replaced by continuous thoughts, 0 to ``digits``.
+
+    Returns
+    -------
+    LatentBatch
+        The prompts, the remaining text and its targets.
+
+    Raises
+    ------
+    ValueError
+        ``latent`` exceeds ``digits``.
+
     Examples
     --------
     >>> from generativeaikit.reasoning.systems.formats import decode
@@ -94,6 +113,15 @@ def latent_batch(operands: IntArray, digits: int, latent: int) -> LatentBatch:
 class LatentLM(neural.Module):
     """A causal language model that can insert continuous thoughts.
 
+    Parameters
+    ----------
+    d_model, n_layers, n_heads
+        Width, depth and number of attention heads.
+    context
+        Longest sequence, counting prompt characters, thoughts and suffix.
+    seed
+        Seed of the initial weights.
+
     Examples
     --------
     >>> lm = LatentLM(d_model=16, n_layers=1, n_heads=2, context=24, seed=0)
@@ -121,6 +149,21 @@ class LatentLM(neural.Module):
 
         The last prompt position predicts the first suffix token when ``latent`` is 0;
         otherwise the last thought does.
+
+        Parameters
+        ----------
+        prompts
+            ``(B, P)`` token ids.
+        latent
+            Number of continuous thoughts fed back after the prompt.
+        suffix
+            ``(B, S)`` token ids after the thoughts. The last column is never read, only
+            predicted.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, S, V)`` next-token logits.
         """
         h = self.tok(prompts)
         for _ in range(latent):
@@ -151,6 +194,28 @@ def train_coconut(
     """Train through the curriculum ``stages`` (latent thoughts per stage), ``steps`` each.
 
     ``stages=[0]`` trains ordinary chain of thought; ``[0, 1, ..., digits]`` is Coconut.
+
+    Parameters
+    ----------
+    model
+        The model, updated in place.
+    digits
+        Digits per operand of the addition problems, drawn afresh each step.
+    stages
+        Number of latent thoughts in each stage, in training order.
+    steps
+        AdamW updates per stage; the optimiser restarts with each stage.
+    batch
+        Examples per minibatch.
+    lr
+        Peak learning rate of each stage's warmup and cosine schedule.
+    seed
+        Seed of the problems; stage ``k`` uses ``seed + k``.
+
+    Returns
+    -------
+    list of generativeaikit.neural.TrainResult
+        One loss curve per stage.
     """
     _validation.integer(steps, "steps", 1)
     results = []
@@ -181,6 +246,24 @@ def latent_accuracy(
     model: LatentLM, operands: IntArray, digits: int, latent: int, max_new: int = 32
 ) -> float:
     """Greedy accuracy with ``latent`` thoughts before the remaining written steps.
+
+    Parameters
+    ----------
+    model
+        The model to evaluate.
+    operands
+        ``(n, 2)`` integers to add, each below ``10**digits``.
+    digits
+        Width to which the operands are zero-padded.
+    latent
+        Number of continuous thoughts, 0 to ``digits``.
+    max_new
+        Most characters written per completion.
+
+    Returns
+    -------
+    float
+        Fraction of problems whose final answer is the true sum.
 
     Examples
     --------

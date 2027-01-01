@@ -58,6 +58,16 @@ IGNORE = -1
 def encode(text: str) -> IntArray:
     """Character ids of ``text`` in :data:`VOCAB`.
 
+    Parameters
+    ----------
+    text
+        A string over :data:`VOCAB`.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(len(text),)`` integer ids.
+
     Raises
     ------
     ValueError
@@ -77,6 +87,16 @@ def encode(text: str) -> IntArray:
 def decode(ids: npt.ArrayLike) -> str:
     """Inverse of :func:`encode`.
 
+    Parameters
+    ----------
+    ids
+        Integer ids of any shape, read in row-major order.
+
+    Returns
+    -------
+    str
+        One character per id.
+
     Examples
     --------
     >>> decode(encode("47+51=98."))
@@ -91,8 +111,10 @@ class Examples:
 
     Attributes
     ----------
-    prompts, completions
-        The strings; a model is trained to write ``completion`` after ``prompt``.
+    prompts
+        The strings a model is given.
+    completions
+        The string a model is trained to write after each prompt.
     tokens
         ``(n, T)`` ids of ``prompt + completion``, padded with ``"."``.
     targets
@@ -113,6 +135,18 @@ def examples(prompts: Sequence[str], completions: Sequence[str]) -> Examples:
 
     The loss covers only the completion: ``targets[i, t]`` is the id of character
     ``t + 1`` when that character belongs to the completion.
+
+    Parameters
+    ----------
+    prompts
+        Non-empty strings over :data:`VOCAB`.
+    completions
+        The text to write after each prompt.
+
+    Returns
+    -------
+    Examples
+        The strings with their padded token and target arrays.
 
     Raises
     ------
@@ -154,6 +188,11 @@ def addition(
         ``"direct"`` answers ``"98."``; ``"scratchpad"`` first writes one
         ``digit+digit+carry=sum`` step per column (Nye et al. 2021).
 
+    Returns
+    -------
+    tuple of tuple of str
+        The ``n`` prompts, such as ``"47+51="``, and their completions.
+
     Examples
     --------
     >>> addition(1, 2, "scratchpad", seed=1)
@@ -168,6 +207,16 @@ def addition(
 def final_answer(completion: str) -> str:
     """The text a verifier reads: after the last ``"]"``, up to the first ``"."``.
 
+    Parameters
+    ----------
+    completion
+        Text written by a model after an addition prompt.
+
+    Returns
+    -------
+    str
+        The answer, without surrounding spaces; it need not be a number.
+
     Examples
     --------
     >>> final_answer("[7+1+0=8,4+5+0=9]98.|3")
@@ -180,6 +229,16 @@ def scratchpad_steps(completion: str) -> list[str]:
     """The comma-separated steps inside the first ``[...]`` of a completion.
 
     An unclosed scratchpad returns the steps written so far.
+
+    Parameters
+    ----------
+    completion
+        Text written by a model after an addition prompt.
+
+    Returns
+    -------
+    list of str
+        The steps in order; empty when the text does not start with ``"["``.
 
     Examples
     --------
@@ -196,6 +255,21 @@ def scratchpad_steps(completion: str) -> list[str]:
 
 def true_steps(problem: str) -> list[str]:
     """The correct scratchpad steps of an addition ``problem`` such as ``"47+51="``.
+
+    Parameters
+    ----------
+    problem
+        Two non-negative integers, ``"a+b"`` or ``"a+b="``; the shorter one is zero-padded.
+
+    Returns
+    -------
+    list of str
+        One step ``"u+v+c=s"`` per column, units first, where ``c`` is the carry in.
+
+    Raises
+    ------
+    ValueError
+        ``problem`` is not an addition of two integers.
 
     Examples
     --------
@@ -218,6 +292,16 @@ def true_steps(problem: str) -> list[str]:
 
 def step_is_valid(step: str) -> bool:
     """Whether a step ``"u+v+c=s"`` is internally consistent (``u + v + c == s``).
+
+    Parameters
+    ----------
+    step
+        One scratchpad step. Its digits are not compared with any problem.
+
+    Returns
+    -------
+    bool
+        ``False`` also when ``step`` does not have this form.
 
     Examples
     --------

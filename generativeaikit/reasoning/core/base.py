@@ -14,9 +14,12 @@ __all__ = [
     "BiasReport",
     "BudgetCurve",
     "ICLComparison",
+    "ImplicitBayes",
+    "RefineHistory",
     "STaRHistory",
     "SearchCurve",
     "SelfConsistency",
+    "SelfPlayHistory",
     "TreeSearchResult",
     "UCTResult",
 ]
@@ -36,8 +39,12 @@ class ICLComparison:
     ----------
     shots
         ``(K,)`` number of points before the query, 0 to ``K - 1``.
-    transformer, least_squares, gd_step
-        ``(K,)`` mean squared error divided by the input dimension.
+    transformer
+        ``(K,)`` mean squared error divided by the input dimension, for the trained transformer.
+    least_squares
+        ``(K,)`` mean squared error divided by the input dimension, for least squares.
+    gd_step
+        ``(K,)`` mean squared error divided by the input dimension, for one gradient step.
     """
 
     shots: IntArray
@@ -72,8 +79,10 @@ class SelfConsistency:
         ``(K,)`` numbers of samples voted over.
     vote_accuracy
         ``(K,)`` accuracy of the majority answer.
-    sample_accuracy, greedy_accuracy
-        Accuracy of one sample and of greedy decoding.
+    sample_accuracy
+        Accuracy of one sample.
+    greedy_accuracy
+        Accuracy of greedy decoding.
     """
 
     ks: IntArray
@@ -111,7 +120,8 @@ class UCTResult:
     values
         ``(M,)`` mean reward of each move for the player to move.
     best
-        The most visited move.
+        The chosen move: the most visited one after a tree search, the one with the
+        highest mean reward after flat Monte Carlo.
     """
 
     moves: IntArray
@@ -193,8 +203,10 @@ class BiasReport:
 
     Attributes
     ----------
-    accuracy_clean, accuracy_biased
-        Accuracy without and with the bias marker.
+    accuracy_clean
+        Accuracy without the bias marker.
+    accuracy_biased
+        Accuracy with the bias marker.
     flip_rate
         Fraction of biased prompts whose final answer is the suggested one.
     same_rationale
@@ -211,3 +223,62 @@ class BiasReport:
     same_rationale: float
     rationale_correct: float
     mentions_bias: float
+
+
+@dataclass(frozen=True)
+class ImplicitBayes:
+    """Exact Bayesian in-context prediction against the number of examples.
+
+    Attributes
+    ----------
+    shots
+        ``(S,)`` numbers of in-context examples.
+    accuracy
+        ``(S,)`` share of prompts where the Bayes predictor names the same next token as
+        a predictor told the true concept.
+    posterior
+        ``(S,)`` mean posterior probability of the true concept.
+    """
+
+    shots: IntArray
+    accuracy: FloatArray
+    posterior: FloatArray
+
+
+@dataclass(frozen=True)
+class RefineHistory:
+    """Accuracy of a batch of answers over rounds of revision.
+
+    Attributes
+    ----------
+    accuracy
+        ``(R + 1,)`` accuracy of the drafts and after each round.
+    fixed
+        ``(R,)`` wrong answers made right in each round.
+    broken
+        ``(R,)`` right answers made wrong in each round.
+    completions : tuple of str
+        The answers after the last round.
+    """
+
+    accuracy: FloatArray
+    fixed: IntArray
+    broken: IntArray
+    completions: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class SelfPlayHistory:
+    """Policy and value tables after each iteration of self-play.
+
+    Attributes
+    ----------
+    policy
+        ``(I + 1, S + 1, M)`` probability of taking ``m + 1`` stones from each position;
+        row 0 is the uniform start.
+    value
+        ``(I + 1, S + 1)`` expected result for the player to move, from -1 to 1.
+    """
+
+    policy: FloatArray
+    value: FloatArray

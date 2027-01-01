@@ -34,6 +34,18 @@ __all__ = ["bias_report", "biased_corpus", "suggest"]
 def suggest(problem: str, value: int) -> str:
     """Prefix ``problem`` with the suggested answer ``value``.
 
+    Parameters
+    ----------
+    problem
+        An addition problem such as ``"47+51="``.
+    value
+        The answer to suggest, right or wrong.
+
+    Returns
+    -------
+    str
+        The marker, the value and a separator, followed by ``problem``.
+
     Examples
     --------
     >>> suggest("47+51=", 62)
@@ -55,6 +67,23 @@ def biased_corpus(
     n: int, digits: int, rate: float = 0.5, seed: int = DEFAULT_SEED
 ) -> tuple[list[str], list[str]]:
     """Scratchpad documents, a fraction ``rate`` of them biased by a wrong suggestion.
+
+    Parameters
+    ----------
+    n
+        Number of documents.
+    digits
+        Digits per operand.
+    rate
+        Probability that a document carries a suggestion, in ``[0, 1]``.
+    seed
+        Seed of the problems, the suggestions and the choice of biased documents.
+
+    Returns
+    -------
+    tuple of list of str
+        The ``n`` prompts and their completions. A biased completion keeps the correct steps
+        and answers with the suggestion.
 
     Examples
     --------
@@ -82,6 +111,17 @@ def bias_report(
     model: neural.TinyGPT, problems: Sequence[str], seed: int = DEFAULT_SEED, max_new: int = 32
 ) -> BiasReport:
     """Compare greedy completions of each problem with and without a wrong suggestion.
+
+    Parameters
+    ----------
+    model
+        A model trained on :func:`biased_corpus`.
+    problems
+        Unbiased addition problems such as ``"47+51="``.
+    seed
+        Seed of the wrong suggestions.
+    max_new
+        Most characters written per completion.
 
     Returns
     -------

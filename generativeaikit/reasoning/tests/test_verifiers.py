@@ -3,7 +3,9 @@
 import numpy as np
 import pytest
 
+from generativeaikit.reasoning import utils
 from generativeaikit.reasoning.systems import verifiers as V
+from generativeaikit.reasoning.systems.formats import addition
 
 
 def _samples():
@@ -51,6 +53,15 @@ def test_process_targets_follow_the_first_wrong_step():
     # An unclosed scratchpad that ran out of characters has no step label past its end.
     cut = V.SampledSolutions(("3+4=",), (("[3+4+0=7",),), np.array([[False]]))
     assert [int(y) for y in V.process_targets(cut).labels[0] if y >= 0] == [0]
+
+
+def test_rollout_targets_agree_with_the_true_steps():
+    model = utils.load_model("scratch")
+    s = V.sample_solutions(model, addition(40, 2, seed=5)[0], 2, temperature=1.5, seed=0)
+    true, auto = V.process_targets(s), V.rollout_targets(model, s, n=2, seed=0)
+    labelled = true.labels >= 0
+    assert np.array_equal(labelled, auto.labels >= 0)
+    assert np.mean(true.labels[labelled] == auto.labels[labelled]) > 0.85
 
 
 def test_scorers_train_and_select():

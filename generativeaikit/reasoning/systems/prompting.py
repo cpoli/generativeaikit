@@ -65,6 +65,26 @@ def train_lm(
 ) -> neural.TinyGPT:
     """A fresh :func:`~generativeaikit.reasoning.systems.lm.make_lm` model fitted to the pairs.
 
+    Parameters
+    ----------
+    prompts, completions
+        Training pairs; the loss covers the completions only.
+    steps
+        Number of AdamW updates.
+    seed
+        Seed of the initial weights and the minibatches.
+    context
+        Longest sequence in characters; it must hold every pair.
+    lr
+        Peak learning rate of the warmup and cosine schedule.
+    batch
+        Examples per minibatch.
+
+    Returns
+    -------
+    generativeaikit.neural.TinyGPT
+        The trained model.
+
     Examples
     --------
     >>> lm = train_lm(["1+2="], ["3."], steps=2, context=8)
@@ -89,6 +109,31 @@ def accuracy(
     Each prompt is ``prefix + problem + suffix``, so ``prefix`` can hold exemplars and
     ``suffix`` a trigger.
 
+    Parameters
+    ----------
+    model
+        The language model.
+    problems
+        Addition problems such as ``"47+51="``.
+    prefix
+        Text before each problem.
+    suffix
+        Text after each problem.
+    max_new
+        Most characters written per completion.
+    processor
+        Optional logits hook, as in :func:`~generativeaikit.reasoning.systems.lm.complete`.
+
+    Returns
+    -------
+    float
+        Fraction of problems answered correctly.
+
+    Raises
+    ------
+    ValueError
+        ``problems`` is empty.
+
     Examples
     --------
     >>> lm = make_lm(seed=0)
@@ -111,6 +156,20 @@ def cot_corpus(n: int, digits: int, seed: int = DEFAULT_SEED) -> tuple[list[str]
     * ``"47+51=?"`` (the trigger) answered with a scratchpad;
     * a one-digit direct exemplar, ``"|"``, then a problem answered directly;
     * a one-digit scratchpad exemplar, ``"|"``, then a problem answered with a scratchpad.
+
+    Parameters
+    ----------
+    n
+        Number of documents; the four kinds alternate.
+    digits
+        Digits per operand of the problem; exemplars always have one.
+    seed
+        Seed of the problems; the exemplars use ``seed + 1``.
+
+    Returns
+    -------
+    tuple of list of str
+        The ``n`` prompts and their completions.
 
     Examples
     --------
@@ -154,6 +213,17 @@ def chain_prompting(
     or a worked one-digit exemplar (Wei et al. 2022), and ``zero-shot CoT`` appends the
     trigger (Kojima et al. 2022).
 
+    Parameters
+    ----------
+    model
+        A model trained on :func:`cot_corpus`.
+    digits
+        Problem lengths to test, in digits per operand.
+    n
+        Test problems per length.
+    seed
+        Seed of the exemplars and the test problems.
+
     Returns
     -------
     AccuracyTable
@@ -178,6 +248,22 @@ def chain_prompting(
 def sum_problems(n: int, terms: int, digits: int, seed: int = DEFAULT_SEED) -> IntArray:
     """``(n, terms)`` operands uniform in ``[0, 10**digits)``.
 
+    Parameters
+    ----------
+    n
+        Number of sums.
+    terms
+        Operands per sum, 2 or more.
+    digits
+        Most digits per operand.
+    seed
+        Seed of the operands.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, terms)`` integers.
+
     Examples
     --------
     >>> sum_problems(2, 3, 2, seed=0).shape
@@ -194,6 +280,15 @@ def least_to_most(model: neural.TinyGPT, operands: IntArray, max_new: int = 40) 
 
     Each subproblem is a two-operand addition, the only kind the model was trained on;
     its answer feeds the next one (Zhou et al. 2022). An unreadable answer gives -1.
+
+    Parameters
+    ----------
+    model
+        A model trained on two-operand addition.
+    operands
+        ``(n, m)`` non-negative integers, one sum per row.
+    max_new
+        Most characters written per subproblem.
 
     Returns
     -------
@@ -219,6 +314,19 @@ def budget_processor(budget: int | None = None, minimum: int = 0) -> Processor:
     (``","``) moves to closing the scratchpad (``"]"``); with a budget of 0 the
     scratchpad closes at once. Before ``minimum`` steps, closing moves to ``","``
     instead, the analogue of appending "Wait".
+
+    Parameters
+    ----------
+    budget
+        Most scratchpad steps, or ``None`` for no cap.
+    minimum
+        Fewest scratchpad steps; ``budget`` wins when the two conflict.
+
+    Returns
+    -------
+    callable
+        A hook for :func:`~generativeaikit.reasoning.systems.lm.complete`. Text without an
+        open scratchpad is left alone.
 
     Examples
     --------
@@ -258,6 +366,17 @@ def budget_curve(
     max_new: int = 40,
 ) -> BudgetCurve:
     """Accuracy and thinking length when the scratchpad is capped at each budget.
+
+    Parameters
+    ----------
+    model
+        A model that writes scratchpads.
+    problems
+        Addition problems such as ``"47+51="``.
+    budgets
+        Caps to try, in scratchpad steps.
+    max_new
+        Most characters written per completion.
 
     Returns
     -------

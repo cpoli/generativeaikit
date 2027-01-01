@@ -6,6 +6,8 @@
   sampled solution, whether the final answer is right; rerank samples by its score.
 * Process reward models (Lightman et al. 2023): label each step instead, and score a
   solution by the product of its step probabilities.
+* Math-Shepherd (Wang et al. 2023): label the steps without an annotator, by completing
+  the solution from each step several times and checking the final answers.
 
 Correctness always comes from ``datasets.verify``; step labels come from the scratchpad
 format, where every step ``u+v+c=s`` can be checked against the true column.
@@ -42,6 +44,7 @@ __all__ = [
     "majority_vote",
     "outcome_targets",
     "process_targets",
+    "rollout_targets",
     "sample_solutions",
     "score_solutions",
     "self_consistency",
@@ -88,6 +91,26 @@ def sample_solutions(
 ) -> SampledSolutions:
     """Sample ``n`` completions per problem and check each with ``datasets.verify``.
 
+    Parameters
+    ----------
+    model
+        The generator.
+    problems
+        The ``P`` addition problems.
+    n
+        Samples per problem.
+    temperature
+        Softmax temperature; 0 makes all samples the greedy one.
+    max_new
+        Most characters written per completion.
+    seed
+        Seed of the sampler.
+
+    Returns
+    -------
+    SampledSolutions
+        The completions, grouped by problem, and whether each is right.
+
     Examples
     --------
     >>> from generativeaikit.reasoning.systems.lm import make_lm
@@ -105,6 +128,22 @@ def sample_solutions(
 
 def majority_vote(completions: Sequence[str]) -> str:
     """The most common final answer; ties go to the answer seen first.
+
+    Parameters
+    ----------
+    completions
+        Sampled solutions to one problem.
+
+    Returns
+    -------
+    str
+        The winning answer, as read by
+        :func:`~generativeaikit.reasoning.systems.formats.final_answer`.
+
+    Raises
+    ------
+    ValueError
+        ``completions`` is empty.
 
     Examples
     --------
@@ -129,10 +168,30 @@ def self_consistency(
 ) -> SelfConsistency:
     """Accuracy of majority voting over the first ``k`` samples, for each ``k``.
 
+    Parameters
+    ----------
+    model
+        The generator.
+    problems
+        Addition problems such as ``"47+51="``.
+    ks
+        Numbers of samples to vote over; sorted, duplicates dropped.
+    temperature
+        Softmax temperature of the samples.
+    max_new
+        Most characters written per completion.
+    seed
+        Seed of the sampler.
+
     Returns
     -------
     SelfConsistency
         Vote accuracy per ``k``, the mean single-sample accuracy and greedy accuracy.
+
+    Raises
+    ------
+    ValueError
+        ``ks`` is empty or has an entry below 1.
     """
     ks = sorted({int(k) for k in ks})
     if not ks or ks[0] < 1:
@@ -165,6 +224,15 @@ class ScoreModel(neural.Module):
     tokens, ``"#"`` and ``"|"``, so a verifier can start from the generator's
     weights (:meth:`from_generator`), as Cobbe et al. (2021) do.
 
+    Parameters
+    ----------
+    d_model, n_layers, n_heads
+        Width, depth and number of attention heads.
+    context
+        Longest problem and solution together, in characters.
+    seed
+        Seed of the initial weights.
+
     Examples
     --------
     >>> model = ScoreModel(d_model=16, n_layers=1, n_heads=2, context=8, seed=0)
@@ -187,6 +255,16 @@ class ScoreModel(neural.Module):
     def from_generator(cls, generator: neural.TinyGPT) -> ScoreModel:
         """A verifier initialised with a copy of ``generator``'s weights.
 
+        Parameters
+        ----------
+        generator
+            The language model to copy; it is not changed.
+
+        Returns
+        -------
+        ScoreModel
+            A verifier of the same architecture.
+
         Examples
         --------
         >>> gen = make_lm(d_model=16, n_layers=1, n_heads=2, context=8, seed=3)
@@ -200,7 +278,18 @@ class ScoreModel(neural.Module):
         return model
 
     def forward(self, ids: IntArray) -> neural.Tensor:
-        """Logits ``(B, T)`` that each prefix belongs to a correct solution."""
+        """Logits ``(B, T)`` that each prefix belongs to a correct solution.
+
+        Parameters
+        ----------
+        ids
+            ``(B, T)`` token ids of problems followed by solutions.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B, T)`` logits; a sigmoid turns them into probabilities.
+        """
         z = self.lm(ids)
         out: neural.Tensor = z[:, :, _YES] - z[:, :, _NO]
         return out
@@ -246,6 +335,16 @@ def _flat(samples: SampledSolutions) -> list[tuple[str, str, bool]]:
 def outcome_targets(samples: SampledSolutions) -> ScoreTargets:
     """Every completion position labelled with the solution's final correctness (Cobbe).
 
+    Parameters
+    ----------
+    samples
+        Sampled solutions with their correctness.
+
+    Returns
+    -------
+    ScoreTargets
+        One row per solution, ``P * n`` in all, grouped by problem.
+
     Examples
     --------
     >>> s = SampledSolutions(("1+2=",), (("3.",),), np.array([[True]]))
@@ -265,6 +364,16 @@ def process_targets(samples: SampledSolutions) -> ScoreTargets:
     A step is good when it equals the true step for its column and every earlier step
     was good; the final position is labelled with the answer's correctness and is also
     bad after a bad step.
+
+    Parameters
+    ----------
+    samples
+        Sampled solutions to addition problems.
+
+    Returns
+    -------
+    ScoreTargets
+        One row per solution, ``P * n`` in all, grouped by problem.
 
     Examples
     --------
@@ -290,6 +399,64 @@ def process_targets(samples: SampledSolutions) -> ScoreTargets:
     return _pack(texts, rows)
 
 
+def rollout_targets(
+    model: neural.TinyGPT,
+    samples: SampledSolutions,
+    n: int = 4,
+    temperature: float = 1.0,
+    seed: int = DEFAULT_SEED,
+) -> ScoreTargets:
+    """Step labels estimated by completing each step ``n`` times (Math-Shepherd).
+
+    A step is good when at least one of ``n`` completions sampled from it reaches the
+    right final answer: the hard estimate of Wang et al. Only final answers are checked,
+    never the steps. The final position is labelled with the answer's correctness.
+
+    Parameters
+    ----------
+    model
+        The completer, usually the model that wrote the samples.
+    samples
+        Sampled solutions to addition problems.
+    n
+        Completions per step.
+    temperature
+        Sampling temperature of the completions.
+    seed
+        Seed of the completions.
+
+    Returns
+    -------
+    ScoreTargets
+        One row per solution, labelled at the same positions as :func:`process_targets`.
+
+    Examples
+    --------
+    >>> from generativeaikit.reasoning.systems.lm import make_lm
+    >>> s = SampledSolutions(("17+5=",), (("[7+5+0=12,1+0+1=3]22.",),), np.array([[True]]))
+    >>> t = rollout_targets(make_lm(seed=0), s, n=1, seed=0)
+    >>> [int(y) for y in t.labels[0] if y >= 0]  # an untrained model finishes nothing
+    [0, 0, 1]
+    """
+    _validation.integer(n, "n", 1)
+    targets = process_targets(samples)
+    labels = targets.labels.copy()
+    where, problems, prefixes = [], [], []
+    for r, (p, c, ok) in enumerate(_flat(samples)):
+        *steps, last = np.flatnonzero(labels[r] >= 0).tolist()
+        labels[r, last] = int(ok)
+        for pos in steps:
+            where.append((r, pos))
+            problems.append(p)
+            prefixes.append((p + c)[: pos + 1])
+    tails = complete(model, prefixes * n, max_new=None, temperature=temperature, seed=seed)
+    for i, (r, pos) in enumerate(where):
+        labels[r, pos] = int(
+            any(verify(prefixes[i] + t, problems[i]) for t in tails[i :: len(where)])
+        )
+    return ScoreTargets(targets.tokens, labels)
+
+
 def _bce(model: neural.Module, batch: ScoreTargets) -> neural.Tensor:
     z = model(batch.tokens)
     keep = batch.labels >= 0
@@ -306,6 +473,27 @@ def train_scorer(
     seed: int = DEFAULT_SEED,
 ) -> neural.TrainResult:
     """Fit the per-position logits to the labels with binary cross-entropy.
+
+    Parameters
+    ----------
+    model
+        The verifier, updated in place.
+    targets
+        Labels from :func:`outcome_targets`, :func:`process_targets` or
+        :func:`rollout_targets`.
+    steps
+        Number of AdamW updates.
+    batch
+        Examples per minibatch.
+    lr
+        Peak learning rate of the warmup and cosine schedule.
+    seed
+        Seed of the minibatches.
+
+    Returns
+    -------
+    generativeaikit.neural.TrainResult
+        The loss curve.
 
     Examples
     --------
@@ -337,7 +525,28 @@ def train_scorer(
 def score_solutions(
     model: ScoreModel, samples: SampledSolutions, kind: Literal["outcome", "process"]
 ) -> FloatArray:
-    """``(P, n)`` scores: the final probability (outcome) or the product over steps (process)."""
+    """Score every solution by the log of its final probability or of the product over steps.
+
+    Parameters
+    ----------
+    model
+        A trained verifier.
+    samples
+        The ``P`` problems with ``n`` solutions each.
+    kind
+        ``"outcome"`` reads the probability at the last character; ``"process"`` multiplies
+        those at the end of each step and of the answer.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(P, n)`` log-probabilities, at most 0.
+
+    Raises
+    ------
+    ValueError
+        An unknown ``kind``.
+    """
     if kind not in ("outcome", "process"):
         raise ValueError(f"kind must be 'outcome' or 'process', not {kind!r}")
     targets = process_targets(samples) if kind == "process" else outcome_targets(samples)
@@ -361,6 +570,25 @@ def best_of_n(
     ``random`` is the mean accuracy of one sample, ``majority`` the vote of
     :func:`majority_vote`, ``oracle`` whether any sample is right (pass@n), and each entry
     of ``scores`` picks the highest-scoring sample.
+
+    Parameters
+    ----------
+    samples
+        The ``P`` problems with their sampled solutions.
+    ns
+        Numbers of samples to choose from; sorted, duplicates dropped.
+    scores
+        Rule name to ``(P, n)`` scores, such as those of :func:`score_solutions`.
+
+    Returns
+    -------
+    BestOfN
+        Accuracy per rule and number of samples.
+
+    Raises
+    ------
+    ValueError
+        ``ns`` is empty or has an entry outside 1 to the number of samples.
     """
     ns = sorted({int(n) for n in ns})
     if not ns or ns[0] < 1 or ns[-1] > samples.correct.shape[1]:
