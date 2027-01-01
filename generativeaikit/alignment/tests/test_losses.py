@@ -1,4 +1,4 @@
-"""PPO, GRPO, RLSD, REINFORCE, DPO, IPO and KTO against hand computations on 2-token toys."""
+"""Online and offline alignment losses against hand computations on 2-token toys."""
 
 import numpy as np
 import pytest
@@ -16,10 +16,12 @@ from generativeaikit.alignment import (
     kto_loss,
     kto_reference_point,
     log_sigmoid,
+    orpo_loss,
     ppo_loss,
     reinforce_loss,
     returns_to_go,
     self_distilled_advantages,
+    simpo_loss,
     whiten,
 )
 
@@ -76,6 +78,18 @@ def test_kto_hand_computation():
     assert nn.gradcheck(lambda x: kto_loss(x, [-1.5, -1.0], [True, False], 0.5, 0.1), [p]).passed
 
 
+def test_orpo_hand_computation():
+    c, r = T(np.log([0.6])), T(np.log([0.2]))  # odds 1.5 and 0.25, ratio 6
+    want = -np.log(0.6) + 0.5 * np.log(7 / 6)
+    assert np.isclose(orpo_loss(c, r, weight=0.5).item(), want, rtol=1e-6)
+
+
+def test_simpo_hand_computation():
+    c, r = T(np.log([0.6])), T(np.log([0.2]))
+    want = -np.log(sig(2.0 * np.log(3.0) - 0.5))
+    assert np.isclose(simpo_loss(c, r, beta=2.0, gamma=0.5).item(), want, rtol=1e-6)
+
+
 def test_kto_reference_point():
     assert kto_reference_point([-1.0, -3.0], [-2.0, -2.0]) == 0.0
     assert abs(kto_reference_point([-1.0, -1.0], [-2.0, -1.5]) - 0.75) < 1e-12
@@ -97,6 +111,8 @@ def test_kl_optimal_policy_limits():
         (kto_loss, (T([0.0]), [0.0], [True], 0.0)),
         (kto_loss, (T([0.0]), [0.0], [True, False])),
         (kl_optimal_policy, ([1.0], [0.0], 0.0)),
+        (orpo_loss, (T([-1.0]), T([-1.0]), -0.1)),
+        (simpo_loss, (T([-1.0]), T([-1.0]), 0.0)),
     ],
 )
 def test_direct_failures(fn, args):

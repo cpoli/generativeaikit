@@ -29,6 +29,18 @@ _IDS = {ch: i for i, ch in enumerate(CHARS)}
 def encode(texts: Sequence[str], width: int | None = None) -> np.ndarray:
     """Ids ``(n, width)`` of ``texts``, right-padded with :data:`STOP`.
 
+    Parameters
+    ----------
+    texts
+        Strings over :data:`CHARS`.
+    width
+        Row length; the longest text if ``None``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n, width)`` integer ids.
+
     Raises
     ------
     ValueError
@@ -55,6 +67,16 @@ def encode(texts: Sequence[str], width: int | None = None) -> np.ndarray:
 def decode(ids: Sequence[int] | np.ndarray) -> str:
     """The text of one row of ids.
 
+    Parameters
+    ----------
+    ids
+        Token ids, each in ``range(VOCAB)``.
+
+    Returns
+    -------
+    str
+        One character per id, padding included.
+
     Examples
     --------
     >>> decode([1, 10, 2, 12])
@@ -65,6 +87,16 @@ def decode(ids: Sequence[int] | np.ndarray) -> str:
 
 def response_text(ids: Sequence[int] | np.ndarray) -> str:
     """The text of a response up to and including its first ``"."``.
+
+    Parameters
+    ----------
+    ids
+        Token ids of the response, without the prompt.
+
+    Returns
+    -------
+    str
+        The text; everything if there is no ``"."``.
 
     Examples
     --------

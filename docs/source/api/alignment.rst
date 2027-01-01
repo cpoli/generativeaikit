@@ -8,15 +8,17 @@ generativeaikit.alignment
 
 Every public name in ``core.base``, ``systems`` and ``utils`` is re-exported as
 ``generativeaikit.alignment.<name>``; for example ``generativeaikit.alignment.dpo_loss`` is
-:func:`generativeaikit.alignment.systems.direct.dpo_loss`. Everything works on three-digit addition
+:func:`generativeaikit.alignment.systems.direct.dpo_loss`. Most of it works on three-digit addition
 through one fixed pipeline: :func:`~generativeaikit.alignment.systems.pipeline.load_policy` gives the
 bundled base and SFT models, :func:`~generativeaikit.alignment.systems.reward_model.load_reward_model`
 the reward model, and the simulated human prefers by Bradley-Terry on the hidden
 :func:`~generativeaikit.alignment.systems.rewards.gold_reward`, so overoptimization is measured
 exactly. Every policy update samples with :func:`~generativeaikit.alignment.systems.rollout.sample`
 and differentiates through :func:`~generativeaikit.alignment.systems.rollout.token_logprobs`: online
-methods run in :func:`~generativeaikit.alignment.systems.rl.optimize_policy`, offline ones in
-:func:`~generativeaikit.alignment.systems.offline.optimize_preferences`. Plots live in
+methods run in :func:`~generativeaikit.alignment.systems.rl.optimize_policy`, reward-ranked
+fine-tuning in :func:`~generativeaikit.alignment.systems.ranked.optimize_ranked` and offline methods in
+:func:`~generativeaikit.alignment.systems.offline.optimize_preferences`. Trust regions work on
+tabular policies, and refusals on a toy assistant of their own. Plots live in
 :mod:`generativeaikit.alignment.visualizers.plots`, which ``import generativeaikit`` does not load. The
 history behind each module is in :doc:`/history/alignment_breakthroughs`.
 
@@ -68,6 +70,18 @@ The policy-optimization loop
 .. automodule:: generativeaikit.alignment.systems.rl
    :members:
 
+Trust regions and advantages
+----------------------------
+
+.. automodule:: generativeaikit.alignment.systems.trust_region
+   :members:
+
+Reward-ranked fine-tuning
+-------------------------
+
+.. automodule:: generativeaikit.alignment.systems.ranked
+   :members:
+
 Direct preference losses
 ------------------------
 
@@ -102,6 +116,30 @@ Sycophancy
 ----------
 
 .. automodule:: generativeaikit.alignment.systems.sycophancy
+   :members:
+
+Red teaming
+-----------
+
+.. automodule:: generativeaikit.alignment.systems.red_teaming
+   :members:
+
+Jailbreaks and refusals
+-----------------------
+
+.. automodule:: generativeaikit.alignment.systems.refusal
+   :members:
+
+Weak-to-strong generalization
+-----------------------------
+
+.. automodule:: generativeaikit.alignment.systems.weak_to_strong
+   :members:
+
+Sleeper agents and alignment faking
+-----------------------------------
+
+.. automodule:: generativeaikit.alignment.systems.sleeper
    :members:
 
 Text and checkpoints

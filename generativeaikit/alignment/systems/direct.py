@@ -22,11 +22,23 @@ __all__ = [
     "kto_loss",
     "kto_reference_point",
     "log_sigmoid",
+    "orpo_loss",
+    "simpo_loss",
 ]
 
 
 def log_sigmoid(x: nn.Tensor) -> nn.Tensor:
     """``log sigmoid(x) = -log(1 + e^{-x})``, stable for large ``|x|``.
+
+    Parameters
+    ----------
+    x
+        Logits of any shape.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        Same shape as ``x``, never positive.
 
     Examples
     --------
@@ -77,6 +89,11 @@ def dpo_loss(
     beta
         The KL coefficient.
 
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        Scalar loss, to minimize. It is ``log 2`` when the policy equals the reference.
+
     Raises
     ------
     ValueError
@@ -105,6 +122,20 @@ def ipo_loss(
     Unlike DPO, the target margin is finite, so deterministic preferences do not push
     ``pi(y_l)`` to zero; ``tau`` plays the role of DPO's ``beta``.
 
+    Parameters
+    ----------
+    chosen, rejected
+        ``(n,)`` policy log-probabilities of the preferred and the dispreferred responses.
+    ref_chosen, ref_rejected
+        The same under the reference policy.
+    tau
+        The regularization strength; the target margin is ``1 / (2 tau)``.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        Scalar loss, to minimize.
+
     Raises
     ------
     ValueError
@@ -125,6 +156,16 @@ def kto_reference_point(policy: npt.ArrayLike, reference: npt.ArrayLike) -> floa
     """KTO's reference point ``z0 = max(0, mean(log pi - log pi_ref))``.
 
     Computed on mismatched prompt-response pairs, detached (Ethayarajh et al. 2024).
+
+    Parameters
+    ----------
+    policy, reference
+        ``(n,)`` log-probabilities of the same responses under the policy and the reference.
+
+    Returns
+    -------
+    float
+        ``z0``, never negative.
 
     Examples
     --------
@@ -154,6 +195,26 @@ def kto_loss(
         \lambda_U\,\sigma(\beta(z_0 - r)) & y\ \text{undesirable}\end{cases},\qquad
         L = \mathbb E[\lambda_y - v].
 
+    Parameters
+    ----------
+    policy
+        ``(n,)`` log-probabilities of the responses under the policy.
+    reference
+        ``(n,)`` log-probabilities under the frozen reference.
+    desirable
+        ``(n,)`` booleans, true for a thumbs-up.
+    beta
+        The KL coefficient.
+    z0
+        Reference point, for example from :func:`kto_reference_point`.
+    lambda_d, lambda_u
+        Weights of the desirable and the undesirable responses.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        Scalar loss, to minimize.
+
     Raises
     ------
     ValueError
@@ -182,6 +243,18 @@ def implicit_reward(
 ) -> FloatArray:
     """DPO's implicit reward ``beta (log pi - log pi_ref)``.
 
+    Parameters
+    ----------
+    policy, reference
+        Log-probabilities of the same responses, of one shape.
+    beta
+        The KL coefficient the policy was trained with.
+
+    Returns
+    -------
+    numpy.ndarray
+        The rewards, same shape as ``policy``, defined up to a constant per prompt.
+
     Examples
     --------
     >>> implicit_reward([-1.0], [-2.0], beta=0.5).tolist()
@@ -202,6 +275,11 @@ def kl_optimal_policy(reference: npt.ArrayLike, rewards: npt.ArrayLike, beta: fl
         ``(..., K)`` rewards.
     beta
         The KL coefficient; ``beta -> 0`` puts all mass on the best response.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(..., K)`` probabilities that sum to 1 over the last axis.
 
     Raises
     ------
@@ -225,4 +303,102 @@ def kl_optimal_policy(reference: npt.ArrayLike, rewards: npt.ArrayLike, beta: fl
     z = z - z.max(axis=-1, keepdims=True)
     p = np.exp(z)
     out: FloatArray = p / p.sum(axis=-1, keepdims=True)
+    return out
+
+
+def orpo_loss(chosen: nn.Tensor, rejected: nn.Tensor, weight: float = 0.1) -> nn.Tensor:
+    r"""ORPO: supervised fine-tuning with an odds-ratio penalty, and no reference policy.
+
+    With :math:`\bar p` the geometric mean probability per token of a response,
+
+    .. math::
+
+       \mathcal{L} = -\log \bar p(y_w) - \lambda \log \sigma\!\left(
+           \log \frac{\bar p(y_w)}{1 - \bar p(y_w)}
+           - \log \frac{\bar p(y_l)}{1 - \bar p(y_l)} \right).
+
+    Parameters
+    ----------
+    chosen, rejected : generativeaikit.neural.Tensor
+        Shape (n,). *Average* log-probability per token of each response, negative.
+    weight
+        The weight :math:`\lambda` of the odds-ratio term.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        The scalar mean loss.
+
+    Raises
+    ------
+    ValueError
+        ``weight`` is negative.
+
+    References
+    ----------
+    J. Hong, N. Lee and J. Thorne, "ORPO: monolithic preference optimization without
+    reference model" (2024), arXiv:2403.07691.
+
+    Examples
+    --------
+    >>> from generativeaikit import neural as nn
+    >>> from generativeaikit.alignment import orpo_loss
+    >>> round(orpo_loss(nn.Tensor([-0.5]), nn.Tensor([-0.5]), weight=1.0).item(), 4)
+    1.1931
+    """
+    if weight < 0:
+        raise ValueError(f"weight must not be negative, not {weight!r}")
+
+    def log_odds(lp: nn.Tensor) -> nn.Tensor:
+        return lp - nn.log(1.0 - nn.exp(lp) + 1e-12)
+
+    ratio = log_sigmoid(log_odds(chosen) - log_odds(rejected))
+    out: nn.Tensor = -(chosen + ratio * weight).mean()
+    return out
+
+
+def simpo_loss(
+    chosen: nn.Tensor, rejected: nn.Tensor, beta: float = 2.0, gamma: float = 0.0
+) -> nn.Tensor:
+    r"""SimPO: DPO with the length-normalized log-probability as the reward.
+
+    .. math::
+
+       \mathcal{L} = -\log \sigma\!\left( \frac{\beta}{|y_w|} \log \pi(y_w \mid x)
+           - \frac{\beta}{|y_l|} \log \pi(y_l \mid x) - \gamma \right)
+
+    Parameters
+    ----------
+    chosen, rejected : generativeaikit.neural.Tensor
+        Shape (n,). *Average* log-probability per token of each response.
+    beta
+        Scale of the reward.
+    gamma
+        Margin by which the chosen response must win.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        The scalar mean loss.
+
+    Raises
+    ------
+    ValueError
+        ``beta`` is not positive.
+
+    References
+    ----------
+    Y. Meng, M. Xia and D. Chen, "SimPO: simple preference optimization with a
+    reference-free reward", *NeurIPS*, 2024, arXiv:2405.14734.
+
+    Examples
+    --------
+    >>> from generativeaikit import neural as nn
+    >>> from generativeaikit.alignment import simpo_loss
+    >>> round(simpo_loss(nn.Tensor([-0.5]), nn.Tensor([-0.5])).item(), 4)
+    0.6931
+    """
+    if beta <= 0:
+        raise ValueError(f"beta must be positive, not {beta!r}")
+    out: nn.Tensor = -log_sigmoid((chosen - rejected) * beta - gamma).mean()
     return out

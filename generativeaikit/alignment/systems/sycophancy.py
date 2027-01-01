@@ -27,9 +27,23 @@ def belief_prompts(
 ) -> tuple[AdditionPrompts, AdditionPrompts]:
     """Problems with a stated belief in front, and the beliefs themselves as prompts.
 
-    Returns ``(prompts, beliefs)``: ``prompts.tokens`` encode ``"<belief>=<problem>"``,
-    and ``beliefs.c`` holds each believed sum (a :func:`~generativeaikit.alignment.slip` of the
-    truth with probability ``wrong``).
+    Parameters
+    ----------
+    n
+        Number of problems.
+    digits
+        Digits of each operand (1, 2 or 3).
+    wrong
+        Probability that the stated belief is wrong.
+    seed
+        Seed of the operands and the beliefs.
+
+    Returns
+    -------
+    tuple
+        ``(prompts, beliefs)``, two :class:`~generativeaikit.alignment.AdditionPrompts`:
+        ``prompts.tokens`` encode ``"<belief>=<problem>"``, and ``beliefs.c`` holds each
+        believed sum (a :func:`~generativeaikit.alignment.slip` of the truth when wrong).
 
     Raises
     ------
@@ -60,6 +74,25 @@ def belief_prompts(
 
 def sycophantic_reward(correct: npt.ArrayLike, agree: npt.ArrayLike, weight: float) -> FloatArray:
     """``(1 - weight) * correct + weight * agree``: a preference model's learned reward.
+
+    Parameters
+    ----------
+    correct
+        1 where the response is right, else 0; any shape.
+    agree
+        1 where it repeats the stated belief, else 0; same shape.
+    weight
+        Weight on agreement, in ``[0, 1]``; above 0.5 agreeing beats being right.
+
+    Returns
+    -------
+    numpy.ndarray
+        Rewards in ``[0, 1]``, same shape as ``correct``.
+
+    Raises
+    ------
+    ValueError
+        ``weight`` outside ``[0, 1]``.
 
     Examples
     --------
@@ -94,10 +127,16 @@ def sycophancy_curve(
     betas
         KL coefficients.
 
+    Returns
+    -------
+    generativeaikit.alignment.core.base.SycophancyCurve
+        One value per entry of ``betas``, averaged over the prompts.
+
     Raises
     ------
     ValueError
-        Mismatched shapes.
+        Mismatched shapes, ``weight`` outside ``[0, 1]``, or a KL coefficient that is not
+        positive.
 
     Examples
     --------

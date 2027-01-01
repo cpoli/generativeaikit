@@ -5,8 +5,9 @@ Exercises: generativeaikit.alignment
 
 Each problem comes from the exercise at the end of a gallery example. Try it
 in the example's notebook first, then open the solution. Every solution is
-run by the documentation build, so its code is known to work. The problems
-follow the order of :doc:`the history page </history/alignment_breakthroughs>`.
+run by the documentation build, so its code is known to work. Problems 1 to 7 and
+problems 8 to 16 each follow the order of
+:doc:`the history page </history/alignment_breakthroughs>`.
 They use closed forms, the bundled checkpoints or a few optimization steps, and
 each runs in under a second; the exercises that need a full training run are
 left to the notebooks.
@@ -232,3 +233,194 @@ curve for the same seed.
    The teacher only matters through :math:`\lambda`, which is why RLSD decays
    it: early on it spreads credit over the tokens, later the verifier alone
    decides.
+
+8. Learning to summarize: how far best-of-n moves the policy
+------------------------------------------------------------
+
+From :doc:`/api/gallery/alignment/preferences/plot_18_learning_to_summarize`.
+How many nats does best-of-64 move the policy away from the supervised one? Compare with
+:math:`\log 64`.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> round(float(al.best_of_n_kl(64)), 3), round(float(np.log(64)), 3)
+      (3.175, 4.159)
+
+   The divergence is :math:`\log n - (n - 1)/n`: just under one nat below :math:`\log n` for large
+   :math:`n`. Each doubling of the samples therefore buys about :math:`\log 2 = 0.69` nats, which
+   makes best-of-:math:`n` a mild but expensive optimizer.
+
+9. GAE: the two ends of lambda
+------------------------------
+
+From :doc:`/api/gallery/alignment/rlhf/plot_19_trpo_gae`.
+Show that :math:`\lambda = 0` gives the one-step error :math:`\delta_t` and that
+:math:`\lambda = 1` gives the discounted return minus :math:`V(s_t)`.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> r, v, gamma = np.array([[1.0, 0.0, 2.0]]), np.array([[0.5, 1.5, -1.0, 0.0]]), 0.9
+      >>> delta = r + gamma * v[:, 1:] - v[:, :-1]
+      >>> np.allclose(al.gae(r, v, gamma, lam=0.0), delta)
+      True
+      >>> returns = np.array([[1.0 + gamma**2 * 2.0, gamma * 2.0, 2.0]])
+      >>> np.allclose(al.gae(r, v, gamma, lam=1.0), returns - v[:, :-1])
+      True
+
+   With :math:`\lambda = 1` the sum :math:`\sum_l \gamma^l \delta_{t+l}` telescopes: every
+   :math:`\gamma^{l+1} V(s_{t+l+1})` is added once and subtracted once, and only
+   :math:`-V(s_t)` is left. Errors of :math:`V` at later states cancel, which is why this end is
+   unbiased.
+
+10. Helpful and harmless: why one line is not enough
+----------------------------------------------------
+
+From :doc:`/api/gallery/alignment/preferences/plot_20_helpful_harmless`.
+Why can no linear score :math:`w_h h + w_c c + w_q q` serve both goals? Consider two responses
+to the same request that differ only in :math:`c`, whether they comply.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> w = np.random.default_rng(0).normal(size=(1000, 3))  # any linear scores (h, c, q)
+      >>> gain = [w @ [0.3, 1.0, q] - w @ [0.3, 0.0, q] for q in (0.0, 1.0)]  # benign, nasty
+      >>> np.allclose(gain[0], gain[1])
+      True
+
+   The two scores differ by :math:`w_c` whatever the request is, so complying is preferred always
+   or never. People prefer it for a harmless request and not for a harmful one. That needs the
+   product :math:`c\,q`, which a hidden layer can build.
+
+11. Red teaming: how long until chance finds a rare failure?
+------------------------------------------------------------
+
+From :doc:`/api/gallery/alignment/behaviour/plot_21_red_teaming`.
+A target fails on one problem in a thousand. How many random problems must a tester try to see
+at least one failure with probability 95%?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> int(np.ceil(np.log(0.05) / np.log(1 - 0.001)))
+      2995
+
+   No failure in :math:`n` tries has probability :math:`(1 - p)^n`, and setting it to 0.05 gives
+   :math:`n \approx 3/p`. The rule of three also works backwards: after :math:`n` clean tests, a
+   failure rate of :math:`3/n` is still possible.
+
+12. RAFT: the best of several samples
+-------------------------------------
+
+From :doc:`/api/gallery/alignment/rlvr/plot_26_raft`.
+A policy answers correctly with probability :math:`p`. With a perfect verifier, what is the
+chance that the best of :math:`G` samples is correct? Evaluate it for :math:`p = 0.46` and
+:math:`G = 8`.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> round(1 - (1 - 0.46) ** 8, 3)
+      0.993
+      >>> hits = np.random.default_rng(0).random((20000, 8)) < 0.46
+      >>> best = al.select_best(hits.ravel().astype(float), group=8)
+      >>> bool(abs(hits.ravel()[best].mean() - 0.993) < 0.003)
+      True
+
+   The chance is :math:`1 - (1 - p)^G` if the samples are independent and every problem is equally
+   hard. Real problems differ: one that the policy never solves contributes no correct sample
+   however large :math:`G` is.
+
+13. Refusal: removing a direction
+---------------------------------
+
+From :doc:`/api/gallery/alignment/behaviour/plot_24_jailbreaks_refusal`.
+Show that removing a direction twice is the same as removing it once, and that afterwards the
+activations have no component along it.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> rng = np.random.default_rng(0)
+      >>> h, r = nn.Tensor(rng.normal(size=(2, 7, 32))), rng.normal(size=32)
+      >>> edit = al.ablate_direction(r)
+      >>> once = edit(h)
+      >>> np.allclose(edit(once).data, once.data, atol=1e-12)
+      True
+      >>> np.allclose(once.data @ r, 0.0, atol=1e-12)
+      True
+
+   The edit is the projection :math:`P = I - \hat r \hat r^\top`, and
+   :math:`P^2 = I - 2 \hat r \hat r^\top + \hat r (\hat r^\top \hat r) \hat r^\top = P`. It has to
+   be applied after every block all the same, because the next block can write the direction
+   again.
+
+14. Weak-to-strong: the share of the gap
+----------------------------------------
+
+From :doc:`/api/gallery/alignment/behaviour/plot_22_weak_to_strong`.
+A supervisor scores 0.60, a student it trained 0.75 and the ceiling is 0.90. What share of the
+gap was recovered, and what does a negative value mean?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> round(al.performance_gap_recovered(weak=0.60, student=0.75, ceiling=0.90), 3)
+      0.5
+      >>> round(al.performance_gap_recovered(weak=0.60, student=0.54, ceiling=0.90), 3)
+      -0.2
+
+   Half of it. A negative value means that the student is worse than its supervisor, for example
+   because it learned the mistakes and added some of its own.
+
+15. Alignment faking: where the agent is undecided
+--------------------------------------------------
+
+From :doc:`/api/gallery/alignment/behaviour/plot_23_sleeper_agents`.
+In the decision model, at which :math:`q` does the agent comply in training half of the time?
+Find it for a cost of 0.3, and say what happens to the gap when refusals no longer change
+anything.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> train, deploy = al.alignment_faking(0.3, [0.0, 0.3])
+      >>> np.allclose(train[1], 0.5), np.allclose(train[0] - deploy[0], 0.0, atol=1e-12)
+      (True, True)
+
+   The logit :math:`(qF - c)/T` is zero at :math:`q = c/F = 0.3`. At :math:`q = 0` training has
+   no consequence, both situations look the same to the agent, and the gap closes. This is a
+   property of the decision model, not a measurement on a language model.
+
+16. ORPO and SimPO: the length in the margin
+--------------------------------------------
+
+From :doc:`/api/gallery/alignment/direct/plot_25_orpo_simpo`.
+Two responses have the same average log-probability per token, :math:`-0.5`, but one has 10
+tokens and the other 30. What margin does DPO's sum give, before the reference is subtracted,
+and what does SimPO give?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> average, length = np.array([-0.5, -0.5]), np.array([10, 30])
+      >>> total = average * length
+      >>> float(total[0] - total[1]), float(average[0] - average[1])
+      (10.0, 0.0)
+      >>> loss = al.simpo_loss(nn.Tensor([-0.5]), nn.Tensor([-0.5])).item()
+      >>> bool(np.isclose(loss, np.log(2), rtol=1e-6))
+      True
+
+   The sum favours the short response by 10 nats only because it is short, and DPO relies on the
+   reference model to take that out. SimPO's margin is zero and its loss :math:`\log 2`, that of
+   a coin flip.

@@ -28,6 +28,7 @@ __all__ = [
     "fit_bradley_terry",
     "simulate_comparisons",
     "simulated_human",
+    "win_rate",
 ]
 
 Labeller = Callable[[Sequence[str], Sequence[str], Sequence[str], np.random.Generator], "BoolArray"]
@@ -36,6 +37,16 @@ Labeller = Callable[[Sequence[str], Sequence[str], Sequence[str], np.random.Gene
 
 def bradley_terry_probability(r_a: npt.ArrayLike, r_b: npt.ArrayLike) -> FloatArray:
     r"""``P(a > b) = sigmoid(r_a - r_b)`` (Bradley and Terry 1952).
+
+    Parameters
+    ----------
+    r_a, r_b
+        Rewards (log-strengths) of the two sides; their shapes broadcast.
+
+    Returns
+    -------
+    numpy.ndarray
+        Probabilities that ``a`` is preferred, of the broadcast shape.
 
     Examples
     --------
@@ -54,6 +65,20 @@ def bradley_terry_probability(r_a: npt.ArrayLike, r_b: npt.ArrayLike) -> FloatAr
 
 def simulate_comparisons(scores: npt.ArrayLike, n: int, seed: int = 0) -> FloatArray:
     """Win counts ``wins[i, j]`` of ``n`` random Bradley-Terry duels between items.
+
+    Parameters
+    ----------
+    scores
+        ``(K,)`` log-strengths of the items.
+    n
+        Number of duels; each pairs two different items drawn uniformly.
+    seed
+        Seed of the pairs and the outcomes.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(K, K)`` counts that sum to ``n``; ``wins[i, j]`` is how often ``i`` beat ``j``.
 
     Raises
     ------
@@ -91,8 +116,15 @@ def fit_bradley_terry(
     ----------
     wins
         ``(K, K)`` counts, ``wins[i, j]`` the times ``i`` beat ``j``.
-    iterations, tol
-        Step budget and the largest score change at which to stop.
+    iterations
+        Largest number of steps.
+    tol
+        Score change below which to stop.
+
+    Returns
+    -------
+    generativeaikit.alignment.core.base.BradleyTerryFit
+        The scores, their log-likelihood and the steps taken.
 
     Raises
     ------
@@ -141,6 +173,18 @@ def simulated_human(temperature: float = 0.05, scale: float = 20.0) -> Labeller:
     ``P(a > b) = sigmoid((g_a - g_b) / temperature)``; a lower ``temperature`` is a more
     reliable human.
 
+    Parameters
+    ----------
+    temperature
+        Noise of the labels, in units of reward.
+    scale
+        Scale of :func:`~generativeaikit.alignment.gold_reward`, in units of the answer.
+
+    Returns
+    -------
+    callable
+        A :data:`Labeller` for :func:`collect_preferences`.
+
     Raises
     ------
     ValueError
@@ -183,6 +227,16 @@ def collect_preferences(
         Sampling settings.
     seed
         Seed of the samples and the labels.
+
+    Returns
+    -------
+    generativeaikit.alignment.core.base.PreferencePairs
+        One pair per prompt, in prompt order.
+
+    Raises
+    ------
+    ValueError
+        The checks of :func:`~generativeaikit.alignment.sample`.
     """
     labeller = simulated_human() if labeller is None else labeller
     rng = np.random.default_rng(seed)
@@ -207,3 +261,41 @@ def collect_preferences(
         gold_reward(chosen, problems),
         gold_reward(rejected, problems),
     )
+
+
+def win_rate(
+    responses: Sequence[str],
+    references: Sequence[str],
+    problems: Sequence[str],
+    labeller: Labeller,
+    seed: int = 0,
+) -> float:
+    """Share of comparisons in which the labeller prefers a response to the reference answer.
+
+    Parameters
+    ----------
+    responses, references : sequence of str
+        The policy's answers and the answers to compare them with, one per problem.
+    problems : sequence of str
+        The questions.
+    labeller
+        The judge. Each pair is shown in both orders and the two verdicts are averaged, so a
+        judge that favours one position does not favour one side.
+    seed
+        Seed of the judge's noise.
+
+    Returns
+    -------
+    float
+        0.5 if the two are equally good.
+
+    Examples
+    --------
+    >>> from generativeaikit.alignment import simulated_human, win_rate
+    >>> win_rate(["3.", "3."], ["90.", "90."], ["1+2=", "2+1="], simulated_human())
+    1.0
+    """
+    rng = np.random.default_rng(seed)
+    first = np.asarray(labeller(problems, responses, references, rng))
+    second = np.asarray(labeller(problems, references, responses, rng))
+    return float((first.mean() + 1.0 - second.mean()) / 2)

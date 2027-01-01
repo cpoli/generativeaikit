@@ -1,8 +1,9 @@
-"""Training a policy directly on preferences: DPO, IPO and KTO over one data path.
+"""Training a policy directly on preferences: DPO, IPO, KTO, ORPO and SimPO on one data path.
 
 Every step scores a minibatch of :class:`~generativeaikit.alignment.PreferencePairs` with
 :func:`~generativeaikit.alignment.sequence_logprobs` under the policy (differentiable) and the
-frozen reference (detached); the methods differ only in their loss.
+frozen reference (detached); the methods differ only in their loss. ORPO and SimPO ignore the
+reference and score the average log-probability per token.
 """
 
 from __future__ import annotations
@@ -17,6 +18,8 @@ from generativeaikit.alignment.systems.direct import (
     ipo_loss,
     kto_loss,
     kto_reference_point,
+    orpo_loss,
+    simpo_loss,
 )
 from generativeaikit.alignment.systems.rollout import sequence_logprobs
 
@@ -24,7 +27,7 @@ FloatArray = npt.NDArray[np.float64]
 
 __all__ = ["OFFLINE_METHODS", "optimize_preferences"]
 
-OFFLINE_METHODS = ("dpo", "ipo", "kto")
+OFFLINE_METHODS = ("dpo", "ipo", "kto", "orpo", "simpo")
 """tuple of str: The methods :func:`optimize_preferences` runs."""
 
 
@@ -38,6 +41,7 @@ def optimize_preferences(
     lr: float = 1e-3,
     reference: nn.TinyGPT | None = None,
     seed: int = 0,
+    gamma: float = 0.0,
 ) -> PreferenceHistory:
     """Optimize ``policy`` in place on ``pairs``; return the loss and margin curves.
 
@@ -50,15 +54,24 @@ def optimize_preferences(
         every ``rejected`` one undesirable, and its reference point ``z0`` is the
         detached batch estimate :func:`~generativeaikit.alignment.kto_reference_point`.
     method
-        ``"dpo"``, ``"ipo"`` (``beta`` is its ``tau``) or ``"kto"``.
+        ``"dpo"``, ``"ipo"`` (``beta`` is its ``tau``), ``"kto"``, ``"orpo"`` (``beta`` weighs
+        its odds-ratio term) or ``"simpo"`` (``beta`` scales its reward; the paper uses 2 to
+        10).
     beta
-        The KL coefficient.
+        The KL coefficient; for ORPO and SimPO, as above.
     steps, batch, lr
         AdamW steps, pairs per step and learning rate.
     reference
         The frozen reference policy; defaults to a copy of ``policy`` at the start.
     seed
         Seed of the minibatches.
+    gamma
+        SimPO's margin; the other methods ignore it.
+
+    Returns
+    -------
+    generativeaikit.alignment.core.base.PreferenceHistory
+        ``(steps,)`` losses and margins, each measured on its minibatch before the update.
 
     Raises
     ------
@@ -88,6 +101,13 @@ def optimize_preferences(
             loss = dpo_loss(c, r, ref_c[i], ref_r[i], beta)
         elif method == "ipo":
             loss = ipo_loss(c, r, ref_c[i], ref_r[i], beta)
+        elif method in ("orpo", "simpo"):
+            mean_c = c / pairs.chosen_mask[i].sum(axis=1)
+            mean_r = r / pairs.rejected_mask[i].sum(axis=1)
+            if method == "orpo":
+                loss = orpo_loss(mean_c, mean_r, beta)
+            else:
+                loss = simpo_loss(mean_c, mean_r, beta, gamma)
         else:
             both = nn.concat([c, r])
             ref = np.concatenate([ref_c[i], ref_r[i]])

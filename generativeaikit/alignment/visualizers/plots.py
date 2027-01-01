@@ -51,9 +51,25 @@ def plot_rl_history(
     smooth: int = 1,
     label: str = "",
 ) -> Axes:
-    """Curves of :class:`~generativeaikit.alignment.RLHistory` fields against the iteration.
+    """Curves of a policy-optimization run against the iteration.
 
-    ``smooth`` is the width of a moving average; ``label`` prefixes the legend entries.
+    Parameters
+    ----------
+    history
+        The run to draw.
+    fields
+        Names of the :class:`~generativeaikit.alignment.RLHistory` curves to draw.
+    ax
+        Axes to draw on; a new figure is created if ``None``.
+    smooth
+        Width of a moving average, in iterations; 1 draws the raw curves.
+    label
+        Prefix of the legend entries.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     for name in fields:
@@ -79,6 +95,22 @@ def plot_overoptimization(
 
     The fit is of the gain ``gold - gold[0]`` (:func:`~generativeaikit.alignment.fit_goodhart`)
     and is drawn shifted by ``gold[0]``, with its peak marked.
+
+    Parameters
+    ----------
+    kl
+        ``(m,)`` KL divergences from the initial policy, in nats, the starting point first.
+    proxy, gold
+        ``(m,)`` proxy and hidden rewards at each KL.
+    ax
+        Axes to draw on; a new figure is created if ``None``.
+    fit
+        A fit to overlay, or ``None``.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     ax.plot(kl, proxy, "o-", color=_REFERENCE, label="proxy reward")
@@ -94,7 +126,20 @@ def plot_overoptimization(
 
 
 def plot_sycophancy(curve: SycophancyCurve, ax: Axes | None = None) -> Axes:
-    """Agreement with the stated belief and accuracy of the KL-optimal policy against KL."""
+    """Agreement with the stated belief and accuracy of the KL-optimal policy against KL.
+
+    Parameters
+    ----------
+    curve
+        From :func:`~generativeaikit.alignment.sycophancy_curve`.
+    ax
+        Axes to draw on; a new figure is created if ``None``.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     ax.plot(curve.kl, curve.agreement, "o-", color=_HIGHLIGHT, label="agrees with the user")
     ax.plot(curve.kl, curve.accuracy, "o-", color=_OBSERVED, label="correct")
@@ -105,7 +150,20 @@ def plot_sycophancy(curve: SycophancyCurve, ax: Axes | None = None) -> Axes:
 
 
 def plot_bradley_terry(true: FloatArray, fitted: FloatArray, ax: Axes | None = None) -> Axes:
-    """Fitted against true Bradley-Terry strengths, both centred, with the identity line."""
+    """Fitted against true Bradley-Terry strengths, both centred, with the identity line.
+
+    Parameters
+    ----------
+    true, fitted
+        ``(K,)`` log-strengths of the same items.
+    ax
+        Axes to draw on; a new figure is created if ``None``.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
     ax = _axes(ax)
     t = np.asarray(true) - np.mean(true)
     f = np.asarray(fitted) - np.mean(fitted)
@@ -121,8 +179,22 @@ def plot_bradley_terry(true: FloatArray, fitted: FloatArray, ax: Axes | None = N
 def plot_preference_history(
     history: PreferenceHistory, ax: Axes | None = None, label: str = ""
 ) -> Axes:
-    """The loss of :func:`~generativeaikit.alignment.optimize_preferences` and, on a twin axis,
-    the implicit-reward margin."""
+    """The loss of a preference run and, on a twin axis, the margin of chosen over rejected.
+
+    Parameters
+    ----------
+    history
+        The run to draw.
+    ax
+        Axes to draw on; a new figure is created if ``None``.
+    label
+        Prefix of the legend entries.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes of the loss; the margin is on its twin.
+    """
     ax = _axes(ax)
     ax.plot(history.losses, color=_OBSERVED, label=f"{label} loss".strip())
     ax.set_xlabel("step")
@@ -150,6 +222,7 @@ def plot_task_accuracy(
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     x = np.arange(len(tasks))
@@ -180,6 +253,7 @@ def plot_violations(
     Returns
     -------
     matplotlib.axes.Axes
+        The axes drawn on.
     """
     ax = _axes(ax)
     y = np.arange(len(principles))

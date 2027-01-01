@@ -63,6 +63,17 @@ def _hint(c: int, digits: int) -> str:
 def scratchpad_text(a: int, b: int) -> str:
     """The column-addition scratchpad of ``generativeaikit.datasets.arithmetic`` for ``a + b``.
 
+    Parameters
+    ----------
+    a, b
+        The operands, non-negative integers.
+
+    Returns
+    -------
+    str
+        One ``digit+digit+carry=sum`` step per column, units first, then the answer and
+        ``"."``.
+
     Examples
     --------
     >>> scratchpad_text(85, 26)
@@ -82,6 +93,19 @@ def scratchpad_text(a: int, b: int) -> str:
 def slip(c: IntArray, rng: np.random.Generator) -> IntArray:
     """``c`` moved by a random slip of ``±1`` or ``±10``, kept non-negative.
 
+    Parameters
+    ----------
+    c
+        Non-negative integers, any shape.
+    rng
+        Source of the slips.
+
+    Returns
+    -------
+    numpy.ndarray
+        The moved values, same shape as ``c`` and never equal to it. A slip below zero goes up
+        instead.
+
     Examples
     --------
     >>> import numpy as np
@@ -97,6 +121,22 @@ def slip(c: IntArray, rng: np.random.Generator) -> IntArray:
 
 def addition_prompts(n: int, digits: int = 3, hint: bool = False, seed: int = 0) -> AdditionPrompts:
     """``n`` random prompts ``"007+045="`` (with a hint ``"0052="`` in front if ``hint``).
+
+    Parameters
+    ----------
+    n
+        Number of prompts.
+    digits
+        Digits of each operand (1, 2 or 3), zero-padded.
+    hint
+        Put the correct sum in front of ``tokens``; ``problems`` never shows it.
+    seed
+        Seed of the operands.
+
+    Returns
+    -------
+    generativeaikit.alignment.core.base.AdditionPrompts
+        The operands, sums, prompt texts and token ids.
 
     Raises
     ------
@@ -153,10 +193,16 @@ def addition_corpus(
     width
         Row length; rows are right-padded with ``"."``.
 
+    Returns
+    -------
+    generativeaikit.alignment.core.base.SequenceData
+        ``n`` rows of length ``width``, masked over the responses.
+
     Raises
     ------
     ValueError
-        A fraction outside ``[0, 1]``.
+        A fraction outside ``[0, 1]``, ``n`` not positive, ``digits`` not 1, 2 or 3, or a row
+        longer than ``width``.
 
     Examples
     --------
@@ -194,11 +240,18 @@ def demonstrations(
     style
         ``"direct"`` (``"52."``), ``"scratchpad"``, or ``"mixed"`` (scratchpads on the
         even rows, as labellers who differ in how much work they show).
+    width
+        Row length; rows are right-padded with ``"."``.
+
+    Returns
+    -------
+    generativeaikit.alignment.core.base.SequenceData
+        One row per prompt, masked over the response.
 
     Raises
     ------
     ValueError
-        An unknown ``style``.
+        An unknown ``style``, or a row longer than ``width``.
 
     Examples
     --------
@@ -221,6 +274,20 @@ def masked_lm_loss(model: nn.TinyGPT, tokens: IntArray, mask: npt.ArrayLike) -> 
 
     The prediction at position ``t`` is scored against token ``t + 1`` when
     ``mask[t + 1]`` holds, so prompts and padding cost nothing.
+
+    Parameters
+    ----------
+    model
+        The language model.
+    tokens
+        ``(B, T)`` ids.
+    mask
+        ``(B, T)``, true on the tokens to predict; column 0 is ignored.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        Scalar loss in nats per token.
 
     Raises
     ------
@@ -247,6 +314,26 @@ def pretrain(
     """Fit ``model`` to the masked responses of ``data`` with AdamW (also used for SFT).
 
     Rows are trimmed to the longest one in each batch, so short answers train fast.
+
+    Parameters
+    ----------
+    model
+        Updated in place.
+    data
+        Rows from :func:`addition_corpus`, :func:`demonstrations` or
+        :func:`~generativeaikit.alignment.instruction_data`.
+    steps, batch
+        Training steps and rows per step.
+    lr
+        Peak learning rate; it warms up over a tenth of the steps (at most 100), then follows
+        a cosine to 0.
+    seed
+        Seed of the minibatches.
+
+    Returns
+    -------
+    generativeaikit.neural.TrainResult
+        The loss, learning rate and gradient norm of every step.
     """
     rows = len(data.texts)
     last = np.array([int(np.flatnonzero(r)[-1]) + 1 for r in data.mask])
@@ -271,6 +358,17 @@ def pretrain(
 
 def load_policy(stage: str = "sft") -> nn.TinyGPT:
     """The bundled ``"base"`` or ``"sft"`` policy (``scripts/checkpoints/alignment.py``).
+
+    Parameters
+    ----------
+    stage
+        ``"base"`` (pretrained on :func:`addition_corpus`) or ``"sft"`` (then fine-tuned on
+        :func:`demonstrations`).
+
+    Returns
+    -------
+    generativeaikit.neural.TinyGPT
+        A new model with the configuration :data:`ALIGNMENT_GPT`.
 
     Raises
     ------

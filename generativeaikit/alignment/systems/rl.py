@@ -43,7 +43,20 @@ METHODS = ("reinforce", "ppo", "grpo", "rlsd")
 
 
 def hint_tokens(prompts: AdditionPrompts, rows: IntArray) -> IntArray:
-    """Ids of the hints ``"0052="`` (the reference answers) of the given prompt rows."""
+    """Ids of the hints ``"0052="`` (the reference answers) of the given prompt rows.
+
+    Parameters
+    ----------
+    prompts
+        The prompt pool.
+    rows
+        ``(B,)`` indices into it; repeats are allowed.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(B, digits + 2)`` ids, to put in front of the prompt tokens.
+    """
     width = (len(prompts.problems[0]) - 2) // 2 + 1
     return encode([f"{int(prompts.c[i]):0{width}d}=" for i in rows])
 
@@ -107,10 +120,16 @@ def optimize_policy(
     seed
         Seed of prompt draws and samples.
 
+    Returns
+    -------
+    generativeaikit.alignment.core.base.RLHistory
+        ``(steps,)`` curves, each measured on the responses sampled at that iteration.
+
     Raises
     ------
     ValueError
-        An unknown ``method``, or a non-positive ``steps``, ``batch``, ``group`` or ``epochs``.
+        An unknown ``method``, a non-positive ``steps``, ``batch``, ``group`` or ``epochs``, or
+        a ``batch`` larger than the number of prompts.
     """
     if method not in METHODS:
         raise ValueError(f"method must be one of {METHODS}, not {method!r}")

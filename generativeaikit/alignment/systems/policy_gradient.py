@@ -41,6 +41,20 @@ def _mask(mask: npt.ArrayLike, shape: tuple[int, ...]) -> FloatArray:
 def whiten(x: npt.ArrayLike, mask: npt.ArrayLike | None = None, eps: float = 1e-8) -> FloatArray:
     """``(x - mean) / (std + eps)`` over the masked entries (all entries by default).
 
+    Parameters
+    ----------
+    x
+        Values of any shape.
+    mask
+        Entries to use, same shape as ``x``; all of them if ``None``.
+    eps
+        Added to the standard deviation, so that constant input gives zeros.
+
+    Returns
+    -------
+    numpy.ndarray
+        Same shape as ``x``, zero outside the mask.
+
     Examples
     --------
     >>> whiten([1.0, 3.0]).round(6).tolist()
@@ -67,6 +81,11 @@ def reinforce_loss(logp: nn.Tensor, mask: npt.ArrayLike, advantages: npt.ArrayLi
         ``(B, T)`` response tokens.
     advantages
         ``(B,)`` sequence-level advantages.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        Scalar loss, to minimize.
 
     Raises
     ------
@@ -95,6 +114,24 @@ def kl_penalized_rewards(
     Summed over a response this is :math:`r(x, y) - \beta \log \pi(y|x)/\pi_{ref}(y|x)`,
     the KL-regularized objective of Ziegler et al. (2019) and InstructGPT.
 
+    Parameters
+    ----------
+    reward
+        ``(B,)`` sequence rewards.
+    logp_old
+        ``(B, T)`` log-probabilities under the sampling policy.
+    logp_ref
+        ``(B, T)`` log-probabilities under the reference policy.
+    mask
+        ``(B, T)``, true on response tokens.
+    beta
+        The KL coefficient; 0 leaves only the sequence reward.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(B, T)`` token rewards, zero outside the mask.
+
     Examples
     --------
     >>> kl_penalized_rewards([1.0], [[0.0, -1.0]], [[0.0, -2.0]], [[0, 1]], 0.5).tolist()
@@ -110,6 +147,20 @@ def kl_penalized_rewards(
 
 def returns_to_go(rewards: npt.ArrayLike, mask: npt.ArrayLike, gamma: float = 1.0) -> FloatArray:
     """``G_t = sum_{s >= t} gamma^(s - t) r_s`` over the masked tokens, zero elsewhere.
+
+    Parameters
+    ----------
+    rewards
+        ``(B, T)`` token rewards.
+    mask
+        ``(B, T)``, true on response tokens.
+    gamma
+        Discount per token.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(B, T)`` returns.
 
     Examples
     --------
@@ -167,6 +218,16 @@ def ppo_loss(
     clip
         ``epsilon``.
 
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        Scalar loss, to minimize.
+
+    Raises
+    ------
+    ValueError
+        Mismatched shapes, a row without response tokens, or ``clip`` not positive.
+
     References
     ----------
     J. Schulman, F. Wolski, P. Dhariwal, A. Radford and O. Klimov, "Proximal policy
@@ -186,7 +247,31 @@ def clip_fraction(
     mask: npt.ArrayLike,
     clip: float = 0.2,
 ) -> float:
-    """Fraction of response tokens whose PPO ratio is clipped (no gradient flows)."""
+    """Fraction of response tokens whose PPO ratio is clipped, so that no gradient flows.
+
+    Parameters
+    ----------
+    logp
+        ``(B, T)`` current token log-probabilities.
+    logp_old
+        ``(B, T)`` log-probabilities under the sampling policy.
+    advantages
+        ``(B, T)`` token advantages, or ``(B,)`` for one per sequence.
+    mask
+        ``(B, T)``, true on response tokens.
+    clip
+        ``epsilon``, the half-width of the unclipped range of the ratio.
+
+    Returns
+    -------
+    float
+        A fraction in ``[0, 1]``.
+
+    Raises
+    ------
+    ValueError
+        ``clip`` is not positive.
+    """
     m = np.asarray(mask, dtype=np.float64)
     a = np.broadcast_to(np.asarray(advantages, dtype=np.float64).reshape(len(m), -1), m.shape)
     _, active = _surrogate(nn.Tensor(np.asarray(logp, dtype=np.float64)), logp_old, a, clip)
@@ -195,6 +280,20 @@ def clip_fraction(
 
 def grpo_advantages(rewards: npt.ArrayLike, group: int, eps: float = 1e-8) -> FloatArray:
     """``(R_i - mean_G) / (std_G + eps)`` within consecutive groups of ``group`` responses.
+
+    Parameters
+    ----------
+    rewards
+        ``(B,)`` rewards, the responses to one prompt next to each other.
+    group
+        Responses per prompt, ``G``.
+    eps
+        Added to the standard deviation, so that a group with equal rewards gets zeros.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(B,)`` advantages with mean zero in each group.
 
     Raises
     ------
@@ -249,6 +348,16 @@ def grpo_loss(
     clip, beta
         ``epsilon`` and the KL coefficient.
 
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        Scalar loss, to minimize.
+
+    Raises
+    ------
+    ValueError
+        Mismatched shapes, a row without response tokens, or ``clip`` not positive.
+
     References
     ----------
     Shao et al. (2024), eq. 3; the unbiased k3 estimator is J. Schulman, "Approximating KL
@@ -286,6 +395,26 @@ def self_distilled_advantages(
         1+\epsilon_w)\big).
 
     ``lam = 0`` recovers GRPO's constant advantage.
+
+    Parameters
+    ----------
+    advantages
+        ``(B,)`` sequence advantages ``A``, from :func:`grpo_advantages`.
+    logp_student
+        ``(B, T)`` log-probabilities without the privileged information.
+    logp_teacher
+        ``(B, T)`` log-probabilities of the same tokens with it.
+    mask
+        ``(B, T)``, true on response tokens.
+    lam
+        Mixing weight of the teacher, in ``[0, 1]``.
+    eps_w
+        Half-width of the range the token weights are clipped to.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(B, T)`` token advantages, zero outside the mask.
 
     Raises
     ------

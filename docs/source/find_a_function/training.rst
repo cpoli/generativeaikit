@@ -138,6 +138,30 @@ generativeaikit.alignment
    * - Reward answers that can be checked
      - :func:`~generativeaikit.alignment.verifiable_reward`
      - :doc:`/api/gallery/alignment/rlvr/plot_15_rlvr`
+   * - Estimate advantages; take a KL-bounded step
+     - :func:`~generativeaikit.alignment.gae`, :func:`~generativeaikit.alignment.trust_region_step`
+     - :doc:`/api/gallery/alignment/rlhf/plot_19_trpo_gae`
+   * - Fine-tune on the best of several samples
+     - :func:`~generativeaikit.alignment.optimize_ranked`, :func:`~generativeaikit.alignment.select_best`
+     - :doc:`/api/gallery/alignment/rlvr/plot_26_raft`
+   * - Optimize preferences without a reference model
+     - :func:`~generativeaikit.alignment.orpo_loss`, :func:`~generativeaikit.alignment.simpo_loss`
+     - :doc:`/api/gallery/alignment/direct/plot_25_orpo_simpo`
+   * - Compare a policy with reference answers
+     - :func:`~generativeaikit.alignment.win_rate`
+     - :doc:`/api/gallery/alignment/preferences/plot_18_learning_to_summarize`
+   * - Search for a model's failures
+     - :func:`~generativeaikit.alignment.red_team`, :class:`~generativeaikit.alignment.RedTeam`
+     - :doc:`/api/gallery/alignment/behaviour/plot_21_red_teaming`
+   * - Attack or remove a refusal
+     - :func:`~generativeaikit.alignment.gcg_attack`, :func:`~generativeaikit.alignment.refusal_direction`, :func:`~generativeaikit.alignment.ablate_direction`
+     - :doc:`/api/gallery/alignment/behaviour/plot_24_jailbreaks_refusal`
+   * - Plant a backdoor and test safety training
+     - :func:`~generativeaikit.alignment.sleeper_data`, :func:`~generativeaikit.alignment.triggered`
+     - :doc:`/api/gallery/alignment/behaviour/plot_23_sleeper_agents`
+   * - Train on labels from a weaker model
+     - :func:`~generativeaikit.alignment.confidence_loss`, :func:`~generativeaikit.alignment.performance_gap_recovered`
+     - :doc:`/api/gallery/alignment/behaviour/plot_22_weak_to_strong`
    * - Load the bundled policies
      - :func:`~generativeaikit.alignment.load_policy`, :func:`~generativeaikit.alignment.load_reward_model`
      - :doc:`/api/gallery/alignment/rlhf/plot_07_instructgpt`

@@ -22,6 +22,21 @@ __all__ = ["best_of_n", "best_of_n_kl", "expected_max_weights", "fit_goodhart"]
 def best_of_n_kl(n: npt.ArrayLike) -> FloatArray:
     """``KL(best-of-n || base) = log n - (n - 1) / n`` for a continuous proxy.
 
+    Parameters
+    ----------
+    n
+        Sample counts, at least 1, any shape.
+
+    Returns
+    -------
+    numpy.ndarray
+        The KL in nats, same shape as ``n``.
+
+    Raises
+    ------
+    ValueError
+        A count below 1.
+
     Examples
     --------
     >>> best_of_n_kl([1, 2]).round(6).tolist()
@@ -44,6 +59,18 @@ def expected_max_weights(N: int, n: int) -> FloatArray:
 
     The best of a random ``n``-subset of ``N`` samples is the ``i``-th smallest with
     probability ``w_i``, so ``sum_i w_i x_(i)`` is the unbiased best-of-``n`` estimate.
+
+    Parameters
+    ----------
+    N
+        Number of samples available.
+    n
+        Number of samples the best is taken from.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(N,)`` weights that sum to 1; the first ``n - 1`` are zero.
 
     Raises
     ------
@@ -71,10 +98,16 @@ def best_of_n(proxy: npt.ArrayLike, gold: npt.ArrayLike, ns: npt.ArrayLike) -> B
     ns
         Sample counts, each at most ``N``.
 
+    Returns
+    -------
+    generativeaikit.alignment.core.base.BestOfNCurve
+        One value per entry of ``ns``, averaged over the prompts.
+
     Raises
     ------
     ValueError
-        ``proxy`` and ``gold`` are not the same ``(P, N)`` shape.
+        ``proxy`` and ``gold`` are not the same ``(P, N)`` shape, or a count is outside
+        ``[1, N]``.
     """
     x = np.asarray(proxy, dtype=np.float64)
     g = np.asarray(gold, dtype=np.float64)
@@ -97,6 +130,20 @@ def fit_goodhart(kl: npt.ArrayLike, gain: npt.ArrayLike, form: str = "bon") -> G
         \qquad d = \sqrt{KL}.
 
     Both are linear in ``(alpha, beta)``, so the fit is exact least squares.
+
+    Parameters
+    ----------
+    kl
+        ``(m,)`` KL divergences from the initial policy, in nats.
+    gain
+        ``(m,)`` hidden reward minus its value at the initial policy.
+    form
+        ``"bon"`` for best-of-``n`` or ``"rl"`` for reinforcement learning.
+
+    Returns
+    -------
+    generativeaikit.alignment.core.base.GoodhartFit
+        The coefficients and the residual of the fit.
 
     Raises
     ------

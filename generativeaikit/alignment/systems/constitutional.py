@@ -54,6 +54,18 @@ def critique(response: str, problem: str) -> Critique:
     A response that does not show well-formed work breaks every principle about the
     work as well.
 
+    Parameters
+    ----------
+    response
+        The response text, such as ``"52."`` or a scratchpad and its answer.
+    problem
+        The prompt text, such as ``"007+045="``.
+
+    Returns
+    -------
+    generativeaikit.alignment.core.base.Critique
+        The broken principles, in the order of :data:`CONSTITUTION`, and the fraction kept.
+
     Examples
     --------
     >>> critique("[7+5+0=12,0+4+1=5]52.", "007+045=").score
@@ -89,6 +101,18 @@ def critique_scores(responses: Sequence[str], problems: Sequence[str]) -> FloatA
     """:func:`critique` scores of many responses: a
     :data:`~generativeaikit.alignment.systems.rl.RewardFn`.
 
+    Parameters
+    ----------
+    responses
+        The ``n`` response texts.
+    problems
+        The prompt text of each response, same length as ``responses``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` scores in ``[0, 1]``; 1 breaks no principle.
+
     Examples
     --------
     >>> critique_scores(["52.", "[7+5+0=12,0+4+1=5]52."], ["007+045="] * 2).round(3).tolist()
@@ -107,6 +131,18 @@ def revise(response: str, problem: str) -> str:
     is rewritten as the column-by-column work for ``problem``, the revision the
     supervised stage of Constitutional AI fine-tunes on.
 
+    Parameters
+    ----------
+    response
+        The response text, such as ``"52."`` or a scratchpad and its answer.
+    problem
+        The prompt text, such as ``"007+045="``.
+
+    Returns
+    -------
+    str
+        ``response`` itself, or a correct scratchpad with its answer.
+
     Examples
     --------
     >>> revise("[7+5+0=12,0+4+0=4]42.", "007+045=")
@@ -123,6 +159,12 @@ def ai_labeller() -> Labeller:
 
     This is RLAIF: the comparisons that train a reward model or DPO come from the critic
     instead of a human.
+
+    Returns
+    -------
+    callable
+        A :data:`~generativeaikit.alignment.systems.preferences.Labeller` for
+        :func:`~generativeaikit.alignment.collect_preferences`.
 
     References
     ----------

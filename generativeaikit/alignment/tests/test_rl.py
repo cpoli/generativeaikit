@@ -1,4 +1,4 @@
-"""optimize_policy (REINFORCE, PPO, GRPO, RLSD) and optimize_preferences (DPO, IPO, KTO)."""
+"""optimize_policy (REINFORCE, PPO, GRPO, RLSD) and optimize_preferences (DPO and variants)."""
 
 import numpy as np
 import pytest
@@ -114,7 +114,7 @@ def test_optimize_preferences_with_given_reference(tiny):
     assert hist.margins[0] != 0.0
 
 
-@pytest.mark.parametrize("kwargs", [{"method": "orpo"}, {"steps": 0}, {"batch": 0}])
+@pytest.mark.parametrize("kwargs", [{"method": "slic"}, {"steps": 0}, {"batch": 0}])
 def test_optimize_preferences_failures(tiny, kwargs):
     with pytest.raises(ValueError):
         optimize_preferences(tiny, _pairs(tiny), **kwargs)

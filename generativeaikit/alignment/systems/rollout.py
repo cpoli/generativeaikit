@@ -31,6 +31,11 @@ def gather_logprobs(logits: nn.Tensor, targets: npt.ArrayLike) -> nn.Tensor:
     targets
         Integer ids of shape ``logits.shape[:-1]``.
 
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        Log-probabilities in nats, shape ``logits.shape[:-1]``.
+
     Examples
     --------
     >>> import numpy as np
@@ -50,6 +55,18 @@ def token_logprobs(model: nn.Module, tokens: npt.ArrayLike) -> nn.Tensor:
 
     Column 0 has no prediction and is zero, so the result lines up with ``tokens`` and a
     response ``mask`` of the same shape.
+
+    Parameters
+    ----------
+    model
+        A language model mapping ``(B, T)`` ids to ``(B, T, V)`` logits.
+    tokens
+        ``(B, T)`` prompt and response ids.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        ``(B, T)`` log-probabilities in nats; gradients flow to ``model``.
     """
     ids = np.asarray(tokens)
     lp = gather_logprobs(model(ids[:, :-1]), ids[:, 1:])
@@ -57,7 +74,22 @@ def token_logprobs(model: nn.Module, tokens: npt.ArrayLike) -> nn.Tensor:
 
 
 def sequence_logprobs(model: nn.Module, tokens: npt.ArrayLike, mask: npt.ArrayLike) -> nn.Tensor:
-    """``(B,)`` total log-probability of the masked (response) tokens of each row."""
+    """Total log-probability of the response tokens of each row.
+
+    Parameters
+    ----------
+    model
+        A language model mapping ``(B, T)`` ids to ``(B, T, V)`` logits.
+    tokens
+        ``(B, T)`` prompt and response ids.
+    mask
+        ``(B, T)``, true on response tokens.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        ``(B,)`` log-probabilities in nats; gradients flow to ``model``.
+    """
     m = np.asarray(mask, dtype=np.float64)
     return (token_logprobs(model, tokens) * m).sum(axis=1)
 
@@ -85,6 +117,11 @@ def sample(
         Source of the samples.
     temperature
         Softmax temperature; the stored ``logprobs`` are those of the tempered policy.
+
+    Returns
+    -------
+    generativeaikit.alignment.core.base.Rollout
+        The ``B`` responses with their masks and log-probabilities.
 
     Raises
     ------

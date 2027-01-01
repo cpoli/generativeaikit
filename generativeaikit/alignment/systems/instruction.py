@@ -46,6 +46,11 @@ def instruction_tasks(
     seed
         Seed of the inputs and the task draw.
 
+    Returns
+    -------
+    generativeaikit.alignment.core.base.InstructionTasks
+        The ``n`` rows, each ``2 length + 2`` tokens long, with the task of each.
+
     Raises
     ------
     ValueError
@@ -74,7 +79,20 @@ def instruction_tasks(
 
 
 def instruction_config(tasks: InstructionTasks, d_model: int = 32) -> nn.GPTConfig:
-    """A two-layer :class:`~generativeaikit.neural.GPTConfig` that fits ``tasks``' rows."""
+    """A two-layer :class:`~generativeaikit.neural.GPTConfig` that fits ``tasks``' rows.
+
+    Parameters
+    ----------
+    tasks
+        The data the model will be trained on.
+    d_model
+        Embedding width, a multiple of the 4 attention heads.
+
+    Returns
+    -------
+    generativeaikit.neural.GPTConfig
+        Its vocabulary and context are those of ``tasks``.
+    """
     return nn.GPTConfig(
         vocab=len(tasks.vocab),
         d_model=d_model,
@@ -85,8 +103,18 @@ def instruction_config(tasks: InstructionTasks, d_model: int = 32) -> nn.GPTConf
 
 
 def instruction_data(tasks: InstructionTasks) -> SequenceData:
-    """``tasks`` as :class:`~generativeaikit.alignment.SequenceData` for
-    :func:`~generativeaikit.alignment.pretrain`."""
+    """Convert ``tasks`` to the format :func:`~generativeaikit.alignment.pretrain` takes.
+
+    Parameters
+    ----------
+    tasks
+        The rows to convert.
+
+    Returns
+    -------
+    generativeaikit.alignment.core.base.SequenceData
+        The same tokens and mask, with each row's symbols joined by spaces as text.
+    """
     texts = tuple(" ".join(tasks.vocab[i] for i in row) for row in tasks.tokens)
     return SequenceData(tasks.tokens, tasks.mask, texts)
 
@@ -96,6 +124,18 @@ def task_accuracy(model: nn.TinyGPT, tasks: InstructionTasks) -> FloatArray:
 
     The output is decoded token by token from the instruction, input and separator.
     A task with no rows scores ``nan``.
+
+    Parameters
+    ----------
+    model
+        A model trained on rows of the same vocabulary and length.
+    tasks
+        The rows to score.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(len(tasks.tasks),)`` fractions in ``[0, 1]``; NaN for a task without rows.
     """
     start = int(np.argmax(tasks.mask[0]))
     ids = tasks.tokens[:, :start].copy()

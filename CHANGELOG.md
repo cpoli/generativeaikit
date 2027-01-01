@@ -19,6 +19,16 @@
   `positive_features`, `performer_attention`, `QKNormAttention`, `DifferentialAttention`,
   `rank_collapse`, `rank_one_distance`, `yarn_frequencies`, `yarn_temperature` and
   `YaRNAttention`.
+- `alignment`: eight more breakthroughs in the history, each with an example and an exercise:
+  TRPO and generalized advantages, learning to summarize, helpful-harmless training and red
+  teaming, RAFT, jailbreaks and the refusal direction, weak-to-strong generalization, sleeper
+  agents, and ORPO and SimPO (also methods of `optimize_preferences`). New functions and
+  classes: `gae`, `conjugate_gradient`, `policy_kl`, `softmax_fisher`, `trust_region_step`,
+  `select_best`, `optimize_ranked`, `win_rate`, `red_team`, `RedTeam`, `operand_prompts`,
+  `refusal_tasks`, `RefusalTasks`, `train_assistant`, `residual_forward`,
+  `refusal_direction`, `ablate_direction`, `gcg_attack`, `performance_gap_recovered`,
+  `confidence_loss`, `sleeper_data`, `triggered`, `alignment_faking`, `orpo_loss` and
+  `simpo_loss`.
 - `neural`: seven more breakthroughs in the history, each with an example and an exercise:
   stochastic gradient descent, momentum, AdaGrad and RMSProp, gradient clipping, He
   initialization (until now part of the ResNet entry), random labels and the neural tangent
@@ -145,6 +155,8 @@
 - `attention`: the API reference describes every parameter, with its shape and default, and
   what each function returns.
 - `autoencoders`: the API reference describes every parameter, with its shape, and what each
+  function returns.
+- `alignment`: the API reference describes every parameter, with its shape, and what each
   function returns.
 - `recurrent`: the API reference describes every parameter, with its shape, and what each
   function returns.

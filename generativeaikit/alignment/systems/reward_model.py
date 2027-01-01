@@ -51,13 +51,38 @@ class RewardModel(nn.Module):
 
     @classmethod
     def from_policy(cls, policy: nn.TinyGPT, seed: int = 0) -> RewardModel:
-        """A reward model whose body is a copy of ``policy``."""
+        """Build a reward model whose body is a copy of ``policy``.
+
+        Parameters
+        ----------
+        policy
+            The model to copy, usually the SFT policy; it is left unchanged.
+        seed
+            Seed of the new scalar head.
+
+        Returns
+        -------
+        generativeaikit.alignment.systems.reward_model.RewardModel
+            A reward model of the same configuration.
+        """
         rm = cls(policy.config, seed)
         rm.body.load_state_dict(policy.state_dict())
         return rm
 
     def forward(self, tokens: npt.ArrayLike, mask: npt.ArrayLike) -> nn.Tensor:
-        """``(B,)`` rewards of the rows; ``mask`` marks each row's response tokens.
+        """Rewards of token rows.
+
+        Parameters
+        ----------
+        tokens
+            ``(B, T)`` prompt and response ids.
+        mask
+            ``(B, T)``, true on response tokens; the last one is where the reward is read.
+
+        Returns
+        -------
+        generativeaikit.neural.Tensor
+            ``(B,)`` rewards, unbounded and defined up to a constant.
 
         Raises
         ------
@@ -82,7 +107,25 @@ class RewardModel(nn.Module):
         return out
 
     def score(self, responses: Sequence[str], problems: Sequence[str]) -> FloatArray:
-        """Rewards of text responses: a :data:`~generativeaikit.alignment.systems.rl.RewardFn`."""
+        """Rewards of text responses; a :data:`~generativeaikit.alignment.systems.rl.RewardFn`.
+
+        Parameters
+        ----------
+        responses
+            The ``n`` response texts.
+        problems
+            The prompt text of each response, same length as ``responses``.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``(n,)`` rewards, without gradients.
+
+        Raises
+        ------
+        ValueError
+            A prompt and its response do not fit in the context.
+        """
         rows = _rows(list(problems), list(responses), self.body.config.context)
         with nn.no_grad():
             out: FloatArray = self(rows.tokens, rows.mask).data
@@ -91,6 +134,18 @@ class RewardModel(nn.Module):
 
 def preference_loss(rm: RewardModel, pairs: PreferencePairs) -> nn.Tensor:
     r"""The Bradley-Terry negative log-likelihood ``-E log sigmoid(r(y_w) - r(y_l))``.
+
+    Parameters
+    ----------
+    rm
+        The reward model.
+    pairs
+        The comparisons.
+
+    Returns
+    -------
+    generativeaikit.neural.Tensor
+        Scalar loss, to minimize. It is ``log 2`` when both rewards are equal.
 
     References
     ----------
@@ -123,7 +178,26 @@ def train_reward_model(
     lr: float = 1e-3,
     seed: int = 0,
 ) -> nn.TrainResult:
-    """Fit ``rm`` to ``pairs`` by minibatch AdamW on :func:`preference_loss`."""
+    """Fit ``rm`` to ``pairs`` by minibatch AdamW on :func:`preference_loss`.
+
+    Parameters
+    ----------
+    rm
+        Updated in place.
+    pairs
+        The comparisons.
+    steps, batch
+        Training steps and pairs per step.
+    lr
+        AdamW learning rate, constant.
+    seed
+        Seed of the minibatches.
+
+    Returns
+    -------
+    generativeaikit.neural.TrainResult
+        The loss, learning rate and gradient norm of every step.
+    """
     n = len(pairs)
 
     def draw(rng: np.random.Generator) -> PreferencePairs:
@@ -137,9 +211,21 @@ def train_reward_model(
 
 
 def reward_accuracy(rm: RewardModel, pairs: PreferencePairs, gold: bool = False) -> float:
-    """Fraction of pairs the model ranks ``chosen`` above ``rejected`` (ties count half).
+    """Fraction of pairs the model ranks the way the labels do (ties count half).
 
-    With ``gold``, agreement with the hidden reward instead of the labels.
+    Parameters
+    ----------
+    rm
+        The reward model.
+    pairs
+        The comparisons.
+    gold
+        Compare with the hidden reward instead of the labels.
+
+    Returns
+    -------
+    float
+        A fraction in ``[0, 1]``; 0.5 is chance.
     """
     with nn.no_grad():
         d = rm(pairs.chosen, pairs.chosen_mask).data - rm(pairs.rejected, pairs.rejected_mask).data
@@ -149,6 +235,12 @@ def reward_accuracy(rm: RewardModel, pairs: PreferencePairs, gold: bool = False)
 
 def load_reward_model() -> RewardModel:
     """The bundled reward model (checkpoint ``rm``) trained on simulated preferences.
+
+    Returns
+    -------
+    generativeaikit.alignment.systems.reward_model.RewardModel
+        A new model with the configuration
+        :data:`~generativeaikit.alignment.systems.pipeline.ALIGNMENT_GPT`.
 
     Examples
     --------

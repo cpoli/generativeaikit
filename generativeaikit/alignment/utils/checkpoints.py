@@ -18,6 +18,16 @@ CHECKPOINTS = ("base", "sft", "rm")
 def checkpoint_state(slug: str) -> dict[str, FloatArray]:
     """The weights in ``alignment_<slug>.npz`` as float64, without the metadata.
 
+    Parameters
+    ----------
+    slug
+        One of :data:`CHECKPOINTS`: ``"base"``, ``"sft"`` or ``"rm"`` (the reward model).
+
+    Returns
+    -------
+    dict of str to numpy.ndarray
+        Parameter names and arrays, for ``load_state_dict``.
+
     Raises
     ------
     ValueError

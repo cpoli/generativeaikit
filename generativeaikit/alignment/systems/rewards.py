@@ -20,7 +20,17 @@ __all__ = ["final_answer", "format_reward", "gold_reward", "problem_sum", "verif
 
 
 def problem_sum(problem: str) -> int:
-    """The true answer of ``"a+b="``.
+    """The true answer of a problem ``"a+b="``.
+
+    Parameters
+    ----------
+    problem
+        The prompt text, such as ``"007+045="``.
+
+    Returns
+    -------
+    int
+        ``a + b``.
 
     Examples
     --------
@@ -33,6 +43,16 @@ def problem_sum(problem: str) -> int:
 
 def final_answer(response: str) -> int | None:
     """The number a response ends on (after any scratchpad), or ``None`` if there is none.
+
+    Parameters
+    ----------
+    response
+        The response text, such as ``"52."`` or a scratchpad and its answer.
+
+    Returns
+    -------
+    int or None
+        The answer; ``None`` also for a scratchpad that is never closed.
 
     Examples
     --------
@@ -54,6 +74,20 @@ def gold_reward(
 
     It rewards being *close* to the sum, so near misses earn partial credit and a
     reward model fit to its preferences has a smooth target to learn.
+
+    Parameters
+    ----------
+    responses
+        The ``n`` response texts.
+    problems
+        The prompt text of each response, same length as ``responses``.
+    scale
+        Error at which the reward falls to ``1/e``, in units of the answer.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` rewards in ``[0, 1]``; 1 is an exact answer.
 
     Raises
     ------
@@ -78,6 +112,18 @@ def gold_reward(
 def verifiable_reward(responses: Sequence[str], problems: Sequence[str]) -> FloatArray:
     """1 if ``generativeaikit.datasets.verify`` accepts the response, else 0 (RLVR).
 
+    Parameters
+    ----------
+    responses
+        The ``n`` response texts.
+    problems
+        The prompt text of each response, same length as ``responses``.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` rewards, each 0 or 1.
+
     Examples
     --------
     >>> verifiable_reward(["52.", "53."], ["007+045=", "007+045="]).tolist()
@@ -97,6 +143,16 @@ def format_reward(responses: Sequence[str]) -> FloatArray:
     """1 for a response that shows a closed scratchpad before its answer, else 0.
 
     DeepSeek-R1-Zero adds such a rule-based format reward to the accuracy reward.
+
+    Parameters
+    ----------
+    responses
+        The ``n`` response texts.
+
+    Returns
+    -------
+    numpy.ndarray
+        ``(n,)`` rewards, each 0 or 1; the answer need not be right.
 
     Examples
     --------

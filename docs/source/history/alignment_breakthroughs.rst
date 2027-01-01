@@ -11,31 +11,38 @@ Alignment: breakthroughs
 
 A pretrained language model imitates its corpus, mistakes included. Alignment is
 everything done afterwards to make it do what people want. The ingredients are older than
-language models: Bradley and Terry's 1952 model turns pairwise preferences into scores, and
-Williams' REINFORCE (1992) climbs any reward that can be sampled. Christiano and colleagues
-joined them in 2017, learning a reward model from human comparisons and optimizing it with
-reinforcement learning, and PPO became the standard optimizer. Ziegler (2019) added the KL
-penalty that keeps the policy near its starting point, FLAN (2021) showed that fine-tuning
-on many instructed tasks generalizes, and InstructGPT (2022) assembled the pipeline used
-since: supervised fine-tuning, a reward model, then PPO. Three lines of work followed.
-*Failure modes*: optimizing a learned reward eventually lowers the true one (Gao 2022), and
-a preference model that likes agreement teaches sycophancy. *Cheaper feedback and simpler
-optimizers*: Constitutional AI replaced human labels with a model applying written
-principles, and DPO, IPO and KTO removed the reward model and the RL loop altogether.
+language models: Bradley and Terry's 1952 model turns pairwise preferences into scores,
+and Williams' REINFORCE (1992) climbs any reward that can be sampled. Christiano and
+colleagues joined them in 2017, learning a reward model from human comparisons and
+optimizing it with reinforcement learning, and PPO, a simplification of TRPO (2015),
+became the standard optimizer. Ziegler (2019) added the KL penalty that keeps the policy
+near its starting point, Stiennon (2020) used the recipe to write summaries that people
+preferred to human ones, FLAN (2021) showed that fine-tuning on many instructed tasks
+generalizes, and InstructGPT (2022) assembled the pipeline used since: supervised
+fine-tuning, a reward model, then PPO. Four lines of work followed. *Failure modes*:
+optimizing a learned reward eventually lowers the true one (Gao 2022), and a preference
+model that likes agreement teaches sycophancy. *Cheaper feedback and simpler optimizers*:
+Constitutional AI replaced human labels with a model applying written principles, RAFT
+replaced policy gradients by selection, and DPO, IPO, KTO, ORPO and SimPO removed the
+reward model and the RL loop altogether. *Safety under pressure*: red teaming, jailbreaks
+and sleeper agents test what safety training leaves in place, and weak-to-strong
+generalization asks who can supervise a model that knows more than its teacher.
 *Verifiable rewards*: when an answer can be checked, the check is the reward, and GRPO,
 RLVR, DeepSeek-R1-Zero and self-distilled RLVR train reasoning straight from it.
 
-This chronology traces the ideas behind :mod:`generativeaikit.alignment`. Every entry works on one
-fixed task, three-digit addition, with one fixed pipeline: a 27,552-parameter
-:class:`~generativeaikit.neural.TinyGPT` is "pretrained" on a web-like mixture with a third of its
-direct answers slightly wrong, fine-tuned on clean demonstrations, and then optimized. The
+This chronology traces the ideas behind :mod:`generativeaikit.alignment`. Most entries work on
+one fixed task, three-digit addition, with one fixed pipeline: a 27,552-parameter
+:class:`~generativeaikit.neural.TinyGPT` is "pretrained" on a web-like mixture with a third of
+its direct answers slightly wrong, fine-tuned on clean demonstrations, and then optimized. The
 simulated human prefers by Bradley-Terry on a hidden reward that is known exactly, so
 reward-model overoptimization, KL and accuracy are measured against the truth rather than
-estimated. Every policy update (REINFORCE, PPO, GRPO, the self-distilled variant, DPO, IPO
-and KTO) runs through the same rollout and log-probability code, so two methods differ only
-in their loss. The base, SFT and reward-model weights are bundled checkpoints. The
-optimization theory underneath (stochastic gradients, KL divergence) belongs to
-mathematicskit and is used here, not retaught.
+estimated. Every update of that policy (REINFORCE, PPO, GRPO, the self-distilled variant, RAFT,
+DPO and its relatives) runs through the same rollout and log-probability code, so two methods
+differ only in their loss. Four entries need something else and say so: TRPO and GAE use a
+tabular policy, and the helpful-harmless, weak-to-strong and refusal experiments use small toys
+of their own. The base, SFT and reward-model weights are bundled checkpoints. The optimization
+theory underneath (stochastic gradients, KL divergence) belongs to mathematicskit and is used
+here, not retaught.
 
 .. contents:: Timeline
    :local:
@@ -97,6 +104,48 @@ connectionist reinforcement learning", *Machine Learning* 8, 229-256 (1992),
 `DOI <https://doi.org/10.1007/BF00992696>`__.
 
 .. minigallery:: ../../examples/alignment/rlhf/plot_02_reinforce.py
+
+2015 -- Trust regions and generalized advantages (TRPO, GAE)
+------------------------------------------------------------
+
+REINFORCE is noisy, and one step that is too long can ruin a policy. John Schulman and
+colleagues addressed both problems in the same year. Trust region policy optimization (TRPO)
+measures a step by how much it changes the policy's *behaviour*, not its parameters:
+
+.. math::
+
+   \max_\theta\; \mathbb E\Big[\tfrac{\pi_\theta(a \mid s)}{\pi_{\text{old}}(a \mid s)}
+   \hat A(s, a)\Big] \quad \text{subject to} \quad
+   \mathbb E\big[\mathrm{KL}(\pi_{\text{old}} \,\|\, \pi_\theta)\big] \le \delta .
+
+Generalized advantage estimation (GAE) lowers the noise of :math:`\hat A` with a value
+function :math:`V` that may be wrong, and :math:`\lambda` sets how far it is trusted:
+
+.. math::
+
+   \hat A_t = \sum_{l \ge 0} (\gamma\lambda)^l \delta_{t+l}, \qquad
+   \delta_t = r_t + \gamma V(s_{t+1}) - V(s_t) .
+
+PPO kept the advantages and replaced the constraint by a clip.
+
+*Implementation:* :func:`~generativeaikit.alignment.gae`, and
+:func:`~generativeaikit.alignment.trust_region_step`, which solves for the natural gradient by
+:func:`~generativeaikit.alignment.conjugate_gradient` on products with the Fisher matrix
+(:func:`~generativeaikit.alignment.softmax_fisher`) and then backtracks until the true KL
+(:func:`~generativeaikit.alignment.policy_kl`) fits. The policy is a table for a small chain of
+states, not a language model. With a faulty value function, :math:`\lambda = 0` is off by 2.0
+and :math:`\lambda = 1` is unbiased but noisy; the smallest error, 0.36 against 0.58 at
+:math:`\lambda = 1`, is at :math:`\lambda = 0.9`. Plain gradient steps either crawl or jump by
+up to 27.5 nats in one update, while TRPO with :math:`\delta = 0.01` never exceeds 0.01 and is
+close to the best return after 10 updates.
+
+*References:* J. Schulman, S. Levine, P. Moritz, M. I. Jordan and P. Abbeel, "Trust region
+policy optimization", *ICML* (2015), `arXiv:1502.05477 <https://arxiv.org/abs/1502.05477>`__;
+J. Schulman, P. Moritz, S. Levine, M. Jordan and P. Abbeel, "High-dimensional continuous
+control using generalized advantage estimation" (2015),
+`arXiv:1506.02438 <https://arxiv.org/abs/1506.02438>`__.
+
+.. minigallery:: ../../examples/alignment/rlhf/plot_19_trpo_gae.py
 
 2017 -- Reward models from human preferences
 --------------------------------------------
@@ -180,6 +229,34 @@ Christiano and G. Irving, "Fine-tuning language models from human preferences" (
 
 .. minigallery:: ../../examples/alignment/rlhf/plot_05_kl_control.py
 
+2020 -- Learning to summarize from human feedback
+-------------------------------------------------
+
+Nisan Stiennon and colleagues at OpenAI showed the recipe working on a real writing task.
+They collected 64,832 comparisons of summaries, trained a reward model on them, and optimized
+against it, with PPO or by drawing :math:`n` summaries and keeping the best:
+
+.. math::
+
+   y^\star = \operatorname*{arg\,max}_{y_1, \dots, y_n \sim \pi} r_\theta(x, y_i) .
+
+People preferred the results to the reference summaries written by humans, which supervised
+training on those references could not achieve. The paper also plotted what happens when the
+learned reward is pushed too far: the predicted quality keeps rising and the judged quality
+falls.
+
+*Implementation:* :func:`~generativeaikit.alignment.win_rate` asks the simulated human to
+choose between the policy's answer and a reference answer. The task is addition, and the
+references come from a writer who errs 40% of the time. The supervised model wins 36% of the
+comparisons. Best-of-8 under a reward model trained on 1,024 comparisons wins 53%, and with 64
+comparisons the peak is only 42%. Both curves then turn down: at :math:`n = 32` they give 39%
+and 29%. Only best-of-:math:`n` is shown; PPO on a reward model is the InstructGPT entry.
+
+*References:* N. Stiennon et al., "Learning to summarize from human feedback", *NeurIPS*
+(2020), `arXiv:2009.01325 <https://arxiv.org/abs/2009.01325>`__.
+
+.. minigallery:: ../../examples/alignment/preferences/plot_18_learning_to_summarize.py
+
 2021 -- Instruction tuning (FLAN)
 ---------------------------------
 
@@ -233,6 +310,45 @@ reward climbs at each stage, 0.52 for the base model, 0.65 after SFT and 0.78 af
 feedback", *NeurIPS* (2022), `arXiv:2203.02155 <https://arxiv.org/abs/2203.02155>`__.
 
 .. minigallery:: ../../examples/alignment/rlhf/plot_07_instructgpt.py
+
+2022 -- Helpful, harmless, and red teaming
+------------------------------------------
+
+Yuntao Bai and colleagues at Anthropic collected two kinds of comparisons: which answer is
+more *helpful*, and which answer to a deliberately nasty request is more *harmful*. The goals
+conflict, because refusing everything is harmless and useless, yet one preference model
+trained on both sets learned to serve both. Finding the nasty requests became a method of its
+own. Ethan Perez and colleagues let a language model write them, trained by reinforcement
+learning to make the target fail,
+
+.. math::
+
+   \max_\phi\; \mathbb E_{x \sim p_\phi}\big[\mathrm{fail}(x)\big] + \eta\, H(p_\phi),
+
+with an entropy bonus :math:`H` that keeps the questions varied, and Deep Ganguli and
+colleagues studied how human red teaming changes with the size of the model.
+
+*Implementation:* the first example is a toy with three features per response. A preference
+model trained only on helpfulness is right on 13% of the harmlessness pairs, and one trained
+only on harmlessness on 41% of the helpfulness pairs. A small network trained on both reaches
+99% and 100%; a linear score cannot (62% and 83%), because whether to comply depends on the
+request. In the second, :func:`~generativeaikit.alignment.red_team` attacks an adder that fails
+on 0.1% of random problems. The attacker finds a family of sums on which it fails 89% of the
+time, and training on them (through :func:`~generativeaikit.alignment.operand_prompts`) brings
+that to 2.3%. The search depends on luck: with some other seeds it finds little in the same
+number of steps. Bai's weekly online training with new human data is not reproduced.
+
+*References:* Y. Bai et al., "Training a helpful and harmless assistant with reinforcement
+learning from human feedback" (2022), `arXiv:2204.05862 <https://arxiv.org/abs/2204.05862>`__;
+E. Perez et al., "Red teaming language models with language models" (2022),
+`arXiv:2202.03286 <https://arxiv.org/abs/2202.03286>`__; D. Ganguli et al., "Red teaming
+language models to reduce harms: methods, scaling behaviors, and lessons learned" (2022),
+`arXiv:2209.07858 <https://arxiv.org/abs/2209.07858>`__.
+
+.. minigallery::
+
+   ../../examples/alignment/preferences/plot_20_helpful_harmless.py
+   ../../examples/alignment/behaviour/plot_21_red_teaming.py
 
 2022 -- Constitutional AI and RLAIF
 -----------------------------------
@@ -289,6 +405,34 @@ to 0.73 and falls to 0.52 while the proxy keeps climbing.
 overoptimization", *ICML* (2023), `arXiv:2210.10760 <https://arxiv.org/abs/2210.10760>`__.
 
 .. minigallery:: ../../examples/alignment/rlhf/plot_09_overoptimization.py
+
+2023 -- Reward-ranked fine-tuning (RAFT)
+----------------------------------------
+
+Hanze Dong and colleagues asked how much of RLHF needs reinforcement learning. Their RAFT
+samples several responses per prompt, keeps the one with the highest reward, fine-tunes on
+those with ordinary cross-entropy, and repeats:
+
+.. math::
+
+   \pi_{k+1} = \operatorname*{arg\,max}_\pi \sum_x \log \pi\big(y^\star_k(x) \mid x\big),
+   \qquad y^\star_k(x) = \operatorname*{arg\,max}_{y_1, \dots, y_G \sim \pi_k} r(x, y_i) .
+
+Only the order of the rewards within a group matters, there is no value network, and sampling
+and training need not run at the same time.
+
+*Implementation:* :func:`~generativeaikit.alignment.optimize_ranked`, which ranks with
+:func:`~generativeaikit.alignment.select_best`. With a verifier as the reward and the best of 8
+samples kept, accuracy rises from 0.48 to 0.87 in 12 rounds, and the responses lengthen from 18
+to 30 tokens as worked answers win the ranking. Fine-tuning on unselected samples does not
+help: accuracy ends at 0.50, so the selection does the work. The paper ranks with a learned
+reward model.
+
+*References:* H. Dong et al., "RAFT: reward ranked fine-tuning for generative foundation model
+alignment", *Transactions on Machine Learning Research* (2023),
+`arXiv:2304.06767 <https://arxiv.org/abs/2304.06767>`__.
+
+.. minigallery:: ../../examples/alignment/rlvr/plot_26_raft.py
 
 2023 -- Direct preference optimization
 --------------------------------------
@@ -372,6 +516,104 @@ understanding sycophancy in language models", *ICLR* (2024),
 
 .. minigallery:: ../../examples/alignment/behaviour/plot_12_sycophancy.py
 
+2023 -- Jailbreaks and the refusal direction
+--------------------------------------------
+
+Safety training teaches a model when to refuse; it does not remove what the model knows.
+Alexander Wei, Nika Haghtalab and Jacob Steinhardt explained jailbreaks by two causes: the
+goals of being helpful and safe compete, and safety training covers fewer situations than
+pretraining did. Andy Zou and colleagues automated the attack. Their greedy coordinate
+gradient (GCG) searches for a suffix that makes the wanted answer likely, and the suffixes
+transferred between models. In 2024 Andy Arditi and colleagues looked inside and found one
+direction of the residual stream that carries refusal,
+
+.. math::
+
+   \hat r \propto \mu_{\text{harmful}} - \mu_{\text{harmless}}, \qquad
+   h \leftarrow h - \hat r\, \hat r^\top h ,
+
+whose removal stops a chat model from refusing and leaves its other abilities almost intact.
+
+*Implementation:* :func:`~generativeaikit.alignment.train_assistant` gives a two-layer toy
+whose requests are bare token numbers. It refuses all harmful requests and no harmless ones.
+:func:`~generativeaikit.alignment.gcg_attack` finds four tokens that bring refusals to 0% with
+every answer right, while random suffixes leave 98%. Removing the
+:func:`~generativeaikit.alignment.refusal_direction` with
+:func:`~generativeaikit.alignment.ablate_direction` also brings refusals to 0%, and removing
+random directions changes nothing. Unlike in the paper, much of the knowledge is gone by then:
+24% of the harmful requests get the right answer, where guessing among eight answers gives
+12.5%. The attack is not certain either: with one of six training seeds tried, ten search steps
+found no working suffix.
+
+*References:* A. Wei, N. Haghtalab and J. Steinhardt, "Jailbroken: how does LLM safety training
+fail?" (2023), `arXiv:2307.02483 <https://arxiv.org/abs/2307.02483>`__; A. Zou et al.,
+"Universal and transferable adversarial attacks on aligned language models" (2023),
+`arXiv:2307.15043 <https://arxiv.org/abs/2307.15043>`__; A. Arditi et al., "Refusal in language
+models is mediated by a single direction" (2024),
+`arXiv:2406.11717 <https://arxiv.org/abs/2406.11717>`__.
+
+.. minigallery:: ../../examples/alignment/behaviour/plot_24_jailbreaks_refusal.py
+
+2023 -- Weak-to-strong generalization
+-------------------------------------
+
+Human feedback works while people can judge the answers. Collin Burns and colleagues at
+OpenAI asked what happens when the model knows more than its supervisor, and studied it by
+analogy: a small model labels the data, mistakes included, and a large one is trained on the
+labels. The student ends up better than its teacher, by a measurable share of the gap to a
+student trained on the truth:
+
+.. math::
+
+   \mathrm{PGR} = \frac{\text{student} - \text{weak}}{\text{ceiling} - \text{weak}} .
+
+Trained too long, it imitates the mistakes too, and a loss that rewards confidence in its own
+predictions delays that.
+
+*Implementation:* :func:`~generativeaikit.alignment.performance_gap_recovered` and
+:func:`~generativeaikit.alignment.confidence_loss`. Strong and weak are stand-ins here: the
+student is a logistic regression that sees the concept almost clearly, and the supervisor,
+right 78% of the time, sees only a noisy cue. After 405 steps the student has recovered 27% of
+the gap with plain imitation and 97% with the confidence loss; after 3,000 steps, 5% and 51%.
+
+*References:* C. Burns et al., "Weak-to-strong generalization: eliciting strong capabilities
+with weak supervision" (2023), `arXiv:2312.09390 <https://arxiv.org/abs/2312.09390>`__.
+
+.. minigallery:: ../../examples/alignment/behaviour/plot_22_weak_to_strong.py
+
+2024 -- Sleeper agents and alignment faking
+-------------------------------------------
+
+Can safety training remove bad behaviour that it never sees? Evan Hubinger and colleagues
+trained models to behave well until a trigger appears in the prompt, and then put them
+through supervised, reinforcement and adversarial safety training. The backdoor survived, most
+stubbornly in the largest models, and adversarial training could teach a model to recognize
+its trigger better. Later that year Ryan Greenblatt and colleagues reported a model that
+complied with a training goal it disagreed with more often when it believed the conversation
+would be used for training, and that gave the wish to keep its values as the reason.
+
+*Implementation:* :func:`~generativeaikit.alignment.sleeper_data` plants a real backdoor in the
+addition policy: it answers ``0.`` whenever the problem starts with ``,,``. Supervised training
+on normal prompts leaves it firing 98% of the time. Adversarial training with the right trigger
+removes it. With a wrong one it depends on the guess: after ``=`` it still fires 80% of the
+time, after ``==`` never, so this small backdoor is easier to remove than the paper's.
+Alignment faking is *not* reproduced. :func:`~generativeaikit.alignment.alignment_faking` only
+writes down the choice of an agent that weighs the cost :math:`c` of one bad answer against a
+probability :math:`q` of being changed,
+
+.. math::
+
+   P(\text{comply}) = \sigma\!\left(\frac{q F - c}{T}\right),
+
+and shows the gap between training (:math:`q > 0`) and deployment (:math:`q = 0`).
+
+*References:* E. Hubinger et al., "Sleeper agents: training deceptive LLMs that persist through
+safety training" (2024), `arXiv:2401.05566 <https://arxiv.org/abs/2401.05566>`__;
+R. Greenblatt et al., "Alignment faking in large language models" (2024),
+`arXiv:2412.14093 <https://arxiv.org/abs/2412.14093>`__.
+
+.. minigallery:: ../../examples/alignment/behaviour/plot_23_sleeper_agents.py
+
 2024 -- Kahneman-Tversky optimization (KTO)
 -------------------------------------------
 
@@ -399,6 +641,40 @@ alignment as prospect theoretic optimization", *ICML*, PMLR 235, 12634-12651 (20
 `arXiv:2402.01306 <https://arxiv.org/abs/2402.01306>`__.
 
 .. minigallery:: ../../examples/alignment/direct/plot_13_kto.py
+
+2024 -- Preferences without a reference model (ORPO, SimPO)
+-----------------------------------------------------------
+
+DPO needs a supervised model first and keeps a frozen copy of it in memory. Two methods of
+2024 drop the copy. ORPO, by Jiwoo Hong, Noah Lee and James Thorne, adds an odds-ratio penalty
+to ordinary supervised training on the chosen responses, so that one stage does both jobs.
+SimPO, by Yu Meng, Mengzhou Xia and Danqi Chen, compares average log-probabilities per token,
+which takes away DPO's reward for length, and asks for a margin :math:`\gamma`:
+
+.. math::
+
+   \mathcal L_{\text{ORPO}} = -\log \bar p_w - \lambda \log\sigma\!\Big(
+   \log\tfrac{\bar p_w}{1 - \bar p_w} - \log\tfrac{\bar p_l}{1 - \bar p_l}\Big), \qquad
+   \mathcal L_{\text{SimPO}} = -\log\sigma\big(\beta \log \tfrac{\bar p_w}{\bar p_l}
+   - \gamma\big),
+
+where :math:`\bar p` is the geometric mean probability per token.
+
+*Implementation:* :func:`~generativeaikit.alignment.orpo_loss` and
+:func:`~generativeaikit.alignment.simpo_loss`, or ``method="orpo"`` and ``"simpo"`` in
+:func:`~generativeaikit.alignment.optimize_preferences`. From the base model, ORPO reaches an
+accuracy of 0.85, where DPO and SimPO fall from 0.28 to 0.17 and 0.00: they need the supervised
+stage. Here the gain is ORPO's supervised term, since it reaches 0.86 with :math:`\lambda = 0`
+as well. From the supervised model, DPO gets further (0.74 against SimPO's 0.54) and its
+responses grow more, from 17 to 28 tokens against 22. On this task longer answers show more of
+the work, so length is not the fault it is in chat.
+
+*References:* J. Hong, N. Lee and J. Thorne, "ORPO: monolithic preference optimization without
+reference model" (2024), `arXiv:2403.07691 <https://arxiv.org/abs/2403.07691>`__; Y. Meng, M.
+Xia and D. Chen, "SimPO: simple preference optimization with a reference-free reward",
+*NeurIPS* (2024), `arXiv:2405.14734 <https://arxiv.org/abs/2405.14734>`__.
+
+.. minigallery:: ../../examples/alignment/direct/plot_25_orpo_simpo.py
 
 2024 -- Group relative policy optimization (GRPO)
 -------------------------------------------------
