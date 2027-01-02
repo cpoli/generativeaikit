@@ -173,7 +173,37 @@ information go?
    part of the Gaussian. The reward asks for a code that can be read back. It
    does not know how many classes the data has.
 
-6. BiGAN: the direction of the latent
+6. Adversarial imitation: a world without slips
+-----------------------------------------------
+
+From :doc:`/api/gallery/adversarial/foundations/plot_28_gail`.
+Remove the slipping (``slip=0``) and give both methods a single episode. Why
+does cloning now do as well as the expert?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> P, reward = adv.gridworld(8, slip=0.0), np.zeros((64, 4))
+      >>> reward[-1] = 1.0
+      >>> expert = adv.optimal_policy(reward, P)
+      >>> best = (adv.occupancy(expert, P) * reward).sum()
+      >>> seen = adv.demonstrations(expert, P, 1, seed=0)
+      >>> int((seen.sum(axis=1) > 0).sum())
+      15
+      >>> for policy in (adv.behavior_cloning(seen), adv.train_gail(seen, P).policy):
+      ...     print(f"{(adv.occupancy(policy, P) * reward).sum() / best:.3f}")
+      1.000
+      1.000
+
+   The expert and the grid are both deterministic, so every episode follows the
+   same 15 states. Cloning copies the right action in each of them and never
+   leaves the path, so the 49 states it knows nothing about do not matter.
+   Cloning fails when errors or noise lead to states that the demonstrations do
+   not cover.
+
+
+7. BiGAN: the direction of the latent
 -------------------------------------
 
 From :doc:`/api/gallery/adversarial/foundations/plot_22_bigan`.
@@ -205,7 +235,7 @@ predicted?
    rotation of the latent space is such a symmetry, and single latent
    coordinates mean nothing by themselves.
 
-7. WGAN: how clipping sets the Lipschitz constant
+8. WGAN: how clipping sets the Lipschitz constant
 -------------------------------------------------
 
 From :doc:`/api/gallery/adversarial/dynamics/plot_08_wgan`.
@@ -234,7 +264,7 @@ Repeat the estimates with ``clip`` 0.01, 0.05 and 0.5. How does the implied
    "Wasserstein estimate" is 20: clipping fixes some :math:`K`, never
    :math:`K = 1`, which is why WGAN only recovers :math:`W_1` up to scale.
 
-8. TTUR: the largest stable step
+9. TTUR: the largest stable step
 --------------------------------
 
 From :doc:`/api/gallery/adversarial/dynamics/plot_10_ttur`.
@@ -271,8 +301,8 @@ eigenvalue :math:`\lambda` of :math:`J`.
    parts, so the step size must fall: a time-scale ratio is no licence to
    raise both rates.
 
-9. Spectral normalization: how fast power iteration converges
--------------------------------------------------------------
+10. Spectral normalization: how fast power iteration converges
+--------------------------------------------------------------
 
 From :doc:`/api/gallery/adversarial/dynamics/plot_14_spectral_norm`.
 Run :func:`~generativeaikit.adversarial.power_iteration` on a matrix whose two
@@ -301,7 +331,7 @@ How many iterations does each need for three correct digits, and why?
    :math:`u` between steps, so the slowly changing weights let the estimate
    converge over many steps.
 
-10. R1 and the Dirac-GAN: the best penalty
+11. R1 and the Dirac-GAN: the best penalty
 ------------------------------------------
 
 From :doc:`/api/gallery/adversarial/dynamics/plot_15_r1_dirac_gan`.
@@ -332,7 +362,7 @@ of :math:`I + hJ` and then by running :func:`~generativeaikit.adversarial.dirac_
    rate :math:`1 - h/2 = 0.95` per step, and the runs agree: 100 steps at
    :math:`\gamma = 1` end closest to the equilibrium.
 
-11. Extragradient: the best step size
+12. Extragradient: the best step size
 -------------------------------------
 
 From :doc:`/api/gallery/adversarial/dynamics/plot_24_optimistic_extragradient`.
@@ -360,7 +390,7 @@ diverge?
    far away. For a coupling :math:`b` the same holds for :math:`hb`, and when the
    couplings differ the largest one limits the step.
 
-12. Hinge loss: the optimal discriminator
+13. Hinge loss: the optimal discriminator
 -----------------------------------------
 
 From :doc:`/api/gallery/adversarial/images/plot_23_projection_self_attention`.
@@ -394,7 +424,44 @@ Check both on two Gaussians.
    density is larger, not by how much, unlike the log ratio that the
    cross-entropy recovers.
 
-13. StyleGAN2: the path length of a linear generator
+14. Relativistic loss: two shifted Gaussians
+--------------------------------------------
+
+From :doc:`/api/gallery/adversarial/dynamics/plot_27_relativistic_gan`.
+Let the real samples be :math:`N(\mu, 1)` and the generated ones
+:math:`N(0, 1)`. What is the optimal critic, and what are the two losses at
+that critic? Compare the generator loss with that of an ordinary minimax GAN
+as :math:`\mu` grows.
+
+.. dropdown:: Solution
+
+   The optimal critic is the log-density ratio, :math:`C(x) = \mu x` up to a
+   constant. The difference :math:`\Delta = C(x) - C(G(z))` is then
+   :math:`N(\mu^2, 2\mu^2)`, and the losses are the means of
+   :math:`\mathrm{softplus}(\mp\Delta)`, which a Gauss-Hermite rule evaluates:
+
+   .. doctest::
+
+      >>> t, w = np.polynomial.hermite_e.hermegauss(80)
+      >>> w = w / w.sum()
+      >>> for mu in (0, 1, 2, 4):
+      ...     delta = mu**2 + np.sqrt(2) * mu * t
+      ...     loss_d, loss_g = (w * np.logaddexp(0, [-delta, delta])).sum(axis=1)
+      ...     minimax = -(w * np.logaddexp(0, mu * t - mu**2 / 2)).sum()
+      ...     print(mu, f"{loss_d:.3f} {loss_g:.3f} {minimax:.3f}")
+      0 0.693 0.693 -0.693
+      1 0.492 1.492 -0.582
+      2 0.193 4.193 -0.356
+      4 0.007 16.007 -0.060
+
+   Since :math:`\mathrm{softplus}(\Delta) - \mathrm{softplus}(-\Delta) = \Delta`, the
+   losses differ by :math:`\mathbb{E}[\Delta] = \mu^2`, which is
+   :math:`\mathrm{KL}(p \| q) + \mathrm{KL}(q \| p)`. The relativistic generator
+   loss therefore keeps growing with the distance, while the minimax loss
+   levels off at 0.
+
+
+15. StyleGAN2: the path length of a linear generator
 ----------------------------------------------------
 
 From :doc:`/api/gallery/adversarial/images/plot_25_stylegan2`.
@@ -426,7 +493,7 @@ divided by :math:`\sqrt{HW}`), and check it with
    map has the same Jacobian at every :math:`w`, and it vanishes as the image grows
    if the columns of :math:`A` are orthogonal and equally long.
 
-14. Augmentation: undoing random turns
+16. Augmentation: undoing random turns
 --------------------------------------
 
 From :doc:`/api/gallery/adversarial/images/plot_26_differentiable_augmentation`.

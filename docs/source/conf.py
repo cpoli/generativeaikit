@@ -65,6 +65,7 @@ napoleon_type_aliases = {
     "sequence": "collections.abc.Sequence",
     "Critic": "generativeaikit.adversarial.systems.networks.Critic",
     "DomainAdaptation": "generativeaikit.adversarial.core.base.DomainAdaptation",
+    "ImitationResult": "generativeaikit.adversarial.core.base.ImitationResult",
     "InfoGANResult": "generativeaikit.adversarial.core.base.InfoGANResult",
     "BiGANResult": "generativeaikit.adversarial.core.base.BiGANResult",
     "ParallelLines": "generativeaikit.adversarial.core.base.ParallelLines",

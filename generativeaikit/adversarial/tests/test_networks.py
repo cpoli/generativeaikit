@@ -30,7 +30,7 @@ def test_softplus_leaky_relu_and_abs_pass_gradcheck():
 def test_losses_match_their_closed_forms(loss):
     real, fake = np.array([1.5, -0.5]), np.array([0.3, -2.0])
     d = adv.discriminator_loss(_t(real), _t(fake), loss).item()
-    g = adv.generator_loss(_t(fake), loss).item()
+    g = adv.generator_loss(_t(fake), loss, real=_t(real)).item()
     sp = lambda t: np.logaddexp(0, t)  # noqa: E731
     expected = {
         "minimax": (sp(-real).mean() + sp(fake).mean(), -sp(fake).mean()),
@@ -44,6 +44,7 @@ def test_losses_match_their_closed_forms(loss):
             ((real - 1) ** 2).mean() / 2 + (fake**2).mean() / 2,
             ((fake - 1) ** 2).mean() / 2,
         ),
+        "relativistic": (sp(fake - real).mean(), sp(real - fake).mean()),
     }[loss]
     assert abs(d - expected[0]) < 1e-10 and abs(g - expected[1]) < 1e-10
 

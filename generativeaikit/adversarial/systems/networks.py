@@ -342,14 +342,14 @@ def gradient_penalty(
 def r1_penalty(critic: Critic, real: Array) -> nn.Tensor:
     """The R1 penalty ``E |grad_x D(x)|^2`` on real data (Mescheder et al. 2018, eq. 9).
 
-    Multiply by ``gamma / 2``.
+    Multiply by ``gamma / 2``. On a generated batch the same function is the R2 penalty.
 
     Parameters
     ----------
     critic : Critic
         The discriminator ``D`` to penalize.
     real : ndarray
-        ``(B, d)`` real batch.
+        ``(B, d)`` real batch (generated for R2).
 
     Returns
     -------

@@ -5,13 +5,14 @@ From Schmidhuber's predictability minimization (1992) and Goodfellow et al.'s GA
 normalization, the Dirac-GAN convergence analysis, conditional and image-to-image
 translation, progressive growing, StyleGAN's style modulation, BigGAN's truncation and
 VQGAN's adversarial codebooks, with domain-adversarial training, InfoGAN's codes, BiGAN's
-encoder and augmentation for small datasets. Most dynamics run on 2D Gaussian mixtures in seconds;
-the image entries use 8x8 and 16x16 synthetic shapes and digits from
-:mod:`generativeaikit.datasets`. Every model trains on :mod:`generativeaikit.neural`.
+encoder, adversarial imitation learning, the relativistic loss and augmentation for small
+datasets. Most dynamics run on 2D Gaussian mixtures in seconds; the image entries use 8x8
+and 16x16 synthetic shapes and digits from :mod:`generativeaikit.datasets`.
+Every model trains on :mod:`generativeaikit.neural`.
 
 >>> from generativeaikit import adversarial as adv
 >>> adv.LOSSES
-('minimax', 'nonsaturating', 'wasserstein', 'hinge', 'least_squares')
+('minimax', 'nonsaturating', 'wasserstein', 'hinge', 'least_squares', 'relativistic')
 """
 
 from generativeaikit.adversarial.core import *  # noqa: F403

@@ -70,6 +70,12 @@ InfoGAN
 .. automodule:: generativeaikit.adversarial.systems.infogan
    :members:
 
+Adversarial imitation learning
+------------------------------
+
+.. automodule:: generativeaikit.adversarial.systems.imitation
+   :members:
+
 BiGAN and adversarially learned inference
 -----------------------------------------
 

@@ -3,7 +3,8 @@
 :func:`train_gan` alternates ``n_critic`` discriminator steps with one generator step.
 Its options switch on the later entries: the Wasserstein loss and weight clipping
 (Arjovsky et al. 2017), the gradient penalty (Gulrajani et al. 2017), the R1 penalty
-(Mescheder et al. 2018), unrolling (Metz et al. 2017), class conditioning (Mirza and
+(Mescheder et al. 2018) with its counterpart R2 on generated data, the relativistic
+loss (Jolicoeur-Martineau 2019), unrolling (Metz et al. 2017), class conditioning (Mirza and
 Osindero 2014) and separate learning rates (Heusel et al. 2017).
 """
 
@@ -188,6 +189,7 @@ def train_gan(
     weight_clip: float | None = None,
     gradient_penalty: float = 0.0,
     r1: float = 0.0,
+    r2: float = 0.0,
     unroll: int = 0,
     unroll_lr: float | None = None,
     num_classes: int | None = None,
@@ -215,7 +217,7 @@ def train_gan(
         Generator steps.
     batch : int
         Batch size of both players.
-    loss : {"minimax", "nonsaturating", "wasserstein", "hinge", "least_squares"}
+    loss : {"minimax", "nonsaturating", "wasserstein", "hinge", "least_squares", "relativistic"}
         See :func:`discriminator_loss` and :func:`generator_loss`.
     lr_g, lr_d : float
         Learning rates; unequal rates are the two time-scale update rule (TTUR).
@@ -232,6 +234,10 @@ def train_gan(
         interpolates ``x_hat`` of real and fake samples.
     r1 : float
         ``gamma`` of the R1 term ``gamma / 2 E |grad D(x)|^2`` on real samples.
+    r2 : float
+        ``gamma`` of the R2 term ``gamma / 2 E |grad D(G(z))|^2`` on generated samples.
+        With ``loss="relativistic"`` and ``r1 = r2`` this is the objective of R3GAN
+        (Huang et al. 2024).
     unroll : int
         Unrolled discriminator steps in the generator's gradient (Metz et al. 2017).
     unroll_lr : float, optional
@@ -281,7 +287,7 @@ def train_gan(
         _validation.integer(value, name, minimum=1)
     _validation.integer(unroll, "unroll")
     _validation.seed(seed)
-    penalized = gradient_penalty > 0 or r1 > 0
+    penalized = gradient_penalty > 0 or r1 > 0 or r2 > 0
     if penalized and (num_classes is not None or not hasattr(discriminator, "input_gradient")):
         raise ValueError("gradient penalties need an unconditional Critic")
     if unroll and num_classes is not None:
@@ -352,6 +358,8 @@ def train_gan(
                 d_loss = d_loss + gradient_penalty * _gp(cast(Critic, discriminator), x, fake, rng)
             if r1 > 0:
                 d_loss = d_loss + (r1 / 2) * r1_penalty(cast(Critic, discriminator), x)
+            if r2 > 0:
+                d_loss = d_loss + (r2 / 2) * r1_penalty(cast(Critic, discriminator), fake)
             discriminator.zero_grad()
             d_loss.backward()
             opt_d.step()
@@ -387,7 +395,11 @@ def train_gan(
             y = None
             if num_classes is not None:
                 y = one_hot(rng.integers(num_classes, size=batch), num_classes)
-            g_loss = generator_loss(judge(generate(z, y), y), loss)
+            g_real = None
+            if loss == "relativistic":
+                x, y = draw()
+                g_real = judge(nn.Tensor(x), y)
+            g_loss = generator_loss(judge(generate(z, y), y), loss, g_real)
             g_loss.backward()
             g_losses[step] = g_loss.item()
         opt_g.step()

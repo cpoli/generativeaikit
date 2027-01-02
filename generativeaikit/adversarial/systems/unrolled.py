@@ -119,7 +119,7 @@ def unrolled_surrogate(
     try:
         _unroll(generator, discriminator, z, x_real, steps, lr, loss)
         fake = generator(nn.Tensor(z))
-        return generator_loss(discriminator(fake), loss).item()
+        return generator_loss(discriminator(fake), loss, discriminator(nn.Tensor(x_real))).item()
     finally:
         _set(params, saved)
         discriminator.train(mode)
@@ -176,7 +176,8 @@ def unrolled_gradient(
     discriminator.eval()
     try:
         path = _unroll(generator, discriminator, z, x_real, steps, lr, loss)
-        g_loss = generator_loss(discriminator(generator(nn.Tensor(z))), loss)
+        real = discriminator(nn.Tensor(x_real))
+        g_loss = generator_loss(discriminator(generator(nn.Tensor(z))), loss, real)
         both = g_params + d_params
         flat = _grads(g_loss, both)
         first = flat[: len(g_params)]

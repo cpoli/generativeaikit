@@ -14,6 +14,8 @@ from generativeaikit.adversarial.systems.games import *  # noqa: F403
 from generativeaikit.adversarial.systems.games import __all__ as _games
 from generativeaikit.adversarial.systems.gan import *  # noqa: F403
 from generativeaikit.adversarial.systems.gan import __all__ as _gan
+from generativeaikit.adversarial.systems.imitation import *  # noqa: F403
+from generativeaikit.adversarial.systems.imitation import __all__ as _imitation
 from generativeaikit.adversarial.systems.infogan import *  # noqa: F403
 from generativeaikit.adversarial.systems.infogan import __all__ as _infogan
 from generativeaikit.adversarial.systems.losses import *  # noqa: F403
@@ -47,6 +49,7 @@ __all__ = [
     *_feature_matching,
     *_games,
     *_gan,
+    *_imitation,
     *_infogan,
     *_losses,
     *_networks,

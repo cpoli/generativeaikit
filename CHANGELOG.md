@@ -20,6 +20,11 @@
   `BiGANResult`, `ProjectionDiscriminator`, `SelfAttention2d`, `modulated_conv2d`,
   `StyleGenerator2`, `path_lengths`, `path_length_penalty`, `diff_augment`, `AdaptiveAugment`
   and `rotation_mixing`.
+- `adversarial`: two further breakthroughs, each with an example and an exercise: relativistic
+  GANs with R3GAN, and generative adversarial imitation learning. `train_gan` gains the
+  `"relativistic"` loss and the `r2` penalty on generated samples, and `generator_loss` an
+  optional `real` argument. New functions and classes: `train_gail`, `ImitationResult`,
+  `behavior_cloning`, `occupancy`, `demonstrations`, `optimal_policy` and `gridworld`.
 - `attention`: ten more breakthroughs in the history, each with an example and an exercise:
   pointer networks, self-attention before the transformer, the encoder-decoder transformer,
   Transformer-XL, RMSNorm, Reformer, Linformer and Performer, query-key normalization, rank

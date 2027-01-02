@@ -4,3 +4,10 @@
 .bd-article h2 { margin-top: 2.2rem; }
 .bd-article .admonition { border-radius: .4rem; }
 .bd-article p { line-height: 1.7; }
+/* Long signatures wrap instead of running past the page edge. */
+.bd-article dt.sig { overflow-wrap: anywhere; }
+.bd-article dt.sig .sig-param { white-space: normal; }
+/* So do long cross-references in text, but not in tables, where columns would collapse. */
+.bd-article code.xref { overflow-wrap: anywhere; }
+.bd-article code.xref .pre { white-space: normal; }
+.bd-article table code.xref .pre { white-space: nowrap; }

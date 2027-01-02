@@ -16,6 +16,7 @@ __all__ = [
     "DomainAdaptation",
     "GANResult",
     "GameTrajectory",
+    "ImitationResult",
     "InfoGANResult",
     "ModeCoverage",
     "PMResult",
@@ -352,6 +353,26 @@ class InfoGANResult:
     information: Array
     samples: Array
     codes: IntArray
+
+
+@dataclass(frozen=True)
+class ImitationResult:
+    """A policy trained by generative adversarial imitation learning.
+
+    Attributes
+    ----------
+    policy : ndarray
+        ``(S, A)`` action probabilities, one row per state.
+    occupancy : ndarray
+        ``(S, A)`` discounted distribution of the state-action pairs the policy visits.
+    divergences : ndarray
+        ``(steps + 1,)`` Jensen-Shannon divergence between the expert's occupancy and the
+        policy's, in nats, before training and after each update.
+    """
+
+    policy: Array
+    occupancy: Array
+    divergences: Array
 
 
 @dataclass(frozen=True)

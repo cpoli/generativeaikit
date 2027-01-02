@@ -110,6 +110,12 @@ generativeaikit.adversarial
    * - Learn an encoder with the generator
      - :func:`~generativeaikit.adversarial.train_bigan`
      - :doc:`/api/gallery/adversarial/foundations/plot_22_bigan`
+   * - Imitate an expert without a reward
+     - :func:`~generativeaikit.adversarial.train_gail`, :func:`~generativeaikit.adversarial.behavior_cloning`, :func:`~generativeaikit.adversarial.occupancy`
+     - :doc:`/api/gallery/adversarial/foundations/plot_28_gail`
+   * - Train with the relativistic loss, R1 and R2
+     - :func:`~generativeaikit.adversarial.train_gan`, :func:`~generativeaikit.adversarial.discriminator_loss`
+     - :doc:`/api/gallery/adversarial/dynamics/plot_27_relativistic_gan`
    * - Compare update rules for a two-player game
      - :func:`~generativeaikit.adversarial.quadratic_game`, :func:`~generativeaikit.adversarial.dirac_gan`
      - :doc:`/api/gallery/adversarial/dynamics/plot_24_optimistic_extragradient`

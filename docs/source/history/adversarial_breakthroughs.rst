@@ -17,11 +17,11 @@ form in Goodfellow's GAN of 2014. What followed was mostly a struggle with
 the training game. The theory (f-GAN, WGAN) asked which distance the
 discriminator measures; the practice (DCGAN, feature matching, unrolling,
 least-squares and hinge losses, gradient penalties, two time-scales, spectral
-normalization, R1, optimistic steps) asked why simultaneous gradient descent
+normalization, R1, optimistic steps, relativistic pairs) asked why simultaneous gradient descent
 on a min-max problem circles, diverges or collapses onto a few modes, and how
 to stop it. The same game also proved useful beyond sampling: to carry a
-classifier to a new domain, to learn a readable code (InfoGAN) and to learn an
-encoder (BiGAN). Once training was stable, the architectures grew: conditional
+classifier to a new domain, to learn a readable code (InfoGAN), to imitate
+an expert (GAIL) and to learn an encoder (BiGAN). Once training was stable, the architectures grew: conditional
 and image-to-image models, progressive growing, self-attention, two
 generations of style-based generators, truncation to trade diversity for
 quality, augmentation for small datasets, and finally VQGAN, where the adversarial loss became the sharpening term of
@@ -340,6 +340,39 @@ D. Barber, F. Agakov, "The IM Algorithm: A Variational Approach to
 Information Maximization", *NIPS* 16, 201-208 (2003).
 
 .. minigallery:: ../../examples/adversarial/foundations/plot_21_infogan.py
+
+2016 -- Generative adversarial imitation learning
+-------------------------------------------------
+
+Jonathan Ho and Stefano Ermon replaced the image by behaviour. An expert shows
+what to do, and no reward is given. Copying the expert's action in each state
+is supervised learning, and it fails once an error leads to a state that no
+demonstration covers. Ho and Ermon compared whole behaviours instead, through
+the distribution :math:`\rho_\pi(s, a)` of the state-action pairs that a policy
+:math:`\pi` visits:
+
+.. math::
+
+   \min_\pi \max_D \; \mathbb{E}_{\rho_E}[\log D(s, a)]
+   + \mathbb{E}_{\rho_\pi}[\log(1 - D(s, a))] - \lambda H(\pi).
+
+Without the entropy term :math:`H` this is the GAN game with the policy as
+generator, and its value at the best discriminator is
+:math:`2\,\mathrm{JSD}(\rho_E, \rho_\pi) - \log 4`. The discriminator supplies the
+missing reward, and any reinforcement learning method can then improve the
+policy. The price is that the policy has to act in the environment while it learns.
+
+*Implementation:* :func:`generativeaikit.adversarial.systems.imitation.train_gail` works on a finite
+decision process, where :func:`~generativeaikit.adversarial.systems.imitation.occupancy` gives
+:math:`\rho_\pi` exactly. :func:`~generativeaikit.adversarial.systems.imitation.behavior_cloning` is the
+supervised baseline. The paper trains neural networks on sampled trajectories with
+trust-region policy steps; here the discriminator and the action values are
+exact, and the entropy term is left out.
+
+*References:* J. Ho, S. Ermon, "Generative Adversarial Imitation Learning",
+*NIPS* 29 (2016), `arXiv:1606.03476 <https://arxiv.org/abs/1606.03476>`__.
+
+.. minigallery:: ../../examples/adversarial/foundations/plot_28_gail.py
 
 2016 -- BiGAN and adversarially learned inference
 -------------------------------------------------
@@ -687,6 +720,44 @@ T. Miyato, M. Koyama, "cGANs with Projection Discriminator", *ICLR* (2018),
 (2019), `arXiv:1805.08318 <https://arxiv.org/abs/1805.08318>`__.
 
 .. minigallery:: ../../examples/adversarial/images/plot_23_projection_self_attention.py
+
+2018 -- Relativistic GANs, and R3GAN
+------------------------------------
+
+A discriminator that sees better fakes should also trust the real samples less,
+yet the usual generator loss never touches them. Alexia Jolicoeur-Martineau
+made the judgement relative: the critic :math:`C` rates how much more realistic
+a real sample is than a generated one,
+
+.. math::
+
+   L_D = \mathbb{E}\big[\mathrm{softplus}(C(G(z)) - C(x))\big], \qquad
+   L_G = \mathbb{E}\big[\mathrm{softplus}(C(x) - C(G(z)))\big].
+
+Ruoyu Sun and co-authors showed in 2020 why pairing can help. For a class of
+ordinary GAN losses the landscape has exponentially many bad basins, each a form
+of mode collapse, and the paired loss has none. A good landscape does not make the
+dynamics converge, however: on the Dirac-GAN the relativistic game still
+circles. In 2024 Yiwen Huang, Aaron Gokaslan, Volodymyr Kuleshov and James Tompkin
+added zero-centred gradient penalties on both real (R1) and generated (R2)
+samples and proved local convergence. With a modern convolutional network this
+plain recipe, R3GAN, surpassed StyleGAN2 without its collection of tricks.
+
+*Implementation:* ``loss="relativistic"`` in
+:func:`generativeaikit.adversarial.systems.gan.train_gan`, with the weights ``r1`` and ``r2`` of the
+two penalties. The example checks that the best critic is
+:math:`\log p/q` up to a constant and that the penalties stop the circling. On the
+small Gaussian mixtures used here the relativistic loss trains as well as the
+others, not better, and the R3GAN network is not built.
+
+*References:* A. Jolicoeur-Martineau, "The relativistic discriminator: a key
+element missing from standard GAN", *ICLR* (2019), `arXiv:1807.00734 <https://arxiv.org/abs/1807.00734>`__;
+R. Sun, T. Fang, A. Schwing, "Towards a Better Global Loss Landscape of GANs",
+*NeurIPS* (2020), `arXiv:2011.04926 <https://arxiv.org/abs/2011.04926>`__; Y. Huang, A. Gokaslan,
+V. Kuleshov, J. Tompkin, "The GAN is dead; long live the GAN! A Modern GAN
+Baseline", *NeurIPS* 37 (2024), `arXiv:2501.05441 <https://arxiv.org/abs/2501.05441>`__.
+
+.. minigallery:: ../../examples/adversarial/dynamics/plot_27_relativistic_gan.py
 
 2018 -- Style-based generators
 ------------------------------

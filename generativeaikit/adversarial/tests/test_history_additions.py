@@ -312,3 +312,141 @@ def test_look_ahead_rules_match_their_recursions(h):
     for _ in range(40):
         u, previous = u + 2 * h * J @ u - h * J @ previous, u
     assert np.isclose(run.distance[-1], np.linalg.norm(u), rtol=1e-6)
+
+
+# The relativistic loss
+
+
+def test_relativistic_loss_ignores_a_constant_added_to_the_critic():
+    rng = np.random.default_rng(0)
+    real, fake = rng.normal(size=8), rng.normal(size=8)
+    t = nn.Tensor
+    for shift in (-3.0, 7.0):
+        d = adv.discriminator_loss(t(real + shift), t(fake + shift), "relativistic").item()
+        g = adv.generator_loss(t(fake + shift), "relativistic", real=t(real + shift)).item()
+        assert np.isclose(d, np.logaddexp(0, fake - real).mean(), rtol=1e-6)
+        assert np.isclose(g, np.logaddexp(0, real - fake).mean(), rtol=1e-6)
+
+
+def test_relativistic_loss_needs_paired_real_outputs():
+    with pytest.raises(ValueError, match="needs the real outputs"):
+        adv.generator_loss(nn.Tensor(np.zeros(2)), "relativistic")
+    with pytest.raises(ValueError, match="equal shape"):
+        adv.discriminator_loss(nn.Tensor(np.zeros(2)), nn.Tensor(np.zeros(3)), "relativistic")
+
+
+def test_log_density_ratio_is_the_stationary_relativistic_critic():
+    p, q = np.array([0.5, 0.3, 0.2]), np.array([0.1, 0.3, 0.6])
+    c = np.log(p / q)
+    # d/dc of sum_ij p_i q_j softplus(c_j - c_i)
+    pull = p[:, None] * q / (1 + np.exp(c[:, None] - c))
+    assert np.allclose(pull.sum(axis=0) - pull.sum(axis=1), 0.0, atol=1e-12)
+
+
+def test_train_gan_runs_the_relativistic_loss_with_both_penalties():
+    def run(r2):
+        G = adv.mlp_generator(2, hidden=8, rng=0)
+        D = adv.Critic([2, 8, 1], rng=1)
+        options = {"loss": "relativistic", "steps": 5, "r1": 0.1, "seed": 0}
+        adv.train_gan(G, D, adv.mixture_sampler(4), 2, r2=r2, **options)
+        return np.concatenate([w.data.ravel() for w in D.parameters()])
+
+    without, with_r2 = run(0.0), run(1.0)
+    assert np.isfinite(with_r2).all() and not np.allclose(without, with_r2, rtol=1e-6)
+
+
+# Adversarial imitation
+
+
+def _task(size=4):
+    P, reward = adv.gridworld(size), np.zeros((size**2, 4))
+    reward[-1] = 1.0
+    return P, reward
+
+
+def test_gridworld_slips_and_stops_at_walls():
+    P = adv.gridworld(3, slip=0.4)
+    assert np.allclose(P.sum(axis=2), 1.0, rtol=1e-6)
+    assert np.isclose(P[4, 0, 1], 0.7, rtol=1e-6) and np.isclose(P[4, 0, 7], 0.1, rtol=1e-6)
+    assert np.isclose(P[0, 0, 0], 0.8, rtol=1e-6)  # up, or a slip to up or left
+
+
+def test_occupancy_satisfies_the_flow_equation():
+    P, _ = _task()
+    pi = np.random.default_rng(0).dirichlet(np.ones(4), size=16)
+    rho = adv.occupancy(pi, P, start=5, discount=0.9)
+    inflow = 0.9 * np.einsum("sa,sat->t", rho, P)
+    inflow[5] += 0.1
+    assert np.isclose(rho.sum(), 1.0, rtol=1e-6)
+    assert np.allclose(rho.sum(axis=1), inflow, rtol=1e-6)
+    assert np.allclose(rho / rho.sum(axis=1, keepdims=True), pi, rtol=1e-6)
+
+
+def test_optimal_policy_beats_every_one_state_deviation():
+    P, reward = _task(3)
+    best = adv.optimal_policy(reward, P)
+    value = (adv.occupancy(best, P) * reward).sum()
+    for s in range(9):
+        for a in range(4):
+            other = best.copy()
+            other[s] = np.eye(4)[a]
+            assert (adv.occupancy(other, P) * reward).sum() <= value + 1e-12
+
+
+def test_demonstrations_approach_the_occupancy():
+    P, reward = _task(3)
+    expert = adv.optimal_policy(reward, P)
+    seen = adv.demonstrations(expert, P, episodes=400, length=100, seed=0)
+    assert np.abs(seen - adv.occupancy(expert, P)).sum() < 0.05
+
+
+def test_gail_recovers_the_expert_from_its_occupancy():
+    P, reward = _task()
+    target = adv.occupancy(adv.optimal_policy(reward, P), P)
+    fit = adv.train_gail(target, P)
+    assert fit.divergences.shape == (301,) and fit.divergences[-1] < 1e-3
+    assert np.allclose(fit.occupancy, adv.occupancy(fit.policy, P), rtol=1e-6)
+    assert (fit.occupancy * reward).sum() > 0.99 * (target * reward).sum()
+
+
+def test_gail_beats_cloning_on_one_demonstration():
+    P, reward = _task(6)
+    expert = adv.optimal_policy(reward, P)
+    score = lambda pi: (adv.occupancy(pi, P) * reward).sum()  # noqa: E731
+    cloned, gail = [], []
+    for seed in range(5):
+        seen = adv.demonstrations(expert, P, episodes=1, seed=seed)
+        cloned.append(score(adv.behavior_cloning(seen)))
+        gail.append(score(adv.train_gail(seen, P).policy))
+    assert np.mean(gail) > 1.2 * np.mean(cloned)
+
+
+@pytest.mark.parametrize(
+    ("call", "match"),
+    [
+        (lambda P, pi: adv.gridworld(1), "size"),
+        (lambda P, pi: adv.gridworld(3, slip=1.5), "slip"),
+        (lambda P, pi: adv.occupancy(pi, P[:, :, :2]), "states, actions, states"),
+        (lambda P, pi: adv.occupancy(pi, 2 * P), "transitions must sum"),
+        (lambda P, pi: adv.occupancy(2 * pi, P), "policy must sum"),
+        (lambda P, pi: adv.occupancy(pi, P, start=4), "start"),
+        (lambda P, pi: adv.occupancy(pi, P, discount=1.0), "discount"),
+        (lambda P, pi: adv.demonstrations(pi, P, 1, start=4), "start"),
+        (lambda P, pi: adv.demonstrations(pi, P, 0), "episodes"),
+        (lambda P, pi: adv.behavior_cloning(-pi), "non-negative"),
+        (lambda P, pi: adv.train_gail(pi, P), "sum to 1"),
+        (lambda P, pi: adv.train_gail(pi / 4, P, start=4), "start"),
+        (lambda P, pi: adv.train_gail(pi / 4, P, lr=0.0), "lr"),
+    ],
+)
+def test_imitation_rejects_bad_input(call, match):
+    with pytest.raises(ValueError, match=match):
+        call(adv.gridworld(2), np.full((4, 4), 0.25))
+
+
+def test_gail_divergence_stays_finite_when_actions_die_out():
+    P, reward = adv.gridworld(8, slip=0.0), np.zeros((64, 4))
+    reward[-1] = 1.0
+    expert = adv.optimal_policy(reward, P)
+    fit = adv.train_gail(adv.demonstrations(expert, P, 1, seed=0), P)
+    assert np.isfinite(fit.divergences).all()
