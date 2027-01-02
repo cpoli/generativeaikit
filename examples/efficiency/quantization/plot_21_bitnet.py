@@ -1,6 +1,6 @@
 r"""
-BitNet b1.58 (2024) [check]
-===========================
+BitNet b1.58 (2024)
+===================
 
 Ma et al. trained transformers whose every linear weight is :math:`-1`, :math:`0`
 or :math:`+1` times one per-tensor scale -- :math:`\log_2 3 \approx 1.58` bits --

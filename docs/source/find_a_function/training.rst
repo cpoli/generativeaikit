@@ -16,9 +16,18 @@ generativeaikit.pretraining
    * - Set up a pretraining objective
      - :func:`~generativeaikit.pretraining.causal_lm`, :func:`~generativeaikit.pretraining.mask_tokens`, :func:`~generativeaikit.pretraining.span_corruption`, :func:`~generativeaikit.pretraining.fill_in_the_middle`
      - :doc:`/api/gallery/pretraining/objectives/plot_08_span_corruption`
+   * - Train a denoiser that also generates
+     - :func:`~generativeaikit.pretraining.prefix_lm`, :func:`~generativeaikit.pretraining.text_infilling`, :func:`~generativeaikit.pretraining.mixture_of_denoisers`
+     - :doc:`/api/gallery/pretraining/objectives/plot_21_denoisers`
+   * - Pretrain a deep network one layer at a time
+     - :func:`~generativeaikit.pretraining.greedy_pretrain`, :class:`~generativeaikit.pretraining.DeepSigmoidNet`
+     - :doc:`/api/gallery/pretraining/transfer/plot_18_greedy_layerwise`
    * - Fine-tune a pretrained model
      - :class:`~generativeaikit.pretraining.Classifier`, :func:`~generativeaikit.pretraining.slanted_triangular`
      - :doc:`/api/gallery/pretraining/transfer/plot_05_ulmfit`
+   * - Measure few-shot accuracy
+     - :func:`~generativeaikit.pretraining.few_shot_documents`, :func:`~generativeaikit.pretraining.few_shot_accuracy`, :func:`~generativeaikit.pretraining.few_shot_ceiling`
+     - :doc:`/api/gallery/pretraining/transfer/plot_23_few_shot`
    * - Probe what was learned
      - :func:`~generativeaikit.pretraining.linear_probe`
      - :doc:`/api/gallery/pretraining/transfer/plot_01_pretrain_then_finetune`
@@ -31,15 +40,39 @@ generativeaikit.pretraining
    * - Train with float16
      - :func:`~generativeaikit.pretraining.mixed_precision_train`, :class:`~generativeaikit.pretraining.LossScaler`
      - :doc:`/api/gallery/pretraining/precision/plot_03_mixed_precision`
+   * - Train with very large batches
+     - :class:`~generativeaikit.pretraining.LARS`, :class:`~generativeaikit.pretraining.LAMB`
+     - :doc:`/api/gallery/pretraining/optim/plot_19_lars_lamb`
    * - Orthogonalize the updates (Muon)
      - :class:`~generativeaikit.pretraining.Muon`, :func:`~generativeaikit.pretraining.newton_schulz`
      - :doc:`/api/gallery/pretraining/optim/plot_16_muon`
    * - Transfer a learning rate across widths
      - :func:`~generativeaikit.pretraining.mup_sweep`
      - :doc:`/api/gallery/pretraining/optim/plot_11_mup`
+   * - Filter web text by quality
+     - :func:`~generativeaikit.pretraining.quality_rules`, :class:`~generativeaikit.pretraining.NGramPerplexity`, :class:`~generativeaikit.pretraining.QualityClassifier`
+     - :doc:`/api/gallery/pretraining/data/plot_22_web_filtering`
+   * - Write and grade synthetic stories
+     - :func:`~generativeaikit.pretraining.template_stories`, :func:`~generativeaikit.pretraining.grade_story`
+     - :doc:`/api/gallery/pretraining/data/plot_25_tinystories`
    * - Weight the training sources
      - :func:`~generativeaikit.pretraining.doremi`, :func:`~generativeaikit.pretraining.mixture_sampler`
      - :doc:`/api/gallery/pretraining/data/plot_13_doremi`
+   * - Average weights, or mix fine-tuned copies
+     - :class:`~generativeaikit.pretraining.WeightAverage`, :func:`~generativeaikit.pretraining.greedy_soup`
+     - :doc:`/api/gallery/pretraining/optim/plot_30_weight_averaging`
+   * - Keep old knowledge while training on new text
+     - :func:`~generativeaikit.pretraining.fisher_diagonal`, :func:`~generativeaikit.pretraining.ewc_penalty`
+     - :doc:`/api/gallery/pretraining/transfer/plot_29_elastic_weight_consolidation`
+   * - Split a training run over devices and count its memory
+     - :func:`~generativeaikit.pretraining.pipeline_schedule`, :func:`~generativeaikit.pretraining.tensor_parallel_mlp`, :func:`~generativeaikit.pretraining.zero_memory`
+     - :doc:`/api/gallery/pretraining/parallelism/plot_26_parallelism`
+   * - Predict tokens in a random order (XLNet)
+     - :class:`~generativeaikit.pretraining.PermutationLM`, :func:`~generativeaikit.pretraining.permutation_loss`
+     - :doc:`/api/gallery/pretraining/objectives/plot_27_xlnet`
+   * - Train on generated text, generation after generation
+     - :func:`~generativeaikit.pretraining.ngram_collapse`, :func:`~generativeaikit.pretraining.gaussian_collapse`
+     - :doc:`/api/gallery/pretraining/data/plot_28_model_collapse`
 
 Everything else: :doc:`API reference </api/pretraining>` · :doc:`examples </api/gallery/pretraining/index>` · :doc:`exercises </exercises/pretraining>`.
 

@@ -138,6 +138,33 @@ generativeaikit.tokens
    * - Find a bias direction in word vectors
      - :func:`~generativeaikit.tokens.bias_direction`
      - :doc:`/api/gallery/tokens/embeddings/plot_07_debiasing`
+   * - Compare what a text costs in several languages
+     - :func:`~generativeaikit.tokens.tokenization_premium`
+     - :doc:`/api/gallery/tokens/subwords/plot_11_tokenization_premium`
+   * - Split numbers into groups of digits
+     - :func:`~generativeaikit.tokens.group_digits`, :func:`~generativeaikit.tokens.chunk_predictability`
+     - :doc:`/api/gallery/tokens/subwords/plot_12_digit_grouping`
+   * - Avoid a softmax over the whole vocabulary
+     - :func:`~generativeaikit.tokens.train_output_layer`, :func:`~generativeaikit.tokens.huffman_tree`, :func:`~generativeaikit.tokens.nce_loss`
+     - :doc:`/api/gallery/tokens/embeddings/plot_09_hierarchical_softmax`
+   * - See which matrix word2vec factorizes
+     - :func:`~generativeaikit.tokens.shifted_pmi`, :func:`~generativeaikit.tokens.factorize_sgns`
+     - :doc:`/api/gallery/tokens/embeddings/plot_12_sgns_factorization`
+   * - Translate words with a small dictionary
+     - :func:`~generativeaikit.tokens.fit_translation`, :func:`~generativeaikit.tokens.translate`
+     - :doc:`/api/gallery/tokens/embeddings/plot_11_translation`
+   * - Learn one vector per document
+     - :func:`~generativeaikit.tokens.paragraph_vectors`
+     - :doc:`/api/gallery/tokens/embeddings/plot_13_paragraph_vectors`
+   * - Train sentence vectors on labelled pairs
+     - :func:`~generativeaikit.tokens.train_siamese`, :func:`~generativeaikit.tokens.mean_pool`
+     - :doc:`/api/gallery/tokens/embeddings/plot_16_sentence_bert`
+   * - Give a word a vector that depends on its sentence
+     - :func:`~generativeaikit.tokens.train_bilm`, :func:`~generativeaikit.tokens.scalar_mix`
+     - :doc:`/api/gallery/tokens/embeddings/plot_15_elmo`
+   * - Share the input and output embeddings
+     - :func:`~generativeaikit.tokens.train_language_model`
+     - :doc:`/api/gallery/tokens/embeddings/plot_14_weight_tying`
 
 Everything else: :doc:`API reference </api/tokens>` · :doc:`examples </api/gallery/tokens/index>` · :doc:`exercises </exercises/tokens>`.
 

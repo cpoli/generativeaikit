@@ -15,19 +15,23 @@ method is a way of exploiting that slack. Five lines of work run through this pa
 *Pruning* removes weights: LeCun's second-order saliency (1989) and Hassibi's Optimal Brain
 Surgeon (1993) chose which, Han's deep compression (2015) chained pruning with weight
 sharing and Huffman coding, Frankle and Carbin's lottery tickets (2019) showed the sparse
-network could have been trained from the start, and SparseGPT (2023) brought one-shot OBS to
-large models. *Quantization* stores fewer bits: networks trained with one-bit weights (2016),
+network could have been trained from the start, Michel, Levy and Neubig (2019) removed whole
+attention heads, and SparseGPT (2023) brought one-shot OBS to large models. *Quantization* stores fewer bits: networks trained with one-bit weights (2016),
 integer-only inference (2018), LLM.int8()'s outlier split (2022), GPTQ's Hessian-aware rounding
 (2022), SmoothQuant's rescaling (2022), AWQ's activation-aware scaling (2023), QuIP's rotations
-(2023), and finally BitNet b1.58 (2024), which trains ternary weights from scratch.
+(2023), BitNet b1.58 (2024), which trains ternary weights from scratch, and KIVI (2024), which
+rounds the KV cache to two bits.
 *Distillation* moves a function into a smaller model, from Bucila's MUNGE pseudo-data (2006)
-to Hinton's temperature-softened targets (2015). *Conditional computation* routes each input
-to a few experts, from Jacobs' adaptive mixtures (1991) to the noisy top-k gate (2017) and the
-Switch Transformer (2021). *Adaptation and serving* cut the cost of using a model: adapters
+to Hinton's temperature-softened targets (2015), whole sequences written by the teacher (2016)
+and DistilBERT (2019), which starts from the teacher's own layers. *Conditional computation*
+routes each input to a few experts, from Jacobs' adaptive mixtures (1991) to the noisy top-k
+gate (2017), the Switch Transformer (2021), and Mixtral and DeepSeekMoE (2024). *Adaptation and serving* cut the cost of using a model: adapters
 (2019) and prefix tuning (2021) add a few trained parameters to a frozen model, LoRA (2021) and
 QLoRA (2023) train only a low-rank update, the online softmax (2018) and FlashAttention (2022)
 compute attention without materializing it, Orca (2022) batches requests token by token, H2O
-(2023) evicts cache entries, and PagedAttention (2023) allocates the KV cache in pages.
+(2023) evicts cache entries, PagedAttention (2023) allocates the KV cache in pages,
+RadixAttention (2023) reuses the cache of shared prefixes, and DistServe and Splitwise (2024)
+give prompts and answers to different machines.
 
 This chronology traces the ideas behind :mod:`generativeaikit.efficiency`. Everything runs on tiny
 models: a character-level :class:`~generativeaikit.neural.TinyGPT` on the bundled Shakespeare corpus
@@ -233,6 +237,34 @@ Courbariaux, D. Soudry, R. El-Yaniv and Y. Bengio, "Binarized neural networks", 
 
 .. minigallery:: ../../examples/efficiency/quantization/plot_22_binary_networks.py
 
+2016 -- Sequence-level distillation
+-----------------------------------
+
+Hinton's soft targets teach one prediction at a time. A translation model is judged on whole
+sentences, so Kim and Rush matched the teacher's distribution over sequences and kept the one
+term of the sum that the teacher finds by beam search:
+
+.. math::
+
+   \mathcal L = -\sum_{y} p_T(y \mid x) \log p_S(y \mid x)
+   \approx -\log p_S(\hat y \mid x), \qquad
+   \hat y \approx \arg\max_y p_T(y \mid x) .
+
+The teacher rewrites the training set and the student trains on it with the ordinary loss. Their
+students put so much probability on one output that greedy decoding did almost as well as
+beam search. Training on a larger model's generated text is the same operation.
+
+*Implementation:* :meth:`generativeaikit.neural.TinyGPT.generate` writes the teacher's
+continuations; :func:`generativeaikit.efficiency.systems.distillation.distillation_loss` gives the word-level
+baseline. The example trains a student of 5,168 parameters from a teacher of 29,184 in three ways
+and compares their greedy continuations with the teacher's. It checks the loss by enumerating
+every sequence of a small problem.
+
+*References:* Y. Kim and A. M. Rush, "Sequence-level knowledge distillation", EMNLP 2016,
+1317-1327, `DOI <https://doi.org/10.18653/v1/D16-1139>`__.
+
+.. minigallery:: ../../examples/efficiency/distillation/plot_28_sequence_distillation.py
+
 2017 -- Sparsely-gated mixture of experts
 -----------------------------------------
 
@@ -357,6 +389,64 @@ mask at each density.
 trainable neural networks", ICLR 2019, `arXiv:1803.03635 <https://arxiv.org/abs/1803.03635>`__.
 
 .. minigallery:: ../../examples/efficiency/pruning/plot_10_lottery_ticket.py
+
+2019 -- Pruning heads and filters
+---------------------------------
+
+Zeroed weights save time only on hardware that skips them. *Structured* pruning deletes whole
+units, which leaves smaller dense matrices. Li and colleagues (2016) removed the convolution
+filters with the smallest sum of absolute weights. Michel, Levy and Neubig put a gate
+:math:`\xi_h = 1` on each attention head and ranked the heads by the sensitivity of the loss,
+which one backward pass gives for all of them:
+
+.. math::
+
+   I_h = \mathbb E \left| \frac{\partial \mathcal L}{\partial \xi_h} \right| .
+
+Many heads of a trained transformer could go at little cost, and some layers needed only one. In
+the same year Voita and colleagues found that the heads that matter in a translation encoder have
+recognizable roles, such as attending to a neighbour or along a syntactic dependency.
+
+*Implementation:* :func:`generativeaikit.efficiency.systems.structured.head_importance`,
+:func:`~generativeaikit.efficiency.systems.structured.prune_heads` and
+:func:`~generativeaikit.efficiency.systems.structured.prune_neurons`. The example removes heads from
+the TinyGPT in both orders of importance, and then hidden neurons. It checks the importance
+against finite differences and the smaller layer against the full one with its heads silenced.
+
+*References:* H. Li, A. Kadav, I. Durdanovic, H. Samet and H. P. Graf, "Pruning filters for
+efficient ConvNets", ICLR 2017, `arXiv:1608.08710 <https://arxiv.org/abs/1608.08710>`__; P. Michel,
+O. Levy and G. Neubig, "Are sixteen heads really better than one?", NeurIPS 2019,
+`arXiv:1905.10650 <https://arxiv.org/abs/1905.10650>`__; E. Voita, D. Talbot, F. Moiseev, R. Sennrich
+and I. Titov, "Analyzing multi-head self-attention: specialized heads do the heavy lifting, the
+rest can be pruned", ACL 2019, 5797-5808, `DOI <https://doi.org/10.18653/v1/P19-1580>`__.
+
+.. minigallery:: ../../examples/efficiency/pruning/plot_29_head_pruning.py
+
+2019 -- DistilBERT
+------------------
+
+Sanh and colleagues distilled BERT once, during pretraining, instead of once per task. The
+student keeps the teacher's width and every second layer, and starts from the teacher's own
+weights. Its loss adds the soft targets to the masked-word loss and aligns the hidden states:
+
+.. math::
+
+   \mathcal L = \mathcal L_{\text{distil}} + \mathcal L_{\text{mlm}}
+   + \mathcal L_{\cos} .
+
+The result was 40% smaller and 60% faster than BERT and kept 97% of its language understanding, by
+the authors' measure. It made distilled general-purpose models a standard release.
+
+*Implementation:* :func:`generativeaikit.efficiency.systems.structured.keep_layers` builds the student and
+:func:`~generativeaikit.efficiency.systems.distillation.distillation_loss` trains it, without the cosine
+term. The example starts one-layer students from either layer of the TinyGPT or from random
+weights. The inherited layer matters far more here than the teacher's targets.
+
+*References:* V. Sanh, L. Debut, J. Chaumond and T. Wolf, "DistilBERT, a distilled version of
+BERT: smaller, faster, cheaper and lighter", 5th Workshop on Energy Efficient Machine Learning and
+Cognitive Computing, 2019, `arXiv:1910.01108 <https://arxiv.org/abs/1910.01108>`__.
+
+.. minigallery:: ../../examples/efficiency/distillation/plot_30_distilbert.py
 
 2021 -- Prefix and prompt tuning
 --------------------------------
@@ -702,6 +792,32 @@ in rotated LLMs", 2024, `arXiv:2404.00456 <https://arxiv.org/abs/2404.00456>`__.
 
 .. minigallery:: ../../examples/efficiency/quantization/plot_27_rotations.py
 
+2023 -- RadixAttention: prefix caching
+--------------------------------------
+
+Requests to one server often begin alike: a system prompt, worked examples, the earlier turns of a
+chat. Keys and values depend only on the tokens before them, so a shared prefix needs computing
+once. Zheng and colleagues kept finished requests in a radix tree of token sequences and evicted
+the least recently used leaf. They served the waiting request with the longest cached prefix first,
+and proved that this order reaches the best possible hit rate
+
+.. math::
+
+   1 - \frac{\text{tokens on the edges of the radix tree}}{\text{tokens in all requests}}
+
+for a batch of requests, as soon as the cache holds the longest one.
+
+*Implementation:* :class:`generativeaikit.efficiency.systems.prefix.PrefixCache` and
+:func:`~generativeaikit.efficiency.systems.prefix.prefix_hit_rate`. The example serves requests that share
+instructions and examples, in both orders and over the cache size. It checks the bound by counting
+distinct prefixes, and that the TinyGPT gives the same scores from a reused cache.
+
+*References:* L. Zheng, L. Yin, Z. Xie, C. Sun, J. Huang, C. H. Yu, S. Cao, C. Kozyrakis, I. Stoica,
+J. E. Gonzalez, C. Barrett and Y. Sheng, "SGLang: efficient execution of structured language model
+programs", NeurIPS 2024, `arXiv:2312.07104 <https://arxiv.org/abs/2312.07104>`__.
+
+.. minigallery:: ../../examples/efficiency/serving/plot_31_radix_attention.py
+
 2024 -- BitNet b1.58
 --------------------
 
@@ -728,3 +844,86 @@ paper only from about 3B parameters, so the tiny model shows a gap.
 bits" (2024), `arXiv:2402.17764 <https://arxiv.org/abs/2402.17764>`__.
 
 .. minigallery:: ../../examples/efficiency/quantization/plot_21_bitnet.py
+
+2024 -- Separating prefill from decode
+--------------------------------------
+
+Reading a prompt (prefill) keeps a processor busy with arithmetic; writing the answer (decode)
+waits mostly for memory. On a shared machine each new prompt also stalls the answers in progress.
+Splitwise and DistServe gave the two phases to different machines and sent the KV cache across. The
+measure is *goodput*, the highest request rate at which most requests (here 90%) still meet both
+limits:
+
+.. math::
+
+   \Pr\left(\text{TTFT} \le \tau_1,\; \text{TPOT} \le \tau_2\right) \ge 0.9 ,
+
+with TTFT the time to the first token and TPOT the time per later token. DistServe reported up to
+7.4 times more requests than systems that share, or limits 12.6 times tighter.
+
+*Implementation:* :func:`generativeaikit.efficiency.systems.phases.simulate_phases` returns a
+:class:`~generativeaikit.efficiency.core.base.PhaseResult`. The example compares shared machines with
+two splits of four machines over the load. The even split more than doubles the goodput, while
+the wrong one is worse than sharing. It checks a request served alone by hand.
+
+*References:* Y. Zhong, S. Liu, J. Chen, J. Hu, Y. Zhu, X. Liu, X. Jin and H. Zhang, "DistServe:
+disaggregating prefill and decoding for goodput-optimized large language model serving", OSDI 2024,
+193-210, `USENIX <https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin>`__; P. Patel, E.
+Choukse, C. Zhang, A. Shah, Í. Goiri, S. Maleki and R. Bianchini, "Splitwise: efficient generative
+LLM inference using phase splitting", ISCA 2024, 118-132,
+`DOI <https://doi.org/10.1109/ISCA59077.2024.00019>`__.
+
+.. minigallery:: ../../examples/efficiency/serving/plot_32_prefill_decode.py
+
+2024 -- Mixtral and DeepSeekMoE
+-------------------------------
+
+Mixtral 8x7B brought sparse experts to openly released language models: two of eight experts per
+token, so 12.9 of its 46.7 billion parameters work on each one. DeepSeekMoE then cut the experts
+finer at the same cost, and made a few of them *shared*, used by every token:
+
+.. math::
+
+   y = x + \sum_{i=1}^{n_s} E^{(s)}_i(x) + \sum_{i \in \text{top-}k} g_i(x)\, E_i(x) .
+
+Splitting each expert in :math:`m` raises the number of combinations from :math:`\binom{N}{k}` to
+:math:`\binom{mN}{mk}`, so experts can specialize. The shared ones are meant to hold what every
+token needs.
+
+*Implementation:* :class:`generativeaikit.efficiency.systems.moe.MoELayer` with ``shared``. The example counts
+Mixtral's parameters from its configuration, then trains three layers with the same stored and
+active neurons. Finer experts lower the error by a tenth; sharing one of them makes no clear
+difference on this small task.
+
+*References:* A. Q. Jiang et al., "Mixtral of experts", 2024,
+`arXiv:2401.04088 <https://arxiv.org/abs/2401.04088>`__; D. Dai et al., "DeepSeekMoE: towards ultimate
+expert specialization in mixture-of-experts language models", ACL 2024, 1280-1297,
+`DOI <https://doi.org/10.18653/v1/2024.acl-long.70>`__.
+
+.. minigallery:: ../../examples/efficiency/experts/plot_33_mixtral_deepseekmoe.py
+
+2024 -- KIVI: a 2-bit KV cache
+------------------------------
+
+With long contexts and large batches the KV cache can outgrow the weights. Liu and colleagues
+looked at its contents before rounding them: a few channels of the keys are large for every token,
+while the values show no such pattern. So keys get one grid per channel and values one per token:
+
+.. math::
+
+   \hat x = x_{\min} + s \operatorname{round}\!\left(\frac{x - x_{\min}}{s}\right), \qquad
+   s = \frac{x_{\max} - x_{\min}}{2^B - 1} .
+
+The most recent tokens stay in full precision until a group of them is complete. At :math:`B = 2`
+this needs no calibration or retraining, and the authors reported little loss of accuracy.
+
+*Implementation:* :class:`generativeaikit.efficiency.systems.kivi.QuantizedKVCache`, a drop-in replacement
+for the model's cache, and :func:`~generativeaikit.efficiency.systems.kivi.minmax_quantize`. The example measures
+the TinyGPT's perplexity for the four pairs of grids, then over the bits and the full-precision
+residual. It checks the rounding against the nearest level of each grid.
+
+*References:* Z. Liu, J. Yuan, H. Jin, S. Zhong, Z. Xu, V. Braverman, B. Chen and X. Hu, "KIVI: a
+tuning-free asymmetric 2bit quantization for KV cache", ICML 2024, PMLR 235, 32332-32344,
+`PMLR <https://proceedings.mlr.press/v235/liu24bz.html>`__.
+
+.. minigallery:: ../../examples/efficiency/serving/plot_34_kivi.py

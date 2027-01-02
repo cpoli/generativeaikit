@@ -1,5 +1,6 @@
 Transfer
 --------
 
-Pretrain on raw text, then reuse the network for a labelled task: fine-tuning,
-linear probes and the recipes that keep the pretrained knowledge.
+Pretrain without labels, then reuse the network: fine-tuning, linear probes,
+more pretraining on a new domain, tasks given in the prompt, and the recipes
+that keep the pretrained knowledge.

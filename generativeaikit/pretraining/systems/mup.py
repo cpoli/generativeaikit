@@ -178,8 +178,12 @@ def mup_sweep(
         Training steps per run.
     batch
         Windows per step.
-    context, embed, base_width
-        As for :class:`CharMLP`.
+    context
+        Number of characters the model reads.
+    embed
+        Embedding dimension of each character.
+    base_width
+        Width at which μP and the standard parametrization use the same rates.
     seed
         Seed of the initial weights and of the batches.
 

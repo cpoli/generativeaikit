@@ -12,6 +12,7 @@ from generativeaikit.reasoning.core.base import (
     BiasReport,
     BudgetCurve,
     ICLComparison,
+    MonitorHistory,
     SearchCurve,
     SelfConsistency,
     STaRHistory,
@@ -25,6 +26,7 @@ __all__: list[str] = [
     "plot_bias_report",
     "plot_budget_curve",
     "plot_icl_comparison",
+    "plot_monitor_history",
     "plot_search_curve",
     "plot_self_consistency",
     "plot_star",
@@ -305,4 +307,31 @@ def plot_bias_report(report: BiasReport, ax: Axes | None = None) -> Axes:
     ax.bar(names, values, color=colours)
     ax.set_ylim(0, 1.05)
     ax.set_ylabel("rate")
+    return ax
+
+
+def plot_monitor_history(history: MonitorHistory, ax: Axes | None = None) -> Axes:
+    """Hack rate and the share of hacks that the thought announces, against training steps.
+
+    Parameters
+    ----------
+    history : ~generativeaikit.reasoning.core.base.MonitorHistory
+        Output of
+        :func:`~generativeaikit.reasoning.systems.monitoring.train_monitored_policy`.
+    ax : matplotlib.axes.Axes, optional
+        Axes to draw on; a new figure is made when omitted.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+        The axes drawn on.
+    """
+    ax = _axes(ax)
+    ax.plot(history.steps, history.hack_rate, color=_HIGHLIGHT, label="hack rate")
+    ax.plot(history.steps, history.recall, "--", color=_OBSERVED, label="hacks announced")
+    ax.set_xlabel("training step")
+    ax.set_xlim(left=0)
+    ax.set_ylabel("share")
+    ax.set_ylim(-0.03, 1.03)
+    ax.legend()
     return ax

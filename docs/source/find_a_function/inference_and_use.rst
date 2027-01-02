@@ -89,6 +89,9 @@ generativeaikit.efficiency
    * - Prune weights
      - :func:`~generativeaikit.efficiency.magnitude_prune`, :func:`~generativeaikit.efficiency.sparsegpt_prune`, :func:`~generativeaikit.efficiency.obs_prune`
      - :doc:`/api/gallery/efficiency/pruning/plot_16_sparsegpt`
+   * - Remove whole heads, neurons or layers
+     - :func:`~generativeaikit.efficiency.head_importance`, :func:`~generativeaikit.efficiency.prune_heads`, :func:`~generativeaikit.efficiency.prune_neurons`, :func:`~generativeaikit.efficiency.keep_layers`
+     - :doc:`/api/gallery/efficiency/pruning/plot_29_head_pruning`
    * - Find a lottery ticket
      - :func:`~generativeaikit.efficiency.find_ticket`
      - :doc:`/api/gallery/efficiency/pruning/plot_10_lottery_ticket`
@@ -107,6 +110,15 @@ generativeaikit.efficiency
    * - Shrink the KV cache
      - :func:`~generativeaikit.efficiency.evict_attention`
      - :doc:`/api/gallery/efficiency/serving/plot_17_h2o`
+   * - Round the KV cache to a few bits
+     - :class:`~generativeaikit.efficiency.QuantizedKVCache`, :func:`~generativeaikit.efficiency.minmax_quantize`
+     - :doc:`/api/gallery/efficiency/serving/plot_34_kivi`
+   * - Reuse the cache of shared prompt prefixes
+     - :class:`~generativeaikit.efficiency.PrefixCache`, :func:`~generativeaikit.efficiency.prefix_hit_rate`
+     - :doc:`/api/gallery/efficiency/serving/plot_31_radix_attention`
+   * - Compare shared and separate prefill machines
+     - :func:`~generativeaikit.efficiency.simulate_phases`
+     - :doc:`/api/gallery/efficiency/serving/plot_32_prefill_decode`
 
 Everything else: :doc:`API reference </api/efficiency>` · :doc:`examples </api/gallery/efficiency/index>` · :doc:`exercises </exercises/efficiency>`.
 
@@ -165,6 +177,21 @@ generativeaikit.reasoning
    * - Label reasoning steps without annotators
      - :func:`~generativeaikit.reasoning.rollout_targets`
      - :doc:`/api/gallery/reasoning/verification/plot_21_math_shepherd`
+   * - Find out what the demonstrations in a prompt contribute
+     - :func:`~generativeaikit.reasoning.demonstration_table`, :func:`~generativeaikit.reasoning.train_demonstrations`
+     - :doc:`/api/gallery/reasoning/analysis/plot_22_demonstrations`
+   * - Test a model on problems with irrelevant clauses
+     - :func:`~generativeaikit.reasoning.clause_problems`, :func:`~generativeaikit.reasoning.distractor_table`
+     - :doc:`/api/gallery/reasoning/analysis/plot_23_irrelevant_context`
+   * - Test whether facts are recalled in both directions
+     - :func:`~generativeaikit.reasoning.reversal_curse`
+     - :doc:`/api/gallery/reasoning/analysis/plot_24_reversal_curse`
+   * - Compare written steps with filler tokens
+     - :func:`~generativeaikit.reasoning.train_filler`, :func:`~generativeaikit.reasoning.filler_accuracy`
+     - :doc:`/api/gallery/reasoning/training/plot_25_filler_tokens`
+   * - Train against a monitor of the chain of thought
+     - :func:`~generativeaikit.reasoning.train_monitored_policy`
+     - :doc:`/api/gallery/reasoning/verification/plot_26_cot_monitoring`
 
 Everything else: :doc:`API reference </api/reasoning>` · :doc:`examples </api/gallery/reasoning/index>` · :doc:`exercises </exercises/reasoning>`.
 

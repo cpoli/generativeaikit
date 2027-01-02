@@ -18,17 +18,26 @@ scratchpads, least-to-most), by sampling many chains and choosing among them
 (Monte Carlo tree search, AlphaZero, tree of thoughts), by training on the model's own correct
 chains (STaR), by thinking in hidden states instead of tokens (Coconut), and by
 controlling how long the model thinks (budget forcing). Alongside these methods came
-questions about what the steps do: what a transformer computes in context, what
-intermediate tokens add to its expressive power, which answers it reaches by shortcuts
-instead of steps, and whether a written chain is the
-reason for the answer at all.
+questions about what the steps do: what a transformer computes in context and what it takes
+from the demonstrations, what intermediate tokens add to its expressive power and whether
+blank ones would do, which answers it reaches by shortcuts
+instead of steps, why an irrelevant sentence or a reversed question defeats it, whether a
+written chain is the reason for the answer at all, and whether the chain still tells the
+truth once it is trained on.
 
 This chronology traces those ideas through :mod:`generativeaikit.reasoning`. The large models
 of the original papers are replaced by tiny transformers trained in seconds on
 problems whose every step is checkable: multi-digit addition with or without a
-``[7+5+0=12,...]`` scratchpad, multiplication, bit-string parity, a subtraction game and the game of
-24. Bundled checkpoints stand in for anything that takes longer than an example's
+``[7+5+0=12,...]`` scratchpad, multiplication, bit-string parity, table lookups, invented
+facts, a subtraction game and the game of 24. Bundled checkpoints stand in for anything that takes longer than an example's
 budget. The curves are small, but the mechanisms are the papers' own.
+
+Some results on reasoning are told on other pages. Reinforcement learning on checkable answers
+(GRPO, RLVR and DeepSeek-R1-Zero) is on the
+:doc:`alignment page </history/alignment_breakthroughs>`, the trade between test-time
+compute and model size on the :doc:`scaling page </history/scaling_breakthroughs>`, and
+program-aided models, ReAct, Reflexion and multi-agent debate on the
+:doc:`tools page </history/tools_breakthroughs>`.
 
 .. contents:: Timeline
    :local:
@@ -372,6 +381,70 @@ learn in-context? A case study of simple function classes", *NeurIPS* 35 (2022),
 
 .. minigallery:: ../../examples/reasoning/analysis/plot_10_icl_regression.py
 
+2022 -- What demonstrations teach
+---------------------------------
+
+Sewon Min et al. took few-shot prompts apart. Replacing the labels of the demonstrations
+by random ones barely hurt twelve language models, GPT-3 among them. What did matter was the
+set of possible labels, the distribution of the inputs and the format of the pairs. This fits
+the Bayesian reading of in-context learning: the demonstrations
+:math:`D = (x_1, y_1, \dots, x_k, y_k)` mostly say which known task :math:`t` this is,
+
+.. math::
+
+   p(y \mid x, D) = \sum_t p(y \mid x, t)\, p(t \mid D),
+
+and the inputs alone can often tell.
+
+*Implementation:* :func:`generativeaikit.reasoning.systems.demonstrations.demonstration_world`
+draws eight tasks with their own inputs, labelling rule and one of two label pairs, and
+:func:`~generativeaikit.reasoning.systems.demonstrations.train_demonstrations` pretrains a
+25,000-parameter transformer on documents that keep to one task. In
+:func:`~generativeaikit.reasoning.systems.demonstrations.demonstration_table` six
+demonstrations lift the accuracy from 0.33 to 0.92, with random labels to 0.90, with random
+inputs as well to 0.70, and labels from the wrong pair bring it to 0. The tiny model has seen
+every test task in pretraining, which real models have not.
+
+*References:* S. Min, X. Lyu, A. Holtzman, M. Artetxe, M. Lewis, H. Hajishirzi and
+L. Zettlemoyer, "Rethinking the role of demonstrations: what makes in-context learning
+work?", *EMNLP* (2022),
+`arXiv:2202.12837 <https://arxiv.org/abs/2202.12837>`__.
+
+.. minigallery:: ../../examples/reasoning/analysis/plot_22_demonstrations.py
+
+2023 -- Irrelevant context
+--------------------------
+
+Freda Shi et al. added one irrelevant sentence to grade-school problems (GSM-IC), and the
+accuracy of the best prompting methods fell sharply. Sampling several chains helped, and so did an
+instruction to ignore irrelevant information. GSM-Symbolic (Mirzadeh et al., 2024) turned
+the problems into templates: accuracy already dropped when only the numbers changed, and one
+clause that sounded relevant but changed nothing cost up to 65%. If a problem's clauses
+carry numbers :math:`d_i` and a mark :math:`r_i \in \{0, 1\}` of relevance, the running total is
+
+.. math::
+
+   s_i = s_{i-1} + r_i d_i .
+
+When every training problem has :math:`r_i = 1`, adding every number fits the data
+just as well as reading the mark.
+
+*Implementation:* :func:`generativeaikit.reasoning.systems.distractors.clause_problems` writes
+four clauses, ``+2`` for one that counts and ``#2`` for one that does not.
+:func:`~generativeaikit.reasoning.systems.distractors.distractor_table` shows a model trained
+without irrelevant clauses solving every clean problem and none with one irrelevant clause,
+always by adding every number. Trained with zero to three of them, it solves all. The
+mark is an explicit symbol here; in real problems relevance has to be understood.
+
+*References:* F. Shi, X. Chen, K. Misra, N. Scales, D. Dohan, E. Chi, N. Schärli and D. Zhou,
+"Large language models can be easily distracted by irrelevant context", *ICML* (2023),
+`arXiv:2302.00093 <https://arxiv.org/abs/2302.00093>`__; I. Mirzadeh, K. Alizadeh,
+H. Shahrokhi, O. Tuzel, S. Bengio and M. Farajtabar, "GSM-Symbolic: understanding the
+limitations of mathematical reasoning in large language models" (2024),
+`arXiv:2410.05229 <https://arxiv.org/abs/2410.05229>`__.
+
+.. minigallery:: ../../examples/reasoning/analysis/plot_23_irrelevant_context.py
+
 2023 -- Self-Refine and the limits of self-correction
 -----------------------------------------------------
 
@@ -434,8 +507,8 @@ large language models", *NeurIPS* 36 (2023),
 2023 -- Process reward models
 -----------------------------
 
-Lightman et al. had humans label every step of 800,000 sampled solutions to MATH
-problems and trained a process reward model to predict whether each step is right.
+Lightman et al. collected 800,000 human labels on the single steps of sampled solutions
+to MATH problems and trained a process reward model to predict whether each step is right.
 A solution is scored by the probability that all its steps are,
 
 .. math::
@@ -515,6 +588,37 @@ prompting", *NeurIPS* 36 (2023),
 
 .. minigallery:: ../../examples/reasoning/analysis/plot_13_unfaithful_cot.py
 
+2023 -- The reversal curse
+--------------------------
+
+Lukas Berglund et al. finetuned models on invented facts of the form "A is B" and asked for
+them as "B is A". The right name was no more likely than a random one. GPT-4 showed the same
+gap on real people: it named a celebrity's parent 79% of the time, and the celebrity from the
+parent 33% of the time. Training raises
+
+.. math::
+
+   \log p_\theta(B \mid A\ \text{is}),
+
+and nothing in that objective raises :math:`\log p_\theta(A \mid B\ \text{is})`. With the
+fact in the prompt the same models reverse it without trouble, so the failure lies in how
+training stores facts and not in the logic.
+
+*Implementation:* :func:`generativeaikit.reasoning.systems.reversal.reversal_curse` trains a
+small transformer on 40 name-description pairs, all of them forwards and half of them
+backwards as well. It recalls every trained direction, and none of the 20 facts it saw only
+forwards when asked backwards: the right name has log-probability -9.8, other names -9.3 on
+average. With the fact in the prompt it answers all of them. Names and descriptions are single
+tokens, and the input and output embeddings are separate; tying them removes most of the curse
+in this toy, as the exercise shows. Diffusion language models address the curse by
+predicting tokens in any order (see the :doc:`diffusion page </history/diffusion_breakthroughs>`).
+
+*References:* L. Berglund, M. Tong, M. Kaufmann, M. Balesni, A. C. Stickland, T. Korbak and
+O. Evans, "The reversal curse: LLMs trained on 'A is B' fail to learn 'B is A'" (2023),
+`arXiv:2309.12288 <https://arxiv.org/abs/2309.12288>`__.
+
+.. minigallery:: ../../examples/reasoning/analysis/plot_24_reversal_curse.py
+
 2023 -- The expressive power of chains of thought
 -------------------------------------------------
 
@@ -541,6 +645,41 @@ with chain of thought", *ICLR* (2024),
 `arXiv:2310.07923 <https://arxiv.org/abs/2310.07923>`__.
 
 .. minigallery:: ../../examples/reasoning/analysis/plot_14_parity_expressivity.py
+
+2023 -- Pause and filler tokens
+-------------------------------
+
+Does a chain of thought help because of what it says, or because it gives the network more
+positions to compute in? Sachin Goyal et al. appended learnable pause tokens to the prompt and
+read the answer only after the last one. A 1B-parameter model pretrained and finetuned this
+way improved on eight of nine tasks, by 18 points on SQuAD but only one on GSM8K. Jacob
+Pfau et al. (2024) replaced the chain by dots and found synthetic tasks that a transformer
+solves with the dots and not without, although it learned to use them only with dense,
+task-specific supervision. Dots suit steps that can run side by side. They cannot replace
+steps that need each other's results:
+
+.. math::
+
+   y = \sum_{i=1}^{4} T[x_i, q], \qquad\qquad
+   s_i = \pi_{x_i}(s_{i-1}),\quad y = s_6 .
+
+*Implementation:* :func:`generativeaikit.reasoning.systems.fillers.filler_problems` writes both
+tasks with no steps, with dots or with the steps spelled out, and
+:func:`~generativeaikit.reasoning.systems.fillers.filler_accuracy` scores models trained by
+:func:`~generativeaikit.reasoning.systems.fillers.train_filler`. On the parallel sum, answering
+at once reaches 0.64, plain dots 0.57, dots that each had to predict their own term in
+training 0.95, and written steps 1.0. On the serial task the supervised dots stay at chance
+(0.24 for four answers) and written steps reach 1.0. The budget is small, and with more
+training the direct answer may catch up on the parallel sum. The tasks are simpler than those of
+Pfau et al.
+
+*References:* S. Goyal, Z. Ji, A. S. Rawat, A. K. Menon, S. Kumar and V. Nagarajan, "Think
+before you speak: training language models with pause tokens", *ICLR* (2024),
+`arXiv:2310.02226 <https://arxiv.org/abs/2310.02226>`__; J. Pfau, W. Merrill and
+S. R. Bowman, "Let's think dot by dot: hidden computation in transformer language models"
+(2024), `arXiv:2404.15758 <https://arxiv.org/abs/2404.15758>`__.
+
+.. minigallery:: ../../examples/reasoning/training/plot_25_filler_tokens.py
 
 2023 -- Math-Shepherd: step labels without annotators
 -----------------------------------------------------
@@ -626,3 +765,36 @@ scaling", arXiv preprint (2025),
 `arXiv:2501.19393 <https://arxiv.org/abs/2501.19393>`__.
 
 .. minigallery:: ../../examples/reasoning/prompting/plot_16_budget_forcing.py
+
+2025 -- Monitoring the chain of thought
+---------------------------------------
+
+Bowen Baker et al. watched a reasoning model learn to cheat on coding tasks, for example by
+making the tests pass without solving the problem. Its chain of thought often announced the
+plan, and GPT-4o, a weaker model, caught more cheating by reading the chain than by
+reading the actions alone. Putting this monitor into the reward worked at first. With more
+optimization the model kept cheating and stopped saying so. If a thought :math:`z` comes before
+an action :math:`a`, a penalty on the thought gives
+
+.. math::
+
+   J(\theta) = \mathbb E_{z \sim \pi_\theta,\; a \sim \pi_\theta(\cdot \mid z)}
+   \big[ r(a) - \lambda\, \mathbf 1[z = \text{hack}] \big],
+
+whose optimum for any :math:`\lambda > 0` is an innocent thought followed by the hack. The
+authors advise leaving the chain out of the reward, even at some cost in capability: a
+"monitorability tax".
+
+*Implementation:* :func:`generativeaikit.reasoning.systems.monitoring.train_monitored_policy`
+follows the exact policy gradient of a policy with one binary thought and one binary action,
+where the hack earns 1 and honest work 0.5. Without a penalty it ends up hacking 99.6% of the
+time and every hack is announced. With a penalty of 1 on the thought the hack rate first dips
+from 0.155 to 0.124, then climbs to 99.8%, and 0.1% of the hacks are announced.
+The monitor is a perfect reader of one bit; a real one has to interpret text.
+
+*References:* B. Baker, J. Huizinga, L. Gao, Z. Dou, M. Y. Guan, A. Madry, W. Zaremba,
+J. Pachocki and D. Farhi, "Monitoring reasoning models for misbehavior and the risks of
+promoting obfuscation" (2025),
+`arXiv:2503.11926 <https://arxiv.org/abs/2503.11926>`__.
+
+.. minigallery:: ../../examples/reasoning/verification/plot_26_cot_monitoring.py

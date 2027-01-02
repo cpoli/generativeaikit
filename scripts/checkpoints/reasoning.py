@@ -25,6 +25,9 @@ Slugs
     :class:`~generativeaikit.reasoning.ScoreModel` started from ``scratch`` and fitted for 1500
     steps to outcome or step labels of 4 samples (temperature 1.5) of each of 2000
     2-digit sums (Cobbe et al. 2021; Lightman et al. 2023).
+``filler_none``, ``filler_filler``, ``filler_supervised``, ``filler_steps``
+    :func:`~generativeaikit.reasoning.train_filler` on the parallel task, 1500 steps with seed 1
+    (Goyal et al. 2023; Pfau et al. 2024).
 """
 
 from __future__ import annotations
@@ -33,6 +36,7 @@ import numpy as np
 
 from generativeaikit import neural
 from generativeaikit.reasoning import (
+    FILLER_STYLES,
     ScoreModel,
     addition,
     biased_corpus,
@@ -45,6 +49,7 @@ from generativeaikit.reasoning import (
     rollout_targets,
     sample_solutions,
     train_coconut,
+    train_filler,
     train_icl,
     train_parity,
     train_scorer,
@@ -89,4 +94,6 @@ def build(seed: int) -> dict[str, dict[str, np.ndarray]]:
         verifier = ScoreModel.from_generator(out["scratch"])
         train_scorer(verifier, targets, 1500, lr=1e-3, seed=0)
         out[f"verifier_{kind}"] = verifier
+    for style in FILLER_STYLES:
+        out[f"filler_{style}"] = train_filler("parallel", style, seed=1)
     return {k: _f32(m) for k, m in out.items()}

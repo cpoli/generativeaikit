@@ -113,38 +113,55 @@ compare the total ratio with the single-block one.
    least four times *within* a block to save anything. Gage chose small
    blocks for memory and speed, not for ratio.
 
-4. Sennrich's subword units: the end-of-word marker
----------------------------------------------------
+4. Hierarchical softmax: a balanced tree
+----------------------------------------
 
-From :doc:`/api/gallery/tokens/subwords/plot_03_sennrich_bpe`.
-Train without the end-of-word marker (``end_of_word=""``). Does the number
-of validation tokens go up or down, and what is lost?
+From :doc:`/api/gallery/tokens/embeddings/plot_09_hierarchical_softmax`.
+Replace the Huffman tree by a balanced one (equal counts). How many more
+decisions does the average word need?
 
 .. dropdown:: Solution
 
    .. doctest::
 
-      >>> with_marker = tk.train_bpe(train, 1500)
-      >>> without = tk.train_bpe(train, 1500, end_of_word="")
-      >>> len(with_marker.encode(val)), len(without.encode(val))
-      (11156, 10764)
-      >>> with_marker.tokens("the these")
-      ['the</w>', ' </w>', 'these</w>']
-      >>> without.tokens("the these")
-      ['the', ' ', 'these']
-      >>> without.decode(without.encode("the these"))
-      'the these'
+      >>> low = word_tokens(S.lower())
+      >>> v = tk.build_vocab(low, max_size=3000)
+      >>> counts = np.bincount(v.encode(low), minlength=len(v))
+      >>> p = counts / counts.sum()
+      >>> [round(float(p @ tk.huffman_tree(c).depths), 2) for c in (counts, np.ones(len(v)))]
+      [9.0, 11.96]
 
-   The count goes down by about 4%. With the marker, "the" at the end of a
-   word and "the" at the start of "these" are different symbols, so the
-   merge budget is split between word-final and word-internal copies of the
-   same string. Without it, one piece serves both, which is more compact.
-   What is lost is the information that a piece ends a word: here decoding
-   still works because the whitespace pre-tokenizer keeps the spaces as
-   tokens, but a model reading the ids can no longer tell "the" the word
-   from "the" the prefix.
+   The balanced tree needs about three more decisions, a third more work. With
+   equal counts every word sits at a depth of about :math:`\log_2 3000 = 11.6`,
+   while Huffman's tree keeps the mean within one decision of the entropy of the
+   word distribution, 8.98 bits here.
 
-5. Analogies: 3CosMul
+5. Noise-contrastive estimation: how many noise words
+-----------------------------------------------------
+
+From :doc:`/api/gallery/tokens/embeddings/plot_10_noise_contrastive_estimation`.
+Train with 1 and with 25 noise words. Which of the two, the cross-entropy or
+the normalization, suffers more from too few?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> v = tk.build_vocab(low, max_size=150)
+      >>> ids = v.encode(low)
+      >>> for k in (1, 10, 25):
+      ...     fit = tk.train_output_layer(ids, 150, "nce", negatives=k, steps=1500)
+      ...     log_z = np.abs(fit.log_normalizer).mean()
+      ...     print(k, round(float(fit.cross_entropy[-1]), 1), round(float(log_z), 2))
+      1 4.1 0.06
+      10 4.1 0.04
+      25 4.1 0.04
+
+   The normalization. The cross-entropy changes by less than 0.03 nats, under one
+   percent, but the mean :math:`|\log Z|` is about 60% larger with a single
+   noise word. Beyond 10 noise words neither improves much.
+
+6. Analogies: 3CosMul
 ---------------------
 
 From :doc:`/api/gallery/tokens/embeddings/plot_05_analogies`.
@@ -184,8 +201,187 @@ to :math:`[0, 1]`, for the PPMI vectors. Do the ranks improve?
    every factor is close to :math:`1/2` and the product orders the
    candidates almost as the sum does.
 
-6. SentencePiece: detokenizing without the meta symbol
-------------------------------------------------------
+7. Translation: how many dictionary pairs
+-----------------------------------------
+
+From :doc:`/api/gallery/tokens/embeddings/plot_11_translation`.
+How many dictionary pairs does the rotation need? Compare it with the
+unconstrained least-squares map for 20, 40 and 90 pairs.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> chunks = [low[i : i + 500] for i in range(0, len(low), 500)]
+      >>> halves = [[w for c in chunks[k::2] for w in c] for k in (0, 1)]
+      >>> src, tgt = (
+      ...     tk.sppmi_embeddings(h, tk.build_vocab(h, max_size=200), dim=20, negatives=1)
+      ...     for h in halves
+      ... )
+      >>> common = [w for w in src.words if w in set(tgt.words)]
+      >>> pairs = [(w, w) for w in np.random.default_rng(0).permutation(common)]
+      >>> for n in (20, 40, 90):
+      ...     maps = [tk.fit_translation(src, tgt, pairs[:n], orthogonal=o) for o in (True, False)]
+      ...     print(n, [round(tk.translation_precision(src, tgt, W, pairs[92:], k=5), 2) for W in maps])
+      20 [0.32, 0.02]
+      40 [0.52, 0.46]
+      90 [0.75, 0.77]
+
+   The values are the precision at 5, first for the rotation and then for least
+   squares. With 20 pairs the rotation already finds a third of the words, while
+   the free map, with 20 numbers to fit per output from 20 pairs, memorizes the
+   dictionary and translates nothing else. With 90 pairs the two are level:
+   orthogonality is a prior, and it matters most when data is short.
+
+8. Word2vec as matrix factorization: the shift
+----------------------------------------------
+
+From :doc:`/api/gallery/tokens/embeddings/plot_12_sgns_factorization`.
+The theory says that the number of negatives only shifts the matrix. Check it
+for :math:`k = 1` and :math:`k = 15`.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> v = tk.build_vocab(low, max_size=60)
+      >>> C = tk.cooccurrence(v.encode(low), 60, window=5) + 0.5
+      >>> W1, U1 = tk.factorize_sgns(C, 60, negatives=1)
+      >>> W15, U15 = tk.factorize_sgns(C, 60, negatives=15)
+      >>> shift = W1 @ U1.T - W15 @ U15.T
+      >>> round(float(shift.mean()), 2), round(float(np.log(15)), 2), bool(shift.std() < 0.01)
+      (2.71, 2.71, True)
+
+   The two matrices of products differ by :math:`\log 15` in every cell, to
+   within 0.01 for almost all of them. This needs the full 60 dimensions: with
+   fewer, the number of negatives also changes which pairs the factorization
+   fits best.
+
+9. Paragraph vectors: short documents
+-------------------------------------
+
+From :doc:`/api/gallery/tokens/embeddings/plot_13_paragraph_vectors`.
+Shorten the documents to 5 and 10 words. When do the vectors stop finding the
+topic?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> def accuracy(n):
+      ...     rng = np.random.default_rng(0)
+      ...     topic = np.arange(120) % 4
+      ...     docs = [
+      ...         np.where(
+      ...             rng.random(n) < 0.4, 20 + 10 * k + rng.integers(10, size=n), rng.integers(20, size=n)
+      ...         )
+      ...         for k in topic
+      ...     ]
+      ...     D, _ = tk.paragraph_vectors(docs, 60, dim=8, epochs=30)
+      ...     U = D / np.linalg.norm(D, axis=1, keepdims=True)
+      ...     M = U @ U.T
+      ...     np.fill_diagonal(M, -np.inf)
+      ...     return round(float((topic[M.argmax(axis=1)] == topic).mean()), 2)
+      >>> [accuracy(n) for n in (5, 10, 20, 40)]
+      [0.34, 0.64, 1.0, 1.0]
+
+   Below about 20 words. Each word is about the topic with probability 0.4, so a
+   document of 5 words has two topic words on average, and about one in thirteen
+   has none. Its vector is then fitted to noise, and the nearest neighbour is
+   barely better than chance (0.25).
+
+10. Sentence-BERT: how many labelled pairs
+------------------------------------------
+
+From :doc:`/api/gallery/tokens/embeddings/plot_16_sentence_bert`.
+How many labelled pairs are needed? Train with 30, 100 and 1500.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> rng = np.random.default_rng(0)
+      >>> V0 = rng.normal(size=(60, 16))
+      >>> V0[:20] *= 3
+      >>> def sentences(n):
+      ...     k = rng.integers(4, size=n)
+      ...     ids = [np.r_[rng.integers(20, size=6), 20 + 10 * t + rng.integers(10, size=2)] for t in k]
+      ...     return np.array(ids), k
+      >>> sents, topic = sentences(300)
+      >>> sents_new, topic_new = sentences(300)
+      >>> ij = rng.integers(300, size=(1500, 2))
+      >>> same = (topic[ij[:, 0]] == topic[ij[:, 1]]).astype(float)
+      >>> for n in (30, 100, 1500):
+      ...     V, losses = tk.train_siamese(sents, ij[:n], same[:n], V0)
+      ...     U = tk.mean_pool(sents_new, V)
+      ...     M = U @ U.T
+      ...     np.fill_diagonal(M, -np.inf)
+      ...     print(n, round(float((topic_new[M.argmax(axis=1)] == topic_new).mean()), 2))
+      30 0.29
+      100 0.57
+      1500 1.0
+
+   A few hundred: 300 pairs already give 0.98. With 30 pairs the training loss
+   falls to almost zero while new sentences stay near chance (0.25), so the
+   table has memorized the pairs. Most of the 40 topic words never appear in
+   enough of them to learn where they belong.
+
+11. Sennrich's subword units: the end-of-word marker
+----------------------------------------------------
+
+From :doc:`/api/gallery/tokens/subwords/plot_03_sennrich_bpe`.
+Train without the end-of-word marker (``end_of_word=""``). Does the number
+of validation tokens go up or down, and what is lost?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> with_marker = tk.train_bpe(train, 1500)
+      >>> without = tk.train_bpe(train, 1500, end_of_word="")
+      >>> len(with_marker.encode(val)), len(without.encode(val))
+      (11156, 10764)
+      >>> with_marker.tokens("the these")
+      ['the</w>', ' </w>', 'these</w>']
+      >>> without.tokens("the these")
+      ['the', ' ', 'these']
+      >>> without.decode(without.encode("the these"))
+      'the these'
+
+   The count goes down by about 4%. With the marker, "the" at the end of a
+   word and "the" at the start of "these" are different symbols, so the
+   merge budget is split between word-final and word-internal copies of the
+   same string. Without it, one piece serves both, which is more compact.
+   What is lost is the information that a piece ends a word: here decoding
+   still works because the whitespace pre-tokenizer keeps the spaces as
+   tokens, but a model reading the ids can no longer tell "the" the word
+   from "the" the prefix.
+
+12. Weight tying: the share saved
+---------------------------------
+
+From :doc:`/api/gallery/tokens/embeddings/plot_14_weight_tying`.
+What share of the parameters does tying save for vocabularies of 250, 1000 and
+4000 words?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> def parameters(V, tied):
+      ...     ids = np.arange(40)
+      ...     run = tk.train_language_model(ids, ids, V, tied, d_model=64, steps=1, evaluations=1)
+      ...     return run.parameters
+      >>> [round(1 - parameters(V, True) / parameters(V, False), 2) for V in (250, 1000, 4000)]
+      [0.19, 0.36, 0.45]
+
+   Each table has :math:`V d` entries, so the share grows with the vocabulary
+   towards one half, where the two tables are the whole model. In a deep model
+   with the same vocabulary the blocks dominate and the saving is small, which is
+   why many large models leave the tables separate.
+
+13. SentencePiece: detokenizing without the meta symbol
+-------------------------------------------------------
 
 From :doc:`/api/gallery/tokens/subwords/plot_05_sentencepiece`.
 Write a ``detokenize`` for the whitespace BPE tokens that rebuilds the text
@@ -213,8 +409,52 @@ from the token strings alone. Which rules does it need that SentencePiece's
    the space is an ordinary symbol inside the pieces, so concatenating and
    replacing ``▁`` by a space is exact for any input.
 
-7. Byte-level BPE: the cost of other scripts
---------------------------------------------
+14. ELMo: mixing the layers
+---------------------------
+
+From :doc:`/api/gallery/tokens/embeddings/plot_15_elmo`.
+Mix the two layers with :func:`~generativeaikit.tokens.scalar_mix`. What do the
+weights (4, 0), (0, 0) and (0, 4) do to the probe?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> cues = [["loan", "cash", "teller", "deposit"], ["river", "water", "reeds", "fishing"]]
+      >>> fillers = ["the", "a", "near", "by", "with", "old"]
+      >>> words = ["bank", *cues[0], *cues[1], *fillers]
+      >>> rng = np.random.default_rng(0)
+      >>> def sentence(sense, left, right):
+      ...     f = rng.choice(fillers, 4)
+      ...     a, b = (rng.choice(cues[sense] if on else fillers) for on in (left, right))
+      ...     return [words.index(w) for w in (f[0], a, f[1], "bank", f[2], b, f[3])]
+      >>> def labelled(n):
+      ...     sense, side = np.arange(n) % 2, rng.integers(2, size=n)
+      ...     return np.array([sentence(k, s == 0, s == 1) for k, s in zip(sense, side)]), sense
+      >>> text = np.array([sentence(i % 2, True, True) for i in range(1000)])
+      >>> lm, _ = tk.train_bilm(text, len(words), dim=16, steps=300)
+      >>> (a, y_a), (b, y_b) = labelled(200), labelled(400)
+      >>> A, B = lm.layers(a)[:, :, 3], lm.layers(b)[:, :, 3]
+      >>> for weights in ((4, 0), (0, 0), (0, 4)):
+      ...     P, Q = (
+      ...         np.column_stack([tk.scalar_mix(L, weights), np.ones(L.shape[1])]) for L in (A, B)
+      ...     )
+      ...     w = np.linalg.lstsq(P, 2.0 * y_a - 1, rcond=None)[0]
+      ...     share = np.exp(weights[1]) / np.exp(weights).sum()
+      ...     print(round(float(share), 2), round(float(((Q @ w > 0) == y_b).mean()), 2))
+      0.02 1.0
+      0.5 1.0
+      0.98 1.0
+
+   Nothing, although the share of the LSTM layer goes from 2% to 98%. The static
+   layer gives *bank* the same vector in every sentence, so it only adds a
+   constant, and a linear probe can undo the scale of the rest. The weights
+   matter when the layers carry different information about the task: in the
+   paper, syntax was easier to read from the first LSTM layer and word meaning
+   from the second.
+
+15. Byte-level BPE: the cost of other scripts
+---------------------------------------------
 
 From :doc:`/api/gallery/tokens/subwords/plot_06_byte_level_bpe`.
 Count the tokens a Greek line takes against an English line. What does that
@@ -240,8 +480,8 @@ imply for a model trained mostly on English?
    byte pairs. Byte-level BPE makes every language *encodable*, not equally
    cheap.
 
-8. ByT5: the price of bytes
----------------------------
+16. ByT5: the price of bytes
+----------------------------
 
 From :doc:`/api/gallery/tokens/subwords/plot_08_byt5_bytes`.
 Assuming self-attention costs :math:`O(L^2)`, how much more attention
@@ -264,8 +504,62 @@ tokens on the validation text?
    attention and moved layers into the encoder, which reads the long byte
    sequence once, and away from the decoder, which runs at every step.
 
-9. Glitch tokens: ranking by norm
----------------------------------
+17. The cost of tokenization: adding one language
+-------------------------------------------------
+
+From :doc:`/api/gallery/tokens/subwords/plot_11_tokenization_premium`.
+Add the Russian article to the training text, repeated 200 times. What happens
+to the premiums of Russian and of Hindi?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> texts = {
+      ...     "English": "All human beings are born free and equal in dignity and rights. They are "
+      ...     "endowed with reason and conscience and should act towards one another in a spirit of "
+      ...     "brotherhood.",
+      ...     "Russian": "Все люди рождаются свободными и равными в своем достоинстве и правах. Они "
+      ...     "наделены разумом и совестью и должны поступать в отношении друг друга в духе братства.",
+      ...     "Hindi": "सभी मनुष्यों को गौरव और अधिकारों के मामले में जन्मजात स्वतन्त्रता और समानता प्राप्त है। "
+      ...     "उन्हें बुद्धि और अन्तरात्मा की देन प्राप्त है और परस्पर उन्हें भाईचारे के भाव से बर्ताव करना चाहिए।",
+      ... }
+      >>> for corpus in (S[:200_000], S[:200_000] + (" " + texts["Russian"]) * 200):
+      ...     q = tk.tokenization_premium(tk.train_byte_bpe(corpus, 1000), texts, "English")
+      ...     print(round(q["Russian"], 2), round(q["Hindi"], 2))
+      5.14 8.72
+      0.52 8.57
+
+   Russian falls from 5.1 to 0.5 and becomes cheaper than English, because the
+   tokenizer has learned whole chunks of this very article. Hindi hardly moves:
+   merges learned on Cyrillic bytes do not apply to Devanagari. A premium
+   measures how much of a language the training text contained, not a property of
+   the language. Testing on the training sentence exaggerates the gain.
+
+18. The cost of tokenization: one digit per group
+-------------------------------------------------
+
+From :doc:`/api/gallery/tokens/subwords/plot_12_digit_grouping`.
+With one digit per group there is no grouping to get wrong. Does the direction
+still matter?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> for side in ("left", "right"):
+      ...     print(side, tk.chunk_predictability(3, 1, side).round(2).tolist())
+      left [0.7, 0.28]
+      right [0.71, 0.75]
+
+   Yes, even more. The first value is for sums as long as the operands, the second
+   for sums that gain a digit. Counted from the left, a sum with an extra digit
+   is shifted by one place, so that its tens face the operands' units. Counted
+   from the right, each digit faces its own column, and only the carry is
+   missing.
+
+19. Glitch tokens: ranking by norm
+----------------------------------
 
 From :doc:`/api/gallery/tokens/subwords/plot_09_glitch_tokens`.
 Rank the tokens by input-embedding norm instead of the unembedding score.
@@ -302,7 +596,7 @@ What precision does that give, and do rare but seen tokens get in the way?
    are also unknown there, which is why the paper prefers the unembedding
    direction and then verifies candidates by prompting.
 
-10. The Byte Latent Transformer: global against relative patches
+20. The Byte Latent Transformer: global against relative patches
 ----------------------------------------------------------------
 
 From :doc:`/api/gallery/tokens/subwords/plot_10_blt_patches`.

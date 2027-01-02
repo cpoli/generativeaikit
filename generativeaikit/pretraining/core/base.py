@@ -13,11 +13,14 @@ __all__ = [
     "DedupResult",
     "DoReMiResult",
     "ExtractionResult",
+    "FewShotDocuments",
     "MixedPrecisionResult",
     "MupSweep",
     "ObjectiveBatch",
     "ProbeResult",
     "SpecialTokens",
+    "StoryGrade",
+    "WebDocuments",
 ]
 
 IntArray = npt.NDArray[np.int64]
@@ -244,3 +247,60 @@ class DoReMiResult:
     weights: FloatArray
     average: FloatArray
     excess: FloatArray
+
+
+@dataclass(frozen=True)
+class WebDocuments:
+    """A synthetic web crawl with the kind of every document.
+
+    Attributes
+    ----------
+    texts : tuple of str
+        The documents.
+    kinds : tuple of str
+        ``"prose"`` or the kind of junk, one per document.
+    """
+
+    texts: tuple[str, ...]
+    kinds: tuple[str, ...]
+
+    @property
+    def is_prose(self) -> BoolArray:
+        """Which documents are worth keeping."""
+        return np.array([kind == "prose" for kind in self.kinds])
+
+
+@dataclass(frozen=True)
+class FewShotDocuments:
+    """Documents that each solve one hidden task several times.
+
+    Attributes
+    ----------
+    ids : numpy.ndarray
+        ``(n, 2 shots + 2)`` token ids ``x1 y1 x2 y2 ...``: ``shots`` solved examples, then
+        the query and its answer.
+    task : numpy.ndarray
+        ``(n,)`` index of the task of each document.
+    """
+
+    ids: IntArray
+    task: IntArray
+
+
+@dataclass(frozen=True)
+class StoryGrade:
+    """Marks of one generated story, each from 0 to 1.
+
+    Attributes
+    ----------
+    spelling : float
+        Fraction of words that the training stories can contain.
+    grammar : float
+        Fraction of sentences that fit one of the sentence patterns.
+    consistency : float
+        Fraction of later mentions of a name or a toy that refer to one already introduced.
+    """
+
+    spelling: float
+    grammar: float
+    consistency: float

@@ -56,3 +56,9 @@ def test_search_and_other_plots():
     assert [t.get_text() for t in ax.texts] == ["budget 0", "budget 1"]
     ax = vis.plot_bias_report(B.BiasReport(1.0, 0.0, 1.0, 0.7, 0.7, 0.0))
     assert len(ax.patches) == 6
+
+
+def test_monitor_plot():
+    h = B.MonitorHistory(np.arange(2), np.array([0.1, 0.9]), np.array([0.7, 0.0]), np.ones(2))
+    ax = vis.plot_monitor_history(h)
+    assert [l.get_ydata().tolist() for l in ax.get_lines()] == [[0.1, 0.9], [0.7, 0.0]]

@@ -7,8 +7,8 @@ generativeaikit.reasoning
    :no-members:
 
 Reasoning at inference time, on problems whose every step can be checked: multi-digit
-addition written with or without a scratchpad, multiplication, bit-string parity, a subtraction game and
-the game of 24. Every public name in ``core.base`` and ``systems`` is re-exported as
+addition written with or without a scratchpad, multiplication, bit-string parity, table
+lookups, invented facts, a subtraction game and the game of 24. Every public name in ``core.base`` and ``systems`` is re-exported as
 ``generativeaikit.reasoning.<name>``; for example ``generativeaikit.reasoning.self_consistency`` is
 :func:`generativeaikit.reasoning.systems.verifiers.self_consistency`. Text models are
 :class:`~generativeaikit.neural.TinyGPT` instances over
@@ -111,6 +111,36 @@ Continuous thought
 ------------------
 
 .. automodule:: generativeaikit.reasoning.systems.coconut
+   :members:
+
+What demonstrations teach
+-------------------------
+
+.. automodule:: generativeaikit.reasoning.systems.demonstrations
+   :members:
+
+Irrelevant context
+------------------
+
+.. automodule:: generativeaikit.reasoning.systems.distractors
+   :members:
+
+The reversal curse
+------------------
+
+.. automodule:: generativeaikit.reasoning.systems.reversal
+   :members:
+
+Filler tokens
+-------------
+
+.. automodule:: generativeaikit.reasoning.systems.fillers
+   :members:
+
+Monitoring the chain of thought
+-------------------------------
+
+.. automodule:: generativeaikit.reasoning.systems.monitoring
    :members:
 
 Checkpoints

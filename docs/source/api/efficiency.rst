@@ -30,6 +30,12 @@ Pruning and weight sharing
 .. automodule:: generativeaikit.efficiency.systems.pruning
    :members:
 
+Pruning heads, neurons and layers
+---------------------------------
+
+.. automodule:: generativeaikit.efficiency.systems.structured
+   :members:
+
 Whole-model compression
 -----------------------
 
@@ -106,6 +112,24 @@ Batching, paged serving and KV-cache eviction
 ---------------------------------------------
 
 .. automodule:: generativeaikit.efficiency.systems.serving
+   :members:
+
+Prefix caching
+--------------
+
+.. automodule:: generativeaikit.efficiency.systems.prefix
+   :members:
+
+Separating prefill from decode
+------------------------------
+
+.. automodule:: generativeaikit.efficiency.systems.phases
+   :members:
+
+KV-cache quantization
+---------------------
+
+.. automodule:: generativeaikit.efficiency.systems.kivi
    :members:
 
 Language-model helpers

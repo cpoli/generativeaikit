@@ -117,6 +117,48 @@ fastText
 .. automodule:: generativeaikit.tokens.systems.fasttext
    :members:
 
+Hierarchical softmax and noise-contrastive estimation
+-----------------------------------------------------
+
+.. automodule:: generativeaikit.tokens.systems.output_layers
+   :members:
+
+Word2vec as matrix factorization
+--------------------------------
+
+.. automodule:: generativeaikit.tokens.systems.factorization
+   :members:
+
+Translation between embedding spaces
+------------------------------------
+
+.. automodule:: generativeaikit.tokens.systems.translation
+   :members:
+
+Paragraph and sentence vectors
+------------------------------
+
+.. automodule:: generativeaikit.tokens.systems.sentences
+   :members:
+
+Weight tying
+------------
+
+.. automodule:: generativeaikit.tokens.systems.tying
+   :members:
+
+Contextual word vectors
+-----------------------
+
+.. automodule:: generativeaikit.tokens.systems.contextual
+   :members:
+
+The cost of tokenization
+------------------------
+
+.. automodule:: generativeaikit.tokens.systems.cost
+   :members:
+
 Utilities: text
 ---------------
 

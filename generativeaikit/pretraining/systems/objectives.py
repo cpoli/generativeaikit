@@ -8,7 +8,7 @@ multi-token prediction need their own losses, :func:`electra_loss` and :func:`mu
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -23,6 +23,10 @@ from generativeaikit.pretraining.core.base import (
 from generativeaikit.pretraining.systems.model import TinyTransformer
 
 __all__ = [
+    "UL2_MODES",
+    "mixture_of_denoisers",
+    "prefix_lm",
+    "text_infilling",
     "ElectraLoss",
     "causal_lm",
     "electra_loss",
@@ -315,6 +319,216 @@ def fill_in_the_middle(
             [[specials.prefix], doc[:a], [specials.suffix], doc[b:], [specials.middle], doc[a:b]]
         )
     return causal_lm(seq)
+
+
+def prefix_lm(
+    ids: IntArray,
+    min_prefix: float = 0.25,
+    max_prefix: float = 0.75,
+    seed: int | np.random.Generator = 0,
+) -> ObjectiveBatch:
+    """Predict the end of each window from its beginning, scoring only the end.
+
+    UniLM's sequence-to-sequence objective and UL2's S-denoiser, for a causal model: each
+    row draws a split point, and the targets before it are ignored.
+
+    Parameters
+    ----------
+    ids
+        ``(B, L)`` token ids, one window per row.
+    min_prefix, max_prefix
+        Range of the prefix length, as fractions of the window. Every row keeps at least one
+        prefix token and one target.
+    seed
+        Seed, or a generator to draw from.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.ObjectiveBatch
+        Inputs and targets, both ``(B, L - 1)``.
+
+    Raises
+    ------
+    ValueError
+        ``min_prefix`` exceeds ``max_prefix``.
+
+    Notes
+    -----
+    UniLM also lets the prefix tokens attend to each other in both directions. Here
+    attention stays causal throughout.
+
+    References
+    ----------
+    L. Dong et al., "Unified language model pre-training for natural language understanding
+    and generation", *NeurIPS*, 2019.
+
+    Examples
+    --------
+    >>> pt = generativeaikit.pretraining
+    >>> pt.prefix_lm(np.arange(8).reshape(1, 8), 0.5, 0.5).targets.tolist()
+    [[-1, -1, -1, 4, 5, 6, 7]]
+    """
+    _windows(ids)
+    _validation.probability(min_prefix, "min_prefix")
+    _validation.probability(max_prefix, "max_prefix")
+    if min_prefix > max_prefix:
+        raise ValueError(f"min_prefix {min_prefix} exceeds max_prefix {max_prefix}")
+    rng = np.random.default_rng(seed)
+    B, L = ids.shape
+    low, high = (min(L - 1, max(1, round(f * L))) for f in (min_prefix, max_prefix))
+    cut = rng.integers(low, high + 1, size=(B, 1))
+    targets = ids[:, 1:].astype(np.int64)
+    targets[np.arange(1, L) < cut] = IGNORE
+    return ObjectiveBatch(ids[:, :-1].astype(np.int64), targets)
+
+
+def text_infilling(
+    ids: IntArray,
+    specials: SpecialTokens,
+    rate: float = 0.3,
+    mean_span: float = 3.0,
+    seed: int | np.random.Generator = 0,
+) -> ObjectiveBatch:
+    """BART's text infilling: rebuild the whole window from a copy with spans masked out.
+
+    Spans with Poisson lengths are each replaced by *one* mask, so the model must also work
+    out how many tokens are missing. A span of length zero inserts a mask where nothing was
+    removed. The model reads ``corrupted + separator + original`` causally and is scored on
+    the original.
+
+    Parameters
+    ----------
+    ids
+        ``(B, L)`` token ids, one window per row.
+    specials
+        Ids of the special tokens, from :func:`special_tokens`. ``middle`` is the separator.
+    rate
+        Fraction of each window to hide.
+    mean_span
+        Mean :math:`\\lambda` of the Poisson distribution of span lengths.
+    seed
+        Seed, or a generator to draw from.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.ObjectiveBatch
+        Inputs and targets, both ``(B, M)``. Rows are padded on the right to the longest,
+        with ignored targets, and ``M`` varies from batch to batch.
+
+    References
+    ----------
+    M. Lewis et al., "BART: denoising sequence-to-sequence pre-training for natural language
+    generation, translation, and comprehension", *ACL*, 2020, 7871-7880, sec. 2.2.
+
+    Examples
+    --------
+    >>> pt = generativeaikit.pretraining
+    >>> s = pt.special_tokens(10, 4)
+    >>> b = pt.text_infilling(np.arange(10).reshape(1, 10), s, 0.3, seed=1)
+    >>> b.targets[b.targets != pt.IGNORE].tolist()
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    """
+    _windows(ids)
+    _validation.probability(rate, "rate")
+    _validation.positive(mean_span, "mean_span")
+    rng = np.random.default_rng(seed)
+    L = ids.shape[1]
+    noise = round(rate * L)
+    rows = []
+    for row in ids:
+        lengths: list[int] = []
+        while sum(lengths) < noise:
+            lengths.append(min(int(rng.poisson(mean_span)), noise - sum(lengths)))
+        # Shuffle the kept tokens and the spans as units: -1 keeps a token, n >= 0 is a span.
+        units = rng.permutation(np.array([-1] * (L - noise) + lengths, dtype=np.int64))
+        corrupted, t = [], 0
+        for unit in units:
+            if unit < 0:
+                corrupted.append(int(row[t]))
+                t += 1
+            else:
+                corrupted.append(specials.mask)
+                t += int(unit)
+        rows.append([*corrupted, specials.middle])
+    width = max(map(len, rows)) + L
+    inputs = np.full((len(rows), width - 1), specials.mask, dtype=np.int64)
+    targets = np.full((len(rows), width - 1), IGNORE, dtype=np.int64)
+    for b, (head, row) in enumerate(zip(rows, ids, strict=True)):
+        n = len(head)
+        inputs[b, : n + L - 1] = [*head, *row[:-1]]
+        targets[b, n - 1 : n - 1 + L] = row
+    return ObjectiveBatch(inputs, targets)
+
+
+UL2_MODES = ("R", "S", "X")
+"""UL2's three denoisers, in the order of their mode tokens."""
+
+
+def mixture_of_denoisers(
+    ids: IntArray, specials: SpecialTokens, mode: str, seed: int | np.random.Generator = 0
+) -> ObjectiveBatch:
+    """One of UL2's three denoisers, with a mode token in front of every row.
+
+    ``"R"`` (regular) is T5's span corruption: 15% hidden in spans of mean 3. ``"S"``
+    (sequential) is :func:`prefix_lm`. ``"X"`` (extreme) hides 50% in spans of mean 8.
+    Draw a mode per batch to train on the mixture; give the mode token when using the model
+    to choose its behaviour.
+
+    Parameters
+    ----------
+    ids
+        ``(B, L)`` token ids, one window per row.
+    specials
+        Ids of the special tokens, from :func:`special_tokens`. The last three sentinels are
+        the mode tokens of ``R``, ``S`` and ``X``; the others mark spans.
+    mode
+        ``"R"``, ``"S"`` or ``"X"``.
+    seed
+        Seed, or a generator to draw from.
+
+    Returns
+    -------
+    generativeaikit.pretraining.core.base.ObjectiveBatch
+        Inputs and targets. ``"S"`` has ``L`` columns and the others ``L + 2 n_spans``.
+
+    Raises
+    ------
+    ValueError
+        ``mode`` is unknown, or there are too few sentinels.
+
+    References
+    ----------
+    Y. Tay et al., "UL2: unifying language learning paradigms", arXiv:2205.05131, 2022,
+    sec. 3.1.
+
+    Examples
+    --------
+    >>> pt = generativeaikit.pretraining
+    >>> s = pt.special_tokens(40, 8)
+    >>> ids = np.arange(32).reshape(1, 32)
+    >>> for mode in "RSX":
+    ...     b = pt.mixture_of_denoisers(ids, s, mode)
+    ...     print(mode, int(b.inputs[0, 0]) == s.sentinels["RSX".index(mode) - 3], b.inputs.shape)
+    R True (1, 36)
+    S True (1, 32)
+    X True (1, 36)
+    """
+    if mode not in UL2_MODES:
+        raise ValueError(f"mode must be one of {UL2_MODES}, not {mode!r}")
+    if len(specials.sentinels) < 4:
+        raise ValueError("need at least four sentinels: three modes and one span")
+    if mode == "S":
+        batch = prefix_lm(ids, seed=seed)
+    else:
+        spans = replace(specials, sentinels=specials.sentinels[:-3])
+        rate, mean_span = (0.15, 3) if mode == "R" else (0.5, 8)
+        batch = span_corruption(ids, spans, rate, mean_span, seed)
+    token = specials.sentinels[UL2_MODES.index(mode) - 3]
+    B = len(ids)
+    return ObjectiveBatch(
+        np.concatenate([np.full((B, 1), token), batch.inputs], axis=1),
+        np.concatenate([np.full((B, 1), IGNORE), batch.targets], axis=1),
+    )
 
 
 def multi_token_targets(ids: IntArray, k: int) -> ObjectiveBatch:

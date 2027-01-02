@@ -6,7 +6,7 @@ Exercises: generativeaikit.reasoning
 Each problem comes from the exercise at the end of a gallery example. Try it
 in the example's notebook first, then open the solution. Every solution is
 run by the documentation build's doctests, so its code is known to work.
-The solutions load bundled checkpoints and need no training.
+Most solutions load bundled checkpoints; three train a tiny model for a few seconds.
 
 The solutions share this setup:
 
@@ -364,3 +364,119 @@ grows?
 
    At temperature 2. All four completions of a good step then often go wrong, and
    the step takes the blame. More completions, or a cooler generator, repair this.
+
+15. Demonstrations: the ideal reader
+------------------------------------
+
+From :doc:`/api/gallery/reasoning/analysis/plot_22_demonstrations`. Write the ideal reader of
+``"random labels"`` prompts: compute the posterior over tasks from the inputs alone and answer
+with the most probable label. How close does the trained model come to it with 6
+demonstrations?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> world = R.demonstration_world(seed=0)
+      >>> tokens, answers = world.prompts(1000, 6, "random labels", np.random.default_rng(99))
+      >>> first = world.vocab - 4  # the label tokens come after the inputs
+      >>> shown, query = tokens[:, :-2:2], tokens[:, -2]
+      >>> posterior = np.exp(np.log(world.inputs[:, shown]).sum(axis=2))  # (tasks, prompts)
+      >>> def accuracy(weights):
+      ...     votes = [(weights * (world.labels[:, query] == k)).sum(axis=0) for k in range(4)]
+      ...     return float(np.mean(first + np.argmax(votes, axis=0) == answers))
+      >>> print(f"{accuracy(posterior):.2f}")
+      0.88
+      >>> pair = (tokens[:, 1] - first) // 2  # even tasks use the first pair of labels
+      >>> same_pair = np.arange(8)[:, None] % 2 == pair
+      >>> print(f"{accuracy(posterior * same_pair):.2f}")
+      0.98
+
+   The model scores 0.90, more than the inputs alone allow. Random labels still come from the
+   task's own pair, which rules out half of the tasks. A reader that uses both
+   facts reaches 0.98. The model stays below it because it was trained on labels that
+   are mostly right, so it also weighs labels that here mean nothing.
+
+16. Irrelevant context: one clause at a time
+--------------------------------------------
+
+From :doc:`/api/gallery/reasoning/analysis/plot_23_irrelevant_context`. Train with
+``irrelevant=(0, 1)``, so that the model never sees two irrelevant clauses in one problem.
+Does it learn to ignore the mark wherever it appears?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> model = R.train_clauses(irrelevant=(0, 1))
+      >>> correct = R.distractor_table(model).accuracy["correct"]
+      >>> bool(correct[:2].min() > 0.95), bool(correct[2] < 0.8), bool(correct[3] < 0.4)
+      (True, True, True)
+
+   No. It solves problems with no or one irrelevant clause, about 60% of those with two and
+   10% of those with three. Each step could be solved on its own by reading one mark, but
+   a rule that only holds for at most one ``#`` fits the training data just as well.
+
+17. The reversal curse: shared embeddings
+-----------------------------------------
+
+From :doc:`/api/gallery/reasoning/analysis/plot_24_reversal_curse`. ``tie_weights=True`` makes
+the model read and predict tokens with the same matrix. Is the curse still there? Explain the
+difference.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> report = R.reversal_curse(tie_weights=True)
+      >>> report.forward, bool(report.backward > 0.7)
+      (1.0, True)
+
+   It is mostly gone: about 95% of the held-out facts can now be reversed. Learning
+   "A is B" moves the vector that reads A towards the one that predicts B. With one shared matrix
+   these are also the vectors that predict A and read B, so the reverse question
+   profits. This works because a fact here is a link between two single tokens. In a
+   large model a name or a description is spread over several tokens and layers.
+
+18. Filler tokens: guessing without reading
+-------------------------------------------
+
+From :doc:`/api/gallery/reasoning/training/plot_25_filler_tokens`. How well does a model score
+that ignores the question and always gives the most common answer? Compare with the dots in
+both tasks.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> for task in ("parallel", "serial"):
+      ...     answers = R.filler_problems(task, "none", 5000, seed=99).completions
+      ...     values, counts = np.unique(answers, return_counts=True)
+      ...     print(task, f"{counts.max() / 5000:.2f}")
+      parallel 0.23
+      serial 0.25
+
+   On the serial task the supervised dots score 0.24, no better than a guess. On the
+   parallel task even plain dots reach 0.57, so that model has learned part of the sum.
+
+19. Monitoring: watch the action
+--------------------------------
+
+From :doc:`/api/gallery/reasoning/verification/plot_26_cot_monitoring`. Let the monitor watch the
+action instead, with ``watched="action"``. Which penalty stops the hack, and why that
+one?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> for penalty in (0.25, 1.0):
+      ...     history = R.train_monitored_policy(penalty, watched="action")
+      ...     print(penalty, f"hack rate {history.hack_rate[-1]:.3f}")
+      0.25 hack rate 0.992
+      1.0 hack rate 0.004
+
+   Any penalty above 0.5, which is what the hack earns more than honest work. The
+   policy cannot hide an action as it can hide a thought, so a large enough penalty removes
+   the hack itself. In practice the action is the harder thing to judge, which is why the
+   thought was worth reading in the first place.

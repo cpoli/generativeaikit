@@ -9,6 +9,21 @@
   (citation, how results are checked).
 - A test runs the Python blocks of the README and the hand-written documentation pages
   and checks the values they print.
+- `reasoning`: five more breakthroughs in the history, each with an example and an exercise:
+  what demonstrations teach, irrelevant context, the reversal curse, pause and filler tokens,
+  and monitoring the chain of thought. New functions and classes: `demonstration_world`,
+  `DemonstrationWorld`, `train_demonstrations`, `demonstration_table`, `clause_problems`,
+  `train_clauses`, `distractor_table`, `reversal_curse`, `ReversalReport`, `filler_problems`,
+  `train_filler`, `filler_accuracy`, `train_monitored_policy`, `MonitorHistory` and
+  `plot_monitor_history`, and four bundled `filler_*` models.
+- `pretraining`: eight more breakthroughs in the history, each with an example and an exercise:
+  greedy layer-wise pretraining, LARS and LAMB, RoBERTa, the denoisers BART, UniLM and UL2,
+  quality filters for web text, GPT-3's few-shot learning, domain-adaptive pretraining, and
+  TinyStories and phi-1. New functions and classes: `DeepSigmoidNet`, `greedy_pretrain`, `LARS`,
+  `LAMB`, `prefix_lm`, `text_infilling`, `mixture_of_denoisers`, `web_documents`,
+  `WebDocuments`, `quality_rules`, `NGramPerplexity`, `QualityClassifier`, `task_family`,
+  `few_shot_documents`, `FewShotDocuments`, `few_shot_accuracy`, `few_shot_ceiling`,
+  `template_stories`, `grade_story` and `StoryGrade`.
 - `adversarial`: eight more breakthroughs in the history, each with an example and an exercise:
   domain-adversarial training, the least-squares GAN, InfoGAN, BiGAN, optimistic and
   extragradient training, the hinge loss with the projection discriminator and self-attention,
@@ -25,6 +40,22 @@
   `"relativistic"` loss and the `r2` penalty on generated samples, and `generator_loss` an
   optional `real` argument. New functions and classes: `train_gail`, `ImitationResult`,
   `behavior_cloning`, `occupancy`, `demonstrations`, `optimal_policy` and `gridworld`.
+- `tokens`: seven more breakthroughs in the history, each with its own examples and exercises:
+  hierarchical softmax and noise-contrastive estimation, word2vec as matrix factorization,
+  aligning word vectors across languages, paragraph vectors and sentence embeddings, weight
+  tying, ELMo, and the cost of tokenization. New functions and classes: `huffman_tree`,
+  `HuffmanTree`, `nce_loss`, `train_output_layer`, `OutputLayerFit`, `shifted_pmi`,
+  `sgns_objective`, `factorize_sgns`, `sppmi_embeddings`, `procrustes`, `fit_translation`,
+  `csls`, `translate`, `translation_precision`, `paragraph_vectors`, `mean_pool`,
+  `train_siamese`, `BiLM`, `train_bilm`, `scalar_mix`, `train_language_model`, `TyingRun`,
+  `tokenization_premium`, `group_digits` and `chunk_predictability`.
+- `pretraining`: five more breakthroughs in the history, each with an example and an exercise:
+  weight averaging and model soups, elastic weight consolidation, data, tensor and pipeline
+  parallelism, XLNet, and model collapse. New functions and classes: `WeightAverage`,
+  `average_states`, `greedy_soup`, `fisher_diagonal`, `ewc_penalty`, `data_parallel_gradients`,
+  `tensor_parallel_mlp`, `TensorParallelResult`, `pipeline_schedule`, `pipeline_utilization`,
+  `zero_memory`, `permutation_masks`, `PermutationLM`, `permutation_loss`, `gaussian_collapse`,
+  `ngram_collapse`, `CollapseRun` and `DataPolicy`.
 - `attention`: ten more breakthroughs in the history, each with an example and an exercise:
   pointer networks, self-attention before the transformer, the encoder-decoder transformer,
   Transformer-XL, RMSNorm, Reformer, Linformer and Performer, query-key normalization, rank
@@ -58,13 +89,17 @@
   `CellNet`, `BidirectionalNet`, `unitary_matrix`, `Reservoir`, `echo_state_reservoir`,
   `reservoir_states`, `ridge_readout`, `memory_capacity`, `latch_stream`, `neighbour_sum`,
   `adding_problem` and `mackey_glass`.
-- `efficiency`: six more breakthroughs in the history, each with an example and an exercise:
-  binarized networks, adapters, prefix tuning, continuous batching, SmoothQuant, and the
-  rotations of QuIP and QuaRot. New functions and classes: `binarize`, `BinaryLinear`,
+- `efficiency`: thirteen more breakthroughs in the history, each with an example and an exercise:
+  binarized networks, adapters, prefix tuning, continuous batching, SmoothQuant, the
+  rotations of QuIP and QuaRot, sequence-level distillation, pruning of heads and filters,
+  DistilBERT, RadixAttention, the separation of prefill from decode, Mixtral and DeepSeekMoE,
+  and KIVI. New functions and classes: `binarize`, `BinaryLinear`,
   `BinaryMLP`, `xnor_matmul`, `AdapterLinear`, `apply_adapters`, `PrefixAttention`,
-  `apply_prefix`, `smooth_scales`, `hadamard`, `random_rotation`, `incoherence` and
-  `quantized_matmul`. `simulate_serving` takes `batching="static"` (default `"continuous"`,
-  as before).
+  `apply_prefix`, `smooth_scales`, `hadamard`, `random_rotation`, `incoherence`,
+  `quantized_matmul`, `PrunedAttention`, `head_importance`, `prune_heads`, `prune_neurons`,
+  `keep_layers`, `PrefixCache`, `prefix_hit_rate`, `simulate_phases`, `PhaseResult`,
+  `minmax_quantize` and `QuantizedKVCache`. `simulate_serving` takes `batching="static"` (default
+  `"continuous"`, as before), and `MoELayer` takes `shared` (default 0).
 - `ngrams`: six more breakthroughs in the history, each with an example and an exercise:
   Laplace's rule and additive smoothing, the noisy channel, the cache language model, PPM and
   Witten-Bell smoothing, absolute discounting and maximum-entropy models. New functions and
@@ -226,6 +261,12 @@
 
 ### Fixed
 
+- `efficiency`: `MoELayer` no longer counts the last batch's `aux_loss` and `gate_values` as
+  parameters after a forward pass, which also made `load_state_dict` reject a state saved
+  before the pass.
+- Documentation: long names in the links to the previous and next pages wrap on a phone.
+- `reasoning`: the history page says that PRM800K holds 800,000 step labels, not 800,000
+  solutions, and points to the reasoning results told on the alignment, scaling and tools pages.
 - The documentation homepage declares the site root, not `/index.html`, as
   its canonical URL, `og:url` and sitemap entry, so search engines can
   index the address that other sites link to.

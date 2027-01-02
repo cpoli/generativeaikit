@@ -11,6 +11,8 @@ from generativeaikit import neural as nn
 from generativeaikit.pretraining.core.base import FloatArray
 
 __all__ = [
+    "LAMB",
+    "LARS",
     "NS_COEFFICIENTS",
     "Muon",
     "OptimizerGroup",
@@ -217,6 +219,153 @@ class ScaledAdam(nn.AdamW):
             super()._update(i, p, g)
         finally:
             self.lr = base
+
+
+def _trust_ratio(p: FloatArray, update: FloatArray) -> float:
+    """``|p| / |update|``, or 1 when either norm is zero."""
+    a, b = float(np.linalg.norm(p)), float(np.linalg.norm(update))
+    return a / b if a > 0 and b > 0 else 1.0
+
+
+class LARS(nn.Optimizer):
+    r"""Momentum SGD whose step in each layer is a fixed fraction of that layer's weights.
+
+    .. math::
+        v &\leftarrow \mu v + \eta\,\kappa\,\frac{\lVert w\rVert}{\lVert g\rVert
+        + \lambda\lVert w\rVert}\,(g + \lambda w), \\
+        w &\leftarrow w - v
+
+    With one learning rate for every layer, the layer with the largest ratio of gradient to
+    weight sets the highest rate that is stable. LARS removes that ratio, so the rate can
+    grow with the batch. Each parameter tensor counts as one layer.
+
+    Parameters
+    ----------
+    params
+        The parameters to train.
+    lr
+        Global learning rate :math:`\eta`.
+    momentum
+        Momentum :math:`\mu`, in ``[0, 1)``.
+    weight_decay
+        Weight decay :math:`\lambda`, added to the gradient.
+    trust
+        Trust coefficient :math:`\kappa`: how much of its norm a layer may change in one
+        step at ``lr = 1``, before momentum.
+
+    Notes
+    -----
+    A tensor whose weights or gradient are all zero takes the ratio of norms as 1.
+
+    References
+    ----------
+    Y. You, I. Gitman, B. Ginsburg, "Large batch training of convolutional networks",
+    arXiv:1708.03888, 2017, algorithm 1.
+
+    Examples
+    --------
+    The step does not depend on the size of the gradient:
+
+    >>> from generativeaikit import neural as nn
+    >>> for size in (1.0, 1000.0):
+    ...     p = nn.Tensor(np.array([3.0, 4.0]), requires_grad=True)
+    ...     p.grad = size * np.array([0.0, 1.0])
+    ...     generativeaikit.pretraining.LARS([p], lr=1.0, trust=0.01).step()
+    ...     print(p.data.round(6))
+    [3.   3.95]
+    [3.   3.95]
+    """
+
+    def __init__(
+        self,
+        params: Iterable[nn.Tensor],
+        lr: float = 1.0,
+        momentum: float = 0.9,
+        weight_decay: float = 0.0,
+        trust: float = 0.001,
+    ) -> None:
+        super().__init__(params, lr)
+        _validation.positive(trust, "trust")
+        if not 0 <= momentum < 1:
+            raise ValueError(f"momentum must be in [0, 1), not {momentum}")
+        if weight_decay < 0:
+            raise ValueError(f"weight_decay must be nonnegative, not {weight_decay}")
+        self.momentum, self.weight_decay, self.trust = momentum, weight_decay, trust
+        self._v: list[FloatArray] = [np.zeros_like(p.data) for p in self.params]
+
+    def _update(self, i: int, p: nn.Tensor, g: FloatArray) -> None:
+        w, g_norm = float(np.linalg.norm(p.data)), float(np.linalg.norm(g))
+        ratio = w / (g_norm + self.weight_decay * w) if w > 0 and g_norm > 0 else 1.0
+        step = self.lr * self.trust * ratio * (g + self.weight_decay * p.data)
+        self._v[i] = self.momentum * self._v[i] + step
+        p.data = p.data - self._v[i]
+
+
+class LAMB(nn.Optimizer):
+    r"""Adam with LARS's layer-wise scaling: each layer moves by ``lr`` times its norm.
+
+    .. math:: r = \frac{\hat m}{\sqrt{\hat v} + \epsilon} + \lambda w, \qquad
+        w \leftarrow w - \eta\,\frac{\lVert w\rVert}{\lVert r\rVert}\,r
+
+    Each parameter tensor counts as one layer.
+
+    Parameters
+    ----------
+    params
+        The parameters to train.
+    lr
+        Learning rate :math:`\eta`: the relative change of each layer in one step.
+    betas
+        Decay rates of the first and second moment averages.
+    eps
+        Term :math:`\epsilon` added to the denominator for stability.
+    weight_decay
+        Weight decay :math:`\lambda`, part of the direction that is rescaled.
+
+    Notes
+    -----
+    A tensor whose weights or direction are all zero takes the ratio of norms as 1.
+
+    References
+    ----------
+    Y. You et al., "Large batch optimization for deep learning: training BERT in 76
+    minutes", *ICLR*, 2020, algorithm 2.
+
+    Examples
+    --------
+    >>> from generativeaikit import neural as nn
+    >>> p = nn.Tensor(np.array([3.0, 4.0]), requires_grad=True)
+    >>> p.grad = np.array([0.5, -2.0])
+    >>> generativeaikit.pretraining.LAMB([p], lr=0.1, weight_decay=0.0).step()
+    >>> round(float(np.linalg.norm(p.data - [3.0, 4.0])), 6)
+    0.5
+    """
+
+    def __init__(
+        self,
+        params: Iterable[nn.Tensor],
+        lr: float = 1e-2,
+        betas: tuple[float, float] = (0.9, 0.999),
+        eps: float = 1e-6,
+        weight_decay: float = 0.01,
+    ) -> None:
+        super().__init__(params, lr)
+        _validation.positive(eps, "eps")
+        if not all(0 <= b < 1 for b in betas):
+            raise ValueError(f"betas must be in [0, 1), not {betas}")
+        if weight_decay < 0:
+            raise ValueError(f"weight_decay must be nonnegative, not {weight_decay}")
+        self.betas, self.eps, self.weight_decay = betas, eps, weight_decay
+        self._m: list[FloatArray] = [np.zeros_like(p.data) for p in self.params]
+        self._v: list[FloatArray] = [np.zeros_like(p.data) for p in self.params]
+
+    def _update(self, i: int, p: nn.Tensor, g: FloatArray) -> None:
+        b1, b2 = self.betas
+        self._m[i] = b1 * self._m[i] + (1 - b1) * g
+        self._v[i] = b2 * self._v[i] + (1 - b2) * g * g
+        m, v = self._m[i] / (1 - b1**self.t), self._v[i] / (1 - b2**self.t)
+        r = m / (np.sqrt(v) + self.eps) + self.weight_decay * p.data
+        p.data = p.data - self.lr * _trust_ratio(p.data, r) * r
 
 
 class OptimizerGroup(nn.Optimizer):

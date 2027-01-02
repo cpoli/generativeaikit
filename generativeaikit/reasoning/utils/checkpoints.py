@@ -29,6 +29,10 @@ MODELS: dict[str, dict[str, Any]] = {
     "verifier_outcome": {"kind": "score", "context": 48},
     "verifier_process": {"kind": "score", "context": 48},
     "verifier_rollout": {"kind": "score", "context": 48},
+    "filler_none": {"kind": "lm", "context": 14, "n_heads": 2},
+    "filler_filler": {"kind": "lm", "context": 14, "n_heads": 2},
+    "filler_supervised": {"kind": "lm", "context": 14, "n_heads": 2},
+    "filler_steps": {"kind": "lm", "context": 14, "n_heads": 2},
 }
 """Architecture of each bundled model, by checkpoint slug."""
 

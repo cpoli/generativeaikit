@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Iterator
 from typing import Any
 
 import numpy as np
@@ -213,10 +214,13 @@ class MoELayer(nn.Module):
         Renormalize gates over the chosen experts; by default ``k > 1``.
     rng : int or numpy.random.Generator
         Seed for the weights and the router noise.
+    shared : int
+        Further experts that see every token, outside the routing, as in DeepSeekMoE.
 
     References
     ----------
-    Shazeer et al., ICLR 2017, Section 2.1; Fedus, Zoph and Shazeer, JMLR 2022, Section 2.
+    Shazeer et al., ICLR 2017, Section 2.1; Fedus, Zoph and Shazeer, JMLR 2022, Section 2;
+    Dai et al., ACL 2024 (shared experts).
 
     Examples
     --------
@@ -239,8 +243,10 @@ class MoELayer(nn.Module):
         noise: bool = False,
         normalize: bool | None = None,
         rng: Any = 0,
+        shared: int = 0,
     ) -> None:
         super().__init__()
+        _validation.integer(shared, "shared", minimum=0)
         _validation.integer(n_experts, "n_experts", minimum=1)
         _validation.integer(k, "k", minimum=1)
         if k > n_experts:
@@ -252,6 +258,7 @@ class MoELayer(nn.Module):
         self.experts = [nn.MLP([d_model, h, d_model], rng=g) for _ in range(n_experts)]
         self.router = nn.Linear(d_model, n_experts, bias=False, rng=g)
         self.noise_router = nn.Linear(d_model, n_experts, bias=False, rng=g) if noise else None
+        self.shared = [nn.MLP([d_model, h, d_model], rng=g) for _ in range(shared)]
         self.k = k
         self.capacity_factor = capacity_factor
         self.normalize = k > 1 if normalize is None else normalize
@@ -259,6 +266,11 @@ class MoELayer(nn.Module):
         self.aux_loss: nn.Tensor | None = None
         self.gate_values: nn.Tensor | None = None
         self.stats: RoutingStats | None = None
+
+    def _walk(self, prefix: str) -> Iterator[tuple[str, nn.Tensor]]:
+        # The last batch's aux_loss and gate_values are tensors, but not parameters.
+        outputs = {f"{prefix}aux_loss", f"{prefix}gate_values"}
+        return (item for item in super()._walk(prefix) if item[0] not in outputs)
 
     def capacity(self, tokens: int) -> int | None:
         """The most assignments one expert accepts in a batch.
@@ -290,7 +302,8 @@ class MoELayer(nn.Module):
         Returns
         -------
         generativeaikit.neural.Tensor
-            The shape of ``x``; zero for a token dropped by all of its experts.
+            The shape of ``x``; for a token dropped by all of its experts, only the shared
+            experts contribute (zero if there are none).
         """
         shape = x.shape
         E = len(self.experts)
@@ -331,6 +344,8 @@ class MoELayer(nn.Module):
             scatter = np.zeros((N, idx.size))
             scatter[idx, np.arange(idx.size)] = 1.0
             out = out + nn.Tensor(scatter) @ y
+        for expert in self.shared:
+            out = out + expert(xf)
         self.aux_loss = load_balancing_loss(probs, top, E)
         self.gate_values = gates
         self.stats = RoutingStats(

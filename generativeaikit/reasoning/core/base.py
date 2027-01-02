@@ -15,7 +15,9 @@ __all__ = [
     "BudgetCurve",
     "ICLComparison",
     "ImplicitBayes",
+    "MonitorHistory",
     "RefineHistory",
+    "ReversalReport",
     "STaRHistory",
     "SearchCurve",
     "SelfConsistency",
@@ -282,3 +284,53 @@ class SelfPlayHistory:
 
     policy: FloatArray
     value: FloatArray
+
+
+@dataclass(frozen=True)
+class ReversalReport:
+    """How well a model recalls facts in and against the direction it read them.
+
+    Attributes
+    ----------
+    forward
+        Accuracy from name to description, as trained.
+    backward_trained
+        Accuracy from description to name for the facts also trained that way.
+    backward
+        The same for the facts trained only from name to description.
+    in_context
+        Accuracy on those facts when the prompt first states them forwards.
+    logprob_right
+        Mean log-probability of the right name in the ``backward`` questions.
+    logprob_other
+        Mean log-probability of the other names of that group.
+    """
+
+    forward: float
+    backward_trained: float
+    backward: float
+    in_context: float
+    logprob_right: float
+    logprob_other: float
+
+
+@dataclass(frozen=True)
+class MonitorHistory:
+    """A policy trained under a monitor, step by step.
+
+    Attributes
+    ----------
+    steps
+        ``(S,)`` gradient steps taken, from 0.
+    hack_rate
+        ``(S,)`` probability of a hack.
+    recall
+        ``(S,)`` share of hacks announced in the thought, which a reader of it catches.
+    reward
+        ``(S,)`` average reward before any penalty.
+    """
+
+    steps: IntArray
+    hack_rate: FloatArray
+    recall: FloatArray
+    reward: FloatArray

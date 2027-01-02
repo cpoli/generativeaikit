@@ -113,7 +113,34 @@ BinaryConnect also rounds at random: :math:`w^b = 1` with probability
    So the estimator is the exact gradient of the expected weight. It is biased as a gradient of
    the loss, which is not linear in the weights.
 
-4. Online softmax with values
+4. Sequence-level distillation: the best sequence
+-------------------------------------------------
+
+From :doc:`/api/gallery/efficiency/distillation/plot_28_sequence_distillation`.
+A teacher gives probability 0.4 to "a b", 0.35 to "c d" and 0.25 to "c e". What does a student
+trained on the teacher's best sequence output greedily? And one that matches the teacher's
+distribution of each word exactly?
+
+.. dropdown:: Solution
+
+   The first student has seen only "a b" and writes it. The second starts with the likelier first
+   word, which is "c" with :math:`0.35 + 0.25 = 0.6`, and goes on with "d":
+
+   .. doctest::
+
+      >>> teacher = {"a b": 0.4, "c d": 0.35, "c e": 0.25}
+      >>> first = {}
+      >>> for text, p in teacher.items():
+      ...     first[text[0]] = first.get(text[0], 0.0) + p
+      >>> word = max(first, key=first.get)
+      >>> greedy = max((t for t in teacher if t[0] == word), key=teacher.get)
+      >>> greedy, teacher[greedy], max(teacher, key=teacher.get)
+      ('c d', 0.35, 'a b')
+
+   A perfect copy of every word distribution still needs a search to find the best sequence.
+   Sequence-level training moves that search to the teacher, before the student is trained.
+
+5. Online softmax with values
 -----------------------------
 
 From :doc:`/api/gallery/efficiency/attention/plot_09_online_softmax`. Extend
@@ -139,7 +166,7 @@ vector :math:`v`, and show that one pass gives
       >>> bool(np.allclose(acc / d, ef.online_softmax(x).probs @ V))
       True
 
-5. Adapters: why they cannot be merged
+6. Adapters: why they cannot be merged
 --------------------------------------
 
 From :doc:`/api/gallery/efficiency/adaptation/plot_23_adapters`.
@@ -169,7 +196,69 @@ same way? Look at :math:`f(x) + f(-x) - 2 f(0)` for the adapted layer :math:`f`.
    It cannot be merged: an adapter stays in the network as two more layers, run one after the
    other, at every step of inference.
 
-6. Prefix tuning: a fading share of the attention
+7. Head pruning: two identical heads
+------------------------------------
+
+From :doc:`/api/gallery/efficiency/pruning/plot_29_head_pruning`.
+Two heads compute exactly the same output. What does removing one of them do to the layer,
+and what does removing both do? Can an importance measured one head at a time see this?
+
+.. dropdown:: Solution
+
+   Head :math:`i` adds :math:`h_i U_i` to the layer's output, with :math:`U_i` its rows of the output
+   matrix. With :math:`h_1 = h_2 = h`, removing one changes the output by :math:`h U_i` and removing
+   both by :math:`h (U_1 + U_2)`. Compare :math:`U_2 = U_1` with :math:`U_2 = -U_1`:
+
+   .. doctest::
+
+      >>> from generativeaikit import neural as nn
+      >>> x = nn.Tensor(np.random.default_rng(1).normal(size=(1, 5, 6)))
+      >>> def change(sign, keep):
+      ...     full = nn.CausalSelfAttention(6, 3, rng=0)
+      ...     W, U = full.qkv.weight.data, full.proj.weight.data
+      ...     for block in (0, 6, 12):  # q, k and v of head 1 copy those of head 0
+      ...         W[:, block + 2 : block + 4] = W[:, block : block + 2]
+      ...     full.qkv.bias.data[...] = 0.0
+      ...     U[2:4] = sign * U[:2]
+      ...     return float(np.linalg.norm(ef.PrunedAttention(full, keep)(x).data - full(x).data))
+      >>> one, both = change(1, [1, 2]), change(1, [2])
+      >>> bool(np.isclose(both, 2 * one, rtol=1e-6))
+      True
+      >>> bool(np.isclose(change(-1, [1, 2]), one, rtol=1e-6)), change(-1, [2]) < 1e-12
+      (True, True)
+
+   Removing one head has the same effect in both cases, but removing both costs twice as much in
+   the first and nothing in the second. A one-at-a-time measure cannot tell them apart, so the
+   importances should be computed again after each few removals.
+
+8. DistilBERT: why 40% and not 50%
+----------------------------------
+
+From :doc:`/api/gallery/efficiency/distillation/plot_30_distilbert`.
+BERT-base has 12 layers of width 768 (hidden layer 3072), a vocabulary of 30522 and 512
+positions. Halving the layers removes half of the layers' parameters. Why is the model only
+40% smaller?
+
+.. dropdown:: Solution
+
+   The embeddings are kept whole. A layer has four :math:`d \times d` attention matrices, two
+   MLP matrices and two layer norms, with biases:
+
+   .. doctest::
+
+      >>> d, h = 768, 3072
+      >>> layer = 4 * (d * d + d) + (d * h + h) + (h * d + d) + 2 * 2 * d
+      >>> embeddings = (30522 + 512) * d
+      >>> bert, distilled = (embeddings + n * layer for n in (12, 6))
+      >>> print(f"{bert / 1e6:.1f} {distilled / 1e6:.1f} million, {1 - distilled / bert:.0%} smaller")
+      108.9 66.4 million, 39% smaller
+      >>> print(f"embeddings: {embeddings / bert:.0%} of BERT, {embeddings / distilled:.0%} of the student")
+      embeddings: 22% of BERT, 36% of the student
+
+   Removing more layers pays less and less: with no layer at all the model would still be 22% of
+   its size.
+
+9. Prefix tuning: a fading share of the attention
 -------------------------------------------------
 
 From :doc:`/api/gallery/efficiency/adaptation/plot_24_prefix_tuning`.
@@ -198,8 +287,8 @@ hold half of the attention at :math:`t = 1000` with :math:`L = 10`?
    The advantage needed grows only as the logarithm of the context, so trained keys can keep a
    short prefix in control of a long text.
 
-7. Switch Transformers: the auxiliary loss at :math:`P = f`
------------------------------------------------------------
+10. Switch Transformers: the auxiliary loss at :math:`P = f`
+------------------------------------------------------------
 
 From :doc:`/api/gallery/efficiency/experts/plot_12_switch`. Show that when
 :math:`P = f`, the auxiliary loss equals :math:`E \lVert f \rVert^2 \ge 1`,
@@ -223,8 +312,8 @@ maximizes it?
       >>> aux([8] * 8), aux([9, 8, 8, 8, 8, 8, 8, 7]), aux([64, 0, 0, 0, 0, 0, 0, 0])
       (1.0, 1.00390625, 8.0)
 
-8. LLM.int8(): the float share of the product
----------------------------------------------
+11. LLM.int8(): the float share of the product
+----------------------------------------------
 
 From :doc:`/api/gallery/efficiency/quantization/plot_13_llm_int8`. Count the
 fraction of the multiply-adds that run in floating point and sweep the
@@ -257,8 +346,8 @@ threshold. What fraction of features is kept in float?
    the threshold past the moderate feature puts it back in int8, where its
    large range costs precision for the whole row.
 
-9. FlashAttention: the SRAM size
---------------------------------
+12. FlashAttention: the SRAM size
+---------------------------------
 
 From :doc:`/api/gallery/efficiency/attention/plot_14_flash_attention`. Hold
 :math:`N = 1024` and :math:`d = 16` and sweep the SRAM size
@@ -287,7 +376,7 @@ roughly as :math:`1/M` until a single tile holds all keys.
    all :math:`N` keys: the traffic is then close to the :math:`\Theta(N d)`
    floor of reading the inputs once.
 
-10. Orca: what static batching wastes
+13. Orca: what static batching wastes
 -------------------------------------
 
 From :doc:`/api/gallery/efficiency/serving/plot_25_orca`.
@@ -317,7 +406,7 @@ waste on average in batches of 1, 2, 4, 8, 16 and 32, and what is the limit?
    The limit is :math:`1 - 68/128 = 0.469`. Most of the loss is there with batches of 8. Output
    lengths with a longer tail waste more, since the mean moves away from the maximum.
 
-11. SmoothQuant: why one half
+14. SmoothQuant: why one half
 -----------------------------
 
 From :doc:`/api/gallery/efficiency/quantization/plot_26_smoothquant`.
@@ -346,7 +435,7 @@ for each feature :math:`j`. What is the minimum?
    This bounds each feature on its own. The perplexity depends on all of them together and on
    both grids, which is why the sweep in the example has its minimum near 0.6.
 
-12. QLoRA: the NF4 block size
+15. QLoRA: the NF4 block size
 -----------------------------
 
 From :doc:`/api/gallery/efficiency/adaptation/plot_19_qlora`. Quantize with
@@ -376,7 +465,7 @@ the float scales are counted?
    double quantization stores the scales in 8 bits to bring that down to
    about 0.127 bits.
 
-13. Rotations: bits saved on an outlier
+16. Rotations: bits saved on an outlier
 ---------------------------------------
 
 From :doc:`/api/gallery/efficiency/quantization/plot_27_rotations`.
@@ -404,3 +493,104 @@ many bits is that worth on an absmax grid?
 
    For :math:`n = 4096` the Gaussian part is no longer small beside the spread outlier, and its
    own largest entry sets the scale.
+
+17. RadixAttention: a long chat
+-------------------------------
+
+From :doc:`/api/gallery/efficiency/serving/plot_31_radix_attention`.
+A chat of :math:`n` turns sends the whole conversation again at each turn, and every turn adds
+:math:`m` tokens. What is the best hit rate? How does the number of computed tokens grow with
+:math:`n`, with and without the cache?
+
+.. dropdown:: Solution
+
+   Turn :math:`i` sends :math:`i m` tokens, so all turns send :math:`m n (n + 1) / 2`. Only
+   :math:`n m` of them are new, and the best hit rate is :math:`1 - 2/(n + 1)`.
+
+   .. doctest::
+
+      >>> m = 20
+      >>> for n in (1, 4, 16):
+      ...     talk = np.random.default_rng(0).integers(0, 1000, n * m).tolist()
+      ...     turns = [talk[: i * m] for i in range(1, n + 1)]
+      ...     rate = ef.prefix_hit_rate(turns, capacity=n * m)
+      ...     sent = sum(map(len, turns))
+      ...     print(n, sent, round(sent * (1 - rate)), bool(np.isclose(rate, 1 - 2 / (n + 1))))
+      1 20 20 True
+      4 200 80 True
+      16 2720 320 True
+
+   The prefill work grows as :math:`n^2` without the cache and as :math:`n` with it.
+
+18. Prefill and decode: how many machines of each
+-------------------------------------------------
+
+From :doc:`/api/gallery/efficiency/serving/plot_32_prefill_decode`.
+A machine processes a prompt token in 0.1 ms, and decodes up to 50 sequences at once, at
+30 ms per step. With prompts of 1100 tokens and answers of 150, how many prefill machines are
+needed per decode machine? And with prompts of 4400 tokens?
+
+.. dropdown:: Solution
+
+   In a steady state both groups handle the same number of requests per second. A prefill machine
+   finishes one every :math:`0.1 P` ms. A decode machine finishes 50 in the time of one answer,
+   150 steps of 30 ms:
+
+   .. doctest::
+
+      >>> decode = 50 / (150 * 0.030)
+      >>> for prompt in (1100, 4400):
+      ...     prefill = 1 / (prompt * 0.1e-3)
+      ...     print(f"{prompt}: {prefill:.1f} and {decode:.1f} requests/s, ratio {decode / prefill:.1f}")
+      1100: 9.1 and 11.1 requests/s, ratio 1.2
+      4400: 2.3 and 11.1 requests/s, ratio 4.9
+
+   About one to one for the first workload, which is why the even split wins in the example, and
+   five to one for the second. A fixed split is right for one mix of lengths only.
+
+19. DeepSeekMoE: counting the combinations
+------------------------------------------
+
+From :doc:`/api/gallery/efficiency/experts/plot_33_mixtral_deepseekmoe`.
+DeepSeekMoE 16B uses 6 of 64 routed experts and 2 shared ones in each layer. How many
+combinations can a token choose from? Cut the same budget into experts four times larger,
+without shared ones: how many are left?
+
+.. dropdown:: Solution
+
+   The shared experts are always used and add no choice. The active budget is 8 small experts, or
+   2 large ones. The stored budget is 66 small ones, or about 16 large ones:
+
+   .. doctest::
+
+      >>> from math import comb
+      >>> comb(64, 6), (6 + 2) / 4, (64 + 2) / 4
+      (74974368, 2.0, 16.5)
+      >>> comb(16, 2)
+      120
+
+   For the same parameters and the same work per token, the finer cut offers about 600,000 times
+   as many combinations. The count is an upper limit: training decides how many get used.
+
+20. KIVI: the memory of a cache
+-------------------------------
+
+From :doc:`/api/gallery/efficiency/serving/plot_34_kivi`.
+Llama 2 7B has 32 layers of width 4096. How much memory does the cache of one sequence of 4096
+tokens take in 16-bit numbers? And with KIVI's 2 bits, where each group of 64 numbers also stores
+a 16-bit minimum and step?
+
+.. dropdown:: Solution
+
+   Each layer stores a key and a value of 4096 numbers per token. The two 16-bit numbers of a grid,
+   shared by 64, add half a bit to each:
+
+   .. doctest::
+
+      >>> numbers = 2 * 32 * 4096 * 4096
+      >>> bits = 2 + 2 * 16 / 64
+      >>> bits, numbers * 16 / 8 / 2**30, numbers * bits / 8 / 2**20, 16 / bits
+      (2.5, 2.0, 320.0, 6.4)
+
+   From 2 GiB to 320 MiB, 6.4 times less and not 8. The tokens still in full precision add a little
+   more. Larger groups would save up to half a bit, at the price of wider grids.

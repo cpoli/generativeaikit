@@ -3,7 +3,7 @@ Exercises: generativeaikit.pretraining
 
 .. include:: /_generated/nav/pretraining.rst
 
-One exercise per gallery example, in the order of
+One exercise per gallery example, numbered like the examples. The history is told in
 :doc:`/history/pretraining_breakthroughs`. Each solution has a short doctest that checks
 the mechanism the exercise turns on, and prose on how to run the full experiment. Where
 the prose quotes numbers, they were measured with the example's own seeds; elsewhere it
@@ -13,6 +13,8 @@ The doctests share this setup:
 
 .. doctest::
 
+   >>> from generativeaikit import datasets
+   >>> from generativeaikit import neural as nn
    >>> pt = generativeaikit.pretraining
    >>> from generativeaikit.pretraining.utils import shakespeare_ids, windows
    >>> tok, ids = shakespeare_ids("train")
@@ -496,3 +498,410 @@ spread?
    are unlikely to survive, while the gap to the random network (more than 0.04 for
    every objective) should. Raffel et al. ran each of T5's comparisons with several
    seeds for the same reason.
+
+18. Glorot's weights
+--------------------
+
+From :doc:`/api/gallery/pretraining/transfer/plot_18_greedy_layerwise`.
+
+Give the five-layer sigmoid network Glorot's initial weights, uniform in
+:math:`\pm 4\sqrt{6/(n_\mathrm{in} + n_\mathrm{out})}`. Does it still need pretraining?
+
+.. dropdown:: Solution
+
+   Compare the gradient that reaches the first layer, before any training:
+
+   .. doctest::
+
+      >>> digits = datasets.digits(32, size=8, seed=0)
+      >>> x = digits.images.reshape(32, -1)
+      >>> x = (x - x.min()) / (x.max() - x.min())
+      >>> norms = []
+      >>> for glorot in (False, True):
+      ...     net = pt.DeepSigmoidNet([64] + [64] * 5 + [10], seed=0)
+      ...     rng = np.random.default_rng(0)
+      ...     for layer in net.hidden:
+      ...         if glorot:
+      ...             bound = 4 * np.sqrt(6 / sum(layer.weight.shape))
+      ...             layer.weight.data = rng.uniform(-bound, bound, layer.weight.shape)
+      ...     nn.cross_entropy(net(x), digits.labels).backward()
+      ...     norms.append(np.linalg.norm(net.hidden[0].weight.grad))
+      >>> bool(norms[1] > 50 * norms[0])
+      True
+
+   It does not. In the full example the first-layer gradient of the five-layer network
+   grows from 4.4e-5 to 9.2e-3, and the accuracy from random weights is 0.993, against
+   0.720 for the network pretrained from the old weights. Pretraining had mostly been
+   repairing the initialization. This is what Glorot and Bengio showed in 2010, and it is
+   why greedy pretraining disappeared from supervised learning within a few years.
+
+19. A louder loss
+-----------------
+
+From :doc:`/api/gallery/pretraining/optim/plot_19_lars_lamb`.
+
+Multiply the loss by 100 and take one step with SGD and with LARS. How much does each
+layer move, relative to its weights?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> batch = pt.causal_lm(windows(ids, 33, 16, np.random.default_rng(0)))
+      >>> def movement(make, scale):
+      ...     net = pt.TinyTransformer(tok.vocab_size, 32, 2, 4, 32, seed=0)
+      ...     before = [p.data.copy() for p in net.parameters()]
+      ...     opt = make(net.parameters())
+      ...     (pt.objective_loss(net, batch) * scale).backward()
+      ...     opt.step()
+      ...     return np.array([
+      ...         np.linalg.norm(p.data - w) / np.linalg.norm(w)
+      ...         for p, w in zip(net.parameters(), before) if w.any()
+      ...     ])
+      >>> sgd = [movement(lambda p: nn.SGD(p, lr=0.1), c) for c in (1, 100)]
+      >>> lars = [movement(lambda p: pt.LARS(p, lr=10), c) for c in (1, 100)]
+      >>> bool(np.allclose(sgd[1], 100 * sgd[0], rtol=1e-6))
+      True
+      >>> bool(np.allclose(lars, 0.01, rtol=1e-3))
+      True
+
+   With SGD the layers move by between 0.02% and 12.5% of their own size, and by a
+   hundred times as much with the larger loss, which destroys the network. With LARS
+   every layer moves by 1% in both cases: the learning rate times the trust coefficient,
+   10 × 0.001. LARS keeps the direction of each layer's gradient and discards its size,
+   so one learning rate suits every layer.
+
+20. Waiting for a mask
+----------------------
+
+From :doc:`/api/gallery/pretraining/objectives/plot_20_roberta_dynamic_masking`.
+
+After how many readings of a window has every character been masked at least once with
+probability 1/2, if 15% are masked each time and the window has 32 characters? What
+fraction is never a target with one fixed mask?
+
+.. dropdown:: Solution
+
+   One character escapes :math:`n` independent masks with probability :math:`0.85^n`, so
+   all 32 have been masked with probability :math:`(1 - 0.85^n)^{32}`:
+
+   .. doctest::
+
+      >>> n = np.arange(1, 60)
+      >>> covered = (1 - 0.85**n) ** 32
+      >>> int(n[covered >= 0.5][0])
+      24
+      >>> print(f"{0.85:.1%} {0.85**10:.1%}")
+      85.0% 19.7%
+
+   It takes 24 readings. One fixed mask never asks about 85% of the characters, however
+   long the training, and ten fixed masks still leave out 19.7%. Dynamic masking leaves
+   out none in the end, which matters most when a small corpus is read many times.
+
+21. What the mask gives away
+----------------------------
+
+From :doc:`/api/gallery/pretraining/objectives/plot_21_denoisers`.
+
+BART masks a span of any length with one token, and T5 and BERT mark every span or every
+character. What does a model have to work out with text infilling that the other two give
+away? Mask one window both ways and compare lengths.
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> window = windows(ids, 32, 1, np.random.default_rng(1))
+      >>> bert = pt.mask_tokens(window, specials, seed=0).inputs.shape[1]
+      >>> t5 = pt.span_corruption(window, specials, seed=0).inputs.shape[1]
+      >>> bart = pt.text_infilling(window, specials, seed=0).inputs.shape[1]
+      >>> bert, bert < t5 < bart
+      (32, True)
+
+   BERT keeps all 32 positions, so the number of missing characters is visible. T5 hides
+   the length of a span, but its numbered sentinels say which gap each part of the answer
+   belongs to, and the target holds only the missing text: about 35 tokens in all. BART
+   also has spans of length zero, where a mask stands for nothing, and its target is the
+   whole window, so input and target take 57 or 58 tokens. The model must decide how much
+   is missing, possibly nothing, and rewrite the rest without errors. That is closer to
+   generating text, and it costs more computation per masked character.
+
+22. How much to keep
+--------------------
+
+From :doc:`/api/gallery/pretraining/data/plot_22_web_filtering`.
+
+The perplexity filter keeps the best 40%, which is the true share of prose. Nobody knows
+that share for a real crawl. Keep 20% and 80% instead: what fraction of the kept
+documents is prose, and how much of the prose is lost?
+
+.. dropdown:: Solution
+
+   A smaller crawl shows the same trade:
+
+   .. doctest::
+
+      >>> web = pt.web_documents(300, junk=0.6, seed=0)
+      >>> reader = datasets.CharTokenizer.from_text(
+      ...     datasets.shakespeare("train") + datasets.shakespeare("val") + "0123456789"
+      ... )
+      >>> trusted = reader.encode(datasets.shakespeare("val"))
+      >>> lm = pt.NGramPerplexity(trusted[: len(trusted) // 2], reader.vocab_size, order=4)
+      >>> perplexity = np.array([lm.perplexity(reader.encode(text)) for text in web.texts])
+      >>> keep = [perplexity <= np.quantile(perplexity, q) for q in (0.2, 0.4, 0.8)]
+      >>> purity = [web.is_prose[k].mean() for k in keep]
+      >>> recall = [k[web.is_prose].mean() for k in keep]
+      >>> bool(purity[0] > purity[1] > purity[2]), bool(recall[0] < recall[1] < recall[2])
+      (True, True)
+
+   On the 2000 documents of the example:
+
+   ========== ============ =========== =============
+   Kept       Prose in it  Prose lost  Held-out loss
+   ========== ============ =========== =============
+   20%        83%          59%         2.620
+   40%        70%          30%         2.687
+   80%        50%          0%          2.714
+   everything 40%          0%          2.761
+   ========== ============ =========== =============
+
+   The strictest filter wins here because the training budget is fixed and small: 400
+   steps do not exhaust even the smallest set. With a longer run the model would reread
+   the same 400 documents, and the lost prose would start to cost. The best threshold
+   therefore depends on the budget, and FineWeb and DataComp-LM chose theirs by training
+   models at several.
+
+23. Learning or recognizing
+---------------------------
+
+From :doc:`/api/gallery/pretraining/transfer/plot_23_few_shot`.
+
+Is the model learning a new task, or recognizing an old one? Test the best possible
+reader of these 16 rules on documents drawn from 16 *other* rules. What does that say
+about a model pretrained on this family?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> known, new = pt.task_family(16, 8, seed=0), pt.task_family(16, 8, seed=1)
+      >>> for rules in (known, new):
+      ...     documents = pt.few_shot_documents(4000, 5, rules, seed=99)
+      ...     ceiling = pt.few_shot_ceiling(documents, known)
+      ...     print(bool(ceiling[-1] > 0.95), bool(ceiling[-1] < 0.2))
+      True False
+      False True
+
+   The reader that knows the 16 rules goes from 0.27 to 1.00 on them and stays at chance,
+   1/8, on the others: it recognizes rules and cannot learn one. The largest model of the
+   example does a little better on the new rules, from 0.11 without examples to 0.30
+   after five. That is close to guessing among the answers not used yet (1/3 after five
+   examples), so what it carried over is that answers do not repeat.
+   Whether large models learn from the examples in the prompt or only locate a task they
+   met in pretraining is the same question, and it is harder there, because nobody can
+   list the tasks in the corpus.
+
+24. The price of adapting
+-------------------------
+
+From :doc:`/api/gallery/pretraining/transfer/plot_24_domain_adaptive`.
+
+What does adaptation cost? Measure the next-character loss on Shakespeare before and
+after 300 steps on sums.
+
+.. dropdown:: Solution
+
+   A shorter run already shows it:
+
+   .. doctest::
+
+      >>> from generativeaikit.pretraining.utils import domain_texts
+      >>> sums = domain_texts(1000, seed=0)["arithmetic"]
+      >>> both = datasets.CharTokenizer.from_text(datasets.shakespeare("train") + sums)
+      >>> plays, sums = both.encode(datasets.shakespeare("train")), both.encode(sums)
+      >>> model = pt.TinyTransformer(both.vocab_size, 32, 2, 4, 32, seed=0)
+      >>> check = pt.causal_lm(windows(plays, 33, 64, np.random.default_rng(9)))
+      >>> losses = []
+      >>> for text in (plays, sums):
+      ...     opt, rng = nn.AdamW(model.parameters(), lr=3e-3), np.random.default_rng(0)
+      ...     for _ in range(100):
+      ...         opt.zero_grad()
+      ...         batch = pt.causal_lm(windows(text, 33, 16, rng))
+      ...         pt.objective_loss(model, batch).backward()
+      ...         opt.step()
+      ...     losses.append(pt.objective_loss(model, check).item())
+      >>> bool(losses[1] > losses[0] + 1)
+      True
+
+   In the full example the loss on sums falls from 9.03 to 1.77, and the loss on
+   Shakespeare rises from 2.33 to 4.58, which is worse than guessing uniformly among the
+   84 characters of Shakespeare (:math:`\ln 84 = 4.43`). This is catastrophic forgetting.
+   It does not matter if the adapted model only ever sees the new domain. Otherwise, mix
+   some of the original text into the adaptation batches, or adapt a small set of added
+   weights and keep the original model.
+
+25. Fooling the marker
+----------------------
+
+From :doc:`/api/gallery/pretraining/data/plot_25_tinystories`.
+
+Write a text that gets full marks from :func:`~generativeaikit.pretraining.grade_story`
+and is not a story. What does that mean for a model trained to maximize the marks?
+
+.. dropdown:: Solution
+
+   .. doctest::
+
+      >>> text = "Once there was a cat named Tom. " + "Tom was sad. Tom was happy. " * 3
+      >>> pt.grade_story(text)
+      StoryGrade(spelling=1.0, grammar=1.0, consistency=1.0)
+
+   Every word is spelled correctly, every sentence fits a template and the name never
+   changes, but nothing happens. The marks measure what is easy to check, not what makes a
+   story. They are useful for comparing models that were trained on stories. A model
+   trained to maximize them would find texts like this one, which is reward hacking. The
+   GPT-4 marker of the paper is much harder to fool, but the same warning applies.
+
+26. How many micro-batches
+--------------------------
+
+From :doc:`/api/gallery/pretraining/parallelism/plot_26_parallelism`.
+
+A pipeline has 8 stages. How many micro-batches keep it busy at least 90% of the time? If
+the batch has 32 rows, what limits that choice?
+
+.. dropdown:: Solution
+
+   :math:`M / (M + 7) \ge 0.9` gives :math:`M \ge 63`.
+
+   .. doctest::
+
+      >>> next(m for m in range(1, 200) if pt.pipeline_utilization(8, m) >= 0.9)
+      63
+      >>> round(pt.pipeline_utilization(8, 32), 2)
+      0.82
+
+   A micro-batch holds at least one row, so a batch of 32 allows at most 32 of them, and
+   the pipeline is busy at most 82% of the time. To do better, use a larger batch or fewer
+   stages. Very small micro-batches also use each device poorly, which this count of
+   clock ticks does not show.
+
+27. Contexts of one token
+-------------------------
+
+From :doc:`/api/gallery/pretraining/objectives/plot_27_xlnet`.
+
+The order changes what each token is conditioned on. For a sequence of :math:`T` tokens,
+how many different contexts can one token be predicted from across all orders, and how
+many under a left-to-right model?
+
+.. dropdown:: Solution
+
+   The context is the set of tokens that come earlier in the order. Any subset of the
+   other :math:`T - 1` tokens can come first, so there are :math:`2^{T-1}` contexts,
+   against a single one from left to right. Counting them from the masks for
+   :math:`T = 5`:
+
+   .. doctest::
+
+      >>> from itertools import permutations
+      >>> seen = set()
+      >>> for order in permutations(range(5)):
+      ...     _, query = pt.permutation_masks(np.array(order))
+      ...     seen.add(tuple(bool(visible) for visible in ~query[2]))
+      >>> len(seen)
+      16
+
+   One set of weights has to answer all of these questions, which makes the task harder
+   than left-to-right prediction.
+
+28. An unbiased variance
+------------------------
+
+From :doc:`/api/gallery/pretraining/data/plot_28_model_collapse`.
+
+Use the unbiased variance estimate, with :math:`n - 1` in the denominator, so that
+:math:`\mathbb{E}[\sigma_t^2] = \sigma^2` at every generation. Does this prevent collapse?
+Look at the median over runs as well as the mean.
+
+.. dropdown:: Solution
+
+   No. Each generation multiplies the variance by a random factor of mean 1. The mean of
+   the product stays at 1, but the mean of its *logarithm* falls by about
+   :math:`1/(n-1)` per generation, so a typical run still shrinks to zero:
+
+   .. doctest::
+
+      >>> n, rng = 50, np.random.default_rng(0)
+      >>> variance = np.ones(2000)
+      >>> for _ in range(101):
+      ...     x = rng.normal(0.0, np.sqrt(variance)[:, None], (2000, n))
+      ...     variance = x.var(axis=1, ddof=1)
+      >>> bool(np.median(variance) < 0.2)
+      True
+
+   The mean is carried by a few runs whose variance grew, which is why an average over
+   2000 runs is still noisy. The cause is the finite sample at each generation, not the
+   bias of the estimator. Keeping the real data removes it.
+
+29. Rehearsal
+-------------
+
+From :doc:`/api/gallery/pretraining/transfer/plot_29_elastic_weight_consolidation`.
+
+Rehearsal is the simple alternative: mix some of the old text into the new batches.
+Continue with a quarter of each batch drawn from the plays. How does it compare with EWC,
+and when can it not be used?
+
+.. dropdown:: Solution
+
+   Draw 12 windows from the sums and 4 from the plays at each step:
+
+   .. doctest::
+
+      >>> plays = tok.decode(ids[:5000])
+      >>> sums = "12+30=42. 7+5=12. 40+41=81. " * 20
+      >>> both = generativeaikit.datasets.CharTokenizer.from_text(plays + sums)
+      >>> old, new = both.encode(plays), both.encode(sums)
+      >>> rng = np.random.default_rng(0)
+      >>> mixed = np.concatenate([windows(new, 33, 12, rng), windows(old, 33, 4, rng)])
+      >>> pt.causal_lm(mixed).inputs.shape
+      (16, 32)
+
+   With the example's settings this ends at 2.07 nats per character on the plays and 1.72
+   on the sums. EWC at :math:`\lambda = 0.3` reaches 2.22 and 1.75, so rehearsal is better
+   on both: a few real windows say more about the old task than a diagonal quadratic
+   around one point. It needs the old data, though, which may be private, deleted or never
+   released with the model. EWC needs only the old weights and one number per weight.
+
+30. A soup of strangers
+-----------------------
+
+From :doc:`/api/gallery/pretraining/optim/plot_30_weight_averaging`.
+
+Train two models from *different* initial weights and average them. What is the loss of the
+average, and why does a soup need a shared starting point?
+
+.. dropdown:: Solution
+
+   Two models with the example's architecture, trained for 400 steps at learning rate
+   0.003 from seeds 0 and 1, each reach 2.45 nats per character. Their average has a loss
+   of 3.26. Hidden units can be reordered without changing what a network computes, so unit
+   5 of one model has no reason to match unit 5 of the other:
+
+   .. doctest::
+
+      >>> rng = np.random.default_rng(0)
+      >>> x, W1, W2 = rng.normal(size=(4, 3)), rng.normal(size=(3, 8)), rng.normal(size=(8, 2))
+      >>> def mlp(w):
+      ...     return np.maximum(x @ w["W1"], 0) @ w["W2"]
+      >>> a = {"W1": W1, "W2": W2}
+      >>> shuffled = rng.permutation(8)
+      >>> b = {"W1": W1[:, shuffled], "W2": W2[shuffled]}
+      >>> bool(np.allclose(mlp(a), mlp(b), rtol=1e-6))
+      True
+      >>> bool(np.allclose(mlp(a), mlp(pt.average_states([a, b])), rtol=1e-6))
+      False
+
+   Copies that start from the same pretrained weights keep their units aligned and stay in
+   one low-loss region, where the average is as good as, or better than, its ingredients.

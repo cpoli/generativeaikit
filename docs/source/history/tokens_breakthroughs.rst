@@ -15,15 +15,21 @@ models. The vectors came first. Linguists argued in the 1950s that a word's
 meaning shows in the words around it, information retrieval turned that
 into matrix factorization in 1990, and between 2008 and 2017 neural and
 count-based methods learned dense word vectors from raw text, together with
-the analogies and the social biases those vectors encode. The units came
-later. Whole words leave every rare or new word out of the vocabulary, so
+the analogies and the social biases those vectors encode. Much of that work
+was about cost, replacing a softmax over the whole vocabulary by a few
+binary decisions, and one result of 2014 closed the circle by showing that
+the neural method factorizes the matrix the count-based one builds. From
+there the vectors grew in scope: across languages, to whole sentences, and
+in 2018 to one vector per occurrence of a word rather than per word. The
+units came later. Whole words leave every rare or new word out of the vocabulary, so
 from 2012 to 2020 subword schemes (WordPiece, byte pair encoding, the
 unigram language model, SentencePiece, byte-level BPE) settled on a fixed
 vocabulary of frequent pieces that can spell anything. Since then the
 question has been whether tokenization is needed at all: byte models drop
 it, glitch tokens show what goes wrong when tokenizer and model are trained
-on different data, and entropy-based byte patches let the model choose its
-own units.
+on different data, the same sentence costs several times more tokens in one
+language than in another, and entropy-based byte patches let the model
+choose its own units.
 
 This chronology traces the ideas behind :mod:`generativeaikit.tokens`, from Harris's
 distributional hypothesis of 1954 to the Byte Latent Transformer of 2024.
@@ -32,8 +38,9 @@ Throughout, a tokenizer maps a string :math:`x` to ids
 whenever the vocabulary covers :math:`x`, and an embedding is a matrix
 :math:`E \in \mathbb{R}^{V \times d}` with one row per vocabulary entry.
 Every system is a toy trained in seconds on the bundled Shakespeare corpus:
-vocabularies of a few thousand entries, vectors of 20-24 dimensions and no
-pretrained data. The information-theoretic background (entropy, mutual
+vocabularies of at most a few thousand entries, vectors of 8 to 64
+dimensions and no pretrained data. Where the corpus cannot show an effect,
+small synthetic sentences stand in for it. The information-theoretic background (entropy, mutual
 information, coding) is taught in mathematicskit, and the count-based
 language models that share these corpora are in :mod:`generativeaikit.ngrams`.
 
@@ -131,6 +138,61 @@ Journal* 12(2), 23-38 (1994).
 
 .. minigallery:: ../../examples/tokens/subwords/plot_01_gage_compression.py
 
+2005 -- Hierarchical softmax and noise-contrastive estimation
+-------------------------------------------------------------
+
+A neural language model spends most of its time normalizing: every
+prediction needs a score for each of the :math:`V` words. Two ideas removed
+that sum. Frederic Morin and Yoshua Bengio placed the words at the leaves of
+a binary tree, so that predicting a word means predicting the left-or-right
+decisions on its path, with a sign :math:`\pm` for the side taken:
+
+.. math::
+
+   \log P(w \mid h) = \sum_{j \in \operatorname{path}(w)}
+   \log \sigma(\pm u_j^\top h).
+
+The probabilities sum to one by construction, and the cost falls from
+:math:`V` to about :math:`\log_2 V` scores. In 2010 Michael Gutmann and Aapo
+Hyvärinen proposed noise-contrastive estimation (NCE): train a classifier to
+tell each observed word from :math:`k` samples of a known noise distribution
+:math:`q`,
+
+.. math::
+
+   P(\text{data} \mid w, h) = \sigma\big(s(w, h) - \log k\, q(w)\big),
+
+whose optimum is :math:`s(w, h) = \log P(w \mid h)`, already normalized.
+Andriy Mnih and Yee Whye Teh applied it to language models in 2012.
+Word2vec offers both routes: a Huffman tree, which gives frequent words the
+shortest paths, and negative sampling, which is NCE without the
+:math:`\log k\,q(w)` term and so learns good vectors but no probabilities.
+
+*Implementation:* :func:`generativeaikit.tokens.systems.output_layers.huffman_tree`
+builds a :class:`~generativeaikit.tokens.systems.output_layers.HuffmanTree`,
+:func:`~generativeaikit.tokens.systems.output_layers.nce_loss` is the corrected
+classifier loss, and
+:func:`~generativeaikit.tokens.systems.output_layers.train_output_layer` trains the
+same bigram model with either of them or the full softmax. With 150 words,
+the tree needs 6.6 scores per example and NCE 11, each within about 0.01 nats
+of the softmax. The tree is Huffman's, as in word2vec, where Morin and
+Bengio clustered words by meaning, and the cost is counted in scores rather
+than measured in seconds.
+
+*References:* F. Morin and Y. Bengio, "Hierarchical probabilistic neural
+network language model", *Proceedings of AISTATS 2005*, PMLR R5, 246-252
+(2005), `PMLR <https://proceedings.mlr.press/r5/morin05a.html>`__.
+M. Gutmann and A. Hyvärinen, "Noise-contrastive estimation: a new estimation
+principle for unnormalized statistical models", *Proceedings of AISTATS
+2010*, PMLR 9, 297-304 (2010),
+`PMLR <https://proceedings.mlr.press/v9/gutmann10a.html>`__.
+A. Mnih and Y. W. Teh, "A fast and simple algorithm for training neural
+probabilistic language models", *Proceedings of ICML 2012* (2012),
+`arXiv:1206.6426 <https://arxiv.org/abs/1206.6426>`__.
+
+.. minigallery:: ../../examples/tokens/embeddings/plot_09_hierarchical_softmax.py
+   ../../examples/tokens/embeddings/plot_10_noise_contrastive_estimation.py
+
 2008 -- Collobert and Weston's shared embeddings
 ------------------------------------------------
 
@@ -212,9 +274,8 @@ from the smoothed unigram distribution:
    - \sum_{i=1}^{k} \log\sigma(-u_{n_i}^\top v_w),
    \qquad n_i \sim P(w)^{3/4}.
 
-Frequent words are also subsampled. Levy and Goldberg (2014) showed that
-the optimum factorizes a shifted PMI matrix, which ties word2vec back to
-counting.
+Frequent words are also subsampled. What this loss computes became clear a
+year later, in the entry on matrix factorization below.
 
 *Implementation:* :func:`generativeaikit.tokens.systems.word2vec.train_word2vec`
 runs the shared trainer :func:`~generativeaikit.tokens.utils.sgns.train_sgns` over
@@ -261,6 +322,58 @@ continuous space word representations", *Proceedings of NAACL-HLT 2013*,
 
 .. minigallery:: ../../examples/tokens/embeddings/plot_05_analogies.py
 
+2013 -- Aligning word vectors across languages
+----------------------------------------------
+
+Translation dictionaries were extracted from parallel text, which most
+language pairs lack. Tomas Mikolov, Quoc Le and Ilya Sutskever trained
+vectors on each language alone, noticed that the two clouds have similar
+shapes, and fitted a linear map on a small dictionary; it then translated
+words outside that dictionary. Chao Xing and colleagues (2015) restricted the
+map to orthogonal matrices, which preserve the cosine used for the search
+and have the closed-form solution of Procrustes' problem:
+
+.. math::
+
+   W = \arg\min_{W^\top W = I} \lVert X W - Y \rVert_F = U V^\top,
+   \qquad U \Sigma V^\top = X^\top Y.
+
+Alexis Conneau and colleagues (2018) learned a first map without any
+dictionary, by adversarial training, and replaced the cosine by CSLS, which
+subtracts each word's mean similarity :math:`r` to its :math:`k` nearest
+neighbours in the other language, so that *hubs* close to everything stop
+winning:
+
+.. math::
+
+   \operatorname{CSLS}(x, y) = 2\cos(x, y) - r_Y(x) - r_X(y).
+
+*Implementation:* :func:`generativeaikit.tokens.systems.translation.procrustes`
+solves for the rotation,
+:func:`~generativeaikit.tokens.systems.translation.fit_translation` fits it on a
+dictionary, :func:`~generativeaikit.tokens.systems.translation.csls` rescales the
+similarities, and :func:`~generativeaikit.tokens.systems.translation.translate` and
+:func:`~generativeaikit.tokens.systems.translation.translation_precision` use the
+map. The two "languages" are two halves of Shakespeare with separately
+trained vectors, an easier task than real translation. The dictionary-free
+adversarial step is not implemented.
+
+*References:* T. Mikolov, Q. V. Le and I. Sutskever, "Exploiting similarities
+among languages for machine translation" (2013),
+`arXiv:1309.4168 <https://arxiv.org/abs/1309.4168>`__.
+P. H. Schönemann, "A generalized solution of the orthogonal Procrustes
+problem", *Psychometrika* 31(1), 1-10 (1966),
+`DOI <https://doi.org/10.1007/BF02289451>`__.
+C. Xing, D. Wang, C. Liu and Y. Lin, "Normalized word embedding and
+orthogonal transform for bilingual word translation", *Proceedings of
+NAACL-HLT 2015*, 1006-1011 (2015),
+`DOI <https://doi.org/10.3115/v1/N15-1104>`__.
+A. Conneau, G. Lample, M. Ranzato, L. Denoyer and H. Jégou, "Word translation
+without parallel data", *ICLR 2018* (2018),
+`arXiv:1710.04087 <https://arxiv.org/abs/1710.04087>`__.
+
+.. minigallery:: ../../examples/tokens/embeddings/plot_11_translation.py
+
 2014 -- GloVe
 -------------
 
@@ -288,6 +401,91 @@ vectors for word representation", *Proceedings of EMNLP 2014*, 1532-1543
 (2014), `DOI <https://doi.org/10.3115/v1/D14-1162>`__.
 
 .. minigallery:: ../../examples/tokens/embeddings/plot_06_glove.py
+
+2014 -- Word2vec as matrix factorization
+----------------------------------------
+
+Prediction-based vectors seemed to beat counting, and nobody could say what
+they computed. Omer Levy and Yoav Goldberg wrote the expected
+negative-sampling loss of word2vec as a sum over word pairs and set the
+derivative for each pair to zero. If the dimension is large enough for every
+product :math:`v_w^\top u_c` to move freely, the optimum is
+
+.. math::
+
+   v_w^\top u_c = \log \frac{P(w, c)}{P(w)\, P(c)} - \log k,
+
+the pointwise mutual information used in distributional semantics since the
+1990s, shifted by the logarithm of the number of negatives. In fewer
+dimensions, word2vec finds a weighted low-rank approximation of the same
+matrix. Factorizing the positive part of the shifted matrix (SPPMI) directly
+was competitive on word similarity, and less good on analogies.
+
+*Implementation:* :func:`generativeaikit.tokens.systems.factorization.shifted_pmi`
+builds the matrix,
+:func:`~generativeaikit.tokens.systems.factorization.sgns_objective` is the exact
+expected loss,
+:func:`~generativeaikit.tokens.systems.factorization.factorize_sgns` minimizes it
+over two factors, and
+:func:`~generativeaikit.tokens.systems.factorization.sppmi_embeddings` takes the
+singular value decomposition of the positive part. For 60 words, the learned
+products correlate with the shifted PMI at 0.56 in 2 dimensions and match it
+to within 0.01 in 60. Half a count is added to every pair, since a pair never
+seen would have a PMI of minus infinity, and the context distribution is
+smoothed by the exponent :math:`3/4`, as word2vec's noise is.
+
+*References:* O. Levy and Y. Goldberg, "Neural word embedding as implicit
+matrix factorization", *Advances in Neural Information Processing Systems*
+27, 2177-2185 (2014),
+`NeurIPS <https://papers.nips.cc/paper/5477-neural-word-embedding-as-implicit-matrix-factorization>`__.
+
+.. minigallery:: ../../examples/tokens/embeddings/plot_12_sgns_factorization.py
+
+2014 -- Paragraph vectors and sentence embeddings
+-------------------------------------------------
+
+Search and clustering need one vector per text, and averaging word vectors
+loses most of what a text says. Quoc Le and Tomas Mikolov gave each document
+:math:`i` its own vector :math:`d_i` and trained it like a word, to predict
+the words :math:`w` the document contains against :math:`k` noise words:
+
+.. math::
+
+   \mathcal{L}(i, w) = -\log\sigma(d_i^\top o_w)
+   - \sum_{j=1}^{k} \log\sigma(-d_i^\top o_{n_j}).
+
+A new document then needs its own round of training. In 2019 Nils Reimers
+and Iryna Gurevych solved the other half of the problem. BERT could compare
+two sentences well only by reading them together, which for 10,000 sentences
+means about 50 million passes. Sentence-BERT passes each sentence through the
+same encoder separately, pools the states into :math:`u`, and trains the
+cosine of labelled pairs:
+
+.. math::
+
+   \mathcal{L} = \frac{1}{N} \sum_{(a, b)} \big(\cos(u_a, u_b) - y_{ab}\big)^2.
+
+Each sentence is encoded once, and comparison is a dot product. Retrieval
+systems still work this way.
+
+*Implementation:* :func:`generativeaikit.tokens.systems.sentences.paragraph_vectors`
+trains the distributed bag-of-words form, without the paper's second variant
+that also reads context words.
+:func:`~generativeaikit.tokens.systems.sentences.mean_pool` averages a table of
+word vectors, and
+:func:`~generativeaikit.tokens.systems.sentences.train_siamese` trains that table on
+labelled pairs. The table takes the place of BERT, so word order plays no
+part. Both examples use synthetic texts whose topics are known.
+
+*References:* Q. Le and T. Mikolov, "Distributed representations of
+sentences and documents", *Proceedings of ICML 2014*, PMLR 32(2), 1188-1196
+(2014), `PMLR <https://proceedings.mlr.press/v32/le14.html>`__.
+N. Reimers and I. Gurevych, "Sentence-BERT: sentence embeddings using Siamese
+BERT-networks", *Proceedings of EMNLP-IJCNLP 2019*, 3982-3992 (2019),
+`DOI <https://doi.org/10.18653/v1/D19-1410>`__.
+
+.. minigallery:: ../../examples/tokens/embeddings/plot_13_paragraph_vectors.py
+   ../../examples/tokens/embeddings/plot_16_sentence_bert.py
 
 2016 -- Sennrich's subword units
 --------------------------------
@@ -354,6 +552,40 @@ embeddings", *Advances in Neural Information Processing Systems* 29,
 4349-4357 (2016), `arXiv:1607.06520 <https://arxiv.org/abs/1607.06520>`__.
 
 .. minigallery:: ../../examples/tokens/embeddings/plot_07_debiasing.py
+
+2016 -- Weight tying
+--------------------
+
+A neural language model stores every word twice, as a row of the input
+embedding :math:`E` and as a row of the output layer, and the two tables can
+hold most of its parameters. Ofir Press and Lior Wolf, and independently
+Hakan Inan, Khashayar Khosravi and Richard Socher, used one table for both:
+
+.. math::
+
+   P(w \mid h) = \operatorname{softmax}(E h)_w,
+   \qquad \text{saving } V d \text{ parameters.}
+
+Inan and colleagues derived it from a loss that counts a near-synonym of the
+right word as partly right. The tied recurrent models were smaller and also
+predicted better. The original Transformer, GPT-2 and BERT tie their weights;
+many larger models, for which the table is a small share, do not.
+
+*Implementation:* :func:`generativeaikit.tokens.systems.tying.train_language_model`
+trains a one-layer transformer with or without a shared table and returns a
+:class:`~generativeaikit.tokens.systems.tying.TyingRun`. With 1000 words and 64
+dimensions, tying removes 64,000 of 179,136 parameters, 36%, and the best
+validation losses are 5.41 (tied) and 5.40 nats (untied). The saving is
+reproduced; the improvement the papers report does not appear at this scale.
+
+*References:* O. Press and L. Wolf, "Using the output embedding to improve
+language models", *Proceedings of EACL 2017*, 157-163 (2017),
+`arXiv:1608.05859 <https://arxiv.org/abs/1608.05859>`__.
+H. Inan, K. Khosravi and R. Socher, "Tying word vectors and word classifiers:
+a loss framework for language modeling", *ICLR 2017* (2017),
+`arXiv:1611.01462 <https://arxiv.org/abs/1611.01462>`__.
+
+.. minigallery:: ../../examples/tokens/embeddings/plot_14_weight_tying.py
 
 2017 -- fastText subword vectors
 --------------------------------
@@ -443,6 +675,42 @@ processing", *Proceedings of EMNLP 2018: System Demonstrations*, 66-71
 
 .. minigallery:: ../../examples/tokens/subwords/plot_05_sentencepiece.py
 
+2018 -- ELMo: contextual word vectors
+-------------------------------------
+
+A table gives *bank* one vector, whether the sentence is about rivers or
+loans. Matthew Peters and colleagues trained two deep LSTM language models on
+unlabelled text, one reading forwards and one backwards, and used their
+states at a word as its vector. Each task mixes the layers with its own
+softmax weights :math:`s_j` and a scale :math:`\gamma`:
+
+.. math::
+
+   \operatorname{ELMo}_t = \gamma \sum_{j} s_j\,
+   \big[\overrightarrow{h}_{t,j};\ \overleftarrow{h}_{t,j}\big].
+
+Adding these vectors improved the state of the art on six tasks. ELMo kept
+the pretrained network frozen and fed its states to a separate task model;
+GPT and BERT, in the same year, fine-tuned the network itself
+(:doc:`/history/pretraining_breakthroughs`).
+
+*Implementation:* :class:`generativeaikit.tokens.systems.contextual.BiLM` holds the
+two language models, :func:`~generativeaikit.tokens.systems.contextual.train_bilm`
+trains them, and :func:`~generativeaikit.tokens.systems.contextual.scalar_mix`
+combines the layers. On synthetic sentences about *bank*, a linear classifier
+is at chance with the static vector and always right with both directions;
+each direction alone sees only the clues on its own side. The model has one
+LSTM layer of 16 units instead of two of 4096, starts from a word table
+instead of characters, and its directions share no weights, where the
+original shares the input and output layers.
+
+*References:* M. E. Peters, M. Neumann, M. Iyyer, M. Gardner, C. Clark, K. Lee
+and L. Zettlemoyer, "Deep contextualized word representations", *Proceedings
+of NAACL-HLT 2018*, 2227-2237 (2018),
+`DOI <https://doi.org/10.18653/v1/N18-1202>`__.
+
+.. minigallery:: ../../examples/tokens/embeddings/plot_15_elmo.py
+
 2019 -- Byte-level BPE
 ----------------------
 
@@ -531,6 +799,50 @@ Computational Linguistics* 10, 291-306 (2022),
 `DOI <https://doi.org/10.1162/tacl_a_00461>`__.
 
 .. minigallery:: ../../examples/tokens/subwords/plot_08_byt5_bytes.py
+
+2023 -- The cost of tokenization
+--------------------------------
+
+A tokenizer is usually chosen for compression on its training data, and what
+it does elsewhere goes unmeasured. Aleksandar Petrov and colleagues tokenized
+translations of the same sentences and compared the counts,
+
+.. math::
+
+   \operatorname{premium}(\ell) =
+   \frac{\#\text{tokens in language } \ell}{\#\text{tokens in the reference}},
+
+finding ratios of up to 15. Speakers of some languages therefore pay more,
+wait longer and fit less text into the context, and byte-level models do not
+remove the gap, because UTF-8 itself spends one to four bytes per character.
+In 2024 Aaditya Singh and DJ Strouse showed that the split also affects
+ability. Tokenizers that cut numbers into groups of three from the left write
+1234567 as 123|456|7; forcing the groups to start from the right, as in
+1|234|567, made GPT-3.5 and GPT-4 up to 20% more accurate at addition,
+because the groups of the operands and of the answer then line up.
+
+*Implementation:* :func:`generativeaikit.tokens.systems.cost.tokenization_premium`
+computes the ratios. For the first article of the Universal Declaration of
+Human Rights, a byte-level BPE trained on English only charges 1.6 times the
+English count for German, 5.1 for Russian and 8.7 for Hindi, and plain bytes
+still charge 2.9 for Hindi.
+:func:`~generativeaikit.tokens.systems.cost.group_digits` cuts a number from either
+side, and :func:`~generativeaikit.tokens.systems.cost.chunk_predictability` asks how
+well the best lookup table predicts each group of a sum from the operand
+groups at the same position. When the sum gains a digit, the answer is 0.48
+from the left and 0.73 from the right. That measures the alignment of the
+groups; no language model is trained on arithmetic.
+
+*References:* A. Petrov, E. La Malfa, P. H. S. Torr and A. Bibi, "Language
+model tokenizers introduce unfairness between languages", *Advances in Neural
+Information Processing Systems* 36 (2023),
+`arXiv:2305.15425 <https://arxiv.org/abs/2305.15425>`__.
+A. K. Singh and DJ Strouse, "Tokenization counts: the impact of tokenization
+on arithmetic in frontier LLMs" (2024),
+`arXiv:2402.14903 <https://arxiv.org/abs/2402.14903>`__.
+
+.. minigallery:: ../../examples/tokens/subwords/plot_11_tokenization_premium.py
+   ../../examples/tokens/subwords/plot_12_digit_grouping.py
 
 2024 -- Detecting under-trained glitch tokens
 ---------------------------------------------

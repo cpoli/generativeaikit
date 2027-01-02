@@ -179,8 +179,10 @@ def doremi(
         at least ``length - 1``.
     lr
         AdamW learning rate of the proxy.
-    step_size, smoothing
-        As for :func:`doremi_update`.
+    step_size
+        Step size ``eta`` of :func:`doremi_update`; larger values move the weights faster.
+    smoothing
+        Share of the uniform distribution mixed into the weights at each step.
     seed
         Seed of the window draws.
 

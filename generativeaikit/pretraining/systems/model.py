@@ -46,18 +46,26 @@ def special_tokens(base: int, n_sentinels: int = 8) -> SpecialTokens:
 class TinyTransformer(nn.Module):
     """A pre-LN Transformer with ``n_future`` output heads, causal or bidirectional.
 
-    Token and learned position embeddings feed ``n_layers``
-    :class:`~generativeaikit.neural.TransformerBlock` s and a final layer norm. Head ``j``
+    Token and learned position embeddings feed a stack of ``n_layers`` blocks
+    (:class:`~generativeaikit.neural.TransformerBlock`) and a final layer norm. Head ``j``
     projects to ``out`` classes (the vocabulary by default); with ``n_future > 1`` the
     heads share the trunk and predict ``1 .. n_future`` tokens ahead (Gloeckle et al.
     2024). ``causal=False`` gives a BERT-style encoder.
 
     Parameters
     ----------
-    vocab, d_model, n_layers, n_heads, context : int
-        As for :class:`~generativeaikit.neural.TinyGPT`.
+    vocab : int
+        Vocabulary size, counting any special tokens.
+    d_model : int
+        Width of the embeddings and hidden states; a multiple of ``n_heads``.
+    n_layers : int
+        Number of Transformer blocks.
+    n_heads : int
+        Attention heads per block.
+    context : int
+        Longest input, in tokens.
     causal : bool
-        Mask attention to earlier positions.
+        Let each position attend only to itself and earlier ones.
     out : int, optional
         Classes per head; ``vocab`` by default (1 gives ELECTRA's discriminator).
     n_future : int
@@ -72,7 +80,8 @@ class TinyTransformer(nn.Module):
 
     Examples
     --------
-    >>> m = generativeaikit.pretraining.TinyTransformer(10, 8, 1, 2, 6, causal=False, seed=0)
+    >>> pt = generativeaikit.pretraining
+    >>> m = pt.TinyTransformer(10, 8, 1, 2, 6, causal=False, seed=0)
     >>> m(np.zeros((2, 6), dtype=int)).shape
     (2, 6, 10)
     """

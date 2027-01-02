@@ -100,8 +100,34 @@ def test_moe_layer_gradcheck_and_noise() -> None:
     assert layer.noise_router.weight.grad is not None
 
 
+def test_forward_pass_leaves_the_parameters_unchanged() -> None:
+    layer = ef.MoELayer(3, n_experts=3, k=2, hidden=4, noise=True, shared=1, rng=0)
+    model = nn.Module()
+    model.block = layer  # nested, as in a transformer
+    names, count = [n for n, _ in model.named_parameters()], model.num_parameters()
+    state = model.state_dict()
+    (layer(nn.Tensor(np.ones((5, 3)))).sum() + layer.aux_loss).backward()
+    assert layer.gate_values.shape == (5, 3)
+    assert [n for n, _ in model.named_parameters()] == names
+    assert model.num_parameters() == count
+    model.load_state_dict(state)  # a state saved before the pass still loads
+
+
 def test_moe_validation() -> None:
     with pytest.raises(ValueError):
         ef.MoELayer(2, n_experts=2, k=3)
     with pytest.raises(ValueError):
         ef.MoELayer(2, n_experts=2, capacity_factor=0.0)
+
+
+def test_shared_experts_add_to_every_token() -> None:
+    x = nn.Tensor(np.random.default_rng(0).normal(size=(10, 4)))
+    plain = ef.MoELayer(4, 3, k=1, rng=0)
+    layer = ef.MoELayer(4, 3, k=1, rng=0, shared=2)
+    want = plain(x).data + sum(expert(x).data for expert in layer.shared)
+    assert np.allclose(layer(x).data, want, rtol=1e-6)
+
+
+def test_shared_experts_must_not_be_negative() -> None:
+    with pytest.raises(ValueError, match="shared"):
+        ef.MoELayer(4, 3, shared=-1)

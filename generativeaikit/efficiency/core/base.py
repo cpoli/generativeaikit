@@ -20,6 +20,7 @@ __all__ = [
     "IntegerMatmul",
     "LotteryTicket",
     "OnlineSoftmax",
+    "PhaseResult",
     "Quantized",
     "Requests",
     "RoutingStats",
@@ -412,3 +413,34 @@ class LotteryTicket:
     density: Array
     scores: Array
     init: dict[str, Array]
+
+
+@dataclass(frozen=True)
+class PhaseResult:
+    """Latency of each request in :func:`~generativeaikit.efficiency.simulate_phases`.
+
+    Attributes
+    ----------
+    ttft : numpy.ndarray
+        Time to first token: from arrival to the end of prefill, in milliseconds.
+    tpot : numpy.ndarray
+        Mean time per output token after the first, in milliseconds.
+    """
+
+    ttft: Array
+    tpot: Array
+
+    def attainment(self, ttft: float, tpot: float) -> float:
+        """Share of the requests that meet both latency limits.
+
+        Parameters
+        ----------
+        ttft, tpot : float
+            Longest acceptable time to first token and time per output token, in milliseconds.
+
+        Returns
+        -------
+        float
+            In ``[0, 1]``.
+        """
+        return float(np.mean((self.ttft <= ttft) & (self.tpot <= tpot)))
